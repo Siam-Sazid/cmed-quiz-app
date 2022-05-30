@@ -45,7 +45,7 @@ class ExperimentalPage extends StatelessWidget {
             OutlinedButton(
               onPressed: () {
                 Get.changeTheme(
-                  Get.isDarkMode ? ThemeData.light() : ThemeData.dark(),
+                  Get.isDarkMode ? (Environment.environment?.theme ?? ThemeData.light()) : ThemeData.dark(),
                 );
                 storage.write(PrefKey.KEY_IS_DARK_THEME, !Get.isDarkMode);
               },
