@@ -5,7 +5,7 @@ import '../main/auth/view/login_page.dart';
 class AppRoutes{
   List<GetPage>? getPages (){
     List<GetPage>? list = [];
-    list.add( GetPage(name: '/', page: () => const LoginPage()));
+    list.add( GetPage(name: '/', page: () =>  LoginPage()));
    return list;
   }
 }

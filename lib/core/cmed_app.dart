@@ -1,7 +1,7 @@
 import 'package:cmed_user_app_flutter/core/application.dart';
+import 'package:cmed_user_app_flutter/prefkey/pref_key.dart';
 import 'package:get_storage/get_storage.dart';
 import 'package:logger/logger.dart';
-
 import '../api/api_client.dart';
 
 class CMEDApp extends Application {
@@ -21,6 +21,9 @@ class CMEDApp extends Application {
   Future<void> _initGetStorage() async {
     await GetStorage.init();
     getStorage = GetStorage();
+   if(getStorage?.read(PrefKey.KEY_IS_ENGLISH_LANGUAGE_SELECTED) == null){
+     getStorage?.write(PrefKey.KEY_IS_ENGLISH_LANGUAGE_SELECTED, true);
+   }
   }
 
   void _initApiClient() {

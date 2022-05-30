@@ -1,16 +1,50 @@
 import 'package:cmed_user_app_flutter/env/environment.dart';
+import 'package:cmed_user_app_flutter/prefkey/pref_key.dart';
 import 'package:flutter/material.dart';
+import 'package:get/get.dart';
+import 'package:get_storage/get_storage.dart';
 
 class LoginPage extends StatelessWidget {
+   LoginPage({Key? key}) : super(key: key);
 
-  const LoginPage({Key? key}) : super(key: key);
+
+  GetStorage storage = GetStorage();
+   bool isEnglish = true;
 
   @override
   Widget build(BuildContext context) {
-  return Scaffold(
-    appBar: AppBar(
-      title: Text(Environment.environment?.appName ??  ""),
-    ),
-  );
+    isEnglish = storage.read(PrefKey.KEY_IS_ENGLISH_LANGUAGE_SELECTED) ?? false;
+    return Scaffold(
+      appBar: AppBar(
+        title: Text(Environment.environment?.appName ?? ""),
+      ),
+      body: Center(
+        child: Column(
+          mainAxisAlignment: MainAxisAlignment.center,
+          children: [
+            Text(
+              'greeting'.tr,
+              style: Theme.of(context).textTheme.headline4,
+            ),
+            OutlinedButton(
+              onPressed: () => {
+                if (!isEnglish){
+                  isEnglish = true,
+                  Get.updateLocale(const Locale('en', 'US')),
+                  storage.write(PrefKey.KEY_IS_ENGLISH_LANGUAGE_SELECTED, true),
+                }
+                else
+                  {
+                    isEnglish = false,
+                    Get.updateLocale(const Locale('bn', 'BD')),
+                    storage.write(PrefKey.KEY_IS_ENGLISH_LANGUAGE_SELECTED, false),
+                  }
+              },
+              child:  Text(!isEnglish ?'English':'Bangla'),
+            ),
+          ],
+        ),
+      ),
+    );
   }
 }
