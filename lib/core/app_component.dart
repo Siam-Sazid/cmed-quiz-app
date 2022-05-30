@@ -42,7 +42,7 @@ class AppComponentState extends State<AppComponent> {
       initialRoute: '/',
       getPages: AppRoutes().getPages(),
       theme: Environment.environment?.theme ?? ThemeData(
-        primarySwatch: Colors.blue,
+        primarySwatch: Colors.red,
       ),
     );
   }

@@ -1,5 +1,7 @@
 import 'dart:convert';
 
+import 'package:cmed_user_app_flutter/api/base_url.dart';
+import 'package:cmed_user_app_flutter/env/environment.dart';
 import 'package:dio/adapter.dart';
 import 'package:dio/dio.dart';
 import 'dart:io';
@@ -7,7 +9,7 @@ import 'dart:io';
 class ApiClient {
   late Dio _dio;
   var options = BaseOptions(
-    baseUrl: 'https://www.xyz.com/api', ////Env.value.baseUrl
+    baseUrl: Environment.environment?.baseUrl  ?? BaseUrl.baseDevURL,
     connectTimeout: 30000,
     receiveTimeout: 30000,
   );

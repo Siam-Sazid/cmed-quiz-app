@@ -1,5 +1,3 @@
-
-
 import 'package:cmed_user_app_flutter/core/app_component.dart';
 import 'package:cmed_user_app_flutter/core/cmed_app.dart';
 import 'package:flutter/material.dart';
@@ -8,27 +6,31 @@ enum EnvType { DEVELOPMENT, STAGING, PRODUCTION }
 
 class Environment {
   static Environment? environment;
-  CMEDApp? application;
-  String? appName;
-  String? baseUrl;
-  Color primarySwatch = Colors.greenAccent;
-  Color primaryAccent = Colors.green;
+  late CMEDApp application;
+  late  String appName;
+  late String baseUrl;
+  late  MaterialColor primarySwatch = Colors.green;
+  late Color primaryAccent = Colors.greenAccent;
   EnvType environmentType = EnvType.DEVELOPMENT;
-  ThemeData theme =  ThemeData(
-   primaryColor:  Colors.greenAccent,
-   primarySwatch: Colors.green,
- );
+  late ThemeData theme ;
 
-
-  Environment(CMEDApp? app,this.appName,this.baseUrl) {
+  Environment(CMEDApp app, this.appName, this.baseUrl,this.primaryAccent, this.primarySwatch) {
     application = app;
+    _initTheme();
     environment = this;
     _init();
   }
 
+  _initTheme(){
+    theme = ThemeData(
+      primaryColor: primaryAccent,
+      primarySwatch: primarySwatch,
+    );
+  }
+
   _init() async {
     WidgetsFlutterBinding.ensureInitialized();
-    await application?.onCreate();
+    await application.onCreate();
     runApp(AppComponent(cmedApp: application));
   }
 }
