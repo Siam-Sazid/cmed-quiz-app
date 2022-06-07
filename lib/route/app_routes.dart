@@ -1,13 +1,16 @@
 import 'package:cmed_user_app_flutter/experiment/experimental_page.dart';
 import 'package:get/get.dart';
+import 'package:get_storage/get_storage.dart';
 
-import '../main/auth/view/login_page.dart';
-import '../main/sidemenu/side_menu_page.dart';
+import '../main/auth/login/view/login_page.dart';
+import '../main/sidemenu/menu_dashboard_page.dart';
+import '../prefkey/pref_key.dart';
 
 class AppRoutes{
+  GetStorage pref = GetStorage();
   List<GetPage>? getPages (){
     List<GetPage>? list = [];
-    list.add( GetPage(name: '/', page: () =>  const SideMenuPage()));
+    list.add( GetPage(name: '/', page: () =>  pref.read(PrefKey.KEY_IS_LOGGED_IN) ?? false ?const MenuDashboardPage():LoginPage()));
     list.add( GetPage(name: LoginPage.PATH, page: () =>  LoginPage()));
    return list;
   }

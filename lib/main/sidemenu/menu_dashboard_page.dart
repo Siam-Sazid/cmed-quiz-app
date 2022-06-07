@@ -3,13 +3,13 @@ import 'package:flutter/material.dart';
 
 const Color backgroundColor =  Color(0xFFFFFFFF);
 
-class SideMenuPage extends StatefulWidget {
-  const SideMenuPage({Key? key}) : super(key: key);
+class MenuDashboardPage extends StatefulWidget {
+  const MenuDashboardPage({Key? key}) : super(key: key);
   @override
   _MenuDashboardPageState createState() => _MenuDashboardPageState();
 }
 
-class _MenuDashboardPageState extends State<SideMenuPage> with SingleTickerProviderStateMixin {
+class _MenuDashboardPageState extends State<MenuDashboardPage> with SingleTickerProviderStateMixin {
   bool isCollapsed = true;
   late double screenWidth, screenHeight;
   final Duration duration = const Duration(milliseconds: 200);
