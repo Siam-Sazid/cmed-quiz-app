@@ -1,7 +1,14 @@
 import 'package:cmed_user_app_flutter/env/environment.dart';
+import 'package:cmed_user_app_flutter/main/auth/login/view/login_page.dart';
 import 'package:flutter/material.dart';
+import 'package:get/get.dart';
+import 'package:get_storage/get_storage.dart';
+
+import '../../prefkey/pref_key.dart';
 
 const Color backgroundColor =  Color(0xFFFFFFFF);
+
+GetStorage getStorage = GetStorage();
 
 class MenuDashboardPage extends StatefulWidget {
   const MenuDashboardPage({Key? key}) : super(key: key);
@@ -72,7 +79,7 @@ class _MenuDashboardPageState extends State<MenuDashboardPage> with SingleTicker
                 SizedBox(height: 10),
                 Text("Funds Transfer", style: TextStyle(color: Colors.black, fontSize: 22)),
                 SizedBox(height: 10),
-                Text("Branches", style: TextStyle(color: Colors.black, fontSize: 22)),
+                Text("Logout", style: TextStyle(color: Colors.black, fontSize: 22)),
               ],
             ),
           ),
@@ -122,7 +129,12 @@ class _MenuDashboardPageState extends State<MenuDashboardPage> with SingleTicker
                         },
                       ),
                       const Text("My Cards", style: TextStyle(fontSize: 24, color: Colors.black)),
-                      Icon(Icons.settings, color: Environment.environment?.primaryAccent ?? Colors.red),
+                      MaterialButton(
+                          onPressed: () {
+                            getStorage.write(PrefKey.KEY_IS_LOGGED_IN, false);
+                            Get.off(LoginPage());
+                          },
+                          child: Icon(Icons.logout, color: Environment.environment?.primaryAccent ?? Colors.red)),
                     ],
                   ),
                   const SizedBox(height: 50),

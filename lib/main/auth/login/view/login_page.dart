@@ -1,4 +1,4 @@
-import 'package:cmed_user_app_flutter/env/environment.dart';
+import 'package:cmed_user_app_flutter/main/auth/login/controller/login_controller.dart';
 import 'package:cmed_user_app_flutter/prefkey/pref_key.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
@@ -6,38 +6,59 @@ import 'package:get_storage/get_storage.dart';
 
 import '../../../sidemenu/menu_dashboard_page.dart';
 
-class LoginPage extends StatelessWidget {
-
+class LoginPage extends GetView<LoginController> {
   static String PATH = '/login_page';
 
-GetStorage getStorage =  GetStorage();
-   LoginPage({Key? key}) : super(key: key);
+  LoginPage({Key? key}) : super(key: key);
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(
-        title: Text(Environment.environment?.appName ?? ""),
-      ),
-      body: Center(
-        child: Column(
-          mainAxisAlignment: MainAxisAlignment.center,
-          children: [
-            Text(
-              'greeting'.tr,
-              style: Theme.of(context).textTheme.headline4,
-            ),
-            ElevatedButton(
-              style: TextButton.styleFrom(
-                primary: Colors.blue,
-                onSurface: Colors.red,
+      body: Container(
+        margin: const EdgeInsets.all(10.0),
+        child: Form(
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.center,
+            children: [
+              const Spacer(),
+              Padding(
+                padding: const EdgeInsets.all(10),
+                child: TextFormField(
+                  decoration: const InputDecoration(
+                      prefixIcon: Icon(Icons.person),
+                      border: OutlineInputBorder(borderRadius: BorderRadius.all(Radius.circular(40))),
+                      hintText: "Enter Username",
+                      labelText: "Username"),
+                ),
               ),
-              onPressed:(){
-                getStorage.write(PrefKey.KEY_IS_LOGGED_IN, true);
-                Get.off(const MenuDashboardPage());
-              },
-              child: const Text('Login'),
-            )
-          ],
+              Padding(
+                padding: const EdgeInsets.all(10),
+                child: TextFormField(
+                  obscureText: true,
+                  decoration: const InputDecoration(
+                      prefixIcon: Icon(Icons.lock),
+                      border: OutlineInputBorder(borderRadius: BorderRadius.all(Radius.circular(40))),
+                      hintText: "Enter Password",
+                      labelText: "Password",
+                      suffixIcon: Icon(Icons.visibility_off)),
+                ),
+              ),
+              ElevatedButton(
+                  style: ElevatedButton.styleFrom(
+                    shape: RoundedRectangleBorder(
+                      borderRadius: BorderRadius.circular(20.0),
+                    ),
+                    padding: const EdgeInsets.symmetric(vertical: 10, horizontal: 60)
+                  ),
+                onPressed: () {
+                    controller.login("userName", "password");
+                  Get.off(const MenuDashboardPage());
+                },
+                child: const Text('Login', style: TextStyle(fontSize: 18),),
+              ),
+              const Spacer(),
+            ],
+          ),
         ),
       ),
     );
