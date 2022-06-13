@@ -1,3 +1,6 @@
 import 'package:get/get.dart';
+import 'package:get_storage/get_storage.dart';
 
-abstract class BaseController extends GetxController {}
+abstract class IBaseController extends GetxController {
+  GetStorage getStorage = GetStorage();
+}

@@ -2,7 +2,7 @@ import 'package:cmed_user_app_flutter/experiment/experimental_page.dart';
 import 'package:get/get.dart';
 import 'package:get_storage/get_storage.dart';
 
-import '../main/auth/login/view/login_page.dart';
+import '../main/auth/login/presentation/view/login_page.dart';
 import '../main/sidemenu/menu_dashboard_page.dart';
 import '../prefkey/pref_key.dart';
 

@@ -1,7 +1,7 @@
 import 'package:cmed_user_app_flutter/core/cmed_app.dart';
 import 'package:cmed_user_app_flutter/env/environment.dart';
 import 'package:cmed_user_app_flutter/language/languages.dart';
-import 'package:cmed_user_app_flutter/main/auth/login/controller/login_binding.dart';
+import 'package:cmed_user_app_flutter/main/auth/login/bindings/login_binding.dart';
 import 'package:cmed_user_app_flutter/prefkey/pref_key.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';

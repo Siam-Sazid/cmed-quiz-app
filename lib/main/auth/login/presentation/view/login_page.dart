@@ -1,8 +1,9 @@
-import 'package:cmed_user_app_flutter/main/auth/login/controller/login_controller.dart';
+import 'package:cmed_user_app_flutter/main/auth/login/presentation/controller/login_controller.dart';
+import 'package:cmed_user_app_flutter/main/sidemenu/menu_dashboard_page.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
-import '../../../sidemenu/menu_dashboard_page.dart';
+
 
 class LoginPage extends GetView<LoginController> {
   static String PATH = '/login_page';

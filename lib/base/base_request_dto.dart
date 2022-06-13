@@ -1,3 +1,3 @@
-abstract class BaseRequestDTO <T> {
+abstract class IBaseRequestDTO <T> {
   T? data;
 }
