@@ -4,7 +4,7 @@ import 'package:get/get.dart';
 
 import '../domain/dto/user_dto.dart';
 
-class LoginDataProvider<T> extends GetConnect implements IRemoteDataProvider<T>{
+class LoginDataProvider extends GetConnect implements IRemoteDataProvider{
 
   @override
   void  onInit(){
@@ -15,9 +15,9 @@ class LoginDataProvider<T> extends GetConnect implements IRemoteDataProvider<T>{
   }
 
   @override
-  Future<Response<T>> receiveData(String path) => get(path);
+  Future<Response<UserDTO>> receiveData(String path) => get(path);
 
   @override
-  Future<Response<T>> sendData(T data, String path) => post(path, data);
+  Future<Response<UserDTO>>sendData(data, String path) => post(path, data);
 
 }

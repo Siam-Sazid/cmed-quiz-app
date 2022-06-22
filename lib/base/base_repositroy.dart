@@ -1,5 +1,5 @@
 
-abstract class  IBaseRepository <T>{
-  Future<T?> receiveData();
-  Future<T> sendData(T);
+abstract class  IBaseRepository{
+  Future receiveData();
+  Future sendData(dynamic data);
 }

@@ -1,9 +1,7 @@
 import 'package:cmed_user_app_flutter/base/base_controller.dart';
 import 'package:cmed_user_app_flutter/base/base_repositroy.dart';
 import 'package:get/get.dart';
-
 import '../../../../../prefkey/pref_key.dart';
-import '../../data/login_repository.dart';
 
 class LoginController extends IBaseController {
 
