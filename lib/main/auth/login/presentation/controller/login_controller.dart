@@ -4,18 +4,19 @@ import 'package:get/get.dart';
 import '../../../../../prefkey/pref_key.dart';
 
 class LoginController extends IBaseController {
-
   var isLoggedIn = false.obs;
   final IBaseRepository repository;
+
   LoginController({required this.repository});
 
-
   login(String userName, String password) {
-    getStorage.write(PrefKey.KEY_IS_LOGGED_IN, true);
-    repository.receiveData();
+    // getStorage.write(PrefKey.KEY_IS_LOGGED_IN, true);
+    repository.receiveData().then((value) {
+      print("value:$value");
+    });
   }
 
-  logout(){
+  logout() {
     getStorage.write(PrefKey.KEY_IS_LOGGED_IN, false);
   }
 }

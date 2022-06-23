@@ -1,4 +1,3 @@
-import 'package:cmed_user_app_flutter/main/auth/login/domain/dto/user_dto.dart';
 import 'package:cmed_user_app_flutter/main/auth/login/presentation/controller/login_controller.dart';
 import 'package:get/get.dart';
 import '../../../../api/api_data_provider.dart';

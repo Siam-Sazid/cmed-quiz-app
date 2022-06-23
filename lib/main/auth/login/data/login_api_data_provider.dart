@@ -4,20 +4,18 @@ import 'package:get/get.dart';
 
 import '../domain/dto/user_dto.dart';
 
-class LoginDataProvider extends GetConnect implements IRemoteDataProvider{
-
+class LoginDataProvider extends GetConnect implements IRemoteDataProvider {
   @override
-  void  onInit(){
+  void onInit() {
     super.onInit();
-    httpClient.defaultDecoder = (val) => UserDTO.fromJson(val as Map<String, dynamic>);
+    httpClient.defaultDecoder = (list)  => List<UserDTO>.from(list.map((x) => UserDTO.fromJson(x)));
     httpClient.timeout = const Duration(seconds: 20);
     httpClient.baseUrl = Environment.environment?.baseUrl;
   }
 
   @override
-  Future<Response<UserDTO>> receiveData(String path) => get(path);
+  Future<Response<List<UserDTO>>> receiveData(String path) => get<List<UserDTO>>(path);
 
   @override
-  Future<Response<UserDTO>>sendData(data, String path) => post(path, data);
-
+  Future<Response<UserDTO>> sendData(data, String path) => post(path, data);
 }
