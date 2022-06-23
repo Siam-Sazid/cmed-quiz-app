@@ -20,6 +20,17 @@ class LoginPage extends GetView<LoginController> {
             crossAxisAlignment: CrossAxisAlignment.center,
             children: [
               const Spacer(),
+               Obx(() =>
+               Visibility(
+                 visible: controller.isLoading.value,
+                child: Container(
+                    alignment: Alignment.topCenter,
+                    margin: const EdgeInsets.only(top: 20),
+                    child: const CircularProgressIndicator()
+                ),
+
+              ),
+               ),
               Padding(
                 padding: const EdgeInsets.all(10),
                 child: TextFormField(

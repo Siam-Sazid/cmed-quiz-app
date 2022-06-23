@@ -11,8 +11,10 @@ class LoginController extends IBaseController {
 
   login(String userName, String password) {
     // getStorage.write(PrefKey.KEY_IS_LOGGED_IN, true);
+    if(isLoading.isTrue) return;
+    isLoading.value = true;
     repository.receiveData().then((value) {
-      print("value:$value");
+      isLoading.value = false;
     });
   }
 
