@@ -1,0 +1,11 @@
+import 'package:flutter/material.dart';
+
+class CMEDColor{
+  static const primaryColor = Color(0xFF006FC7);
+  static const whiteColor = Color(0xFFFFFFFF);
+  static const backgroundColor = Color(0xFFF8FAFA);
+  static const accentBackgroundColor = Color(0xFFD4E7F6);
+  static const textFieldIconColor = Color(0xFF006FC7);
+  static const textFieldHintColor = Color(0xFF808080);
+  static const textFieldTextColor = Color(0xFF1F1F1F);
+}
