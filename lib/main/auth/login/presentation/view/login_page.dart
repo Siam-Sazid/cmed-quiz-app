@@ -3,17 +3,18 @@ import 'package:cmed_user_app_flutter/main/auth/login/presentation/controller/lo
 import 'package:cmed_user_app_flutter/main/sidemenu/menu_dashboard_page.dart';
 import 'package:cmed_user_app_flutter/utils/color_util.dart';
 import 'package:cmed_user_app_flutter/widget/cmed_primary_elevated_button.dart';
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
 import '../../../../../widget/cmed_password_field.dart';
+import '../../../../../widget/cmed_radio_button.dart';
 import '../../../../../widget/cmed_text_field.dart';
 import '../../../../../widget/cmed_white_elevated_button.dart';
 import '../../../../../widget/cmed_white_elevated_icon_button.dart';
 
 class LoginPage extends GetView<LoginController> {
   static String PATH = '/login_page';
-
   LoginPage({Key? key}) : super(key: key);
 
   @override
@@ -85,6 +86,18 @@ class LoginPage extends GetView<LoginController> {
                 () => {},
                 Icons.arrow_back,
                 width: 120,
+              ),
+              const SizedBox(
+                height: 8,
+              ),
+              CMEDRadioButton(
+                (selectedItem) {
+                  if (kDebugMode) {
+                    print("selectedItem in page:  ${selectedItem.label} value: ${selectedItem.value}");
+                  }
+                },
+                [RadioItem("Yes",value: 0),RadioItem("No",value: 1)] ,
+                isHorizontal: true,
               ),
               const Spacer(),
             ],
