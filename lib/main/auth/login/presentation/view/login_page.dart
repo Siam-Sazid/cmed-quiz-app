@@ -5,6 +5,7 @@ import 'package:cmed_user_app_flutter/utils/color_util.dart';
 import 'package:cmed_user_app_flutter/widget/cmed_primary_elevated_button.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_svg/svg.dart';
 import 'package:get/get.dart';
 
 import '../../../../../widget/cmed_password_field.dart';
@@ -12,9 +13,11 @@ import '../../../../../widget/cmed_radio_button.dart';
 import '../../../../../widget/cmed_text_field.dart';
 import '../../../../../widget/cmed_white_elevated_button.dart';
 import '../../../../../widget/cmed_white_elevated_icon_button.dart';
+import '../../../../home/presentation/view/item_service_card.dart';
 
 class LoginPage extends GetView<LoginController> {
   static String PATH = '/login_page';
+
   LoginPage({Key? key}) : super(key: key);
 
   @override
@@ -90,13 +93,30 @@ class LoginPage extends GetView<LoginController> {
               const SizedBox(
                 height: 8,
               ),
+              ItemServiceCard(
+                'Call a Doctor',
+                "assets/images/home/home_call_a_doctor.svg",
+                subTitle: "(24/7)",
+              ),
+              const SizedBox(
+                height: 8,
+              ),
+              ItemServiceCard(
+                'Health',
+                "assets/images/home/home_health_records.svg",
+                subTitle: "Records",
+                onClickAction: ()=> {
+                  print(" Health Records"),
+                },
+              ),
               CMEDRadioButton(
                 (selectedItem) {
                   if (kDebugMode) {
-                    print("selectedItem in page:  ${selectedItem.label} value: ${selectedItem.value}");
+                    print(
+                        "selectedItem in page:  ${selectedItem.label} value: ${selectedItem.value}");
                   }
                 },
-                [RadioItem("Yes",value: 0),RadioItem("No",value: 1)] ,
+                [RadioItem("Yes", value: 0), RadioItem("No", value: 1)],
                 isHorizontal: true,
               ),
               const Spacer(),

@@ -1,0 +1,36 @@
+<svg width="76" height="76" viewBox="0 0 76 76" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g filter="url(#filter0_d_1410_64392)">
+<rect x="4" width="68" height="68" rx="12" fill="#E8F6FE"/>
+<g clip-path="url(#clip0_1410_64392)">
+<path d="M50.2635 18.8998V13.7157C50.2635 12.2158 49.0754 11 47.6097 11H28.1059C26.6402 11 25.4521 12.2403 25.4521 13.7402V13.7157" stroke="#006FC7" stroke-width="2.48107" stroke-miterlimit="10" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M25.4521 25.6777V42.8184V43.133V54.1091C25.4521 55.609 26.6402 56.8248 28.1059 56.8248H47.6097C49.0754 56.8248 50.2635 55.609 50.2635 54.1091V33.8173" stroke="#006FC7" stroke-width="2.48107" stroke-miterlimit="10" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M35.8356 14.6211H41.8388" stroke="#006FC7" stroke-width="1.3091" stroke-miterlimit="10" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M40.9358 32.5128C42.6361 30.7728 42.636 27.9518 40.9358 26.2118C39.2355 24.4719 36.4788 24.4719 34.7785 26.2118C33.0782 27.9518 33.0782 30.7728 34.7785 32.5128C36.4788 34.2527 39.2355 34.2527 40.9358 32.5128Z" stroke="#F5061F" stroke-width="1.3091" stroke-miterlimit="10" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M40.959 38.6515V36.7178C40.959 36.31 40.6351 35.9785 40.2366 35.9785H39.4724" stroke="#F5061F" stroke-width="1.3091" stroke-miterlimit="10" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M41.7514 40.617C42.1903 40.1678 42.1903 39.4396 41.7514 38.9904C41.3125 38.5413 40.6008 38.5413 40.1619 38.9904C39.723 39.4396 39.723 40.1678 40.1619 40.617C40.6008 41.0661 41.3125 41.0661 41.7514 40.617Z" stroke="#F5061F" stroke-width="1.3091" stroke-miterlimit="10" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M30.9958 42.9151V40.3948C30.9958 37.9555 32.7288 35.9775 34.8661 35.9775H41.0992C43.2366 35.9775 44.9695 37.9555 44.9695 40.3948V42.9151" stroke="#F5061F" stroke-width="1.3091" stroke-miterlimit="10" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M36.6898 41.5933H37.3913V40.2629C37.3913 39.2075 36.554 38.3506 35.5226 38.3506V36.8507C35.5226 36.368 35.9047 35.9785 36.3749 35.9785H36.4868" stroke="#F5061F" stroke-width="1.3091" stroke-miterlimit="10" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M34.3531 41.5913H33.6516V40.261C33.6516 39.2055 34.489 38.3486 35.5203 38.3486" stroke="#F5061F" stroke-width="1.3091" stroke-miterlimit="10" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M27.1987 16.4385H19.9984V23.0216H27.1987V16.4385Z" stroke="#F5061F" stroke-width="1.3091" stroke-miterlimit="10" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M30.9045 23.0487L27.1984 21.144V18.3168L30.9045 16.4121V23.0487Z" stroke="#F5061F" stroke-width="1.3091" stroke-miterlimit="10" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M47.5272 29.395H51.7736L54.2439 31.9228V29.395H56.02C56.3723 29.395 56.6574 29.1032 56.6574 28.7428V22.3963C56.6574 22.0359 56.3723 21.7441 56.02 21.7441H47.5272C47.1749 21.7441 46.8898 22.0359 46.8898 22.3963V28.7428C46.8883 29.1032 47.1749 29.395 47.5272 29.395Z" stroke="#F5061F" stroke-width="1.3091" stroke-miterlimit="10" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M49.0281 24.5605H54.5163" stroke="#F5061F" stroke-width="1.3091" stroke-miterlimit="10" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M49.5436 26.4678H54.0035" stroke="#F5061F" stroke-width="1.3091" stroke-miterlimit="10" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+</g>
+<defs>
+<filter id="filter0_d_1410_64392" x="0" y="0" width="76" height="76" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+<feFlood flood-opacity="0" result="BackgroundImageFix"/>
+<feColorMatrix in="SourceAlpha" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 127 0" result="hardAlpha"/>
+<feOffset dy="4"/>
+<feGaussianBlur stdDeviation="2"/>
+<feComposite in2="hardAlpha" operator="out"/>
+<feColorMatrix type="matrix" values="0 0 0 0 0 0 0 0 0 0.435294 0 0 0 0 0.780392 0 0 0 0.2 0"/>
+<feBlend mode="normal" in2="BackgroundImageFix" result="effect1_dropShadow_1410_64392"/>
+<feBlend mode="normal" in="SourceGraphic" in2="effect1_dropShadow_1410_64392" result="shape"/>
+</filter>
+<clipPath id="clip0_1410_64392">
+<rect width="48" height="48" fill="white" transform="translate(14 10)"/>
+</clipPath>
+</defs>
+</svg>
