@@ -1,11 +1,8 @@
-import 'package:cmed_user_app_flutter/env/environment.dart';
 import 'package:cmed_user_app_flutter/main/auth/login/presentation/controller/login_controller.dart';
-import 'package:cmed_user_app_flutter/main/sidemenu/menu_dashboard_page.dart';
 import 'package:cmed_user_app_flutter/utils/color_util.dart';
 import 'package:cmed_user_app_flutter/widget/cmed_primary_elevated_button.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter_svg/svg.dart';
 import 'package:get/get.dart';
 
 import '../../../../../widget/cmed_password_field.dart';
@@ -106,7 +103,6 @@ class LoginPage extends GetView<LoginController> {
                 "assets/images/home/home_health_records.svg",
                 subTitle: "Records",
                 onClickAction: ()=> {
-                  print(" Health Records"),
                 },
               ),
               CMEDRadioButton(

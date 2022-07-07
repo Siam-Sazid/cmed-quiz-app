@@ -22,7 +22,7 @@ class _ItemServiceCardState extends State<ItemServiceCard> {
       width: 110,
       height: 120,
       child: Card(
-        elevation: 4,
+        elevation: 2,
         shape: RoundedRectangleBorder(
           borderRadius: BorderRadius.circular(10.0),
         ),
