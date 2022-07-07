@@ -1,5 +1,5 @@
 
 abstract class  IBaseRepository{
-  Future receiveData();
-  Future sendData(dynamic data);
+  Future receiveData(String param);
+  Future sendData(String param,dynamic data);
 }

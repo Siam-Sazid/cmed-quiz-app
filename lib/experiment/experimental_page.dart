@@ -13,7 +13,7 @@ class ExperimentalPage extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    isEnglish = storage.read(PrefKey.KEY_IS_ENGLISH_LANGUAGE_SELECTED) ?? false;
+    isEnglish = storage.read(PrefKey.keyIsEnglishLanguageSelected) ?? false;
     return Scaffold(
       appBar: AppBar(
         title: Text(Environment.environment?.appName ?? ""),
@@ -31,13 +31,13 @@ class ExperimentalPage extends StatelessWidget {
                 if (!isEnglish){
                   isEnglish = true,
                   Get.updateLocale(const Locale('en', 'US')),
-                  storage.write(PrefKey.KEY_IS_ENGLISH_LANGUAGE_SELECTED, true),
+                  storage.write(PrefKey.keyIsEnglishLanguageSelected, true),
                 }
                 else
                   {
                     isEnglish = false,
                     Get.updateLocale(const Locale('bn', 'BD')),
-                    storage.write(PrefKey.KEY_IS_ENGLISH_LANGUAGE_SELECTED, false),
+                    storage.write(PrefKey.keyIsEnglishLanguageSelected, false),
                   }
               },
               child:  Text(!isEnglish ?'Change to English':'Change to Bangla'),
@@ -47,7 +47,7 @@ class ExperimentalPage extends StatelessWidget {
                 Get.changeTheme(
                   Get.isDarkMode ? (Environment.environment?.theme ?? ThemeData.light()) : ThemeData.dark(),
                 );
-                storage.write(PrefKey.KEY_IS_DARK_THEME, !Get.isDarkMode);
+                storage.write(PrefKey.keyIsDarkTheme, !Get.isDarkMode);
               },
               child: const Text('Change Theme'),
             ),

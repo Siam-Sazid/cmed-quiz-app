@@ -19,9 +19,10 @@ class _ItemServiceCardState extends State<ItemServiceCard> {
   @override
   Widget build(BuildContext context) {
     return SizedBox(
-      width: 110,
-      height: 120,
+      width: 115,
+      height: 130,
       child: Card(
+        color: CMEDColor.cardBgColor,
         elevation: 2,
         shape: RoundedRectangleBorder(
           borderRadius: BorderRadius.circular(10.0),

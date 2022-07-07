@@ -10,7 +10,7 @@ class AppRoutes{
   GetStorage pref = GetStorage();
   List<GetPage>? getPages (){
     List<GetPage>? list = [];
-    list.add( GetPage(name: '/', page: () =>  pref.read(PrefKey.KEY_IS_LOGGED_IN) ?? false ?const MenuDashboardPage():LoginPage()));
+    list.add( GetPage(name: '/', page: () =>  pref.read(PrefKey.keyIsLoggedIn) ?? false ?const MenuDashboardPage():LoginPage()));
     list.add( GetPage(name: LoginPage.PATH, page: () =>  LoginPage()));
    return list;
   }

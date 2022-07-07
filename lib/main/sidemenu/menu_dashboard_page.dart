@@ -131,7 +131,7 @@ class _MenuDashboardPageState extends State<MenuDashboardPage> with SingleTicker
                       const Text("My Cards", style: TextStyle(fontSize: 24, color: Colors.black)),
                       MaterialButton(
                           onPressed: () {
-                            getStorage.write(PrefKey.KEY_IS_LOGGED_IN, false);
+                            getStorage.write(PrefKey.keyIsLoggedIn, false);
                             Get.off(LoginPage());
                           },
                           child: Icon(Icons.logout, color: Environment.environment?.primaryAccent ?? Colors.red)),

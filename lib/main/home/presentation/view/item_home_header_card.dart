@@ -25,6 +25,7 @@ class _ItemHomeHeaderCardState extends State<ItemHomeHeaderCard> {
       width: 95,
       height: 105,
       child: Card(
+        color: CMEDColor.cardBgColor,
         elevation: 2,
         shape: RoundedRectangleBorder(
           borderRadius: BorderRadius.circular(10.0),

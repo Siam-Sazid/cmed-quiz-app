@@ -1,4 +1,4 @@
-import 'package:cmed_user_app_flutter/api/api_data_provider.dart';
+import 'package:cmed_user_app_flutter/data/api_data_provider.dart';
 import 'package:cmed_user_app_flutter/env/environment.dart';
 import 'package:get/get.dart';
 
@@ -14,7 +14,7 @@ class LoginDataProvider extends GetConnect implements IRemoteDataProvider {
   }
 
   @override
-  Future<Response<List<UserDTO>>> receiveData(String path) => get<List<UserDTO>>(path);
+  Future<Response<List<UserDTO>?>> receiveData(String path) => get<List<UserDTO>?>(path);
 
   @override
   Future<Response<UserDTO>> sendData(data, String path) => post(path, data);

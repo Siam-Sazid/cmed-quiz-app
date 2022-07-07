@@ -23,8 +23,8 @@ class AppComponentState extends State<AppComponent> {
   String languageCode = 'en';
 
   AppComponentState(this.cmedApp) {
-    countryCode = cmedApp?.getStorage?.read(PrefKey.KEY_IS_ENGLISH_LANGUAGE_SELECTED) ? 'US' : 'BD';
-    languageCode = cmedApp?.getStorage?.read(PrefKey.KEY_IS_ENGLISH_LANGUAGE_SELECTED) ? 'en' : 'bn';
+    countryCode = cmedApp?.getStorage?.read(PrefKey.keyIsEnglishLanguageSelected) ? 'US' : 'BD';
+    languageCode = cmedApp?.getStorage?.read(PrefKey.keyIsEnglishLanguageSelected) ? 'en' : 'bn';
   }
 
   @override
@@ -52,7 +52,7 @@ class AppComponentState extends State<AppComponent> {
       initialRoute: '/',
       initialBinding: LoginBinding(),
       getPages: AppRoutes().getPages(),
-      theme: cmedApp?.getStorage?.read(PrefKey.KEY_IS_DARK_THEME) ? ThemeData.dark(): Environment.environment?.theme ,
+      theme: cmedApp?.getStorage?.read(PrefKey.keyIsDarkTheme) ? ThemeData.dark(): Environment.environment?.theme ,
       darkTheme: ThemeData.dark()
           .copyWith(primaryColor: Environment.environment?.primaryAccent),
     );

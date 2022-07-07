@@ -21,12 +21,12 @@ class CMEDApp extends Application {
   Future<void> _initGetStorage() async {
     await GetStorage.init();
     getStorage = GetStorage();
-   if(getStorage?.read(PrefKey.KEY_IS_ENGLISH_LANGUAGE_SELECTED) == null){
-     getStorage?.write(PrefKey.KEY_IS_ENGLISH_LANGUAGE_SELECTED, true);
+   if(getStorage?.read(PrefKey.keyIsEnglishLanguageSelected) == null){
+     getStorage?.write(PrefKey.keyIsEnglishLanguageSelected, true);
    }
 
-    if(getStorage?.read(PrefKey.KEY_IS_DARK_THEME) == null){
-      getStorage?.write(PrefKey.KEY_IS_DARK_THEME, false);
+    if(getStorage?.read(PrefKey.keyIsDarkTheme) == null){
+      getStorage?.write(PrefKey.keyIsDarkTheme, false);
     }
 
   }
