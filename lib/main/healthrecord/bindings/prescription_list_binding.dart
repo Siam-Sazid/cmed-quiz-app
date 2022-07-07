@@ -16,5 +16,4 @@ class PrescriptionListBinding extends BaseBinding {
     Get.lazyPut<PrescriptionListController>(() => PrescriptionListController(repository: Get.find()),fenix: true);
   }
 
-
 }
