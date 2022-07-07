@@ -104,9 +104,17 @@ class LoginPage extends GetView<LoginController> {
               ),
               ItemHealthRecordHome(
                 "My Prescription",
-                "",
+                "assets/images/healthrecord/ic_prescription_rx.svg",
                 onClickAction: () => {
                   debugPrint("ItemHealthRecordHome click"),
+                },
+              ),
+
+              ItemHealthRecordHome(
+                "My Lab Report",
+                "assets/images/healthrecord/ic_lab_report.svg",
+                onClickAction: () => {
+                  debugPrint("Item Lab Report click"),
                 },
               ),
               const Spacer(),
