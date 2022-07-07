@@ -10,6 +10,7 @@ import '../../../../../widget/cmed_radio_button.dart';
 import '../../../../../widget/cmed_text_field.dart';
 import '../../../../../widget/cmed_white_elevated_button.dart';
 import '../../../../../widget/cmed_white_elevated_icon_button.dart';
+import '../../../../healthrecord/presentation/view/item_health_record_home.dart';
 import '../../../../home/presentation/view/item_home_header_card.dart';
 import '../../../../home/presentation/view/item_service_card.dart';
 
@@ -101,21 +102,12 @@ class LoginPage extends GetView<LoginController> {
               const SizedBox(
                 height: 8,
               ),
-              ItemServiceCard(
-                'Health',
-                "assets/images/home/home_health_records.svg",
-                subTitle: "Records",
-                onClickAction: () => {},
-              ),
-              CMEDRadioButton(
-                (selectedItem) {
-                  if (kDebugMode) {
-                    print(
-                        "selectedItem in page:  ${selectedItem.label} value: ${selectedItem.value}");
-                  }
+              ItemHealthRecordHome(
+                "My Prescription",
+                "",
+                onClickAction: () => {
+                  debugPrint("ItemHealthRecordHome click"),
                 },
-                [RadioItem("Yes", value: 0), RadioItem("No", value: 1)],
-                isHorizontal: true,
               ),
               const Spacer(),
             ],
