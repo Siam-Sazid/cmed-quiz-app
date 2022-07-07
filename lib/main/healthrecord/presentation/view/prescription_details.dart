@@ -11,5 +11,4 @@ class PrescriptionDetails extends GetView<PrescriptionDetailsController>{
     throw UnimplementedError();
   }
 
-
 }
