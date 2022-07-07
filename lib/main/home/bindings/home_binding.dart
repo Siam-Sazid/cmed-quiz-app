@@ -1,0 +1,21 @@
+
+
+import 'package:cmed_user_app_flutter/main/home/data/home_data_provider.dart';
+import 'package:cmed_user_app_flutter/main/home/data/home_repository.dart';
+import 'package:cmed_user_app_flutter/main/home/presentation/controller/home_controller.dart';
+import 'package:get/get.dart';
+import 'package:get/get_core/src/get_main.dart';
+
+import '../../../base/base_binding.dart';
+import '../../../base/base_repositroy.dart';
+import '../../../data/data_provider.dart';
+
+class HomeBinding extends BaseBinding{
+  @override
+  void dependencies() {
+    Get.lazyPut<IDataProvider>(() => HomeDataProvider());
+    Get.lazyPut<IBaseRepository>(() => HomeRepository(Get.find()));
+    Get.lazyPut<HomeController>(() => HomeController(repository: Get.find()),fenix: true);
+  }
+
+}
