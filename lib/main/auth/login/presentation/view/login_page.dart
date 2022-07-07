@@ -1,4 +1,6 @@
 import 'package:cmed_user_app_flutter/main/auth/login/presentation/controller/login_controller.dart';
+import 'package:cmed_user_app_flutter/main/healthrecord/domain/dto/prescription_dto.dart';
+import 'package:cmed_user_app_flutter/main/healthrecord/presentation/view/item_prescription.dart';
 import 'package:cmed_user_app_flutter/utils/color_util.dart';
 import 'package:cmed_user_app_flutter/widget/cmed_primary_elevated_button.dart';
 import 'package:flutter/foundation.dart';
@@ -104,9 +106,22 @@ class LoginPage extends GetView<LoginController> {
               ),
               ItemHealthRecordHome(
                 "My Prescription",
-                "",
+                "assets/images/healthrecord/ic_prescription_rx.svg",
                 onClickAction: () => {
                   debugPrint("ItemHealthRecordHome click"),
+                },
+              ),
+              ItemHealthRecordHome(
+                "My Lab Report",
+                "assets/images/healthrecord/ic_lab_report.svg",
+                onClickAction: () => {
+                  debugPrint("Item Lab Report click"),
+                },
+              ),
+              ItemPrescription(
+                PrescriptionDTO(patientName: 'Alamgir Hossain Raj ',prescribeDate: DateTime. now(). millisecondsSinceEpoch),
+                onClickAction: () => {
+                  debugPrint("ItemPrescription click"),
                 },
               ),
               const Spacer(),
