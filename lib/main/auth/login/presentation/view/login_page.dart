@@ -10,6 +10,7 @@ import '../../../../../widget/cmed_radio_button.dart';
 import '../../../../../widget/cmed_text_field.dart';
 import '../../../../../widget/cmed_white_elevated_button.dart';
 import '../../../../../widget/cmed_white_elevated_icon_button.dart';
+import '../../../../home/presentation/view/item_home_header_card.dart';
 import '../../../../home/presentation/view/item_service_card.dart';
 
 class LoginPage extends GetView<LoginController> {
@@ -37,40 +38,6 @@ class LoginPage extends GetView<LoginController> {
                       child: const CircularProgressIndicator()),
                 ),
               ),
-              Padding(
-                padding: const EdgeInsets.all(10),
-                child: CMEDTextField(
-                  'User ID',
-                  prefixIcon: const Icon(
-                    Icons.person,
-                    color: CMEDColor.textFieldIconColor,
-                  ),
-                ),
-              ),
-              Padding(
-                padding: const EdgeInsets.all(10),
-                child: CMEDPasswordField(
-                  'Password',
-                  suffixIcon: const Icon(
-                    Icons.visibility_off,
-                    color: CMEDColor.textFieldIconColor,
-                  ),
-                  prefixIcon: const Icon(
-                    Icons.lock,
-                    color: CMEDColor.textFieldIconColor,
-                  ),
-                ),
-              ),
-              CMEDWhiteElevatedButton(
-                'Login',
-                () => {
-                  controller.login("userName", "password"),
-                },
-                width: 320,
-              ),
-              const SizedBox(
-                height: 8,
-              ),
               CMEDPrimaryElevatedButton(
                 'Login',
                 () => {
@@ -81,11 +48,47 @@ class LoginPage extends GetView<LoginController> {
               const SizedBox(
                 height: 8,
               ),
-              CMEDWhiteIconElevatedButton(
-                'Back',
-                () => {},
-                Icons.arrow_back,
-                width: 120,
+              SingleChildScrollView(
+                scrollDirection: Axis.horizontal,
+                padding: const EdgeInsets.fromLTRB(4.0, 0.0, 4.0, 0.0),
+                child: Row(
+                  mainAxisAlignment: MainAxisAlignment.center,
+                  children: [
+                    ItemHomeHeaderCard(
+                      'Age',
+                      "assets/images/home/ic_gender.svg",
+                      "assets/images/home/ic_gender.svg",
+                      subTitle: '28 Y',
+                    ),
+                    const SizedBox(
+                      width: 4,
+                    ),
+                    ItemHomeHeaderCard(
+                      'Blood group',
+                      "assets/images/home/ic_blood_group.svg",
+                      "assets/images/home/ic_blood_group.svg",
+                      subTitle: 'A+',
+                    ),
+                    const SizedBox(
+                      width: 4,
+                    ),
+                    ItemHomeHeaderCard(
+                      'Diabetes',
+                      "assets/images/home/ic_diabetes.svg",
+                      "assets/images/home/ic_diabetes.svg",
+                      subTitle: 'Yes',
+                    ),
+                    const SizedBox(
+                      width: 4,
+                    ),
+                    ItemHomeHeaderCard(
+                      'Hypertesion',
+                      "assets/images/home/ic_hypertensive.svg",
+                      "assets/images/home/ic_hypertensive.svg",
+                      subTitle: 'Yes',
+                    ),
+                  ],
+                ),
               ),
               const SizedBox(
                 height: 8,
@@ -102,8 +105,7 @@ class LoginPage extends GetView<LoginController> {
                 'Health',
                 "assets/images/home/home_health_records.svg",
                 subTitle: "Records",
-                onClickAction: ()=> {
-                },
+                onClickAction: () => {},
               ),
               CMEDRadioButton(
                 (selectedItem) {
