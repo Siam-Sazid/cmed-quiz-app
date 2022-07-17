@@ -12,6 +12,7 @@ import '../../../../../widget/cmed_radio_button.dart';
 import '../../../../../widget/cmed_text_field.dart';
 import '../../../../../widget/cmed_white_elevated_button.dart';
 import '../../../../../widget/cmed_white_elevated_icon_button.dart';
+import '../../../../healthrecord/presentation/view/health_record_home_page.dart';
 import '../../../../healthrecord/presentation/view/item_health_record_home.dart';
 import '../../../../home/presentation/view/item_home_header_card.dart';
 import '../../../../home/presentation/view/item_service_card.dart';
@@ -45,6 +46,16 @@ class LoginPage extends GetView<LoginController> {
                 'Login',
                 () => {
                   controller.login("userName", "password"),
+                },
+                width: 320,
+              ),
+              const SizedBox(
+                height: 8,
+              ),
+              CMEDPrimaryElevatedButton(
+                'Health Record',
+                () => {
+                  Get.toNamed(HealthRecordHomePage.PATH)
                 },
                 width: 320,
               ),
