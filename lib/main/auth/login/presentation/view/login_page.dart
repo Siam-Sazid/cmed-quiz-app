@@ -1,6 +1,7 @@
 import 'package:cmed_user_app_flutter/main/auth/login/presentation/controller/login_controller.dart';
 import 'package:cmed_user_app_flutter/main/healthrecord/domain/dto/prescription_dto.dart';
 import 'package:cmed_user_app_flutter/main/healthrecord/presentation/view/item_prescription.dart';
+import 'package:cmed_user_app_flutter/main/healthscreening/presentation/view/screening_report_home_page.dart';
 import 'package:cmed_user_app_flutter/utils/color_util.dart';
 import 'package:cmed_user_app_flutter/widget/cmed_primary_elevated_button.dart';
 import 'package:flutter/foundation.dart';
@@ -44,7 +45,8 @@ class LoginPage extends GetView<LoginController> {
               CMEDPrimaryElevatedButton(
                 'Login',
                 () => {
-                  controller.login("userName", "password"),
+                  // controller.login("userName", "password"),
+                  Get.toNamed(ScreeningReportHomePage.PATH)
                 },
                 width: 320,
               ),
