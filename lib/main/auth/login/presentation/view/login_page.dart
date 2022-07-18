@@ -47,7 +47,7 @@ class LoginPage extends GetView<LoginController> {
                 CMEDPrimaryElevatedButton(
                   'Login',
                   () => {
-                    controller.login("userName", "password"),
+                    Get.toNamed(ScreeningReportHomePage.PATH)
                   },
                   width: 320,
                 ),

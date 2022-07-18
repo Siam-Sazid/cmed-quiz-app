@@ -7,20 +7,30 @@ import 'package:get/get_core/src/get_main.dart';
 import 'package:get/get_state_manager/src/simple/get_view.dart';
 
 import '../../../../utils/color_util.dart';
+import '../../../../widget/cmed_header_with_back.dart';
+import '../../../auth/login/domain/dto/user_dto.dart';
 import '../../../healthrecord/presentation/view/item_health_record_home.dart';
 import 'measurement_selected_options_page.dart';
 
 class ScreeningReportHomePage extends GetView<ScreeningReportHomeController> {
-  static String PATH = '/screening_report_list_page';
+  static String PATH = '/screening_report_home_page';
 
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      body: Container(
-        color: CMEDColor.backgroundColor,
-        margin: const EdgeInsets.all(10.0),
+      body: SafeArea(
         child: ListView(
           children: [
+            CMEDHeaderWithBack(
+              "Health Screening",
+              UserDTO(),
+              onClickAction: () => {
+                debugPrint("Family member  from  Health Screening"),
+              },
+            ),
+            const SizedBox(
+              height: 12,
+            ),
             ItemScreeringRecordHome(
               "Store health record",
               "assets/images/measurement/storeHealthRecords.svg",

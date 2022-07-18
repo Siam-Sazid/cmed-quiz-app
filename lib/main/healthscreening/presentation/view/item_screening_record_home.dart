@@ -23,7 +23,6 @@ class _ItemScreeringRecordHomeState extends State<ItemScreeringRecordHome> {
     return Container(
       margin: const EdgeInsets.symmetric(vertical: 0,horizontal: 8),
       child: Card(
-        color: CMEDColor.cardBgColor,
         shadowColor: CMEDColor.primaryColor,
         elevation: 2,
         child: InkWell(

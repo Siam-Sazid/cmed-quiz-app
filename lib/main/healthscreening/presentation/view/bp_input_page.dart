@@ -6,8 +6,10 @@ import 'package:get/get_state_manager/src/simple/get_view.dart';
 
 import '../../../../utils/color_util.dart';
 import '../../../../utils/text_utils.dart';
+import '../../../../widget/cmed_header_with_back.dart';
 import '../../../../widget/cmed_text_field.dart';
 import '../../../../widget/cmed_white_elevated_button.dart';
+import '../../../auth/login/domain/dto/user_dto.dart';
 
 class BpInputPage extends GetView<BpInputController> {
   static String PATH = '/bp_input_page';
@@ -18,10 +20,19 @@ class BpInputPage extends GetView<BpInputController> {
       body: SafeArea(
         child: Column(
           children: [
+            CMEDHeaderWithBack(
+              "Blood Pressure",
+              UserDTO(),
+              onClickAction: () => {
+                debugPrint("Family member  from  Blood Pressure"),
+              },
+            ),
+            const SizedBox(
+              height: 12,
+            ),
             Padding(
               padding: const EdgeInsets.all(12.0),
               child: Card(
-                color: CMEDColor.cardBgColor,
                 shadowColor: CMEDColor.primaryColor,
                 elevation: 2,
                 child: Padding(
