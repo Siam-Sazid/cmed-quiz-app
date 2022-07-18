@@ -7,7 +7,7 @@ import 'package:get/get_core/src/get_main.dart';
 import 'package:get/get_state_manager/src/simple/get_view.dart';
 
 import '../../../../utils/color_util.dart';
-import '../../../auth/login/presentation/view/login_page.dart';
+import 'bp_input_page.dart';
 
 class MeasurementSelectedOptionsPage extends GetView<MeasurementSelectedOptionsController> {
   static String PATH = '/measurement_selected_options_page';
@@ -32,7 +32,7 @@ class MeasurementSelectedOptionsPage extends GetView<MeasurementSelectedOptionsC
                 "assets/images/measurement/bp.svg",
                   onClickAction: () => {
                     // debugPrint("ItemHealthRecordHome click"),
-                    Get.toNamed(LoginPage.PATH),
+                    Get.toNamed(BpInputPage.PATH),
                   },
                 ),
                   const SizedBox(
