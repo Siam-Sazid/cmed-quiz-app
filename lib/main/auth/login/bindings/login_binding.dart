@@ -12,6 +12,6 @@ class LoginBinding extends BaseBinding {
   void dependencies() {
     Get.lazyPut<IDataProvider>(() => LoginDataProvider());
     Get.lazyPut<IBaseRepository>(() => LoginRepository(Get.find()));
-    Get.lazyPut<LoginController>(() => LoginController(repository: Get.find()),fenix: true);
+    Get.lazyPut<LoginController>(() => LoginController(repository: Get.find()));
   }
 }

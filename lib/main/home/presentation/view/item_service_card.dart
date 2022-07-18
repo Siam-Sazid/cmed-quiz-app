@@ -22,8 +22,6 @@ class _ItemServiceCardState extends State<ItemServiceCard> {
       width: 115,
       height: 130,
       child: Card(
-        color: CMEDColor.cardBgColor,
-        elevation: 2,
         shape: RoundedRectangleBorder(
           borderRadius: BorderRadius.circular(10.0),
         ),
