@@ -16,7 +16,7 @@ class CMEDHeaderWithBack extends StatelessWidget {
     return Card(
       margin: const EdgeInsets.symmetric(horizontal: 0),
       color: CMEDColor.cardBgColor,
-      elevation: 3,
+      elevation: 2,
       shadowColor: CMEDColor.primaryColor,
       shape: RoundedRectangleBorder(
         borderRadius: BorderRadius.circular(0.0),
