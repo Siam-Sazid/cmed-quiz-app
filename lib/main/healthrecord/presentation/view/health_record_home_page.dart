@@ -1,4 +1,6 @@
+import 'package:cmed_user_app_flutter/main/auth/login/domain/dto/user_dto.dart';
 import 'package:cmed_user_app_flutter/main/healthrecord/presentation/view/prescription_list.dart';
+import 'package:cmed_user_app_flutter/widget/cmed_header_with_back.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import '../controller/health_record_home_controller.dart';
@@ -13,6 +15,8 @@ class HealthRecordHomePage extends GetView<HealthRecordController> {
       body: SafeArea(
         child: ListView(
           children: [
+            CMEDHeaderWithBack("Health Records", UserDTO()),
+            const SizedBox(height: 12,),
             ItemHealthRecordHome(
               "My Prescription",
               "assets/images/healthrecord/ic_prescription_rx.svg",
