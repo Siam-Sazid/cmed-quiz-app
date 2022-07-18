@@ -12,9 +12,9 @@ class PrescriptionList extends GetView<PrescriptionListController> {
 
   @override
   Widget build(BuildContext context) {
-    return SafeArea(
-      child: Scaffold(
-        body: Column(
+    return Scaffold(
+      body: SafeArea(
+        child: Column(
           children: [
             CMEDHeaderWithBack(
               "Prescription",
