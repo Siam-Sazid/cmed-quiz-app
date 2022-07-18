@@ -1,9 +1,10 @@
+import 'package:cmed_user_app_flutter/main/healthrecord/presentation/view/prescription_details.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter/src/widgets/framework.dart';
-import 'package:get/get_state_manager/src/simple/get_view.dart';
+import 'package:get/get.dart';
 
 import '../../../../utils/color_util.dart';
 import '../controller/prescription_list_controller.dart';
+import 'item_prescription.dart';
 
 class PrescriptionList extends GetView<PrescriptionListController> {
 
@@ -12,13 +13,14 @@ class PrescriptionList extends GetView<PrescriptionListController> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      body: Container(
-        color: CMEDColor.backgroundColor,
-        margin: const EdgeInsets.all(10.0),
-        child: Row(
-          children: [
-
-          ],
+      body: SafeArea(
+        child: Obx(
+          () => ListView.builder(
+            itemCount: controller.prescriptionList.length,
+            itemBuilder: (BuildContext context, int index) {
+              return ItemPrescription(controller.prescriptionList[index], onClickAction: () => {Get.toNamed(PrescriptionDetails.PATH, arguments: [{"prescriptionId": controller.prescriptionList[index].id}])},);
+            },
+          ),
         ),
       ),
     );

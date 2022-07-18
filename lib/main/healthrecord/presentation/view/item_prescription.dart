@@ -56,7 +56,7 @@ class ItemPrescription extends StatelessWidget {
   Widget _getLeadingWidget() {
     return SizedBox(
       height: double.infinity,
-      child: SvgPicture.asset(width: 48, "assets/images/home/home_payment.svg"),
+      child: SvgPicture.asset(width: 48, "assets/images/healthrecord/ic_prescription_rx.svg"),
     );
   }
 }

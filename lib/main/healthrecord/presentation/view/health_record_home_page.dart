@@ -1,8 +1,6 @@
 import 'package:cmed_user_app_flutter/main/healthrecord/presentation/view/prescription_list.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-
-import '../../../../utils/color_util.dart';
 import '../controller/health_record_home_controller.dart';
 import 'item_health_record_home.dart';
 
@@ -12,9 +10,7 @@ class HealthRecordHomePage extends GetView<HealthRecordController> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      body: Container(
-        color: CMEDColor.backgroundColor,
-        margin: const EdgeInsets.all(10.0),
+      body: SafeArea(
         child: ListView(
           children: [
             ItemHealthRecordHome(
@@ -22,7 +18,9 @@ class HealthRecordHomePage extends GetView<HealthRecordController> {
               "assets/images/healthrecord/ic_prescription_rx.svg",
               onClickAction: () => {
                 debugPrint("ItemMyPrescription click"),
-                Get.toNamed(PrescriptionList.PATH)
+                Get.toNamed(
+                  PrescriptionList.PATH,
+                )
               },
             ),
             ItemHealthRecordHome(

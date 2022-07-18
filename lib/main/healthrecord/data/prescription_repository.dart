@@ -1,3 +1,5 @@
+import 'package:cmed_user_app_flutter/main/healthrecord/domain/dto/prescription_dto.dart';
+
 import '../../../base/base_repositroy.dart';
 import '../../../data/data_provider.dart';
 import '../../auth/login/domain/dto/user_dto.dart';
@@ -9,15 +11,16 @@ class PrescriptionRepository implements IBaseRepository {
   PrescriptionRepository(this.provider);
 
   @override
-  Future<List<UserDTO>?> receiveData(String param) async {
+  Future<List<PrescriptionDTO>?> receiveData(String param) async {
     final response = await provider.receiveData(param);
     if (response == null) return null;
     print("response:$response");
-    if (response.status.hasError) {
-      return null;
-    } else {
-      return response.body;
-    }
+    return response;
+    // if (response.status.hasError) {
+    //   return null;
+    // } else {
+    //   return response.body;
+    // }
   }
 
   @override
