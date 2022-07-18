@@ -1,0 +1,21 @@
+import 'package:cmed_user_app_flutter/utils/color_util.dart';
+import 'package:flutter/cupertino.dart';
+
+class CMEDTextUtils {
+  static var header1TextStyle = const TextStyle(
+      color: CMEDColor.textFieldTextColor,
+      fontSize: 16,
+      fontWeight: FontWeight.w700);
+  static var inputTextLabelStyle = const TextStyle(
+      color: CMEDColor.textFieldTextColor,
+      fontSize: 14,
+      fontWeight: FontWeight.w700);
+  static var labelTextStyle = const TextStyle(
+      color: CMEDColor.textFieldTextColor,
+      fontSize: 12,
+      fontWeight: FontWeight.w400);
+  static var hintTextStyle = const TextStyle(
+      color: CMEDColor.textFieldHintColor,
+      fontSize: 12,
+      fontWeight: FontWeight.w400);
+}
