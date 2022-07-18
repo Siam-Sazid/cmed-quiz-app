@@ -15,8 +15,16 @@ class HealthRecordHomePage extends GetView<HealthRecordController> {
       body: SafeArea(
         child: ListView(
           children: [
-            CMEDHeaderWithBack("Health Records", UserDTO()),
-            const SizedBox(height: 12,),
+            CMEDHeaderWithBack(
+              "Health Records",
+              UserDTO(),
+              onClickAction: () => {
+                debugPrint("Family member  from  Health Records"),
+              },
+            ),
+            const SizedBox(
+              height: 12,
+            ),
             ItemHealthRecordHome(
               "My Prescription",
               "assets/images/healthrecord/ic_prescription_rx.svg",

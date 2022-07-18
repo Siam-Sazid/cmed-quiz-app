@@ -2,6 +2,8 @@ import 'package:cmed_user_app_flutter/main/healthrecord/presentation/view/prescr
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
+import '../../../../widget/cmed_header_with_back.dart';
+import '../../../auth/login/domain/dto/user_dto.dart';
 import '../controller/prescription_list_controller.dart';
 import 'item_prescription.dart';
 
@@ -10,22 +12,41 @@ class PrescriptionList extends GetView<PrescriptionListController> {
 
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
-      body: SafeArea(
-        child: Obx(
-          () => ListView.builder(
-            itemCount: controller.prescriptionList.length,
-            itemBuilder: (BuildContext context, int index) {
-              return ItemPrescription(
-                controller.prescriptionList[index],
-                onClickAction: () => {
-                  Get.toNamed(PrescriptionDetails.PATH, arguments: [
-                    {"prescriptionId": controller.prescriptionList[index].id}
-                  ])
-                },
-              );
-            },
-          ),
+    return SafeArea(
+      child: Scaffold(
+        body: Column(
+          children: [
+            CMEDHeaderWithBack(
+              "Prescription",
+              UserDTO(),
+              onClickAction: () => {
+                debugPrint("Family member  from  Prescription"),
+              },
+            ),
+            const SizedBox(
+              height: 8,
+            ),
+            Obx(
+              () => Expanded(
+                child: ListView.builder(
+                  itemCount: controller.prescriptionList.length,
+                  itemBuilder: (BuildContext context, int index) {
+                    return ItemPrescription(
+                      controller.prescriptionList[index],
+                      onClickAction: () => {
+                        Get.toNamed(PrescriptionDetails.PATH, arguments: [
+                          {
+                            "prescriptionId":
+                                controller.prescriptionList[index].id
+                          }
+                        ])
+                      },
+                    );
+                  },
+                ),
+              ),
+            ),
+          ],
         ),
       ),
     );

@@ -7,15 +7,14 @@ import '../utils/color_util.dart';
 class CMEDHeaderWithBack extends StatelessWidget {
   final String? title;
   final UserDTO? loggedUserDTO;
-  final Function? callback;
+  Function? onClickAction;
 
-  CMEDHeaderWithBack(this.title,this.loggedUserDTO, { this.callback});
+  CMEDHeaderWithBack(this.title,this.loggedUserDTO, { this.onClickAction});
 
   @override
   Widget build(BuildContext context) {
     return Card(
       margin: const EdgeInsets.symmetric(horizontal: 0),
-      color: CMEDColor.cardBgColor,
       elevation: 2,
       shadowColor: CMEDColor.primaryColor,
       shape: RoundedRectangleBorder(
@@ -44,31 +43,39 @@ class CMEDHeaderWithBack extends StatelessWidget {
               ),
             ],
           ),
-          Row(
-            children: <Widget>[
-              const SizedBox(
-                width: 48.0,
-              ),
-              Text(
-                loggedUserDTO?.fullName ?? 'Eram Noor',
-                style: const TextStyle(
-                  fontSize: 14.0,
-                  color: CMEDColor.blackColor,
-                  fontWeight: FontWeight.bold,
+          InkWell(
+            splashColor: CMEDColor.accentBackgroundColor,
+            onTap: (){
+              if(onClickAction!=null) {
+                onClickAction!();
+              }
+            },
+            child: Row(
+              children: <Widget>[
+                const SizedBox(
+                  width: 48.0,
                 ),
-              ),
-              const SizedBox(width: 4,),
-              Text(
-                loggedUserDTO?.contactNumber ?? '01911-445566',
-                style: const TextStyle(
-                  fontSize: 14.0,
-                  color: CMEDColor.blackColor,
-                  fontWeight: FontWeight.normal,
+                Text(
+                  loggedUserDTO?.fullName ?? 'Eram Noor',
+                  style: const TextStyle(
+                    fontSize: 14.0,
+                    color: CMEDColor.blackColor,
+                    fontWeight: FontWeight.bold,
+                  ),
                 ),
-              ),
-              const SizedBox(width: 4,),
-              const Icon(Icons.arrow_drop_down_outlined,color: CMEDColor.primaryColor,)
-            ],
+                const SizedBox(width: 4,),
+                Text(
+                  loggedUserDTO?.contactNumber ?? '01911-445566',
+                  style: const TextStyle(
+                    fontSize: 14.0,
+                    color: CMEDColor.blackColor,
+                    fontWeight: FontWeight.normal,
+                  ),
+                ),
+                const SizedBox(width: 4,),
+                const Icon(Icons.arrow_drop_down_outlined,color: CMEDColor.primaryColor,)
+              ],
+            ),
           ),
           const SizedBox(height: 4,),
 

@@ -26,7 +26,6 @@ class LoginPage extends GetView<LoginController> {
   Widget build(BuildContext context) {
     return Scaffold(
       body: Container(
-        color: CMEDColor.backgroundColor,
         margin: const EdgeInsets.all(10.0),
         child: Form(
           child: Column(
