@@ -1,6 +1,8 @@
 class UserDTO {
   Status? status;
   String? sId;
+  String? fullName;
+  String? contactNumber;
   String? user;
   String? text;
   int? iV;

@@ -13,6 +13,7 @@ import '../../../../../widget/cmed_radio_button.dart';
 import '../../../../../widget/cmed_text_field.dart';
 import '../../../../../widget/cmed_white_elevated_button.dart';
 import '../../../../../widget/cmed_white_elevated_icon_button.dart';
+import '../../../../healthrecord/presentation/view/health_record_home_page.dart';
 import '../../../../healthrecord/presentation/view/item_health_record_home.dart';
 import '../../../../healthscreening/presentation/view/measurement_selected_options_page.dart';
 import '../../../../home/presentation/view/item_home_header_card.dart';
@@ -27,7 +28,6 @@ class LoginPage extends GetView<LoginController> {
   Widget build(BuildContext context) {
     return Scaffold(
       body: Container(
-        color: CMEDColor.backgroundColor,
         margin: const EdgeInsets.all(10.0),
         child: Form(
           child: Column(
@@ -48,6 +48,16 @@ class LoginPage extends GetView<LoginController> {
                 () => {
                   // controller.login("userName", "password"),
                   Get.toNamed(ScreeningReportHomePage.PATH)
+                },
+                width: 320,
+              ),
+              const SizedBox(
+                height: 8,
+              ),
+              CMEDPrimaryElevatedButton(
+                'Health Record',
+                () => {
+                  Get.toNamed(HealthRecordHomePage.PATH)
                 },
                 width: 320,
               ),
