@@ -38,7 +38,7 @@ class _ItemScreeringRecordHomeState extends State<ItemScreeringRecordHome> {
               mainAxisAlignment: MainAxisAlignment.start,
               children:  [
                 SvgPicture.asset(
-                    width: 48,
+                    width: 56,
                     widget.asset ?? "assets/images/home/home_payment.svg"),
                 Column(
                   mainAxisAlignment: MainAxisAlignment.start,
