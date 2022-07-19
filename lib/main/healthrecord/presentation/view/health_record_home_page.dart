@@ -13,7 +13,7 @@ class HealthRecordHomePage extends GetView<HealthRecordController> {
   Widget build(BuildContext context) {
     return Scaffold(
       body: SafeArea(
-        child: ListView(
+        child: Column(
           children: [
             CMEDHeaderWithBack(
               "Health Records",
@@ -25,36 +25,43 @@ class HealthRecordHomePage extends GetView<HealthRecordController> {
             const SizedBox(
               height: 12,
             ),
-            ItemHealthRecordHome(
-              "My Prescription",
-              "assets/images/healthrecord/ic_prescription_rx.svg",
-              onClickAction: () => {
-                debugPrint("ItemMyPrescription click"),
-                Get.toNamed(
-                  PrescriptionList.PATH,
-                )
-              },
-            ),
-            ItemHealthRecordHome(
-              "My Lab Report",
-              "assets/images/healthrecord/ic_lab_report.svg",
-              onClickAction: () => {
-                debugPrint("ItemMyLabReport click"),
-              },
-            ),
-            ItemHealthRecordHome(
-              "Screening Report",
-              "assets/images/healthrecord/ic_screening_report.svg",
-              onClickAction: () => {
-                debugPrint("ItemScreeningReport click"),
-              },
-            ),
-            ItemHealthRecordHome(
-              "My Health",
-              "assets/images/healthrecord/ic_my_health.svg",
-              onClickAction: () => {
-                debugPrint("ItemMyHealth click"),
-              },
+            Expanded(
+              child: ListView(
+                children: [
+
+                  ItemHealthRecordHome(
+                    "My Prescription",
+                    "assets/images/healthrecord/ic_prescription_rx.svg",
+                    onClickAction: () => {
+                      debugPrint("ItemMyPrescription click"),
+                      Get.toNamed(
+                        PrescriptionList.PATH,
+                      )
+                    },
+                  ),
+                  ItemHealthRecordHome(
+                    "My Lab Report",
+                    "assets/images/healthrecord/ic_lab_report.svg",
+                    onClickAction: () => {
+                      debugPrint("ItemMyLabReport click"),
+                    },
+                  ),
+                  ItemHealthRecordHome(
+                    "Screening Report",
+                    "assets/images/healthrecord/ic_screening_report.svg",
+                    onClickAction: () => {
+                      debugPrint("ItemScreeningReport click"),
+                    },
+                  ),
+                  ItemHealthRecordHome(
+                    "My Health",
+                    "assets/images/healthrecord/ic_my_health.svg",
+                    onClickAction: () => {
+                      debugPrint("ItemMyHealth click"),
+                    },
+                  ),
+                ],
+              ),
             ),
           ],
         ),
