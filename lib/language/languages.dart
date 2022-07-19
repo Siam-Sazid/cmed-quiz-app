@@ -22,7 +22,15 @@ class Languages extends Translations {
           'input_hint_systolic_bp': 'mmHg',
           'input_hint_bpm': 'bpm (optional)',
           'input_label_temp': 'Input Temperature in °C',
-          'input_hint_temp': '99°C'
+          'input_hint_temp': '99°C',
+          'label_select_date': 'Select Date',
+          'label_sort': 'Sort',
+          'label_filter': 'Filter',
+          'label_view_data_from': 'View Data From',
+          'label_to': 'To',
+          'label_download': 'Download',
+          'label_upload': 'Upload',
+          'label_share': 'Share',
         },
         'bn_BD': {
           'greeting': 'হ্যালো',
@@ -43,7 +51,15 @@ class Languages extends Translations {
           'input_hint_bpm': 'bpm (optional)',
           'title_measurement_in_°F': 'Measurement in °F',
           'input_label_temp': 'Input Temperature in °C',
-          'input_hint_temp': '99°C'
+          'input_hint_temp': '99°C',
+          'label_select_date': 'Select Date',
+          'label_sort': 'Sort',
+          'label_filter': 'Filter',
+          'label_view_data_from': 'View Data From',
+          'label_to': 'To',
+          'label_download': 'Download',
+          'label_upload': 'Upload',
+          'label_share': 'Share',
         },
       };
 }
