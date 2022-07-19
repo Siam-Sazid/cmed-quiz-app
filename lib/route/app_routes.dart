@@ -1,14 +1,18 @@
 import 'package:cmed_user_app_flutter/main/healthrecord/bindings/prescription_details_binding.dart';
 import 'package:cmed_user_app_flutter/main/healthrecord/bindings/prescription_list_binding.dart';
 import 'package:cmed_user_app_flutter/main/healthrecord/presentation/view/health_record_home_page.dart';
+import 'package:cmed_user_app_flutter/main/healthscreening/presentation/view/oxygen_saturation_input_page.dart';
 import 'package:get/get.dart';
 import 'package:get_storage/get_storage.dart';
 import '../main/auth/login/presentation/view/login_page.dart';
 import '../main/healthrecord/presentation/view/prescription_details.dart';
 import '../main/healthrecord/presentation/view/prescription_list.dart';
+import '../main/healthscreening/presentation/view/blood_glucose_input_page.dart';
+import '../main/healthscreening/presentation/view/blood_glucose_select_time_period_page.dart';
 import '../main/healthscreening/presentation/view/bp_input_page.dart';
 import '../main/healthscreening/presentation/view/measurement_selected_options_page.dart';
 import '../main/healthscreening/presentation/view/screening_report_home_page.dart';
+import '../main/healthscreening/presentation/view/temp_input_page.dart';
 import '../main/sidemenu/menu_dashboard_page.dart';
 import '../prefkey/pref_key.dart';
 
@@ -21,6 +25,10 @@ class AppRoutes{
     list.add( GetPage(name: ScreeningReportHomePage.PATH, page: () =>  ScreeningReportHomePage()));
     list.add( GetPage(name: MeasurementSelectedOptionsPage.PATH, page: () =>  MeasurementSelectedOptionsPage()));
     list.add( GetPage(name: BpInputPage.PATH, page: () =>  BpInputPage()));
+    list.add( GetPage(name: BloodGlucoseSelectTimePeriodPage.PATH, page: () =>  BloodGlucoseSelectTimePeriodPage()));
+    list.add( GetPage(name: BloodGlucoseInputPage.PATH, page: () =>  BloodGlucoseInputPage()));
+    list.add( GetPage(name: OxygenSaturationInputPage.PATH, page: () =>  OxygenSaturationInputPage()));
+    list.add( GetPage(name: TempInputPage.PATH, page: () =>  TempInputPage()));
 
     list.add( GetPage(name: HealthRecordHomePage.PATH, page: () => HealthRecordHomePage()));
     list.add( GetPage(name: PrescriptionList.PATH, binding: PrescriptionListBinding(), page: () => PrescriptionList()));

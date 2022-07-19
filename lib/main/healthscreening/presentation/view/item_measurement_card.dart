@@ -19,12 +19,12 @@ class _ItemMeasurementCard extends State<ItemMeasurementCard> {
   @override
   Widget build(BuildContext context) {
     return SizedBox(
-      width: 120,
-      height: 130,
+      width: 130,
+      height: 140,
       child: Card(
         elevation: 2,
         shape: RoundedRectangleBorder(
-          borderRadius: BorderRadius.circular(10.0),
+          borderRadius: BorderRadius.circular(4.0),
         ),
         shadowColor: CMEDColor.primaryColor,
         child: InkWell(
