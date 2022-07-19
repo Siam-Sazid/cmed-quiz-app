@@ -7,4 +7,7 @@ class AllUrl {
   static String getPrescriptionListUrl() {
     return "prescription";
   }
+  static String getPrescriptionFileUrl(prescriptionId) {
+    return "prescription_file";
+  }
 }

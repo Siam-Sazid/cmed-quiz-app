@@ -1,9 +1,9 @@
+import 'package:cmed_user_app_flutter/widget/cmed_white_elevated_icon_button.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:get/get_state_manager/src/simple/get_view.dart';
 
 import '../../../../utils/color_util.dart';
-import '../../../../widget/cmed_primary_elevated_button.dart';
 import '../controller/prescription_details_controller.dart';
 
 class PrescriptionDetails extends GetView<PrescriptionDetailsController> {
@@ -18,40 +18,19 @@ class PrescriptionDetails extends GetView<PrescriptionDetailsController> {
           margin: const EdgeInsets.all(10.0),
           child: Column(
             children: [
-              Container(
-                child: Center(
-                  child: Obx(
-                    () => Text(
-                      "Prescription Details: ${controller.prescriptionId}",
-                      style: TextStyle(color: Colors.black),
-                    ),
-                  ),
+              Spacer(),
+              const Center(
+                child: Text(
+                  "Prescription Details",
+                  style: TextStyle(color: Colors.black),
                 ),
               ),
               Spacer(),
-              Padding(
-                padding: EdgeInsets.all(10),
-                child: Row(
-                  children: [
-                    Spacer(),
-                    CMEDPrimaryElevatedButton(
-                      'Download',
-                      () => {
-                        debugPrint("Download Button click"),
-                      },
-                      width: 140,
-                    ),
-                    Spacer(),
-                    CMEDPrimaryElevatedButton(
-                      'Share',
-                      () => {
-                        debugPrint("Share Button click"),
-                      },
-                      width: 140,
-                    ),
-                    Spacer(),
-                  ],
-                ),
+              Row(
+                children: [
+                  Expanded(child: Padding(padding: const EdgeInsets.symmetric(vertical: 4.0, horizontal: 6.0), child: CMEDWhiteIconElevatedButton('label_download'.tr, () => {}, Icons.file_download_outlined))),
+                  Expanded(child: Padding(padding: const EdgeInsets.symmetric(vertical: 4.0, horizontal: 6.0), child: CMEDWhiteIconElevatedButton('label_share'.tr, () => {}, Icons.share))),
+                ],
               ),
             ],
           ),

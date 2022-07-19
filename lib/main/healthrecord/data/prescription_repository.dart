@@ -1,12 +1,12 @@
 import 'package:cmed_user_app_flutter/main/healthrecord/domain/dto/prescription_dto.dart';
+import 'package:flutter/material.dart';
 
-import '../../../base/base_repositroy.dart';
-import '../../../data/data_provider.dart';
 import '../../auth/login/domain/dto/user_dto.dart';
+import 'i_prescription_remote_data_provider.dart';
+import 'prescription_base_repository.dart';
 
-class PrescriptionRepository implements IBaseRepository {
-
-  final IDataProvider provider;
+class PrescriptionRepository implements IPrescriptionBaseRepository {
+  final IPrescriptionRemoteDataProvider provider;
 
   PrescriptionRepository(this.provider);
 
@@ -28,6 +28,18 @@ class PrescriptionRepository implements IBaseRepository {
     final response = await provider.receiveData(param);
     if (response.status.hasError) {
       return Future.error(response.statusText!);
+    } else {
+      return response.body;
+    }
+  }
+
+  @override
+  Future receivePrescriptionFile(String param) async {
+    final response = await provider.receivePrescriptionFile(param);
+    if (response == null) return null;
+    debugPrint("response:$response");
+    if (response.status.hasError) {
+      return null;
     } else {
       return response.body;
     }
