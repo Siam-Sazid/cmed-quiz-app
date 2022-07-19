@@ -1,4 +1,5 @@
 import 'package:cmed_user_app_flutter/main/auth/login/domain/dto/user_dto.dart';
+import 'package:cmed_user_app_flutter/main/healthrecord/presentation/view/lab_report_list.dart';
 import 'package:cmed_user_app_flutter/main/healthrecord/presentation/view/prescription_list.dart';
 import 'package:cmed_user_app_flutter/widget/cmed_header_with_back.dart';
 import 'package:flutter/material.dart';
@@ -27,39 +28,39 @@ class HealthRecordHomePage extends GetView<HealthRecordController> {
             ),
             Expanded(
               child: ListView(
-                children: [
-
-                  ItemHealthRecordHome(
-                    "My Prescription",
-                    "assets/images/healthrecord/ic_prescription_rx.svg",
-                    onClickAction: () => {
-                      debugPrint("ItemMyPrescription click"),
-                      Get.toNamed(
-                        PrescriptionList.PATH,
-                      )
-                    },
-                  ),
-                  ItemHealthRecordHome(
-                    "My Lab Report",
-                    "assets/images/healthrecord/ic_lab_report.svg",
-                    onClickAction: () => {
-                      debugPrint("ItemMyLabReport click"),
-                    },
-                  ),
-                  ItemHealthRecordHome(
-                    "Screening Report",
-                    "assets/images/healthrecord/ic_screening_report.svg",
-                    onClickAction: () => {
-                      debugPrint("ItemScreeningReport click"),
-                    },
-                  ),
-                  ItemHealthRecordHome(
-                    "My Health",
-                    "assets/images/healthrecord/ic_my_health.svg",
-                    onClickAction: () => {
-                      debugPrint("ItemMyHealth click"),
-                    },
-                  ),
+                children: [ItemHealthRecordHome(
+              "My Prescription",
+              "assets/images/healthrecord/ic_prescription_rx.svg",
+              onClickAction: () => {
+                debugPrint("ItemMyPrescription click"),
+                Get.toNamed(
+                  PrescriptionList.PATH,
+                )
+              },
+            ),
+            ItemHealthRecordHome(
+              "My Lab Report",
+              "assets/images/healthrecord/ic_lab_report.svg",
+              onClickAction: () => {
+                debugPrint("ItemMyLabReport click"),
+                Get.toNamed(
+                  LabReportList.PATH,
+                )
+              },
+            ),
+            ItemHealthRecordHome(
+              "Screening Report",
+              "assets/images/healthrecord/ic_screening_report.svg",
+              onClickAction: () => {
+                debugPrint("ItemScreeningReport click"),
+              },
+            ),
+            ItemHealthRecordHome(
+              "My Health",
+              "assets/images/healthrecord/ic_my_health.svg",
+              onClickAction: () => {
+                debugPrint("ItemMyHealth click"),
+              },),
                 ],
               ),
             ),
