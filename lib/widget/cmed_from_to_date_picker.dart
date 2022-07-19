@@ -62,7 +62,7 @@ class _CMEDFromToDatePickerState extends State<CMEDFromToDatePicker> {
                     margin: const EdgeInsets.symmetric(horizontal: 0),
                     shadowColor: CMEDColor.cardShadowColor,
                     shape: RoundedRectangleBorder(
-                      borderRadius: BorderRadius.circular(0.0),
+                      borderRadius: BorderRadius.circular(2.0),
                     ),
                     elevation: 2,
                     child: InkWell(
@@ -103,7 +103,7 @@ class _CMEDFromToDatePickerState extends State<CMEDFromToDatePicker> {
                     margin: const EdgeInsets.symmetric(horizontal: 0),
                     shadowColor: CMEDColor.cardShadowColor,
                     shape: RoundedRectangleBorder(
-                      borderRadius: BorderRadius.circular(0.0),
+                      borderRadius: BorderRadius.circular(2.0),
                     ),
                     elevation: 2,
                     child: InkWell(

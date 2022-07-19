@@ -1,15 +1,15 @@
-
 import 'package:cmed_user_app_flutter/main/auth/login/domain/dto/user_dto.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
 import '../utils/color_util.dart';
+
 class CMEDHeaderWithBack extends StatelessWidget {
   final String? title;
   final UserDTO? loggedUserDTO;
   Function? onClickAction;
 
-  CMEDHeaderWithBack(this.title,this.loggedUserDTO, { this.onClickAction});
+  CMEDHeaderWithBack(this.title, this.loggedUserDTO, {this.onClickAction});
 
   @override
   Widget build(BuildContext context) {
@@ -43,14 +43,15 @@ class CMEDHeaderWithBack extends StatelessWidget {
               ),
             ],
           ),
-          InkWell(
-            splashColor: CMEDColor.accentBackgroundColor,
-            onTap: (){
-              if(onClickAction!=null) {
-                onClickAction!();
-              }
-            },
-            child: Row(
+          // InkWell(
+          //   splashColor: CMEDColor.accentBackgroundColor,
+          //   onTap: () {
+          //     if (onClickAction != null) {
+          //       onClickAction!();
+          //     }
+          //   },
+          //   child:
+            Row(
               children: <Widget>[
                 const SizedBox(
                   width: 48.0,
@@ -63,7 +64,9 @@ class CMEDHeaderWithBack extends StatelessWidget {
                     fontWeight: FontWeight.bold,
                   ),
                 ),
-                const SizedBox(width: 4,),
+                const SizedBox(
+                  width: 4,
+                ),
                 Text(
                   loggedUserDTO?.contactNumber ?? '01911-445566',
                   style: const TextStyle(
@@ -72,13 +75,21 @@ class CMEDHeaderWithBack extends StatelessWidget {
                     fontWeight: FontWeight.normal,
                   ),
                 ),
-                const SizedBox(width: 4,),
-                const Icon(Icons.arrow_drop_down_outlined,color: CMEDColor.primaryColor,)
+                const SizedBox(
+                  width: 4,
+                ),
+                const Visibility(
+                    visible: false,
+                    child: Icon(
+                      Icons.arrow_drop_down_outlined,
+                      color: CMEDColor.primaryColor,
+                    ))
               ],
             ),
+          // ),
+          const SizedBox(
+            height: 4,
           ),
-          const SizedBox(height: 4,),
-
         ],
       ),
     );
