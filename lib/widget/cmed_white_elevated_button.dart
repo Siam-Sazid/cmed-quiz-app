@@ -34,7 +34,7 @@ class _CMEDWhiteElevatedButtonState extends State<CMEDWhiteElevatedButton> {
      onPressed: () {
        widget.onClickAction();
      },
-     child: Text(widget.buttonText, style: const TextStyle(fontSize: 18,color: CMEDColor.primaryColor),),
+     child: Text(widget.buttonText, style: const TextStyle(fontSize: 14,color: CMEDColor.primaryColor,fontWeight: FontWeight.bold),),
    );
   }
 }
