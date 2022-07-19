@@ -48,14 +48,14 @@ class TempInputPage extends GetView<TempInputController> {
                         children: <Widget>[
 
                           Text(
-                            'title_measurment_in_°F'.tr,
+                            'title_measurement_in_°F'.tr,
                             style: const TextStyle(
                               fontSize: 14.0,
                               fontWeight: FontWeight.bold,
                             ),
                           ),
                           Padding(
-                            padding: const EdgeInsets.only(left: 180.0),
+                            padding: const EdgeInsets.only(left: 174.0),
                             child: SvgPicture.asset(
                                 width: 42,
                                  "assets/images/measurement/icon_reverse.svg",
