@@ -4,12 +4,11 @@ import 'package:flutter_svg/svg.dart';
 
 class ItemScreeringRecordHome extends StatefulWidget {
   String? title;
-  String? titleTwo;
   String? subTitle;
   String? asset;
   Function? onClickAction;
 
-  ItemScreeringRecordHome(this.title, this.asset, this.titleTwo,
+  ItemScreeringRecordHome(this.title, this.asset,
       {Key? key, this.subTitle, this.onClickAction})
       : super(key: key);
 
@@ -41,20 +40,28 @@ class _ItemScreeringRecordHomeState extends State<ItemScreeringRecordHome> {
                 SvgPicture.asset(
                     width: 48,
                     widget.asset ?? "assets/images/home/home_payment.svg"),
-                Padding(
-                  padding: const EdgeInsets.symmetric(horizontal: 12.0),
-                  child: Text(widget.title ?? "",
-                      style: const TextStyle(
-                        fontWeight: FontWeight.normal,
-                          fontSize: 14, color: CMEDColor.blackColor))
+                Column(
+                  mainAxisAlignment: MainAxisAlignment.start,
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Padding(
+                      padding: const EdgeInsets.symmetric(horizontal: 12.0),
+                      child: Text(widget.title ?? "",
+                          style: const TextStyle(
+                            fontWeight: FontWeight.bold,
+                              fontSize: 14, color: CMEDColor.blackColor))
+                    ),
+                   const SizedBox(height: 8,),
+                    Padding(
+                      padding: const EdgeInsets.symmetric(horizontal: 12.0),
+                      child: Text(widget.subTitle ?? "",
+                          style: const TextStyle(
+                              fontWeight: FontWeight.normal,
+                              fontSize: 12, color: CMEDColor.blackColor)),
+                    ),
+                  ],
                 ),
-                Padding(
-                  padding: const EdgeInsets.symmetric(horizontal: 12.0),
-                  child: Text(widget.titleTwo ?? "",
-                      style: const TextStyle(
-                          fontWeight: FontWeight.normal,
-                          fontSize: 14, color: CMEDColor.blackColor)),
-                ),
+
               ],
             ),
           ),

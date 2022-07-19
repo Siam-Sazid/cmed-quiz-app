@@ -41,7 +41,7 @@ class _CMEDWhiteIconElevatedButtonState
       onPressed: () {},
       label:  Text(
        widget.buttonText,
-        style: const TextStyle(fontSize: 18, color: CMEDColor.primaryColor),
+        style: const TextStyle(fontSize: 14, color: CMEDColor.primaryColor,fontWeight: FontWeight.bold),
       ),
     );
   }

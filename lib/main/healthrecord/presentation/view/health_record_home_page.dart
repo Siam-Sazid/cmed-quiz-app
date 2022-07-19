@@ -14,7 +14,7 @@ class HealthRecordHomePage extends GetView<HealthRecordController> {
   Widget build(BuildContext context) {
     return Scaffold(
       body: SafeArea(
-        child: ListView(
+        child: Column(
           children: [
             CMEDHeaderWithBack(
               "Health Records",
@@ -26,7 +26,9 @@ class HealthRecordHomePage extends GetView<HealthRecordController> {
             const SizedBox(
               height: 12,
             ),
-            ItemHealthRecordHome(
+            Expanded(
+              child: ListView(
+                children: [ItemHealthRecordHome(
               "My Prescription",
               "assets/images/healthrecord/ic_prescription_rx.svg",
               onClickAction: () => {
@@ -58,7 +60,9 @@ class HealthRecordHomePage extends GetView<HealthRecordController> {
               "assets/images/healthrecord/ic_my_health.svg",
               onClickAction: () => {
                 debugPrint("ItemMyHealth click"),
-              },
+              },),
+                ],
+              ),
             ),
           ],
         ),

@@ -4,6 +4,9 @@ class CMEDColor{
   static const primaryColor = Color(0xFF006FC7);
   static const whiteColor = Color(0xFFFFFFFF);
   static const cardBgColor = Color(0xFFFFFFFF);
+  static const cardShadowColor = Color(0xFF006FC7);
+  static const datePickerBgColor = Color(0xFFE8F6FE);
+  static const datePickerTextColor = Color(0xFF808080);
   static const blackColor = Color(0xFF000000);
   static const backgroundColor = Color(0xFFF8FAFA);
   static const accentBackgroundColor = Color(0xFFD4E7F6);

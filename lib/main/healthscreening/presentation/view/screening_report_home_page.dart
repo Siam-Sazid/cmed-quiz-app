@@ -19,7 +19,7 @@ class ScreeningReportHomePage extends GetView<ScreeningReportHomeController> {
   Widget build(BuildContext context) {
     return Scaffold(
       body: SafeArea(
-        child: ListView(
+        child: Column(
           children: [
             CMEDHeaderWithBack(
               "Health Screening",
@@ -31,19 +31,24 @@ class ScreeningReportHomePage extends GetView<ScreeningReportHomeController> {
             const SizedBox(
               height: 12,
             ),
-            ItemScreeringRecordHome(
-              "Store health record",
-              "assets/images/measurement/storeHealthRecords.svg",
-              "manually enter your health data",
-              onClickAction: () => {
-                // debugPrint("ItemHealthRecordHome click"),
-                Get.toNamed(MeasurementSelectedOptionsPage.PATH),
-              },
+            Expanded(
+              child: ListView(
+                children: [
+                  ItemScreeringRecordHome(
+                    "Store Health Record",
+                    "assets/images/measurement/store_health_records.svg",
+                    subTitle: "Manually enter your health data",
+                    onClickAction: () => {
+                      // debugPrint("ItemHealthRecordHome click"),
+                      Get.toNamed(MeasurementSelectedOptionsPage.PATH),
+                    },
+                  ),
+                ],
+              ),
             ),
           ],
         ),
       ),
     );
   }
-  
 }
