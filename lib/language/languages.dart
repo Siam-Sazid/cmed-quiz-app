@@ -12,7 +12,10 @@ class Languages extends Translations {
       'input_label_diastolic_bp': 'Input Diastolic BP',
       'input_label_pulse_rate': 'Input Pulse Rate',
       'input_hint_systolic_bp': 'mmHg',
-      'input_hint_bpm': 'bpm (optional)'
+      'input_hint_bpm': 'bpm (optional)',
+      'label_view_data_from': 'View Data From',
+      'label_to': 'To',
+      'label_select_date': 'Select date'
     },
     'bn_BD': {
       'greeting': 'হ্যালো',
@@ -23,7 +26,10 @@ class Languages extends Translations {
       'input_label_diastolic_bp': 'Input Diastolic BP',
       'input_label_pulse_rate': 'Input Pulse Rate',
       'input_hint_systolic_bp': 'mmHg',
-      'input_hint_bpm': 'bpm (optional)'
+      'input_hint_bpm': 'bpm (optional)',
+      'label_view_data_from': 'View Data From',
+      'label_to': 'To',
+      'label_select_date': 'Select date'
     },
   };
 
