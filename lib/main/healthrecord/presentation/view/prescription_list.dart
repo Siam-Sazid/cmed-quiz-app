@@ -1,7 +1,9 @@
 import 'package:cmed_user_app_flutter/main/healthrecord/presentation/view/prescription_details.dart';
+import 'package:cmed_user_app_flutter/widget/cmed_white_elevated_icon_button.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-
+import '../../../../widget/cmed_filtering_and_sort_options.dart';
+import '../../../../widget/cmed_from_to_date_picker.dart';
 import '../../../../widget/cmed_header_with_back.dart';
 import '../../../auth/login/domain/dto/user_dto.dart';
 import '../controller/prescription_list_controller.dart';
@@ -26,6 +28,30 @@ class PrescriptionList extends GetView<PrescriptionListController> {
             const SizedBox(
               height: 8,
             ),
+            Padding(
+              padding:
+                  const EdgeInsets.symmetric(horizontal: 12.0, vertical: 8),
+              child: CMEDFromToDatePicker(
+                onClickFromDate: () => {
+                  debugPrint("onClickFromDate click"),
+                },
+                onClickToDate: () => {
+                  debugPrint("onClickToDate click"),
+                },
+              ),
+            ),
+            Padding(
+              padding:
+                  const EdgeInsets.symmetric(horizontal: 12.0, vertical: 2),
+              child: CMEDFilteringAndSortOption(
+                onClickSortButton: () => {
+                  debugPrint("onClickSortButton click"),
+                },
+                onClickFilterButton: () => {
+                  debugPrint("onClickFilterButton click"),
+                },
+              ),
+            ),
             Obx(
               () => Expanded(
                 child: ListView.builder(
@@ -44,6 +70,18 @@ class PrescriptionList extends GetView<PrescriptionListController> {
                     );
                   },
                 ),
+              ),
+            ),
+            Padding(
+              padding:
+                  const EdgeInsets.symmetric(vertical: 8.0, horizontal: 12.0),
+              child: Row(
+                children: [
+                  Expanded(
+                    child: CMEDWhiteIconElevatedButton('label_upload'.tr,
+                        () => {}, Icons.file_upload_outlined),
+                  ),
+                ],
               ),
             ),
           ],
