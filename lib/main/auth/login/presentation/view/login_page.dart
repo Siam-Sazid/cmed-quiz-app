@@ -8,6 +8,7 @@ import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
+import '../../../../../widget/cmed_from_to_date_picker.dart';
 import '../../../../../widget/cmed_password_field.dart';
 import '../../../../../widget/cmed_radio_button.dart';
 import '../../../../../widget/cmed_text_field.dart';
@@ -61,6 +62,10 @@ class LoginPage extends GetView<LoginController> {
                   },
                   width: 320,
                 ),
+                const SizedBox(
+                  height: 8,
+                ),
+                CMEDFromToDatePicker(),
                 const SizedBox(
                   height: 8,
                 ),

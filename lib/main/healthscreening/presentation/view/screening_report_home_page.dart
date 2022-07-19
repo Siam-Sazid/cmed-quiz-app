@@ -32,9 +32,9 @@ class ScreeningReportHomePage extends GetView<ScreeningReportHomeController> {
               height: 12,
             ),
             ItemScreeringRecordHome(
-              "Store health record",
-              "assets/images/measurement/storeHealthRecords.svg",
-              "manually enter your health data",
+              "Store Health Record",
+              "assets/images/measurement/store_health_records.svg",
+              subTitle: "Manually enter your health data",
               onClickAction: () => {
                 // debugPrint("ItemHealthRecordHome click"),
                 Get.toNamed(MeasurementSelectedOptionsPage.PATH),
@@ -45,5 +45,4 @@ class ScreeningReportHomePage extends GetView<ScreeningReportHomeController> {
       ),
     );
   }
-  
 }
