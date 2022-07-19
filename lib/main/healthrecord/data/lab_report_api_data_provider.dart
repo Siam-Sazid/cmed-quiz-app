@@ -1,4 +1,6 @@
+import 'package:cmed_user_app_flutter/main/healthrecord/domain/dto/lab_report_dto.dart';
 import 'package:get/get_connect/connect.dart';
+
 import '../../../data/api_data_provider.dart';
 import '../../../env/environment.dart';
 import '../../auth/login/domain/dto/user_dto.dart';
@@ -14,8 +16,13 @@ class LabReportDataProvider extends GetConnect implements IRemoteDataProvider {
   }
 
   @override
-  Future receiveData(String param) {
-    throw UnimplementedError();
+  Future<List<LabReportDTO>> receiveData(String param) async {
+    var labReports = [
+      LabReportDTO(0, 'CBC', 'Popular Diagnostics', '', '', 'Lab Name', 'Mahfuj', '', 103845843, 48239239,3458938, 4594353, 'hola-uuid-iidd'),
+      LabReportDTO(1, 'Urin RE', 'Popular Diagnostics', '', '', 'Lab Name', 'Mahfuj', '', 103845843, 48239239,3458938, 4594353, 'hola-uuid-iidd'),
+      LabReportDTO(2, 'X-Ray', 'Popular Diagnostics', '', '', 'Lab Name', 'Mahfuj', '', 103845843, 48239239,3458938, 4594353, 'hola-uuid-iidd'),
+    ];
+    return labReports;
   }
 
   @override

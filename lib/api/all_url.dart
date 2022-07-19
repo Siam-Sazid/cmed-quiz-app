@@ -4,6 +4,9 @@ class AllUrl {
     return "facts";
   }
 
+  static String getLabReportListUrl() {
+    return "lab_report";
+  }
   static String getPrescriptionListUrl() {
     return "prescription";
   }
