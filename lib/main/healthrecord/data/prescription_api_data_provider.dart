@@ -1,11 +1,13 @@
+import 'dart:io';
+
+import 'package:cmed_user_app_flutter/main/healthrecord/data/i_prescription_remote_data_provider.dart';
 import 'package:cmed_user_app_flutter/main/healthrecord/domain/dto/prescription_dto.dart';
 import 'package:get/get_connect/connect.dart';
 
-import '../../../data/api_data_provider.dart';
 import '../../../env/environment.dart';
 
 class PrescriptionDataProvider extends GetConnect
-    implements IRemoteDataProvider {
+    implements IPrescriptionRemoteDataProvider {
   @override
   void onInit() {
     super.onInit();
@@ -19,11 +21,11 @@ class PrescriptionDataProvider extends GetConnect
   Future<List<PrescriptionDTO>> receiveData(String param) async {
     var prescriptions = [
       PrescriptionDTO(
-        id: 0,
+          id: 0,
           patientName: 'Yeassear Soumo',
           prescribeDate: DateTime.now().millisecondsSinceEpoch),
       PrescriptionDTO(
-        id: 1,
+          id: 1,
           patientName: 'Mushfiqur Rahman',
           prescribeDate: DateTime.now().millisecondsSinceEpoch)
     ];
@@ -33,5 +35,10 @@ class PrescriptionDataProvider extends GetConnect
   @override
   Future sendData(data, String param) {
     throw UnimplementedError();
+  }
+
+  @override
+  Future<Response<File?>> receivePrescriptionFile(String path) {
+    return get<File?>(path);
   }
 }
