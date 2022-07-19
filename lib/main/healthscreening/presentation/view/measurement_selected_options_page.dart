@@ -36,82 +36,55 @@ class MeasurementSelectedOptionsPage
               height: 12,
             ),
             Expanded(
-              child: ListView(
+              child: GridView(
+                shrinkWrap: false,
+                gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
+                  crossAxisCount: 3,
+                ),
                 children: [
-                  Padding(
-                    padding: const EdgeInsets.only(left: 8.0, right: 8.0),
-                    child: Row(
-                      mainAxisAlignment: MainAxisAlignment.start,
-                      children: [
-                        const SizedBox(
-                          height: 8,
-                        ),
-                        ItemMeasurementCard(
-                          'Blood',
-                          "assets/images/measurement/bp.svg",
-                          subTitle: 'Pressure',
-                          onClickAction: () => {
-                            // debugPrint("ItemHealthRecordHome click"),
-                            Get.toNamed(BpInputPage.PATH),
-                          },
-                        ),
-                        const SizedBox(
-                          height: 8,
-                        ),
-                        ItemMeasurementCard(
-                          'Blood',
-                          "assets/images/measurement/glucose.svg",
-                          subTitle: 'Glucose',
-                          onClickAction: () => {
-                            // debugPrint("ItemHealthRecordHome click"),
-                            Get.toNamed(BloodGlucoseSelectTimePeriodPage.PATH),
-                          },
-                        ),
-                        ItemMeasurementCard(
-                          'Oxygen',
-                          "assets/images/measurement/oxygen.svg",
-                          subTitle: 'Saturation',
-                          onClickAction: () => {
-                            // debugPrint("ItemHealthRecordHome click"),
-                            Get.toNamed(OxygenSaturationInputPage.PATH),
-                          },
-                        ),
-                      ],
-                    ),
+                  ItemMeasurementCard(
+                    'Blood',
+                    "assets/images/measurement/bp.svg",
+                    subTitle: 'Pressure',
+                    onClickAction: () => {
+                      // debugPrint("ItemHealthRecordHome click"),
+                      Get.toNamed(BpInputPage.PATH),
+                    },
                   ),
-                  const SizedBox(
-                    height: 8,
+                  ItemMeasurementCard(
+                    'Blood',
+                    "assets/images/measurement/glucose.svg",
+                    subTitle: 'Glucose',
+                    onClickAction: () => {
+                      // debugPrint("ItemHealthRecordHome click"),
+                      Get.toNamed(BloodGlucoseSelectTimePeriodPage.PATH),
+                    },
                   ),
-                  Padding(
-                    padding: const EdgeInsets.only(left: 8.0),
-                    child: Row(
-                      mainAxisAlignment: MainAxisAlignment.start,
-                      children: [
-                        const SizedBox(
-                          height: 8,
-                        ),
-                        ItemMeasurementCard(
-                          'Body',
-                          "assets/images/measurement/temp.svg",
-                          subTitle: 'Temp.',
-                          onClickAction: () => {
+                  ItemMeasurementCard(
+                    'Oxygen',
+                    "assets/images/measurement/oxygen.svg",
+                    subTitle: 'Saturation',
+                    onClickAction: () => {
+                      // debugPrint("ItemHealthRecordHome click"),
+                      Get.toNamed(OxygenSaturationInputPage.PATH),
+                    },
+                  ),
+                  ItemMeasurementCard(
+                    'Body',
+                    "assets/images/measurement/temp.svg",
+                    subTitle: 'Temp.',
+                    onClickAction: () => {
+                      // debugPrint("ItemHealthRecordHome click"),
+                      Get.toNamed(TempInputPage.PATH),
+                    },
+                  ),
+                  ItemMeasurementCard(
+                      'Body Mass', "assets/images/measurement/bmi.svg",
+                      subTitle: 'Index',
+                      onClickAction: () => {
                             // debugPrint("ItemHealthRecordHome click"),
-                            Get.toNamed(TempInputPage.PATH),
-                          },
-                        ),
-                        const SizedBox(
-                          height: 8,
-                        ),
-                        ItemMeasurementCard(
-                            'Body Mass', "assets/images/measurement/bmi.svg",
-                            subTitle: 'Index',
-                            onClickAction: () => {
-                                  // debugPrint("ItemHealthRecordHome click"),
-                                  Get.toNamed(BmiInputPage.PATH),
-                                }),
-                      ],
-                    ),
-                  ),
+                            Get.toNamed(BmiInputPage.PATH),
+                          }),
                 ],
               ),
             ),
