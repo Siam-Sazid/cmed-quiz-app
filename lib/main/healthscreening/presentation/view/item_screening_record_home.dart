@@ -48,13 +48,13 @@ class _ItemScreeringRecordHomeState extends State<ItemScreeringRecordHome> {
                         fontWeight: FontWeight.normal,
                           fontSize: 14, color: CMEDColor.blackColor))
                 ),
-                Padding(
-                  padding: const EdgeInsets.symmetric(horizontal: 12.0),
-                  child: Text(widget.titleTwo ?? "",
-                      style: const TextStyle(
-                          fontWeight: FontWeight.normal,
-                          fontSize: 14, color: CMEDColor.blackColor)),
-                ),
+                // Padding(
+                //   padding: const EdgeInsets.symmetric(horizontal: 12.0),
+                //   child: Text(widget.titleTwo ?? "",
+                //       style: const TextStyle(
+                //           fontWeight: FontWeight.normal,
+                //           fontSize: 14, color: CMEDColor.blackColor)),
+                // ),
               ],
             ),
           ),
