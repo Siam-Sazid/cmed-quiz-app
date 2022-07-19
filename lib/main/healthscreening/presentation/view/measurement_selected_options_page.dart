@@ -12,6 +12,7 @@ import '../../../../utils/color_util.dart';
 import '../../../../widget/cmed_header_with_back.dart';
 import '../../../auth/login/domain/dto/user_dto.dart';
 import 'blood_glucose_select_time_period_page.dart';
+import 'bmi_input_page.dart';
 import 'bp_input_page.dart';
 
 class MeasurementSelectedOptionsPage
@@ -103,6 +104,10 @@ class MeasurementSelectedOptionsPage
                     'Body Mass',
                     "assets/images/measurement/bmi.svg",
                     subTitle: 'Index',
+                      onClickAction: () => {
+                        // debugPrint("ItemHealthRecordHome click"),
+                        Get.toNamed(BmiInputPage.PATH),
+                      }
                   ),
                 ],
               ),
