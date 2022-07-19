@@ -28,7 +28,8 @@ class PrescriptionDetails extends GetView<PrescriptionDetailsController> {
               Spacer(),
               Row(
                 children: [
-                  Expanded(child: Padding(padding: const EdgeInsets.symmetric(vertical: 4.0, horizontal: 6.0), child: CMEDWhiteIconElevatedButton('label_download'.tr, () => {}, Icons.file_download_outlined))),
+                  Expanded(child: Padding(padding: const EdgeInsets.symmetric(vertical: 4.0, horizontal: 6.0), child: CMEDWhiteIconElevatedButton('label_download'.tr, () => {}, Icons.calendar_today_outlined))),
+
                   Expanded(child: Padding(padding: const EdgeInsets.symmetric(vertical: 4.0, horizontal: 6.0), child: CMEDWhiteIconElevatedButton('label_share'.tr, () => {}, Icons.share))),
                 ],
               ),
