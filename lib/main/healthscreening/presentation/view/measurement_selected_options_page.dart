@@ -12,6 +12,7 @@ import '../../../../utils/color_util.dart';
 import '../../../../widget/cmed_header_with_back.dart';
 import '../../../auth/login/domain/dto/user_dto.dart';
 import 'blood_glucose_select_time_period_page.dart';
+import 'bmi_input_page.dart';
 import 'bp_input_page.dart';
 
 class MeasurementSelectedOptionsPage
@@ -43,8 +44,9 @@ class MeasurementSelectedOptionsPage
                     height: 8,
                   ),
                   ItemMeasurementCard(
-                    'Blood Pressure',
+                    'Blood',
                     "assets/images/measurement/bp.svg",
+                    subTitle: 'Pressure',
                     onClickAction: () => {
                       // debugPrint("ItemHealthRecordHome click"),
                       Get.toNamed(BpInputPage.PATH),
@@ -54,16 +56,18 @@ class MeasurementSelectedOptionsPage
                     height: 8,
                   ),
                   ItemMeasurementCard(
-                    'Blood Glucose',
+                    'Blood',
                     "assets/images/measurement/glucose.svg",
+                    subTitle: 'Glucose',
                     onClickAction: () => {
                       // debugPrint("ItemHealthRecordHome click"),
                       Get.toNamed(BloodGlucoseSelectTimePeriodPage.PATH),
                     },
                   ),
                   ItemMeasurementCard(
-                    'Oxygen Saturation',
+                    'Oxygen',
                     "assets/images/measurement/oxygen.svg",
+                    subTitle: 'Saturation',
                     onClickAction: () => {
                       // debugPrint("ItemHealthRecordHome click"),
                       Get.toNamed(OxygenSaturationInputPage.PATH),
@@ -85,8 +89,9 @@ class MeasurementSelectedOptionsPage
                     height: 8,
                   ),
                   ItemMeasurementCard(
-                    'Body Temp.',
+                    'Body',
                     "assets/images/measurement/temp.svg",
+                    subTitle: 'Temp.',
                     onClickAction: () => {
                       // debugPrint("ItemHealthRecordHome click"),
                       Get.toNamed(TempInputPage.PATH),
@@ -96,8 +101,13 @@ class MeasurementSelectedOptionsPage
                     height: 8,
                   ),
                   ItemMeasurementCard(
-                    'Body Mass Index',
+                    'Body Mass',
                     "assets/images/measurement/bmi.svg",
+                    subTitle: 'Index',
+                      onClickAction: () => {
+                        // debugPrint("ItemHealthRecordHome click"),
+                        Get.toNamed(BmiInputPage.PATH),
+                      }
                   ),
                 ],
               ),

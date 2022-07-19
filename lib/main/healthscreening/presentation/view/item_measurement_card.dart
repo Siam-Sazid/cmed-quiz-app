@@ -53,7 +53,14 @@ class _ItemMeasurementCard extends State<ItemMeasurementCard> {
                 Text(widget.label ?? "",
                     textAlign: TextAlign.center,
                     style:
-                        const TextStyle(fontSize: 12, color: CMEDColor.blackColor,fontWeight: FontWeight.bold)),
+                        const TextStyle(fontSize: 12, color: CMEDColor.blackColor,fontWeight: FontWeight.bold,)),
+                const SizedBox(
+                  height: 4,
+                ),
+                Text(widget.subTitle ?? "",
+                    textAlign: TextAlign.center,
+                    style:
+                    const TextStyle(fontSize: 12, color: CMEDColor.blackColor,fontWeight: FontWeight.bold,)),
 
                 const SizedBox(
                   height: 8,
