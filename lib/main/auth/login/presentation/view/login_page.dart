@@ -66,53 +66,6 @@ class LoginPage extends GetView<LoginController> {
                 CMEDFilteringAndSortOption(onClickSortButton: ()=>{
                   debugPrint("onClickSortButton click"),
                 },),
-                const SizedBox(
-                  height: 8,
-                ),
-                SingleChildScrollView(
-                  scrollDirection: Axis.horizontal,
-                  padding: const EdgeInsets.fromLTRB(4.0, 0.0, 4.0, 0.0),
-                  child: Row(
-                    mainAxisAlignment: MainAxisAlignment.center,
-                    children: [
-                      ItemHomeHeaderCard(
-                        'Age',
-                        "assets/images/home/ic_gender.svg",
-                        "assets/images/home/ic_gender.svg",
-                        subTitle: '28 Y',
-                      ),
-                      const SizedBox(
-                        width: 4,
-                      ),
-                      ItemHomeHeaderCard(
-                        'Blood group',
-                        "assets/images/home/ic_blood_group.svg",
-                        "assets/images/home/ic_blood_group.svg",
-                        subTitle: 'A+',
-                      ),
-                      const SizedBox(
-                        width: 4,
-                      ),
-                      ItemHomeHeaderCard(
-                        'Diabetes',
-                        "assets/images/home/ic_diabetes.svg",
-                        "assets/images/home/ic_diabetes.svg",
-                        subTitle: 'Yes',
-                      ),
-
-                    ],
-                  ),
-                ),
-                const SizedBox(
-                  height: 8,
-                ),
-
-                ItemPrescription(
-                  PrescriptionDTO(patientName: 'Alamgir Hossain Raj ',prescribeDate: DateTime. now(). millisecondsSinceEpoch),
-                  onClickAction: () => {
-                    debugPrint("ItemPrescription click"),
-                  },
-                ),
                 const Spacer(),
               ],
             ),
