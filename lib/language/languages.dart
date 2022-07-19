@@ -18,7 +18,9 @@ class Languages extends Translations {
       'input_hint_bpm': 'bpm (optional)',
       'label_view_data_from': 'View Data From',
       'label_to': 'To',
-      'label_select_date': 'Select date'
+      'label_select_date': 'Select date',
+      'label_sort': 'Sort',
+      'label_filter': 'Filter',
     },
     'bn_BD': {
       'greeting': 'হ্যালো',
@@ -35,7 +37,9 @@ class Languages extends Translations {
       'input_hint_bpm': 'bpm (optional)',
       'label_view_data_from': 'View Data From',
       'label_to': 'To',
-      'label_select_date': 'Select date'
+      'label_select_date': 'Select date',
+      'label_sort': 'Sort',
+      'label_filter': 'Filter',
     },
   };
 

@@ -7,8 +7,10 @@ class CMEDFromToDatePicker extends StatefulWidget {
   String? fromTitle;
   String? toTitle;
   String? selectDateTitle;
+  Function? onClickFromDate;
+  Function? onClickToDate;
 
-  CMEDFromToDatePicker({Key? key, this.fromTitle, this.toTitle,this.selectDateTitle})
+  CMEDFromToDatePicker({Key? key, this.fromTitle, this.toTitle,this.selectDateTitle,this.onClickFromDate,this.onClickToDate})
       : super(key: key);
 
   @override
@@ -19,7 +21,7 @@ class _CMEDFromToDatePickerState extends State<CMEDFromToDatePicker> {
   @override
   Widget build(BuildContext context) {
     return Padding(
-      padding: const EdgeInsets.all(8.0),
+      padding: const EdgeInsets.all(0.0),
       child: Column(
         children: [
           Row(
@@ -63,23 +65,31 @@ class _CMEDFromToDatePickerState extends State<CMEDFromToDatePicker> {
                       borderRadius: BorderRadius.circular(0.0),
                     ),
                     elevation: 2,
-                    child: Padding(
-                      padding: const EdgeInsets.symmetric(
-                          vertical: 8.0, horizontal: 8.0),
-                      child: Row(
-                        mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                        children: [
-                          Text(widget.selectDateTitle ?? 'label_select_date'.tr,
-                              style: const TextStyle(
-                                  color: CMEDColor.datePickerTextColor,
-                                  fontSize: 12,
-                                  fontWeight: FontWeight.normal)),
-                          const Icon(
-                            Icons.calendar_today_outlined,
-                            color: CMEDColor.primaryColor,
-                            size: 18,
-                          )
-                        ],
+                    child: InkWell(
+                      splashColor: CMEDColor.accentBackgroundColor,
+                      onTap: (){
+                        if(widget.onClickFromDate!=null) {
+                          widget.onClickFromDate!();
+                        }
+                      },
+                      child: Padding(
+                        padding: const EdgeInsets.symmetric(
+                            vertical: 8.0, horizontal: 8.0),
+                        child: Row(
+                          mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                          children: [
+                            Text(widget.selectDateTitle ?? 'label_select_date'.tr,
+                                style: const TextStyle(
+                                    color: CMEDColor.datePickerTextColor,
+                                    fontSize: 12,
+                                    fontWeight: FontWeight.normal)),
+                            const Icon(
+                              Icons.calendar_today_outlined,
+                              color: CMEDColor.primaryColor,
+                              size: 18,
+                            )
+                          ],
+                        ),
                       ),
                     ),
                   )),
@@ -96,23 +106,31 @@ class _CMEDFromToDatePickerState extends State<CMEDFromToDatePicker> {
                       borderRadius: BorderRadius.circular(0.0),
                     ),
                     elevation: 2,
-                    child: Padding(
-                      padding: const EdgeInsets.symmetric(
-                          vertical: 8.0, horizontal: 8.0),
-                      child: Row(
-                        mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                        children: [
-                          Text(widget.selectDateTitle ?? 'label_select_date'.tr,
-                              style: const TextStyle(
-                                  color: CMEDColor.datePickerTextColor,
-                                  fontSize: 12,
-                                  fontWeight: FontWeight.normal)),
-                          const Icon(
-                            Icons.calendar_today_outlined,
-                            color: CMEDColor.primaryColor,
-                            size: 18,
-                          )
-                        ],
+                    child: InkWell(
+                      splashColor: CMEDColor.accentBackgroundColor,
+                      onTap: (){
+                        if(widget.onClickToDate!=null) {
+                          widget.onClickToDate!();
+                        }
+                      },
+                      child: Padding(
+                        padding: const EdgeInsets.symmetric(
+                            vertical: 8.0, horizontal: 8.0),
+                        child: Row(
+                          mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                          children: [
+                            Text(widget.selectDateTitle ?? 'label_select_date'.tr,
+                                style: const TextStyle(
+                                    color: CMEDColor.datePickerTextColor,
+                                    fontSize: 12,
+                                    fontWeight: FontWeight.normal)),
+                            const Icon(
+                              Icons.calendar_today_outlined,
+                              color: CMEDColor.primaryColor,
+                              size: 18,
+                            )
+                          ],
+                        ),
                       ),
                     ),
                   )),
