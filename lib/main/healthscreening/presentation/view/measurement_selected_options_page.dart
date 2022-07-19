@@ -43,8 +43,9 @@ class MeasurementSelectedOptionsPage
                     height: 8,
                   ),
                   ItemMeasurementCard(
-                    'Blood Pressure',
+                    'Blood',
                     "assets/images/measurement/bp.svg",
+                    subTitle: 'Pressure',
                     onClickAction: () => {
                       // debugPrint("ItemHealthRecordHome click"),
                       Get.toNamed(BpInputPage.PATH),
@@ -54,16 +55,18 @@ class MeasurementSelectedOptionsPage
                     height: 8,
                   ),
                   ItemMeasurementCard(
-                    'Blood Glucose',
+                    'Blood',
                     "assets/images/measurement/glucose.svg",
+                    subTitle: 'Glucose',
                     onClickAction: () => {
                       // debugPrint("ItemHealthRecordHome click"),
                       Get.toNamed(BloodGlucoseSelectTimePeriodPage.PATH),
                     },
                   ),
                   ItemMeasurementCard(
-                    'Oxygen Saturation',
+                    'Oxygen',
                     "assets/images/measurement/oxygen.svg",
+                    subTitle: 'Saturation',
                     onClickAction: () => {
                       // debugPrint("ItemHealthRecordHome click"),
                       Get.toNamed(OxygenSaturationInputPage.PATH),
@@ -85,8 +88,9 @@ class MeasurementSelectedOptionsPage
                     height: 8,
                   ),
                   ItemMeasurementCard(
-                    'Body Temp.',
+                    'Body',
                     "assets/images/measurement/temp.svg",
+                    subTitle: 'Temp.',
                     onClickAction: () => {
                       // debugPrint("ItemHealthRecordHome click"),
                       Get.toNamed(TempInputPage.PATH),
@@ -96,8 +100,9 @@ class MeasurementSelectedOptionsPage
                     height: 8,
                   ),
                   ItemMeasurementCard(
-                    'Body Mass Index',
+                    'Body Mass',
                     "assets/images/measurement/bmi.svg",
+                    subTitle: 'Index',
                   ),
                 ],
               ),
