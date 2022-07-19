@@ -1,6 +1,7 @@
 import 'package:cmed_user_app_flutter/main/healthscreening/presentation/controller/measurement_selected_options_controller.dart';
 import 'package:cmed_user_app_flutter/main/healthscreening/presentation/view/item_measurement_card.dart';
 import 'package:cmed_user_app_flutter/main/healthscreening/presentation/view/oxygen_saturation_input_page.dart';
+import 'package:cmed_user_app_flutter/main/healthscreening/presentation/view/temp_input_page.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
@@ -86,6 +87,10 @@ class MeasurementSelectedOptionsPage
                   ItemMeasurementCard(
                     'Body Temp.',
                     "assets/images/measurement/temp.svg",
+                    onClickAction: () => {
+                      // debugPrint("ItemHealthRecordHome click"),
+                      Get.toNamed(TempInputPage.PATH),
+                    },
                   ),
                   const SizedBox(
                     height: 8,
