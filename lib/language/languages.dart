@@ -40,6 +40,10 @@ class Languages extends Translations {
           'input_label_input_height_cm': 'Input Height (Centimeter)',
           'input_label_hint_height_feet': '5 feet',
           'input_label_hint_height_inch': '0 inch',
+          'label_most_recent': 'Most Recent',
+          'label_older': 'Older',
+          'label_apply': 'Apply',
+
         },
         'bn_BD': {
           'greeting': 'হ্যালো',
@@ -61,8 +65,7 @@ class Languages extends Translations {
           'input_hint_oxygen_saturation': '88',
           'input_hint_systolic_bp': 'mmHg',
           'input_hint_bpm': 'bpm (optional)',
-        'title_measurement_in_°F': 'Measurement in °F',
-
+          'title_measurement_in_°F': 'Measurement in °F',
           'title_measurement_in_feet_inch': 'Measurement in Feet inch',
           'input_label_temp': 'Input Temperature in °C',
           'input_label_input_height_cm': 'Input Height (Centimeter)',
@@ -79,6 +82,10 @@ class Languages extends Translations {
           'label_input_height_inch': 'Input Height(Inch)',
           'input_label_hint_height_feet': '5 feet',
           'input_label_hint_height_inch': '0 inch',
+          'label_most_recent': 'Most Recent',
+          'label_older': 'Older',
+          'label_apply': 'Apply',
+
         },
       };
 }

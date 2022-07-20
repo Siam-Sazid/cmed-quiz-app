@@ -58,6 +58,9 @@ class LoginPage extends GetView<LoginController> {
                   height: 8,
                 ),
                 CMEDFilteringAndSortOption(
+                  SizedBox(width: MediaQuery.of(context).size.width,
+                    height: 240,
+                    child: const Card(child: Text('Filtering Option'),),),
                   onClickSortButton: () => {
                     debugPrint("onClickSortButton click"),
                   },

@@ -44,6 +44,9 @@ class PrescriptionList extends GetView<PrescriptionListController> {
               padding:
                   const EdgeInsets.symmetric(horizontal: 12.0, vertical: 2),
               child: CMEDFilteringAndSortOption(
+                SizedBox(width: MediaQuery.of(context).size.width,
+                  height: 240,
+                  child: const Card(child: Text('Prescription filtering'),),),
                 onClickSortButton: () => {
                   debugPrint("onClickSortButton click"),
                 },
