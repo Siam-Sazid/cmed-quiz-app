@@ -46,22 +46,34 @@ class TempInputPage extends GetView<TempInputController> {
                         height: 4,
                       ),
                       Row(
-                        children: <Widget>[
-                          Text(
-                            'title_measurement_in_°F'.tr,
-                            style: const TextStyle(
-                              fontSize: 14.0,
-                              fontWeight: FontWeight.bold,
-                            ),
+                        crossAxisAlignment: CrossAxisAlignment.center,
+                        mainAxisAlignment: MainAxisAlignment.start,
+                        children: [
+                          const SizedBox(
+                            width: 2,
                           ),
-                          Padding(
-                            padding: const EdgeInsets.only(left: 174.0),
+                          Expanded(
+                              flex: 7,
+                              child: Text('title_measurement_in_°F'.tr,
+                                  style: const TextStyle(
+                                      color: CMEDColor.blackColor,
+                                      fontSize: 14,
+                                      fontWeight: FontWeight.bold))),
+                          const SizedBox(
+                            width: 8,
+                          ),
+                          Expanded(
+                            flex: 1,
                             child: SvgPicture.asset(
                               width: 42,
                               "assets/images/measurement/icon_reverse.svg",
                             ),
-                          )
+                          ),
                         ],
+                      ),
+
+                      const SizedBox(
+                        height: 8,
                       ),
                       Padding(
                         padding: const EdgeInsets.symmetric(horizontal: 2.0),
@@ -69,6 +81,9 @@ class TempInputPage extends GetView<TempInputController> {
                           'input_label_temp'.tr,
                           style: CMEDTextUtils.inputTextLabelStyle,
                         ),
+                      ),
+                      const SizedBox(
+                        height: 4,
                       ),
                       CMEDTextField('input_hint_temp'.tr),
                       const SizedBox(
