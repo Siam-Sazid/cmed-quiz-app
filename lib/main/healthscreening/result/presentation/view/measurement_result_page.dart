@@ -74,7 +74,7 @@ class MeasurementResultPage extends GetView<MeasurementResultController> {
                             const Expanded(
                                 flex: 7,
                                 child: Padding(
-                                  padding: EdgeInsets.all(4.0),
+                                  padding: EdgeInsets.all(8.0),
                                   child: Text("Remeasure Body Mass Index",
                                       style: TextStyle(
                                         color: CMEDColor.blackColor,
@@ -87,9 +87,12 @@ class MeasurementResultPage extends GetView<MeasurementResultController> {
                             ),
                             Expanded(
                               flex: 1,
-                              child: SvgPicture.asset(
-                                width: 24,
-                                "assets/images/measurement/circle.svg",
+                              child: Padding(
+                                padding: const EdgeInsets.all(8.0),
+                                child: SvgPicture.asset(
+                                  width: 24,
+                                  "assets/images/measurement/circle.svg",
+                                ),
                               ),
                             ),
                           ],
@@ -98,50 +101,63 @@ class MeasurementResultPage extends GetView<MeasurementResultController> {
                       const SizedBox(
                         height: 8,
                       ),
-                      Row(
-                        crossAxisAlignment: CrossAxisAlignment.center,
-                        mainAxisAlignment: MainAxisAlignment.start,
-                        children: [
-                          const SizedBox(
-                            width: 2,
-                          ),
-                          Container(
-                            width: 105.0,
-                            height: 105.0,
-                            decoration: BoxDecoration(
-                              border: Border.all(width: 2, color: Colors.blue),
-                              shape: BoxShape.circle,
+                      Padding(
+                        padding: const EdgeInsets.fromLTRB(0,8.0,0,0),
+                        child: Row(
+                          crossAxisAlignment: CrossAxisAlignment.center,
+                          mainAxisAlignment: MainAxisAlignment.start,
+                          children: [
+                            const SizedBox(
+                              width: 2,
                             ),
-                            child: Column(
-                              children: [
-                                const SizedBox(
-                                  height: 8,
-                                ),
-                                SvgPicture.asset(
-                                  width: 48,
-                                  "assets/images/measurement/bmi.svg",
-                                  alignment: Alignment.center,
-                                ),
-                                const SizedBox(
-                                  height: 4,
-                                ),
-                                const Text("normal",
+                            Container(
+                              width: 115.0,
+                              height: 115.0,
+                              decoration: BoxDecoration(
+                                border: Border.all(width: 4, color: Colors.yellowAccent),
+                                shape: BoxShape.circle,
+                              ),
+
+                              child: Column(
+                                children: [
+                                  const SizedBox(
+                                    height: 12,
+                                  ),
+                                  SvgPicture.asset(
+                                    width: 56,
+                                    "assets/images/measurement/bmi.svg",
+                                    alignment: Alignment.center,
+                                  ),
+                                  const SizedBox(
+                                    height: 4,
+                                  ),
+                                  const Text("Normal",
+                                      style: TextStyle(
+                                          color: CMEDColor.blackColor,
+                                          fontSize: 16,
+                                          fontWeight: FontWeight.bold)),
+                                ],
+                              ),
+                            ),
+
+                            const Expanded(
+                              flex: 1,
+                              child: Padding(
+                                padding: EdgeInsets.fromLTRB(16.0,0.0,0.0,0.0),
+                                child: Text(
+                                    "Normal blood pressure. Please maintain this pressure by regular physical activity and balanced diet.",
                                     style: TextStyle(
                                         color: CMEDColor.blackColor,
-                                        fontSize: 16,
-                                        fontWeight: FontWeight.bold)),
-                              ],
+                                        fontSize: 14,
+                                      )),
+
+                              ),
                             ),
-                          ),
-                          const SizedBox(
-                            width: 8,
-                          ),
-                          const Expanded(
-                            flex: 1,
-                            child: Text(
-                                "adsadssfsfadsfdsfsdahkjjkkkkkkllkljuihughygftdrxrvftghbhbhbjbhhb"),
-                          ),
-                        ],
+                          ],
+                        ),
+                      ),
+                      const SizedBox(
+                        height: 8,
                       ),
                       SvgPicture.asset(
                         width: 42,
@@ -149,7 +165,7 @@ class MeasurementResultPage extends GetView<MeasurementResultController> {
                         "assets/images/measurement/underline.svg",
                       ),
                       const SizedBox(
-                        height: 4,
+                        height: 8,
                       ),
                       Row(
                         crossAxisAlignment: CrossAxisAlignment.center,
@@ -173,7 +189,7 @@ class MeasurementResultPage extends GetView<MeasurementResultController> {
                                   Text("114.5",
                                       style: TextStyle(
                                           color: CMEDColor.primaryColor,
-                                          fontSize: 14,
+                                          fontSize: 18,
                                           fontWeight: FontWeight.bold)),
                                   SizedBox(
                                     height: 8,
@@ -203,7 +219,7 @@ class MeasurementResultPage extends GetView<MeasurementResultController> {
                                   Text("22.4",
                                       style: TextStyle(
                                           color: CMEDColor.primaryColor,
-                                          fontSize: 14,
+                                          fontSize: 18,
                                           fontWeight: FontWeight.bold)),
                                   SizedBox(
                                     height: 8,
@@ -233,7 +249,7 @@ class MeasurementResultPage extends GetView<MeasurementResultController> {
                                   Text("114.5",
                                       style: TextStyle(
                                           color: CMEDColor.primaryColor,
-                                          fontSize: 14,
+                                          fontSize: 18,
                                           fontWeight: FontWeight.bold)),
                                   SizedBox(
                                     height: 8,
@@ -243,6 +259,7 @@ class MeasurementResultPage extends GetView<MeasurementResultController> {
                                         color: CMEDColor.blackColor,
                                         fontSize: 14,
                                       )),
+
                                 ],
                               )),
                         ],
@@ -250,6 +267,7 @@ class MeasurementResultPage extends GetView<MeasurementResultController> {
                     ],
                   ),
                 ),
+
               ),
             ),
             Padding(
