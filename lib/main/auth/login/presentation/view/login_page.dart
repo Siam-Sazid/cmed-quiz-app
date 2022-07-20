@@ -1,12 +1,8 @@
 import 'package:cmed_user_app_flutter/main/auth/login/presentation/controller/login_controller.dart';
 import 'package:cmed_user_app_flutter/main/healthscreening/presentation/view/screening_report_home_page.dart';
 import 'package:cmed_user_app_flutter/widget/cmed_primary_elevated_button.dart';
-import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-
-import '../../../../../widget/cmed_filtering_and_sort_options.dart';
-import '../../../../../widget/cmed_from_to_date_picker.dart';
 import '../../../../../widget/cmed_header_without_back.dart';
 import '../../../../healthrecord/presentation/view/health_record_home_page.dart';
 import '../../domain/dto/user_dto.dart';
@@ -25,7 +21,7 @@ class LoginPage extends GetView<LoginController> {
           mainAxisAlignment: MainAxisAlignment.start,
           children: [
             CMEDHeaderWithoutBack(
-              UserDTO(fullName: "Eram Noor",contactNumber: "01911-983336"),
+              UserDTO(fullName: "Eram Noor",contactNumber: "01911-983336"),notificationCount:9,
             ),
             const SizedBox(
               height: 16,
