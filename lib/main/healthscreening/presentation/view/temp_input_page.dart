@@ -8,6 +8,7 @@ import '../../../../utils/text_utils.dart';
 import '../../../../widget/cmed_header_with_back.dart';
 import '../../../../widget/cmed_text_field.dart';
 import '../../../../widget/cmed_white_elevated_button.dart';
+import '../../../../widget/cmed_white_elevated_icon_button.dart';
 import '../../../auth/login/domain/dto/user_dto.dart';
 import '../controller/temp_input_controller.dart';
 
@@ -76,12 +77,17 @@ class TempInputPage extends GetView<TempInputController> {
                 ),
               ),
             ),
-            CMEDWhiteElevatedButton(
-              'label_enter'.tr,
-                  () => {
-                Get.back(),
-              },
-              width: MediaQuery.of(context).size.width - 48,
+            Padding(
+              padding:
+              const EdgeInsets.symmetric(vertical: 8.0, horizontal: 12.0),
+              child: Row(
+                children: [
+                  Expanded(
+                    child: CMEDWhiteIconElevatedButton('label_enter'.tr,
+                            () => {}, Icons.file_upload_outlined),
+                  ),
+                ],
+              ),
             ),
           ],
         ),

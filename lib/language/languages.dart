@@ -18,6 +18,7 @@ class Languages extends Translations {
           'input_label_oxygen_saturation': 'Input Oxygen Saturation Data',
           'input_hint_oxygen_saturation': '88',
           'title_measurement_in_°F': 'Measurement in °F',
+          'title_measurement_in_feet_inch': 'Measurement in Feet inch',
           'input_label_pulse_rate': 'Input Pulse Rate',
           'input_hint_systolic_bp': 'mmHg',
           'input_hint_bpm': 'bpm (optional)',
@@ -31,6 +32,9 @@ class Languages extends Translations {
           'label_download': 'Download',
           'label_upload': 'Upload',
           'label_share': 'Share',
+          'label_input_height_feet': 'Input Height(Feet)',
+          'label_input_height_inch': 'Input Height(Inch)',
+          'input_label_input_height_cm': 'Input Height (Centimeter)',
         },
         'bn_BD': {
           'greeting': 'হ্যালো',
@@ -50,7 +54,9 @@ class Languages extends Translations {
           'input_hint_systolic_bp': 'mmHg',
           'input_hint_bpm': 'bpm (optional)',
           'title_measurement_in_°F': 'Measurement in °F',
+          'title_measurement_in_feet_inch': 'Measurement in Feet inch',
           'input_label_temp': 'Input Temperature in °C',
+          'input_label_input_height_cm': 'Input Height (Centimeter)',
           'input_hint_temp': '99°C',
           'label_select_date': 'Select Date',
           'label_sort': 'Sort',
@@ -60,6 +66,8 @@ class Languages extends Translations {
           'label_download': 'Download',
           'label_upload': 'Upload',
           'label_share': 'Share',
+          'label_input_height_feet': 'Input Height(Feet)',
+          'label_input_height_inch': 'Input Height(Inch)',
         },
       };
 }
