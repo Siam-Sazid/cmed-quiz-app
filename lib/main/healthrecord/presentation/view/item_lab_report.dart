@@ -16,52 +16,58 @@ class ItemLabReport extends StatelessWidget {
       margin: const EdgeInsets.symmetric(vertical: 0, horizontal: 8),
       child: Card(
         elevation: 2,
-        child: Row(
-          children: [
-            Padding(
-                padding: const EdgeInsets.all(12),
-                child: SvgPicture.asset(
-                    width: 48, "assets/images/healthrecord/ic_lab_report.svg")),
-            Expanded(
-                child: Padding(
-              padding: const EdgeInsets.symmetric(vertical: 16),
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Padding(
-                    padding:
-                        const EdgeInsets.symmetric(vertical: 2, horizontal: 8),
-                    child: Text('Report Date: ${item.reportDate}',
-                        style: CMEDTextUtils.itemTitleTextStyle),
-                  ),
-                  Padding(
-                    padding:
-                        const EdgeInsets.symmetric(vertical: 2, horizontal: 8),
-                    child: Text(
-                      item.facilityName ?? '',
-                      style: CMEDTextUtils.itemSubtitleTextStyle,
+        child: InkWell(
+          onTap: () => {
+            if (onClickAction != null) {onClickAction!()},
+          },
+          child: Row(
+            children: [
+              Padding(
+                  padding: const EdgeInsets.all(12),
+                  child: SvgPicture.asset(
+                      width: 48,
+                      "assets/images/healthrecord/ic_lab_report.svg")),
+              Expanded(
+                  child: Padding(
+                padding: const EdgeInsets.symmetric(vertical: 16),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Padding(
+                      padding: const EdgeInsets.symmetric(
+                          vertical: 2, horizontal: 8),
+                      child: Text('Report Date: ${item.reportDate}',
+                          style: CMEDTextUtils.itemTitleTextStyle),
                     ),
-                  ),
-                  Padding(
-                    padding:
-                        const EdgeInsets.symmetric(vertical: 2, horizontal: 8),
-                    child: Text(
-                      item.name ?? '',
-                      style: CMEDTextUtils.itemSubtitleTextStyle,
+                    Padding(
+                      padding: const EdgeInsets.symmetric(
+                          vertical: 2, horizontal: 8),
+                      child: Text(
+                        item.facilityName ?? '',
+                        style: CMEDTextUtils.itemSubtitleTextStyle,
+                      ),
                     ),
-                  ),
-                  Padding(
-                    padding:
-                        const EdgeInsets.symmetric(vertical: 2, horizontal: 8),
-                    child: Text('Uploaded: ${item.reportDate}',
-                        style: CMEDTextUtils.itemSubtitleTextStyle),
-                  ),
-                ],
-              ),
-            )),
-            const Padding(
-                padding: EdgeInsets.all(8), child: Icon(Icons.navigate_next))
-          ],
+                    Padding(
+                      padding: const EdgeInsets.symmetric(
+                          vertical: 2, horizontal: 8),
+                      child: Text(
+                        item.name ?? '',
+                        style: CMEDTextUtils.itemSubtitleTextStyle,
+                      ),
+                    ),
+                    Padding(
+                      padding: const EdgeInsets.symmetric(
+                          vertical: 2, horizontal: 8),
+                      child: Text('Uploaded: ${item.reportDate}',
+                          style: CMEDTextUtils.itemSubtitleTextStyle),
+                    ),
+                  ],
+                ),
+              )),
+              const Padding(
+                  padding: EdgeInsets.all(8), child: Icon(Icons.navigate_next))
+            ],
+          ),
         ),
       ),
     );

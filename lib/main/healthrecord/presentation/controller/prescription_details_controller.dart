@@ -1,5 +1,5 @@
 import 'package:cmed_user_app_flutter/api/all_url.dart';
-import 'package:cmed_user_app_flutter/main/healthrecord/data/prescription_base_repository.dart';
+import 'package:cmed_user_app_flutter/main/healthrecord/data/i_prescription_base_repository.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 

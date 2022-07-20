@@ -5,6 +5,8 @@ import 'package:flutter/src/widgets/framework.dart';
 import 'package:get/get.dart';
 import 'package:get/get_state_manager/src/simple/get_view.dart';
 
+import '../../../../widget/cmed_filtering_and_sort_options.dart';
+import '../../../../widget/cmed_from_to_date_picker.dart';
 import '../../../../widget/cmed_header_with_back.dart';
 import '../../../../widget/cmed_white_elevated_icon_button.dart';
 import '../../../auth/login/domain/dto/user_dto.dart';
@@ -28,6 +30,30 @@ class LabReportList extends GetView<LabReportListController> {
             ),
             const SizedBox(
               height: 8,
+            ),
+            Padding(
+              padding:
+              const EdgeInsets.symmetric(horizontal: 12.0, vertical: 8),
+              child: CMEDFromToDatePicker(
+                onClickFromDate: () => {
+                  debugPrint("onClickFromDate click"),
+                },
+                onClickToDate: () => {
+                  debugPrint("onClickToDate click"),
+                },
+              ),
+            ),
+            Padding(
+              padding:
+              const EdgeInsets.symmetric(horizontal: 12.0, vertical: 2),
+              child: CMEDFilteringAndSortOption(
+                onClickSortButton: () => {
+                  debugPrint("onClickSortButton click"),
+                },
+                onClickFilterButton: () => {
+                  debugPrint("onClickFilterButton click"),
+                },
+              ),
             ),
             Obx(
               () => Expanded(
