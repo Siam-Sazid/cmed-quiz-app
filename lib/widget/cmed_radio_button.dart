@@ -8,19 +8,22 @@ class CMEDRadioButton extends StatefulWidget {
    Function onSelectedItem;
    List<RadioItem> radioItems = [];
    bool? isHorizontal = false;
-   RadioItem selectedValue = RadioItem("Yes");
+   bool? isSelectDefaultValue = false;
 
-  CMEDRadioButton(this.onSelectedItem,this.radioItems,{Key? key,this.isHorizontal}) : super(key: key);
+
+  CMEDRadioButton(this.onSelectedItem,this.radioItems,{Key? key,this.isHorizontal,this.isSelectDefaultValue}) : super(key: key);
 
   @override
   State<CMEDRadioButton> createState() => _CMEDRadioButtonState();
 }
 
 class _CMEDRadioButtonState extends State<CMEDRadioButton> {
-  RadioItem? _selectedValue;
+  RadioItem? _selectedValue = RadioItem('');
   @override
   Widget build(BuildContext context) {
-    _selectedValue ??= widget.radioItems[0];
+    if(widget.isSelectDefaultValue !=null  && widget.isSelectDefaultValue!) {
+      _selectedValue ??= widget.radioItems[0];
+    }
     return RadioGroup<RadioItem>.builder(
       direction: widget.isHorizontal ?? false?Axis.horizontal:Axis.vertical,
       groupValue: _selectedValue!,

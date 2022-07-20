@@ -1,13 +1,14 @@
+import 'package:cmed_user_app_flutter/widget/bottomsheet/bottom_sheet_navigator.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-
 import '../utils/color_util.dart';
 
 class CMEDFilteringAndSortOption extends StatefulWidget {
   Function? onClickSortButton;
   Function? onClickFilterButton;
+  Widget filteringOptionUI;
 
-  CMEDFilteringAndSortOption(
+  CMEDFilteringAndSortOption(this.filteringOptionUI,
       {Key? key, this.onClickSortButton, this.onClickFilterButton})
       : super(key: key);
 
@@ -24,7 +25,6 @@ class _CMEDFilteringAndSortOptionState
       padding: const EdgeInsets.all(0.0),
       child: Column(
         children: [
-
           Row(
             crossAxisAlignment: CrossAxisAlignment.center,
             mainAxisAlignment: MainAxisAlignment.start,
@@ -40,10 +40,8 @@ class _CMEDFilteringAndSortOptionState
                     elevation: 2,
                     child: InkWell(
                       splashColor: CMEDColor.accentBackgroundColor,
-                      onTap: (){
-                        if(widget.onClickSortButton!=null) {
-                          widget.onClickSortButton!();
-                        }
+                      onTap: () {
+                        CMEDBottomSheetNavigator.openSortBottomSheet((data) {});
                       },
                       child: Padding(
                         padding: const EdgeInsets.symmetric(
@@ -56,13 +54,14 @@ class _CMEDFilteringAndSortOptionState
                               color: CMEDColor.primaryColor,
                               size: 18,
                             ),
-                            const SizedBox(width: 4,),
+                            const SizedBox(
+                              width: 4,
+                            ),
                             Text('label_sort'.tr,
                                 style: const TextStyle(
                                     color: CMEDColor.primaryColor,
                                     fontSize: 12,
                                     fontWeight: FontWeight.bold)),
-
                           ],
                         ),
                       ),
@@ -82,8 +81,10 @@ class _CMEDFilteringAndSortOptionState
                     elevation: 2,
                     child: InkWell(
                       splashColor: CMEDColor.accentBackgroundColor,
-                      onTap: (){
-                        if(widget.onClickFilterButton!=null) {
+                      onTap: () {
+                        CMEDBottomSheetNavigator.openFilteringBottomSheet(
+                            widget.filteringOptionUI);
+                        if (widget.onClickFilterButton != null) {
                           widget.onClickFilterButton!();
                         }
                       },
@@ -98,13 +99,14 @@ class _CMEDFilteringAndSortOptionState
                               color: CMEDColor.primaryColor,
                               size: 18,
                             ),
-                            const SizedBox(width: 4,),
+                            const SizedBox(
+                              width: 4,
+                            ),
                             Text('label_filter'.tr,
                                 style: const TextStyle(
                                     color: CMEDColor.primaryColor,
                                     fontSize: 12,
                                     fontWeight: FontWeight.bold)),
-
                           ],
                         ),
                       ),

@@ -47,6 +47,9 @@ class LabReportList extends GetView<LabReportListController> {
               padding:
               const EdgeInsets.symmetric(horizontal: 12.0, vertical: 2),
               child: CMEDFilteringAndSortOption(
+                SizedBox(width: MediaQuery.of(context).size.width,
+                  height: 240,
+                  child: const Card(child: Text('Lab Report filtering'),),),
                 onClickSortButton: () => {
                   debugPrint("onClickSortButton click"),
                 },

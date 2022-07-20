@@ -34,6 +34,9 @@ class Languages extends Translations {
           'label_download': 'Download',
           'label_upload': 'Upload',
           'label_share': 'Share',
+          'label_most_recent': 'Most Recent',
+          'label_older': 'Older',
+          'label_apply': 'Apply',
         },
         'bn_BD': {
           'greeting': 'হ্যালো',
@@ -55,7 +58,7 @@ class Languages extends Translations {
           'input_hint_oxygen_saturation': '88',
           'input_hint_systolic_bp': 'mmHg',
           'input_hint_bpm': 'bpm (optional)',
-        'title_measurement_in_°F': 'Measurement in °F',
+          'title_measurement_in_°F': 'Measurement in °F',
           'input_label_temp': 'Input Temperature in °C',
           'input_hint_temp': '99°C',
           'label_select_date': 'Select Date',
@@ -66,6 +69,9 @@ class Languages extends Translations {
           'label_download': 'Download',
           'label_upload': 'Upload',
           'label_share': 'Share',
+          'label_most_recent': 'Most Recent',
+          'label_older': 'Older',
+          'label_apply': 'Apply',
       },
       };
 }
