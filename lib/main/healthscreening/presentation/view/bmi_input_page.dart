@@ -54,7 +54,7 @@ class BmiInputPage extends GetView<BmiInputController> {
                             width: 2,
                           ),
                           Expanded(
-                              flex: 6,
+                              flex: 7,
                               child: Text('title_measurement_in_feet_inch'.tr,
                                   style: const TextStyle(
                                       color: CMEDColor.blackColor,
@@ -64,13 +64,17 @@ class BmiInputPage extends GetView<BmiInputController> {
                             width: 8,
                           ),
                           Expanded(
-                              flex: 1,
-                                child: SvgPicture.asset(
-                                  width: 42,
-                                  "assets/images/measurement/icon_reverse.svg",
-                                ),
-                              ),
+                            flex: 1,
+                            child: SvgPicture.asset(
+                              width: 42,
+                              "assets/images/measurement/icon_reverse.svg",
+                            ),
+                          ),
                         ],
+                      ),
+
+                      const SizedBox(
+                        height: 8,
                       ),
                       Padding(
                         padding: const EdgeInsets.symmetric(horizontal: 2.0),
@@ -79,7 +83,13 @@ class BmiInputPage extends GetView<BmiInputController> {
                           style: CMEDTextUtils.inputTextLabelStyle,
                         ),
                       ),
+                      const SizedBox(
+                        height: 8,
+                      ),
                       CMEDTextField('input_hint_temp'.tr),
+                      const SizedBox(
+                        height: 12,
+                      ),
                       Row(
                         crossAxisAlignment: CrossAxisAlignment.center,
                         mainAxisAlignment: MainAxisAlignment.start,
@@ -114,78 +124,16 @@ class BmiInputPage extends GetView<BmiInputController> {
                         mainAxisAlignment: MainAxisAlignment.start,
                         children: [
                           Expanded(
-                              flex: 1,
-                              child: Card(
-                                color: CMEDColor.datePickerBgColor,
-                                margin:
-                                    const EdgeInsets.symmetric(horizontal: 0),
-                                shadowColor: CMEDColor.cardShadowColor,
-                                shape: RoundedRectangleBorder(
-                                  borderRadius: BorderRadius.circular(2.0),
-                                ),
-                                elevation: 2,
-                                child: InkWell(
-                                  splashColor: CMEDColor.accentBackgroundColor,
-                                  onTap: () {
-                                    // if(widget.onClickFromDate!=null) {
-                                    //   widget.onClickFromDate!();
-                                    // }
-                                  },
-                                  child: Padding(
-                                    padding: const EdgeInsets.symmetric(
-                                        vertical: 14.0, horizontal: 14.0),
-                                    child: Row(
-                                      mainAxisAlignment:
-                                          MainAxisAlignment.spaceBetween,
-                                      children: const [
-                                        Text("5 feet",
-                                            style: TextStyle(
-                                                color: CMEDColor
-                                                    .textFieldHintColor,
-                                                fontSize: 14)),
-                                      ],
-                                    ),
-                                  ),
-                                ),
-                              )),
+                            flex: 1,
+                            child: CMEDTextField("5 feet"),
+                          ),
                           const SizedBox(
                             width: 8,
                           ),
                           Expanded(
-                              flex: 1,
-                              child: Card(
-                                color: CMEDColor.datePickerBgColor,
-                                margin:
-                                    const EdgeInsets.symmetric(horizontal: 0),
-                                shadowColor: CMEDColor.cardShadowColor,
-                                shape: RoundedRectangleBorder(
-                                  borderRadius: BorderRadius.circular(2.0),
-                                ),
-                                elevation: 2,
-                                child: InkWell(
-                                  splashColor: CMEDColor.accentBackgroundColor,
-                                  onTap: () {
-                                    // if(widget.onClickToDate!=null) {
-                                    //   widget.onClickToDate!();
-                                    // }
-                                  },
-                                  child: Padding(
-                                    padding: const EdgeInsets.symmetric(
-                                        vertical: 14.0, horizontal: 14.0),
-                                    child: Row(
-                                      mainAxisAlignment:
-                                          MainAxisAlignment.spaceBetween,
-                                      children: const [
-                                        Text("0 inch",
-                                            style: TextStyle(
-                                                color: CMEDColor
-                                                    .textFieldHintColor,
-                                                fontSize: 14)),
-                                      ],
-                                    ),
-                                  ),
-                                ),
-                              )),
+                            flex: 1,
+                            child: CMEDTextField("0 inch"),
+                          ),
                         ],
                       )
                     ],

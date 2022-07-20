@@ -1,12 +1,30 @@
+import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
+import '../../../../api/all_url.dart';
 import '../../../../base/base_controller.dart';
 import '../../../../base/base_repositroy.dart';
 
 class LabReportListController extends IBaseController {
-  var isLoggedIn = false.obs;
+  var labReportList = [].obs;
   final IBaseRepository repository;
 
   LabReportListController({required this.repository});
+
+  @override
+  void onInit() {
+    super.onInit();
+    getLabReports();
+  }
+
+  getLabReports() {
+    if (isLoading.isTrue) return;
+    isLoading.value = true;
+    repository.receiveData(AllUrl.getLabReportListUrl()).then((value) {
+      isLoading.value = false;
+      labReportList.value = value;
+      debugPrint(value);
+    });
+  }
 
 }

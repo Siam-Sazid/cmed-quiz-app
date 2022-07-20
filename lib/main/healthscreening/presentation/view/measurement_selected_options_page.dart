@@ -23,7 +23,7 @@ class MeasurementSelectedOptionsPage
   Widget build(BuildContext context) {
     return Scaffold(
       body: SafeArea(
-        child: ListView(
+        child: Column(
           children: [
             CMEDHeaderWithBack(
               "Health Screening",
@@ -35,14 +35,13 @@ class MeasurementSelectedOptionsPage
             const SizedBox(
               height: 12,
             ),
-            Padding(
-              padding: const EdgeInsets.only(left: 8.0,right: 8.0),
-              child: Row(
-                mainAxisAlignment: MainAxisAlignment.start,
+            Expanded(
+              child: GridView(
+                shrinkWrap: false,
+                gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
+                  crossAxisCount: 3,
+                ),
                 children: [
-                  const SizedBox(
-                    height: 8,
-                  ),
                   ItemMeasurementCard(
                     'Blood',
                     "assets/images/measurement/bp.svg",
@@ -51,9 +50,6 @@ class MeasurementSelectedOptionsPage
                       // debugPrint("ItemHealthRecordHome click"),
                       Get.toNamed(BpInputPage.PATH),
                     },
-                  ),
-                  const SizedBox(
-                    height: 8,
                   ),
                   ItemMeasurementCard(
                     'Blood',
@@ -73,21 +69,6 @@ class MeasurementSelectedOptionsPage
                       Get.toNamed(OxygenSaturationInputPage.PATH),
                     },
                   ),
-                ],
-              ),
-            ),
-            const SizedBox(
-              height: 8,
-            ),
-            Padding(
-              padding: const EdgeInsets.only(left: 8.0),
-              child: Row(
-                mainAxisAlignment: MainAxisAlignment.start,
-
-                children: [
-                  const SizedBox(
-                    height: 8,
-                  ),
                   ItemMeasurementCard(
                     'Body',
                     "assets/images/measurement/temp.svg",
@@ -97,18 +78,13 @@ class MeasurementSelectedOptionsPage
                       Get.toNamed(TempInputPage.PATH),
                     },
                   ),
-                  const SizedBox(
-                    height: 8,
-                  ),
                   ItemMeasurementCard(
-                    'Body Mass',
-                    "assets/images/measurement/bmi.svg",
-                    subTitle: 'Index',
+                      'Body Mass', "assets/images/measurement/bmi.svg",
+                      subTitle: 'Index',
                       onClickAction: () => {
-                        // debugPrint("ItemHealthRecordHome click"),
-                        Get.toNamed(BmiInputPage.PATH),
-                      }
-                  ),
+                            // debugPrint("ItemHealthRecordHome click"),
+                            Get.toNamed(BmiInputPage.PATH),
+                          }),
                 ],
               ),
             ),

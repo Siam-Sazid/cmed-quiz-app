@@ -14,8 +14,17 @@ class CMEDTextUtils {
       color: CMEDColor.textFieldTextColor,
       fontSize: 12,
       fontWeight: FontWeight.w400);
+  static var itemTitleTextStyle = const TextStyle(
+      color: CMEDColor.textFieldTextColor,
+      fontSize: 14,
+      fontWeight: FontWeight.w700);
+  static var itemSubtitleTextStyle = const TextStyle(
+      color: CMEDColor.textFieldTextColor,
+      fontSize: 12,
+      fontWeight: FontWeight.w300);
   static var hintTextStyle = const TextStyle(
       color: CMEDColor.textFieldHintColor,
       fontSize: 12,
       fontWeight: FontWeight.w400);
+
 }
