@@ -74,7 +74,7 @@ class BmiInputPage extends GetView<BmiInputController> {
                       ),
 
                       const SizedBox(
-                        height: 8,
+                        height: 4,
                       ),
                       Padding(
                         padding: const EdgeInsets.symmetric(horizontal: 2.0),
@@ -84,11 +84,11 @@ class BmiInputPage extends GetView<BmiInputController> {
                         ),
                       ),
                       const SizedBox(
-                        height: 8,
+                        height: 4,
                       ),
                       CMEDTextField('input_hint_temp'.tr),
                       const SizedBox(
-                        height: 12,
+                        height: 4,
                       ),
                       Row(
                         crossAxisAlignment: CrossAxisAlignment.center,
@@ -105,7 +105,7 @@ class BmiInputPage extends GetView<BmiInputController> {
                                       fontSize: 14,
                                       fontWeight: FontWeight.bold))),
                           const SizedBox(
-                            width: 8,
+                            width: 4,
                           ),
                           Expanded(
                               flex: 1,
@@ -117,7 +117,7 @@ class BmiInputPage extends GetView<BmiInputController> {
                         ],
                       ),
                       const SizedBox(
-                        height: 8,
+                        height: 4,
                       ),
                       Row(
                         crossAxisAlignment: CrossAxisAlignment.center,
@@ -125,14 +125,14 @@ class BmiInputPage extends GetView<BmiInputController> {
                         children: [
                           Expanded(
                             flex: 1,
-                            child: CMEDTextField("5 feet"),
+                            child: CMEDTextField('input_label_hint_height_feet'.tr),
                           ),
                           const SizedBox(
-                            width: 8,
+                            width: 4,
                           ),
                           Expanded(
                             flex: 1,
-                            child: CMEDTextField("0 inch"),
+                            child: CMEDTextField('input_label_hint_height_inch'.tr),
                           ),
                         ],
                       )

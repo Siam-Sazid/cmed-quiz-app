@@ -38,6 +38,8 @@ class Languages extends Translations {
           'label_input_height_feet': 'Input Height(Feet)',
           'label_input_height_inch': 'Input Height(Inch)',
           'input_label_input_height_cm': 'Input Height (Centimeter)',
+          'input_label_hint_height_feet': '5 feet',
+          'input_label_hint_height_inch': '0 inch',
         },
         'bn_BD': {
           'greeting': 'হ্যালো',
@@ -75,6 +77,8 @@ class Languages extends Translations {
           'label_share': 'Share',
           'label_input_height_feet': 'Input Height(Feet)',
           'label_input_height_inch': 'Input Height(Inch)',
+          'input_label_hint_height_feet': '5 feet',
+          'input_label_hint_height_inch': '0 inch',
         },
       };
 }
