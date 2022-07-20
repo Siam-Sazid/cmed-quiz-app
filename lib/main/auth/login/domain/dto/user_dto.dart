@@ -24,6 +24,8 @@ class UserDTO {
         this.type,
         this.createdAt,
         this.deleted,
+        this.fullName,
+        this.contactNumber,
         this.used});
 
   UserDTO.fromJson(Map<String, dynamic> json) {
