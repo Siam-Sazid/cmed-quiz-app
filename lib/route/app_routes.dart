@@ -18,6 +18,7 @@ import '../main/healthscreening/presentation/view/bp_input_page.dart';
 import '../main/healthscreening/presentation/view/measurement_selected_options_page.dart';
 import '../main/healthscreening/presentation/view/screening_report_home_page.dart';
 import '../main/healthscreening/presentation/view/temp_input_page.dart';
+import '../main/healthscreening/result/presentation/view/measurement_result_page.dart';
 import '../main/sidemenu/menu_dashboard_page.dart';
 import '../prefkey/pref_key.dart';
 
@@ -35,6 +36,7 @@ class AppRoutes{
     list.add( GetPage(name: OxygenSaturationInputPage.PATH, page: () =>  OxygenSaturationInputPage()));
     list.add( GetPage(name: TempInputPage.PATH, page: () =>  TempInputPage()));
     list.add( GetPage(name: BmiInputPage.PATH, page: () =>  BmiInputPage()));
+    list.add( GetPage(name: MeasurementResultPage.PATH, page: () =>  MeasurementResultPage()));
 
     list.add( GetPage(name: HealthRecordHomePage.PATH, page: () => HealthRecordHomePage()));
     list.add( GetPage(name: PrescriptionList.PATH, binding: PrescriptionListBinding(), page: () => PrescriptionList()));
