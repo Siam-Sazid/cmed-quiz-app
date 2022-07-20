@@ -13,4 +13,7 @@ class AllUrl {
   static String getPrescriptionFileUrl(prescriptionId) {
     return "prescription_file";
   }
+  static String getLabReportFileUrl(prescriptionId) {
+    return "prescription_file";
+  }
 }

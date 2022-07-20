@@ -3,7 +3,7 @@ import 'package:flutter/material.dart';
 
 import '../../auth/login/domain/dto/user_dto.dart';
 import 'i_prescription_remote_data_provider.dart';
-import 'prescription_base_repository.dart';
+import 'i_prescription_base_repository.dart';
 
 class PrescriptionRepository implements IPrescriptionBaseRepository {
   final IPrescriptionRemoteDataProvider provider;
