@@ -11,6 +11,7 @@ import '../../../../widget/cmed_text_field.dart';
 import '../../../../widget/cmed_white_elevated_button.dart';
 import '../../../../widget/cmed_white_elevated_icon_button.dart';
 import '../../../auth/login/domain/dto/user_dto.dart';
+import '../../result/presentation/view/measurement_result_page.dart';
 import '../controller/bmi_input_controller.dart';
 
 class BmiInputPage extends GetView<BmiInputController> {
@@ -150,7 +151,7 @@ class BmiInputPage extends GetView<BmiInputController> {
                     child: CMEDWhiteElevatedButton(
                       'label_next'.tr,
                       () => {
-                        Get.back(),
+                      Get.toNamed(MeasurementResultPage.PATH),
                       },
                     ),
                   ),
