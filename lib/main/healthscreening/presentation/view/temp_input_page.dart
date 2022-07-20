@@ -8,6 +8,7 @@ import '../../../../utils/text_utils.dart';
 import '../../../../widget/cmed_header_with_back.dart';
 import '../../../../widget/cmed_text_field.dart';
 import '../../../../widget/cmed_white_elevated_button.dart';
+import '../../../../widget/cmed_white_elevated_icon_button.dart';
 import '../../../auth/login/domain/dto/user_dto.dart';
 import '../controller/temp_input_controller.dart';
 
@@ -45,27 +46,44 @@ class TempInputPage extends GetView<TempInputController> {
                         height: 4,
                       ),
                       Row(
-                        children: <Widget>[
-
-                          Text(
-                            'title_measurement_in_°F'.tr,
-                            style: const TextStyle(
-                              fontSize: 14.0,
-                              fontWeight: FontWeight.bold,
+                        crossAxisAlignment: CrossAxisAlignment.center,
+                        mainAxisAlignment: MainAxisAlignment.start,
+                        children: [
+                          const SizedBox(
+                            width: 2,
+                          ),
+                          Expanded(
+                              flex: 7,
+                              child: Text('title_measurement_in_°F'.tr,
+                                  style: const TextStyle(
+                                      color: CMEDColor.blackColor,
+                                      fontSize: 14,
+                                      fontWeight: FontWeight.bold))),
+                          const SizedBox(
+                            width: 8,
+                          ),
+                          Expanded(
+                            flex: 1,
+                            child: SvgPicture.asset(
+                              width: 42,
+                              "assets/images/measurement/icon_reverse.svg",
                             ),
                           ),
-                          Padding(
-                            padding: const EdgeInsets.only(left: 174.0),
-                            child: SvgPicture.asset(
-                                width: 42,
-                                 "assets/images/measurement/icon_reverse.svg",
-                               ),
-                          )
                         ],
+                      ),
+
+                      const SizedBox(
+                        height: 8,
                       ),
                       Padding(
                         padding: const EdgeInsets.symmetric(horizontal: 2.0),
-                        child: Text('input_label_temp'.tr,style: CMEDTextUtils.inputTextLabelStyle,),
+                        child: Text(
+                          'input_label_temp'.tr,
+                          style: CMEDTextUtils.inputTextLabelStyle,
+                        ),
+                      ),
+                      const SizedBox(
+                        height: 4,
                       ),
                       CMEDTextField('input_hint_temp'.tr),
                       const SizedBox(
@@ -76,17 +94,25 @@ class TempInputPage extends GetView<TempInputController> {
                 ),
               ),
             ),
-            CMEDWhiteElevatedButton(
-              'label_enter'.tr,
-                  () => {
-                Get.back(),
-              },
-              width: MediaQuery.of(context).size.width - 48,
+            Padding(
+              padding:
+                  const EdgeInsets.symmetric(vertical: 8.0, horizontal: 12.0),
+              child: Row(
+                children: [
+                  Expanded(
+                    child: CMEDWhiteElevatedButton(
+                      'label_enter'.tr,
+                      () => {
+                        Get.back(),
+                      },
+                    ),
+                  ),
+                ],
+              ),
             ),
           ],
         ),
       ),
     );
   }
-
 }
