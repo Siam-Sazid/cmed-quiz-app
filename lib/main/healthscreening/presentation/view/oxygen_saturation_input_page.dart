@@ -47,7 +47,10 @@ class OxygenSaturationInputPage extends GetView<OxygenSaturationController> {
                       ),
                       Padding(
                         padding: const EdgeInsets.symmetric(horizontal: 2.0),
-                        child: Text('input_label_oxygen_saturation'.tr,style: CMEDTextUtils.inputTextLabelStyle,),
+                        child: Text(
+                          'input_label_oxygen_saturation'.tr,
+                          style: CMEDTextUtils.inputTextLabelStyle,
+                        ),
                       ),
                       CMEDTextField('input_hint_oxygen_saturation'.tr),
                       const SizedBox(
@@ -58,17 +61,25 @@ class OxygenSaturationInputPage extends GetView<OxygenSaturationController> {
                 ),
               ),
             ),
-            CMEDWhiteElevatedButton(
-              'label_enter'.tr,
-                  () => {
-                Get.back(),
-              },
-              width: MediaQuery.of(context).size.width - 48,
+            Padding(
+              padding:
+                  const EdgeInsets.symmetric(vertical: 8.0, horizontal: 12.0),
+              child: Row(
+                children: [
+                  Expanded(
+                    child: CMEDWhiteElevatedButton(
+                      'label_enter'.tr,
+                      () => {
+                        Get.back(),
+                      },
+                    ),
+                  ),
+                ],
+              ),
             ),
           ],
         ),
       ),
     );
   }
-
 }

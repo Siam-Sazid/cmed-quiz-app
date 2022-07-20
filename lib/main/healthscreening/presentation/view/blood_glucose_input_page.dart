@@ -46,7 +46,10 @@ class BloodGlucoseInputPage extends GetView<BpInputController> {
                       ),
                       Padding(
                         padding: const EdgeInsets.symmetric(horizontal: 2.0),
-                        child: Text('input_label_glucose'.tr,style: CMEDTextUtils.inputTextLabelStyle,),
+                        child: Text(
+                          'input_label_glucose'.tr,
+                          style: CMEDTextUtils.inputTextLabelStyle,
+                        ),
                       ),
                       CMEDTextField('input_hint_glucose'.tr),
                       const SizedBox(
@@ -57,17 +60,25 @@ class BloodGlucoseInputPage extends GetView<BpInputController> {
                 ),
               ),
             ),
-            CMEDWhiteElevatedButton(
-              'label_enter'.tr,
-                  () => {
-                Get.back(),
-              },
-              width: MediaQuery.of(context).size.width - 48,
+            Padding(
+              padding:
+                  const EdgeInsets.symmetric(vertical: 8.0, horizontal: 12.0),
+              child: Row(
+                children: [
+                  Expanded(
+                    child: CMEDWhiteElevatedButton(
+                      'label_enter'.tr,
+                      () => {
+                        Get.back(),
+                      },
+                    ),
+                  ),
+                ],
+              ),
             ),
           ],
         ),
       ),
     );
   }
-
 }
