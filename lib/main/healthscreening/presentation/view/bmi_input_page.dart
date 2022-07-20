@@ -192,7 +192,7 @@ class BmiInputPage extends GetView<BmiInputController> {
                 children: [
                   Expanded(
                     child: CMEDWhiteElevatedButton(
-                      'label_enter'.tr,
+                      'label_next'.tr,
                       () => {
                         Get.back(),
                       },

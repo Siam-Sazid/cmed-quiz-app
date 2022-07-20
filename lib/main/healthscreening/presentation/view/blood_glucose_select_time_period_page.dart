@@ -22,7 +22,7 @@ class BloodGlucoseSelectTimePeriodPage extends GetView<BpInputController> {
         child: Column(
           children: [
             CMEDHeaderWithBack(
-            "Blood Glucose",
+              "Blood Glucose",
               UserDTO(),
               onClickAction: () => {
                 debugPrint("Family member  from  Blood Pressure"),
@@ -47,9 +47,14 @@ class BloodGlucoseSelectTimePeriodPage extends GetView<BpInputController> {
                       ),
                       Padding(
                         padding: const EdgeInsets.symmetric(horizontal: 2.0),
-                        child: Text('label_select_time_period'.tr,style: CMEDTextUtils.inputTextLabelStyle,),
+                        child: Text(
+                          'label_select_time_period'.tr,
+                          style: CMEDTextUtils.inputTextLabelStyle,
+                        ),
                       ),
-                      CMEDTextField('input_hint_blood_glucose'.tr,suffixIcon: const Icon(Icons.arrow_drop_down_outlined,color: CMEDColor.primaryColor)),
+                      CMEDTextField('input_hint_blood_glucose'.tr,
+                          suffixIcon: const Icon(Icons.arrow_drop_down_outlined,
+                              color: CMEDColor.primaryColor)),
                       const SizedBox(
                         height: 4,
                       ),
@@ -58,17 +63,25 @@ class BloodGlucoseSelectTimePeriodPage extends GetView<BpInputController> {
                 ),
               ),
             ),
-            CMEDWhiteElevatedButton(
-              'label_next'.tr,
-                  () => {
-                    Get.toNamed(BloodGlucoseInputPage.PATH),
-              },
-              width: MediaQuery.of(context).size.width - 48,
+            Padding(
+              padding:
+                  const EdgeInsets.symmetric(vertical: 8.0, horizontal: 12.0),
+              child: Row(
+                children: [
+                  Expanded(
+                    child: CMEDWhiteElevatedButton(
+                      'label_next'.tr,
+                      () => {
+                        Get.back(),
+                      },
+                    ),
+                  ),
+                ],
+              ),
             ),
           ],
         ),
       ),
     );
   }
-
 }

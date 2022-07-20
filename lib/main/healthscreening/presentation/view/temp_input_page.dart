@@ -47,7 +47,6 @@ class TempInputPage extends GetView<TempInputController> {
                       ),
                       Row(
                         children: <Widget>[
-
                           Text(
                             'title_measurement_in_°F'.tr,
                             style: const TextStyle(
@@ -58,15 +57,18 @@ class TempInputPage extends GetView<TempInputController> {
                           Padding(
                             padding: const EdgeInsets.only(left: 174.0),
                             child: SvgPicture.asset(
-                                width: 42,
-                                 "assets/images/measurement/icon_reverse.svg",
-                               ),
+                              width: 42,
+                              "assets/images/measurement/icon_reverse.svg",
+                            ),
                           )
                         ],
                       ),
                       Padding(
                         padding: const EdgeInsets.symmetric(horizontal: 2.0),
-                        child: Text('input_label_temp'.tr,style: CMEDTextUtils.inputTextLabelStyle,),
+                        child: Text(
+                          'input_label_temp'.tr,
+                          style: CMEDTextUtils.inputTextLabelStyle,
+                        ),
                       ),
                       CMEDTextField('input_hint_temp'.tr),
                       const SizedBox(
@@ -79,12 +81,16 @@ class TempInputPage extends GetView<TempInputController> {
             ),
             Padding(
               padding:
-              const EdgeInsets.symmetric(vertical: 8.0, horizontal: 12.0),
+                  const EdgeInsets.symmetric(vertical: 8.0, horizontal: 12.0),
               child: Row(
                 children: [
                   Expanded(
-                    child: CMEDWhiteIconElevatedButton('label_enter'.tr,
-                            () => {}, Icons.file_upload_outlined),
+                    child: CMEDWhiteElevatedButton(
+                      'label_enter'.tr,
+                      () => {
+                        Get.back(),
+                      },
+                    ),
                   ),
                 ],
               ),
@@ -94,5 +100,4 @@ class TempInputPage extends GetView<TempInputController> {
       ),
     );
   }
-
 }
