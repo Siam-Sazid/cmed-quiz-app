@@ -12,6 +12,7 @@ import '../../../../utils/color_util.dart';
 import '../../../../widget/cmed_header_with_back.dart';
 import '../../../auth/login/domain/dto/user_dto.dart';
 import 'blood_glucose_select_time_period_page.dart';
+import 'bmi_input_page.dart';
 import 'bp_input_page.dart';
 
 class MeasurementSelectedOptionsPage
@@ -22,7 +23,7 @@ class MeasurementSelectedOptionsPage
   Widget build(BuildContext context) {
     return Scaffold(
       body: SafeArea(
-        child: ListView(
+        child: Column(
           children: [
             CMEDHeaderWithBack(
               "Health Screening",
@@ -34,70 +35,82 @@ class MeasurementSelectedOptionsPage
             const SizedBox(
               height: 12,
             ),
-            Padding(
-              padding: const EdgeInsets.only(left: 8.0,right: 8.0),
-              child: Row(
-                mainAxisAlignment: MainAxisAlignment.start,
+            Expanded(
+              child: ListView(
                 children: [
-                  const SizedBox(
-                    height: 8,
-                  ),
-                  ItemMeasurementCard(
-                    'Blood Pressure',
-                    "assets/images/measurement/bp.svg",
-                    onClickAction: () => {
-                      // debugPrint("ItemHealthRecordHome click"),
-                      Get.toNamed(BpInputPage.PATH),
-                    },
-                  ),
-                  const SizedBox(
-                    height: 8,
-                  ),
-                  ItemMeasurementCard(
-                    'Blood Glucose',
-                    "assets/images/measurement/glucose.svg",
-                    onClickAction: () => {
-                      // debugPrint("ItemHealthRecordHome click"),
-                      Get.toNamed(BloodGlucoseSelectTimePeriodPage.PATH),
-                    },
-                  ),
-                  ItemMeasurementCard(
-                    'Oxygen Saturation',
-                    "assets/images/measurement/oxygen.svg",
-                    onClickAction: () => {
-                      // debugPrint("ItemHealthRecordHome click"),
-                      Get.toNamed(OxygenSaturationInputPage.PATH),
-                    },
-                  ),
-                ],
-              ),
-            ),
-            const SizedBox(
-              height: 8,
-            ),
-            Padding(
-              padding: const EdgeInsets.only(left: 8.0),
-              child: Row(
-                mainAxisAlignment: MainAxisAlignment.start,
-
-                children: [
-                  const SizedBox(
-                    height: 8,
-                  ),
-                  ItemMeasurementCard(
-                    'Body Temp.',
-                    "assets/images/measurement/temp.svg",
-                    onClickAction: () => {
-                      // debugPrint("ItemHealthRecordHome click"),
-                      Get.toNamed(TempInputPage.PATH),
-                    },
+                  Padding(
+                    padding: const EdgeInsets.only(left: 8.0, right: 8.0),
+                    child: Row(
+                      mainAxisAlignment: MainAxisAlignment.start,
+                      children: [
+                        const SizedBox(
+                          height: 8,
+                        ),
+                        ItemMeasurementCard(
+                          'Blood',
+                          "assets/images/measurement/bp.svg",
+                          subTitle: 'Pressure',
+                          onClickAction: () => {
+                            // debugPrint("ItemHealthRecordHome click"),
+                            Get.toNamed(BpInputPage.PATH),
+                          },
+                        ),
+                        const SizedBox(
+                          height: 8,
+                        ),
+                        ItemMeasurementCard(
+                          'Blood',
+                          "assets/images/measurement/glucose.svg",
+                          subTitle: 'Glucose',
+                          onClickAction: () => {
+                            // debugPrint("ItemHealthRecordHome click"),
+                            Get.toNamed(BloodGlucoseSelectTimePeriodPage.PATH),
+                          },
+                        ),
+                        ItemMeasurementCard(
+                          'Oxygen',
+                          "assets/images/measurement/oxygen.svg",
+                          subTitle: 'Saturation',
+                          onClickAction: () => {
+                            // debugPrint("ItemHealthRecordHome click"),
+                            Get.toNamed(OxygenSaturationInputPage.PATH),
+                          },
+                        ),
+                      ],
+                    ),
                   ),
                   const SizedBox(
                     height: 8,
                   ),
-                  ItemMeasurementCard(
-                    'Body Mass Index',
-                    "assets/images/measurement/bmi.svg",
+                  Padding(
+                    padding: const EdgeInsets.only(left: 8.0),
+                    child: Row(
+                      mainAxisAlignment: MainAxisAlignment.start,
+                      children: [
+                        const SizedBox(
+                          height: 8,
+                        ),
+                        ItemMeasurementCard(
+                          'Body',
+                          "assets/images/measurement/temp.svg",
+                          subTitle: 'Temp.',
+                          onClickAction: () => {
+                            // debugPrint("ItemHealthRecordHome click"),
+                            Get.toNamed(TempInputPage.PATH),
+                          },
+                        ),
+                        const SizedBox(
+                          height: 8,
+                        ),
+                        ItemMeasurementCard(
+                            'Body Mass', "assets/images/measurement/bmi.svg",
+                            subTitle: 'Index',
+                            onClickAction: () => {
+                                  // debugPrint("ItemHealthRecordHome click"),
+                                  Get.toNamed(BmiInputPage.PATH),
+                                }),
+                      ],
+                    ),
                   ),
                 ],
               ),

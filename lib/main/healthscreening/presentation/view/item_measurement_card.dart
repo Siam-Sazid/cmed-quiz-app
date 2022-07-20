@@ -37,14 +37,14 @@ class _ItemMeasurementCard extends State<ItemMeasurementCard> {
           child: Padding(
             padding: const EdgeInsets.symmetric(horizontal: 16.0,vertical: 8.0),
             child: Column(
-              mainAxisAlignment: MainAxisAlignment.start,
+              mainAxisAlignment: MainAxisAlignment.center,
               crossAxisAlignment: CrossAxisAlignment.center,
               children: [
                 const SizedBox(
                   height: 4,
                 ),
                 SvgPicture.asset(
-                    width: 48,
+                    width: 56,
                     widget.asset ?? "assets/images/home/home_payment.svg",
                     semanticsLabel: widget.label ?? "label"),
                 const SizedBox(
@@ -53,7 +53,14 @@ class _ItemMeasurementCard extends State<ItemMeasurementCard> {
                 Text(widget.label ?? "",
                     textAlign: TextAlign.center,
                     style:
-                        const TextStyle(fontSize: 12, color: CMEDColor.blackColor)),
+                        const TextStyle(fontSize: 12, color: CMEDColor.blackColor,fontWeight: FontWeight.bold,)),
+                const SizedBox(
+                  height: 4,
+                ),
+                Text(widget.subTitle ?? "",
+                    textAlign: TextAlign.center,
+                    style:
+                    const TextStyle(fontSize: 12, color: CMEDColor.blackColor,fontWeight: FontWeight.bold,)),
 
                 const SizedBox(
                   height: 8,
