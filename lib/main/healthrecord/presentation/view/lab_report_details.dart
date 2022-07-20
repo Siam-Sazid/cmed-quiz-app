@@ -1,3 +1,4 @@
+import 'package:cmed_user_app_flutter/utils/text_utils.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/src/widgets/framework.dart';
 import 'package:get/get.dart';
@@ -18,7 +19,7 @@ class LabReportDetails extends GetView<LabReportDetailsController> {
         child: Column(
           children: [
             CMEDHeaderWithBack(
-              "Prescription",
+              'label_lab_report'.tr,
               UserDTO(),
               onClickAction: () => {
                 debugPrint("Family member  from  Lab Report"),
@@ -26,6 +27,79 @@ class LabReportDetails extends GetView<LabReportDetailsController> {
             ),
             const SizedBox(
               height: 8,
+            ),
+            Padding(
+              padding: const EdgeInsets.all(8),
+              child: Row(
+                children: [
+                  Expanded(
+                    child: Card(
+                      child: Padding(
+                        padding: const EdgeInsets.symmetric(
+                            vertical: 16, horizontal: 8),
+                        child: Row(
+                          children: [
+                            Expanded(
+                              child: Column(
+                                crossAxisAlignment: CrossAxisAlignment.start,
+                                children: [
+                                  Padding(
+                                      padding: const EdgeInsets.symmetric(
+                                          vertical: 4, horizontal: 8),
+                                      child: Text('report_date'.tr,
+                                          style: CMEDTextUtils
+                                              .itemTitleTextStyle)),
+                                  Padding(
+                                      padding: const EdgeInsets.symmetric(
+                                          vertical: 4, horizontal: 8),
+                                      child: Text('17 July 2021'.tr,
+                                          style: CMEDTextUtils
+                                              .itemSubtitleTextStyle))
+                                ],
+                              ),
+                            ),
+                            Expanded(
+                              child: Column(
+                                crossAxisAlignment: CrossAxisAlignment.start,
+                                children: [
+                                  Padding(
+                                      padding: const EdgeInsets.symmetric(
+                                          vertical: 4, horizontal: 8),
+                                      child: Text('report_description'.tr,
+                                          style: CMEDTextUtils
+                                              .itemTitleTextStyle)),
+                                  Padding(
+                                      padding: const EdgeInsets.symmetric(
+                                          vertical: 4, horizontal: 8),
+                                      child: Text('17 July 2021'.tr,
+                                          style: CMEDTextUtils
+                                              .itemSubtitleTextStyle))
+                                ],
+                              ),
+                            ),
+                          ],
+                        ),
+                      ),
+                    ),
+                  )
+                ],
+              ),
+            ),
+            Padding(
+              padding: const EdgeInsets.all(8),
+              child: Row(
+                children: const [
+                  Expanded(
+                    child: Card(
+                      child: Center(
+                        child: Padding(
+                            padding: EdgeInsets.symmetric(vertical: 160),
+                            child: Text("Content")),
+                      ),
+                    ),
+                  )
+                ],
+              ),
             ),
             const Spacer(),
             Row(

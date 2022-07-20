@@ -1,3 +1,6 @@
+import 'dart:io';
+
+import 'package:cmed_user_app_flutter/main/healthrecord/data/i_lab_report_remote_data_provider.dart';
 import 'package:cmed_user_app_flutter/main/healthrecord/domain/dto/lab_report_dto.dart';
 import 'package:get/get_connect/connect.dart';
 
@@ -5,7 +8,7 @@ import '../../../data/api_data_provider.dart';
 import '../../../env/environment.dart';
 import '../../auth/login/domain/dto/user_dto.dart';
 
-class LabReportDataProvider extends GetConnect implements IRemoteDataProvider {
+class LabReportDataProvider extends GetConnect implements ILabReportRemoteDataProvider {
   @override
   void onInit() {
     super.onInit();
@@ -28,5 +31,10 @@ class LabReportDataProvider extends GetConnect implements IRemoteDataProvider {
   @override
   Future sendData(data, String param) {
     throw UnimplementedError();
+  }
+
+  @override
+  Future receiveLabReportFile(String path) {
+    return get<File?>(path);
   }
 }
