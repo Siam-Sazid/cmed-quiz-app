@@ -7,7 +7,9 @@ import 'package:get/get.dart';
 
 import '../../../../../widget/cmed_filtering_and_sort_options.dart';
 import '../../../../../widget/cmed_from_to_date_picker.dart';
+import '../../../../../widget/cmed_header_without_back.dart';
 import '../../../../healthrecord/presentation/view/health_record_home_page.dart';
+import '../../domain/dto/user_dto.dart';
 
 class LoginPage extends GetView<LoginController> {
   static String PATH = '/login_page';
@@ -18,57 +20,39 @@ class LoginPage extends GetView<LoginController> {
   Widget build(BuildContext context) {
     return Scaffold(
       body: SafeArea(
-        child: Container(
-          margin: const EdgeInsets.all(10.0),
-          child: Form(
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.center,
-              children: [
-                Obx(
-                  () => Visibility(
-                    visible: controller.isLoading.value,
-                    child: Container(
-                        alignment: Alignment.topCenter,
-                        margin: const EdgeInsets.only(top: 20),
-                        child: const CircularProgressIndicator()),
-                  ),
-                ),
-                CMEDPrimaryElevatedButton(
-                  'Login',
-                  () => {Get.toNamed(ScreeningReportHomePage.PATH)},
-                  width: 320,
-                ),
-                const SizedBox(
-                  height: 8,
-                ),
-                CMEDPrimaryElevatedButton(
-                  'Health Record',
-                  () => {Get.toNamed(HealthRecordHomePage.PATH)},
-                  width: 320,
-                ),
-                const SizedBox(
-                  height: 8,
-                ),
-                CMEDFromToDatePicker(
-                  onClickFromDate: () => {
-                    debugPrint("onClickFromDate click"),
-                  },
-                ),
-                const SizedBox(
-                  height: 8,
-                ),
-                CMEDFilteringAndSortOption(
-                  SizedBox(width: MediaQuery.of(context).size.width,
-                    height: 240,
-                    child: const Card(child: Text('Filtering Option'),),),
-                  onClickSortButton: () => {
-                    debugPrint("onClickSortButton click"),
-                  },
-                ),
-                const Spacer(),
-              ],
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.center,
+          mainAxisAlignment: MainAxisAlignment.start,
+          children: [
+            CMEDHeaderWithoutBack(
+              UserDTO(fullName: "Eram Noor",contactNumber: "01911-983336"),
             ),
-          ),
+            const SizedBox(
+              height: 16,
+            ),
+            Obx(
+              () => Visibility(
+                visible: controller.isLoading.value,
+                child: Container(
+                    alignment: Alignment.topCenter,
+                    margin: const EdgeInsets.only(top: 20),
+                    child: const CircularProgressIndicator()),
+              ),
+            ),
+            CMEDPrimaryElevatedButton(
+              'Login',
+              () => {Get.toNamed(ScreeningReportHomePage.PATH)},
+              width: 320,
+            ),
+            const SizedBox(
+              height: 8,
+            ),
+            CMEDPrimaryElevatedButton(
+              'Health Record',
+              () => {Get.toNamed(HealthRecordHomePage.PATH)},
+              width: 320,
+            ),
+          ],
         ),
       ),
     );
