@@ -43,6 +43,7 @@ class Languages extends Translations {
           'label_most_recent': 'Most Recent',
           'label_older': 'Older',
           'label_apply': 'Apply',
+          'label_save': 'Save',
 
         },
         'bn_BD': {
@@ -85,6 +86,7 @@ class Languages extends Translations {
           'label_most_recent': 'Most Recent',
           'label_older': 'Older',
           'label_apply': 'Apply',
+          'label_save': 'Save',
 
         },
       };

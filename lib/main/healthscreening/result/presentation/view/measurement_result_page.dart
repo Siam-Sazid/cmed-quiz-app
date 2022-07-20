@@ -77,10 +77,10 @@ class MeasurementResultPage extends GetView<MeasurementResultController> {
                                   padding: EdgeInsets.all(4.0),
                                   child: Text("Remeasure Body Mass Index",
                                       style: TextStyle(
-                                          color: CMEDColor.blackColor,
-                                          fontSize: 14,
+                                        color: CMEDColor.blackColor,
+                                        fontSize: 14,
                                         // fontFamily: 'Poppins'
-                                          )),
+                                      )),
                                 )),
                             const SizedBox(
                               width: 8,
@@ -106,18 +106,32 @@ class MeasurementResultPage extends GetView<MeasurementResultController> {
                             width: 2,
                           ),
                           Container(
-                            width:105.0,
+                            width: 105.0,
                             height: 105.0,
                             decoration: BoxDecoration(
-                              border: Border.all(width: 2,color: Colors.blue),
+                              border: Border.all(width: 2, color: Colors.blue),
                               shape: BoxShape.circle,
                             ),
-
-                            // child: Text("Remeasure Body Mass Index",
-                            //     style: TextStyle(
-                            //       color: CMEDColor.blackColor,
-                            //       fontSize: 14,
-                            //     )),
+                            child: Column(
+                              children: [
+                                const SizedBox(
+                                  height: 8,
+                                ),
+                                SvgPicture.asset(
+                                  width: 48,
+                                  "assets/images/measurement/bmi.svg",
+                                  alignment: Alignment.center,
+                                ),
+                                const SizedBox(
+                                  height: 4,
+                                ),
+                                const Text("normal",
+                                    style: TextStyle(
+                                        color: CMEDColor.blackColor,
+                                        fontSize: 16,
+                                        fontWeight: FontWeight.bold)),
+                              ],
+                            ),
                           ),
                           const SizedBox(
                             width: 8,
@@ -125,8 +139,7 @@ class MeasurementResultPage extends GetView<MeasurementResultController> {
                           const Expanded(
                             flex: 1,
                             child: Text(
-                              "adsadssfsfadsfdsfsdahkjjkkkkkkllkljuihughygftdrxrvftghbhbhbjbhhb"
-                            ),
+                                "adsadssfsfadsfdsfsdahkjjkkkkkkllkljuihughygftdrxrvftghbhbhbjbhhb"),
                           ),
                         ],
                       ),
@@ -227,9 +240,9 @@ class MeasurementResultPage extends GetView<MeasurementResultController> {
                                   ),
                                   Text("llbs",
                                       style: TextStyle(
-                                          color: CMEDColor.blackColor,
-                                          fontSize: 14,
-                                          )),
+                                        color: CMEDColor.blackColor,
+                                        fontSize: 14,
+                                      )),
                                 ],
                               )),
                         ],
@@ -246,7 +259,7 @@ class MeasurementResultPage extends GetView<MeasurementResultController> {
                 children: [
                   Expanded(
                     child: CMEDWhiteElevatedButton(
-                      'label_enter'.tr,
+                      'label_save'.tr,
                       () => {
                         Get.back(),
                       },
