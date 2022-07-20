@@ -47,21 +47,29 @@ class BmiInputPage extends GetView<BmiInputController> {
                         height: 4,
                       ),
                       Row(
-                        children: <Widget>[
-                          Text(
-                            'title_measurement_in_feet_inch'.tr,
-                            style: const TextStyle(
-                              fontSize: 14.0,
-                              fontWeight: FontWeight.bold,
-                            ),
+                        crossAxisAlignment: CrossAxisAlignment.center,
+                        mainAxisAlignment: MainAxisAlignment.start,
+                        children: [
+                          const SizedBox(
+                            width: 2,
                           ),
-                          Padding(
-                            padding: const EdgeInsets.only(left: 120.0),
-                            child: SvgPicture.asset(
-                              width: 42,
-                              "assets/images/measurement/icon_reverse.svg",
-                            ),
-                          )
+                          Expanded(
+                              flex: 6,
+                              child: Text('title_measurement_in_feet_inch'.tr,
+                                  style: const TextStyle(
+                                      color: CMEDColor.blackColor,
+                                      fontSize: 14,
+                                      fontWeight: FontWeight.bold))),
+                          const SizedBox(
+                            width: 8,
+                          ),
+                          Expanded(
+                              flex: 1,
+                                child: SvgPicture.asset(
+                                  width: 42,
+                                  "assets/images/measurement/icon_reverse.svg",
+                                ),
+                              ),
                         ],
                       ),
                       Padding(
@@ -84,7 +92,7 @@ class BmiInputPage extends GetView<BmiInputController> {
                               child: Text('label_input_height_feet'.tr,
                                   style: const TextStyle(
                                       color: CMEDColor.blackColor,
-                                      fontSize: 12,
+                                      fontSize: 14,
                                       fontWeight: FontWeight.bold))),
                           const SizedBox(
                             width: 8,
@@ -94,7 +102,7 @@ class BmiInputPage extends GetView<BmiInputController> {
                               child: Text('label_input_height_inch'.tr,
                                   style: const TextStyle(
                                       color: CMEDColor.blackColor,
-                                      fontSize: 12,
+                                      fontSize: 14,
                                       fontWeight: FontWeight.bold))),
                         ],
                       ),
