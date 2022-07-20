@@ -73,12 +73,15 @@ class MeasurementResultPage extends GetView<MeasurementResultController> {
                             ),
                             const Expanded(
                                 flex: 7,
-                                child: Text("Remeasure Body Mass Index",
-                                    style: TextStyle(
-                                        color: CMEDColor.blackColor,
-                                        fontSize: 14,
-                                      // fontFamily: 'Poppins'
-                                        ))),
+                                child: Padding(
+                                  padding: EdgeInsets.all(4.0),
+                                  child: Text("Remeasure Body Mass Index",
+                                      style: TextStyle(
+                                          color: CMEDColor.blackColor,
+                                          fontSize: 14,
+                                        // fontFamily: 'Poppins'
+                                          )),
+                                )),
                             const SizedBox(
                               width: 8,
                             ),
@@ -106,7 +109,7 @@ class MeasurementResultPage extends GetView<MeasurementResultController> {
                             width:105.0,
                             height: 105.0,
                             decoration: BoxDecoration(
-                              border: Border.all(width: 1,color: Colors.blue),
+                              border: Border.all(width: 2,color: Colors.blue),
                               shape: BoxShape.circle,
                             ),
 
@@ -122,7 +125,7 @@ class MeasurementResultPage extends GetView<MeasurementResultController> {
                           const Expanded(
                             flex: 1,
                             child: Text(
-                              "adsadssfsfadsfdsfsda"
+                              "adsadssfsfadsfdsfsdahkjjkkkkkkllkljuihughygftdrxrvftghbhbhbjbhhb"
                             ),
                           ),
                         ],
