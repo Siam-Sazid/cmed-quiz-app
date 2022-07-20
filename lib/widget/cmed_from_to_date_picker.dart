@@ -1,4 +1,6 @@
+import 'package:date_format/date_format.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_cupertino_date_picker_fork/flutter_cupertino_date_picker_fork.dart';
 import 'package:get/get.dart';
 
 import '../utils/color_util.dart';
@@ -6,11 +8,20 @@ import '../utils/color_util.dart';
 class CMEDFromToDatePicker extends StatefulWidget {
   String? fromTitle;
   String? toTitle;
-  String? selectDateTitle;
+  String? selectFromDateTitle;
+  String? selectToDateTitle;
   Function? onClickFromDate;
   Function? onClickToDate;
+  var selectedDate = DateTime.now().obs;
 
-  CMEDFromToDatePicker({Key? key, this.fromTitle, this.toTitle,this.selectDateTitle,this.onClickFromDate,this.onClickToDate})
+  CMEDFromToDatePicker(
+      {Key? key,
+      this.fromTitle,
+      this.toTitle,
+      this.selectFromDateTitle,
+      this.selectToDateTitle,
+      this.onClickFromDate,
+      this.onClickToDate})
       : super(key: key);
 
   @override
@@ -28,7 +39,9 @@ class _CMEDFromToDatePickerState extends State<CMEDFromToDatePicker> {
             crossAxisAlignment: CrossAxisAlignment.center,
             mainAxisAlignment: MainAxisAlignment.start,
             children: [
-              const SizedBox(width: 2,),
+              const SizedBox(
+                width: 2,
+              ),
               Expanded(
                   flex: 1,
                   child: Text(widget.fromTitle ?? 'label_view_data_from'.tr,
@@ -67,10 +80,12 @@ class _CMEDFromToDatePickerState extends State<CMEDFromToDatePicker> {
                     elevation: 2,
                     child: InkWell(
                       splashColor: CMEDColor.accentBackgroundColor,
-                      onTap: (){
-                        if(widget.onClickFromDate!=null) {
+                      onTap: () {
+                        if (widget.onClickFromDate != null) {
                           widget.onClickFromDate!();
                         }
+
+                        datePicker(true);
                       },
                       child: Padding(
                         padding: const EdgeInsets.symmetric(
@@ -78,7 +93,9 @@ class _CMEDFromToDatePickerState extends State<CMEDFromToDatePicker> {
                         child: Row(
                           mainAxisAlignment: MainAxisAlignment.spaceBetween,
                           children: [
-                            Text(widget.selectDateTitle ?? 'label_select_date'.tr,
+                            Text(
+                                widget.selectFromDateTitle ??
+                                    'label_select_date'.tr,
                                 style: const TextStyle(
                                     color: CMEDColor.datePickerTextColor,
                                     fontSize: 12,
@@ -108,10 +125,11 @@ class _CMEDFromToDatePickerState extends State<CMEDFromToDatePicker> {
                     elevation: 2,
                     child: InkWell(
                       splashColor: CMEDColor.accentBackgroundColor,
-                      onTap: (){
-                        if(widget.onClickToDate!=null) {
+                      onTap: () {
+                        if (widget.onClickToDate != null) {
                           widget.onClickToDate!();
                         }
+                        datePicker(false);
                       },
                       child: Padding(
                         padding: const EdgeInsets.symmetric(
@@ -119,7 +137,9 @@ class _CMEDFromToDatePickerState extends State<CMEDFromToDatePicker> {
                         child: Row(
                           mainAxisAlignment: MainAxisAlignment.spaceBetween,
                           children: [
-                            Text(widget.selectDateTitle ?? 'label_select_date'.tr,
+                            Text(
+                                widget.selectToDateTitle ??
+                                    'label_select_date'.tr,
                                 style: const TextStyle(
                                     color: CMEDColor.datePickerTextColor,
                                     fontSize: 12,
@@ -139,5 +159,44 @@ class _CMEDFromToDatePickerState extends State<CMEDFromToDatePicker> {
         ],
       ),
     );
+  }
+
+  bool disableDate(DateTime day) {
+    if ((day.isAfter(DateTime.now().subtract(const Duration(days: 1))) &&
+        day.isBefore(DateTime.now().add(const Duration(days: 5))))) {
+      return true;
+    }
+    return false;
+  }
+
+  datePicker(bool isFrom) {
+    return DatePicker.showDatePicker(context,
+        pickerTheme: DateTimePickerTheme.Default,
+        onMonthChangeStartWithFirstDate: true,
+        onClose: () => {
+              debugPrint("onClose"),
+            },
+        onCancel: () => {
+              debugPrint("onCancel"),
+            },
+        onConfirm: (DateTime dateTime, List<int> selectedIndex) => {
+              setState(() {
+                if(isFrom) {
+                  widget.selectFromDateTitle = _getFormattedDate(dateTime);
+                } else {
+                  widget.selectToDateTitle = _getFormattedDate(dateTime);
+                }
+              }),
+              debugPrint("onConfirm$dateTime selectedIndex:$selectedIndex"),
+              widget.selectedDate.value = dateTime,
+            },
+        onChange: (DateTime dateTime, List<int> selectedIndex) => {
+              debugPrint("onChange$dateTime selectedIndex:$selectedIndex"),
+            },
+        pickerMode: DateTimePickerMode.date);
+  }
+  String _getFormattedDate(DateTime dateTime){
+    return formatDate(dateTime, [dd, ' ', M, ' ', yyyy]);
+
   }
 }
