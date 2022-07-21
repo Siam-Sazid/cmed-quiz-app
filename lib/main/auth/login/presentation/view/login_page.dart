@@ -3,7 +3,9 @@ import 'package:cmed_user_app_flutter/main/healthscreening/presentation/view/scr
 import 'package:cmed_user_app_flutter/widget/cmed_primary_elevated_button.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
+import '../../../../../utils/text_utils.dart';
 import '../../../../../widget/cmed_header_without_back.dart';
+import '../../../../../widget/dialog/cmed_dialog.dart';
 import '../../../../healthrecord/presentation/view/health_record_home_page.dart';
 import '../../../../search/presentation/view/search_home_page.dart';
 import '../../domain/dto/user_dto.dart';
@@ -22,7 +24,7 @@ class LoginPage extends GetView<LoginController> {
           mainAxisAlignment: MainAxisAlignment.start,
           children: [
             CMEDHeaderWithoutBack(
-              UserDTO(fullName: "Eram Noor",contactNumber: "01911-983336"),notificationCount:9,
+              UserDTO(fullName: "Eram Noor",contactNumber: "01911-983336"),notificationCount:80,
             ),
             const SizedBox(
               height: 16,
@@ -38,6 +40,11 @@ class LoginPage extends GetView<LoginController> {
             ),
             CMEDPrimaryElevatedButton(
               'Login',
+              // () => {
+              // CMEDDialogs.showDoubleButtonDialog('label_dialog_call_doctor'.tr),
+              //   // Get.toNamed(ScreeningReportHomePage.PATH)
+              //
+              // },
               () => {Get.toNamed(SearchHomePage.PATH)},
               width: 320,
             ),
