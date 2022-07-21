@@ -6,7 +6,7 @@ import '../cmed_primary_elevated_button.dart';
 
 class CMEDDialogs {
   static void showDoubleButtonDialog(String titleText,
-      {Function? onPositiveButtonClick, Function? onNegativeButtonClick}) {
+      {String? positiveButtonText,String? negativeButtonText,Function? onPositiveButtonClick, Function? onNegativeButtonClick}) {
     Get.defaultDialog(
         title: titleText,
         titlePadding:
@@ -30,7 +30,7 @@ class CMEDDialogs {
                 ),
                 Expanded(
                   child: CMEDPrimaryElevatedButton(
-                    'yes'.tr,
+                    positiveButtonText ?? 'yes'.tr,
                     () => {
                       Get.back(),
                       if (onPositiveButtonClick != null)
@@ -47,7 +47,7 @@ class CMEDDialogs {
                 ),
                 Expanded(
                   child: CMEDPrimaryElevatedButton(
-                    'no'.tr,
+                    negativeButtonText ?? 'no'.tr,
                     () => {
                       Get.back(),
                       if (onNegativeButtonClick != null)
