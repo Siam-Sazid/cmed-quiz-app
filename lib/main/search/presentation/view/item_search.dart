@@ -26,6 +26,7 @@ class ItemSearch extends StatelessWidget {
           isThreeLine: true,
 
           leading: _getLeadingWidget(),
+
           // trailing: const SizedBox(
           //     height: double.infinity,
           //     child: Icon(Icons.navigate_next, color: CMEDColor.blackColor)),
@@ -57,14 +58,19 @@ class ItemSearch extends StatelessWidget {
   }
 
   Widget _getLeadingWidget() {
-    return Card(
-        elevation: 2,
-        shape: RoundedRectangleBorder(
-          borderRadius: BorderRadius.circular(8.0),
-        ),
-      color: CMEDColor.accentBackgroundColor,
-      // height: double.infinity,
-      child: SvgPicture.asset(width: 48, "assets/images/search/medicine.svg"),
+    return SizedBox(
+       height: 56,
+      width: 56,
+      child: Card(
+          elevation: 2,
+          margin: EdgeInsets.zero,
+          shape: RoundedRectangleBorder(
+            borderRadius: BorderRadius.circular(8.0),
+          ),
+        color: CMEDColor.accentBackgroundColor,
+        // height: double.infinity,
+        child: SvgPicture.asset(width: 48, "assets/images/search/medicine.svg"),
+      ),
     );
   }
 }
