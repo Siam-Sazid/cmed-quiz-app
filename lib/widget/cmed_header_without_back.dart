@@ -106,7 +106,7 @@ class CMEDHeaderWithoutBack extends StatelessWidget {
                 child: const Padding(
                     padding: EdgeInsets.all(8),
                     child: Icon(
-                      Icons.menu_open,
+                      Icons.menu,
                       color: CMEDColor.primaryColor,
                     )),
               ),

@@ -7,6 +7,7 @@ class CMEDBottomSheetNavigator {
     Get.bottomSheet(CMEDSortOptionBottomSheets(function),
       // barrierColor: CMEDColor.colorTransparent,
       isDismissible: true,
+      elevation: 4,
       shape: RoundedRectangleBorder(
           borderRadius: BorderRadius.circular(0),
           side: const BorderSide(
