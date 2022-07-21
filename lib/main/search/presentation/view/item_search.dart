@@ -14,7 +14,7 @@ class ItemSearch extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Container(
-      margin: const EdgeInsets.symmetric(vertical: 0, horizontal: 8),
+      // margin: const EdgeInsets.symmetric(vertical: 0, horizontal: 8),
       child: Card(
         elevation: 2,
         child: ListTile(

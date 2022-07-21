@@ -98,13 +98,16 @@ class SearchList extends GetView<SearchListController> {
 
             Obx(
               () => Expanded(
-                child: ListView.builder(
-                  itemCount: controller.searchList.length,
-                  itemBuilder: (BuildContext context, int index) {
-                    return ItemSearch(
-                      controller.searchList[index],
-                    );
-                  },
+                child: Padding(
+                  padding: const EdgeInsets.all(8.0),
+                  child: ListView.builder(
+                    itemCount: controller.searchList.length,
+                    itemBuilder: (BuildContext context, int index) {
+                      return ItemSearch(
+                        controller.searchList[index],
+                      );
+                    },
+                  ),
                 ),
               ),
             ),
