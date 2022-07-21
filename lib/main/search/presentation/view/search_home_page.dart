@@ -57,7 +57,7 @@ class SearchHomePage
                     "assets/images/search/hospital.svg",
                     onClickAction: () => {
                       // debugPrint("ItemHealthRecordHome click"),
-                      Get.toNamed(BloodGlucoseSelectTimePeriodPage.PATH),
+                      Get.toNamed(SearchList.PATH),
                     },
                   ),
                   ItemSearchCard(
@@ -65,7 +65,7 @@ class SearchHomePage
                     "assets/images/search/blood_bank.svg",
                     onClickAction: () => {
                       // debugPrint("ItemHealthRecordHome click"),
-                      Get.toNamed(OxygenSaturationInputPage.PATH),
+                      Get.toNamed(SearchList.PATH),
                     },
                   ),
                   ItemSearchCard(
@@ -74,7 +74,7 @@ class SearchHomePage
                     subTitle: 'Lifestyle',
                     onClickAction: () => {
                       // debugPrint("ItemHealthRecordHome click"),
-                      Get.toNamed(TempInputPage.PATH),
+                      Get.toNamed(SearchList.PATH),
                     },
                   ),
                   ItemSearchCard(
@@ -82,7 +82,7 @@ class SearchHomePage
                       "assets/images/search/ambulance.svg",
                       onClickAction: () => {
                         // debugPrint("ItemHealthRecordHome click"),
-                        Get.toNamed(BmiInputPage.PATH),
+                        Get.toNamed(SearchList.PATH),
                       }),
                 ],
               ),
