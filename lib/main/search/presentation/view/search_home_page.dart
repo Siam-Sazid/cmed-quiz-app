@@ -1,4 +1,5 @@
 import 'package:cmed_user_app_flutter/main/search/presentation/controller/search_home_controller.dart';
+import 'package:cmed_user_app_flutter/main/search/presentation/view/item_search_card.dart';
 import 'package:cmed_user_app_flutter/main/search/presentation/view/susastho_seba_kendro_list_page.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
@@ -42,7 +43,7 @@ class SearchHomePage
                   crossAxisCount: 3,
                 ),
                 children: [
-                  ItemMeasurementCard(
+                  ItemSearchCard(
                     'Susastho Seba',
                     "assets/images/search/medicine.svg",
                     subTitle: 'Kendro',
@@ -51,7 +52,7 @@ class SearchHomePage
                       Get.toNamed(SearchList.PATH),
                     },
                   ),
-                  ItemMeasurementCard(
+                  ItemSearchCard(
                     'Hospital',
                     "assets/images/search/hospital.svg",
                     onClickAction: () => {
@@ -59,7 +60,7 @@ class SearchHomePage
                       Get.toNamed(BloodGlucoseSelectTimePeriodPage.PATH),
                     },
                   ),
-                  ItemMeasurementCard(
+                  ItemSearchCard(
                     'Blood Bank',
                     "assets/images/search/blood_bank.svg",
                     onClickAction: () => {
@@ -67,7 +68,7 @@ class SearchHomePage
                       Get.toNamed(OxygenSaturationInputPage.PATH),
                     },
                   ),
-                  ItemMeasurementCard(
+                  ItemSearchCard(
                     'Healthy',
                     "assets/images/search/life_style.svg",
                     subTitle: 'Lifestyle',
@@ -76,7 +77,7 @@ class SearchHomePage
                       Get.toNamed(TempInputPage.PATH),
                     },
                   ),
-                  ItemMeasurementCard(
+                  ItemSearchCard(
                       'Ambulance',
                       "assets/images/search/ambulance.svg",
                       onClickAction: () => {
