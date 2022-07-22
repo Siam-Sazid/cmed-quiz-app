@@ -15,7 +15,7 @@ class PrescriptionDetailsController extends IBaseController {
   @override
   void onInit() {
     var prescriptionId = argumentData[0]['prescriptionId'];
-    getPrescriptionFile(prescriptionId);
+    // getPrescriptionFile(prescriptionId);
     print(prescriptionId);
     super.onInit();
   }

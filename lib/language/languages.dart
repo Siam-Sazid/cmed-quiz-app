@@ -45,6 +45,7 @@ class Languages extends Translations {
           'label_apply': 'Apply',
           'label_save': 'Save',
           'label_dialog_call_doctor': 'Are you sure you want to call a doctor?',
+          'label_screening_report': 'Screening Report',
 
         },
         'bn_BD': {
@@ -89,7 +90,7 @@ class Languages extends Translations {
           'label_apply': 'Apply',
           'label_save': 'Save',
           'label_dialog_call_doctor': 'Are you sure you want to call a doctor?',
-
+          'label_screening_report': 'স্ক্রিনিং রিপোর্ট',
         },
       };
 }
