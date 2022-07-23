@@ -1,4 +1,5 @@
 import 'package:cmed_user_app_flutter/main/auth/signup/presentation/controller/sign_up_controller.dart';
+import 'package:cmed_user_app_flutter/widget/cmed_radio_button.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/svg.dart';
@@ -43,14 +44,13 @@ class SignUpPage extends GetView<SignUpController> {
                       fontSize: 16,
                       color: CMEDColor.primaryColor,
                       fontWeight: FontWeight.bold,
-                    ))
-,
+                    )),
 
                 const SizedBox(
                   height: 24.0,
                 ),
                 Padding(
-                  padding: EdgeInsets.fromLTRB(12.0,0.0,12.0,0.0),
+                  padding: EdgeInsets.fromLTRB(12.0, 0.0, 12.0, 0.0),
                   child: Container(
                     color: CMEDColor.accentBackgroundColor,
                     height: 48,
@@ -61,24 +61,31 @@ class SignUpPage extends GetView<SignUpController> {
                         Expanded(
                           flex: 1,
                           child: Image.asset(
-                            width : 48.0,
+                            width: 48.0,
                             "assets/images/bd.png",
                           ),
                         ),
                         const Expanded(
-                            flex: 7,
-                            child: TextField(textAlignVertical: TextAlignVertical.center,
-                                style: TextStyle(color: CMEDColor.textFieldTextColor,fontSize: 14),
-                                obscureText:false,
-                                decoration: InputDecoration(
-                                    hintText:"Contact Number",
-                                    border: InputBorder.none,
-                                    prefixIcon: Icon(Icons.arrow_drop_down_outlined,
-                                        color: CMEDColor.primaryColor,),
-                                    hintStyle:  TextStyle(color:CMEDColor.textFieldHintColor,fontSize: 14),
-                                    fillColor: CMEDColor.accentBackgroundColor,
-                                    filled: true)),
-                            ),
+                          flex: 7,
+                          child: TextField(
+                              textAlignVertical: TextAlignVertical.center,
+                              style: TextStyle(
+                                  color: CMEDColor.textFieldTextColor,
+                                  fontSize: 14),
+                              obscureText: false,
+                              decoration: InputDecoration(
+                                  hintText: "Contact Number",
+                                  border: InputBorder.none,
+                                  prefixIcon: Icon(
+                                    Icons.arrow_drop_down_outlined,
+                                    color: CMEDColor.primaryColor,
+                                  ),
+                                  hintStyle: TextStyle(
+                                      color: CMEDColor.textFieldHintColor,
+                                      fontSize: 14),
+                                  fillColor: CMEDColor.accentBackgroundColor,
+                                  filled: true)),
+                        ),
                       ],
                     ),
                   ),
@@ -88,74 +95,254 @@ class SignUpPage extends GetView<SignUpController> {
                   height: 8.0,
                 ),
                 Padding(
-                  padding: const EdgeInsets.fromLTRB(12.0,0.0,12.0,0.0),
-                  child: CMEDTextField("Password*",
-                    suffixIcon: const Icon(Icons.visibility_off,color: CMEDColor.primaryColor,),),
-                ),
-                const SizedBox(
-                  height: 8.0,
-                ),
-                Padding(
-                  padding: const EdgeInsets.fromLTRB(12.0,0.0,12.0,0.0),
-                  child: CMEDTextField("Confirm Password*",
-                    suffixIcon: const Icon(Icons.visibility_off,color: CMEDColor.primaryColor,),),
-                ),
-                const SizedBox(
-                  height: 8.0,
-                ),
-                Padding(
-                  padding: const EdgeInsets.fromLTRB(12.0,0.0,12.0,0.0),
-                  child: CMEDTextField("First Name*",
+                  padding: const EdgeInsets.fromLTRB(12.0, 0.0, 12.0, 0.0),
+                  child: CMEDTextField(
+                    "Password*",
+                    suffixIcon: const Icon(
+                      Icons.visibility_off,
+                      color: CMEDColor.primaryColor,
                     ),
-                ),
-                const SizedBox(
-                  height: 8.0,
-                ),
-                Padding(
-                  padding: const EdgeInsets.fromLTRB(12.0,0.0,12.0,0.0),
-                  child: CMEDTextField("Last Name",
                   ),
                 ),
                 const SizedBox(
                   height: 8.0,
                 ),
                 Padding(
-                  padding: const EdgeInsets.fromLTRB(12.0,0.0,12.0,0.0),
-                  child: CMEDTextField("Date of Birth",
-                    suffixIcon: const Icon(Icons.calendar_today,color: CMEDColor.primaryColor,),),
-                ),
-                const SizedBox(
-                  height: 8.0,
-                ),
-                Padding(
-                  padding: const EdgeInsets.fromLTRB(12.0,0.0,12.0,0.0),
-                  child: CMEDTextField("Year/ Month/ Day*",
+                  padding: const EdgeInsets.fromLTRB(12.0, 0.0, 12.0, 0.0),
+                  child: CMEDTextField(
+                    "Confirm Password*",
+                    suffixIcon: const Icon(
+                      Icons.visibility_off,
+                      color: CMEDColor.primaryColor,
+                    ),
                   ),
                 ),
                 const SizedBox(
                   height: 8.0,
                 ),
                 Padding(
-                  padding: const EdgeInsets.fromLTRB(12.0,0.0,12.0,0.0),
-                  child: CMEDTextField("Gender",
-                    suffixIcon: const Icon( Icons.arrow_drop_down_outlined,color: CMEDColor.primaryColor,),),
+                  padding: const EdgeInsets.fromLTRB(12.0, 0.0, 12.0, 0.0),
+                  child: CMEDTextField(
+                    "First Name*",
+                  ),
                 ),
                 const SizedBox(
                   height: 8.0,
                 ),
                 Padding(
-                  padding: const EdgeInsets.fromLTRB(12.0,0.0,12.0,0.0),
-                  child: CMEDTextField("Blood Group",
-                    suffixIcon: const Icon( Icons.arrow_drop_down_outlined,color: CMEDColor.primaryColor,),),
+                  padding: const EdgeInsets.fromLTRB(12.0, 0.0, 12.0, 0.0),
+                  child: CMEDTextField(
+                    "Last Name",
+                  ),
+                ),
+                const SizedBox(
+                  height: 8.0,
+                ),
+                Padding(
+                  padding: const EdgeInsets.fromLTRB(12.0, 0.0, 12.0, 0.0),
+                  child: CMEDTextField(
+                    "Date of Birth",
+                    suffixIcon: const Icon(
+                      Icons.calendar_today,
+                      color: CMEDColor.primaryColor,
+                    ),
+                  ),
+                ),
+                const SizedBox(
+                  height: 8.0,
+                ),
+                Padding(
+                  padding: const EdgeInsets.fromLTRB(12.0, 0.0, 12.0, 0.0),
+                  child: CMEDTextField(
+                    "Year/ Month/ Day*",
+                  ),
+                ),
+                const SizedBox(
+                  height: 8.0,
+                ),
+                Padding(
+                  padding: const EdgeInsets.fromLTRB(12.0, 0.0, 12.0, 0.0),
+                  child: CMEDTextField(
+                    "Gender",
+                    suffixIcon: const Icon(
+                      Icons.arrow_drop_down_outlined,
+                      color: CMEDColor.primaryColor,
+                    ),
+                  ),
+                ),
+                const SizedBox(
+                  height: 8.0,
+                ),
+                Padding(
+                  padding: const EdgeInsets.fromLTRB(12.0, 0.0, 12.0, 0.0),
+                  child: CMEDTextField(
+                    "Blood Group",
+                    suffixIcon: const Icon(
+                      Icons.arrow_drop_down_outlined,
+                      color: CMEDColor.primaryColor,
+                    ),
+                  ),
+                ),
+                const SizedBox(
+                  height: 8.0,
+                ),
+                Padding(
+                  padding: const EdgeInsets.fromLTRB(8.0, 0.0, 8.0, 0.0),
+                  child: Card(
+                    color: CMEDColor.accentBackgroundColor,
+                    shape: RoundedRectangleBorder(
+                      borderRadius: BorderRadius.circular(2.0),
+                    ),
+                    child: Row(
+                      children: [
+                        const Padding(
+                          padding: EdgeInsets.all(12.0),
+                          child: Text("Do you have diabetes?*",
+                              style: TextStyle(
+                                fontSize: 14,
+                                color: CMEDColor.blackColor,
+                                fontWeight: FontWeight.bold,
+                              )),
+                        ),
+                        const SizedBox(
+                          width: 20.0,
+                        ),
+                        Padding(
+                          padding: const EdgeInsets.all(12.0),
+                          child: CMEDRadioButton(
+                            (data) {},
+                            [
+                              RadioItem("Yes", value: 0),
+                              RadioItem("No", value: 1)
+                            ],
+                            isHorizontal: true,
+                          ),
+                        ),
+                      ],
+                    ),
+                  ),
+                ),
+                const SizedBox(
+                  height: 8.0,
+                ),
+                Padding(
+                  padding: const EdgeInsets.fromLTRB(8.0, 0.0, 8.0, 0.0),
+                  child: Card(
+                    color: CMEDColor.accentBackgroundColor,
+                    shape: RoundedRectangleBorder(
+                      borderRadius: BorderRadius.circular(2.0),
+                    ),
+                    child: Row(
+                      children: [
+                        const Padding(
+                          padding: EdgeInsets.all(12.0),
+                          child: Text("Are you hypertensive?",
+                              style: TextStyle(
+                                fontSize: 14,
+                                color: CMEDColor.blackColor,
+                                fontWeight: FontWeight.bold,
+                              )),
+                        ),
+                        const SizedBox(
+                          width: 28.0,
+                        ),
+                        Padding(
+                          padding: const EdgeInsets.all(12.0),
+                          child: CMEDRadioButton(
+                                (data) {},
+                            [
+                              RadioItem("Yes", value: 0),
+                              RadioItem("No", value: 1)
+                            ],
+                            isHorizontal: true,
+                          ),
+                        ),
+                      ],
+                    ),
+                  ),
+                ),
+                Padding(
+                  padding: const EdgeInsets.fromLTRB(24.0, 0.0, 24.0, 0.0),
+                  child: SizedBox(
+                    height: 48,
+                    child: Row(
+                      crossAxisAlignment: CrossAxisAlignment.center,
+                      mainAxisAlignment: MainAxisAlignment.start,
+                      children: const [
+
+                        Expanded(
+                          flex: 8,
+                          child:Text("I agree to the tearms & Conditions*",
+                              style: TextStyle(
+                                fontSize: 16,
+                                color: CMEDColor.primaryColor,
+                                fontWeight: FontWeight.bold,
+                              )),
+                        ),
+                        SizedBox(
+                          width: 32.0,
+                        ),
+
+                        Expanded(
+                          flex: 1,
+                          child: Icon(
+                            Icons.check_box_outline_blank,
+                            color: CMEDColor.primaryColor,
+                          ),
+                        ),
+                      ],
+                    ),
+                  ),
+                ),
+                const SizedBox(
+                  height: 24.0,
+                ),
+                Row(
+                  children: [
+                    Column(
+                      children: [
+                        const Text(
+                          "By proceeding, you acknowledge that you have read and agree to the",
+                          style: TextStyle(
+                              color: CMEDColor.blackColor, fontSize: 14.0),
+                          maxLines: 2,
+                        ),
+                        const Text(
+                          " Terms and Conditions",
+                          style: TextStyle(
+                            color: CMEDColor.primaryColor,
+                            fontSize: 14.0,
+                            fontWeight: FontWeight.bold,
+                          ),
+                        ),
+                      ],
+                    ),
+                  ],
+                ),
+                const SizedBox(
+                  height: 24.0,
+                ),
+                Padding(
+                  padding: const EdgeInsets.symmetric(
+                      vertical: 8.0, horizontal: 12.0),
+                  child: Row(
+                    children: [
+                      Expanded(
+                        child: CMEDWhiteElevatedButton(
+                          "Sign Up",
+                              () => {
+
+                          },
+                        ),
+                      ),
+                    ],
+                  ),
                 ),
 
               ],
-
             ),
           ),
-
         ),
-
       ),
     );
   }
