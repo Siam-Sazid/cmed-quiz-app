@@ -43,7 +43,7 @@ class ScreeningReportDetails extends GetView<ScreeningReportDetailsController> {
                       Padding(
                           padding: const EdgeInsets.all(8),
                           child:
-                              Text("${'label_service_date'.tr}27 July, 2022")),
+                              Text("${'label_service_date'.tr}27 July, 2022", style: CMEDTextUtils.header1TextStyle,)),
                       const Spacer(),
                     ],
                   ),
