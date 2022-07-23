@@ -1,6 +1,7 @@
-
-
+import 'package:cmed_user_app_flutter/utils/color_util.dart';
+import 'package:cmed_user_app_flutter/utils/text_utils.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_svg/svg.dart';
 import 'package:get/get.dart';
 
 import '../../../../widget/cmed_header_with_back.dart';
@@ -9,7 +10,7 @@ import '../../../auth/login/domain/dto/user_dto.dart';
 import '../controller/screening_report_details_controller.dart';
 
 class ScreeningReportDetails extends GetView<ScreeningReportDetailsController> {
-  static String PATH = '/prescription_details';
+  static String PATH = '/screening_report_details';
 
   @override
   Widget build(BuildContext context) {
@@ -27,7 +28,107 @@ class ScreeningReportDetails extends GetView<ScreeningReportDetailsController> {
             const SizedBox(
               height: 8,
             ),
-            const Spacer(),
+            Padding(
+              padding: const EdgeInsets.all(8),
+              child: Card(
+                child: Padding(
+                  padding: const EdgeInsets.all(12),
+                  child: Row(
+                    children: [
+                      const Spacer(),
+                      const Icon(
+                        Icons.calendar_today_outlined,
+                        color: CMEDColor.primaryColor,
+                      ),
+                      Padding(
+                          padding: const EdgeInsets.all(8),
+                          child:
+                              Text("${'label_service_date'.tr}27 July, 2022")),
+                      const Spacer(),
+                    ],
+                  ),
+                ),
+              ),
+            ),
+            Padding(
+              padding: const EdgeInsets.fromLTRB(8, 0, 8, 8),
+              child: Card(
+                child: Padding(
+                  padding: const EdgeInsets.all(12),
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.center,
+                    children: [
+                      Padding(
+                          padding: const EdgeInsets.all(8),
+                          child: Text(
+                            'label_body_temperature'.tr,
+                            style: CMEDTextUtils.header1TextStyle,
+                          )),
+                      const Divider(
+                        height: 1,
+                        color: CMEDColor.primaryColor,
+                      ),
+                      Row(
+                        children: [
+                          Padding(
+                            padding: const EdgeInsets.fromLTRB(0, 16, 8, 16),
+                            child: Container(
+                                width: 116,
+                                height: 116,
+                                decoration: BoxDecoration(
+                                    borderRadius: BorderRadius.circular(120),
+                                    border: Border.all(
+                                        color: Colors.green,
+                                        width: 4.0,
+                                        style: BorderStyle.solid)),
+                                child: Column(
+                                  crossAxisAlignment: CrossAxisAlignment.center,
+                                  children: [
+                                    const Spacer(),
+                                    SvgPicture.asset(
+                                        width: 40,
+                                        "assets/images/screening/ic_temp.svg"),
+                                    const Padding(
+                                        padding: EdgeInsets.all(8),
+                                        child: Text('Normal')),
+                                    const Spacer(),
+                                  ],
+                                )),
+                          ),
+                          Padding(
+                              padding: const EdgeInsets.all(8),
+                              child: Text(
+                                'label_body_temperature'.tr,
+                              ))
+                        ],
+                      ),
+                      const Divider(
+                        height: 1,
+                        color: CMEDColor.primaryColor,
+                      ),
+                      Padding(
+                          padding: const EdgeInsets.only(top: 12, bottom: 8),
+                          child: Text(
+                            'label_body_temperature'.tr,
+                            style: CMEDTextUtils.header1TextStyle,
+                          )),
+                      const Padding(
+                          padding:
+                              EdgeInsets.symmetric(vertical: 4, horizontal: 8),
+                          child: Text(
+                            '98',
+                          )),
+                      Padding(
+                          padding: const EdgeInsets.symmetric(
+                              vertical: 4, horizontal: 8),
+                          child: Text(
+                            'unit_fahrenheit'.tr,
+                          )),
+                    ],
+                  ),
+                ),
+              ),
+            ),
             Row(
               children: [
                 Expanded(
@@ -35,7 +136,7 @@ class ScreeningReportDetails extends GetView<ScreeningReportDetailsController> {
                         padding: const EdgeInsets.symmetric(
                             vertical: 12.0, horizontal: 12.0),
                         child: CMEDWhiteIconElevatedButton('label_download'.tr,
-                                () => {}, Icons.calendar_today_outlined))),
+                            () => {}, Icons.calendar_today_outlined))),
                 Expanded(
                     child: Padding(
                         padding: const EdgeInsets.symmetric(
