@@ -42,6 +42,7 @@ flutter:
      - assets/images/healthrecord/
      - assets/images/screening/
      - assets/images/measurement/
+     - assets/images/search/
   #   - images/a_dot_burr.jpeg
   #   - images/a_dot_ham.jpeg
 
