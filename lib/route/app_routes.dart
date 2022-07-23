@@ -9,6 +9,7 @@ import 'package:cmed_user_app_flutter/main/search/binding/susastho_seba_kendro_l
 import 'package:get/get.dart';
 import 'package:get_storage/get_storage.dart';
 import '../main/auth/login/presentation/view/login_page.dart';
+import '../main/auth/signup/presentation/view/sign_up_page.dart';
 import '../main/healthrecord/bindings/lab_report_list_binding.dart';
 import '../main/healthrecord/presentation/view/prescription_details.dart';
 import '../main/healthrecord/presentation/view/prescription_list.dart';
@@ -31,6 +32,7 @@ class AppRoutes{
     List<GetPage>? list = [];
     list.add( GetPage(name: '/', page: () =>  pref.read(PrefKey.keyIsLoggedIn) ?? false ?const MenuDashboardPage():LoginPage()));
     list.add( GetPage(name: LoginPage.PATH, page: () =>  LoginPage()));
+    list.add( GetPage(name: SignUpPage.PATH, page: () =>  SignUpPage()));
     list.add( GetPage(name: ScreeningReportHomePage.PATH, page: () =>  ScreeningReportHomePage()));
     list.add( GetPage(name: MeasurementSelectedOptionsPage.PATH, page: () =>  MeasurementSelectedOptionsPage()));
     list.add( GetPage(name: BpInputPage.PATH, page: () =>  BpInputPage()));
