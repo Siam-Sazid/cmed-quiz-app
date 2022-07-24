@@ -1,10 +1,11 @@
+import 'package:cmed_user_app_flutter/main/healthrecord/domain/dto/measurement_dto.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/svg.dart';
 
 import '../../../../utils/color_util.dart';
 
 class ItemHealthStatusLeft extends StatelessWidget {
-  String item;
+  MeasurementDTO item;
 
   ItemHealthStatusLeft(this.item, {Key? key}) : super(key: key);
 
@@ -53,8 +54,7 @@ class ItemHealthStatusLeft extends StatelessWidget {
                   padding: const EdgeInsets.all(12),
                   width: 46,
                   height: 46,
-                  child: SvgPicture.asset(
-                      "assets/images/healthrecord/ic_check.svg"))
+                  child: SvgPicture.asset("assets/images/healthrecord/ic_check.svg"))
             ],
           ),
         ],

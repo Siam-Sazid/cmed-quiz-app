@@ -2,9 +2,11 @@ import 'package:flutter/material.dart';
 import 'package:flutter_svg/svg.dart';
 
 import '../../../../utils/color_util.dart';
+import '../../domain/dto/measurement_dto.dart';
 
 class ItemHealthStatusRight extends StatelessWidget {
-  String item;
+
+  MeasurementDTO item;
 
   ItemHealthStatusRight(this.item, {Key? key}) : super(key: key);
 

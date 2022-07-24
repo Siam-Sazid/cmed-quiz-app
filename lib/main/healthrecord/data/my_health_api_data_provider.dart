@@ -7,6 +7,7 @@ import 'package:get/get_connect/connect.dart';
 
 import '../../../env/environment.dart';
 import '../../auth/login/domain/dto/user_dto.dart';
+import '../domain/dto/measurement_dto.dart';
 
 class MyHealthDataProvider extends GetConnect
     implements IRemoteDataProvider {
@@ -20,8 +21,14 @@ class MyHealthDataProvider extends GetConnect
   }
 
   @override
-  Future receiveData(String param) async {
-    return null;
+  Future<List<MeasurementDTO>> receiveData(String param) async {
+    var measurements = [
+      MeasurementDTO(0, "TEMP", "Temperature", "Normal", DateTime.now().millisecondsSinceEpoch, "99.0", "C"),
+      MeasurementDTO(1, "BMI", "Body Mass Index", "Normal", DateTime.now().millisecondsSinceEpoch, "23.0", null),
+      MeasurementDTO(2, "BP", "Blood Pressure", "Normal", DateTime.now().millisecondsSinceEpoch, "120/80", "mmHg"),
+      MeasurementDTO(3, "SPO2", "Oxygen Saturation", "Normal", DateTime.now().millisecondsSinceEpoch, "99", "%"),
+    ];
+    return measurements;
   }
 
   @override
