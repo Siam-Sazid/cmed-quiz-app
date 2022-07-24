@@ -13,6 +13,7 @@ import '../../../../../widget/cmed_white_elevated_button.dart';
 import '../../../../../widget/cmed_white_elevated_icon_button.dart';
 import '../../../../../widget/dialog/cmed_dialog.dart';
 import '../../../../healthrecord/presentation/view/health_record_home_page.dart';
+import '../../../../home/presentation/view/home_page.dart';
 import '../../../../search/presentation/view/search_home_page.dart';
 import '../../../signup/presentation/view/sign_up_page.dart';
 import '../../domain/dto/user_dto.dart';
@@ -203,7 +204,7 @@ class LoginPage extends GetView<LoginController> {
                         child: CMEDWhiteElevatedButton(
                           "Login",
                           () => {
-
+                            Get.toNamed(HomePage.PATH),
                           },
                         ),
                       ),

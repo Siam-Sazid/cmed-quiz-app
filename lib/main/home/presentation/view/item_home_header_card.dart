@@ -22,8 +22,8 @@ class _ItemHomeHeaderCardState extends State<ItemHomeHeaderCard> {
   @override
   Widget build(BuildContext context) {
     return SizedBox(
-      width: 95,
-      height: 105,
+      width: 120,
+      height: 120,
       child: Card(
         elevation: 2,
         shape: RoundedRectangleBorder(
@@ -50,10 +50,11 @@ class _ItemHomeHeaderCardState extends State<ItemHomeHeaderCard> {
                   mainAxisAlignment: MainAxisAlignment.spaceBetween,
                   children: [
                     SvgPicture.asset(
-                        width: 32,
+                        width: 40,
+                        height:40.0,
                         widget.leftAsset ?? "assets/images/home/home_payment.svg"),
                     SvgPicture.asset(
-                        width: 32,
+                        width: 40,
                         widget.rightAsset ?? "assets/images/home/home_payment.svg"),
                   ],
                 ),
@@ -64,7 +65,7 @@ class _ItemHomeHeaderCardState extends State<ItemHomeHeaderCard> {
                           fontSize: 12, color: CMEDColor.blackColor)),
                 ),
                 const SizedBox(
-                  height: 2,
+                  height: 4,
                 ),
                 Padding(
                   padding: const EdgeInsets.symmetric(horizontal: 5.0),
