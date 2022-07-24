@@ -39,8 +39,8 @@ class SignUpPage extends GetView<SignUpController> {
                 // SvgPicture.asset(
                 //   "assets/images/logo.svg",
                 // ),
-                const Text("Sign Up",
-                    style: TextStyle(
+                 Text('title_sign_up'.tr,
+                    style: const TextStyle(
                       fontSize: 18,
                       color: CMEDColor.primaryColor,
                       fontWeight: FontWeight.bold,
@@ -97,7 +97,7 @@ class SignUpPage extends GetView<SignUpController> {
                 Padding(
                   padding: const EdgeInsets.fromLTRB(12.0, 0.0, 12.0, 0.0),
                   child: CMEDTextField(
-                    "Password*",
+                    'label_password'.tr,
                     suffixIcon: const Icon(
                       Icons.visibility_off,
                       color: CMEDColor.primaryColor,
@@ -110,7 +110,7 @@ class SignUpPage extends GetView<SignUpController> {
                 Padding(
                   padding: const EdgeInsets.fromLTRB(12.0, 0.0, 12.0, 0.0),
                   child: CMEDTextField(
-                    "Confirm Password*",
+                    'label_confirm_password'.tr,
                     suffixIcon: const Icon(
                       Icons.visibility_off,
                       color: CMEDColor.primaryColor,
@@ -123,7 +123,7 @@ class SignUpPage extends GetView<SignUpController> {
                 Padding(
                   padding: const EdgeInsets.fromLTRB(12.0, 0.0, 12.0, 0.0),
                   child: CMEDTextField(
-                    "First Name*",
+                    'label_first_name'.tr,
                   ),
                 ),
                 const SizedBox(
@@ -132,7 +132,7 @@ class SignUpPage extends GetView<SignUpController> {
                 Padding(
                   padding: const EdgeInsets.fromLTRB(12.0, 0.0, 12.0, 0.0),
                   child: CMEDTextField(
-                    "Last Name",
+                    'label_last_name'.tr,
                   ),
                 ),
                 const SizedBox(
@@ -141,7 +141,7 @@ class SignUpPage extends GetView<SignUpController> {
                 Padding(
                   padding: const EdgeInsets.fromLTRB(12.0, 0.0, 12.0, 0.0),
                   child: CMEDTextField(
-                    "Date of Birth",
+                    'label_date_of_birth'.tr,
                     suffixIcon: const Icon(
                       Icons.calendar_today,
                       color: CMEDColor.primaryColor,
@@ -154,7 +154,7 @@ class SignUpPage extends GetView<SignUpController> {
                 Padding(
                   padding: const EdgeInsets.fromLTRB(12.0, 0.0, 12.0, 0.0),
                   child: CMEDTextField(
-                    "Year/ Month/ Day*",
+                    'label_year_month_day'.tr,
                   ),
                 ),
                 const SizedBox(
@@ -163,7 +163,7 @@ class SignUpPage extends GetView<SignUpController> {
                 Padding(
                   padding: const EdgeInsets.fromLTRB(12.0, 0.0, 12.0, 0.0),
                   child: CMEDTextField(
-                    "Gender",
+                    'label_gender'.tr,
                     suffixIcon: const Icon(
                       Icons.arrow_drop_down_outlined,
                       color: CMEDColor.primaryColor,
@@ -176,7 +176,7 @@ class SignUpPage extends GetView<SignUpController> {
                 Padding(
                   padding: const EdgeInsets.fromLTRB(12.0, 0.0, 12.0, 0.0),
                   child: CMEDTextField(
-                    "Blood Group",
+                    'label_blood_group'.tr,
                     suffixIcon: const Icon(
                       Icons.arrow_drop_down_outlined,
                       color: CMEDColor.primaryColor,
@@ -272,7 +272,7 @@ class SignUpPage extends GetView<SignUpController> {
 
                         Expanded(
                           flex: 8,
-                          child:Text("I agree to the terms & Conditions*",
+                          child:Text( "I agree to the terms & Conditions*",
                               style: TextStyle(
                                 fontSize: 16,
                                 color: CMEDColor.primaryColor,
