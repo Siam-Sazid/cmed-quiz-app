@@ -40,12 +40,12 @@ class LoginPage extends GetView<LoginController> {
             ),
             CMEDPrimaryElevatedButton(
               'Login',
-              // () => {
-              // CMEDDialogs.showDoubleButtonDialog('label_dialog_call_doctor'.tr),
-              //   // Get.toNamed(ScreeningReportHomePage.PATH)
-              //
-              // },
-              () => {Get.toNamed(SearchHomePage.PATH)},
+              () => {
+              CMEDDialogs.showDoubleButtonDialog('label_dialog_call_doctor'.tr),
+                // Get.toNamed(ScreeningReportHomePage.PATH)
+
+              },
+              // () => {Get.toNamed(SearchHomePage.PATH)},
               width: 320,
             ),
             const SizedBox(
