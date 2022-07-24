@@ -1,0 +1,21 @@
+<svg width="414" height="896" viewBox="0 0 414 896" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g filter="url(#filter0_b_101_4)">
+<rect width="414" height="896" fill="white" fill-opacity="0.44"/>
+</g>
+<g clip-path="url(#clip0_101_4)">
+<path opacity="0.2" d="M0 819.464C274.361 624.716 232.773 856.601 413.576 801.426C414.53 803.548 413.576 978.225 413.576 978.225H0C0 978.225 0.12305 818.403 0 819.464Z" fill="#008CFB"/>
+<path opacity="0.4" d="M414 784.036C250.815 662.569 181.227 851.297 0.424329 795.891C-0.530171 798.023 0.424329 992.369 0.424329 992.369H414C414 992.369 413.877 782.97 414 784.036Z" fill="#008CFB"/>
+<path opacity="0.4" d="M414 787.312C130.439 832.837 154.325 721.073 0.420805 754.76C-0.524495 756.882 0.420805 992.369 0.420805 992.369H414C414 992.369 413.878 786.248 414 787.312Z" fill="#008CFB"/>
+</g>
+<defs>
+<filter id="filter0_b_101_4" x="-200" y="-200" width="814" height="1296" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+<feFlood flood-opacity="0" result="BackgroundImageFix"/>
+<feGaussianBlur in="BackgroundImage" stdDeviation="100"/>
+<feComposite in2="SourceAlpha" operator="in" result="effect1_backgroundBlur_101_4"/>
+<feBlend mode="normal" in="SourceGraphic" in2="effect1_backgroundBlur_101_4" result="shape"/>
+</filter>
+<clipPath id="clip0_101_4">
+<rect width="414" height="162.695" fill="white" transform="translate(0 733)"/>
+</clipPath>
+</defs>
+</svg>

@@ -49,6 +49,17 @@ class Languages extends Translations {
           'label_service_date': 'Service Date: ',
           'label_body_temperature': 'Body Temperature',
           'unit_fahrenheit': 'Fahrenheit',
+          'title_sign_up': 'Sign Up',
+          'label_hint_contact_number': 'Contact Number',
+          'label_password': 'Password*',
+          'label_confirm_password': 'Confirm Password*',
+          'label_first_name': 'First Name*',
+          'label_last_name': 'Last Name',
+          'label_date_of_birth': 'Date of Birth',
+          'label_year_month_day': 'Year/ Month/ Day*',
+          'label_gender': 'Gender',
+          'label_blood_group': 'Blood Group',
+
 
         },
         'bn_BD': {
@@ -97,6 +108,17 @@ class Languages extends Translations {
           'label_service_date': 'সার্ভিসের তারিখঃ ',
           'label_body_temperature': 'শরীরের তাপমাত্রা',
           'unit_fahrenheit': 'ফারেনহাইট',
+          'title_sign_up': 'Sign Up',
+          'label_hint_contact_number': 'Contact Number',
+          'label_password': 'Password*',
+          'label_confirm_password': 'Confirm Password*',
+          'label_first_name': 'First Name*',
+          'label_last_name': 'Last Name',
+          'label_date_of_birth': 'Date of Birth',
+          'label_year_month_day': 'Year/ Month/ Day*',
+          'label_gender': 'Gender',
+          'label_blood_group': 'Blood Group',
+
         },
       };
 }
