@@ -22,4 +22,7 @@ class AllUrl {
   static String getScreeningReportUrl(screeningReportId) {
     return "screening_report";
   }
+  static String getSearchResultListUrl() {
+    return "search";
+  }
 }

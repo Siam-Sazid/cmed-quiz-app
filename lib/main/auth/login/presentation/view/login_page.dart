@@ -7,6 +7,7 @@ import '../../../../../utils/text_utils.dart';
 import '../../../../../widget/cmed_header_without_back.dart';
 import '../../../../../widget/dialog/cmed_dialog.dart';
 import '../../../../healthrecord/presentation/view/health_record_home_page.dart';
+import '../../../../search/presentation/view/search_home_page.dart';
 import '../../domain/dto/user_dto.dart';
 
 class LoginPage extends GetView<LoginController> {
@@ -39,11 +40,12 @@ class LoginPage extends GetView<LoginController> {
             ),
             CMEDPrimaryElevatedButton(
               'Login',
-              () => {
-              CMEDDialogs.showDoubleButtonDialog('label_dialog_call_doctor'.tr),
-                // Get.toNamed(ScreeningReportHomePage.PATH)
-              
-              },
+              // () => {
+              // CMEDDialogs.showDoubleButtonDialog('label_dialog_call_doctor'.tr),
+              //   // Get.toNamed(ScreeningReportHomePage.PATH)
+              //
+              // },
+              () => {Get.toNamed(SearchHomePage.PATH)},
               width: 320,
             ),
             const SizedBox(

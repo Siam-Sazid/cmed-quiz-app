@@ -7,6 +7,7 @@ import 'package:cmed_user_app_flutter/main/healthrecord/presentation/view/lab_re
 import 'package:cmed_user_app_flutter/main/healthrecord/presentation/view/lab_report_list.dart';
 import 'package:cmed_user_app_flutter/main/healthrecord/presentation/view/screening_report_details.dart';
 import 'package:cmed_user_app_flutter/main/healthscreening/presentation/view/oxygen_saturation_input_page.dart';
+import 'package:cmed_user_app_flutter/main/search/binding/susastho_seba_kendro_list_binding.dart';
 import 'package:get/get.dart';
 import 'package:get_storage/get_storage.dart';
 import '../main/auth/login/presentation/view/login_page.dart';
@@ -22,6 +23,8 @@ import '../main/healthscreening/presentation/view/measurement_selected_options_p
 import '../main/healthscreening/presentation/view/screening_report_home_page.dart';
 import '../main/healthscreening/presentation/view/temp_input_page.dart';
 import '../main/healthscreening/result/presentation/view/measurement_result_page.dart';
+import '../main/search/presentation/view/search_home_page.dart';
+import '../main/search/presentation/view/susastho_seba_kendro_list_page.dart';
 import '../main/sidemenu/menu_dashboard_page.dart';
 import '../prefkey/pref_key.dart';
 
@@ -40,6 +43,8 @@ class AppRoutes{
     list.add( GetPage(name: TempInputPage.PATH, page: () =>  TempInputPage()));
     list.add( GetPage(name: BmiInputPage.PATH, page: () =>  BmiInputPage()));
     list.add( GetPage(name: MeasurementResultPage.PATH, page: () =>  MeasurementResultPage()));
+    list.add( GetPage(name: SearchHomePage.PATH, page: () =>  SearchHomePage()));
+    list.add( GetPage(name: SearchList.PATH, binding: SearchListBinding(), page: () =>  SearchList()));
 
     list.add( GetPage(name: HealthRecordHomePage.PATH, page: () => HealthRecordHomePage()));
     list.add( GetPage(name: PrescriptionList.PATH, binding: PrescriptionListBinding(), page: () => PrescriptionList()));
