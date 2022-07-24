@@ -1,9 +1,11 @@
 import 'package:cmed_user_app_flutter/main/healthrecord/bindings/lab_report_details_binding.dart';
 import 'package:cmed_user_app_flutter/main/healthrecord/bindings/prescription_details_binding.dart';
 import 'package:cmed_user_app_flutter/main/healthrecord/bindings/prescription_list_binding.dart';
+import 'package:cmed_user_app_flutter/main/healthrecord/bindings/screening_reeport_list_binding.dart';
 import 'package:cmed_user_app_flutter/main/healthrecord/presentation/view/health_record_home_page.dart';
 import 'package:cmed_user_app_flutter/main/healthrecord/presentation/view/lab_report_details.dart';
 import 'package:cmed_user_app_flutter/main/healthrecord/presentation/view/lab_report_list.dart';
+import 'package:cmed_user_app_flutter/main/healthrecord/presentation/view/screening_report_details.dart';
 import 'package:cmed_user_app_flutter/main/healthscreening/presentation/view/oxygen_saturation_input_page.dart';
 import 'package:cmed_user_app_flutter/main/search/binding/susastho_seba_kendro_list_binding.dart';
 import 'package:get/get.dart';
@@ -13,6 +15,7 @@ import '../main/auth/signup/presentation/view/sign_up_page.dart';
 import '../main/healthrecord/bindings/lab_report_list_binding.dart';
 import '../main/healthrecord/presentation/view/prescription_details.dart';
 import '../main/healthrecord/presentation/view/prescription_list.dart';
+import '../main/healthrecord/presentation/view/screening_report_list.dart';
 import '../main/healthscreening/presentation/view/blood_glucose_input_page.dart';
 import '../main/healthscreening/presentation/view/blood_glucose_select_time_period_page.dart';
 import '../main/healthscreening/presentation/view/bmi_input_page.dart';
@@ -51,6 +54,9 @@ class AppRoutes{
 
     list.add( GetPage(name: LabReportList.PATH, binding: LabReportListBinding(), page: () => LabReportList()));
     list.add( GetPage(name: LabReportDetails.PATH, binding: LabReportDetailsBinding(), page: () => LabReportDetails()));
+
+    list.add( GetPage(name: ScreeningReportList.PATH, binding: ScreeningReportListBinding(), page: () => ScreeningReportList()));
+    list.add( GetPage(name: ScreeningReportDetails.PATH, binding: ScreeningReportListBinding(), page: () => ScreeningReportDetails()));
 
     return list;
   }
