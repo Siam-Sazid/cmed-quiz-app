@@ -1,0 +1,395 @@
+import 'package:cmed_user_app_flutter/main/auth/signup/presentation/controller/sign_up_controller.dart';
+import 'package:cmed_user_app_flutter/widget/cmed_radio_button.dart';
+import 'package:flutter/cupertino.dart';
+import 'package:flutter/material.dart';
+import 'package:flutter_svg/svg.dart';
+import 'package:get/get.dart';
+import 'package:get/get_state_manager/src/simple/get_view.dart';
+
+import '../../../../../utils/color_util.dart';
+import '../../../../../widget/cmed_text_field.dart';
+import '../../../../../widget/cmed_white_elevated_button.dart';
+
+class SignUpPage extends GetView<SignUpController> {
+  static String PATH = '/sign_up_page';
+
+  SignUpPage({Key? key}) : super(key: key);
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      body: SafeArea(
+        child: Container(
+          width: double.infinity,
+          height: double.infinity,
+          decoration: const BoxDecoration(
+            image: DecorationImage(
+              image: AssetImage("assets/images/background.png"),
+              fit: BoxFit.cover,
+            ),
+          ),
+          child: SingleChildScrollView(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.center,
+              mainAxisAlignment: MainAxisAlignment.start,
+              children: [
+                const SizedBox(
+                  height: 24.0,
+                ),
+                // SvgPicture.asset(
+                //   "assets/images/logo.svg",
+                // ),
+                 Text('title_sign_up'.tr,
+                    style: const TextStyle(
+                      fontSize: 18,
+                      color: CMEDColor.primaryColor,
+                      fontWeight: FontWeight.bold,
+                    )),
+
+                const SizedBox(
+                  height: 24.0,
+                ),
+                Padding(
+                  padding: const EdgeInsets.fromLTRB(12.0, 0.0, 12.0, 0.0),
+                  child: Container(
+                    color: CMEDColor.accentBackgroundColor,
+                    height: 48,
+                    child: Row(
+                      crossAxisAlignment: CrossAxisAlignment.center,
+                      mainAxisAlignment: MainAxisAlignment.start,
+                      children: [
+                        Expanded(
+                          flex: 1,
+                          child: Image.asset(
+                            width: 48.0,
+                            "assets/images/bd.png",
+                          ),
+                        ),
+                        const Expanded(
+                          flex: 7,
+                          child: TextField(
+                              textAlignVertical: TextAlignVertical.center,
+                              style: TextStyle(
+                                  color: CMEDColor.textFieldTextColor,
+                                  fontSize: 14),
+                              obscureText: false,
+                              decoration: InputDecoration(
+                                  hintText: "Contact Number",
+                                  border: InputBorder.none,
+                                  prefixIcon: Icon(
+                                    Icons.arrow_drop_down_outlined,
+                                    color: CMEDColor.primaryColor,
+                                  ),
+                                  hintStyle: TextStyle(
+                                      color: CMEDColor.textFieldHintColor,
+                                      fontSize: 14),
+                                  fillColor: CMEDColor.accentBackgroundColor,
+                                  filled: true)),
+                        ),
+                      ],
+                    ),
+                  ),
+                ),
+
+                const SizedBox(
+                  height: 8.0,
+                ),
+                Padding(
+                  padding: const EdgeInsets.fromLTRB(12.0, 0.0, 12.0, 0.0),
+                  child: CMEDTextField(
+                    'label_password'.tr,
+                    suffixIcon: const Icon(
+                      Icons.visibility_off,
+                      color: CMEDColor.primaryColor,
+                    ),
+                  ),
+                ),
+                const SizedBox(
+                  height: 8.0,
+                ),
+                Padding(
+                  padding: const EdgeInsets.fromLTRB(12.0, 0.0, 12.0, 0.0),
+                  child: CMEDTextField(
+                    'label_confirm_password'.tr,
+                    suffixIcon: const Icon(
+                      Icons.visibility_off,
+                      color: CMEDColor.primaryColor,
+                    ),
+                  ),
+                ),
+                const SizedBox(
+                  height: 8.0,
+                ),
+                Padding(
+                  padding: const EdgeInsets.fromLTRB(12.0, 0.0, 12.0, 0.0),
+                  child: CMEDTextField(
+                    'label_first_name'.tr,
+                  ),
+                ),
+                const SizedBox(
+                  height: 8.0,
+                ),
+                Padding(
+                  padding: const EdgeInsets.fromLTRB(12.0, 0.0, 12.0, 0.0),
+                  child: CMEDTextField(
+                    'label_last_name'.tr,
+                  ),
+                ),
+                const SizedBox(
+                  height: 8.0,
+                ),
+                Padding(
+                  padding: const EdgeInsets.fromLTRB(12.0, 0.0, 12.0, 0.0),
+                  child: CMEDTextField(
+                    'label_date_of_birth'.tr,
+                    suffixIcon: const Icon(
+                      Icons.calendar_today,
+                      color: CMEDColor.primaryColor,
+                    ),
+                  ),
+                ),
+                const SizedBox(
+                  height: 8.0,
+                ),
+                Padding(
+                  padding: const EdgeInsets.fromLTRB(12.0, 0.0, 12.0, 0.0),
+                  child: CMEDTextField(
+                    'label_year_month_day'.tr,
+                  ),
+                ),
+                const SizedBox(
+                  height: 8.0,
+                ),
+                Padding(
+                  padding: const EdgeInsets.fromLTRB(12.0, 0.0, 12.0, 0.0),
+                  child: CMEDTextField(
+                    'label_gender'.tr,
+                    suffixIcon: const Icon(
+                      Icons.arrow_drop_down_outlined,
+                      color: CMEDColor.primaryColor,
+                    ),
+                  ),
+                ),
+                const SizedBox(
+                  height: 8.0,
+                ),
+                Padding(
+                  padding: const EdgeInsets.fromLTRB(12.0, 0.0, 12.0, 0.0),
+                  child: CMEDTextField(
+                    'label_blood_group'.tr,
+                    suffixIcon: const Icon(
+                      Icons.arrow_drop_down_outlined,
+                      color: CMEDColor.primaryColor,
+                    ),
+                  ),
+                ),
+                const SizedBox(
+                  height: 8.0,
+                ),
+                Padding(
+                  padding: const EdgeInsets.fromLTRB(8.0, 0.0, 8.0, 0.0),
+                  child: Card(
+                    color: CMEDColor.accentBackgroundColor,
+                    shape: RoundedRectangleBorder(
+                      borderRadius: BorderRadius.circular(2.0),
+                    ),
+                    child: Row(
+                      children: [
+                        const Padding(
+                          padding: EdgeInsets.all(12.0),
+                          child: Text("Do you have diabetes?*",
+                              style: TextStyle(
+                                fontSize: 14,
+                                color: CMEDColor.blackColor,
+                                fontWeight: FontWeight.bold,
+                              )),
+                        ),
+                        const SizedBox(
+                          width: 20.0,
+                        ),
+                        Padding(
+                          padding: const EdgeInsets.all(12.0),
+                          child: CMEDRadioButton(
+                            (data) {},
+                            [
+                              RadioItem("Yes", value: 0),
+                              RadioItem("No", value: 1)
+                            ],
+                            isHorizontal: true,
+                          ),
+                        ),
+                      ],
+                    ),
+                  ),
+                ),
+                const SizedBox(
+                  height: 8.0,
+                ),
+                Padding(
+                  padding: const EdgeInsets.fromLTRB(8.0, 0.0, 8.0, 0.0),
+                  child: Card(
+                    color: CMEDColor.accentBackgroundColor,
+                    shape: RoundedRectangleBorder(
+                      borderRadius: BorderRadius.circular(2.0),
+                    ),
+                    child: Row(
+                      children: [
+                        const Padding(
+                          padding: EdgeInsets.all(12.0),
+                          child: Text("Are you hypertensive?",
+                              style: TextStyle(
+                                fontSize: 14,
+                                color: CMEDColor.blackColor,
+                                fontWeight: FontWeight.bold,
+                              )),
+                        ),
+                        const SizedBox(
+                          width: 28.0,
+                        ),
+                        Padding(
+                          padding: const EdgeInsets.all(12.0),
+                          child: CMEDRadioButton(
+                                (data) {},
+                            [
+                              RadioItem("Yes", value: 0),
+                              RadioItem("No", value: 1)
+                            ],
+                            isHorizontal: true,
+                          ),
+                        ),
+                      ],
+                    ),
+                  ),
+                ),
+                Padding(
+                  padding: const EdgeInsets.fromLTRB(24.0, 0.0, 24.0, 0.0),
+                  child: SizedBox(
+                    height: 48,
+                    child: Row(
+                      crossAxisAlignment: CrossAxisAlignment.center,
+                      mainAxisAlignment: MainAxisAlignment.start,
+                      children: const [
+
+                        Expanded(
+                          flex: 8,
+                          child:Text( "I agree to the terms & Conditions*",
+                              style: TextStyle(
+                                fontSize: 16,
+                                color: CMEDColor.primaryColor,
+                                fontWeight: FontWeight.bold,
+                              )),
+                        ),
+                        SizedBox(
+                          width: 32.0,
+                        ),
+
+                        Expanded(
+                          flex: 1,
+                          child: Icon(
+                            Icons.check_box_outline_blank,
+                            color: CMEDColor.primaryColor,
+                          ),
+                        ),
+                      ],
+                    ),
+                  ),
+                ),
+                const SizedBox(
+                  height: 16.0,
+                ),
+                // Row(
+                //   children: [
+                //     Column(
+                //       children: [
+                //         const Text(
+                //           "By proceeding, you acknowledge that you have read and agree to the",
+                //           style: TextStyle(
+                //               color: CMEDColor.blackColor, fontSize: 14.0),
+                //           maxLines: 2,
+                //         ),
+                //         const Text(
+                //           " Terms and Conditions",
+                //           style: TextStyle(
+                //             color: CMEDColor.primaryColor,
+                //             fontSize: 14.0,
+                //             fontWeight: FontWeight.bold,
+                //           ),
+                //         ),
+                //       ],
+                //     ),
+                //   ],
+                // ),
+                
+                Padding(
+                  padding: const EdgeInsets.fromLTRB(20.0,0.0,32.0,0.0),
+                  child: RichText( text: const TextSpan(
+                    text: 'By proceeding, you acknowledge that you have read and agree to the ',
+                    style: TextStyle(color: CMEDColor.blackColor,fontSize: 16.0,), /*defining default style is optional */
+                    children: <TextSpan>[
+                      TextSpan(
+                          text: 'Terms and Conditions', style: TextStyle(fontWeight: FontWeight.bold ,color: CMEDColor.primaryColor, fontSize: 16.0)),
+                      // TextSpan(
+                      //     text: ' colorful',
+                      //     style: TextStyle(color: Colors.lightGreenAccent)),
+                      // TextSpan(
+                      //     text: ' large',
+                      //     style: TextStyle(color: Colors.cyanAccent, fontSize: 40)),
+                    ],
+                  ),),
+                ),
+
+                const SizedBox(
+                  height: 24.0,
+                ),
+
+                Center(
+                  child: Padding(
+                    padding: const EdgeInsets.fromLTRB(20.0,0.0,48.0,0.0),
+                    child: RichText( text: const TextSpan(
+                      text: 'Use of CMED service is subject to the ',
+                      style: TextStyle(color: CMEDColor.blackColor,fontSize: 16.0,), /*defining default style is optional */
+                      children: <TextSpan>[
+                        TextSpan(
+                            text: 'Privacy policy', style: TextStyle(fontWeight: FontWeight.bold ,color: CMEDColor.primaryColor, fontSize: 16.0)),
+                        // TextSpan(
+                        //     text: ' colorful',
+                        //     style: TextStyle(color: Colors.lightGreenAccent)),
+                        // TextSpan(
+                        //     text: ' large',
+                        //     style: TextStyle(color: Colors.cyanAccent, fontSize: 40)),
+                      ],
+                    ),),
+                  ),
+                ),
+
+                const SizedBox(
+                  height: 32.0,
+                ),
+                Padding(
+                  padding: const EdgeInsets.symmetric(
+                      vertical: 8.0, horizontal: 12.0),
+                  child: Row(
+                    children: [
+                      Expanded(
+                        child: CMEDWhiteElevatedButton(
+                          "Sign Up",
+                              () => {
+
+                          },
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
+                const SizedBox(
+                  height: 32.0,
+                ),
+
+              ],
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+}
