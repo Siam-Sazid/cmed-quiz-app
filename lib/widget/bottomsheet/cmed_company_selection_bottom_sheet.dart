@@ -9,10 +9,10 @@ import '../cmed_dropdown_view.dart';
 
 class CMEDCompanySelectionBottomSheets extends StatelessWidget {
   Function onClickAction;
-  final List<DropdownItem> dropdownItemstems;
+  final List<DropdownItem> dropdownItems;
 
 
-  CMEDCompanySelectionBottomSheets(this.dropdownItemstems,this.onClickAction);
+  CMEDCompanySelectionBottomSheets(this.dropdownItems,this.onClickAction);
 
   @override
   Widget build(BuildContext context) {
@@ -75,7 +75,7 @@ class CMEDCompanySelectionBottomSheets extends StatelessWidget {
 
                 ),
 
-              CMEDDropdownWidget (dropdownItemstems,dropdownTitle: dropdownItemstems[0].label,),
+              CMEDDropdownWidget (dropdownItems,dropdownTitle: dropdownItems[0].label,),
               const SizedBox(
                 height: 4,
               ),
