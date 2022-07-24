@@ -7,6 +7,7 @@ import 'package:get/get.dart';
 import '../controller/health_record_home_controller.dart';
 import 'item_health_record_home.dart';
 import 'my_health.dart';
+import 'screening_report_list.dart';
 
 class HealthRecordHomePage extends GetView<HealthRecordController> {
   static String PATH = '/health_record_home';
@@ -54,6 +55,9 @@ class HealthRecordHomePage extends GetView<HealthRecordController> {
               "assets/images/healthrecord/ic_screening_report.svg",
               onClickAction: () => {
                 debugPrint("ItemScreeningReport click"),
+                Get.toNamed(
+                  ScreeningReportList.PATH,
+                )
               },
             ),
             ItemHealthRecordHome(

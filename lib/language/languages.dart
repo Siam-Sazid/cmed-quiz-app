@@ -45,6 +45,10 @@ class Languages extends Translations {
           'label_apply': 'Apply',
           'label_save': 'Save',
           'label_dialog_call_doctor': 'Are you sure you want to call a doctor?',
+          'label_screening_report': 'Screening Report',
+          'label_service_date': 'Service Date: ',
+          'label_body_temperature': 'Body Temperature',
+          'unit_fahrenheit': 'Fahrenheit',
           'label_my_health': 'My Health',
         },
         'bn_BD': {
@@ -89,6 +93,10 @@ class Languages extends Translations {
           'label_apply': 'Apply',
           'label_save': 'Save',
           'label_dialog_call_doctor': 'Are you sure you want to call a doctor?',
+          'label_screening_report': 'স্ক্রিনিং রিপোর্ট',
+          'label_service_date': 'সার্ভিসের তারিখঃ ',
+          'label_body_temperature': 'শরীরের তাপমাত্রা',
+          'unit_fahrenheit': 'ফারেনহাইট',
           'label_my_health': 'My Health',
         },
       };
