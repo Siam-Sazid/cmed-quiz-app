@@ -46,5 +46,12 @@ flutter:
   #   - images/a_dot_burr.jpeg
   #   - images/a_dot_ham.jpeg
 
+  fonts:
+    - family: poppins
+      fonts:
+        - asset: assets/fonts/poppins/poppins-regular.ttf
+        - asset: assets/fonts/poppins/poppins-semibold.ttf
+        - asset: assets/fonts/poppins/poppins-bold.ttf
+
   # An image asset can refer to one or more resolution-specific "variants", see
   # https://flutter.dev/assets-and-images/#resolution-aware
