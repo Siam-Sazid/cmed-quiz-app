@@ -34,14 +34,14 @@ class SignUpPage extends GetView<SignUpController> {
               mainAxisAlignment: MainAxisAlignment.start,
               children: [
                 const SizedBox(
-                  height: 16.0,
+                  height: 24.0,
                 ),
                 // SvgPicture.asset(
                 //   "assets/images/logo.svg",
                 // ),
                 const Text("Sign Up",
                     style: TextStyle(
-                      fontSize: 16,
+                      fontSize: 18,
                       color: CMEDColor.primaryColor,
                       fontWeight: FontWeight.bold,
                     )),
@@ -50,7 +50,7 @@ class SignUpPage extends GetView<SignUpController> {
                   height: 24.0,
                 ),
                 Padding(
-                  padding: EdgeInsets.fromLTRB(12.0, 0.0, 12.0, 0.0),
+                  padding: const EdgeInsets.fromLTRB(12.0, 0.0, 12.0, 0.0),
                   child: Container(
                     color: CMEDColor.accentBackgroundColor,
                     height: 48,
@@ -272,7 +272,7 @@ class SignUpPage extends GetView<SignUpController> {
 
                         Expanded(
                           flex: 8,
-                          child:Text("I agree to the tearms & Conditions*",
+                          child:Text("I agree to the terms & Conditions*",
                               style: TextStyle(
                                 fontSize: 16,
                                 color: CMEDColor.primaryColor,
@@ -295,32 +295,75 @@ class SignUpPage extends GetView<SignUpController> {
                   ),
                 ),
                 const SizedBox(
-                  height: 24.0,
+                  height: 16.0,
                 ),
-                Row(
-                  children: [
-                    Column(
-                      children: [
-                        const Text(
-                          "By proceeding, you acknowledge that you have read and agree to the",
-                          style: TextStyle(
-                              color: CMEDColor.blackColor, fontSize: 14.0),
-                          maxLines: 2,
-                        ),
-                        const Text(
-                          " Terms and Conditions",
-                          style: TextStyle(
-                            color: CMEDColor.primaryColor,
-                            fontSize: 14.0,
-                            fontWeight: FontWeight.bold,
-                          ),
-                        ),
-                      ],
-                    ),
-                  ],
+                // Row(
+                //   children: [
+                //     Column(
+                //       children: [
+                //         const Text(
+                //           "By proceeding, you acknowledge that you have read and agree to the",
+                //           style: TextStyle(
+                //               color: CMEDColor.blackColor, fontSize: 14.0),
+                //           maxLines: 2,
+                //         ),
+                //         const Text(
+                //           " Terms and Conditions",
+                //           style: TextStyle(
+                //             color: CMEDColor.primaryColor,
+                //             fontSize: 14.0,
+                //             fontWeight: FontWeight.bold,
+                //           ),
+                //         ),
+                //       ],
+                //     ),
+                //   ],
+                // ),
+                
+                Padding(
+                  padding: const EdgeInsets.fromLTRB(20.0,0.0,32.0,0.0),
+                  child: RichText( text: const TextSpan(
+                    text: 'By proceeding, you acknowledge that you have read and agree to the ',
+                    style: TextStyle(color: CMEDColor.blackColor,fontSize: 16.0,), /*defining default style is optional */
+                    children: <TextSpan>[
+                      TextSpan(
+                          text: 'Terms and Conditions', style: TextStyle(fontWeight: FontWeight.bold ,color: CMEDColor.primaryColor, fontSize: 16.0)),
+                      // TextSpan(
+                      //     text: ' colorful',
+                      //     style: TextStyle(color: Colors.lightGreenAccent)),
+                      // TextSpan(
+                      //     text: ' large',
+                      //     style: TextStyle(color: Colors.cyanAccent, fontSize: 40)),
+                    ],
+                  ),),
                 ),
+
                 const SizedBox(
                   height: 24.0,
+                ),
+
+                Center(
+                  child: Padding(
+                    padding: const EdgeInsets.fromLTRB(20.0,0.0,48.0,0.0),
+                    child: RichText( text: const TextSpan(
+                      text: 'Use of CMED service is subject to the ',
+                      style: TextStyle(color: CMEDColor.blackColor,fontSize: 16.0,), /*defining default style is optional */
+                      children: <TextSpan>[
+                        TextSpan(
+                            text: 'Privacy policy', style: TextStyle(fontWeight: FontWeight.bold ,color: CMEDColor.primaryColor, fontSize: 16.0)),
+                        // TextSpan(
+                        //     text: ' colorful',
+                        //     style: TextStyle(color: Colors.lightGreenAccent)),
+                        // TextSpan(
+                        //     text: ' large',
+                        //     style: TextStyle(color: Colors.cyanAccent, fontSize: 40)),
+                      ],
+                    ),),
+                  ),
+                ),
+
+                const SizedBox(
+                  height: 32.0,
                 ),
                 Padding(
                   padding: const EdgeInsets.symmetric(
@@ -337,6 +380,9 @@ class SignUpPage extends GetView<SignUpController> {
                       ),
                     ],
                   ),
+                ),
+                const SizedBox(
+                  height: 32.0,
                 ),
 
               ],

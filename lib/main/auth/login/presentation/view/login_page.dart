@@ -31,7 +31,7 @@ class LoginPage extends GetView<LoginController> {
           height: double.infinity,
           decoration: const BoxDecoration(
             image: DecorationImage(
-              image: AssetImage("assets/images/background.png"),
+              image: AssetImage("assets/images/home_bg.png"),
               fit: BoxFit.cover,
             ),
           ),
@@ -281,7 +281,7 @@ class LoginPage extends GetView<LoginController> {
                         alignment: AlignmentDirectional.topEnd,
                         child: Text("FAQ",
                             style: TextStyle(
-                                color: CMEDColor.blackColor,
+                                color: CMEDColor.whiteColor,
                                 fontSize: 14,
                                 fontWeight: FontWeight.bold)),
                       ),
@@ -292,7 +292,7 @@ class LoginPage extends GetView<LoginController> {
                         alignment: Alignment.bottomLeft,
                         child: Text("Contact us",
                             style: TextStyle(
-                                color: CMEDColor.blackColor,
+                                color: CMEDColor.whiteColor,
                                 fontSize: 14,
                                 fontWeight: FontWeight.bold)),
                       ),
