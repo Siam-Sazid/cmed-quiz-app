@@ -1,0 +1,100 @@
+import 'package:flutter/material.dart';
+import 'package:get/get.dart';
+
+import '../../../../widget/cmed_filtering_and_sort_options.dart';
+import '../../../../widget/cmed_from_to_date_picker.dart';
+import '../../../../widget/cmed_header_with_back.dart';
+import '../../../../widget/cmed_white_elevated_icon_button.dart';
+import '../../../auth/login/domain/dto/user_dto.dart';
+import '../controller/screening_reoprt_list_controller.dart';
+import 'item_screening_report.dart';
+import 'screening_report_details.dart';
+
+class ScreeningReportList extends GetView<ScreeningReportListController> {
+  static String PATH = '/screeningReport_list';
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      body: SafeArea(
+        child: Column(
+          children: [
+            CMEDHeaderWithBack(
+              'label_screening_report'.tr,
+              UserDTO(),
+              onClickAction: () => {
+                debugPrint("Screening Report"),
+              },
+            ),
+            const SizedBox(
+              height: 8,
+            ),
+            Padding(
+              padding:
+              const EdgeInsets.symmetric(horizontal: 12.0, vertical: 8),
+              child: CMEDFromToDatePicker(
+                onClickFromDate: () => {
+                  debugPrint("onClickFromDate click"),
+                },
+                onClickToDate: () => {
+                  debugPrint("onClickToDate click"),
+                },
+              ),
+            ),
+            Padding(
+              padding:
+              const EdgeInsets.symmetric(horizontal: 12.0, vertical: 2),
+              child: CMEDFilteringAndSortOption(
+                SizedBox(width: MediaQuery.of(context).size.width,
+                  height: 240,
+                  child: const Card(child: Text('Screening Report filtering'),),),
+                onClickSortButton: () => {
+                  debugPrint("onClickSortButton click"),
+                },
+                onClickFilterButton: () => {
+                  debugPrint("onClickFilterButton click"),
+                },
+              ),
+            ),
+            Obx(
+                  () => Expanded(
+                child: ListView.builder(
+                  itemCount: controller.screeningReportList.length,
+                  itemBuilder: (BuildContext context, int index) {
+                    return ItemScreeningReport(
+                      controller.screeningReportList[index],
+                      onClickAction: () => {
+                        Get.toNamed(ScreeningReportDetails.PATH, arguments: [
+                          {
+                            "screeningReportId":
+                            controller.screeningReportList[index].id
+                          }
+                        ])
+                      },
+                    );
+                  },
+                ),
+              ),
+            ),
+            Row(
+              children: [
+                Expanded(
+                    child: Padding(
+                        padding: const EdgeInsets.symmetric(
+                            vertical: 12.0, horizontal: 12.0),
+                        child: CMEDWhiteIconElevatedButton('label_download'.tr,
+                                () => {}, Icons.calendar_today_outlined))),
+                Expanded(
+                    child: Padding(
+                        padding: const EdgeInsets.symmetric(
+                            vertical: 4.0, horizontal: 12.0),
+                        child: CMEDWhiteIconElevatedButton(
+                            'label_share'.tr, () => {}, Icons.share))),
+              ],
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+}
