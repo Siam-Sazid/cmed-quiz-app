@@ -1,10 +1,13 @@
 import 'package:cmed_user_app_flutter/main/auth/login/presentation/controller/login_controller.dart';
 import 'package:cmed_user_app_flutter/widget/cmed_password_field.dart';
+import 'package:cmed_user_app_flutter/widget/dialog/cmed_dialog.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:get/get.dart';
 
 import '../../../../../utils/color_util.dart';
+import '../../../../../widget/bottomsheet/bottom_sheet_navigator.dart';
+import '../../../../../widget/cmed_dropdown_view.dart';
 import '../../../../../widget/cmed_text_field.dart';
 import '../../../../../widget/cmed_white_elevated_button.dart';
 import '../../../signup/presentation/view/sign_up_page.dart';
@@ -35,10 +38,6 @@ class LoginPage extends GetView<LoginController> {
                 const SizedBox(
                   height: 32,
                 ),
-                // SvgPicture.asset(
-                //   "assets/images/logo.svg",
-                // ),
-
                 Stack(
                   children: [
                     Padding(
@@ -95,7 +94,6 @@ class LoginPage extends GetView<LoginController> {
                 const SizedBox(
                   height: 4.0,
                 ),
-
                 Padding(
                   padding: const EdgeInsets.fromLTRB(12.0, 0.0, 12.0, 0.0),
                   child: CMEDTextField(
@@ -106,7 +104,6 @@ class LoginPage extends GetView<LoginController> {
                     ),
                   ),
                 ),
-
                 const SizedBox(
                   height: 16,
                 ),
@@ -123,11 +120,9 @@ class LoginPage extends GetView<LoginController> {
                     ),
                   ],
                 ),
-
                 const SizedBox(
                   height: 4.0,
                 ),
-
                 Padding(
                   padding: const EdgeInsets.fromLTRB(12.0, 0.0, 12.0, 0.0),
                   child: CMEDPasswordField(
@@ -142,27 +137,6 @@ class LoginPage extends GetView<LoginController> {
                     ),
                   ),
                 ),
-                // Padding(
-                //   padding:
-                //   const EdgeInsets.symmetric(vertical: 8.0, horizontal: 8.0),
-                //   child: Card(
-                //     elevation: 2,
-                //     color: CMEDColor.accentBackgroundColor,
-                //     shape: RoundedRectangleBorder(
-                //       borderRadius: BorderRadius.circular(8.0),),
-                //     child: const TextField(textAlignVertical: TextAlignVertical.center,
-                //         style: TextStyle(color: CMEDColor.textFieldTextColor,fontSize: 14),
-                //         obscureText:false,
-                //         decoration: InputDecoration(
-                //             hintText:"Password",
-                //             border: InputBorder.none,
-                //             hintStyle: TextStyle(color:CMEDColor.textFieldHintColor,fontSize: 14),
-                //             // fillColor: CMEDColor.accentBackgroundColor,
-                //             filled: true,
-                //             prefixIcon:Icon(Icons.lock,color: CMEDColor.primaryColor,),
-                //         suffixIcon: Icon(Icons.visibility_off,color: CMEDColor.primaryColor,))),
-                //   ),
-                // ),
                 const SizedBox(
                   height: 24.0,
                 ),
@@ -175,18 +149,25 @@ class LoginPage extends GetView<LoginController> {
                         child: CMEDWhiteElevatedButton(
                           "Login",
                           () => {
-
+                            CMEDDialogs.showDoubleButtonDialog(
+                                'label_dialog_call_doctor'.tr,
+                                onPositiveButtonClick: () => {
+                                      CMEDBottomSheetNavigator
+                                          .openCompanySelectionBottomSheet(
+                                              () => {}, [
+                                        DropdownItem('CMED Health Limited'),
+                                        DropdownItem('CMED Events'),
+                                      ]),
+                                    })
                           },
                         ),
                       ),
                     ],
                   ),
                 ),
-
                 const SizedBox(
                   height: 16.0,
                 ),
-
                 const Text(
                   "Forgot password?",
                   style:
@@ -240,7 +221,6 @@ class LoginPage extends GetView<LoginController> {
                     ),
                   ],
                 ),
-
                 const SizedBox(
                   height: 210.0,
                 ),

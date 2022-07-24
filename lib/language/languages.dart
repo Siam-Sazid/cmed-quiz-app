@@ -59,8 +59,10 @@ class Languages extends Translations {
           'label_year_month_day': 'Year/ Month/ Day*',
           'label_gender': 'Gender',
           'label_blood_group': 'Blood Group',
-
-
+          'label_select_company': 'Please Select a Company',
+          'message_multiple_company': 'You are under multiple companies, please select one.',
+          'label_do_not_ask_': 'Do not ask me again',
+          'label_done': 'Done',
         },
         'bn_BD': {
           'greeting': 'হ্যালো',
@@ -118,7 +120,10 @@ class Languages extends Translations {
           'label_year_month_day': 'Year/ Month/ Day*',
           'label_gender': 'Gender',
           'label_blood_group': 'Blood Group',
-
+          'label_select_company': 'Please Select a Company',
+          'message_multiple_company': 'You are under multiple companies, please select one.',
+          'label_do_not_ask_': 'Do not ask me again',
+          'label_done': 'Done',
         },
       };
 }
