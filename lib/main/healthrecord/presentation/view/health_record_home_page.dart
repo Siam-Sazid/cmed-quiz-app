@@ -6,6 +6,7 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import '../controller/health_record_home_controller.dart';
 import 'item_health_record_home.dart';
+import 'my_health.dart';
 
 class HealthRecordHomePage extends GetView<HealthRecordController> {
   static String PATH = '/health_record_home';
@@ -60,6 +61,9 @@ class HealthRecordHomePage extends GetView<HealthRecordController> {
               "assets/images/healthrecord/ic_my_health.svg",
               onClickAction: () => {
                 debugPrint("ItemMyHealth click"),
+                Get.toNamed(
+                  MyHealth.PATH,
+                )
               },),
                 ],
               ),

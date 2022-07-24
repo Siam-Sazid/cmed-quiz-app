@@ -1,9 +1,11 @@
 import 'package:cmed_user_app_flutter/main/healthrecord/bindings/lab_report_details_binding.dart';
+import 'package:cmed_user_app_flutter/main/healthrecord/bindings/my_health_binding.dart';
 import 'package:cmed_user_app_flutter/main/healthrecord/bindings/prescription_details_binding.dart';
 import 'package:cmed_user_app_flutter/main/healthrecord/bindings/prescription_list_binding.dart';
 import 'package:cmed_user_app_flutter/main/healthrecord/presentation/view/health_record_home_page.dart';
 import 'package:cmed_user_app_flutter/main/healthrecord/presentation/view/lab_report_details.dart';
 import 'package:cmed_user_app_flutter/main/healthrecord/presentation/view/lab_report_list.dart';
+import 'package:cmed_user_app_flutter/main/healthrecord/presentation/view/my_health.dart';
 import 'package:cmed_user_app_flutter/main/healthscreening/presentation/view/oxygen_saturation_input_page.dart';
 import 'package:cmed_user_app_flutter/main/search/binding/susastho_seba_kendro_list_binding.dart';
 import 'package:get/get.dart';
@@ -50,6 +52,8 @@ class AppRoutes{
     list.add( GetPage(name: LabReportList.PATH, binding: LabReportListBinding(), page: () => LabReportList()));
     list.add( GetPage(name: LabReportDetails.PATH, binding: LabReportDetailsBinding(), page: () => LabReportDetails()));
 
+
+    list.add( GetPage(name: MyHealth.PATH, binding: MyHealthBinding(), page: () => MyHealth()));
     return list;
   }
 }

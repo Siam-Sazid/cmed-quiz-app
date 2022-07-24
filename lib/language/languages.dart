@@ -45,7 +45,7 @@ class Languages extends Translations {
           'label_apply': 'Apply',
           'label_save': 'Save',
           'label_dialog_call_doctor': 'Are you sure you want to call a doctor?',
-
+          'label_my_health': 'My Health',
         },
         'bn_BD': {
           'greeting': 'হ্যালো',
@@ -89,7 +89,7 @@ class Languages extends Translations {
           'label_apply': 'Apply',
           'label_save': 'Save',
           'label_dialog_call_doctor': 'Are you sure you want to call a doctor?',
-
+          'label_my_health': 'My Health',
         },
       };
 }
