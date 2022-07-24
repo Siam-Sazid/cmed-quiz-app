@@ -63,6 +63,7 @@ class Languages extends Translations {
           'message_multiple_company': 'You are under multiple companies, please select one.',
           'label_do_not_ask_': 'Do not ask me again',
           'label_done': 'Done',
+          'label_agree_to_term_condition': 'I agree to the term & conditions *',
         },
         'bn_BD': {
           'greeting': 'হ্যালো',
@@ -124,6 +125,7 @@ class Languages extends Translations {
           'message_multiple_company': 'You are under multiple companies, please select one.',
           'label_do_not_ask_': 'Do not ask me again',
           'label_done': 'Done',
+          'label_agree_to_term_condition': 'I agree to the term & conditions *',
         },
       };
 }

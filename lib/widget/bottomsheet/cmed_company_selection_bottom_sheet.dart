@@ -59,22 +59,24 @@ class CMEDCompanySelectionBottomSheets extends StatelessWidget {
               ),
 
               const SizedBox(
-                height: 16,
+                height: 8,
               ),
               Padding(
-                padding: const EdgeInsets.symmetric(vertical: 8.0,horizontal: 12.0),
+                padding: const EdgeInsets.symmetric(vertical: 8.0,horizontal: 16.0),
                    child: Text(
                       'message_multiple_company'.tr,
                       style: const TextStyle(
                           color: CMEDColor.blackColor,
                           fontSize: 14,
-                          fontWeight: FontWeight.bold),
+                          fontWeight: FontWeight.normal),
                     ),
 
 
 
                 ),
-
+              const SizedBox(
+                height: 4,
+              ),
               CMEDDropdownWidget (dropdownItems,dropdownTitle: dropdownItems[0].label,),
               const SizedBox(
                 height: 4,

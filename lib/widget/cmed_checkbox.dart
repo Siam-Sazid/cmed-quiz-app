@@ -4,8 +4,10 @@ import '../utils/color_util.dart';
 
 class CMEDCheckbox extends StatefulWidget {
   String? label;
-  bool value;
-   CMEDCheckbox(this.value,{Key? key,this.label}) : super(key: key);
+  bool isSelected;
+  Color? textColor;
+  double? textSize;
+   CMEDCheckbox(this.isSelected,{Key? key,this.label,this.textColor,this.textSize}) : super(key: key);
 
   @override
   State<CMEDCheckbox> createState() => _CMEDCheckboxState();
@@ -18,10 +20,10 @@ class _CMEDCheckboxState extends State<CMEDCheckbox> {
       children:<Widget> [
         const SizedBox(width: 2),
         Checkbox(
-          value: widget.value,
+          value: widget.isSelected,
           onChanged: (bool? value) {
             setState(() {
-              widget.value = value ?? false;
+              widget.isSelected = value ?? false;
             });
           },
         ), //Ch
@@ -29,14 +31,14 @@ class _CMEDCheckboxState extends State<CMEDCheckbox> {
         InkWell(
           onTap: (){
             setState(() {
-              widget.value = !widget.value;
+              widget.isSelected = !widget.isSelected;
             });
           },
           child: Text(
             widget.label ??'',
-            style: const TextStyle(
-                color: CMEDColor.blackColor,
-                fontSize: 12,
+            style: TextStyle(
+                color: widget.textColor ?? CMEDColor.blackColor,
+                fontSize: widget.textSize ?? 12,
                 fontWeight: FontWeight.normal),
           ),
         ),
