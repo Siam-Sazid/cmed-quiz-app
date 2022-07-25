@@ -33,4 +33,14 @@ class CMEDTextUtils {
       fontSize: 14,
       fontWeight: FontWeight.bold);
 
+  static var listItemTitleTextStyle = const TextStyle(
+      color: CMEDColor.textFieldTextColor,
+      fontSize: 12,
+      fontWeight: FontWeight.bold);
+
+  static var listItemSubTitleTextStyle = const TextStyle(
+      color: CMEDColor.textFieldTextColor,
+      fontSize: 12,
+      fontWeight: FontWeight.normal);
+
 }

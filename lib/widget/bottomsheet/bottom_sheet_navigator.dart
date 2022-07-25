@@ -56,8 +56,8 @@ class CMEDBottomSheetNavigator {
 
     );
   }
-  static void openFamilyMemberListBottomSheet({Function? function,List<FamilyMember>? items}) {
-    Get.bottomSheet( FamilyMemberListBottomSheet(),
+  static void openFamilyMemberListBottomSheet({Function? addNewMemberAction,Function? manageFamilyMemberAction,List<FamilyMember>? items}) {
+    Get.bottomSheet( FamilyMemberListBottomSheet(familyMemberList: items,manageFamilyMemberAction: manageFamilyMemberAction,addNewMemberAction: addNewMemberAction,),
       // barrierColor: CMEDColor.colorTransparent,
       isDismissible: true,
       elevation: 4,

@@ -1,81 +1,215 @@
+import 'package:avatar_glow/avatar_glow.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:get/get.dart';
 
+import '../../main/familymember/domain/dto/family_member_dto.dart';
+import '../../main/familymember/presentation/view/item_family_member.dart';
 import '../../utils/color_util.dart';
-import '../cmed_white_elevated_button.dart';
+
 class FamilyMemberListBottomSheet extends StatefulWidget {
-   FamilyMemberListBottomSheet({Key? key}) : super(key: key);
+  List<FamilyMember>? familyMemberList;
+  Function? addNewMemberAction;
+  Function? manageFamilyMemberAction;
+  FamilyMemberListBottomSheet({Key? key,this.familyMemberList,this.addNewMemberAction,this.manageFamilyMemberAction}) : super(key: key);
 
   @override
-  State<FamilyMemberListBottomSheet> createState() => _FamilyMemberListBottomSheetState();
+  State<FamilyMemberListBottomSheet> createState() =>
+      _FamilyMemberListBottomSheetState();
 }
 
-class _FamilyMemberListBottomSheetState extends State<FamilyMemberListBottomSheet> {
+class _FamilyMemberListBottomSheetState
+    extends State<FamilyMemberListBottomSheet> {
   @override
   Widget build(BuildContext context) {
-    return Container(
-      width: MediaQuery.of(context).size.width,
-      height: MediaQuery.of(context).size.height/2,
-      color: CMEDColor.whiteColor,
-      child: Padding(
-          padding: const EdgeInsets.all(0.0),
-          child: Column(
-            mainAxisAlignment: MainAxisAlignment.start,
-            crossAxisAlignment: CrossAxisAlignment.center,
-            children: [
-              Container(
-                color: CMEDColor.primaryColor,
-                child: Padding(
-                  padding: const EdgeInsets.all(12.0),
-                  child: Row(
-                    mainAxisSize: MainAxisSize.max,
-                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                    children: [
-                      SvgPicture.asset(
-                        "assets/images/select_company_logo.svg",
-                      ),
-                      Text(
-                        'label_select_company'.tr,
-                        style: const TextStyle(
-                            color: CMEDColor.whiteColor,
-                            fontSize: 16,
-                            fontWeight: FontWeight.bold),
-                      ),
-                      InkWell(
-                        child: const Icon(
-                          Icons.cancel,
-                          color: Colors.red,
+    return InkWell(
+      onTap: () {
+        Get.back();
+      },
+      child: Container(
+        width: MediaQuery.of(context).size.width,
+        height: (MediaQuery.of(context).size.height / 2) + 50,
+        color: CMEDColor.whiteColor,
+        child: Padding(
+            padding: const EdgeInsets.all(0.0),
+            child: Column(
+              mainAxisAlignment: MainAxisAlignment.start,
+              crossAxisAlignment: CrossAxisAlignment.center,
+              children: [
+                Container(
+                  color: CMEDColor.whiteColor,
+                  child: Padding(
+                    padding: const EdgeInsets.all(12.0),
+                    child: Row(
+                      mainAxisSize: MainAxisSize.max,
+                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                      children: [
+                        SvgPicture.asset(
+                          "assets/images/familymember/ic_family.svg",
                         ),
-                        onTap: () {
-                          Get.back();
+                        Expanded(
+                          flex: 5,
+                          child: Padding(
+                            padding: const EdgeInsets.symmetric(
+                                vertical: 2.0, horizontal: 12),
+                            child: Column(
+                              crossAxisAlignment: CrossAxisAlignment.start,
+                              children: [
+                                Text(
+                                  'label_select_family_member'.tr,
+                                  style: const TextStyle(
+                                      color: CMEDColor.blackColor,
+                                      fontSize: 14,
+                                      fontWeight: FontWeight.bold),
+                                ),
+                                const SizedBox(
+                                  height: 2.0,
+                                ),
+                                Text(
+                                  'label_family_member_selection_message'.tr,
+                                  style: const TextStyle(
+                                      color: CMEDColor.blackColor,
+                                      fontSize: 10,
+                                      fontWeight: FontWeight.normal),
+                                  maxLines: 2,
+                                ),
+                              ],
+                            ),
+                          ),
+                        ),
+                        InkWell(
+                          child: const Icon(
+                            Icons.cancel,
+                            color: Colors.grey,
+                          ),
+                          onTap: () {
+                            Get.back();
+                          },
+                        ),
+                      ],
+                    ),
+                  ),
+                ),
+                const Padding(
+                  padding: EdgeInsets.symmetric(horizontal: 8.0),
+                  child: Divider(
+                    height: 5.0,
+                    color: CMEDColor.primaryColor,
+                  ),
+                ),
+                Visibility(
+                  visible: widget.familyMemberList!=null  && widget.familyMemberList!.isNotEmpty,
+                  child: Expanded(
+                    child: Scrollbar(
+                      child: ListView.builder(
+                        itemCount: widget.familyMemberList!.length,
+                        itemBuilder: (BuildContext context, int index) {
+                          return ItemFamilyMember(
+                              widget.familyMemberList![index],
+                            onClickAction: () => {},
+                          );
                         },
+                      ),
+                    ),
+                  ),
+                ),
+                const SizedBox(
+                  height: 4,
+                ),
+                InkWell(
+                  onTap: (){
+                    debugPrint("click on manageFamilyMemberAction");
+                    if(widget.manageFamilyMemberAction!=null){
+                      widget.manageFamilyMemberAction!();
+                    }
+                    Get.back();
+                  },
+                  child: Row(
+                    crossAxisAlignment: CrossAxisAlignment.center,
+                    children: [
+                      const SizedBox(width: 24,),
+                      AvatarGlow(
+                        glowColor: CMEDColor.primaryColor,
+                        endRadius: 24.0,
+                        showTwoGlows: true,
+                        repeat: true,
+                        repeatPauseDuration: const Duration(milliseconds: 200),
+                        child: Material(
+                          // Replace this child with your own
+                          elevation: 4.0,
+                          shape: const CircleBorder(),
+                          shadowColor: CMEDColor.primaryColor,
+                          child: CircleAvatar(
+                            backgroundColor: Colors.white,
+                            radius: 20.0,
+                            child: SvgPicture.asset(
+                              "assets/images/familymember/ic_manage_family_member.svg",
+                            ),
+                          ),
+                        ),
+                      ),
+                      const SizedBox(width: 4,),
+                      Text(
+                        'label_manage_family_member'.tr,
+                        style: const TextStyle(
+                            color: CMEDColor.blackColor,
+                            fontSize: 12,
+                            fontWeight: FontWeight.bold),
                       ),
                     ],
                   ),
                 ),
-              ),
-
-
-              const Spacer(),
-              Row(
-                children: [
-                  Expanded(
-                    child: Padding(
-                      padding: const EdgeInsets.symmetric(vertical: 8.0,horizontal: 16.0),
-                      child: CMEDWhiteElevatedButton('label_done'.tr,()=>{
-                        Get.back(),
-                      }),
-                    ),
+                const SizedBox(
+                  height: 4,
+                ),
+                InkWell(
+                  onTap: (){
+                    debugPrint("click on addNewMemberAction");
+                    if(widget.addNewMemberAction!=null){
+                      widget.addNewMemberAction!();
+                    }
+                    Get.back();
+                  },
+                  child: Row(
+                    crossAxisAlignment: CrossAxisAlignment.center,
+                    children: [
+                      const SizedBox(width: 24,),
+                      AvatarGlow(
+                        glowColor: CMEDColor.primaryColor,
+                        endRadius: 24.0,
+                        showTwoGlows: true,
+                        repeat: true,
+                        repeatPauseDuration: const Duration(milliseconds: 200),
+                        child: Material(
+                          // Replace this child with your own
+                          elevation: 4.0,
+                          shape: const CircleBorder(),
+                          shadowColor: CMEDColor.primaryColor,
+                          child: CircleAvatar(
+                            backgroundColor: Colors.white,
+                            radius: 20.0,
+                            child: SvgPicture.asset(
+                              "assets/images/familymember/ic_add_user.svg",
+                            ),
+                          ),
+                        ),
+                      ),
+                      const SizedBox(width: 4,),
+                      Text(
+                        'label_add_new_member'.tr,
+                        style: const TextStyle(
+                            color: CMEDColor.blackColor,
+                            fontSize: 12,
+                            fontWeight: FontWeight.bold),
+                      ),
+                    ],
                   ),
-                ],
-              ),
-              const SizedBox(
-                height: 12,
-              ),
-            ],
-          )
-
+                ),
+                const SizedBox(
+                  height: 12,
+                ),
+              ],
+            )),
       ),
     );
   }

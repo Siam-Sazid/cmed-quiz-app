@@ -11,6 +11,7 @@ import '../../../../../widget/bottomsheet/bottom_sheet_navigator.dart';
 import '../../../../../widget/cmed_dropdown_view.dart';
 import '../../../../../widget/cmed_text_field.dart';
 import '../../../../../widget/cmed_white_elevated_button.dart';
+import '../../../../familymember/domain/dto/family_member_dto.dart';
 import '../../../signup/presentation/view/sign_up_page.dart';
 
 class LoginPage extends GetView<LoginController> {
@@ -172,7 +173,36 @@ class LoginPage extends GetView<LoginController> {
                 ),
                 InkWell(
                   onTap: (){
-                    CMEDBottomSheetNavigator.openFamilyMemberListBottomSheet();
+                    CMEDBottomSheetNavigator.openFamilyMemberListBottomSheet(items: [
+                      FamilyMember(
+                        id: 0,
+                        name: 'Samira',
+                        relation: 'Self',
+                        age: 'Age: 23',
+                        contactNumber: '01911-983380'),
+
+                      FamilyMember(
+                          id: 1,
+                          name: 'Nasima',
+                          relation: 'Sister',
+                          age: 'Age: 12',
+                          contactNumber: '01911-983381'),
+
+                      FamilyMember(
+                          id: 2,
+                          name: 'Fahmida',
+                          relation: 'Sister',
+                          age: 'Age: 11',
+                          contactNumber: '01911-983380'),
+
+                      FamilyMember(
+                          id: 3,
+                          name: 'Fahima',
+                          relation: 'Sister',
+                          age: 'Age: 27',
+                          contactNumber: '01911-983380'),
+
+                    ]);
                   },
                   child: const Text(
                     "Forgot password?",

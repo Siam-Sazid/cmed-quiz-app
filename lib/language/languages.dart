@@ -65,6 +65,10 @@ class Languages extends Translations {
           'label_do_not_ask_': 'Do not ask me again',
           'label_done': 'Done',
           'label_agree_to_term_condition': 'I agree to the term & conditions *',
+          'label_select_family_member': 'Select  Family Members',
+          'label_family_member_selection_message': '(Click on the member from below list to provide health services)',
+          'label_manage_family_member':'Manage Family Members',
+          'label_add_new_member':'Add New Member',
         },
         'bn_BD': {
           'greeting': 'হ্যালো',
@@ -128,6 +132,10 @@ class Languages extends Translations {
           'label_done': 'Done',
           'label_agree_to_term_condition': 'I agree to the term & conditions *',
           'label_my_health': 'My Health',
+          'label_select_family_member': 'Select  Family Members',
+          'label_family_member_selection_message': '(Click on the member from below list to provide health services)',
+          'label_manage_family_member':'Manage Family Members',
+          'label_add_new_member':'Add New Member',
         },
       };
 }
