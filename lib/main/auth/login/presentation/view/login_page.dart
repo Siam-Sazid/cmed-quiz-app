@@ -168,10 +168,15 @@ class LoginPage extends GetView<LoginController> {
                 const SizedBox(
                   height: 16.0,
                 ),
-                const Text(
-                  "Forgot password?",
-                  style:
-                      TextStyle(color: CMEDColor.primaryColor, fontSize: 14.0),
+                InkWell(
+                  onTap: (){
+                    CMEDBottomSheetNavigator.openFamilyMemberListBottomSheet();
+                  },
+                  child: const Text(
+                    "Forgot password?",
+                    style:
+                        TextStyle(color: CMEDColor.primaryColor, fontSize: 14.0),
+                  ),
                 ),
                 const SizedBox(
                   height: 24.0,
