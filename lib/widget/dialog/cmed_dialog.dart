@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_svg/svg.dart';
 import 'package:get/get.dart';
-
 import '../../utils/text_utils.dart';
 import '../cmed_primary_elevated_button.dart';
 
@@ -15,9 +15,8 @@ class CMEDDialogs {
         content: Column(
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
-            Image.asset(
-              "assets/images/img_customer_service.png",
-            ),
+            SvgPicture.asset(
+               "assets/images/home/customer_service.svg"),
             const SizedBox(
               height: 16,
             ),

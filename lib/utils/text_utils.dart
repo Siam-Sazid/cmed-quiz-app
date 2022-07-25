@@ -30,7 +30,7 @@ class CMEDTextUtils {
 
   static var alertTitleTextStyle = const TextStyle(
       color: CMEDColor.blackColor,
-      fontSize: 16,
+      fontSize: 14,
       fontWeight: FontWeight.bold);
 
 }

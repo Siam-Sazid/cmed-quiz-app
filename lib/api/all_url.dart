@@ -4,6 +4,10 @@ class AllUrl {
     return "facts";
   }
 
+  static String getSignUpUrl(){
+    return "sign_up";
+  }
+
   static String getLabReportListUrl() {
     return "lab_report";
   }

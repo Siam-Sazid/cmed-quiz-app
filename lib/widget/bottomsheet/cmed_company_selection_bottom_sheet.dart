@@ -1,0 +1,110 @@
+import 'package:cmed_user_app_flutter/utils/color_util.dart';
+import 'package:cmed_user_app_flutter/widget/cmed_white_elevated_button.dart';
+import 'package:flutter/material.dart';
+import 'package:flutter_svg/svg.dart';
+import 'package:get/get.dart';
+import '../cmed_checkbox.dart';
+import '../cmed_dropdown_view.dart';
+
+
+class CMEDCompanySelectionBottomSheets extends StatelessWidget {
+  Function onClickAction;
+  final List<DropdownItem> dropdownItems;
+
+
+  CMEDCompanySelectionBottomSheets(this.dropdownItems,this.onClickAction);
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      width: MediaQuery.of(context).size.width,
+      height: 300.0,
+      color: CMEDColor.whiteColor,
+      child: Padding(
+          padding: const EdgeInsets.all(0.0),
+          child: Column(
+            mainAxisAlignment: MainAxisAlignment.start,
+            crossAxisAlignment: CrossAxisAlignment.center,
+            children: [
+              Container(
+                color: CMEDColor.primaryColor,
+                child: Padding(
+                  padding: const EdgeInsets.all(12.0),
+                  child: Row(
+                    mainAxisSize: MainAxisSize.max,
+                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                    children: [
+                      SvgPicture.asset(
+                        "assets/images/select_company_logo.svg",
+                      ),
+                      Text(
+                        'label_select_company'.tr,
+                        style: const TextStyle(
+                            color: CMEDColor.whiteColor,
+                            fontSize: 16,
+                            fontWeight: FontWeight.bold),
+                      ),
+                      InkWell(
+                        child: const Icon(
+                          Icons.cancel,
+                          color: Colors.red,
+                        ),
+                        onTap: () {
+                          Get.back();
+                        },
+                      ),
+                    ],
+                  ),
+                ),
+              ),
+
+              const SizedBox(
+                height: 8,
+              ),
+              Padding(
+                padding: const EdgeInsets.symmetric(vertical: 8.0,horizontal: 16.0),
+                   child: Text(
+                      'message_multiple_company'.tr,
+                      style: const TextStyle(
+                          color: CMEDColor.blackColor,
+                          fontSize: 14,
+                          fontWeight: FontWeight.normal),
+                    ),
+
+
+
+                ),
+              const SizedBox(
+                height: 4,
+              ),
+              CMEDDropdownWidget (dropdownItems,dropdownTitle: dropdownItems[0].label,),
+              const SizedBox(
+                height: 4,
+              ),
+              CMEDCheckbox(false,label: 'label_do_not_ask_'.tr),
+
+              const Spacer(),
+              Row(
+                children: [
+                  Expanded(
+                    child: Padding(
+                      padding: const EdgeInsets.symmetric(vertical: 8.0,horizontal: 16.0),
+                      child: CMEDWhiteElevatedButton('label_done'.tr,()=>{
+                        Get.back(),
+                        onClickAction,
+                      }),
+                    ),
+                  ),
+                ],
+              ),
+              const SizedBox(
+                height: 12,
+              ),
+            ],
+          )
+
+      ),
+    );
+  }
+}
+
