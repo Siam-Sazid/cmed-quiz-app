@@ -39,6 +39,7 @@ class _ItemHealthRecordHomeState extends State<ItemHealthRecordHome> {
               children:  [
                 SvgPicture.asset(
                     width: 48,
+                    height: 48,
                     widget.asset ?? "assets/images/home/home_payment.svg"),
                 Padding(
                   padding: const EdgeInsets.symmetric(horizontal: 12.0),
