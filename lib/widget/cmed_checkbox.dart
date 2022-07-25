@@ -27,7 +27,7 @@ class _CMEDCheckboxState extends State<CMEDCheckbox> {
             });
           },
         ), //Ch
-        const SizedBox(width: 2),
+        const SizedBox(width: 0),
         InkWell(
           onTap: (){
             setState(() {
