@@ -36,7 +36,7 @@ class _ItemServiceCardState extends State<ItemServiceCard> {
           child: Padding(
             padding: const EdgeInsets.symmetric(horizontal: 16.0,vertical: 8.0),
             child: Column(
-              mainAxisAlignment: MainAxisAlignment.start,
+              mainAxisAlignment: MainAxisAlignment.center,
               crossAxisAlignment: CrossAxisAlignment.center,
               children: [
                 const SizedBox(
