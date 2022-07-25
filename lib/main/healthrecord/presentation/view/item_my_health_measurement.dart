@@ -1,8 +1,8 @@
 import 'package:cmed_user_app_flutter/main/healthrecord/domain/dto/measurement_dto.dart';
+import 'package:cmed_user_app_flutter/utils/color_util.dart';
+import 'package:cmed_user_app_flutter/utils/text_utils.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/svg.dart';
-
-import '../../../../utils/text_utils.dart';
 
 class ItemMyHealthMeasurement extends StatelessWidget {
   MeasurementDTO item;
@@ -14,59 +14,69 @@ class ItemMyHealthMeasurement extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Container(
-      margin: const EdgeInsets.symmetric(vertical: 0, horizontal: 8),
+      margin: const EdgeInsets.symmetric(vertical: 0, horizontal: 4),
       child: Card(
         elevation: 2,
         child: InkWell(
           onTap: () => {
             if (onClickAction != null) {onClickAction!()},
           },
-          child: Row(
+          child: Column(
             children: [
-              Padding(
-                  padding: const EdgeInsets.all(12),
-                  child: SvgPicture.asset(
-                      width: 48,
-                      "assets/images/healthrecord/ic_lab_report.svg")),
-              Expanded(
-                  child: Padding(
-                    padding: const EdgeInsets.symmetric(vertical: 16),
+              Row(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Padding(
+                    padding: const EdgeInsets.all(8),
+                    child: SvgPicture.asset(
+                        width: 48, "assets/images/measurement/bp.svg"),
+                  ),
+                  const Padding(
+                    padding: EdgeInsets.symmetric(vertical: 8),
+                    child: Text(
+                      "Blood Pressure",
+                      style: TextStyle(
+                        fontSize: 18.0,
+                        color: CMEDColor.primaryColor,
+                        fontWeight: FontWeight.w500,
+                      ),
+                    ),
+                  )
+                ],
+              ),
+              Center(
+                child: SvgPicture.asset("assets/images/healthrecord/img_my_health_measurement_graph.svg"),
+              ),
+              Row(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  const Padding(
+                    padding: EdgeInsets.symmetric(vertical: 8, horizontal: 12),
+                    child: Text('Very High Risk', style: TextStyle(
+                      fontSize: 16.0,
+                      color: CMEDColor.colorRed,
+                      fontWeight: FontWeight.w500,
+                    )),
+                  ),
+                  const Spacer(),
+                  Padding(
+                    padding: const EdgeInsets.symmetric(vertical: 8, horizontal: 12),
                     child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
+                      crossAxisAlignment: CrossAxisAlignment.end,
                       children: [
+                        const Text("BP 140/100", style: TextStyle(
+                          fontSize: 16.0,
+                          color: CMEDColor.colorRed,
+                          fontWeight: FontWeight.w500,
+                        ),),
                         Padding(
-                          padding: const EdgeInsets.symmetric(
-                              vertical: 2, horizontal: 8),
-                          child: Text('Report Date: ${item.date}',
-                              style: CMEDTextUtils.itemTitleTextStyle),
-                        ),
-                        Padding(
-                          padding: const EdgeInsets.symmetric(
-                              vertical: 2, horizontal: 8),
-                          child: Text(
-                            item.name ?? '',
-                            style: CMEDTextUtils.itemSubtitleTextStyle,
-                          ),
-                        ),
-                        Padding(
-                          padding: const EdgeInsets.symmetric(
-                              vertical: 2, horizontal: 8),
-                          child: Text(
-                            item.name ?? '',
-                            style: CMEDTextUtils.itemSubtitleTextStyle,
-                          ),
-                        ),
-                        Padding(
-                          padding: const EdgeInsets.symmetric(
-                              vertical: 2, horizontal: 8),
-                          child: Text('Uploaded: ${item.date}',
-                              style: CMEDTextUtils.itemSubtitleTextStyle),
-                        ),
+                            padding: const EdgeInsets.symmetric(vertical: 4),
+                            child: Text('15 Apr 2022, 12:15 PM', style: CMEDTextUtils.labelTextStyle,))
                       ],
                     ),
-                  )),
-              const Padding(
-                  padding: EdgeInsets.all(8), child: Icon(Icons.navigate_next))
+                  )
+                ],
+              )
             ],
           ),
         ),

@@ -14,6 +14,7 @@ import 'package:get/get.dart';
 import 'package:get_storage/get_storage.dart';
 import '../main/auth/login/presentation/view/login_page.dart';
 import '../main/healthrecord/bindings/lab_report_list_binding.dart';
+import '../main/healthrecord/presentation/view/my_health_details.dart';
 import '../main/healthrecord/presentation/view/prescription_details.dart';
 import '../main/healthrecord/presentation/view/prescription_list.dart';
 import '../main/healthrecord/presentation/view/screening_report_list.dart';
@@ -60,6 +61,7 @@ class AppRoutes{
     list.add( GetPage(name: ScreeningReportDetails.PATH, binding: ScreeningReportListBinding(), page: () => ScreeningReportDetails()));
 
     list.add( GetPage(name: MyHealth.PATH, binding: MyHealthBinding(), page: () => MyHealth()));
+    list.add( GetPage(name: MyHealthDetails.PATH, binding: MyHealthBinding(), page: () => MyHealthDetails()));
 
     return list;
   }
