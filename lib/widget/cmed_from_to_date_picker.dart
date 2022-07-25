@@ -89,7 +89,7 @@ class _CMEDFromToDatePickerState extends State<CMEDFromToDatePicker> {
                       },
                       child: Padding(
                         padding: const EdgeInsets.symmetric(
-                            vertical: 8.0, horizontal: 8.0),
+                            vertical: 10.0, horizontal: 8.0),
                         child: Row(
                           mainAxisAlignment: MainAxisAlignment.spaceBetween,
                           children: [
@@ -133,7 +133,7 @@ class _CMEDFromToDatePickerState extends State<CMEDFromToDatePicker> {
                       },
                       child: Padding(
                         padding: const EdgeInsets.symmetric(
-                            vertical: 8.0, horizontal: 8.0),
+                            vertical: 10.0, horizontal: 8.0),
                         child: Row(
                           mainAxisAlignment: MainAxisAlignment.spaceBetween,
                           children: [

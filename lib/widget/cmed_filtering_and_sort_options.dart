@@ -45,7 +45,7 @@ class _CMEDFilteringAndSortOptionState
                       },
                       child: Padding(
                         padding: const EdgeInsets.symmetric(
-                            vertical: 8.0, horizontal: 8.0),
+                            vertical: 10.0, horizontal: 8.0),
                         child: Row(
                           mainAxisAlignment: MainAxisAlignment.start,
                           children: [
@@ -90,7 +90,7 @@ class _CMEDFilteringAndSortOptionState
                       },
                       child: Padding(
                         padding: const EdgeInsets.symmetric(
-                            vertical: 8.0, horizontal: 8.0),
+                            vertical: 10.0, horizontal: 8.0),
                         child: Row(
                           mainAxisAlignment: MainAxisAlignment.start,
                           children: [
