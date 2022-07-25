@@ -49,6 +49,7 @@ class Languages extends Translations {
           'label_service_date': 'Service Date: ',
           'label_body_temperature': 'Body Temperature',
           'unit_fahrenheit': 'Fahrenheit',
+          'label_my_health': 'My Health',
           'title_sign_up': 'Sign Up',
           'label_hint_contact_number': 'Contact Number',
           'label_password': 'Password*',
@@ -126,6 +127,7 @@ class Languages extends Translations {
           'label_do_not_ask_': 'Do not ask me again',
           'label_done': 'Done',
           'label_agree_to_term_condition': 'I agree to the term & conditions *',
+          'label_my_health': 'My Health',
         },
       };
 }

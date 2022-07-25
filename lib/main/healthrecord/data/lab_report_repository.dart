@@ -3,8 +3,6 @@ import 'package:cmed_user_app_flutter/main/healthrecord/data/i_lab_report_remote
 import 'package:cmed_user_app_flutter/main/healthrecord/domain/dto/lab_report_dto.dart';
 import 'package:flutter/cupertino.dart';
 
-import '../../../base/base_repositroy.dart';
-import '../../../data/data_provider.dart';
 import '../../auth/login/domain/dto/user_dto.dart';
 
 class LabReportRepository implements ILabReportBaseRepository {
