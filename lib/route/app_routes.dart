@@ -24,6 +24,7 @@ import '../main/healthscreening/presentation/view/measurement_selected_options_p
 import '../main/healthscreening/presentation/view/screening_report_home_page.dart';
 import '../main/healthscreening/presentation/view/temp_input_page.dart';
 import '../main/healthscreening/result/presentation/view/measurement_result_page.dart';
+import '../main/home/bindings/home_binding.dart';
 import '../main/home/presentation/view/home_page.dart';
 import '../main/search/presentation/view/search_home_page.dart';
 import '../main/search/presentation/view/susastho_seba_kendro_list_page.dart';
@@ -37,7 +38,7 @@ class AppRoutes{
     list.add( GetPage(name: '/', page: () =>  pref.read(PrefKey.keyIsLoggedIn) ?? false ?const MenuDashboardPage():LoginPage()));
     list.add( GetPage(name: LoginPage.PATH, page: () =>  LoginPage()));
     list.add( GetPage(name: SignUpPage.PATH, page: () =>  SignUpPage()));
-    list.add( GetPage(name: HomePage.PATH, page: () =>  HomePage()));
+    list.add( GetPage(name: HomePage.PATH, binding: HomeBinding(),page: () =>  HomePage()));
     list.add( GetPage(name: ScreeningReportHomePage.PATH, page: () =>  ScreeningReportHomePage()));
     list.add( GetPage(name: MeasurementSelectedOptionsPage.PATH, page: () =>  MeasurementSelectedOptionsPage()));
     list.add( GetPage(name: BpInputPage.PATH, page: () =>  BpInputPage()));

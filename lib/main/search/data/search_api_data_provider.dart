@@ -1,7 +1,5 @@
 import 'dart:io';
 
-import 'package:cmed_user_app_flutter/main/healthrecord/data/i_prescription_remote_data_provider.dart';
-import 'package:cmed_user_app_flutter/main/healthrecord/domain/dto/prescription_dto.dart';
 import 'package:cmed_user_app_flutter/main/search/data/i_search_remote_data_provider.dart';
 import 'package:cmed_user_app_flutter/main/search/domain/dto/search_dto.dart';
 import 'package:get/get_connect/connect.dart';
