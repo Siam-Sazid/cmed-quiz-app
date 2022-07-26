@@ -17,6 +17,7 @@ class ItemDoctorCard extends StatelessWidget {
       width: 215,
       height: 250,
       child: Card(
+        elevation: 2,
         shape: RoundedRectangleBorder(
           borderRadius: BorderRadius.circular(10.0),
         ),
@@ -29,7 +30,7 @@ class ItemDoctorCard extends StatelessWidget {
             }
           },
           child: Padding(
-            padding: const EdgeInsets.symmetric(horizontal: 16.0,vertical: 8.0),
+            padding: const EdgeInsets.symmetric(horizontal: 12.0,vertical: 8.0),
             child: Column(
               mainAxisAlignment: MainAxisAlignment.start,
               // crossAxisAlignment: CrossAxisAlignment.center,
@@ -43,17 +44,16 @@ class ItemDoctorCard extends StatelessWidget {
                 //
                 //
                 //   semanticsLabel: widget.label ?? "label"),
-                SizedBox(
-                  height: 100.0,
-                    child: Image.network(item.image ?? '', fit: BoxFit.cover,)),
+                ClipRRect(
+                  borderRadius: BorderRadius.circular(8.0),
+                    child: Image.network(item.image ?? '', fit: BoxFit.cover,height: 100.0,)),
                 const SizedBox(
-                  height: 4,
+                  height: 8,
                 ),
                 Row(
                   children: [
                     Text(
                         item.name ?? "",
-
                         style:
                             const TextStyle(fontSize: 14, color: CMEDColor.blackColor,fontWeight: FontWeight.bold,)),
                   ],
@@ -100,7 +100,7 @@ class ItemDoctorCard extends StatelessWidget {
                 Expanded(
                   child: Row(
                     children: [
-                      const Text('service charged:',
+                      const Text('Service charged:',
                         style:
                         TextStyle(fontSize: 12, color: CMEDColor.blackColor),
                       ),

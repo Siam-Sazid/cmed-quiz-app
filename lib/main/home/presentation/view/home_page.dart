@@ -3,6 +3,7 @@ import 'package:cmed_user_app_flutter/main/home/presentation/view/item_service_c
 import 'package:cmed_user_app_flutter/widget/cmed_header_without_back.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/rendering.dart';
 import 'package:get/get.dart';
 import 'package:get/get_state_manager/src/simple/get_view.dart';
 
@@ -94,13 +95,14 @@ class HomePage extends GetView<HomeController> {
                       ],
                     ),
                     const SizedBox(
-                      height: 16.0,
+                      height: 8.0,
                     ),
                     SizedBox(
                       height: 280.0,
                       child: Padding(
                         padding: const EdgeInsets.all(4.0),
                         child: GridView(
+                          physics: const NeverScrollableScrollPhysics(),
                           shrinkWrap: false,
                           gridDelegate:
                               const SliverGridDelegateWithFixedCrossAxisCount(
@@ -168,7 +170,7 @@ class HomePage extends GetView<HomeController> {
                       height: 250.0,
                       child: Obx(
                         () => Padding(
-                          padding: const EdgeInsets.all(8.0),
+                          padding: const EdgeInsets.all(4.0),
                           child: ListView.builder(
                             scrollDirection: Axis.horizontal,
                             itemCount: controller.doctorInfoList.length,
