@@ -1,5 +1,6 @@
 import 'package:cmed_user_app_flutter/main/auth/login/presentation/controller/login_controller.dart';
 import 'package:cmed_user_app_flutter/main/healthrecord/presentation/view/health_record_home_page.dart';
+import 'package:cmed_user_app_flutter/main/notification/presentation/view/notification_list.dart';
 import 'package:cmed_user_app_flutter/widget/cmed_password_field.dart';
 import 'package:cmed_user_app_flutter/widget/dialog/cmed_dialog.dart';
 import 'package:flutter/material.dart';
@@ -151,7 +152,7 @@ class LoginPage extends GetView<LoginController> {
                         child: CMEDWhiteElevatedButton(
                           "Login",
                           () => {
-                            Get.toNamed(HealthRecordHomePage.PATH)
+                            Get.toNamed(NotificationList.PATH)
                             // CMEDDialogs.showDoubleButtonDialog(
                             //     'label_dialog_call_doctor'.tr,
                             //     onPositiveButtonClick: () => {

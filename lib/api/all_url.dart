@@ -29,4 +29,7 @@ class AllUrl {
   static String getSearchResultListUrl() {
     return "search";
   }
+  static String getNotificationListUrl(userId) {
+    return "notification_list";
+  }
 }
