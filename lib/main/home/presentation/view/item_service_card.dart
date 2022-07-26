@@ -19,8 +19,8 @@ class _ItemServiceCardState extends State<ItemServiceCard> {
   @override
   Widget build(BuildContext context) {
     return SizedBox(
-      width: 115,
-      height: 130,
+      width: 125,
+      height: 135,
       child: Card(
         shape: RoundedRectangleBorder(
           borderRadius: BorderRadius.circular(10.0),
@@ -50,8 +50,9 @@ class _ItemServiceCardState extends State<ItemServiceCard> {
                   height: 4,
                 ),
                 Text(widget.label ?? "",
+                  overflow: TextOverflow.ellipsis,
                     style:
-                        const TextStyle(fontSize: 12, color: CMEDColor.blackColor)),
+                        const TextStyle(fontSize: 12, color: CMEDColor.blackColor),maxLines: 1,),
                 Text(widget.subTitle ?? "",
                     style:
                     const TextStyle(fontSize: 12, color: CMEDColor.blackColor)),

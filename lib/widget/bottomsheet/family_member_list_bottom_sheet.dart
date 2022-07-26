@@ -28,7 +28,7 @@ class _FamilyMemberListBottomSheetState
       },
       child: Container(
         width: MediaQuery.of(context).size.width,
-        height: (MediaQuery.of(context).size.height / 2) + 50,
+        height: (MediaQuery.of(context).size.height / 2),
         color: CMEDColor.whiteColor,
         child: Padding(
             padding: const EdgeInsets.all(0.0),
