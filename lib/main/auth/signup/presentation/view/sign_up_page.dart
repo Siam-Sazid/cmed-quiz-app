@@ -1,4 +1,5 @@
 import 'package:cmed_user_app_flutter/main/auth/signup/presentation/controller/sign_up_controller.dart';
+import 'package:cmed_user_app_flutter/widget/cmed_password_field.dart';
 import 'package:cmed_user_app_flutter/widget/cmed_radio_button.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
@@ -7,6 +8,8 @@ import 'package:get/get.dart';
 import 'package:get/get_state_manager/src/simple/get_view.dart';
 
 import '../../../../../utils/color_util.dart';
+import '../../../../../widget/cmed_checkbox.dart';
+import '../../../../../widget/cmed_dropdown_view.dart';
 import '../../../../../widget/cmed_text_field.dart';
 import '../../../../../widget/cmed_white_elevated_button.dart';
 
@@ -96,7 +99,7 @@ class SignUpPage extends GetView<SignUpController> {
                 ),
                 Padding(
                   padding: const EdgeInsets.fromLTRB(12.0, 0.0, 12.0, 0.0),
-                  child: CMEDTextField(
+                  child: CMEDPasswordField(
                     'label_password'.tr,
                     suffixIcon: const Icon(
                       Icons.visibility_off,
@@ -109,7 +112,7 @@ class SignUpPage extends GetView<SignUpController> {
                 ),
                 Padding(
                   padding: const EdgeInsets.fromLTRB(12.0, 0.0, 12.0, 0.0),
-                  child: CMEDTextField(
+                  child: CMEDPasswordField(
                     'label_confirm_password'.tr,
                     suffixIcon: const Icon(
                       Icons.visibility_off,
@@ -160,29 +163,15 @@ class SignUpPage extends GetView<SignUpController> {
                 const SizedBox(
                   height: 8.0,
                 ),
-                Padding(
-                  padding: const EdgeInsets.fromLTRB(12.0, 0.0, 12.0, 0.0),
-                  child: CMEDTextField(
-                    'label_gender'.tr,
-                    suffixIcon: const Icon(
-                      Icons.arrow_drop_down_outlined,
-                      color: CMEDColor.primaryColor,
-                    ),
-                  ),
-                ),
+                CMEDDropdownWidget ( [DropdownItem('Male',value: 0),DropdownItem('Female',value: 1)],dropdownTitle: "Gender",onItemSelected: (item){
+                  DropdownItem data = item;
+                  debugPrint("item: ${data.label} value: ${data.value}");
+                },),
                 const SizedBox(
                   height: 8.0,
                 ),
-                Padding(
-                  padding: const EdgeInsets.fromLTRB(12.0, 0.0, 12.0, 0.0),
-                  child: CMEDTextField(
-                    'label_blood_group'.tr,
-                    suffixIcon: const Icon(
-                      Icons.arrow_drop_down_outlined,
-                      color: CMEDColor.primaryColor,
-                    ),
-                  ),
-                ),
+              CMEDDropdownWidget ([DropdownItem('A+'),DropdownItem('A-'),DropdownItem('O+')],dropdownTitle: "Blood Group",),
+
                 const SizedBox(
                   height: 8.0,
                 ),
@@ -205,10 +194,10 @@ class SignUpPage extends GetView<SignUpController> {
                               )),
                         ),
                         const SizedBox(
-                          width: 20.0,
+                          width: 0.0,
                         ),
                         Padding(
-                          padding: const EdgeInsets.all(12.0),
+                          padding: const EdgeInsets.all(5.0),
                           child: CMEDRadioButton(
                             (data) {},
                             [
@@ -244,10 +233,10 @@ class SignUpPage extends GetView<SignUpController> {
                               )),
                         ),
                         const SizedBox(
-                          width: 28.0,
+                          width: 2.0,
                         ),
                         Padding(
-                          padding: const EdgeInsets.all(12.0),
+                          padding: const EdgeInsets.all(5.0),
                           child: CMEDRadioButton(
                                 (data) {},
                             [
@@ -262,37 +251,8 @@ class SignUpPage extends GetView<SignUpController> {
                   ),
                 ),
                 Padding(
-                  padding: const EdgeInsets.fromLTRB(24.0, 0.0, 24.0, 0.0),
-                  child: SizedBox(
-                    height: 48,
-                    child: Row(
-                      crossAxisAlignment: CrossAxisAlignment.center,
-                      mainAxisAlignment: MainAxisAlignment.start,
-                      children: const [
-
-                        Expanded(
-                          flex: 8,
-                          child:Text( "I agree to the terms & Conditions*",
-                              style: TextStyle(
-                                fontSize: 16,
-                                color: CMEDColor.primaryColor,
-                                fontWeight: FontWeight.bold,
-                              )),
-                        ),
-                        SizedBox(
-                          width: 32.0,
-                        ),
-
-                        Expanded(
-                          flex: 1,
-                          child: Icon(
-                            Icons.check_box_outline_blank,
-                            color: CMEDColor.primaryColor,
-                          ),
-                        ),
-                      ],
-                    ),
-                  ),
+                  padding: const EdgeInsets.fromLTRB(12.0, 0.0, 12.0, 0.0),
+                  child:   CMEDCheckbox(false,label: 'label_agree_to_term_condition'.tr,textColor: CMEDColor.primaryColor,textSize: 16,),
                 ),
                 const SizedBox(
                   height: 16.0,
@@ -319,7 +279,7 @@ class SignUpPage extends GetView<SignUpController> {
                 //     ),
                 //   ],
                 // ),
-                
+
                 Padding(
                   padding: const EdgeInsets.fromLTRB(20.0,0.0,32.0,0.0),
                   child: RichText( text: const TextSpan(

@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 
-class CMEDColor{
+class CMEDColor {
   static const primaryColor = Color(0xFF006FC7);
   static const whiteColor = Color(0xFFFFFFFF);
   static const cardBgColor = Color(0xFFFFFFFF);
@@ -15,4 +15,7 @@ class CMEDColor{
   static const textFieldIconColor = Color(0xFF006FC7);
   static const textFieldHintColor = Color(0xFF808080);
   static const textFieldTextColor = Color(0xFF1F1F1F);
+  static const colorGreen = Color(0xFF00C853);
+  static const colorRed = Color(0xFFF5061F);
+  static const colorYellow = Color(0xFFF9B326);
 }

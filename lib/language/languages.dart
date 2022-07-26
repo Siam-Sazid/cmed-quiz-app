@@ -49,6 +49,7 @@ class Languages extends Translations {
           'label_service_date': 'Service Date: ',
           'label_body_temperature': 'Body Temperature',
           'unit_fahrenheit': 'Fahrenheit',
+          'label_my_health': 'My Health',
           'title_sign_up': 'Sign Up',
           'label_hint_contact_number': 'Contact Number',
           'label_password': 'Password*',
@@ -59,8 +60,15 @@ class Languages extends Translations {
           'label_year_month_day': 'Year/ Month/ Day*',
           'label_gender': 'Gender',
           'label_blood_group': 'Blood Group',
-
-
+          'label_select_company': 'Please Select a Company',
+          'message_multiple_company': 'You are under multiple companies, please select one.',
+          'label_do_not_ask_': 'Do not ask me again',
+          'label_done': 'Done',
+          'label_agree_to_term_condition': 'I agree to the term & conditions *',
+          'label_select_family_member': 'Select  Family Members',
+          'label_family_member_selection_message': '(Click on the member from below list to provide health services)',
+          'label_manage_family_member':'Manage Family Members',
+          'label_add_new_member':'Add New Member',
         },
         'bn_BD': {
           'greeting': 'হ্যালো',
@@ -118,7 +126,16 @@ class Languages extends Translations {
           'label_year_month_day': 'Year/ Month/ Day*',
           'label_gender': 'Gender',
           'label_blood_group': 'Blood Group',
-
+          'label_select_company': 'Please Select a Company',
+          'message_multiple_company': 'You are under multiple companies, please select one.',
+          'label_do_not_ask_': 'Do not ask me again',
+          'label_done': 'Done',
+          'label_agree_to_term_condition': 'I agree to the term & conditions *',
+          'label_my_health': 'My Health',
+          'label_select_family_member': 'Select  Family Members',
+          'label_family_member_selection_message': '(Click on the member from below list to provide health services)',
+          'label_manage_family_member':'Manage Family Members',
+          'label_add_new_member':'Add New Member',
         },
       };
 }
