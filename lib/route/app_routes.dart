@@ -9,9 +9,13 @@ import 'package:cmed_user_app_flutter/main/healthrecord/presentation/view/lab_re
 import 'package:cmed_user_app_flutter/main/healthrecord/presentation/view/my_health.dart';
 import 'package:cmed_user_app_flutter/main/healthrecord/presentation/view/screening_report_details.dart';
 import 'package:cmed_user_app_flutter/main/healthscreening/presentation/view/oxygen_saturation_input_page.dart';
+import 'package:cmed_user_app_flutter/main/notification/bindings/notification_details_binding.dart';
+import 'package:cmed_user_app_flutter/main/notification/presentation/view/notification_details.dart';
+import 'package:cmed_user_app_flutter/main/notification/presentation/view/notification_list.dart';
 import 'package:cmed_user_app_flutter/main/search/binding/susastho_seba_kendro_list_binding.dart';
 import 'package:get/get.dart';
 import 'package:get_storage/get_storage.dart';
+
 import '../main/auth/login/presentation/view/login_page.dart';
 import '../main/auth/signup/presentation/view/sign_up_page.dart';
 import '../main/healthrecord/bindings/lab_report_list_binding.dart';
@@ -27,6 +31,7 @@ import '../main/healthscreening/presentation/view/measurement_selected_options_p
 import '../main/healthscreening/presentation/view/screening_report_home_page.dart';
 import '../main/healthscreening/presentation/view/temp_input_page.dart';
 import '../main/healthscreening/result/presentation/view/measurement_result_page.dart';
+import '../main/notification/bindings/notification_list_binding.dart';
 import '../main/search/presentation/view/search_home_page.dart';
 import '../main/search/presentation/view/susastho_seba_kendro_list_page.dart';
 import '../main/sidemenu/menu_dashboard_page.dart';
@@ -64,6 +69,9 @@ class AppRoutes{
 
     list.add( GetPage(name: MyHealth.PATH, binding: MyHealthBinding(), page: () => MyHealth()));
     list.add( GetPage(name: MyHealthDetails.PATH, binding: MyHealthBinding(), page: () => MyHealthDetails()));
+
+    list.add( GetPage(name: NotificationList.PATH, binding: NotificationListBinding(), page: () => NotificationList()));
+    list.add( GetPage(name: NotificationDetails.PATH, binding: NotificationDetailsBinding(), page: () => NotificationDetails()));
 
     return list;
   }
