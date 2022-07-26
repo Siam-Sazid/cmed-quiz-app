@@ -42,6 +42,8 @@ class AvailableDoctorAds extends StatelessWidget {
                 ),
                 Text(
                     item.name ?? "",
+                    overflow: TextOverflow.ellipsis,
+                    maxLines: 1,
                     style:
                     const TextStyle(fontSize: 14, color: CMEDColor.blackColor,fontWeight: FontWeight.bold,)),
                 const SizedBox(
