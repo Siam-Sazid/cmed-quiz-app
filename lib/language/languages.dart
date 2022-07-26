@@ -71,6 +71,7 @@ class Languages extends Translations {
           'label_add_new_member':'Add New Member',
           'label_notifications':'Notifications',
           'label_notification':'Notification',
+          'label_faq':'FAQ',
         },
         'bn_BD': {
           'greeting': 'হ্যালো',
@@ -140,6 +141,7 @@ class Languages extends Translations {
           'label_add_new_member':'Add New Member',
           'label_notifications':'Notifications',
           'label_notification':'Notification',
+          'label_faq':'FAQ',
         },
       };
 }

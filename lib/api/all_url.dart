@@ -32,4 +32,7 @@ class AllUrl {
   static String getNotificationListUrl(userId) {
     return "notification_list";
   }
+  static String getFaqListUrl(userId) {
+    return "faq_list";
+  }
 }
