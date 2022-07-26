@@ -55,7 +55,7 @@ class _ItemMeasurementCard extends State<ItemMeasurementCard> {
                     style:
                         const TextStyle(fontSize: 12, color: CMEDColor.blackColor,fontWeight: FontWeight.bold,)),
                 const SizedBox(
-                  height: 4,
+                  height: 0,
                 ),
                 Text(widget.subTitle ?? "",
                     textAlign: TextAlign.center,
@@ -63,7 +63,7 @@ class _ItemMeasurementCard extends State<ItemMeasurementCard> {
                     const TextStyle(fontSize: 12, color: CMEDColor.blackColor,fontWeight: FontWeight.bold,)),
 
                 const SizedBox(
-                  height: 4,
+                  height: 0,
                 ),
               ],
             ),

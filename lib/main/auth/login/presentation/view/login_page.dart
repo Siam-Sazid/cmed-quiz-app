@@ -153,18 +153,7 @@ class LoginPage extends GetView<LoginController> {
                         child: CMEDWhiteElevatedButton(
                           "Login",
                           () => {
-                            Get.toNamed(HomePage.PATH),
-                            Get.toNamed(NotificationList.PATH)
-                            // CMEDDialogs.showDoubleButtonDialog(
-                            //     'label_dialog_call_doctor'.tr,
-                            //     onPositiveButtonClick: () => {
-                            //           CMEDBottomSheetNavigator
-                            //               .openCompanySelectionBottomSheet(
-                            //                   () => {}, [
-                            //             DropdownItem('CMED Health Limited'),
-                            //             DropdownItem('CMED Events'),
-                            //           ]),
-                            //         })
+                            Get.toNamed(HomePage.PATH)
                           },
                         ),
                       ),

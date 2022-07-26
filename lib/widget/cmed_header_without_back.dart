@@ -1,7 +1,9 @@
 import 'package:cmed_user_app_flutter/main/auth/login/domain/dto/user_dto.dart';
+import 'package:cmed_user_app_flutter/main/familymember/domain/dto/family_member_dto.dart';
 import 'package:flutter/material.dart';
 import '../utils/color_util.dart';
 import '../utils/text_utils.dart';
+import 'bottomsheet/bottom_sheet_navigator.dart';
 
 class CMEDHeaderWithoutBack extends StatelessWidget {
   final UserDTO? loggedUserDTO;
@@ -63,6 +65,7 @@ class CMEDHeaderWithoutBack extends StatelessWidget {
                     children: [
                       InkWell(
                         onTap: () => {
+                          showFamilyMemberList(),
                           if (onClickAction != null) {onClickAction!()},
                         },
                         child: Text(
@@ -72,6 +75,7 @@ class CMEDHeaderWithoutBack extends StatelessWidget {
                       ),
                       InkWell(
                           onTap: () => {
+                            showFamilyMemberList(),
                                 if (onClickAction != null) {onClickAction!()},
                               },
                           child: const SizedBox(
@@ -81,6 +85,7 @@ class CMEDHeaderWithoutBack extends StatelessWidget {
                         children: [
                           InkWell(
                             onTap: () => {
+                              showFamilyMemberList(),
                               if (onNavigationClick != null)
                                 {onNavigationClick!()},
                             },
@@ -130,5 +135,13 @@ class CMEDHeaderWithoutBack extends StatelessWidget {
         ],
       ),
     );
+  }
+
+  void showFamilyMemberList(){
+    CMEDBottomSheetNavigator.openFamilyMemberListBottomSheet(items: [
+      FamilyMember(name: 'Samira Hoque',contactNumber: '01911987777',age: 'Age: 43',relation: 'Self'),
+      FamilyMember(name: 'Khaleda Akter',contactNumber: '0191198786',age: 'Age: 23',relation: 'Sister'),
+      FamilyMember(name: 'Kulsum Akter',contactNumber: '0191198332',age: 'Age: 2',relation: 'Sister'),
+    ]);
   }
 }

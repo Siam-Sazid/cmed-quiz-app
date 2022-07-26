@@ -11,6 +11,9 @@ import 'package:get/get.dart';
 import 'package:get/get_state_manager/src/simple/get_view.dart';
 
 import '../../../../utils/color_util.dart';
+import '../../../../widget/bottomsheet/bottom_sheet_navigator.dart';
+import '../../../../widget/cmed_dropdown_view.dart';
+import '../../../../widget/dialog/cmed_dialog.dart';
 import '../../../auth/login/domain/dto/user_dto.dart';
 import 'item_doctor_card.dart';
 import 'item_home_header_card.dart';
@@ -116,7 +119,18 @@ class HomePage extends GetView<HomeController> {
                               'Call a Doctor',
                               "assets/images/home/home_call_a_doctor.svg",
                               subTitle: '(24/7)',
-                              onClickAction: () => {},
+                              onClickAction: () => {
+                                CMEDDialogs.showDoubleButtonDialog(
+                                    'label_dialog_call_doctor'.tr,
+                                    onPositiveButtonClick: () => {
+                                          CMEDBottomSheetNavigator
+                                              .openCompanySelectionBottomSheet(
+                                                  () => {}, [
+                                            DropdownItem('CMED Health Limited'),
+                                            DropdownItem('CMED Events'),
+                                          ]),
+                                        })
+                              },
                             ),
                             ItemServiceCard(
                               'Health',
@@ -157,10 +171,10 @@ class HomePage extends GetView<HomeController> {
                     Row(
                       children: const [
                         Padding(
-                          padding: EdgeInsets.only(left: 8.0),
+                          padding: EdgeInsets.only(left: 16.0),
                           child: Text("Doctors In Our Platform",
                               style: TextStyle(
-                                fontSize: 16.0,
+                                fontSize: 14.0,
                                 color: CMEDColor.blackColor,
                                 fontWeight: FontWeight.bold,
                               )),
@@ -168,7 +182,7 @@ class HomePage extends GetView<HomeController> {
                       ],
                     ),
                     const SizedBox(
-                      height: 8.0,
+                      height: 4.0,
                     ),
                     SizedBox(
                       height: 270.0,
