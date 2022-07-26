@@ -1,5 +1,8 @@
+import 'package:cmed_user_app_flutter/main/healthrecord/presentation/view/health_record_home_page.dart';
+import 'package:cmed_user_app_flutter/main/healthscreening/presentation/view/screening_report_home_page.dart';
 import 'package:cmed_user_app_flutter/main/home/presentation/controller/home_controller.dart';
 import 'package:cmed_user_app_flutter/main/home/presentation/view/item_service_card.dart';
+import 'package:cmed_user_app_flutter/main/search/presentation/view/search_home_page.dart';
 import 'package:cmed_user_app_flutter/widget/cmed_header_without_back.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
@@ -120,6 +123,7 @@ class HomePage extends GetView<HomeController> {
                               "assets/images/home/home_health_records.svg",
                               subTitle: 'Records',
                               onClickAction: () => {
+                                Get.toNamed(HealthRecordHomePage.PATH),
                                 // debugPrint("ItemHealthRecordHome click"),
                               },
                             ),
@@ -128,20 +132,20 @@ class HomePage extends GetView<HomeController> {
                               "assets/images/home/home_health_screening.svg",
                               subTitle: 'Screening',
                               onClickAction: () => {
-                                // debugPrint("ItemHealthRecordHome click"),
+                                Get.toNamed(ScreeningReportHomePage.PATH),
                               },
                             ),
                             ItemServiceCard(
                               'Payment',
                               "assets/images/home/home_payment.svg",
                               onClickAction: () => {
-                                // debugPrint("ItemHealthRecordHome click"),
+
                               },
                             ),
                             ItemServiceCard(
                                 'Search', "assets/images/home/home_search.svg",
                                 onClickAction: () => {
-                                      // debugPrint("ItemHealthRecordHome click"),
+                                  Get.toNamed(SearchHomePage.PATH),
                                     }),
                           ],
                         ),
