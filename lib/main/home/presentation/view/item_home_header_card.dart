@@ -23,7 +23,7 @@ class _ItemHomeHeaderCardState extends State<ItemHomeHeaderCard> {
   Widget build(BuildContext context) {
     return SizedBox(
       width: 120,
-      height: 120,
+      height: 130,
       child: Card(
         elevation: 2,
         shape: RoundedRectangleBorder(

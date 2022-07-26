@@ -15,7 +15,7 @@ class ItemDoctorCard extends StatelessWidget {
   Widget build(BuildContext context) {
     return SizedBox(
       width: 215,
-      height: 250,
+      height: 270,
       child: Card(
         elevation: 2,
         shape: RoundedRectangleBorder(
@@ -114,7 +114,7 @@ class ItemDoctorCard extends StatelessWidget {
                 ),
 
                 const SizedBox(
-                  height: 8,
+                  height: 4,
                 ),
               ],
             ),

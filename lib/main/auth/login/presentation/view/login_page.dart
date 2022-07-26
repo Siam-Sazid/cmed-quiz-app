@@ -1,6 +1,7 @@
 import 'package:cmed_user_app_flutter/main/auth/login/presentation/controller/login_controller.dart';
 import 'package:cmed_user_app_flutter/main/healthscreening/presentation/view/screening_report_home_page.dart';
 import 'package:cmed_user_app_flutter/main/sidemenu/menu_dashboard_page.dart';
+import 'package:cmed_user_app_flutter/widget/cmed_password_field.dart';
 import 'package:cmed_user_app_flutter/widget/cmed_primary_elevated_button.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/svg.dart';
@@ -44,9 +45,6 @@ class LoginPage extends GetView<LoginController> {
                 const SizedBox(
                   height: 32,
                 ),
-                // SvgPicture.asset(
-                //   "assets/images/logo.svg",
-                // ),
 
                 Stack(
                   children: [
@@ -115,27 +113,7 @@ class LoginPage extends GetView<LoginController> {
                     ),
                   ),
                 ),
-                // Padding(
-                //   padding:
-                //   const EdgeInsets.symmetric(vertical: 8.0, horizontal: 8.0),
-                //   child: Card(
-                //     elevation: 2,
-                //       color: CMEDColor.accentBackgroundColor,
-                //     shape: RoundedRectangleBorder(
-                //         borderRadius: BorderRadius.circular(8.0),),
-                //       child: const TextField(textAlignVertical: TextAlignVertical.center,
-                //           cursorColor: CMEDColor.primaryColor,
-                //           style: TextStyle(color: CMEDColor.textFieldTextColor,fontSize: 14),
-                //           obscureText:false,
-                //           decoration: InputDecoration(
-                //               hintText:"User ID",
-                //               border: InputBorder.none,
-                //               hintStyle: TextStyle(color:CMEDColor.textFieldHintColor,fontSize: 14),
-                //               // fillColor: CMEDColor.accentBackgroundColor,
-                //               filled: true,
-                //           prefixIcon:Icon(Icons.person,color: CMEDColor.primaryColor,) )),
-                //   ),
-                // ),
+
                 const SizedBox(
                   height: 16,
                 ),
@@ -159,7 +137,7 @@ class LoginPage extends GetView<LoginController> {
 
                 Padding(
                   padding: const EdgeInsets.fromLTRB(12.0, 0.0, 12.0, 0.0),
-                  child: CMEDTextField(
+                  child: CMEDPasswordField(
                     "Password",
                     prefixIcon: const Icon(
                       Icons.lock,
@@ -171,27 +149,6 @@ class LoginPage extends GetView<LoginController> {
                     ),
                   ),
                 ),
-                // Padding(
-                //   padding:
-                //   const EdgeInsets.symmetric(vertical: 8.0, horizontal: 8.0),
-                //   child: Card(
-                //     elevation: 2,
-                //     color: CMEDColor.accentBackgroundColor,
-                //     shape: RoundedRectangleBorder(
-                //       borderRadius: BorderRadius.circular(8.0),),
-                //     child: const TextField(textAlignVertical: TextAlignVertical.center,
-                //         style: TextStyle(color: CMEDColor.textFieldTextColor,fontSize: 14),
-                //         obscureText:false,
-                //         decoration: InputDecoration(
-                //             hintText:"Password",
-                //             border: InputBorder.none,
-                //             hintStyle: TextStyle(color:CMEDColor.textFieldHintColor,fontSize: 14),
-                //             // fillColor: CMEDColor.accentBackgroundColor,
-                //             filled: true,
-                //             prefixIcon:Icon(Icons.lock,color: CMEDColor.primaryColor,),
-                //         suffixIcon: Icon(Icons.visibility_off,color: CMEDColor.primaryColor,))),
-                //   ),
-                // ),
                 const SizedBox(
                   height: 24.0,
                 ),
@@ -271,7 +228,7 @@ class LoginPage extends GetView<LoginController> {
                 ),
 
                 const SizedBox(
-                  height: 210.0,
+                  height: 200.0,
                 ),
                 Stack(
                   children: const [

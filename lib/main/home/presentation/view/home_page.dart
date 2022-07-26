@@ -167,7 +167,7 @@ class HomePage extends GetView<HomeController> {
                       height: 8.0,
                     ),
                     SizedBox(
-                      height: 250.0,
+                      height: 270.0,
                       child: Obx(
                         () => Padding(
                           padding: const EdgeInsets.all(4.0),
