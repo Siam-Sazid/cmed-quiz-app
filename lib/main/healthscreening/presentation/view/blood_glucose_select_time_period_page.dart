@@ -58,7 +58,7 @@ class BloodGlucoseSelectTimePeriodPage extends GetView<BpInputController> {
                       ),
                       Row(
                         children: [
-                          Expanded(child: CMEDDropdownWidget ([DropdownItem('Fasting'),DropdownItem('Random'),DropdownItem('OGTT')],dropdownTitle: 'input_hint_blood_glucose'.tr,)),
+                          Expanded(child: CMEDDropdownWidget ([DropdownItem('Fasting'),DropdownItem('Random'),DropdownItem('OGTT')],dropdownTitle: 'label_select_time_period'.tr,)),
                         ],
                       ),
 
