@@ -1,6 +1,6 @@
-import 'package:cmed_user_app_flutter/main/home/domain/dto/doctor_info_dto.dart';
 import 'package:flutter/cupertino.dart';
 
+import '../../../widget/ads/dto/doctor_info_dto.dart';
 import '../../auth/login/domain/dto/user_dto.dart';
 import 'i_doctor_info_base_repository.dart';
 import 'i_doctor_info_remote_data_provider.dart';

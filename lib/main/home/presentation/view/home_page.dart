@@ -4,18 +4,14 @@ import 'package:cmed_user_app_flutter/main/home/presentation/controller/home_con
 import 'package:cmed_user_app_flutter/main/home/presentation/view/item_service_card.dart';
 import 'package:cmed_user_app_flutter/main/search/presentation/view/search_home_page.dart';
 import 'package:cmed_user_app_flutter/widget/cmed_header_without_back.dart';
-import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter/rendering.dart';
 import 'package:get/get.dart';
-import 'package:get/get_state_manager/src/simple/get_view.dart';
-
 import '../../../../utils/color_util.dart';
+import '../../../../widget/ads/cmed_available_doctor_ads.dart';
 import '../../../../widget/bottomsheet/bottom_sheet_navigator.dart';
 import '../../../../widget/cmed_dropdown_view.dart';
 import '../../../../widget/dialog/cmed_dialog.dart';
 import '../../../auth/login/domain/dto/user_dto.dart';
-import 'item_doctor_card.dart';
 import 'item_home_header_card.dart';
 
 class HomePage extends GetView<HomeController> {
@@ -152,14 +148,12 @@ class HomePage extends GetView<HomeController> {
                             ItemServiceCard(
                               'Payment',
                               "assets/images/home/home_payment.svg",
-                              onClickAction: () => {
-
-                              },
+                              onClickAction: () => {},
                             ),
                             ItemServiceCard(
                                 'Search', "assets/images/home/home_search.svg",
                                 onClickAction: () => {
-                                  Get.toNamed(SearchHomePage.PATH),
+                                      Get.toNamed(SearchHomePage.PATH),
                                     }),
                           ],
                         ),
@@ -185,7 +179,7 @@ class HomePage extends GetView<HomeController> {
                       height: 4.0,
                     ),
                     SizedBox(
-                      height: 270.0,
+                      height: 240.0,
                       child: Obx(
                         () => Padding(
                           padding: const EdgeInsets.all(4.0),
@@ -193,7 +187,7 @@ class HomePage extends GetView<HomeController> {
                             scrollDirection: Axis.horizontal,
                             itemCount: controller.doctorInfoList.length,
                             itemBuilder: (BuildContext context, int index) {
-                              return ItemDoctorCard(
+                              return AvailableDoctorAds(
                                 controller.doctorInfoList[index],
                               );
                             },

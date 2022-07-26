@@ -1,7 +1,7 @@
-import 'package:cmed_user_app_flutter/main/home/domain/dto/doctor_info_dto.dart';
 import 'package:get/get_connect/connect.dart';
 
 import '../../../env/environment.dart';
+import '../../../widget/ads/dto/doctor_info_dto.dart';
 import 'i_doctor_info_remote_data_provider.dart';
 
 class DoctorInfoDataProvider extends GetConnect
@@ -20,7 +20,7 @@ class DoctorInfoDataProvider extends GetConnect
     var doctorInfo= [
       DoctorInfoDTO(
           id: 0,
-          name: 'Dr. Raj',
+          name: 'Dr. Alamgir Hossan Raj',
           image: 'https://source.unsplash.com/user/c_v_r/1900x800',
           designation: 'General Physician',
           experience :'10 years experience overall',
