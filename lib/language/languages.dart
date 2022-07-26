@@ -69,6 +69,8 @@ class Languages extends Translations {
           'label_family_member_selection_message': '(Click on the member from below list to provide health services)',
           'label_manage_family_member':'Manage Family Members',
           'label_add_new_member':'Add New Member',
+          'label_notifications':'Notifications',
+          'label_notification':'Notification',
         },
         'bn_BD': {
           'greeting': 'হ্যালো',
@@ -136,6 +138,8 @@ class Languages extends Translations {
           'label_family_member_selection_message': '(Click on the member from below list to provide health services)',
           'label_manage_family_member':'Manage Family Members',
           'label_add_new_member':'Add New Member',
+          'label_notifications':'Notifications',
+          'label_notification':'Notification',
         },
       };
 }

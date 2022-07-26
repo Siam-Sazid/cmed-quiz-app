@@ -1,0 +1,54 @@
+import 'package:flutter/material.dart';
+import 'package:get/get.dart';
+
+import '../../../../widget/cmed_header_with_back.dart';
+import '../../../auth/login/domain/dto/user_dto.dart';
+import '../controller/notification_list_controller.dart';
+import 'item_notification.dart';
+import 'notification_details.dart';
+
+class NotificationList extends GetView<NotificationListController> {
+  static String PATH = '/notification_list';
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      body: SafeArea(
+        child: Column(
+          children: [
+            CMEDHeaderWithBack(
+              'label_notifications'.tr,
+              UserDTO(),
+              onClickAction: () => {
+                debugPrint("Family member  from  Notification"),
+              },
+            ),
+            const SizedBox(
+              height: 8,
+            ),
+            Obx(
+              () => Expanded(
+                child: ListView.builder(
+                  itemCount: controller.notificationList.length,
+                  itemBuilder: (BuildContext context, int index) {
+                    return ItemNotification(
+                      controller.notificationList[index],
+                      onClickAction: () => {
+                        Get.toNamed(NotificationDetails.PATH, arguments: [
+                          {
+                            "notificationId":
+                                controller.notificationList[index].id
+                          }
+                        ])
+                      },
+                    );
+                  },
+                ),
+              ),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+}

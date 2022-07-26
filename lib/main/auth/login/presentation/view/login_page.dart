@@ -1,23 +1,15 @@
 import 'package:cmed_user_app_flutter/main/auth/login/presentation/controller/login_controller.dart';
-import 'package:cmed_user_app_flutter/main/healthscreening/presentation/view/screening_report_home_page.dart';
-import 'package:cmed_user_app_flutter/main/sidemenu/menu_dashboard_page.dart';
+import 'package:cmed_user_app_flutter/main/notification/presentation/view/notification_list.dart';
 import 'package:cmed_user_app_flutter/widget/cmed_password_field.dart';
-import 'package:cmed_user_app_flutter/widget/cmed_primary_elevated_button.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:get/get.dart';
+
 import '../../../../../utils/color_util.dart';
-import '../../../../../utils/text_utils.dart';
-import '../../../../../widget/cmed_header_without_back.dart';
 import '../../../../../widget/cmed_text_field.dart';
 import '../../../../../widget/cmed_white_elevated_button.dart';
-import '../../../../../widget/cmed_white_elevated_icon_button.dart';
-import '../../../../../widget/dialog/cmed_dialog.dart';
-import '../../../../healthrecord/presentation/view/health_record_home_page.dart';
 import '../../../../home/presentation/view/home_page.dart';
-import '../../../../search/presentation/view/search_home_page.dart';
 import '../../../signup/presentation/view/sign_up_page.dart';
-import '../../domain/dto/user_dto.dart';
 
 class LoginPage extends GetView<LoginController> {
   static String PATH = '/login_page';
@@ -162,6 +154,17 @@ class LoginPage extends GetView<LoginController> {
                           "Login",
                           () => {
                             Get.toNamed(HomePage.PATH),
+                            Get.toNamed(NotificationList.PATH)
+                            // CMEDDialogs.showDoubleButtonDialog(
+                            //     'label_dialog_call_doctor'.tr,
+                            //     onPositiveButtonClick: () => {
+                            //           CMEDBottomSheetNavigator
+                            //               .openCompanySelectionBottomSheet(
+                            //                   () => {}, [
+                            //             DropdownItem('CMED Health Limited'),
+                            //             DropdownItem('CMED Events'),
+                            //           ]),
+                            //         })
                           },
                         ),
                       ),
