@@ -17,6 +17,9 @@ import 'package:cmed_user_app_flutter/main/search/binding/susastho_seba_kendro_l
 import 'package:get/get.dart';
 import 'package:get_storage/get_storage.dart';
 
+import '../main/auth/forgot-password/presentation/view/changed_password_page.dart';
+import '../main/auth/forgot-password/presentation/view/forgot_password_page.dart';
+import '../main/auth/forgot-password/presentation/view/verification_code_page.dart';
 import '../main/auth/login/presentation/view/login_page.dart';
 import '../main/auth/signup/presentation/view/sign_up_page.dart';
 import '../main/contact/bindings/contact_cmed_binding.dart';
@@ -50,6 +53,9 @@ class AppRoutes{
     list.add( GetPage(name: '/', page: () =>  pref.read(PrefKey.keyIsLoggedIn) ?? false ?const MenuDashboardPage():LoginPage()));
     list.add( GetPage(name: LoginPage.PATH, page: () =>  LoginPage()));
     list.add( GetPage(name: SignUpPage.PATH, page: () =>  SignUpPage()));
+    list.add( GetPage(name: ForgotPasswordPage.PATH, page: () =>  ForgotPasswordPage()));
+    list.add( GetPage(name: VerificationCodePage.PATH, page: () =>  VerificationCodePage()));
+    list.add( GetPage(name: ChangedPasswordPage.PATH, page: () =>  ChangedPasswordPage()));
     list.add( GetPage(name: HomePage.PATH, binding: HomeBinding(),page: () =>  HomePage()));
     list.add( GetPage(name: ScreeningReportHomePage.PATH, page: () =>  ScreeningReportHomePage()));
     list.add( GetPage(name: MeasurementSelectedOptionsPage.PATH, page: () =>  MeasurementSelectedOptionsPage()));
