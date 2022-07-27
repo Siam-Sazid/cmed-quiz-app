@@ -1,7 +1,7 @@
+import 'package:cmed_user_app_flutter/utils/color_util.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/svg.dart';
 
-import '../../../../utils/color_util.dart';
 import '../../../../utils/text_utils.dart';
 import '../../domain/dto/faq_dto.dart';
 
@@ -25,47 +25,36 @@ class ItemFaq extends StatelessWidget {
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               Padding(
-                  padding: const EdgeInsets.all(12),
-                  child: SvgPicture.asset(
-                      width: 48,
-                      "assets/images/healthrecord/ic_lab_report.svg")),
+                  padding: const EdgeInsets.only(left: 12, top: 16, right: 2, bottom: 0),
+                  child: Container(
+                    height: 30,
+                    padding: const EdgeInsets.all(3),
+                    decoration: BoxDecoration(color: CMEDColor.primaryColor, borderRadius: BorderRadius.circular(12)),
+                  )),
               Expanded(
                   child: Padding(
-                    padding: const EdgeInsets.symmetric(vertical: 16),
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        Padding(
-                          padding: const EdgeInsets.symmetric(
-                              vertical: 2, horizontal: 8),
-                          child: Text('${item.question}',
-                              style: CMEDTextUtils.itemTitleTextStyle),
-                        ),
-                        Padding(
-                          padding: const EdgeInsets.symmetric(
-                              vertical: 2, horizontal: 8),
-                          child: Text(
-                            '${item.answer}',
-                            style: CMEDTextUtils.itemSubtitleTextStyle,
-                            maxLines: 3,
-                          ),
-                        ),
-                        Padding(
-                          padding: const EdgeInsets.symmetric(
-                              vertical: 2, horizontal: 8),
-                          child: Row(
-                            children: [
-                              Text('${item.question}',
-                                  style: CMEDTextUtils.itemSubtitleTextStyle),
-                              const Spacer(),
-                              const Text('See More',
-                                  style: TextStyle(fontSize: 14, fontWeight: FontWeight.bold, color: CMEDColor.primaryColor)),
-                            ],
-                          )
-                        ),
-                      ],
+                padding: const EdgeInsets.symmetric(vertical: 16),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Padding(
+                      padding: const EdgeInsets.symmetric(
+                          vertical: 2, horizontal: 8),
+                      child: Text('${item.question}',
+                          style: CMEDTextUtils.itemTitleTextStyle),
                     ),
-                  )),
+                    Padding(
+                      padding: const EdgeInsets.symmetric(
+                          vertical: 2, horizontal: 8),
+                      child: Text(
+                        '${item.answer}',
+                        style: CMEDTextUtils.itemSubtitleTextStyle,
+                        maxLines: 3,
+                      ),
+                    ),
+                  ],
+                ),
+              )),
             ],
           ),
         ),
