@@ -1,5 +1,4 @@
 import 'package:cmed_user_app_flutter/main/auth/login/presentation/controller/login_controller.dart';
-import 'package:cmed_user_app_flutter/main/notification/presentation/view/notification_list.dart';
 import 'package:cmed_user_app_flutter/widget/cmed_password_field.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/svg.dart';

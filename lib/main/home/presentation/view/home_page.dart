@@ -12,6 +12,7 @@ import '../../../../widget/bottomsheet/bottom_sheet_navigator.dart';
 import '../../../../widget/cmed_dropdown_view.dart';
 import '../../../../widget/dialog/cmed_dialog.dart';
 import '../../../auth/login/domain/dto/user_dto.dart';
+import '../../../settings/presentation/view/settings.dart';
 import 'item_home_header_card.dart';
 
 class HomePage extends GetView<HomeController> {
@@ -23,185 +24,188 @@ class HomePage extends GetView<HomeController> {
   Widget build(BuildContext context) {
     return Scaffold(
       body: SafeArea(
-        child: Column(
-          children: [
-            CMEDHeaderWithoutBack(
-              UserDTO(fullName: "Eram Noor", contactNumber: "01625264703"),
-              onClickAction: () =>
-                  {debugPrint("Family member  from  Health Screening")},
-              notificationCount: 9,
-            ),
-            const SizedBox(
-              height: 4.0,
-            ),
-            Expanded(
-              child: SingleChildScrollView(
-                child: Column(
-                  // crossAxisAlignment: CrossAxisAlignment.center,
-                  // mainAxisAlignment: MainAxisAlignment.start,
-                  children: [
-                    Padding(
-                      padding: const EdgeInsets.all(4.0),
-                      child: SingleChildScrollView(
-                        scrollDirection: Axis.horizontal,
-                        child: Row(
-                          children: <Widget>[
-                            ItemHomeHeaderCard(
-                              "Age",
-                              "assets/images/home/ic_gender.svg",
-                              "assets/images/home/circle_for_profile.svg",
-                              subTitle: '28Y 3M 20D',
-                            ),
-                            ItemHomeHeaderCard(
-                              "Blood Group",
-                              "assets/images/home/ic_blood_group.svg",
-                              "assets/images/home/blood_circle.svg",
-                              subTitle: 'A+',
-                            ),
-                            ItemHomeHeaderCard(
-                              "Pregnancy",
-                              "assets/images/home/ic_pregnant.svg",
-                              "assets/images/home/pregnancy_circle.svg",
-                              subTitle: 'Yes',
-                            ),
-                            ItemHomeHeaderCard(
-                              "Diabetes",
-                              "assets/images/home/ic_diabetes.svg",
-                              "assets/images/home/d_circle.svg",
-                              subTitle: 'Yes',
-                            ),
-                            ItemHomeHeaderCard(
-                              "Hypertensive",
-                              "assets/images/home/ic_hypertensive.svg",
-                              "assets/images/home/h_circle.svg",
-                              subTitle: 'Yes',
-                            ),
-                          ],
-                        ),
-                      ),
-                    ),
-                    const SizedBox(
-                      height: 16.0,
-                    ),
-                    Row(
-                      children: const [
-                        Padding(
-                          padding: EdgeInsets.only(left: 8.0),
-                          child: Text("Services",
-                              style: TextStyle(
-                                fontSize: 16.0,
-                                color: CMEDColor.blackColor,
-                                fontWeight: FontWeight.bold,
-                              )),
-                        ),
-                      ],
-                    ),
-                    const SizedBox(
-                      height: 8.0,
-                    ),
-                    SizedBox(
-                      height: 280.0,
-                      child: Padding(
-                        padding: const EdgeInsets.all(4.0),
-                        child: GridView(
-                          physics: const NeverScrollableScrollPhysics(),
-                          shrinkWrap: false,
-                          gridDelegate:
-                              const SliverGridDelegateWithFixedCrossAxisCount(
-                            crossAxisCount: 3,
-                          ),
-                          children: [
-                            ItemServiceCard(
-                              'Call a Doctor',
-                              "assets/images/home/home_call_a_doctor.svg",
-                              subTitle: '(24/7)',
-                              onClickAction: () => {
-                                CMEDDialogs.showDoubleButtonDialog(
-                                    'label_dialog_call_doctor'.tr,
-                                    onPositiveButtonClick: () => {
-                                          CMEDBottomSheetNavigator
-                                              .openCompanySelectionBottomSheet(
-                                                  () => {}, [
-                                            DropdownItem('CMED Health Limited'),
-                                            DropdownItem('CMED Events'),
-                                          ]),
-                                        })
-                              },
-                            ),
-                            ItemServiceCard(
-                              'Health',
-                              "assets/images/home/home_health_records.svg",
-                              subTitle: 'Records',
-                              onClickAction: () => {
-                                Get.toNamed(HealthRecordHomePage.PATH),
-                                // debugPrint("ItemHealthRecordHome click"),
-                              },
-                            ),
-                            ItemServiceCard(
-                              'Health',
-                              "assets/images/home/home_health_screening.svg",
-                              subTitle: 'Screening',
-                              onClickAction: () => {
-                                Get.toNamed(ScreeningReportHomePage.PATH),
-                              },
-                            ),
-                            ItemServiceCard(
-                              'Payment',
-                              "assets/images/home/home_payment.svg",
-                              onClickAction: () => {},
-                            ),
-                            ItemServiceCard(
-                                'Search', "assets/images/home/home_search.svg",
-                                onClickAction: () => {
-                                      Get.toNamed(SearchHomePage.PATH),
-                                    }),
-                          ],
-                        ),
-                      ),
-                    ),
-                    const SizedBox(
-                      height: 16.0,
-                    ),
-                    Row(
-                      children: const [
-                        Padding(
-                          padding: EdgeInsets.only(left: 16.0),
-                          child: Text("Doctors In Our Platform",
-                              style: TextStyle(
-                                fontSize: 14.0,
-                                color: CMEDColor.blackColor,
-                                fontWeight: FontWeight.bold,
-                              )),
-                        ),
-                      ],
-                    ),
-                    const SizedBox(
-                      height: 4.0,
-                    ),
-                    SizedBox(
-                      height: 240.0,
-                      child: Obx(
-                        () => Padding(
-                          padding: const EdgeInsets.all(4.0),
-                          child: ListView.builder(
-                            scrollDirection: Axis.horizontal,
-                            itemCount: controller.doctorInfoList.length,
-                            itemBuilder: (BuildContext context, int index) {
-                              return AvailableDoctorAds(
-                                controller.doctorInfoList[index],
-                              );
-                            },
-                          ),
-                        ),
-                      ),
-                    ),
-                  ],
-                ),
-              ),
-            ),
-          ],
-        ),
-      ),
+          child: Column(
+              children: [
+          CMEDHeaderWithoutBack(
+          UserDTO(fullName: "Eram Noor", contactNumber: "01625264703"),
+          onClickAction: () => {
+          debugPrint("Family member  from  Health Screening"),
+          Get.toNamed(Settings.PATH)
+      },
+      notificationCount: 9,
+    ),
+    const SizedBox(
+    height: 4.0,
+    ),
+    Expanded(
+    child: SingleChildScrollView(
+    child: Column(
+    // crossAxisAlignment: CrossAxisAlignment.center,
+    // mainAxisAlignment: MainAxisAlignment.start,
+    children: [
+    Padding(
+    padding: const EdgeInsets.all(4.0),
+    child: SingleChildScrollView(
+    scrollDirection: Axis.horizontal,
+    child: Row(
+    children: <Widget>[
+    ItemHomeHeaderCard(
+    "Age",
+    "assets/images/home/ic_gender.svg",
+    "assets/images/home/circle_for_profile.svg",
+    subTitle: '28Y 3M 20D',
+    ),
+    ItemHomeHeaderCard(
+    "Blood Group",
+    "assets/images/home/ic_blood_group.svg",
+    "assets/images/home/blood_circle.svg",
+    subTitle: 'A+',
+    ),
+    ItemHomeHeaderCard(
+    "Pregnancy",
+    "assets/images/home/ic_pregnant.svg",
+    "assets/images/home/pregnancy_circle.svg",
+    subTitle: 'Yes',
+    ),
+    ItemHomeHeaderCard(
+    "Diabetes",
+    "assets/images/home/ic_diabetes.svg",
+    "assets/images/home/d_circle.svg",
+    subTitle: 'Yes',
+    ),
+    ItemHomeHeaderCard(
+    "Hypertensive",
+    "assets/images/home/ic_hypertensive.svg",
+    "assets/images/home/h_circle.svg",
+    subTitle: 'Yes',
+    ),
+    ],
+    ),
+    ),
+    ),
+    const SizedBox(
+    height: 16.0,
+    ),
+    Row(
+    children: const [
+    Padding(
+    padding: EdgeInsets.only(left: 8.0),
+    child: Text("Services",
+    style: TextStyle(
+    fontSize: 16.0,
+    color: CMEDColor.blackColor,
+    fontWeight: FontWeight.bold,
+    )),
+    ),
+    ],
+    ),
+    const SizedBox(
+    height: 8.0,
+    ),
+    SizedBox(
+    height: 280.0,
+    child: Padding(
+    padding: const EdgeInsets.all(4.0),
+    child: GridView(
+    physics: const NeverScrollableScrollPhysics(),
+    shrinkWrap: false,
+    gridDelegate:
+    const SliverGridDelegateWithFixedCrossAxisCount(
+    crossAxisCount: 3,
+    ),
+    children: [
+    ItemServiceCard(
+    'Call a Doctor',
+    "assets/images/home/home_call_a_doctor.svg",
+    subTitle: '(24/7)',
+    onClickAction: () => {
+    CMEDDialogs.showDoubleButtonDialog(
+    'label_dialog_call_doctor'.tr,
+    onPositiveButtonClick: () => {
+    CMEDBottomSheetNavigator
+        .openCompanySelectionBottomSheet(
+    () => {}, [
+    DropdownItem('CMED Health Limited'),
+    DropdownItem('CMED Events'),
+    ]),
+    })
+    },
+    ),
+    ItemServiceCard(
+    'Health',
+    "assets/images/home/home_health_records.svg",
+    subTitle: 'Records',
+    onClickAction: () => {
+    Get.toNamed(HealthRecordHomePage.PATH),
+    // debugPrint("ItemHealthRecordHome click"),
+    },
+    ),
+    ItemServiceCard(
+    'Health',
+    "assets/images/home/home_health_screening.svg",
+    subTitle: 'Screening',
+    onClickAction: () => {
+    Get.toNamed(ScreeningReportHomePage.PATH),
+    },
+    ),
+    ItemServiceCard(
+    'Payment',
+    "assets/images/home/home_payment.svg",
+    onClickAction: () => {},
+    ),
+    ItemServiceCard(
+    'Search', "assets/images/home/home_search.svg",
+    onClickAction: () => {
+    Get.toNamed(SearchHomePage.PATH),
+    }),
+    ],
+    ),
+    ),
+    ),
+    const SizedBox(
+    height: 16.0,
+    ),
+    Row(
+    children: const [
+    Padding(
+    padding: EdgeInsets.only(left: 16.0),
+    child: Text("Doctors In Our Platform",
+    style: TextStyle(
+    fontSize: 14.0,
+    color: CMEDColor.blackColor,
+    fontWeight: FontWeight.bold,
+    )),
+    ),
+    ],
+    ),
+    const SizedBox(
+    height: 4.0,
+    ),
+    SizedBox(
+    height: 240.0,
+    child: Obx(
+    () => Padding(
+    padding: const EdgeInsets.all(4.0),
+    child: ListView.builder(
+    scrollDirection: Axis.horizontal,
+    itemCount: controller.doctorInfoList.length,
+    itemBuilder: (BuildContext context, int index) {
+    return AvailableDoctorAds(
+    controller.doctorInfoList[index],
+    );
+    },
+    ),
+    ),
+    ),
+    ),
+    ],
+    ),
+    ),
+    ),
+    ],
+    ),
+    )
+    ,
     );
   }
 }

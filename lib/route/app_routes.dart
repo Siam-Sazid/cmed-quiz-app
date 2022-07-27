@@ -41,6 +41,8 @@ import '../main/home/bindings/home_binding.dart';
 import '../main/home/presentation/view/home_page.dart';
 import '../main/search/presentation/view/search_home_page.dart';
 import '../main/search/presentation/view/susastho_seba_kendro_list_page.dart';
+import '../main/settings/bindings/settings_binding.dart';
+import '../main/settings/presentation/view/settings.dart';
 import '../main/sidemenu/menu_dashboard_page.dart';
 import '../prefkey/pref_key.dart';
 
@@ -85,6 +87,8 @@ class AppRoutes{
     list.add( GetPage(name: NotificationDetails.PATH, binding: NotificationDetailsBinding(), page: () => NotificationDetails()));
 
     list.add( GetPage(name: FaqList.PATH, binding: FaqListBinding(), page: () => FaqList()));
+
+    list.add( GetPage(name: Settings.PATH, binding: SettingsBinding(), page: () => Settings()));
 
     return list;
   }
