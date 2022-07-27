@@ -79,6 +79,7 @@ class Languages extends Translations {
           'label_send':'Send',
           'label_call_us':'Call Us',
           'desc_cmed_address':'House# 460, 4Th Floor, Road#31, New DOHS, Mohakhali, Dhaka-1206.',
+          'label_faq':'FAQ',
         },
         'bn_BD': {
           'greeting': 'হ্যালো',
@@ -156,6 +157,7 @@ class Languages extends Translations {
           'label_send':'Send',
           'label_call_us':'Call Us',
           'desc_cmed_address':'House# 460, 4Th Floor, Road#31, New DOHS, Mohakhali, Dhaka-1206.',
+          'label_faq':'FAQ',
         },
       };
 }
