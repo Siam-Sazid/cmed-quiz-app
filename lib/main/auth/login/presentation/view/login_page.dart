@@ -1,5 +1,4 @@
 import 'package:cmed_user_app_flutter/main/auth/login/presentation/controller/login_controller.dart';
-import 'package:cmed_user_app_flutter/main/notification/presentation/view/notification_list.dart';
 import 'package:cmed_user_app_flutter/widget/cmed_password_field.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/svg.dart';
@@ -153,9 +152,7 @@ class LoginPage extends GetView<LoginController> {
                       Expanded(
                         child: CMEDWhiteElevatedButton(
                           "Login",
-                          () => {
-                            Get.toNamed(HomePage.PATH)
-                          },
+                          () => {Get.toNamed(HomePage.PATH)},
                         ),
                       ),
                     ],
@@ -170,10 +167,10 @@ class LoginPage extends GetView<LoginController> {
                   onTap: () => {
                     Get.toNamed(ForgotPasswordPage.PATH),
                   },
-                  child:  const Text(
+                  child: const Text(
                     "Forgot password?",
-                    style:
-                    TextStyle(color: CMEDColor.primaryColor, fontSize: 14.0),
+                    style: TextStyle(
+                        color: CMEDColor.primaryColor, fontSize: 14.0),
                   ),
                 ),
 

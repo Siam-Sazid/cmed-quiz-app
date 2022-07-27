@@ -22,6 +22,8 @@ import '../main/auth/forgot-password/presentation/view/forgot_password_page.dart
 import '../main/auth/forgot-password/presentation/view/verification_code_page.dart';
 import '../main/auth/login/presentation/view/login_page.dart';
 import '../main/auth/signup/presentation/view/sign_up_page.dart';
+import '../main/contact/bindings/contact_cmed_binding.dart';
+import '../main/contact/presentation/view/contact_cmed_details.dart';
 import '../main/faq/presentation/view/faq_list.dart';
 import '../main/healthrecord/bindings/lab_report_list_binding.dart';
 import '../main/healthrecord/presentation/view/my_health_details.dart';
@@ -36,9 +38,9 @@ import '../main/healthscreening/presentation/view/measurement_selected_options_p
 import '../main/healthscreening/presentation/view/screening_report_home_page.dart';
 import '../main/healthscreening/presentation/view/temp_input_page.dart';
 import '../main/healthscreening/result/presentation/view/measurement_result_page.dart';
-import '../main/notification/bindings/notification_list_binding.dart';
 import '../main/home/bindings/home_binding.dart';
 import '../main/home/presentation/view/home_page.dart';
+import '../main/notification/bindings/notification_list_binding.dart';
 import '../main/search/presentation/view/search_home_page.dart';
 import '../main/search/presentation/view/susastho_seba_kendro_list_page.dart';
 import '../main/sidemenu/menu_dashboard_page.dart';
@@ -85,6 +87,8 @@ class AppRoutes{
     list.add( GetPage(name: NotificationDetails.PATH, binding: NotificationDetailsBinding(), page: () => NotificationDetails()));
 
     list.add( GetPage(name: FaqList.PATH, binding: FaqListBinding(), page: () => FaqList()));
+
+    list.add( GetPage(name: ContactCMED.PATH, binding: ContactCMEDBinding(), page: () => ContactCMED()));
 
     return list;
   }
