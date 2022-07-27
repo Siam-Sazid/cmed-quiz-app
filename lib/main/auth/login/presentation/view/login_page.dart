@@ -1,19 +1,13 @@
 import 'package:cmed_user_app_flutter/main/auth/login/presentation/controller/login_controller.dart';
 import 'package:cmed_user_app_flutter/main/faq/presentation/view/faq_list.dart';
-import 'package:cmed_user_app_flutter/main/healthrecord/presentation/view/health_record_home_page.dart';
-import 'package:cmed_user_app_flutter/main/notification/presentation/view/notification_list.dart';
 import 'package:cmed_user_app_flutter/widget/cmed_password_field.dart';
-import 'package:cmed_user_app_flutter/widget/dialog/cmed_dialog.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:get/get.dart';
 
 import '../../../../../utils/color_util.dart';
-import '../../../../../widget/bottomsheet/bottom_sheet_navigator.dart';
-import '../../../../../widget/cmed_dropdown_view.dart';
 import '../../../../../widget/cmed_text_field.dart';
 import '../../../../../widget/cmed_white_elevated_button.dart';
-import '../../../../familymember/domain/dto/family_member_dto.dart';
 import '../../../signup/presentation/view/sign_up_page.dart';
 
 class LoginPage extends GetView<LoginController> {
@@ -173,44 +167,10 @@ class LoginPage extends GetView<LoginController> {
                 const SizedBox(
                   height: 16.0,
                 ),
-                InkWell(
-                  onTap: (){
-                    CMEDBottomSheetNavigator.openFamilyMemberListBottomSheet(items: [
-                      FamilyMember(
-                        id: 0,
-                        name: 'Samira',
-                        relation: 'Self',
-                        age: 'Age: 23',
-                        contactNumber: '01911-983380'),
-
-                      FamilyMember(
-                          id: 1,
-                          name: 'Nasima',
-                          relation: 'Sister',
-                          age: 'Age: 12',
-                          contactNumber: '01911-983381'),
-
-                      FamilyMember(
-                          id: 2,
-                          name: 'Fahmida',
-                          relation: 'Sister',
-                          age: 'Age: 11',
-                          contactNumber: '01911-983380'),
-
-                      FamilyMember(
-                          id: 3,
-                          name: 'Fahima',
-                          relation: 'Sister',
-                          age: 'Age: 27',
-                          contactNumber: '01911-983380'),
-
-                    ]);
-                  },
-                  child: const Text(
-                    "Forgot password?",
-                    style:
-                        TextStyle(color: CMEDColor.primaryColor, fontSize: 14.0),
-                  ),
+                const Text(
+                  "Forgot password?",
+                  style:
+                      TextStyle(color: CMEDColor.primaryColor, fontSize: 14.0),
                 ),
                 const SizedBox(
                   height: 24.0,
@@ -261,7 +221,7 @@ class LoginPage extends GetView<LoginController> {
                   ],
                 ),
                 const SizedBox(
-                  height: 210.0,
+                  height: 200.0,
                 ),
                 Stack(
                   children: const [

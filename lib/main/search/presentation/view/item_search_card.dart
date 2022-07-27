@@ -19,7 +19,7 @@ class _ItemSearchCard extends State<ItemSearchCard> {
   @override
   Widget build(BuildContext context) {
     return SizedBox(
-      width: 130,
+      width: 120,
       height: 140,
       child: Card(
         elevation: 2,
@@ -54,16 +54,16 @@ class _ItemSearchCard extends State<ItemSearchCard> {
                     textAlign: TextAlign.center,
                     style:
                         const TextStyle(fontSize: 12, color: CMEDColor.blackColor,fontWeight: FontWeight.bold,)),
-                const SizedBox(
-                  height: 4,
-                ),
+                // const SizedBox(
+                //   height: 4,
+                // ),
                 Text(widget.subTitle ?? "",
                     textAlign: TextAlign.center,
                     style:
                     const TextStyle(fontSize: 12, color: CMEDColor.blackColor,fontWeight: FontWeight.bold,)),
 
                 const SizedBox(
-                  height: 8,
+                  height: 4,
                 ),
               ],
             ),

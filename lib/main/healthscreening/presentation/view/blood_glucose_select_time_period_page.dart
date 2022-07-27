@@ -6,6 +6,7 @@ import 'package:get/get_state_manager/src/simple/get_view.dart';
 
 import '../../../../utils/color_util.dart';
 import '../../../../utils/text_utils.dart';
+import '../../../../widget/cmed_dropdown_view.dart';
 import '../../../../widget/cmed_header_with_back.dart';
 import '../../../../widget/cmed_text_field.dart';
 import '../../../../widget/cmed_white_elevated_button.dart';
@@ -37,7 +38,7 @@ class BloodGlucoseSelectTimePeriodPage extends GetView<BpInputController> {
                 shadowColor: CMEDColor.primaryColor,
                 elevation: 2,
                 child: Padding(
-                  padding: const EdgeInsets.all(16.0),
+                  padding: const EdgeInsets.symmetric(vertical:16.0),
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     mainAxisAlignment: MainAxisAlignment.start,
@@ -46,15 +47,21 @@ class BloodGlucoseSelectTimePeriodPage extends GetView<BpInputController> {
                         height: 4,
                       ),
                       Padding(
-                        padding: const EdgeInsets.symmetric(horizontal: 2.0),
+                        padding: const EdgeInsets.symmetric(horizontal: 14.0),
                         child: Text(
                           'label_select_time_period'.tr,
                           style: CMEDTextUtils.inputTextLabelStyle,
                         ),
                       ),
-                      CMEDTextField('input_hint_blood_glucose'.tr,
-                          suffixIcon: const Icon(Icons.arrow_drop_down_outlined,
-                              color: CMEDColor.primaryColor)),
+                      const SizedBox(
+                        height: 8,
+                      ),
+                      Row(
+                        children: [
+                          Expanded(child: CMEDDropdownWidget ([DropdownItem('Fasting'),DropdownItem('Random'),DropdownItem('OGTT')],dropdownTitle: 'label_select_time_period'.tr,)),
+                        ],
+                      ),
+
                       const SizedBox(
                         height: 4,
                       ),
