@@ -152,9 +152,7 @@ class LoginPage extends GetView<LoginController> {
                       Expanded(
                         child: CMEDWhiteElevatedButton(
                           "Login",
-                          () => {
-                            Get.toNamed(HomePage.PATH)
-                          },
+                          () => {Get.toNamed(HomePage.PATH)},
                         ),
                       ),
                     ],
@@ -169,10 +167,10 @@ class LoginPage extends GetView<LoginController> {
                   onTap: () => {
                     Get.toNamed(ForgotPasswordPage.PATH),
                   },
-                  child:  const Text(
+                  child: const Text(
                     "Forgot password?",
-                    style:
-                    TextStyle(color: CMEDColor.primaryColor, fontSize: 14.0),
+                    style: TextStyle(
+                        color: CMEDColor.primaryColor, fontSize: 14.0),
                   ),
                 ),
 
