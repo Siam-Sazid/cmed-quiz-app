@@ -1,3 +1,4 @@
+import 'package:cmed_user_app_flutter/main/faq/bindings/faq_list_binding.dart';
 import 'package:cmed_user_app_flutter/main/healthrecord/bindings/lab_report_details_binding.dart';
 import 'package:cmed_user_app_flutter/main/healthrecord/bindings/my_health_binding.dart';
 import 'package:cmed_user_app_flutter/main/healthrecord/bindings/prescription_details_binding.dart';
@@ -18,6 +19,7 @@ import 'package:get_storage/get_storage.dart';
 
 import '../main/auth/login/presentation/view/login_page.dart';
 import '../main/auth/signup/presentation/view/sign_up_page.dart';
+import '../main/faq/presentation/view/faq_list.dart';
 import '../main/healthrecord/bindings/lab_report_list_binding.dart';
 import '../main/healthrecord/presentation/view/my_health_details.dart';
 import '../main/healthrecord/presentation/view/prescription_details.dart';
@@ -75,6 +77,8 @@ class AppRoutes{
 
     list.add( GetPage(name: NotificationList.PATH, binding: NotificationListBinding(), page: () => NotificationList()));
     list.add( GetPage(name: NotificationDetails.PATH, binding: NotificationDetailsBinding(), page: () => NotificationDetails()));
+
+    list.add( GetPage(name: FaqList.PATH, binding: FaqListBinding(), page: () => FaqList()));
 
     return list;
   }

@@ -1,5 +1,5 @@
 import 'package:cmed_user_app_flutter/main/auth/login/presentation/controller/login_controller.dart';
-import 'package:cmed_user_app_flutter/main/notification/presentation/view/notification_list.dart';
+import 'package:cmed_user_app_flutter/main/faq/presentation/view/faq_list.dart';
 import 'package:cmed_user_app_flutter/widget/cmed_password_field.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/svg.dart';
@@ -8,7 +8,6 @@ import 'package:get/get.dart';
 import '../../../../../utils/color_util.dart';
 import '../../../../../widget/cmed_text_field.dart';
 import '../../../../../widget/cmed_white_elevated_button.dart';
-import '../../../../home/presentation/view/home_page.dart';
 import '../../../signup/presentation/view/sign_up_page.dart';
 
 class LoginPage extends GetView<LoginController> {
@@ -37,7 +36,6 @@ class LoginPage extends GetView<LoginController> {
                 const SizedBox(
                   height: 32,
                 ),
-
                 Stack(
                   children: [
                     Padding(
@@ -94,7 +92,6 @@ class LoginPage extends GetView<LoginController> {
                 const SizedBox(
                   height: 4.0,
                 ),
-
                 Padding(
                   padding: const EdgeInsets.fromLTRB(12.0, 0.0, 12.0, 0.0),
                   child: CMEDTextField(
@@ -105,7 +102,6 @@ class LoginPage extends GetView<LoginController> {
                     ),
                   ),
                 ),
-
                 const SizedBox(
                   height: 16,
                 ),
@@ -122,11 +118,9 @@ class LoginPage extends GetView<LoginController> {
                     ),
                   ],
                 ),
-
                 const SizedBox(
                   height: 4.0,
                 ),
-
                 Padding(
                   padding: const EdgeInsets.fromLTRB(12.0, 0.0, 12.0, 0.0),
                   child: CMEDPasswordField(
@@ -153,18 +147,26 @@ class LoginPage extends GetView<LoginController> {
                         child: CMEDWhiteElevatedButton(
                           "Login",
                           () => {
-                            Get.toNamed(HomePage.PATH)
+                            Get.toNamed(FaqList.PATH)
+                            // CMEDDialogs.showDoubleButtonDialog(
+                            //     'label_dialog_call_doctor'.tr,
+                            //     onPositiveButtonClick: () => {
+                            //           CMEDBottomSheetNavigator
+                            //               .openCompanySelectionBottomSheet(
+                            //                   () => {}, [
+                            //             DropdownItem('CMED Health Limited'),
+                            //             DropdownItem('CMED Events'),
+                            //           ]),
+                            //         })
                           },
                         ),
                       ),
                     ],
                   ),
                 ),
-
                 const SizedBox(
                   height: 16.0,
                 ),
-
                 const Text(
                   "Forgot password?",
                   style:
@@ -218,7 +220,6 @@ class LoginPage extends GetView<LoginController> {
                     ),
                   ],
                 ),
-
                 const SizedBox(
                   height: 200.0,
                 ),
