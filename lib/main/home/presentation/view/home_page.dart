@@ -22,6 +22,9 @@ class HomePage extends GetView<HomeController> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
+      endDrawer: Container(
+        color: Colors.red,
+      ),
       body: SafeArea(
         child: Column(
           children: [
