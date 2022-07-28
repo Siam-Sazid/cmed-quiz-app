@@ -1,4 +1,4 @@
-library flutter_timer_countdown;
+library cmed_timer_countdown;
 
 import 'dart:async';
 import 'package:flutter/widgets.dart';
