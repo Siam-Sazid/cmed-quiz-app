@@ -158,7 +158,9 @@ class HomePage extends GetView<HomeController> {
                             ItemServiceCard(
                               'Payment',
                               "assets/images/home/home_payment.svg",
-                              onClickAction: () => {},
+                              onClickAction: () => {
+                                Get.toNamed(PaymentPage.PATH),
+                              },
                             ),
                             ItemServiceCard(
                                 'Search', "assets/images/home/home_search.svg",
