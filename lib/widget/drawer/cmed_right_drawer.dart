@@ -1,0 +1,141 @@
+import 'package:cmed_user_app_flutter/main/contact/presentation/view/contact_cmed_details.dart';
+import 'package:cmed_user_app_flutter/main/faq/presentation/view/faq_list.dart';
+import 'package:cmed_user_app_flutter/main/settings/presentation/view/settings.dart';
+import 'package:cmed_user_app_flutter/utils/color_util.dart';
+import 'package:flutter/material.dart';
+import 'package:get/get.dart';
+import '../../main/notification/presentation/view/notification_list.dart';
+import 'drawer_menu_item.dart';
+
+class CMEDRightDrawer extends StatelessWidget {
+  CMEDRightDrawer({Key? key}) : super(key: key);
+
+  @override
+  Widget build(BuildContext context) {
+    return SafeArea(
+      child: Drawer(
+        backgroundColor: const Color(0x4DFFFFFF).withOpacity(0.85),
+        child: SingleChildScrollView(
+          scrollDirection: Axis.vertical,
+          child: Column(
+            mainAxisAlignment: MainAxisAlignment.start,
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Container(
+                  color: CMEDColor.accentBackgroundColor,
+                  child: Column(
+                    mainAxisAlignment: MainAxisAlignment.center,
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children:  [
+                      const SizedBox(
+                        height: 8,
+                      ),
+                      const Align(
+                        alignment: Alignment.centerLeft,
+                        child: Padding(
+                            padding:
+                                EdgeInsets.symmetric(vertical: 8, horizontal: 24),
+                            child: CircleAvatar(
+                              backgroundColor: Colors.white,
+                              radius: 24,
+                              child: CircleAvatar(
+                                radius: 20,
+                                backgroundImage:
+                                    AssetImage('assets/images/profile_demo.png'),
+                              ),
+                            )),
+                      ),
+                      Row(
+                        mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                        crossAxisAlignment: CrossAxisAlignment.center,
+                        children:  [
+                          Padding(
+                            padding: const EdgeInsets.only(left: 24.0),
+                            child: Column(
+                              crossAxisAlignment: CrossAxisAlignment.start,
+                              children: const [
+                                Text('Alamgir Hossain Raj Eram Noor',style: TextStyle(fontSize:14,color: CMEDColor.primaryColor,fontWeight: FontWeight.bold),),
+                                Text('View and edit profile',style: TextStyle(fontSize:10,color: CMEDColor.primaryColor,fontWeight: FontWeight.normal),),
+                              ],
+                            ),
+                          ),
+                          const Padding(
+                            padding: EdgeInsets.only(right: 16.0),
+                            child: Icon(
+                              Icons.arrow_forward_ios_outlined,
+                              color: CMEDColor.primaryColor,
+                              size: 12,
+                            ),
+                          )
+                        ],
+                      ),
+                      const SizedBox(
+                        height: 24,
+                      ),
+                    ],
+                  )),
+              const SizedBox(
+                height: 4,
+              ),
+              const Padding(
+                padding: EdgeInsets.symmetric(horizontal: 16.0,vertical: 8.0),
+                child: Text(
+                  'Menu',
+                  style: TextStyle(
+                      fontSize: 24,
+                      fontWeight: FontWeight.w400,
+                      color: CMEDColor.primaryColor),
+                ),
+              ),
+              DrawerMenuItem('Notification', "assets/images/drawer/ic_notification.svg",
+                onClickAction: () => {
+                  Get.toNamed(
+                    NotificationList.PATH,
+                  )
+                },notificationCount: 1000,),
+
+              DrawerMenuItem('FAQ', "assets/images/drawer/ic_faq.svg",
+                onClickAction: () => {
+                  Get.toNamed(
+                    FaqList.PATH,
+                  )
+                },),
+
+              DrawerMenuItem('Contact CMED', "assets/images/drawer/ic_contact_cmed.svg",
+                onClickAction: () => {
+                  Get.toNamed(
+                    ContactCMED.PATH,
+                  )
+                },),
+
+              DrawerMenuItem('About CMED', "assets/images/drawer/ic_about_cmed.svg",
+                onClickAction: () => {
+
+                },),
+              DrawerMenuItem('English', "assets/images/drawer/ic_language.svg",
+                onClickAction: () => {
+
+                },),
+
+
+              DrawerMenuItem('Settings', "assets/images/drawer/ic_settings.svg",
+                onClickAction: () => {
+                  Get.toNamed(
+                    Settings.PATH,
+                  )
+                },),
+
+              DrawerMenuItem('Logout', "assets/images/drawer/ic_logout.svg",
+                onClickAction: () => {
+                  Get.toNamed(
+                    ContactCMED.PATH,
+                  )
+                },),
+
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+}

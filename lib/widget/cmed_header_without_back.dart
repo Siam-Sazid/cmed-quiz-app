@@ -86,8 +86,8 @@ class CMEDHeaderWithoutBack extends StatelessWidget {
                           InkWell(
                             onTap: () => {
                               showFamilyMemberList(),
-                              if (onNavigationClick != null)
-                                {onNavigationClick!()},
+                              if (onClickAction != null)
+                                {onClickAction!()},
                             },
                             child: const Icon(
                               Icons.arrow_drop_down_outlined,
@@ -106,7 +106,7 @@ class CMEDHeaderWithoutBack extends StatelessWidget {
             children: [
               InkWell(
                 onTap: () => {
-                  if (onClickAction != null) {onClickAction!()},
+                  if (onNavigationClick != null) {onNavigationClick!()},
                 },
                 child: const Padding(
                     padding: EdgeInsets.all(8),
@@ -120,15 +120,20 @@ class CMEDHeaderWithoutBack extends StatelessWidget {
                 child: Positioned(
                     top: 5.0,
                     right: 5.0,
-                    child: CircleAvatar(
-                        radius: 8,
-                        backgroundColor: Colors.red,
-                        child: Center(
-                            child: Text(
-                          notificationCountText!,
-                          style: const TextStyle(
-                              color: CMEDColor.whiteColor, fontSize: 8),
-                        )))),
+                    child: InkWell(
+                      onTap: () => {
+                        if (onNavigationClick != null) {onNavigationClick!()},
+                      },
+                      child: CircleAvatar(
+                          radius: 8,
+                          backgroundColor: Colors.red,
+                          child: Center(
+                              child: Text(
+                            notificationCountText!,
+                            style: const TextStyle(
+                                color: CMEDColor.whiteColor, fontSize: 8),
+                          ))),
+                    )),
               ),
             ],
           )

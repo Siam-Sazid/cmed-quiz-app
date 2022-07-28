@@ -1,7 +1,10 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
+import '../../../../widget/bottomsheet/bottom_sheet_navigator.dart';
+import '../../../../widget/cmed_dropdown_view.dart';
 import '../../../../widget/cmed_header_with_back.dart';
+import '../../../auth/forgot-password/presentation/view/forgot_password_page.dart';
 import '../../../auth/login/domain/dto/user_dto.dart';
 import '../../../healthrecord/presentation/view/item_health_record_home.dart';
 import '../../../healthrecord/presentation/view/prescription_list.dart';
@@ -36,9 +39,12 @@ class Settings extends GetView<SettingsController> {
                     subTitle: 'label_change_company_for_telemedicine'.tr,
                     onClickAction: () => {
                       debugPrint("ItemMyPrescription click"),
-                      Get.toNamed(
-                        PrescriptionList.PATH,
-                      )
+                      CMEDBottomSheetNavigator
+                          .openCompanySelectionBottomSheet(
+                              () => {}, [
+                        DropdownItem('CMED Health Limited'),
+                        DropdownItem('CMED Events'),
+                      ])
                     },
                   ),
                   ItemHealthRecordHome(
@@ -48,7 +54,7 @@ class Settings extends GetView<SettingsController> {
                     onClickAction: () => {
                       debugPrint("ItemMyPrescription click"),
                       Get.toNamed(
-                        PrescriptionList.PATH,
+                        ForgotPasswordPage.PATH,
                       )
                     },
                   ),
@@ -63,17 +69,17 @@ class Settings extends GetView<SettingsController> {
                       )
                     },
                   ),
-                  ItemHealthRecordHome(
-                    'label_notification_settings'.tr,
-                    "assets/images/settings/ic_notifications.svg",
-                    subTitle: 'label_change_your_notification_settings'.tr,
-                    onClickAction: () => {
-                      debugPrint("ItemMyPrescription click"),
-                      Get.toNamed(
-                        PrescriptionList.PATH,
-                      )
-                    },
-                  ),
+                  // ItemHealthRecordHome(
+                  //   'label_notification_settings'.tr,
+                  //   "assets/images/settings/ic_notifications.svg",
+                  //   subTitle: 'label_change_your_notification_settings'.tr,
+                  //   onClickAction: () => {
+                  //     debugPrint("ItemMyPrescription click"),
+                  //     Get.toNamed(
+                  //       PrescriptionList.PATH,
+                  //     )
+                  //   },
+                  // ),
                   ItemHealthRecordHome(
                     'label_delete_account'.tr,
                     "assets/images/settings/ic_delete_account.svg",

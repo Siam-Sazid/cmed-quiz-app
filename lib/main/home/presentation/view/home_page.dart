@@ -5,34 +5,39 @@ import 'package:cmed_user_app_flutter/main/home/presentation/view/item_service_c
 import 'package:cmed_user_app_flutter/main/payment/presentation/view/payment_page.dart';
 import 'package:cmed_user_app_flutter/main/search/presentation/view/search_home_page.dart';
 import 'package:cmed_user_app_flutter/widget/cmed_header_without_back.dart';
+import 'package:cmed_user_app_flutter/widget/drawer/cmed_right_drawer.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
+
 import '../../../../utils/color_util.dart';
 import '../../../../widget/ads/cmed_available_doctor_ads.dart';
 import '../../../../widget/bottomsheet/bottom_sheet_navigator.dart';
 import '../../../../widget/cmed_dropdown_view.dart';
 import '../../../../widget/dialog/cmed_dialog.dart';
 import '../../../auth/login/domain/dto/user_dto.dart';
-import '../../../settings/presentation/view/delete_account.dart';
-import '../../../settings/presentation/view/settings.dart';
 import 'item_home_header_card.dart';
 
 class HomePage extends GetView<HomeController> {
   static String PATH = '/home_page';
+  GlobalKey<ScaffoldState> scaffoldKey = GlobalKey<ScaffoldState>();
 
   HomePage({Key? key}) : super(key: key);
 
   @override
   Widget build(BuildContext context) {
     return Scaffold(
+      key: scaffoldKey,
+      endDrawer: CMEDRightDrawer(),
       body: SafeArea(
         child: Column(
           children: [
             CMEDHeaderWithoutBack(
               UserDTO(fullName: "Eram Noor", contactNumber: "01625264703"),
-              onClickAction: () => {
-                debugPrint("Family member  from  Health Screening"),
-                Get.toNamed(Settings.PATH)
+              onNavigationClick: () => {
+                if (scaffoldKey.currentState!.isDrawerOpen)
+                  scaffoldKey.currentState!.closeEndDrawer()
+                else
+                  scaffoldKey.currentState!.openEndDrawer()
               },
               notificationCount: 9,
             ),
@@ -153,9 +158,7 @@ class HomePage extends GetView<HomeController> {
                             ItemServiceCard(
                               'Payment',
                               "assets/images/home/home_payment.svg",
-                              onClickAction: () => {
-                                Get.toNamed(PaymentPage.PATH),
-                              },
+                              onClickAction: () => {},
                             ),
                             ItemServiceCard(
                                 'Search', "assets/images/home/home_search.svg",
