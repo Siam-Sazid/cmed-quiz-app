@@ -1,17 +1,19 @@
 import 'package:cmed_user_app_flutter/utils/color_util.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/svg.dart';
+import 'package:get/get.dart';
 
 class DrawerMenuItem extends StatefulWidget {
   String? title;
-  String? subTitle;
   String? asset;
   int? notificationCount;
+  bool? isLanguageItem;
+  bool? isEnglishLanguage;
   Function? onClickAction;
   String? notificationCountText;
 
   DrawerMenuItem(this.title, this.asset,
-      {Key? key, this.subTitle, this.onClickAction,this.notificationCount})
+      {Key? key, this.onClickAction,this.notificationCount,this.isLanguageItem,this.isEnglishLanguage })
       : super(key: key) {
     if (notificationCount == null || notificationCount! <= 0) {
       notificationCountText = '';
@@ -21,6 +23,10 @@ class DrawerMenuItem extends StatefulWidget {
       } else {
         notificationCountText = notificationCount!.toString();
       }
+    }
+    if(isLanguageItem??false) {
+      isEnglishLanguage ??= true;
+      isEnglishLanguage ?? false ? title = 'label_english'.tr : title = 'label_bangla'.tr;
     }
   }
 
@@ -40,6 +46,12 @@ class _DrawerMenuItemState extends State<DrawerMenuItem> {
         child: InkWell(
           splashColor: CMEDColor.accentBackgroundColor,
           onTap: () {
+            if(widget.isLanguageItem ?? false){
+              setState(() {
+               widget.isEnglishLanguage??false? widget.title = 'label_bangla'.tr:widget.title = 'label_english'.tr;
+               widget.isEnglishLanguage = !widget.isEnglishLanguage!;
+              });
+            }
             if (widget.onClickAction != null) {
               widget.onClickAction!();
             }
@@ -80,6 +92,19 @@ class _DrawerMenuItemState extends State<DrawerMenuItem> {
                           fontWeight: FontWeight.bold,
                           fontSize: 12, color: CMEDColor.blackColor)),
                 ),
+
+                Visibility(
+                  visible: widget.isLanguageItem ?? false,
+                  child: Expanded(
+                    child: Align(
+                      alignment: Alignment.centerRight,
+                      child: SvgPicture.asset(
+                          width: 16,
+                          "assets/images/language.svg"),
+                    ),
+                  ),
+                ),
+
               ],
             ),
           ),

@@ -1,3 +1,4 @@
+import 'package:cmed_user_app_flutter/utils/url_utils.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
@@ -63,10 +64,7 @@ class Settings extends GetView<SettingsController> {
                     "assets/images/settings/ic_privacy_policy.svg",
                     subTitle: 'label_agree_to_the_terms_and_conditions'.tr,
                     onClickAction: () => {
-                      debugPrint("ItemMyPrescription click"),
-                      Get.toNamed(
-                        PrescriptionList.PATH,
-                      )
+                      UrlUtils.launchURL(UrlUtils.CMED_PRIVACY_POLICY_URL),
                     },
                   ),
                   // ItemHealthRecordHome(

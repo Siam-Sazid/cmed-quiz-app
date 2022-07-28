@@ -103,6 +103,13 @@ class Languages extends Translations {
           'label_delete_your_account_permanently':'Delete your account permanently',
           'label_delete':'Delete',
           'label_delete_proceed':'Will you proceed. All your health data will be deleted',
+          'label_view_and_edit_profile':'View and edit profile',
+          'label_menu':'MENU',
+          'label_english':'English',
+          'label_bangla':'Bangla',
+          'label_logout':'Logout',
+          'about_cmed':'About CMED',
+
         },
         'bn_BD': {
           'greeting': 'হ্যালো',
@@ -204,6 +211,12 @@ class Languages extends Translations {
           'label_delete_your_account_permanently':'Delete your account permanently',
           'label_delete':'Delete',
           'label_delete_proceed':'Will you proceed. All your health data will be deleted',
+          'label_view_and_edit_profile':'View and edit profile',
+          'label_menu':'MENU',
+          'label_english':'English',
+          'label_bangla':'Bangla',
+          'label_logout':'Logout',
+          'about_cmed':'About CMED',
         },
       };
 }
