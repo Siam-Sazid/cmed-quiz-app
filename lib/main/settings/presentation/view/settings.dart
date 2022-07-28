@@ -6,6 +6,7 @@ import '../../../auth/login/domain/dto/user_dto.dart';
 import '../../../healthrecord/presentation/view/item_health_record_home.dart';
 import '../../../healthrecord/presentation/view/prescription_list.dart';
 import '../controller/settings_controller.dart';
+import 'delete_account.dart';
 
 class Settings extends GetView<SettingsController> {
   static String PATH = '/settings';
@@ -80,7 +81,7 @@ class Settings extends GetView<SettingsController> {
                     onClickAction: () => {
                       debugPrint("ItemMyPrescription click"),
                       Get.toNamed(
-                        PrescriptionList.PATH,
+                        DeleteAccount.PATH,
                       )
                     },
                   ),

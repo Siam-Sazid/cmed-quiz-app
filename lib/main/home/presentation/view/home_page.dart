@@ -31,7 +31,7 @@ class HomePage extends GetView<HomeController> {
           UserDTO(fullName: "Eram Noor", contactNumber: "01625264703"),
           onClickAction: () => {
           debugPrint("Family member  from  Health Screening"),
-          Get.toNamed(DeleteAccount.PATH)
+          Get.toNamed(Settings.PATH)
       },
       notificationCount: 9,
     ),

@@ -6,8 +6,6 @@ import 'package:get/get.dart';
 
 import '../../../../widget/cmed_header_with_back.dart';
 import '../../../auth/login/domain/dto/user_dto.dart';
-import '../../../healthrecord/presentation/view/item_health_record_home.dart';
-import '../../../healthrecord/presentation/view/prescription_list.dart';
 import '../controller/settings_controller.dart';
 
 class DeleteAccount extends GetView<SettingsController> {
@@ -38,27 +36,85 @@ class DeleteAccount extends GetView<SettingsController> {
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: const [
-                        Padding(padding: EdgeInsets.symmetric(vertical: 12, horizontal: 16), child: Text('Are you sure? This will permanently delete your CMED account', style: TextStyle(fontWeight: FontWeight.w600),),),
-                        Padding(padding: EdgeInsets.symmetric(vertical: 8, horizontal: 16), child: Text('Once the deletion process begins, you won’t be able to reactive your account or retrieve any data or information.', style: TextStyle(fontWeight: FontWeight.w300),),),
-                        Padding(padding: EdgeInsets.symmetric(vertical: 8, horizontal: 16), child: Text('You wil loose access yo everything from your practo account, including following', style: TextStyle(fontWeight: FontWeight.w300),),),
-                        Padding(padding: EdgeInsets.only(left: 20, top: 6), child: Text('\u2022 Appointments', style: TextStyle(fontWeight: FontWeight.w300),),),
-                        Padding(padding: EdgeInsets.only(left: 20, top: 6), child: Text('\u2022 Test', style: TextStyle(fontWeight: FontWeight.w300),),),
-                        Padding(padding: EdgeInsets.only(left: 20, top: 6), child: Text('\u2022 Consultation and Medical Records', style: TextStyle(fontWeight: FontWeight.w300),),),
-                        Padding(padding: EdgeInsets.only(left: 20, top: 6, bottom: 8), child: Text('\u2022 Membership', style: TextStyle(fontWeight: FontWeight.w300),),),
-                        Padding(padding: EdgeInsets.symmetric(vertical: 12, horizontal: 16), child: Text('Confirm your account deletion request in order to delete your account', style: TextStyle(fontWeight: FontWeight.w300),),)
+                        Padding(
+                          padding: EdgeInsets.symmetric(
+                              vertical: 12, horizontal: 16),
+                          child: Text(
+                            'Are you sure? This will permanently delete your CMED account',
+                            style: TextStyle(fontWeight: FontWeight.w600),
+                          ),
+                        ),
+                        Padding(
+                          padding:
+                              EdgeInsets.symmetric(vertical: 8, horizontal: 16),
+                          child: Text(
+                            'Once the deletion process begins, you won’t be able to reactive your account or retrieve any data or information.',
+                            style: TextStyle(fontWeight: FontWeight.w300),
+                          ),
+                        ),
+                        Padding(
+                          padding:
+                              EdgeInsets.symmetric(vertical: 8, horizontal: 16),
+                          child: Text(
+                            'You wil loose access yo everything from your practo account, including following',
+                            style: TextStyle(fontWeight: FontWeight.w300),
+                          ),
+                        ),
+                        Padding(
+                          padding: EdgeInsets.only(left: 20, top: 6),
+                          child: Text(
+                            '\u2022 Appointments',
+                            style: TextStyle(fontWeight: FontWeight.w300),
+                          ),
+                        ),
+                        Padding(
+                          padding: EdgeInsets.only(left: 20, top: 6),
+                          child: Text(
+                            '\u2022 Test',
+                            style: TextStyle(fontWeight: FontWeight.w300),
+                          ),
+                        ),
+                        Padding(
+                          padding: EdgeInsets.only(left: 20, top: 6),
+                          child: Text(
+                            '\u2022 Consultation and Medical Records',
+                            style: TextStyle(fontWeight: FontWeight.w300),
+                          ),
+                        ),
+                        Padding(
+                          padding: EdgeInsets.only(left: 20, top: 6, bottom: 8),
+                          child: Text(
+                            '\u2022 Membership',
+                            style: TextStyle(fontWeight: FontWeight.w300),
+                          ),
+                        ),
+                        Padding(
+                          padding: EdgeInsets.symmetric(
+                              vertical: 12, horizontal: 16),
+                          child: Text(
+                            'Confirm your account deletion request in order to delete your account',
+                            style: TextStyle(fontWeight: FontWeight.w300),
+                          ),
+                        )
                       ],
                     ),
                   ),
                   Padding(
-                    padding: const EdgeInsets.symmetric(vertical: 12, horizontal: 4),
-                    child: Row(children: [
-                      Expanded(child: CMEDPrimaryElevatedButton('label_delete'.tr, buttonBgColor: CMEDColor.colorRed, ()=> {
-                        CMEDDialogs.showDoubleButtonDialog(
-                            'label_delete_proceed'.tr,
-                            onPositiveButtonClick: () => {
-                            })
-                      }))
-                    ],),
+                    padding:
+                        const EdgeInsets.symmetric(vertical: 12, horizontal: 4),
+                    child: Row(
+                      children: [
+                        Expanded(
+                            child: CMEDPrimaryElevatedButton(
+                                'label_delete'.tr,
+                                buttonBgColor: CMEDColor.colorRed,
+                                () => {
+                                      CMEDDialogs.showDoubleButtonDialog(
+                                          'label_delete_proceed'.tr,
+                                          onPositiveButtonClick: () => {})
+                                    }))
+                      ],
+                    ),
                   )
                 ],
               ),
