@@ -6,7 +6,7 @@ import '../cmed_primary_elevated_button.dart';
 
 class CMEDDialogs {
   static void showDoubleButtonDialog(String titleText,
-      {String? positiveButtonText,String? negativeButtonText,Function? onPositiveButtonClick, Function? onNegativeButtonClick}) {
+      {String? positiveButtonText,String? negativeButtonText,Function? onPositiveButtonClick, Function? onNegativeButtonClick,String? centerImageUrl}) {
     Get.defaultDialog(
         title: titleText,
         titlePadding:
@@ -16,7 +16,7 @@ class CMEDDialogs {
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
             SvgPicture.asset(
-               "assets/images/home/customer_service.svg"),
+                centerImageUrl ?? ''),
             const SizedBox(
               height: 16,
             ),

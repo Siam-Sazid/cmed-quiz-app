@@ -45,6 +45,7 @@ flutter:
      - assets/images/measurement/
      - assets/images/search/
      - assets/images/familymember/
+     - assets/images/settings/
 
   #   - images/a_dot_burr.jpeg
   #   - images/a_dot_ham.jpeg
