@@ -127,6 +127,7 @@ class HomePage extends GetView<HomeController> {
                               onClickAction: () => {
                                 CMEDDialogs.showDoubleButtonDialog(
                                     'label_dialog_call_doctor'.tr,
+                              centerImageUrl:'assets/images/img_customer_service.svg',
                                     onPositiveButtonClick: () => {
                                           CMEDBottomSheetNavigator
                                               .openCompanySelectionBottomSheet(
