@@ -41,6 +41,7 @@ import '../main/healthscreening/result/presentation/view/measurement_result_page
 import '../main/home/bindings/home_binding.dart';
 import '../main/home/presentation/view/home_page.dart';
 import '../main/notification/bindings/notification_list_binding.dart';
+import '../main/payment/presentation/view/payment_page.dart';
 import '../main/search/presentation/view/search_home_page.dart';
 import '../main/search/presentation/view/susastho_seba_kendro_list_page.dart';
 import '../main/settings/bindings/settings_binding.dart';
@@ -60,6 +61,7 @@ class AppRoutes{
     list.add( GetPage(name: VerificationCodePage.PATH, page: () =>  VerificationCodePage()));
     list.add( GetPage(name: ChangedPasswordPage.PATH, page: () =>  ChangedPasswordPage()));
     list.add( GetPage(name: HomePage.PATH, binding: HomeBinding(),page: () =>  HomePage()));
+    list.add( GetPage(name: PaymentPage.PATH,page: () =>  PaymentPage()));
     list.add( GetPage(name: ScreeningReportHomePage.PATH, page: () =>  ScreeningReportHomePage()));
     list.add( GetPage(name: MeasurementSelectedOptionsPage.PATH, page: () =>  MeasurementSelectedOptionsPage()));
     list.add( GetPage(name: BpInputPage.PATH, page: () =>  BpInputPage()));
