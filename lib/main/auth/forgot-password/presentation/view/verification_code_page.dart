@@ -1,6 +1,8 @@
 import 'package:cmed_user_app_flutter/main/auth/forgot-password/presentation/controller/verification_code_controller.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_countdown_timer/countdown_timer_controller.dart';
+import 'package:flutter_countdown_timer/flutter_countdown_timer.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:get/get.dart';
 import 'package:get/get_state_manager/src/simple/get_view.dart';
@@ -10,6 +12,7 @@ import '../../../../../utils/text_utils.dart';
 import '../../../../../widget/cmed_text_field.dart';
 import '../../../../../widget/cmed_white_elevated_button.dart';
 import 'changed_password_page.dart';
+import 'package:flutter_timer_countdown/flutter_timer_countdown.dart';
 
 class VerificationCodePage extends GetView<VerificationCodeController> {
   static String PATH = '/verification_code_page';
@@ -101,12 +104,46 @@ class VerificationCodePage extends GetView<VerificationCodeController> {
                 const SizedBox(
                    height: 16.0,
                  ),
-                const Text("Didn’t get the code? 05:00",
-                    style: TextStyle(
-                      fontSize: 14,
-                      color: CMEDColor.blackColor,
-                      fontWeight: FontWeight.bold,
-                    )),
+                Row(
+                    mainAxisAlignment: MainAxisAlignment.center, //Center Row contents horizontally,
+                    crossAxisAlignment: CrossAxisAlignment.center, //Center Row contents vertically,
+                  children:  [
+                     const Text("Didn’t get the code?",
+                        style: TextStyle(
+                          fontSize: 14,
+                          color: CMEDColor.blackColor,
+                          fontWeight: FontWeight.bold,
+                        )),
+                    const SizedBox(
+                      width: 2,
+                    ),
+                    TimerCountdown(
+                      format: CountDownTimerFormat.minutesSeconds ,
+                      endTime: DateTime.now().add(
+                        const Duration(
+                          minutes: 5,
+                          seconds: 00,
+                        ),
+                      ),
+                      onEnd: () {
+                        print("Timer finished");
+                      },
+                      timeTextStyle: const TextStyle(
+                          fontWeight: FontWeight.bold,
+                          fontSize: 14,
+                          color: CMEDColor.colorRed
+                      ),
+                      colonsTextStyle: const TextStyle(
+                          fontWeight: FontWeight.bold,
+                          fontSize: 14,
+                          color: CMEDColor.colorRed
+                      ),
+                    ),
+                  ],
+                ),
+
+
+
 
                 const SizedBox(
                   height: 24.0,
@@ -144,4 +181,5 @@ class VerificationCodePage extends GetView<VerificationCodeController> {
       ),
     );
   }
+
 }
