@@ -32,7 +32,7 @@ class HomePage extends GetView<HomeController> {
           children: [
             CMEDHeaderWithoutBack(
               UserDTO(fullName: "Eram Noor", contactNumber: "01625264703"),
-              onClickAction: () => {
+              onNavigationClick: () => {
                 if (scaffoldKey.currentState!.isDrawerOpen)
                   scaffoldKey.currentState!.closeEndDrawer()
                 else

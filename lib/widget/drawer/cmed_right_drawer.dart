@@ -4,7 +4,6 @@ import 'package:cmed_user_app_flutter/main/settings/presentation/view/settings.d
 import 'package:cmed_user_app_flutter/utils/color_util.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-
 import '../../main/notification/presentation/view/notification_list.dart';
 import 'drawer_menu_item.dart';
 
@@ -15,7 +14,7 @@ class CMEDRightDrawer extends StatelessWidget {
   Widget build(BuildContext context) {
     return SafeArea(
       child: Drawer(
-        backgroundColor: const Color(0x4DFFFFFF).withOpacity(0.9),
+        backgroundColor: const Color(0x4DFFFFFF).withOpacity(0.85),
         child: SingleChildScrollView(
           scrollDirection: Axis.vertical,
           child: Column(
@@ -27,23 +26,52 @@ class CMEDRightDrawer extends StatelessWidget {
                   child: Column(
                     mainAxisAlignment: MainAxisAlignment.center,
                     crossAxisAlignment: CrossAxisAlignment.start,
-                    children: const [
-                      Align(
+                    children:  [
+                      const SizedBox(
+                        height: 8,
+                      ),
+                      const Align(
                         alignment: Alignment.centerLeft,
                         child: Padding(
                             padding:
-                                EdgeInsets.symmetric(vertical: 8, horizontal: 16),
+                                EdgeInsets.symmetric(vertical: 8, horizontal: 24),
                             child: CircleAvatar(
                               backgroundColor: Colors.white,
-                              radius: 28,
+                              radius: 24,
                               child: CircleAvatar(
-                                radius: 24,
+                                radius: 20,
                                 backgroundImage:
                                     AssetImage('assets/images/profile_demo.png'),
                               ),
                             )),
                       ),
-                      Text('Eram Noor',style: TextStyle(color: CMEDColor.primaryColor,fontWeight: FontWeight.bold),)
+                      Row(
+                        mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                        crossAxisAlignment: CrossAxisAlignment.center,
+                        children:  [
+                          Padding(
+                            padding: const EdgeInsets.only(left: 24.0),
+                            child: Column(
+                              crossAxisAlignment: CrossAxisAlignment.start,
+                              children: const [
+                                Text('Alamgir Hossain Raj Eram Noor',style: TextStyle(fontSize:14,color: CMEDColor.primaryColor,fontWeight: FontWeight.bold),),
+                                Text('View and edit profile',style: TextStyle(fontSize:10,color: CMEDColor.primaryColor,fontWeight: FontWeight.normal),),
+                              ],
+                            ),
+                          ),
+                          const Padding(
+                            padding: EdgeInsets.only(right: 16.0),
+                            child: Icon(
+                              Icons.arrow_forward_ios_outlined,
+                              color: CMEDColor.primaryColor,
+                              size: 12,
+                            ),
+                          )
+                        ],
+                      ),
+                      const SizedBox(
+                        height: 24,
+                      ),
                     ],
                   )),
               const SizedBox(
@@ -59,40 +87,45 @@ class CMEDRightDrawer extends StatelessWidget {
                       color: CMEDColor.primaryColor),
                 ),
               ),
-              DrawerMenuItem('Notification', "assets/images/healthrecord/ic_prescription_rx.svg",
+              DrawerMenuItem('Notification', "assets/images/drawer/ic_notification.svg",
                 onClickAction: () => {
                   Get.toNamed(
                     NotificationList.PATH,
                   )
-                },),
+                },notificationCount: 1000,),
 
-              DrawerMenuItem('FAQ', "assets/images/healthrecord/ic_prescription_rx.svg",
+              DrawerMenuItem('FAQ', "assets/images/drawer/ic_faq.svg",
                 onClickAction: () => {
                   Get.toNamed(
                     FaqList.PATH,
                   )
                 },),
 
-              DrawerMenuItem('Contact CMED', "assets/images/healthrecord/ic_prescription_rx.svg",
+              DrawerMenuItem('Contact CMED', "assets/images/drawer/ic_contact_cmed.svg",
                 onClickAction: () => {
                   Get.toNamed(
                     ContactCMED.PATH,
                   )
                 },),
 
-              DrawerMenuItem('About CMED', "assets/images/healthrecord/ic_prescription_rx.svg",
+              DrawerMenuItem('About CMED', "assets/images/drawer/ic_about_cmed.svg",
+                onClickAction: () => {
+
+                },),
+              DrawerMenuItem('English', "assets/images/drawer/ic_language.svg",
                 onClickAction: () => {
 
                 },),
 
-              DrawerMenuItem('Settings', "assets/images/healthrecord/ic_prescription_rx.svg",
+
+              DrawerMenuItem('Settings', "assets/images/drawer/ic_settings.svg",
                 onClickAction: () => {
                   Get.toNamed(
                     Settings.PATH,
                   )
                 },),
 
-              DrawerMenuItem('Logout', "assets/images/healthrecord/ic_prescription_rx.svg",
+              DrawerMenuItem('Logout', "assets/images/drawer/ic_logout.svg",
                 onClickAction: () => {
                   Get.toNamed(
                     ContactCMED.PATH,
