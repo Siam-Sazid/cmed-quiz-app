@@ -1,12 +1,16 @@
 import 'package:cmed_user_app_flutter/main/auth/forgot-password/presentation/controller/verification_code_controller.dart';
+import 'package:cmed_user_app_flutter/widget/flutter_timer_countdown.dart';
+import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/svg.dart';
-import 'package:flutter_timer_countdown/flutter_timer_countdown.dart';
 import 'package:get/get.dart';
+import 'package:get/get_state_manager/src/simple/get_view.dart';
+
 import '../../../../../utils/color_util.dart';
 import '../../../../../widget/cmed_text_field.dart';
 import '../../../../../widget/cmed_white_elevated_button.dart';
 import 'changed_password_page.dart';
+
 
 class VerificationCodePage extends GetView<VerificationCodeController> {
   static String PATH = '/verification_code_page';

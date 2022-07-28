@@ -2,6 +2,7 @@ import 'package:cmed_user_app_flutter/main/healthrecord/presentation/view/health
 import 'package:cmed_user_app_flutter/main/healthscreening/presentation/view/screening_report_home_page.dart';
 import 'package:cmed_user_app_flutter/main/home/presentation/controller/home_controller.dart';
 import 'package:cmed_user_app_flutter/main/home/presentation/view/item_service_card.dart';
+import 'package:cmed_user_app_flutter/main/payment/presentation/view/payment_page.dart';
 import 'package:cmed_user_app_flutter/main/search/presentation/view/search_home_page.dart';
 import 'package:cmed_user_app_flutter/widget/cmed_header_without_back.dart';
 import 'package:cmed_user_app_flutter/widget/drawer/cmed_right_drawer.dart';
@@ -157,7 +158,9 @@ class HomePage extends GetView<HomeController> {
                             ItemServiceCard(
                               'Payment',
                               "assets/images/home/home_payment.svg",
-                              onClickAction: () => {},
+                              onClickAction: () => {
+                                Get.toNamed(PaymentPage.PATH),
+                              },
                             ),
                             ItemServiceCard(
                                 'Search', "assets/images/home/home_search.svg",
