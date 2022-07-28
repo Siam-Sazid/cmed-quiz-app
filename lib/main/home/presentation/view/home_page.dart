@@ -12,6 +12,7 @@ import '../../../../widget/bottomsheet/bottom_sheet_navigator.dart';
 import '../../../../widget/cmed_dropdown_view.dart';
 import '../../../../widget/dialog/cmed_dialog.dart';
 import '../../../auth/login/domain/dto/user_dto.dart';
+import '../../../settings/presentation/view/delete_account.dart';
 import '../../../settings/presentation/view/settings.dart';
 import 'item_home_header_card.dart';
 
@@ -30,7 +31,7 @@ class HomePage extends GetView<HomeController> {
           UserDTO(fullName: "Eram Noor", contactNumber: "01625264703"),
           onClickAction: () => {
           debugPrint("Family member  from  Health Screening"),
-          Get.toNamed(Settings.PATH)
+          Get.toNamed(DeleteAccount.PATH)
       },
       notificationCount: 9,
     ),

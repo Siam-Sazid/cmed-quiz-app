@@ -101,6 +101,7 @@ class Languages extends Translations {
           'label_change_your_notification_settings':'Change your notification settings',
           'label_delete_account':'Delete Account',
           'label_delete_your_account_permanently':'Delete your account permanently',
+          'label_delete':'Delete',
         },
         'bn_BD': {
           'greeting': 'হ্যালো',
@@ -200,6 +201,7 @@ class Languages extends Translations {
           'label_change_your_notification_settings':'Change your notification settings',
           'label_delete_account':'Delete Account',
           'label_delete_your_account_permanently':'Delete your account permanently',
+          'label_delete':'Delete',
         },
       };
 }
