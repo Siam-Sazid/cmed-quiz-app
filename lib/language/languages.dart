@@ -102,6 +102,7 @@ class Languages extends Translations {
           'label_delete_account':'Delete Account',
           'label_delete_your_account_permanently':'Delete your account permanently',
           'label_delete':'Delete',
+          'label_delete_proceed':'Will you proceed. All your health data will be deleted',
         },
         'bn_BD': {
           'greeting': 'হ্যালো',
@@ -202,6 +203,7 @@ class Languages extends Translations {
           'label_delete_account':'Delete Account',
           'label_delete_your_account_permanently':'Delete your account permanently',
           'label_delete':'Delete',
+          'label_delete_proceed':'Will you proceed. All your health data will be deleted',
         },
       };
 }

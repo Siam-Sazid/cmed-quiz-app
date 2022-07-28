@@ -1,5 +1,6 @@
 import 'package:cmed_user_app_flutter/utils/color_util.dart';
 import 'package:cmed_user_app_flutter/widget/cmed_primary_elevated_button.dart';
+import 'package:cmed_user_app_flutter/widget/dialog/cmed_dialog.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
@@ -51,7 +52,12 @@ class DeleteAccount extends GetView<SettingsController> {
                   Padding(
                     padding: const EdgeInsets.symmetric(vertical: 12, horizontal: 4),
                     child: Row(children: [
-                      Expanded(child: CMEDPrimaryElevatedButton('label_delete'.tr, buttonBgColor: CMEDColor.colorRed, ()=> {}))
+                      Expanded(child: CMEDPrimaryElevatedButton('label_delete'.tr, buttonBgColor: CMEDColor.colorRed, ()=> {
+                        CMEDDialogs.showDoubleButtonDialog(
+                            'label_delete_proceed'.tr,
+                            onPositiveButtonClick: () => {
+                            })
+                      }))
                     ],),
                   )
                 ],
