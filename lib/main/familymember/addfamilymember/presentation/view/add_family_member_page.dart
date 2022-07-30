@@ -13,6 +13,7 @@ import '../../../../../widget/cmed_radio_button.dart';
 import '../../../../../widget/cmed_white_elevated_button.dart';
 import '../../../../../widget/dialog/cmed_dialog.dart';
 import '../../../../auth/login/domain/dto/user_dto.dart';
+import 'add_family_member_approval_code_page.dart';
 
 class AddFamilyMemberPage extends GetView<AddFamilyMemberController> {
   static String PATH = '/add_family_member_page';
@@ -145,12 +146,7 @@ class AddFamilyMemberPage extends GetView<AddFamilyMemberController> {
                                       'will be added as your family member',
                                       centerImageUrl:'assets/images/family_member.svg',
                                       onPositiveButtonClick: () => {
-                                        CMEDBottomSheetNavigator
-                                            .openCompanySelectionBottomSheet(
-                                                () => {}, [
-                                          DropdownItem('CMED Health Limited'),
-                                          DropdownItem('CMED Events'),
-                                        ]),
+                                       Get.toNamed(AddFamilyMemberApprovalCodePage.PATH),
                                       })
                             },
                           ),
