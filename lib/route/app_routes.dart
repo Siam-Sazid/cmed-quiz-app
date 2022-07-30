@@ -24,6 +24,7 @@ import '../main/auth/login/presentation/view/login_page.dart';
 import '../main/auth/signup/presentation/view/sign_up_page.dart';
 import '../main/contact/bindings/contact_cmed_binding.dart';
 import '../main/contact/presentation/view/contact_cmed_details.dart';
+import '../main/familymember/addfamilymember/presentation/view/add_family_member_page.dart';
 import '../main/faq/presentation/view/faq_list.dart';
 import '../main/healthrecord/bindings/lab_report_list_binding.dart';
 import '../main/healthrecord/presentation/view/my_health_details.dart';
@@ -62,6 +63,7 @@ class AppRoutes{
     list.add( GetPage(name: ChangedPasswordPage.PATH, page: () =>  ChangedPasswordPage()));
     list.add( GetPage(name: HomePage.PATH, binding: HomeBinding(),page: () =>  HomePage()));
     list.add( GetPage(name: PaymentPage.PATH,page: () =>  PaymentPage()));
+    list.add( GetPage(name: AddFamilyMemberPage.PATH,page: () =>  AddFamilyMemberPage()));
     list.add( GetPage(name: ScreeningReportHomePage.PATH, page: () =>  ScreeningReportHomePage()));
     list.add( GetPage(name: MeasurementSelectedOptionsPage.PATH, page: () =>  MeasurementSelectedOptionsPage()));
     list.add( GetPage(name: BpInputPage.PATH, page: () =>  BpInputPage()));

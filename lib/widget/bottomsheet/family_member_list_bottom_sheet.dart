@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:get/get.dart';
 
+import '../../main/familymember/addfamilymember/presentation/view/add_family_member_page.dart';
 import '../../main/familymember/domain/dto/family_member_dto.dart';
 import '../../main/familymember/presentation/view/item_family_member.dart';
 import '../../utils/color_util.dart';
@@ -165,10 +166,10 @@ class _FamilyMemberListBottomSheetState
                 InkWell(
                   onTap: (){
                     debugPrint("click on addNewMemberAction");
-                    if(widget.addNewMemberAction!=null){
-                      widget.addNewMemberAction!();
-                    }
-                    Get.back();
+                    // if(widget.addNewMemberAction!=null){
+                    //   widget.addNewMemberAction!();
+                    // }
+                    Get.toNamed(AddFamilyMemberPage.PATH);
                   },
                   child: Row(
                     crossAxisAlignment: CrossAxisAlignment.center,

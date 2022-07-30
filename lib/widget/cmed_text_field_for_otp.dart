@@ -3,11 +3,8 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
 class CMEDTextFieldForOtp extends StatefulWidget {
-  String hintText;
-
-
-
-  CMEDTextFieldForOtp(this.hintText, {Key? key,}) :super(key: key);
+ String hintText;
+ CMEDTextFieldForOtp(this.hintText, {Key? key,}) :super(key: key);
 
   @override
   State<CMEDTextFieldForOtp> createState() => _CMEDTextFieldForOtp();
