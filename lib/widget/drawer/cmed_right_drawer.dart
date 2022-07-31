@@ -5,6 +5,7 @@ import 'package:cmed_user_app_flutter/utils/color_util.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import '../../main/notification/presentation/view/notification_list.dart';
+import '../../main/profile/presentation/view/profile_tab_holder.dart';
 import '../../utils/url_utils.dart';
 import '../dialog/cmed_dialog.dart';
 import 'drawer_menu_item.dart';
@@ -51,7 +52,7 @@ class CMEDRightDrawer extends StatelessWidget {
                         onTap: (){
                           // this will be profile page
                           Get.toNamed(
-                            NotificationList.PATH,
+                            ProfileTabHolderPage.PATH,
                           );
                         },
                         child: Row(

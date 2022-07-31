@@ -1,4 +1,3 @@
-import 'package:cmed_user_app_flutter/main/healthrecord/domain/dto/prescription_dto.dart';
 import 'package:cmed_user_app_flutter/main/search/domain/dto/search_dto.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/svg.dart';
@@ -39,17 +38,17 @@ class ItemSearch extends StatelessWidget {
                   item.name ?? "",
                   style: const TextStyle(
                       color: CMEDColor.blackColor,
-                      fontSize: 14,
-                      fontWeight: FontWeight.bold),
+                      fontSize: 12,
+                      fontWeight: FontWeight.w600),
                 ),
               ),
             ],
           ),
           subtitle: Padding(
-            padding: const EdgeInsets.fromLTRB(0.0,8.0,0.0,0.0),
+            padding: const EdgeInsets.fromLTRB(0.0,4.0,0.0,0.0),
             child: Text(
               item.address ?? "" ,
-              style: const TextStyle(color: CMEDColor.blackColor, fontSize: 14),
+              style: const TextStyle(color: CMEDColor.blackColor, fontSize: 12),
             ),
           ),
         ),

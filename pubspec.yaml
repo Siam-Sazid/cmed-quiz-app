@@ -49,6 +49,7 @@ flutter:
      - assets/images/familymember/
      - assets/images/settings/
      - assets/images/drawer/
+     - assets/images/payment/
 
   #   - images/a_dot_burr.jpeg
   #   - images/a_dot_ham.jpeg
