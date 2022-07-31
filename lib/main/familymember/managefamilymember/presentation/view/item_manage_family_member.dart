@@ -2,8 +2,10 @@ import 'package:cmed_user_app_flutter/main/familymember/domain/dto/family_member
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:get/get.dart';
+import 'package:get/get_core/src/get_main.dart';
 import '../../../../../utils/color_util.dart';
 import '../../../../../utils/text_utils.dart';
+import 'edit_family_member_page.dart';
 
 
 class ItemManageFamilyMember extends StatelessWidget {
@@ -29,7 +31,7 @@ class ItemManageFamilyMember extends StatelessWidget {
             Padding(
               padding: const EdgeInsets.all(8),
               child: CircleAvatar(
-                radius: 24,
+                radius: 32,
                 backgroundColor: Colors.grey.shade100,
                 backgroundImage:
                 const AssetImage('assets/images/profile_demo.png'),
@@ -43,6 +45,9 @@ class ItemManageFamilyMember extends StatelessWidget {
                     children: [
                       Text(familyMember.name ?? '',
                           style: CMEDTextUtils.listItemTitleTextStyle),
+                      const SizedBox(
+                        height: 4,
+                      ),
                       Text(
                         familyMember.contactNumber ?? '',
                         style: CMEDTextUtils.listItemSubTitleTextStyle,
@@ -57,6 +62,9 @@ class ItemManageFamilyMember extends StatelessWidget {
                 children:  [
                   Text(familyMember.relation ?? '',
                       style: CMEDTextUtils.listItemSubTitleTextStyle),
+                  const SizedBox(
+                    height: 4,
+                  ),
                   Text(
                     familyMember.age ?? '',
                     style: CMEDTextUtils.listItemSubTitleTextStyle,
@@ -66,11 +74,13 @@ class ItemManageFamilyMember extends StatelessWidget {
               ),
             ),
             InkWell(
-
+              onTap: () => {
+                Get.toNamed(EditFamilyMemberPage.PATH),
+              },
               child: Padding(
-                padding: const EdgeInsets.all(8),
+                padding: const EdgeInsets.fromLTRB(0.0,8.0,8.0,8.0),
                 child: SvgPicture.asset(
-                  width:24.0,
+                  width:28.0,
                     "assets/images/ic_edit.svg",
                 )
               ),

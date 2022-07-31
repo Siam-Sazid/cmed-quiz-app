@@ -27,6 +27,7 @@ import '../main/contact/presentation/view/contact_cmed_details.dart';
 import '../main/familymember/addfamilymember/presentation/view/add_family_member_approval_code_page.dart';
 import '../main/familymember/addfamilymember/presentation/view/add_family_member_page.dart';
 import '../main/familymember/managefamilymember/bindings/manage_family_member_binding.dart';
+import '../main/familymember/managefamilymember/presentation/view/edit_family_member_page.dart';
 import '../main/familymember/managefamilymember/presentation/view/manage_family_member_page.dart';
 import '../main/faq/presentation/view/faq_list.dart';
 import '../main/healthrecord/bindings/lab_report_list_binding.dart';
@@ -69,6 +70,7 @@ class AppRoutes{
     list.add( GetPage(name: AddFamilyMemberPage.PATH,page: () =>  AddFamilyMemberPage()));
     list.add( GetPage(name: AddFamilyMemberApprovalCodePage.PATH,page: () =>  AddFamilyMemberApprovalCodePage()));
     list.add( GetPage(name: ManageFamilyMemberPage.PATH,binding: ManageFamilyMemberBinding(),page: () =>  ManageFamilyMemberPage()));
+    list.add( GetPage(name: EditFamilyMemberPage.PATH,page: () =>  EditFamilyMemberPage()));
     list.add( GetPage(name: ScreeningReportHomePage.PATH, page: () =>  ScreeningReportHomePage()));
     list.add( GetPage(name: MeasurementSelectedOptionsPage.PATH, page: () =>  MeasurementSelectedOptionsPage()));
     list.add( GetPage(name: BpInputPage.PATH, page: () =>  BpInputPage()));

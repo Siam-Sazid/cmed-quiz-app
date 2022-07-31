@@ -55,6 +55,7 @@ class Languages extends Translations {
           'label_password': 'Password*',
           'label_confirm_password': 'Confirm Password*',
           'label_first_name': 'First Name*',
+          'label_first_name_for_edit': 'First name',
           'label_last_name': 'Last Name',
           'label_date_of_birth': 'Date of Birth',
           'label_year_month_day': 'Year/ Month/ Day*',
@@ -109,6 +110,11 @@ class Languages extends Translations {
           'label_bangla':'Bangla',
           'label_logout':'Logout',
           'about_cmed':'About CMED',
+          'label_relationship':'Relationship',
+          'label_age':'Age',
+          'label_email_id':'Email ID',
+          'label_phone_num': 'Phone number',
+          'label_update': 'Update',
 
         },
         'bn_BD': {
@@ -217,6 +223,12 @@ class Languages extends Translations {
           'label_bangla':'Bangla',
           'label_logout':'Logout',
           'about_cmed':'About CMED',
+          'label_relationship':'Relationship',
+          'label_age':'Age',
+          'label_email_id':'Email ID',
+          'label_first_name_for_edit': 'First Name',
+          'label_phone_num': 'Phone number',
+          'label_update': 'Update',
         },
       };
 }
