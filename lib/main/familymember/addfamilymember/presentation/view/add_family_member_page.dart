@@ -26,7 +26,7 @@ class AddFamilyMemberPage extends GetView<AddFamilyMemberController> {
           child: Column(
             children: [
               CMEDHeaderWithBack(
-                "Add Family Member",
+                'label_add_new_member'.tr,
                 UserDTO(),
                 onClickAction: () => {
                   debugPrint("Family member  from  Blood Pressure"),
@@ -49,10 +49,10 @@ class AddFamilyMemberPage extends GetView<AddFamilyMemberController> {
                         const SizedBox(
                           height: 6.0,
                         ),
-                        const Padding(
+                         Padding(
                           padding: const EdgeInsets.symmetric(vertical: 0.0,horizontal: 12),
-                          child: Text("Relationship",
-                          style: TextStyle(
+                          child: Text('label_relationship'.tr,
+                          style: const TextStyle(
                             fontSize: 14.0,
                             color: CMEDColor.blackColor,
                             fontWeight: FontWeight.bold,
@@ -71,10 +71,10 @@ class AddFamilyMemberPage extends GetView<AddFamilyMemberController> {
                         const SizedBox(
                           height: 24.0,
                         ),
-                        const Padding(
+                         Padding(
                           padding: const EdgeInsets.symmetric(vertical: 0.0,horizontal: 12),
-                          child: Text("Has CMED Account",
-                            style: TextStyle(
+                          child: Text('label_has_cmed_account'.tr,
+                            style:const TextStyle(
                               fontSize: 14.0,
                               color: CMEDColor.blackColor,
                               fontWeight: FontWeight.bold,
@@ -99,10 +99,10 @@ class AddFamilyMemberPage extends GetView<AddFamilyMemberController> {
                         const SizedBox(
                           height: 24.0,
                         ),
-                        const Padding(
-                          padding:  EdgeInsets.symmetric(vertical: 0.0,horizontal: 12),
-                          child: Text("Phone number",
-                            style: TextStyle(
+                         Padding(
+                          padding:  const EdgeInsets.symmetric(vertical: 0.0,horizontal: 12),
+                          child:  Text('label_phone_num'.tr,
+                            style:const TextStyle(
                               fontSize: 14.0,
                               color: CMEDColor.blackColor,
                               fontWeight: FontWeight.bold,
