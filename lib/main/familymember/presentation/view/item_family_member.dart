@@ -52,7 +52,8 @@ class ItemFamilyMember extends StatelessWidget {
 
             ],
           ),
-        )
+        ),
+
       ],
     );
   }

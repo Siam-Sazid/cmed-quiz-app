@@ -8,6 +8,10 @@ class AllUrl {
     return "sign_up";
   }
 
+  static String getFamilyMemberUrl(){
+    return "family_member";
+  }
+
   static String getDoctorInfoUpUrl(){
     return "doctor_info";
   }

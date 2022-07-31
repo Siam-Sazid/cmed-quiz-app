@@ -5,6 +5,7 @@ import 'package:get/get.dart';
 
 import '../../main/familymember/addfamilymember/presentation/view/add_family_member_page.dart';
 import '../../main/familymember/domain/dto/family_member_dto.dart';
+import '../../main/familymember/managefamilymember/presentation/view/manage_family_member_page.dart';
 import '../../main/familymember/presentation/view/item_family_member.dart';
 import '../../utils/color_util.dart';
 
@@ -120,10 +121,11 @@ class _FamilyMemberListBottomSheetState
                 InkWell(
                   onTap: (){
                     debugPrint("click on manageFamilyMemberAction");
-                    if(widget.manageFamilyMemberAction!=null){
-                      widget.manageFamilyMemberAction!();
-                    }
-                    Get.back();
+                    // if(widget.manageFamilyMemberAction!=null){
+                    //   widget.manageFamilyMemberAction!();
+                    //
+                    // }
+                    Get.toNamed(ManageFamilyMemberPage.PATH);
                   },
                   child: Row(
                     crossAxisAlignment: CrossAxisAlignment.center,
