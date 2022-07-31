@@ -109,6 +109,10 @@ class Languages extends Translations {
           'label_bangla':'Bangla',
           'label_logout':'Logout',
           'about_cmed':'About CMED',
+          'label_user_profile':'User Profile',
+          'label_personal':'Personal',
+          'label_medical':'Medical',
+          'label_life_style':'LifeStyle',
 
         },
         'bn_BD': {
@@ -217,6 +221,10 @@ class Languages extends Translations {
           'label_bangla':'Bangla',
           'label_logout':'Logout',
           'about_cmed':'About CMED',
+          'label_user_profile':'User Profile',
+          'label_personal':'Personal',
+          'label_medical':'Medical',
+          'label_life_style':'LifeStyle',
         },
       };
 }

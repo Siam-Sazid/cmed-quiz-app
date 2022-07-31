@@ -1,7 +1,5 @@
-import 'package:cmed_user_app_flutter/main/healthrecord/domain/dto/prescription_dto.dart';
-import 'package:cmed_user_app_flutter/main/search/domain/dto/search_dto.dart';
+
 import 'package:flutter/material.dart';
-import 'package:flutter_svg/svg.dart';
 
 import '../../../../utils/color_util.dart';
 
@@ -63,17 +61,7 @@ class _ItemPayment extends State<ItemPayment> {
       child: SizedBox(
          height: 56,
          width: 56,
-        child: Card(
-            elevation: 2,
-            margin: EdgeInsets.zero,
-            shape: RoundedRectangleBorder(
-              borderRadius: BorderRadius.circular(8.0),
-            ),
-
-          color: CMEDColor.accentBackgroundColor,
-          // height: double.infinity,
-          child: SvgPicture.asset(width: 48, "assets/images/home/ic_ekpay.svg"),
-        ),
+        child: Image.asset(width: 48, "assets/images/payment/ic_ekpay.png"),
       ),
     );
   }

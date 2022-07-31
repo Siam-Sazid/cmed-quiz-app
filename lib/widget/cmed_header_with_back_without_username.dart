@@ -1,4 +1,3 @@
-import 'package:cmed_user_app_flutter/main/auth/login/domain/dto/user_dto.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
@@ -20,7 +19,11 @@ class CMEDHeaderWithBackWithOutUserName extends StatelessWidget {
         borderRadius: BorderRadius.circular(0.0),
       ),
       child: Column(
+
         children: <Widget>[
+          const SizedBox(
+            height: 4,
+          ),
           Row(
             children: <Widget>[
               IconButton(
@@ -52,7 +55,7 @@ class CMEDHeaderWithBackWithOutUserName extends StatelessWidget {
           //   child:
           // ),
           const SizedBox(
-            height: 8,
+            height: 4,
           ),
         ],
       ),

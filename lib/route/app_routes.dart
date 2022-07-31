@@ -44,6 +44,8 @@ import '../main/home/bindings/home_binding.dart';
 import '../main/home/presentation/view/home_page.dart';
 import '../main/notification/bindings/notification_list_binding.dart';
 import '../main/payment/presentation/view/payment_page.dart';
+import '../main/profile/binding/profile_tab_holder_binding.dart';
+import '../main/profile/presentation/view/profile_tab_holder.dart';
 import '../main/search/presentation/view/search_home_page.dart';
 import '../main/search/presentation/view/susastho_seba_kendro_list_page.dart';
 import '../main/settings/bindings/settings_binding.dart';
@@ -100,6 +102,7 @@ class AppRoutes{
     list.add( GetPage(name: ContactCMED.PATH, binding: ContactCMEDBinding(), page: () => ContactCMED()));
 
     list.add( GetPage(name: Settings.PATH, binding: SettingsBinding(), page: () => Settings()));
+    list.add( GetPage(name: ProfileTabHolderPage.PATH, binding: ProfileTabBinding(), page: () => ProfileTabHolderPage()));
     list.add( GetPage(name: DeleteAccount.PATH, binding: SettingsBinding(), page: () => DeleteAccount()));
 
     return list;
