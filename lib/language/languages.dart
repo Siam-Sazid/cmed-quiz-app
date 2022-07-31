@@ -115,6 +115,8 @@ class Languages extends Translations {
           'label_email_id':'Email ID',
           'label_phone_num': 'Phone number',
           'label_update': 'Update',
+          'label_manage_family_member': 'Manage Family Member',
+          'label_has_cmed_account': 'Has CMED Account',
 
         },
         'bn_BD': {
@@ -229,6 +231,8 @@ class Languages extends Translations {
           'label_first_name_for_edit': 'First Name',
           'label_phone_num': 'Phone number',
           'label_update': 'Update',
+          'label_manage_family_member': 'Manage Family Member',
+          'label_has_cmed_account': 'Has CMED Account',
         },
       };
 }

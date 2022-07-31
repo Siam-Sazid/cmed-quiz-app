@@ -2,11 +2,12 @@ import 'package:cmed_user_app_flutter/main/familymember/managefamilymember/prese
 import 'package:cmed_user_app_flutter/main/familymember/managefamilymember/presentation/view/item_manage_family_member.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
+import 'package:get/get.dart';
 import 'package:get/get_state_manager/src/rx_flutter/rx_obx_widget.dart';
 import 'package:get/get_state_manager/src/simple/get_view.dart';
 
-import '../../../../../utils/color_util.dart';
-import '../../../../../widget/cmed_header_with_back_without_username.dart';
+import '../../../../../widget/cmed_header_with_back.dart';
+import '../../../../auth/login/domain/dto/user_dto.dart';
 
 class ManageFamilyMemberPage extends GetView<ManageFamilyMemberController> {
   static String PATH = '/manage_family_member_page';
@@ -17,8 +18,12 @@ class ManageFamilyMemberPage extends GetView<ManageFamilyMemberController> {
       body: SafeArea(
         child: Column(
           children: [
-            CMEDHeaderWithBackWithOutUserName(
-              "Manage Family Member",
+            CMEDHeaderWithBack(
+              'label_manage_family_member'.tr,
+              UserDTO(),
+              onClickAction: () => {
+                debugPrint("Family member  from  Blood Pressure"),
+              },
             ),
 
             Obx(
