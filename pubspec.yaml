@@ -14,7 +14,6 @@ dependencies:
   flutter_cupertino_date_picker_fork: ^1.0.6
   flutter:
     sdk: flutter
-  flutter_timer_countdown: ^1.0.3
   flutter_svg: ^1.1.1+1
   get: ^4.6.5
   get_storage: ^2.0.3
