@@ -76,9 +76,11 @@ class PersonalProfilePage extends StatelessWidget {
                          ),
                          InkWell(
                            onTap:  () => {
-                             // CMEDInputDialogs.showDoubleButtonDialog(
-                             //     'Edit Your Name',
-                             // ),
+                             CMEDInputDialogs.showDoubleButtonDialog(
+                                 'Edit Your Name',
+                                 nameTitle :  'label_first_name_for_edit'.tr,
+
+                             ),
                            },
                            child: Padding(
                              padding: const EdgeInsets.symmetric(horizontal: 2.0),
