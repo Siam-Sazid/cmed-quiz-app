@@ -2,7 +2,6 @@ import 'package:cmed_user_app_flutter/widget/cmed_text_field.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import '../../utils/color_util.dart';
-import '../../utils/text_utils.dart';
 
 import '../cmed_white_elevated_button.dart';
 

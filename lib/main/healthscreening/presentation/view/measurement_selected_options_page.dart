@@ -35,58 +35,56 @@ class MeasurementSelectedOptionsPage
             const SizedBox(
               height: 12,
             ),
-            Expanded(
-              child: GridView(
-                shrinkWrap: false,
-                gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
-                  crossAxisCount: 3,
-                ),
-                children: [
-                  ItemMeasurementCard(
-                    'Blood',
-                    "assets/images/measurement/bp.svg",
-                    subTitle: 'Pressure',
-                    onClickAction: () => {
-                      // debugPrint("ItemHealthRecordHome click"),
-                      Get.toNamed(BpInputPage.PATH),
-                    },
-                  ),
-                  ItemMeasurementCard(
-                    'Blood',
-                    "assets/images/measurement/glucose.svg",
-                    subTitle: 'Glucose',
-                    onClickAction: () => {
-                      // debugPrint("ItemHealthRecordHome click"),
-                      Get.toNamed(BloodGlucoseSelectTimePeriodPage.PATH),
-                    },
-                  ),
-                  ItemMeasurementCard(
-                    'Oxygen',
-                    "assets/images/measurement/oxygen.svg",
-                    subTitle: 'Saturation',
-                    onClickAction: () => {
-                      // debugPrint("ItemHealthRecordHome click"),
-                      Get.toNamed(OxygenSaturationInputPage.PATH),
-                    },
-                  ),
-                  ItemMeasurementCard(
-                    'Body',
-                    "assets/images/measurement/temp.svg",
-                    subTitle: 'Temp.',
-                    onClickAction: () => {
-                      // debugPrint("ItemHealthRecordHome click"),
-                      Get.toNamed(TempInputPage.PATH),
-                    },
-                  ),
-                  ItemMeasurementCard(
-                      'Body Mass', "assets/images/measurement/bmi.svg",
-                      subTitle: 'Index',
-                      onClickAction: () => {
-                            // debugPrint("ItemHealthRecordHome click"),
-                            Get.toNamed(BmiInputPage.PATH),
-                          }),
-                ],
+            GridView(
+              shrinkWrap: true,
+              gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
+                crossAxisCount: 3,
               ),
+              children: [
+                ItemMeasurementCard(
+                  'Blood',
+                  "assets/images/measurement/bp.svg",
+                  subTitle: 'Pressure',
+                  onClickAction: () => {
+                    // debugPrint("ItemHealthRecordHome click"),
+                    Get.toNamed(BpInputPage.PATH),
+                  },
+                ),
+                ItemMeasurementCard(
+                  'Blood',
+                  "assets/images/measurement/glucose.svg",
+                  subTitle: 'Glucose',
+                  onClickAction: () => {
+                    // debugPrint("ItemHealthRecordHome click"),
+                    Get.toNamed(BloodGlucoseSelectTimePeriodPage.PATH),
+                  },
+                ),
+                ItemMeasurementCard(
+                  'Oxygen',
+                  "assets/images/measurement/oxygen.svg",
+                  subTitle: 'Saturation',
+                  onClickAction: () => {
+                    // debugPrint("ItemHealthRecordHome click"),
+                    Get.toNamed(OxygenSaturationInputPage.PATH),
+                  },
+                ),
+                ItemMeasurementCard(
+                  'Body',
+                  "assets/images/measurement/temp.svg",
+                  subTitle: 'Temp.',
+                  onClickAction: () => {
+                    // debugPrint("ItemHealthRecordHome click"),
+                    Get.toNamed(TempInputPage.PATH),
+                  },
+                ),
+                ItemMeasurementCard(
+                    'Body Mass', "assets/images/measurement/bmi.svg",
+                    subTitle: 'Index',
+                    onClickAction: () => {
+                          // debugPrint("ItemHealthRecordHome click"),
+                          Get.toNamed(BmiInputPage.PATH),
+                        }),
+              ],
             ),
           ],
         ),
