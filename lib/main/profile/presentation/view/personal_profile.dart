@@ -5,6 +5,7 @@ import 'package:get/get.dart';
 import '../../../../utils/color_util.dart';
 import '../../../../utils/text_utils.dart';
 import '../../../../widget/cmed_text_field.dart';
+import '../../../../widget/dialog/cmed_input_dialog.dart';
 class PersonalProfilePage extends StatelessWidget {
    PersonalProfilePage({Key? key}) : super(key: key);
 
@@ -73,11 +74,18 @@ class PersonalProfilePage extends StatelessWidget {
                          const SizedBox(
                            height: 4,
                          ),
-                         Padding(
-                           padding: const EdgeInsets.symmetric(horizontal: 2.0),
-                           child: Text(
-                             "Eram",
-                             style: CMEDTextUtils.inputTextLabelStyleForProfileValue,
+                         InkWell(
+                           onTap:  () => {
+                             // CMEDInputDialogs.showDoubleButtonDialog(
+                             //     'Edit Your Name',
+                             // ),
+                           },
+                           child: Padding(
+                             padding: const EdgeInsets.symmetric(horizontal: 2.0),
+                             child: Text(
+                               "Eram",
+                               style: CMEDTextUtils.inputTextLabelStyleForProfileValue,
+                             ),
                            ),
                          ),
                          const SizedBox(
