@@ -8,6 +8,7 @@ class CMEDColor {
   static const colorTransparent = Colors.transparent;
   static const colorGray = Colors.grey;
   static const cardShadowColor = Color(0xFF006FC7);
+  static const cardBorderColor = Color(0xFF9ACDEB);
   static const datePickerBgColor = Color(0xFFE8F6FE);
   static const datePickerTextColor = Color(0xFF808080);
   static const blackColor = Color(0xFF000000);
