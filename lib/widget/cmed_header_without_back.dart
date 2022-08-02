@@ -54,7 +54,7 @@ class CMEDHeaderWithoutBack extends StatelessWidget {
                 Padding(
                   padding:
                       const EdgeInsets.symmetric(vertical: 2, horizontal: 8),
-                  child: Text(loggedUserDTO?.fullName ?? '',
+                  child: Text(loggedUserDTO?.getFullName() ?? '',
                       style: CMEDTextUtils.itemTitleTextStyle),
                 ),
                 Padding(
@@ -69,7 +69,7 @@ class CMEDHeaderWithoutBack extends StatelessWidget {
                           if (onClickAction != null) {onClickAction!()},
                         },
                         child: Text(
-                          loggedUserDTO?.contactNumber ?? '',
+                          loggedUserDTO?.phone ?? '',
                           style: CMEDTextUtils.itemSubtitleTextStyle,
                         ),
                       ),

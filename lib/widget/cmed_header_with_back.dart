@@ -57,7 +57,7 @@ class CMEDHeaderWithBack extends StatelessWidget {
                   width: 48.0,
                 ),
                 Text(
-                  loggedUserDTO?.fullName ?? 'Eram Noor',
+                  loggedUserDTO?.getFullName() ?? 'Eram Noor',
                   style: const TextStyle(
                     fontSize: 14.0,
                     color: CMEDColor.blackColor,
@@ -68,7 +68,7 @@ class CMEDHeaderWithBack extends StatelessWidget {
                   width: 4,
                 ),
                 Text(
-                  loggedUserDTO?.contactNumber ?? '01911-445566',
+                  loggedUserDTO?.phone ?? '01911-445566',
                   style: const TextStyle(
                     fontSize: 14.0,
                     color: CMEDColor.blackColor,
