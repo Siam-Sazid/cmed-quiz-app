@@ -30,6 +30,7 @@ import '../main/familymember/managefamilymember/bindings/manage_family_member_bi
 import '../main/familymember/managefamilymember/presentation/view/edit_family_member_page.dart';
 import '../main/familymember/managefamilymember/presentation/view/manage_family_member_page.dart';
 import '../main/faq/presentation/view/faq_list.dart';
+import '../main/healthrecord/bindings/health_record_home_binding.dart';
 import '../main/healthrecord/bindings/lab_report_list_binding.dart';
 import '../main/healthrecord/presentation/view/my_health_details.dart';
 import '../main/healthrecord/presentation/view/prescription_details.dart';
@@ -85,7 +86,7 @@ class AppRoutes{
     list.add( GetPage(name: SearchHomePage.PATH, page: () =>  SearchHomePage()));
     list.add( GetPage(name: SearchList.PATH, binding: SearchListBinding(), page: () =>  SearchList()));
 
-    list.add( GetPage(name: HealthRecordHomePage.PATH, page: () => HealthRecordHomePage()));
+    list.add( GetPage(name: HealthRecordHomePage.PATH, binding: HealthRecordHomeBinding(), page: () => HealthRecordHomePage()));
     list.add( GetPage(name: PrescriptionList.PATH, binding: PrescriptionListBinding(), page: () => PrescriptionList()));
     list.add( GetPage(name: PrescriptionDetails.PATH, binding: PrescriptionDetailsBinding(), page: () => PrescriptionDetails()));
 

@@ -80,32 +80,18 @@ class HealthRecordHomePage extends GetView<HealthRecordController> {
                       ),
                     ],
                   ),
-                  ListView(
-                    physics: const NeverScrollableScrollPhysics(),
-                    shrinkWrap: true,
-                    children: [
-                      ItemCmedVideoAds(
-                        CmedAddDTO(
-                            id: 0,
-                            title: 'How to store your health data?',
-                            image: 'assets/images/healthrecord/img_cmed_add_1.png',
-                            url: 'https://www.youtube.com/watch?v=NOjcNOJhsio'),
-                        onClickAction: () => {
-                          debugPrint("ItemCmedVideoAds click"),
-                        },
-                      ),
-                      ItemCmedVideoAds(
-                        CmedAddDTO(
-                            id: 1,
-                            title: 'How to store your health data?',
-                            image: 'assets/images/healthrecord/img_cmed_add_2.png',
-                            url: 'https://www.youtube.com/watch?v=NOjcNOJhsio'),
-                        onClickAction: () => {
-                          debugPrint("ItemCmedVideoAds click"),
-                        },
-                      ),
-                    ],
-                  )
+                  Obx(
+                        () => ListView.builder(
+                          physics: const NeverScrollableScrollPhysics(),
+                          shrinkWrap: true,
+                          itemCount: controller.cmedAddList.length,
+                          itemBuilder: (BuildContext context, int index) {
+                            return ItemCmedVideoAds(
+                              controller.cmedAddList[index],
+                            );
+                          },
+                        ),
+                  ),
                 ],
               ),
             ),

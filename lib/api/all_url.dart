@@ -15,6 +15,9 @@ class AllUrl {
   static String getDoctorInfoUpUrl(){
     return "doctor_info";
   }
+  static String getCmedAddListUrl() {
+    return "cmed_add_list";
+  }
 
   static String getLabReportListUrl() {
     return "lab_report";
