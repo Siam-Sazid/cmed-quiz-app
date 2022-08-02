@@ -1,15 +1,14 @@
-import 'package:cmed_user_app_flutter/main/auth/login/domain/dto/user_dto.dart';
+import 'package:cmed_user_app_flutter/base/base_stateless_widget.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
 import '../utils/color_util.dart';
 
-class CMEDHeaderWithBack extends StatelessWidget {
+class CMEDHeaderWithBack extends BaseStatelessWidget {
   final String? title;
-  final LoggedUserDTO? loggedUserDTO;
   Function? onClickAction;
 
-  CMEDHeaderWithBack(this.title, this.loggedUserDTO, {this.onClickAction});
+  CMEDHeaderWithBack(this.title, {this.onClickAction});
 
   @override
   Widget build(BuildContext context) {
@@ -43,21 +42,14 @@ class CMEDHeaderWithBack extends StatelessWidget {
               ),
             ],
           ),
-          // InkWell(
-          //   splashColor: CMEDColor.accentBackgroundColor,
-          //   onTap: () {
-          //     if (onClickAction != null) {
-          //       onClickAction!();
-          //     }
-          //   },
-          //   child:
+
             Row(
               children: <Widget>[
                 const SizedBox(
                   width: 48.0,
                 ),
                 Text(
-                  loggedUserDTO?.getFullName() ?? 'Eram Noor',
+                  getSelectedDTO()?.getFullName() ?? '',
                   style: const TextStyle(
                     fontSize: 14.0,
                     color: CMEDColor.blackColor,
@@ -68,7 +60,7 @@ class CMEDHeaderWithBack extends StatelessWidget {
                   width: 4,
                 ),
                 Text(
-                  loggedUserDTO?.phone ?? '01911-445566',
+                  getSelectedDTO()?.phone ?? '',
                   style: const TextStyle(
                     fontSize: 14.0,
                     color: CMEDColor.blackColor,

@@ -1,12 +1,8 @@
 import 'package:cmed_user_app_flutter/main/familymember/addfamilymember/presentation/controller/add_family_member_controller.dart';
 import 'package:cmed_user_app_flutter/widget/cmed_text_field.dart';
-import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-import 'package:get/get_state_manager/src/simple/get_view.dart';
-
 import '../../../../../utils/color_util.dart';
-import '../../../../../widget/bottomsheet/bottom_sheet_navigator.dart';
 import '../../../../../widget/cmed_dropdown_view.dart';
 import '../../../../../widget/cmed_header_with_back.dart';
 import '../../../../../widget/cmed_radio_button.dart';
@@ -26,7 +22,6 @@ class AddFamilyMemberPage extends GetView<AddFamilyMemberController> {
           children: [
             CMEDHeaderWithBack(
               'label_add_new_member'.tr,
-              LoggedUserDTO(),
               onClickAction: () => {
                 debugPrint("Family member  from  Blood Pressure"),
               },

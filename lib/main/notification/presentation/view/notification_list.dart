@@ -1,8 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-
 import '../../../../widget/cmed_header_with_back.dart';
-import '../../../auth/login/domain/dto/user_dto.dart';
 import '../controller/notification_list_controller.dart';
 import 'item_notification.dart';
 import 'notification_details.dart';
@@ -18,7 +16,6 @@ class NotificationList extends GetView<NotificationListController> {
           children: [
             CMEDHeaderWithBack(
               'label_notifications'.tr,
-              LoggedUserDTO(),
               onClickAction: () => {
                 debugPrint("Family member  from  Notification"),
               },

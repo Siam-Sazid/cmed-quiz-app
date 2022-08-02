@@ -6,7 +6,6 @@ import 'package:flutter_svg/svg.dart';
 import 'package:get/get.dart';
 
 import '../../../../widget/cmed_header_with_back.dart';
-import '../../../auth/login/domain/dto/user_dto.dart';
 import '../controller/my_health_controller.dart';
 import 'item_health_status_left.dart';
 import 'item_health_status_right.dart';
@@ -25,7 +24,6 @@ class MyHealth extends GetView<MyHealthController> {
             children: [
               CMEDHeaderWithBack(
                 'label_my_health'.tr,
-                LoggedUserDTO(),
                 onClickAction: () => {
                   debugPrint("My Health"),
                 },

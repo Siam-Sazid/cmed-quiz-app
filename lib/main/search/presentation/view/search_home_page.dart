@@ -1,20 +1,11 @@
 import 'package:cmed_user_app_flutter/main/search/presentation/controller/search_home_controller.dart';
 import 'package:cmed_user_app_flutter/main/search/presentation/view/item_search_card.dart';
 import 'package:cmed_user_app_flutter/main/search/presentation/view/susastho_seba_kendro_list_page.dart';
-import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-import 'package:get/get_core/src/get_main.dart';
-import 'package:get/get_state_manager/src/simple/get_view.dart';
 
 import '../../../../widget/cmed_header_with_back.dart';
-import '../../../auth/login/domain/dto/user_dto.dart';
-import '../../../healthscreening/presentation/view/blood_glucose_select_time_period_page.dart';
-import '../../../healthscreening/presentation/view/bmi_input_page.dart';
-import '../../../healthscreening/presentation/view/bp_input_page.dart';
-import '../../../healthscreening/presentation/view/item_measurement_card.dart';
-import '../../../healthscreening/presentation/view/oxygen_saturation_input_page.dart';
-import '../../../healthscreening/presentation/view/temp_input_page.dart';
+
 
 class SearchHomePage
     extends GetView<SearchHomeController> {
@@ -28,7 +19,6 @@ class SearchHomePage
           children: [
             CMEDHeaderWithBack(
               "Search",
-              LoggedUserDTO(),
               onClickAction: () => {
                 debugPrint("Family member  from  Health Screening"),
               },

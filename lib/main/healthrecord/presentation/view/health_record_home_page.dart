@@ -4,9 +4,7 @@ import 'package:cmed_user_app_flutter/main/healthrecord/presentation/view/prescr
 import 'package:cmed_user_app_flutter/widget/cmed_header_with_back.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-
 import '../../../../widget/ads/cmed_video_ads.dart';
-import '../../../../widget/ads/dto/cmed_add_dto.dart';
 import '../controller/health_record_home_controller.dart';
 import 'item_health_record_home.dart';
 import 'my_health.dart';
@@ -23,7 +21,6 @@ class HealthRecordHomePage extends GetView<HealthRecordController> {
           children: [
             CMEDHeaderWithBack(
               "Health Records",
-              LoggedUserDTO(),
               onClickAction: () => {
                 debugPrint("Family member  from  Health Records"),
               },

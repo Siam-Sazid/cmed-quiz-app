@@ -1,15 +1,9 @@
 import 'package:cmed_user_app_flutter/main/healthscreening/presentation/view/item_screening_record_home.dart';
 import 'package:cmed_user_app_flutter/main/healthscreening/presentation/controller/screening_report_home_controller.dart';
-import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-import 'package:get/get_core/src/get_main.dart';
-import 'package:get/get_state_manager/src/simple/get_view.dart';
-
-import '../../../../utils/color_util.dart';
 import '../../../../widget/cmed_header_with_back.dart';
 import '../../../auth/login/domain/dto/user_dto.dart';
-import '../../../healthrecord/presentation/view/item_health_record_home.dart';
 import 'measurement_selected_options_page.dart';
 
 class ScreeningReportHomePage extends GetView<ScreeningReportHomeController> {
@@ -23,7 +17,6 @@ class ScreeningReportHomePage extends GetView<ScreeningReportHomeController> {
           children: [
             CMEDHeaderWithBack(
               "Health Screening",
-              LoggedUserDTO(),
               onClickAction: () => {
                 debugPrint("Family member  from  Health Screening"),
               },

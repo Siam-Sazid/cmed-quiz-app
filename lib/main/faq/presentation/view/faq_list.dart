@@ -1,8 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-
 import '../../../../widget/cmed_header_with_back.dart';
-import '../../../auth/login/domain/dto/user_dto.dart';
 import '../controller/faq_list_controller.dart';
 import 'item_faq.dart';
 
@@ -17,7 +15,6 @@ class FaqList extends GetView<FaqListController> {
           children: [
             CMEDHeaderWithBack(
               'label_faq'.tr,
-              LoggedUserDTO(),
               onClickAction: () => {
                 debugPrint("Family member  from  Faq"),
               },
