@@ -109,68 +109,69 @@ class HomePage extends GetView<HomeController> {
                     const SizedBox(
                       height: 8.0,
                     ),
-                    SizedBox(
-                      height: 280.0,
-                      child: Padding(
-                        padding: const EdgeInsets.all(4.0),
-                        child: GridView(
-                          physics: const NeverScrollableScrollPhysics(),
-                          shrinkWrap: false,
-                          gridDelegate:
-                              const SliverGridDelegateWithFixedCrossAxisCount(
-                            crossAxisCount: 3,
-                          ),
-                          children: [
-                            ItemServiceCard(
-                              'Call a Doctor',
-                              "assets/images/home/home_call_a_doctor.svg",
-                              subTitle: '(24/7)',
-                              onClickAction: () => {
-                                CMEDDialogs.showDoubleButtonDialog(
-                                    'label_dialog_call_doctor'.tr,
-                              centerImageUrl:'assets/images/img_customer_service.svg',
-                                    onPositiveButtonClick: () => {
-                                          CMEDBottomSheetNavigator
-                                              .openCompanySelectionBottomSheet(
-                                                  () => {}, [
-                                            DropdownItem('CMED Health Limited'),
-                                            DropdownItem('CMED Events'),
-                                          ]),
-                                        })
-                              },
+                    Column(
+                      children: [
+                        Padding(
+                          padding: const EdgeInsets.all(4.0),
+                          child: GridView(
+                            physics: const NeverScrollableScrollPhysics(),
+                            shrinkWrap: true,
+                            gridDelegate:
+                                const SliverGridDelegateWithFixedCrossAxisCount(
+                              crossAxisCount: 3,
                             ),
-                            ItemServiceCard(
-                              'Health',
-                              "assets/images/home/home_health_records.svg",
-                              subTitle: 'Records',
-                              onClickAction: () => {
-                                Get.toNamed(HealthRecordHomePage.PATH),
-                                // debugPrint("ItemHealthRecordHome click"),
-                              },
-                            ),
-                            ItemServiceCard(
-                              'Health',
-                              "assets/images/home/home_health_screening.svg",
-                              subTitle: 'Screening',
-                              onClickAction: () => {
-                                Get.toNamed(ScreeningReportHomePage.PATH),
-                              },
-                            ),
-                            ItemServiceCard(
-                              'Payment',
-                              "assets/images/home/home_payment.svg",
-                              onClickAction: () => {
-                                Get.toNamed(PaymentPage.PATH),
-                              },
-                            ),
-                            ItemServiceCard(
-                                'Search', "assets/images/home/home_search.svg",
+                            children: [
+                              ItemServiceCard(
+                                'Call a Doctor',
+                                "assets/images/home/home_call_a_doctor.svg",
+                                subTitle: '(24/7)',
                                 onClickAction: () => {
-                                      Get.toNamed(SearchHomePage.PATH),
-                                    }),
-                          ],
+                                  CMEDDialogs.showDoubleButtonDialog(
+                                      'label_dialog_call_doctor'.tr,
+                                centerImageUrl:'assets/images/img_customer_service.svg',
+                                      onPositiveButtonClick: () => {
+                                            CMEDBottomSheetNavigator
+                                                .openCompanySelectionBottomSheet(
+                                                    () => {}, [
+                                              DropdownItem('CMED Health Limited'),
+                                              DropdownItem('CMED Events'),
+                                            ]),
+                                          })
+                                },
+                              ),
+                              ItemServiceCard(
+                                'Health',
+                                "assets/images/home/home_health_records.svg",
+                                subTitle: 'Records',
+                                onClickAction: () => {
+                                  Get.toNamed(HealthRecordHomePage.PATH),
+                                  // debugPrint("ItemHealthRecordHome click"),
+                                },
+                              ),
+                              ItemServiceCard(
+                                'Health',
+                                "assets/images/home/home_health_screening.svg",
+                                subTitle: 'Screening',
+                                onClickAction: () => {
+                                  Get.toNamed(ScreeningReportHomePage.PATH),
+                                },
+                              ),
+                              ItemServiceCard(
+                                'Payment',
+                                "assets/images/home/home_payment.svg",
+                                onClickAction: () => {
+                                  Get.toNamed(PaymentPage.PATH),
+                                },
+                              ),
+                              ItemServiceCard(
+                                  'Search', "assets/images/home/home_search.svg",
+                                  onClickAction: () => {
+                                        Get.toNamed(SearchHomePage.PATH),
+                                      }),
+                            ],
+                          ),
                         ),
-                      ),
+                      ],
                     ),
                     const SizedBox(
                       height: 16.0,
