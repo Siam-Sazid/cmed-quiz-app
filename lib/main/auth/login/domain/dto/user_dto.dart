@@ -1,4 +1,4 @@
-class UserDTO {
+class LoggedUserDTO {
   List<String>? aud;
   String? phone;
   String? userName;
@@ -12,7 +12,7 @@ class UserDTO {
   String? clientId;
   String? username;
 
-  UserDTO(
+  LoggedUserDTO(
       {this.aud,
       this.phone,
       this.userName,
@@ -26,7 +26,7 @@ class UserDTO {
       this.clientId,
       this.username});
 
-  UserDTO.fromJson(Map<String, dynamic> json) {
+  LoggedUserDTO.fromJson(Map<String, dynamic> json) {
     aud = json['aud'].cast<String>();
     phone = json['phone'];
     userName = json['user_name'];

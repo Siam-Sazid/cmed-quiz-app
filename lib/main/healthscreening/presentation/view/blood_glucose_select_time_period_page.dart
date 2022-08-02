@@ -1,4 +1,3 @@
-import 'package:cmed_user_app_flutter/main/healthscreening/presentation/view/blood_glucose_input_page.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/src/widgets/framework.dart';
 import 'package:get/get.dart';
@@ -8,9 +7,7 @@ import '../../../../utils/color_util.dart';
 import '../../../../utils/text_utils.dart';
 import '../../../../widget/cmed_dropdown_view.dart';
 import '../../../../widget/cmed_header_with_back.dart';
-import '../../../../widget/cmed_text_field.dart';
 import '../../../../widget/cmed_white_elevated_button.dart';
-import '../../../auth/login/domain/dto/user_dto.dart';
 import '../controller/bp_input_controller.dart';
 
 class BloodGlucoseSelectTimePeriodPage extends GetView<BpInputController> {
@@ -24,7 +21,6 @@ class BloodGlucoseSelectTimePeriodPage extends GetView<BpInputController> {
           children: [
             CMEDHeaderWithBack(
               "Blood Glucose",
-              UserDTO(),
               onClickAction: () => {
                 debugPrint("Family member  from  Blood Pressure"),
               },

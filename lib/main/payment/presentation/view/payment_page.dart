@@ -5,7 +5,6 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:get/get_state_manager/src/simple/get_view.dart';
 import '../../../../widget/cmed_header_with_back.dart';
-import '../../../auth/login/domain/dto/user_dto.dart';
 
 class PaymentPage extends GetView<PaymentController> {
   static String PATH = '/payment_page';
@@ -18,10 +17,6 @@ class PaymentPage extends GetView<PaymentController> {
           children: [
             CMEDHeaderWithBack(
               "Payment",
-              UserDTO(),
-              // onClickAction: () => {
-              //   debugPrint("Screening Report"),
-              // },
             ),
             const SizedBox(
               height: 8,

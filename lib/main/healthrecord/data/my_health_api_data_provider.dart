@@ -8,7 +8,7 @@ class MyHealthDataProvider extends IRemoteDataProvider {
   @override
   void onInit() {
     super.onInit();
-    initDecoder((data) =>  List<UserDTO>.from(data.map((x) => UserDTO.fromJson(x))));
+    initDecoder((data) =>  List<LoggedUserDTO>.from(data.map((x) => LoggedUserDTO.fromJson(x))));
   }
 
   @override

@@ -8,9 +8,7 @@ import '../../../../../widget/cmed_dropdown_view.dart';
 import '../../../../../widget/cmed_header_with_back.dart';
 import '../../../../../widget/cmed_text_field.dart';
 import '../../../../../widget/cmed_white_elevated_button.dart';
-import '../../../../../widget/dialog/cmed_dialog.dart';
 import '../../../../auth/login/domain/dto/user_dto.dart';
-import '../../../addfamilymember/presentation/view/add_family_member_approval_code_page.dart';
 import '../controller/edit_family_member_controller.dart';
 
 class EditFamilyMemberPage extends GetView<EditFamilyMemberController> {
@@ -24,7 +22,6 @@ class EditFamilyMemberPage extends GetView<EditFamilyMemberController> {
           children: [
             CMEDHeaderWithBack(
               "Edit Family Member",
-              UserDTO(),
               onClickAction: () => {
                 debugPrint("Family member  from  Blood Pressure"),
               },

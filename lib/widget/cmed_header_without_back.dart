@@ -1,18 +1,17 @@
-import 'package:cmed_user_app_flutter/main/auth/login/domain/dto/user_dto.dart';
+import 'package:cmed_user_app_flutter/base/base_stateless_widget.dart';
 import 'package:cmed_user_app_flutter/main/familymember/domain/dto/family_member_dto.dart';
 import 'package:flutter/material.dart';
 import '../utils/color_util.dart';
 import '../utils/text_utils.dart';
 import 'bottomsheet/bottom_sheet_navigator.dart';
 
-class CMEDHeaderWithoutBack extends StatelessWidget {
-  final UserDTO? loggedUserDTO;
+class CMEDHeaderWithoutBack extends BaseStatelessWidget {
   Function? onClickAction;
   Function? onNavigationClick;
   int? notificationCount;
   String? notificationCountText;
 
-  CMEDHeaderWithoutBack(this.loggedUserDTO,
+  CMEDHeaderWithoutBack(
       {this.onClickAction, this.onNavigationClick, this.notificationCount}) {
     if (notificationCount == null || notificationCount! <= 0) {
       notificationCountText = '';
@@ -54,7 +53,7 @@ class CMEDHeaderWithoutBack extends StatelessWidget {
                 Padding(
                   padding:
                       const EdgeInsets.symmetric(vertical: 2, horizontal: 8),
-                  child: Text(loggedUserDTO?.getFullName() ?? '',
+                  child: Text(getSelectedDTO()?.getFullName() ?? '',
                       style: CMEDTextUtils.itemTitleTextStyle),
                 ),
                 Padding(
@@ -69,7 +68,7 @@ class CMEDHeaderWithoutBack extends StatelessWidget {
                           if (onClickAction != null) {onClickAction!()},
                         },
                         child: Text(
-                          loggedUserDTO?.phone ?? '',
+                          getSelectedDTO()?.phone ?? '',
                           style: CMEDTextUtils.itemSubtitleTextStyle,
                         ),
                       ),

@@ -1,8 +1,6 @@
 import 'package:cmed_user_app_flutter/widget/cmed_white_elevated_icon_button.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-import 'package:get/get_state_manager/src/simple/get_view.dart';
-
 import '../../../../widget/cmed_header_with_back.dart';
 import '../../../auth/login/domain/dto/user_dto.dart';
 import '../controller/prescription_details_controller.dart';
@@ -18,7 +16,6 @@ class PrescriptionDetails extends GetView<PrescriptionDetailsController> {
           children: [
             CMEDHeaderWithBack(
               "Prescription",
-              UserDTO(),
               onClickAction: () => {
                 debugPrint("Family member  from  Prescription"),
               },

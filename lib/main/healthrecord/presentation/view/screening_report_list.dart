@@ -5,7 +5,6 @@ import '../../../../widget/cmed_filtering_and_sort_options.dart';
 import '../../../../widget/cmed_from_to_date_picker.dart';
 import '../../../../widget/cmed_header_with_back.dart';
 import '../../../../widget/cmed_white_elevated_icon_button.dart';
-import '../../../auth/login/domain/dto/user_dto.dart';
 import '../controller/screening_reoprt_list_controller.dart';
 import 'item_screening_report.dart';
 import 'screening_report_details.dart';
@@ -21,7 +20,6 @@ class ScreeningReportList extends GetView<ScreeningReportListController> {
           children: [
             CMEDHeaderWithBack(
               'label_screening_report'.tr,
-              UserDTO(),
               onClickAction: () => {
                 debugPrint("Screening Report"),
               },

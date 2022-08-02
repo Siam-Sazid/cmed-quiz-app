@@ -8,7 +8,7 @@ class SignUpRepository implements IBaseRepository{
   SignUpRepository( this.provider);
 
   @override
-  Future<List<UserDTO>?> receiveData(String param)  async {
+  Future<List<LoggedUserDTO>?> receiveData(String param)  async {
     final response = await provider.receiveData(param);
     if(response==null)return null;
     print("response:$response");
@@ -20,7 +20,7 @@ class SignUpRepository implements IBaseRepository{
   }
 
   @override
-  Future<UserDTO> sendData(String param,dynamic data) async {
+  Future<LoggedUserDTO> sendData(String param,dynamic data) async {
     final response = await provider.receiveData(param);
     if (response.status.hasError) {
       return Future.error(response.statusText!);
