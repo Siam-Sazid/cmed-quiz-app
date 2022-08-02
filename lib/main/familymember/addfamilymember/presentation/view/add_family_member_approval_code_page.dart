@@ -1,20 +1,13 @@
 import 'package:cmed_user_app_flutter/main/auth/signup/presentation/view/sign_up_page.dart';
-import 'package:cmed_user_app_flutter/main/familymember/addfamilymember/presentation/controller/add_family_member_controller.dart';
 import 'package:cmed_user_app_flutter/widget/cmed_text_field.dart';
-import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-import 'package:get/get_state_manager/src/simple/get_view.dart';
-
 import '../../../../../utils/color_util.dart';
-import '../../../../../widget/bottomsheet/bottom_sheet_navigator.dart';
 import '../../../../../widget/cmed_dropdown_view.dart';
 import '../../../../../widget/cmed_header_with_back.dart';
 import '../../../../../widget/cmed_radio_button.dart';
 import '../../../../../widget/cmed_text_field_for_otp.dart';
 import '../../../../../widget/cmed_white_elevated_button.dart';
-import '../../../../../widget/dialog/cmed_dialog.dart';
-import '../../../../auth/login/domain/dto/user_dto.dart';
 import '../controller/add_family_member_approval_code_controller.dart';
 
 class AddFamilyMemberApprovalCodePage extends GetView<AddFamilyMemberApprovalCodeController> {
@@ -28,7 +21,6 @@ class AddFamilyMemberApprovalCodePage extends GetView<AddFamilyMemberApprovalCod
           children: [
             CMEDHeaderWithBack(
               "Add Family Member",
-              UserDTO(),
               onClickAction: () => {
                 debugPrint("Family member  from  Blood Pressure"),
               },

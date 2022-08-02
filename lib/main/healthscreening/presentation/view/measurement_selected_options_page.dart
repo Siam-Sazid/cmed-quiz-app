@@ -2,15 +2,10 @@ import 'package:cmed_user_app_flutter/main/healthscreening/presentation/controll
 import 'package:cmed_user_app_flutter/main/healthscreening/presentation/view/item_measurement_card.dart';
 import 'package:cmed_user_app_flutter/main/healthscreening/presentation/view/oxygen_saturation_input_page.dart';
 import 'package:cmed_user_app_flutter/main/healthscreening/presentation/view/temp_input_page.dart';
-import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-import 'package:get/get_core/src/get_main.dart';
-import 'package:get/get_state_manager/src/simple/get_view.dart';
 
-import '../../../../utils/color_util.dart';
 import '../../../../widget/cmed_header_with_back.dart';
-import '../../../auth/login/domain/dto/user_dto.dart';
 import 'blood_glucose_select_time_period_page.dart';
 import 'bmi_input_page.dart';
 import 'bp_input_page.dart';
@@ -27,7 +22,6 @@ class MeasurementSelectedOptionsPage
           children: [
             CMEDHeaderWithBack(
               "Health Screening",
-              UserDTO(),
               onClickAction: () => {
                 debugPrint("Family member  from  Health Screening"),
               },

@@ -1,4 +1,3 @@
-import 'package:cmed_user_app_flutter/core/app_provider.dart';
 import 'package:cmed_user_app_flutter/main/auth/login/bindings/login_binding.dart';
 import 'package:cmed_user_app_flutter/main/auth/login/presentation/view/login_page.dart';
 import 'package:cmed_user_app_flutter/main/contact/presentation/view/contact_cmed_details.dart';
@@ -8,6 +7,7 @@ import 'package:cmed_user_app_flutter/utils/color_util.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:get_storage/get_storage.dart';
+import '../../base/base_stateless_widget.dart';
 import '../../main/notification/presentation/view/notification_list.dart';
 import '../../main/profile/presentation/view/profile_tab_holder.dart';
 import '../../prefkey/pref_key.dart';
@@ -15,7 +15,7 @@ import '../../utils/url_utils.dart';
 import '../dialog/cmed_dialog.dart';
 import 'drawer_menu_item.dart';
 
-class CMEDRightDrawer extends StatelessWidget {
+class CMEDRightDrawer extends BaseStatelessWidget {
   CMEDRightDrawer({Key? key}) : super(key: key);
 
   @override
@@ -69,16 +69,16 @@ class CMEDRightDrawer extends StatelessWidget {
                               child: Column(
                                 crossAxisAlignment: CrossAxisAlignment.start,
                                 children: [
-                                  const Text(
-                                    'Zakia Nasrin Shikha',
-                                    style: TextStyle(
+                                   Text(
+                                   getSelectedDTO()?.getFullName() ?? '',
+                                    style: const TextStyle(
                                         fontSize: 14,
                                         color: CMEDColor.primaryColor,
                                         fontWeight: FontWeight.bold),
                                   ),
                                   Text(
                                     'label_view_and_edit_profile'.tr,
-                                    style: TextStyle(
+                                    style: const TextStyle(
                                         fontSize: 10,
                                         color: CMEDColor.primaryColor,
                                         fontWeight: FontWeight.normal),
@@ -175,7 +175,6 @@ class CMEDRightDrawer extends StatelessWidget {
                       'Are you sure you want to logout?',
                       onPositiveButtonClick: () => {
                             logout(GetStorage()),
-                            Get.off(LoginPage(),binding: LoginBinding())
                           })
                 },
               ),
@@ -190,5 +189,10 @@ class CMEDRightDrawer extends StatelessWidget {
     getStorage?.write(PrefKey.keyIsLoggedIn, false);
     getStorage?.write(PrefKey.keyAccessToken, '');
     getStorage?.write(PrefKey.keyAccessRefreshToken, '');
+    // getStorage.write(PrefKey.keyLoggedUserDTO, null);
+    // getStorage.write(PrefKey.keySelectedUserDTO, null);
+    Future.delayed(Duration.zero, () async {
+      Get.off(LoginPage(),binding: LoginBinding());
+    });
   }
 }

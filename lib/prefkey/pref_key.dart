@@ -5,4 +5,5 @@ class PrefKey{
   static const String keyAccessRefreshToken = "refresh_token";
   static const String keyIsDarkTheme = "is_dark_theme";
   static const String keyLoggedUserDTO = "logged_user_dto";
+  static const String keySelectedUserDTO = "selected_user_dto";
 }

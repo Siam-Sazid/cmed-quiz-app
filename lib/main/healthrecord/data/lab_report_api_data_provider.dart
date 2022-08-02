@@ -13,7 +13,7 @@ class LabReportDataProvider extends GetConnect
   void onInit() {
     super.onInit();
     httpClient.defaultDecoder =
-        (list) => List<UserDTO>.from(list.map((x) => UserDTO.fromJson(x)));
+        (list) => List<LoggedUserDTO>.from(list.map((x) => LoggedUserDTO.fromJson(x)));
     httpClient.timeout = const Duration(seconds: 20);
     httpClient.baseUrl = Environment.environment?.baseUrl;
   }

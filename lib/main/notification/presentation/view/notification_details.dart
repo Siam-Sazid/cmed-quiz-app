@@ -2,9 +2,7 @@ import 'package:cmed_user_app_flutter/utils/text_utils.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:get/get_state_manager/src/simple/get_view.dart';
-
 import '../../../../widget/cmed_header_with_back.dart';
-import '../../../auth/login/domain/dto/user_dto.dart';
 import '../controller/notification_details_controller.dart';
 
 class NotificationDetails extends GetView<NotificationDetailsController> {
@@ -18,7 +16,6 @@ class NotificationDetails extends GetView<NotificationDetailsController> {
           children: [
             CMEDHeaderWithBack(
               "Notification",
-              UserDTO(),
               onClickAction: () => {
                 debugPrint("Family member  from  Notification"),
               },

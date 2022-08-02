@@ -10,7 +10,7 @@ class SignUpController extends IBaseController {
 
   SignUpController({required this.repository});
 
-  signUp(UserDTO userDTO) {
+  signUp(LoggedUserDTO userDTO) {
     if(isLoading.isTrue) return;
     isLoading.value = true;
     repository.receiveData(AllUrl.getSignUpUrl()).then((value) {

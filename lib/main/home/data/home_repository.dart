@@ -7,7 +7,7 @@ class HomeRepository extends IBaseRepository {
   HomeRepository(this.provider);
 
   @override
-  Future<UserDTO?> receiveData(String param) async {
+  Future<LoggedUserDTO?> receiveData(String param) async {
     var data = provider.receiveData(param);
     return data.then((user) => user);
   }

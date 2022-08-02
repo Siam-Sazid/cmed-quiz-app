@@ -19,7 +19,7 @@ class SearchRepository implements ISearchBaseRepository {
   }
 
   @override
-  Future<UserDTO> sendData(String param, dynamic data) async {
+  Future<LoggedUserDTO> sendData(String param, dynamic data) async {
     final response = await provider.receiveData(param);
     if (response.status.hasError) {
       return Future.error(response.statusText!);

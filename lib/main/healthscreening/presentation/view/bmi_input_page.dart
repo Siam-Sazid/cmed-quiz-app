@@ -1,15 +1,11 @@
-import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:get/get.dart';
-import 'package:get/get_state_manager/src/simple/get_view.dart';
-
 import '../../../../utils/color_util.dart';
 import '../../../../utils/text_utils.dart';
 import '../../../../widget/cmed_header_with_back.dart';
 import '../../../../widget/cmed_text_field.dart';
 import '../../../../widget/cmed_white_elevated_button.dart';
-import '../../../../widget/cmed_white_elevated_icon_button.dart';
 import '../../../auth/login/domain/dto/user_dto.dart';
 import '../../result/presentation/view/measurement_result_page.dart';
 import '../controller/bmi_input_controller.dart';
@@ -25,7 +21,6 @@ class BmiInputPage extends GetView<BmiInputController> {
           children: [
             CMEDHeaderWithBack(
               "Bmi",
-              UserDTO(),
               onClickAction: () => {
                 debugPrint("Family member  from  Blood Pressure"),
               },

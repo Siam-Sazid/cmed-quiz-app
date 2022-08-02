@@ -1,15 +1,11 @@
 import 'package:cmed_user_app_flutter/main/healthscreening/presentation/controller/bp_input_controller.dart';
-import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-import 'package:get/get_state_manager/src/simple/get_view.dart';
-
 import '../../../../utils/color_util.dart';
 import '../../../../utils/text_utils.dart';
 import '../../../../widget/cmed_header_with_back.dart';
 import '../../../../widget/cmed_text_field.dart';
 import '../../../../widget/cmed_white_elevated_button.dart';
-import '../../../auth/login/domain/dto/user_dto.dart';
 
 class BpInputPage extends GetView<BpInputController> {
   static String PATH = '/bp_input_page';
@@ -22,7 +18,6 @@ class BpInputPage extends GetView<BpInputController> {
           children: [
             CMEDHeaderWithBack(
               "Blood Pressure",
-              UserDTO(),
               onClickAction: () => {
                 debugPrint("Family member  from  Blood Pressure"),
               },

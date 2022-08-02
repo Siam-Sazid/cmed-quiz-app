@@ -1,15 +1,12 @@
 import 'package:cmed_user_app_flutter/main/healthrecord/presentation/controller/lab_report_list_controller.dart';
 import 'package:cmed_user_app_flutter/main/healthrecord/presentation/view/lab_report_details.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter/src/widgets/framework.dart';
 import 'package:get/get.dart';
-import 'package:get/get_state_manager/src/simple/get_view.dart';
 
 import '../../../../widget/cmed_filtering_and_sort_options.dart';
 import '../../../../widget/cmed_from_to_date_picker.dart';
 import '../../../../widget/cmed_header_with_back.dart';
 import '../../../../widget/cmed_white_elevated_icon_button.dart';
-import '../../../auth/login/domain/dto/user_dto.dart';
 import 'item_lab_report.dart';
 
 class LabReportList extends GetView<LabReportListController> {
@@ -23,7 +20,6 @@ class LabReportList extends GetView<LabReportListController> {
           children: [
             CMEDHeaderWithBack(
               'label_lab_report'.tr,
-              UserDTO(),
               onClickAction: () => {
                 debugPrint("Family member  from  Lab Report"),
               },

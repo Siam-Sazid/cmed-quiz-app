@@ -5,7 +5,6 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
 import '../../../../widget/cmed_header_with_back.dart';
-import '../../../auth/login/domain/dto/user_dto.dart';
 import '../controller/settings_controller.dart';
 
 class DeleteAccount extends GetView<SettingsController> {
@@ -20,7 +19,6 @@ class DeleteAccount extends GetView<SettingsController> {
           children: [
             CMEDHeaderWithBack(
               'label_delete_account'.tr,
-              UserDTO(),
               onClickAction: () => {
                 debugPrint("Delete account from  settings"),
               },
