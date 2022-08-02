@@ -1,13 +1,14 @@
 import 'package:cmed_user_app_flutter/utils/color_util.dart';
 import 'package:flutter/material.dart';
+import 'package:get/get.dart';
 
 class CMEDTextField extends StatefulWidget {
   String hintText;
   Icon? prefixIcon;
   Icon? suffixIcon;
+  TextEditingController? controller = TextEditingController();
 
-
-  CMEDTextField(this.hintText, {Key? key, this.prefixIcon, this.suffixIcon}) :super(key: key);
+  CMEDTextField(this.hintText, {Key? key, this.prefixIcon, this.suffixIcon,this.controller}) :super(key: key);
 
   @override
   State<CMEDTextField> createState() => _CMEDTextFieldState();
@@ -18,6 +19,7 @@ class _CMEDTextFieldState extends State<CMEDTextField> {
   Widget build(BuildContext context) {
     return _entryField(context);
   }
+
 
   Widget _entryField(BuildContext context) {
     return Container(
@@ -32,6 +34,7 @@ class _CMEDTextFieldState extends State<CMEDTextField> {
               textAlignVertical: TextAlignVertical.center,
               style: const TextStyle(color: CMEDColor.textFieldTextColor,fontSize: 14),
               obscureText:false,
+              controller: widget.controller,
               decoration: InputDecoration(
                   hintText:widget.hintText,
                   border: InputBorder.none,
@@ -39,9 +42,12 @@ class _CMEDTextFieldState extends State<CMEDTextField> {
                   prefixIcon: widget.prefixIcon,
                   suffixIcon: widget.suffixIcon,
                   fillColor: CMEDColor.accentBackgroundColor,
-                  filled: true))
+                  filled: true,
+                 ),
+         )
         ],
       ),
     );
   }
+
 }
