@@ -1,4 +1,5 @@
 import 'package:cmed_user_app_flutter/main/auth/login/presentation/controller/login_controller.dart';
+import 'package:cmed_user_app_flutter/main/home/bindings/home_binding.dart';
 import 'package:cmed_user_app_flutter/widget/cmed_password_field.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/svg.dart';
@@ -147,25 +148,36 @@ class LoginPage extends GetView<LoginController> {
                 Padding(
                   padding: const EdgeInsets.symmetric(
                       vertical: 8.0, horizontal: 12.0),
-                  child: Row(
+                  child: Stack(
                     children: [
-                      Expanded(
-                        child: CMEDWhiteElevatedButton(
-                          "Login",
-                          () => {
-                            controller.login('01798620003', '01798620003'),
-                            // Get.toNamed(HomePage.PATH)
-                          },
-                        ),
+                      Row(
+                        children: [
+                          Expanded(
+                            child: CMEDWhiteElevatedButton(
+                              "Login",
+                              () => {
+                                controller.login('01798620003', '01798620003'),
+
+                                //
+                              },
+                            ),
+                          ),
+                        ],
                       ),
+                      Obx(() {
+                        if (controller.isSuccess.value) {
+                          Future.delayed(Duration.zero, () async {
+                            Get.off(HomePage(), binding: HomeBinding());
+                          });
+                        }
+                        return Visibility(
+                            visible: controller.isLoading.value,
+                            child: const Center(
+                                child: CircularProgressIndicator()));
+                      }),
                     ],
                   ),
                 ),
-                Obx(() {
-                  return Visibility(
-                      visible: controller.isLoading.value,
-                      child: const CircularProgressIndicator());
-                }),
 
                 const SizedBox(
                   height: 16.0,

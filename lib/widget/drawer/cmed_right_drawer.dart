@@ -175,7 +175,6 @@ class CMEDRightDrawer extends StatelessWidget {
                       'Are you sure you want to logout?',
                       onPositiveButtonClick: () => {
                             logout(GetStorage()),
-                            Get.off(LoginPage(),binding: LoginBinding())
                           })
                 },
               ),
@@ -190,5 +189,8 @@ class CMEDRightDrawer extends StatelessWidget {
     getStorage?.write(PrefKey.keyIsLoggedIn, false);
     getStorage?.write(PrefKey.keyAccessToken, '');
     getStorage?.write(PrefKey.keyAccessRefreshToken, '');
+    Future.delayed(Duration.zero, () async {
+      Get.off(LoginPage(),binding: LoginBinding());
+    });
   }
 }
