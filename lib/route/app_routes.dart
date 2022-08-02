@@ -16,6 +16,7 @@ import 'package:cmed_user_app_flutter/main/notification/presentation/view/notifi
 import 'package:cmed_user_app_flutter/main/search/binding/susastho_seba_kendro_list_binding.dart';
 import 'package:get/get.dart';
 import 'package:get_storage/get_storage.dart';
+import 'package:jwt_decode/jwt_decode.dart';
 
 import '../main/auth/forgot-password/presentation/view/changed_password_page.dart';
 import '../main/auth/forgot-password/presentation/view/forgot_password_page.dart';
@@ -55,61 +56,145 @@ import '../main/search/presentation/view/susastho_seba_kendro_list_page.dart';
 import '../main/settings/bindings/settings_binding.dart';
 import '../main/settings/presentation/view/delete_account.dart';
 import '../main/settings/presentation/view/settings.dart';
-import '../main/sidemenu/menu_dashboard_page.dart';
 import '../prefkey/pref_key.dart';
 
-class AppRoutes{
+class AppRoutes {
   GetStorage pref = GetStorage();
-  List<GetPage>? getPages (){
+
+
+  bool isAuthenticated(){
+    return (pref.read(PrefKey.keyAccessToken) != null &&  (pref.read(PrefKey.keyIsLoggedIn) ?? false) && !Jwt.isExpired(pref.read(PrefKey.keyAccessToken) ?? '')) ;
+
+  }
+
+  List<GetPage>? getPages() {
     List<GetPage>? list = [];
-    list.add( GetPage(name: '/', page: () =>  pref.read(PrefKey.keyIsLoggedIn) ?? false ?const MenuDashboardPage():LoginPage()));
-    list.add( GetPage(name: LoginPage.PATH, page: () =>  LoginPage()));
-    list.add( GetPage(name: SignUpPage.PATH, page: () =>  SignUpPage()));
-    list.add( GetPage(name: ForgotPasswordPage.PATH, page: () =>  ForgotPasswordPage()));
-    list.add( GetPage(name: VerificationCodePage.PATH, page: () =>  VerificationCodePage()));
-    list.add( GetPage(name: ChangedPasswordPage.PATH, page: () =>  ChangedPasswordPage()));
-    list.add( GetPage(name: HomePage.PATH, binding: HomeBinding(),page: () =>  HomePage()));
-    list.add( GetPage(name: PaymentPage.PATH,page: () =>  PaymentPage()));
-    list.add( GetPage(name: AddFamilyMemberPage.PATH,page: () =>  AddFamilyMemberPage()));
-    list.add( GetPage(name: AddFamilyMemberApprovalCodePage.PATH,page: () =>  AddFamilyMemberApprovalCodePage()));
-    list.add( GetPage(name: ManageFamilyMemberPage.PATH,binding: ManageFamilyMemberBinding(),page: () =>  ManageFamilyMemberPage()));
-    list.add( GetPage(name: EditFamilyMemberPage.PATH,page: () =>  EditFamilyMemberPage()));
-    list.add( GetPage(name: ScreeningReportHomePage.PATH, page: () =>  ScreeningReportHomePage()));
-    list.add( GetPage(name: MeasurementSelectedOptionsPage.PATH, page: () =>  MeasurementSelectedOptionsPage()));
-    list.add( GetPage(name: BpInputPage.PATH, page: () =>  BpInputPage()));
-    list.add( GetPage(name: BloodGlucoseSelectTimePeriodPage.PATH, page: () =>  BloodGlucoseSelectTimePeriodPage()));
-    list.add( GetPage(name: BloodGlucoseInputPage.PATH, page: () =>  BloodGlucoseInputPage()));
-    list.add( GetPage(name: OxygenSaturationInputPage.PATH, page: () =>  OxygenSaturationInputPage()));
-    list.add( GetPage(name: TempInputPage.PATH, page: () =>  TempInputPage()));
-    list.add( GetPage(name: BmiInputPage.PATH, page: () =>  BmiInputPage()));
-    list.add( GetPage(name: MeasurementResultPage.PATH, page: () =>  MeasurementResultPage()));
-    list.add( GetPage(name: SearchHomePage.PATH, page: () =>  SearchHomePage()));
-    list.add( GetPage(name: SearchList.PATH, binding: SearchListBinding(), page: () =>  SearchList()));
+    list.add(GetPage(
+        name: '/',
+        page: () => isAuthenticated()
+            ? HomePage()
+            : LoginPage()));
+    list.add(GetPage(name: LoginPage.PATH, page: () => LoginPage()));
+    list.add(GetPage(
+      name: SignUpPage.PATH,
+      page: () => SignUpPage(),
+      transition: Transition.leftToRight,
+      transitionDuration: const Duration(milliseconds: 100),
+    ));
+    list.add(GetPage(
+        name: ForgotPasswordPage.PATH, page: () => ForgotPasswordPage()));
+    list.add(GetPage(
+        name: VerificationCodePage.PATH, page: () => VerificationCodePage()));
+    list.add(GetPage(
+        name: ChangedPasswordPage.PATH, page: () => ChangedPasswordPage()));
+    list.add(GetPage(
+        name: HomePage.PATH, binding: HomeBinding(), page: () => HomePage()));
+    list.add(GetPage(name: PaymentPage.PATH, page: () => PaymentPage()));
+    list.add(GetPage(
+        name: AddFamilyMemberPage.PATH, page: () => AddFamilyMemberPage()));
+    list.add(GetPage(
+        name: AddFamilyMemberApprovalCodePage.PATH,
+        page: () => AddFamilyMemberApprovalCodePage()));
+    list.add(GetPage(
+        name: ManageFamilyMemberPage.PATH,
+        binding: ManageFamilyMemberBinding(),
+        page: () => ManageFamilyMemberPage()));
+    list.add(GetPage(
+        name: EditFamilyMemberPage.PATH, page: () => EditFamilyMemberPage()));
+    list.add(GetPage(
+        name: ScreeningReportHomePage.PATH,
+        page: () => ScreeningReportHomePage()));
+    list.add(GetPage(
+        name: MeasurementSelectedOptionsPage.PATH,
+        page: () => MeasurementSelectedOptionsPage()));
+    list.add(GetPage(name: BpInputPage.PATH, page: () => BpInputPage()));
+    list.add(GetPage(
+        name: BloodGlucoseSelectTimePeriodPage.PATH,
+        page: () => BloodGlucoseSelectTimePeriodPage()));
+    list.add(GetPage(
+        name: BloodGlucoseInputPage.PATH, page: () => BloodGlucoseInputPage()));
+    list.add(GetPage(
+        name: OxygenSaturationInputPage.PATH,
+        page: () => OxygenSaturationInputPage()));
+    list.add(GetPage(name: TempInputPage.PATH, page: () => TempInputPage()));
+    list.add(GetPage(name: BmiInputPage.PATH, page: () => BmiInputPage()));
+    list.add(GetPage(
+        name: MeasurementResultPage.PATH, page: () => MeasurementResultPage()));
+    list.add(GetPage(name: SearchHomePage.PATH, page: () => SearchHomePage()));
+    list.add(GetPage(
+        name: SearchList.PATH,
+        binding: SearchListBinding(),
+        page: () => SearchList()));
 
-    list.add( GetPage(name: HealthRecordHomePage.PATH, binding: HealthRecordHomeBinding(), page: () => HealthRecordHomePage()));
-    list.add( GetPage(name: PrescriptionList.PATH, binding: PrescriptionListBinding(), page: () => PrescriptionList()));
-    list.add( GetPage(name: PrescriptionDetails.PATH, binding: PrescriptionDetailsBinding(), page: () => PrescriptionDetails()));
+    list.add(GetPage(
+        name: HealthRecordHomePage.PATH,
+        binding: HealthRecordHomeBinding(),
+        page: () => HealthRecordHomePage()));
+    list.add(GetPage(
+        name: PrescriptionList.PATH,
+        binding: PrescriptionListBinding(),
+        page: () => PrescriptionList()));
+    list.add(GetPage(
+        name: PrescriptionDetails.PATH,
+        binding: PrescriptionDetailsBinding(),
+        page: () => PrescriptionDetails()));
 
-    list.add( GetPage(name: LabReportList.PATH, binding: LabReportListBinding(), page: () => LabReportList()));
-    list.add( GetPage(name: LabReportDetails.PATH, binding: LabReportDetailsBinding(), page: () => LabReportDetails()));
+    list.add(GetPage(
+        name: LabReportList.PATH,
+        binding: LabReportListBinding(),
+        page: () => LabReportList()));
+    list.add(GetPage(
+        name: LabReportDetails.PATH,
+        binding: LabReportDetailsBinding(),
+        page: () => LabReportDetails()));
 
+    list.add(GetPage(
+        name: ScreeningReportList.PATH,
+        binding: ScreeningReportListBinding(),
+        page: () => ScreeningReportList()));
+    list.add(GetPage(
+        name: ScreeningReportDetails.PATH,
+        binding: ScreeningReportListBinding(),
+        page: () => ScreeningReportDetails()));
 
-    list.add( GetPage(name: ScreeningReportList.PATH, binding: ScreeningReportListBinding(), page: () => ScreeningReportList()));
-    list.add( GetPage(name: ScreeningReportDetails.PATH, binding: ScreeningReportListBinding(), page: () => ScreeningReportDetails()));
+    list.add(GetPage(
+        name: MyHealth.PATH,
+        binding: MyHealthBinding(),
+        page: () => MyHealth()));
+    list.add(GetPage(
+        name: MyHealthDetails.PATH,
+        binding: MyHealthBinding(),
+        page: () => MyHealthDetails()));
 
-    list.add( GetPage(name: MyHealth.PATH, binding: MyHealthBinding(), page: () => MyHealth()));
-    list.add( GetPage(name: MyHealthDetails.PATH, binding: MyHealthBinding(), page: () => MyHealthDetails()));
+    list.add(GetPage(
+        name: NotificationList.PATH,
+        binding: NotificationListBinding(),
+        page: () => NotificationList()));
+    list.add(GetPage(
+        name: NotificationDetails.PATH,
+        binding: NotificationDetailsBinding(),
+        page: () => NotificationDetails()));
 
-    list.add( GetPage(name: NotificationList.PATH, binding: NotificationListBinding(), page: () => NotificationList()));
-    list.add( GetPage(name: NotificationDetails.PATH, binding: NotificationDetailsBinding(), page: () => NotificationDetails()));
+    list.add(GetPage(
+        name: FaqList.PATH, binding: FaqListBinding(), page: () => FaqList()));
 
-    list.add( GetPage(name: FaqList.PATH, binding: FaqListBinding(), page: () => FaqList()));
+    list.add(GetPage(
+        name: ContactCMED.PATH,
+        binding: ContactCMEDBinding(),
+        page: () => ContactCMED()));
 
-    list.add( GetPage(name: ContactCMED.PATH, binding: ContactCMEDBinding(), page: () => ContactCMED()));
-
-    list.add( GetPage(name: Settings.PATH, binding: SettingsBinding(), page: () => Settings()));
-    list.add( GetPage(name: ProfileTabHolderPage.PATH, binding: ProfileTabBinding(), page: () => ProfileTabHolderPage()));
-    list.add( GetPage(name: DeleteAccount.PATH, binding: SettingsBinding(), page: () => DeleteAccount()));
+    list.add(GetPage(
+        name: Settings.PATH,
+        binding: SettingsBinding(),
+        page: () => Settings()));
+    list.add(GetPage(
+        name: ProfileTabHolderPage.PATH,
+        binding: ProfileTabBinding(),
+        page: () => ProfileTabHolderPage()));
+    list.add(GetPage(
+        name: DeleteAccount.PATH,
+        binding: SettingsBinding(),
+        page: () => DeleteAccount()));
 
     return list;
   }

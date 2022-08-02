@@ -2,6 +2,7 @@ import 'package:cmed_user_app_flutter/core/cmed_app.dart';
 import 'package:cmed_user_app_flutter/env/environment.dart';
 import 'package:cmed_user_app_flutter/language/languages.dart';
 import 'package:cmed_user_app_flutter/main/auth/login/bindings/login_binding.dart';
+import 'package:cmed_user_app_flutter/main/home/bindings/home_binding.dart';
 import 'package:cmed_user_app_flutter/prefkey/pref_key.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
@@ -43,6 +44,7 @@ class AppComponentState extends State<AppComponent> {
   }
 
   Widget materialApp() {
+    AppRoutes routes = AppRoutes();
     return GetMaterialApp(
       title: Environment.environment?.appName ?? "",
       debugShowCheckedModeBanner: false,
@@ -50,8 +52,8 @@ class AppComponentState extends State<AppComponent> {
       locale: Locale(languageCode, countryCode),
       fallbackLocale: Locale(languageCode, countryCode),
       initialRoute: '/',
-      initialBinding: LoginBinding(),
-      getPages: AppRoutes().getPages(),
+      initialBinding: routes.isAuthenticated()? HomeBinding():LoginBinding(),
+      getPages: routes.getPages(),
       theme: cmedApp?.getStorage?.read(PrefKey.keyIsDarkTheme) ? ThemeData(fontFamily: "poppins"): ThemeData(fontFamily: "poppins") ,
     );
   }

@@ -1,20 +1,19 @@
 import 'package:cmed_user_app_flutter/data/api_data_provider.dart';
-import 'package:cmed_user_app_flutter/env/environment.dart';
+import 'package:cmed_user_app_flutter/main/auth/login/domain/dto/login_response_dto.dart';
 import 'package:get/get.dart';
 
 import '../domain/dto/user_dto.dart';
 
-class LoginDataProvider extends GetConnect implements IRemoteDataProvider {
+class LoginDataProvider extends IRemoteDataProvider {
   @override
   void onInit() {
     super.onInit();
-    httpClient.defaultDecoder = (list)  => List<UserDTO>.from(list.map((x) => UserDTO.fromJson(x)));
-    httpClient.timeout = const Duration(seconds: 20);
-    httpClient.baseUrl = Environment.environment?.baseUrl;
+    initDecoder((data) =>  LoginResponseDTO.fromJson(data));
+
   }
 
   @override
-  Future<Response<List<UserDTO>?>> receiveData(String path) => get<List<UserDTO>?>(path);
+  Future<Response<LoginResponseDTO>?> receiveData(String path) => get<LoginResponseDTO>(path);
 
   @override
   Future<Response<UserDTO>> sendData(data, String path) => post(path, data);

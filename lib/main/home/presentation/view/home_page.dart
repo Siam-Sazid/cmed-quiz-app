@@ -32,14 +32,14 @@ class HomePage extends GetView<HomeController> {
         child: Column(
           children: [
             CMEDHeaderWithoutBack(
-              UserDTO(fullName: "Eram Noor", contactNumber: "01625264703"),
+              UserDTO(firstName: "Eram Noor", phone: "01625264703"),
               onNavigationClick: () => {
                 if (scaffoldKey.currentState!.isDrawerOpen)
                   scaffoldKey.currentState!.closeEndDrawer()
                 else
                   scaffoldKey.currentState!.openEndDrawer()
               },
-              notificationCount: 9,
+              notificationCount: 1,
             ),
             const SizedBox(
               height: 4.0,

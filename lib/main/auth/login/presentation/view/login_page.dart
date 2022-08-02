@@ -152,12 +152,20 @@ class LoginPage extends GetView<LoginController> {
                       Expanded(
                         child: CMEDWhiteElevatedButton(
                           "Login",
-                          () => {Get.toNamed(HomePage.PATH)},
+                          () => {
+                            controller.login('01798620003', '01798620003'),
+                            // Get.toNamed(HomePage.PATH)
+                          },
                         ),
                       ),
                     ],
                   ),
                 ),
+                Obx(() {
+                  return Visibility(
+                      visible: controller.isLoading.value,
+                      child: const CircularProgressIndicator());
+                }),
 
                 const SizedBox(
                   height: 16.0,

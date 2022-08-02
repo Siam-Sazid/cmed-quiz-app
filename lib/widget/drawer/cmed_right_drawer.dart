@@ -1,11 +1,16 @@
+import 'package:cmed_user_app_flutter/core/app_provider.dart';
+import 'package:cmed_user_app_flutter/main/auth/login/bindings/login_binding.dart';
+import 'package:cmed_user_app_flutter/main/auth/login/presentation/view/login_page.dart';
 import 'package:cmed_user_app_flutter/main/contact/presentation/view/contact_cmed_details.dart';
 import 'package:cmed_user_app_flutter/main/faq/presentation/view/faq_list.dart';
 import 'package:cmed_user_app_flutter/main/settings/presentation/view/settings.dart';
 import 'package:cmed_user_app_flutter/utils/color_util.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
+import 'package:get_storage/get_storage.dart';
 import '../../main/notification/presentation/view/notification_list.dart';
 import '../../main/profile/presentation/view/profile_tab_holder.dart';
+import '../../prefkey/pref_key.dart';
 import '../../utils/url_utils.dart';
 import '../dialog/cmed_dialog.dart';
 import 'drawer_menu_item.dart';
@@ -29,27 +34,27 @@ class CMEDRightDrawer extends StatelessWidget {
                   child: Column(
                     mainAxisAlignment: MainAxisAlignment.center,
                     crossAxisAlignment: CrossAxisAlignment.start,
-                    children:  [
+                    children: [
                       const SizedBox(
                         height: 8,
                       ),
                       const Align(
                         alignment: Alignment.centerLeft,
                         child: Padding(
-                            padding:
-                                EdgeInsets.symmetric(vertical: 8, horizontal: 24),
+                            padding: EdgeInsets.symmetric(
+                                vertical: 8, horizontal: 24),
                             child: CircleAvatar(
                               backgroundColor: Colors.white,
                               radius: 24,
                               child: CircleAvatar(
                                 radius: 20,
-                                backgroundImage:
-                                    AssetImage('assets/images/profile_demo.png'),
+                                backgroundImage: AssetImage(
+                                    'assets/images/profile_demo.png'),
                               ),
                             )),
                       ),
                       InkWell(
-                        onTap: (){
+                        onTap: () {
                           // this will be profile page
                           Get.toNamed(
                             ProfileTabHolderPage.PATH,
@@ -58,14 +63,26 @@ class CMEDRightDrawer extends StatelessWidget {
                         child: Row(
                           mainAxisAlignment: MainAxisAlignment.spaceBetween,
                           crossAxisAlignment: CrossAxisAlignment.center,
-                          children:  [
+                          children: [
                             Padding(
                               padding: const EdgeInsets.only(left: 24.0),
                               child: Column(
                                 crossAxisAlignment: CrossAxisAlignment.start,
-                                children:  [
-                                  const Text('Zakia Nasrin Shikha',style: TextStyle(fontSize:14,color: CMEDColor.primaryColor,fontWeight: FontWeight.bold),),
-                                  Text('label_view_and_edit_profile'.tr,style: TextStyle(fontSize:10,color: CMEDColor.primaryColor,fontWeight: FontWeight.normal),),
+                                children: [
+                                  const Text(
+                                    'Zakia Nasrin Shikha',
+                                    style: TextStyle(
+                                        fontSize: 14,
+                                        color: CMEDColor.primaryColor,
+                                        fontWeight: FontWeight.bold),
+                                  ),
+                                  Text(
+                                    'label_view_and_edit_profile'.tr,
+                                    style: TextStyle(
+                                        fontSize: 10,
+                                        color: CMEDColor.primaryColor,
+                                        fontWeight: FontWeight.normal),
+                                  ),
                                 ],
                               ),
                             ),
@@ -88,8 +105,9 @@ class CMEDRightDrawer extends StatelessWidget {
               const SizedBox(
                 height: 4,
               ),
-               Padding(
-                padding: const EdgeInsets.symmetric(horizontal: 16.0,vertical: 8.0),
+              Padding(
+                padding:
+                    const EdgeInsets.symmetric(horizontal: 16.0, vertical: 8.0),
                 child: Text(
                   'label_menu'.tr,
                   style: const TextStyle(
@@ -98,55 +116,69 @@ class CMEDRightDrawer extends StatelessWidget {
                       color: CMEDColor.primaryColor),
                 ),
               ),
-              DrawerMenuItem('label_notification'.tr, "assets/images/drawer/ic_notification.svg",
+              DrawerMenuItem(
+                'label_notification'.tr,
+                "assets/images/drawer/ic_notification.svg",
                 onClickAction: () => {
                   Get.toNamed(
                     NotificationList.PATH,
                   )
-                },notificationCount: 1000,),
-
-              DrawerMenuItem('label_faq'.tr, "assets/images/drawer/ic_faq.svg",
+                },
+                notificationCount: 1000,
+              ),
+              DrawerMenuItem(
+                'label_faq'.tr,
+                "assets/images/drawer/ic_faq.svg",
                 onClickAction: () => {
                   Get.toNamed(
                     FaqList.PATH,
                   )
-                },),
-
-              DrawerMenuItem('contact_cmed'.tr, "assets/images/drawer/ic_contact_cmed.svg",
+                },
+              ),
+              DrawerMenuItem(
+                'contact_cmed'.tr,
+                "assets/images/drawer/ic_contact_cmed.svg",
                 onClickAction: () => {
                   Get.toNamed(
                     ContactCMED.PATH,
                   )
-                },),
-
-              DrawerMenuItem('about_cmed'.tr, "assets/images/drawer/ic_about_cmed.svg",
+                },
+              ),
+              DrawerMenuItem(
+                'about_cmed'.tr,
+                "assets/images/drawer/ic_about_cmed.svg",
                 onClickAction: () => {
                   UrlUtils.launchURL(UrlUtils.CMED_WEB_SITE_URL),
-                },),
-              DrawerMenuItem('', "assets/images/drawer/ic_language.svg",
+                },
+              ),
+              DrawerMenuItem(
+                '',
+                "assets/images/drawer/ic_language.svg",
                 isLanguageItem: true,
                 isEnglishLanguage: false,
-                onClickAction: () => {
-
-                },),
-
-
-              DrawerMenuItem('label_settings'.tr, "assets/images/drawer/ic_settings.svg",
+                onClickAction: () => {},
+              ),
+              DrawerMenuItem(
+                'label_settings'.tr,
+                "assets/images/drawer/ic_settings.svg",
                 onClickAction: () => {
                   Get.toNamed(
                     Settings.PATH,
                   )
-                },),
-
-              DrawerMenuItem('label_logout'.tr, "assets/images/drawer/ic_logout.svg",
+                },
+              ),
+              DrawerMenuItem(
+                'label_logout'.tr,
+                "assets/images/drawer/ic_logout.svg",
                 onClickAction: () => {
                   CMEDDialogs.showDoubleButtonDialog(
                       'Are you sure you want to logout?',
                       onPositiveButtonClick: () => {
-
-                      })
-                },),
-
+                            logout(GetStorage()),
+                            Get.off(LoginPage(),binding: LoginBinding())
+                          })
+                },
+              ),
             ],
           ),
         ),
@@ -154,5 +186,9 @@ class CMEDRightDrawer extends StatelessWidget {
     );
   }
 
-
+  logout(GetStorage? getStorage) {
+    getStorage?.write(PrefKey.keyIsLoggedIn, false);
+    getStorage?.write(PrefKey.keyAccessToken, '');
+    getStorage?.write(PrefKey.keyAccessRefreshToken, '');
+  }
 }
