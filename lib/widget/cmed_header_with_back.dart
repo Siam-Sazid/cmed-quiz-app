@@ -6,7 +6,7 @@ import '../utils/color_util.dart';
 
 class CMEDHeaderWithBack extends StatelessWidget {
   final String? title;
-  final UserDTO? loggedUserDTO;
+  final LoggedUserDTO? loggedUserDTO;
   Function? onClickAction;
 
   CMEDHeaderWithBack(this.title, this.loggedUserDTO, {this.onClickAction});

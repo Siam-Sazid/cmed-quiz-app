@@ -6,12 +6,12 @@ class VerificationCodeDataProvider extends IRemoteDataProvider {
   @override
   void onInit() {
     super.onInit();
-    initDecoder((data) =>  List<UserDTO>.from(data.map((x) => UserDTO.fromJson(x))));
+    initDecoder((data) =>  List<LoggedUserDTO>.from(data.map((x) => LoggedUserDTO.fromJson(x))));
   }
 
   @override
-  Future<Response<List<UserDTO>?>> receiveData(String path) => get<List<UserDTO>?>(path);
+  Future<Response<List<LoggedUserDTO>?>> receiveData(String path) => get<List<LoggedUserDTO>?>(path);
 
   @override
-  Future<Response<UserDTO>> sendData(data, String path) => post(path, data);
+  Future<Response<LoggedUserDTO>> sendData(data, String path) => post(path, data);
 }

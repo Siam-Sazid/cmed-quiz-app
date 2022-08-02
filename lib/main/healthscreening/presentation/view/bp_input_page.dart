@@ -22,7 +22,7 @@ class BpInputPage extends GetView<BpInputController> {
           children: [
             CMEDHeaderWithBack(
               "Blood Pressure",
-              UserDTO(),
+              LoggedUserDTO(),
               onClickAction: () => {
                 debugPrint("Family member  from  Blood Pressure"),
               },

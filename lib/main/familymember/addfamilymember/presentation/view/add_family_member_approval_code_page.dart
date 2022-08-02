@@ -28,7 +28,7 @@ class AddFamilyMemberApprovalCodePage extends GetView<AddFamilyMemberApprovalCod
           children: [
             CMEDHeaderWithBack(
               "Add Family Member",
-              UserDTO(),
+              LoggedUserDTO(),
               onClickAction: () => {
                 debugPrint("Family member  from  Blood Pressure"),
               },

@@ -25,7 +25,7 @@ class BmiInputPage extends GetView<BmiInputController> {
           children: [
             CMEDHeaderWithBack(
               "Bmi",
-              UserDTO(),
+              LoggedUserDTO(),
               onClickAction: () => {
                 debugPrint("Family member  from  Blood Pressure"),
               },

@@ -28,7 +28,7 @@ class SearchHomePage
           children: [
             CMEDHeaderWithBack(
               "Search",
-              UserDTO(),
+              LoggedUserDTO(),
               onClickAction: () => {
                 debugPrint("Family member  from  Health Screening"),
               },

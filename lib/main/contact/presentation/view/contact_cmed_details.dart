@@ -21,7 +21,7 @@ class ContactCMED extends GetView<ContactCMEDController> {
           children: [
             CMEDHeaderWithBack(
               'contact_cmed'.tr,
-              UserDTO(),
+              LoggedUserDTO(),
               onClickAction: () => {
                 debugPrint('contact_cmed'.tr),
               },

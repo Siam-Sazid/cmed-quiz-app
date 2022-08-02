@@ -21,7 +21,7 @@ class Settings extends GetView<SettingsController> {
           children: [
             CMEDHeaderWithBack(
               'label_settings'.tr,
-              UserDTO(),
+              LoggedUserDTO(),
               onClickAction: () => {
                 debugPrint("Family member  from  Settings"),
               },

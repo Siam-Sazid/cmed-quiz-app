@@ -14,7 +14,6 @@ import '../../../../widget/ads/cmed_available_doctor_ads.dart';
 import '../../../../widget/bottomsheet/bottom_sheet_navigator.dart';
 import '../../../../widget/cmed_dropdown_view.dart';
 import '../../../../widget/dialog/cmed_dialog.dart';
-import '../../../auth/login/domain/dto/user_dto.dart';
 import 'item_home_header_card.dart';
 
 class HomePage extends GetView<HomeController> {
@@ -32,7 +31,6 @@ class HomePage extends GetView<HomeController> {
         child: Column(
           children: [
             CMEDHeaderWithoutBack(
-              UserDTO(firstName: "Eram Noor", phone: "01625264703"),
               onNavigationClick: () => {
                 if (scaffoldKey.currentState!.isDrawerOpen)
                   scaffoldKey.currentState!.closeEndDrawer()

@@ -22,7 +22,7 @@ class TempInputPage extends GetView<TempInputController> {
           children: [
             CMEDHeaderWithBack(
               "Body Temperature",
-              UserDTO(),
+              LoggedUserDTO(),
               onClickAction: () => {
                 debugPrint("Family member  from  Blood Pressure"),
               },

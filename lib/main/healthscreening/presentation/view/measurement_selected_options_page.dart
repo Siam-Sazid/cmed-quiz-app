@@ -27,7 +27,7 @@ class MeasurementSelectedOptionsPage
           children: [
             CMEDHeaderWithBack(
               "Health Screening",
-              UserDTO(),
+              LoggedUserDTO(),
               onClickAction: () => {
                 debugPrint("Family member  from  Health Screening"),
               },

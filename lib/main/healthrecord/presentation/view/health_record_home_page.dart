@@ -23,7 +23,7 @@ class HealthRecordHomePage extends GetView<HealthRecordController> {
           children: [
             CMEDHeaderWithBack(
               "Health Records",
-              UserDTO(),
+              LoggedUserDTO(),
               onClickAction: () => {
                 debugPrint("Family member  from  Health Records"),
               },

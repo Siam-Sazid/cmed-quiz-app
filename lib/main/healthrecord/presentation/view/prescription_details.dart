@@ -18,7 +18,7 @@ class PrescriptionDetails extends GetView<PrescriptionDetailsController> {
           children: [
             CMEDHeaderWithBack(
               "Prescription",
-              UserDTO(),
+              LoggedUserDTO(),
               onClickAction: () => {
                 debugPrint("Family member  from  Prescription"),
               },

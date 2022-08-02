@@ -16,5 +16,5 @@ class LoginDataProvider extends IRemoteDataProvider {
   Future<Response<LoginResponseDTO>?> receiveData(String path) => get<LoginResponseDTO>(path);
 
   @override
-  Future<Response<UserDTO>> sendData(data, String path) => post(path, data);
+  Future<Response<LoggedUserDTO>> sendData(data, String path) => post(path, data);
 }

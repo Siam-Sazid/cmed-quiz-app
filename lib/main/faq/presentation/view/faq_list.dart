@@ -17,7 +17,7 @@ class FaqList extends GetView<FaqListController> {
           children: [
             CMEDHeaderWithBack(
               'label_faq'.tr,
-              UserDTO(),
+              LoggedUserDTO(),
               onClickAction: () => {
                 debugPrint("Family member  from  Faq"),
               },

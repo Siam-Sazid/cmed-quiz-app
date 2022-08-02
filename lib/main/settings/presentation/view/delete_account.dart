@@ -20,7 +20,7 @@ class DeleteAccount extends GetView<SettingsController> {
           children: [
             CMEDHeaderWithBack(
               'label_delete_account'.tr,
-              UserDTO(),
+              LoggedUserDTO(),
               onClickAction: () => {
                 debugPrint("Delete account from  settings"),
               },

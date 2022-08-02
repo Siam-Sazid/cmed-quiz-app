@@ -18,7 +18,7 @@ class PaymentPage extends GetView<PaymentController> {
           children: [
             CMEDHeaderWithBack(
               "Payment",
-              UserDTO(),
+              LoggedUserDTO(),
               // onClickAction: () => {
               //   debugPrint("Screening Report"),
               // },

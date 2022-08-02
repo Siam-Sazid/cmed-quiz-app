@@ -24,7 +24,7 @@ class EditFamilyMemberPage extends GetView<EditFamilyMemberController> {
           children: [
             CMEDHeaderWithBack(
               "Edit Family Member",
-              UserDTO(),
+              LoggedUserDTO(),
               onClickAction: () => {
                 debugPrint("Family member  from  Blood Pressure"),
               },

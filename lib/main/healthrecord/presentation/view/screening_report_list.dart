@@ -21,7 +21,7 @@ class ScreeningReportList extends GetView<ScreeningReportListController> {
           children: [
             CMEDHeaderWithBack(
               'label_screening_report'.tr,
-              UserDTO(),
+              LoggedUserDTO(),
               onClickAction: () => {
                 debugPrint("Screening Report"),
               },

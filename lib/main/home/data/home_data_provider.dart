@@ -5,7 +5,7 @@ import 'package:get_storage/get_storage.dart';
 class HomeDataProvider extends ILocalDataProvider{
   GetStorage getStorage = GetStorage();
   @override
-  Future <UserDTO?>receiveData(String param) async  =>  UserDTO();
+  Future <LoggedUserDTO?>receiveData(String param) async  =>  LoggedUserDTO();
 
   @override
   Future sendData(data, String param) {

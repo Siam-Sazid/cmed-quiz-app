@@ -24,7 +24,7 @@ class BloodGlucoseSelectTimePeriodPage extends GetView<BpInputController> {
           children: [
             CMEDHeaderWithBack(
               "Blood Glucose",
-              UserDTO(),
+              LoggedUserDTO(),
               onClickAction: () => {
                 debugPrint("Family member  from  Blood Pressure"),
               },

@@ -25,7 +25,7 @@ class MyHealth extends GetView<MyHealthController> {
             children: [
               CMEDHeaderWithBack(
                 'label_my_health'.tr,
-                UserDTO(),
+                LoggedUserDTO(),
                 onClickAction: () => {
                   debugPrint("My Health"),
                 },

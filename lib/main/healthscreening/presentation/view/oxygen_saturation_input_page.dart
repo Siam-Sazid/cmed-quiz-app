@@ -23,7 +23,7 @@ class OxygenSaturationInputPage extends GetView<OxygenSaturationController> {
           children: [
             CMEDHeaderWithBack(
               "Oxygen Saturation",
-              UserDTO(),
+              LoggedUserDTO(),
               onClickAction: () => {
                 debugPrint("Family member  from  Blood Pressure"),
               },

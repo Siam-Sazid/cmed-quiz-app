@@ -18,7 +18,7 @@ class NotificationList extends GetView<NotificationListController> {
           children: [
             CMEDHeaderWithBack(
               'label_notifications'.tr,
-              UserDTO(),
+              LoggedUserDTO(),
               onClickAction: () => {
                 debugPrint("Family member  from  Notification"),
               },

@@ -26,7 +26,7 @@ class AddFamilyMemberPage extends GetView<AddFamilyMemberController> {
           children: [
             CMEDHeaderWithBack(
               'label_add_new_member'.tr,
-              UserDTO(),
+              LoggedUserDTO(),
               onClickAction: () => {
                 debugPrint("Family member  from  Blood Pressure"),
               },

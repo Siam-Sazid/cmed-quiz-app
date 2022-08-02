@@ -20,7 +20,7 @@ class ManageFamilyMemberPage extends GetView<ManageFamilyMemberController> {
           children: [
             CMEDHeaderWithBack(
               'label_manage_family_member'.tr,
-              UserDTO(),
+              LoggedUserDTO(),
               onClickAction: () => {
                 debugPrint("Family member  from  Blood Pressure"),
               },
