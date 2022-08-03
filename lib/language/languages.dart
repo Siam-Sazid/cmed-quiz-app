@@ -52,7 +52,11 @@ class Languages extends Translations {
           'label_my_health': 'My Health',
           'title_sign_up': 'Sign Up',
           'label_hint_contact_number': 'Contact Number',
+          'label_login': 'Login',
+          'label_user_id': 'User ID*',
+          'label_user_id_only': 'User ID',
           'label_password': 'Password*',
+          'label_password_only': 'Password',
           'label_confirm_password': 'Confirm Password*',
           'label_first_name': 'First Name*',
           'label_first_name_for_edit': 'First name',
@@ -141,6 +145,7 @@ class Languages extends Translations {
           'error_message_invalid_email': 'Please enter valid email.',
           'error_message_invalid_phone': 'Please enter valid mobile number.',
           'error_message_invalid_password': 'Password must be greater than 6 characters.',
+          'label_new_user': 'New User?',
 
         },
         'bn_BD': {
@@ -191,7 +196,11 @@ class Languages extends Translations {
           'unit_fahrenheit': 'ফারেনহাইট',
           'title_sign_up': 'Sign Up',
           'label_hint_contact_number': 'Contact Number',
+          'label_login': 'Login',
+          'label_user_id': 'User ID*',
+          'label_user_id_only': 'User ID',
           'label_password': 'Password*',
+          'label_password_only': 'Password',
           'label_confirm_password': 'Confirm Password*',
           'label_first_name': 'First Name*',
           'label_last_name': 'Last Name',
@@ -282,6 +291,7 @@ class Languages extends Translations {
           'error_message_invalid_email': 'Please enter valid email.',
           'error_message_invalid_phone': 'Please enter valid mobile number.',
           'error_message_invalid_password': 'Password must be greater than 6 characters.',
+          'label_new_user': 'New User?',
 
         },
       };
