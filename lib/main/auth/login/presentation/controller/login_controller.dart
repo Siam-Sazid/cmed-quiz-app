@@ -15,6 +15,8 @@ class LoginController extends IBaseController {
   late TextEditingController passwordController;
    var userId = '';
    var password = '';
+   var isPasswordHidden = true.obs;
+
 
   LoginController({required this.repository});
 
@@ -39,6 +41,7 @@ class LoginController extends IBaseController {
     }
     return null;
   }
+
 
   doLogin() {
     if(isLoading.isTrue) return;

@@ -18,7 +18,7 @@ class LoginPage extends GetView<LoginController> {
 
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
+    return   Obx(() => Scaffold(
       body: SafeArea(
         child: Container(
           width: double.infinity,
@@ -82,11 +82,11 @@ class LoginPage extends GetView<LoginController> {
                     height: 24.0,
                   ),
                   Row(
-                    children: const [
+                    children: [
                       Padding(
-                        padding: EdgeInsets.only(left: 12.0),
-                        child: Text("User ID",
-                            style: TextStyle(
+                        padding: const EdgeInsets.only(left: 12.0),
+                        child: Text('label_user_id_only'.tr,
+                            style: const TextStyle(
                               fontSize: 14,
                               color: CMEDColor.blackColor,
                               fontWeight: FontWeight.bold,
@@ -101,16 +101,16 @@ class LoginPage extends GetView<LoginController> {
                   Padding(
                     padding: const EdgeInsets.fromLTRB(12.0, 0.0, 12.0, 0.0),
                     child: CMEDTextField(
-                      textEditingController : controller.nameController,
-                      "User ID",
+                      textEditingController: controller.nameController,
+                      'label_user_id'.tr,
                       prefixIcon: const Icon(
                         Icons.person,
                         color: CMEDColor.primaryColor,
                       ),
-                      onSaved: (value){
+                      onSaved: (value) {
                         controller.userId = value!;
                       },
-                      onValidator: (value){
+                      onValidator: (value) {
                         return controller.validatePhoneNumber(value!);
                       },
                     ),
@@ -120,11 +120,11 @@ class LoginPage extends GetView<LoginController> {
                     height: 16,
                   ),
                   Row(
-                    children: const [
+                    children: [
                       Padding(
-                        padding: EdgeInsets.only(left: 12.0),
-                        child: Text("Password",
-                            style: TextStyle(
+                        padding: const EdgeInsets.only(left: 12.0),
+                        child: Text('label_password_only'.tr,
+                            style: const TextStyle(
                               fontSize: 14,
                               color: CMEDColor.blackColor,
                               fontWeight: FontWeight.bold,
@@ -140,8 +140,9 @@ class LoginPage extends GetView<LoginController> {
                   Padding(
                     padding: const EdgeInsets.fromLTRB(12.0, 0.0, 12.0, 0.0),
                     child: CMEDPasswordField(
-                      controller :controller.passwordController,
-                      "Password",
+                      textEditingController: controller.passwordController,
+                      isPasswordHidden:controller.isPasswordHidden.value,
+                      'label_password'.tr,
                       prefixIcon: const Icon(
                         Icons.lock,
                         color: CMEDColor.primaryColor,
@@ -150,6 +151,15 @@ class LoginPage extends GetView<LoginController> {
                         Icons.visibility_off,
                         color: CMEDColor.primaryColor,
                       ),
+                      onSaved: (value) {
+                        controller.password = value!;
+                      },
+                      onValidator: (value) {
+                        return controller.validatePassword(value!);
+                      },
+                      showHidePassword: ()=> {
+                         controller.isPasswordHidden.value = !controller.isPasswordHidden.value,
+                      },
                     ),
                   ),
                   const SizedBox(
@@ -164,7 +174,7 @@ class LoginPage extends GetView<LoginController> {
                           children: [
                             Expanded(
                               child: CMEDWhiteElevatedButton(
-                                "Login",
+                                'label_login'.tr,
                                 () => {
                                   controller.doLogin(),
 
@@ -197,9 +207,9 @@ class LoginPage extends GetView<LoginController> {
                     onTap: () => {
                       Get.toNamed(ForgotPasswordPage.PATH),
                     },
-                    child: const Text(
-                      "Forgot password?",
-                      style: TextStyle(
+                    child: Text(
+                      'label_forgot_password'.tr,
+                      style: const TextStyle(
                           color: CMEDColor.primaryColor, fontSize: 14.0),
                     ),
                   ),
@@ -215,18 +225,18 @@ class LoginPage extends GetView<LoginController> {
                   Row(
                     mainAxisAlignment: MainAxisAlignment.center,
                     children: [
-                      const Text(
-                        "New User?",
-                        style: TextStyle(
+                      Text(
+                        'label_new_user'.tr,
+                        style: const TextStyle(
                             color: CMEDColor.primaryColor, fontSize: 14.0),
                       ),
                       InkWell(
                         onTap: () => {
                           Get.toNamed(SignUpPage.PATH),
                         },
-                        child: const Text(
-                          " Sign Up",
-                          style: TextStyle(
+                        child: Text(
+                          'title_sign_up'.tr,
+                          style: const TextStyle(
                             color: CMEDColor.primaryColor,
                             fontSize: 14.0,
                             fontWeight: FontWeight.bold,
@@ -294,7 +304,6 @@ class LoginPage extends GetView<LoginController> {
           ),
         ),
       ),
-    );
+    ));
   }
-
 }
