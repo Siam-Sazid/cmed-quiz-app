@@ -1,5 +1,4 @@
 import 'package:cmed_user_app_flutter/main/auth/login/presentation/controller/login_controller.dart';
-import 'package:cmed_user_app_flutter/main/home/bindings/home_binding.dart';
 import 'package:cmed_user_app_flutter/widget/cmed_password_field.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/svg.dart';
@@ -8,12 +7,17 @@ import 'package:get/get.dart';
 import '../../../../../utils/color_util.dart';
 import '../../../../../widget/cmed_text_field.dart';
 import '../../../../../widget/cmed_white_elevated_button.dart';
+import '../../../../home/bindings/home_binding.dart';
 import '../../../../home/presentation/view/home_page.dart';
 import '../../../forgot-password/presentation/view/forgot_password_page.dart';
 import '../../../signup/presentation/view/sign_up_page.dart';
 
 class LoginPage extends GetView<LoginController> {
   static String PATH = '/login_page';
+
+  TextEditingController name = TextEditingController();
+  TextEditingController password = TextEditingController();
+
 
   LoginPage({Key? key}) : super(key: key);
 
@@ -99,11 +103,13 @@ class LoginPage extends GetView<LoginController> {
                 Padding(
                   padding: const EdgeInsets.fromLTRB(12.0, 0.0, 12.0, 0.0),
                   child: CMEDTextField(
+                    controller : name,
                     "User ID",
                     prefixIcon: const Icon(
                       Icons.person,
                       color: CMEDColor.primaryColor,
                     ),
+
                   ),
                 ),
 
@@ -131,6 +137,7 @@ class LoginPage extends GetView<LoginController> {
                 Padding(
                   padding: const EdgeInsets.fromLTRB(12.0, 0.0, 12.0, 0.0),
                   child: CMEDPasswordField(
+                    controller :password,
                     "Password",
                     prefixIcon: const Icon(
                       Icons.lock,
@@ -156,7 +163,7 @@ class LoginPage extends GetView<LoginController> {
                             child: CMEDWhiteElevatedButton(
                               "Login",
                               () => {
-                                controller.login('01798620003', '01798620003'),
+                                controller.login(name.text, password.text),
 
                                 //
                               },
@@ -285,4 +292,5 @@ class LoginPage extends GetView<LoginController> {
       ),
     );
   }
+
 }

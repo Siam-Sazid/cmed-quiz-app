@@ -6,8 +6,9 @@ class CMEDPasswordField extends StatefulWidget {
   Icon? prefixIcon;
   Icon? suffixIcon;
   bool isPassword = true;
+  TextEditingController? controller;
 
-  CMEDPasswordField(this.hintText, {Key? key, this.prefixIcon, this.suffixIcon})
+  CMEDPasswordField(this.hintText, {Key? key, this.prefixIcon, this.suffixIcon,this.controller})
       : super(key: key);
 
   @override
@@ -34,6 +35,7 @@ class _CMEDPasswordFieldState extends State<CMEDPasswordField> {
               style: const TextStyle(
                   color: CMEDColor.textFieldTextColor, fontSize: 14),
               obscureText: widget.isPassword,
+              controller: widget.controller,
               decoration: InputDecoration(
                   hintText: widget.hintText,
                   border: InputBorder.none,
