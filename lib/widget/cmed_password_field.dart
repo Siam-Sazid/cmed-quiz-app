@@ -30,7 +30,7 @@ class _CMEDPasswordFieldState extends State<CMEDPasswordField> {
           const SizedBox(
             height: 2,
           ),
-          TextField(
+          TextFormField(
               textAlignVertical: TextAlignVertical.center,
               style: const TextStyle(
                   color: CMEDColor.textFieldTextColor, fontSize: 14),

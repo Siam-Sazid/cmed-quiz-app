@@ -91,7 +91,6 @@ class Languages extends Translations {
           'label_verify':'Verify',
           'label_change_password':'Change Password',
           'label_new_password':'New Password',
-
           'label_settings':'Settings',
           'label_change_company':'Change Company',
           'label_change_company_for_telemedicine':'Change company for telemedicine',
@@ -120,7 +119,6 @@ class Languages extends Translations {
           'label_nid':'NID',
           'label_phone_num': 'Phone number',
           'label_update': 'Update',
-          'label_manage_family_member': 'Manage Family Member',
           'label_has_cmed_account': 'Has CMED Account',
           'label_change_your_profile_picture': 'Change your profile picture',
           'label_height': 'Height',
@@ -139,6 +137,10 @@ class Languages extends Translations {
           'label_activity_level': 'Activity level',
           'label_food_preference': 'Food Preference',
           'label_search_by_doctors_name': 'Search by Doctor\'s Name',
+          'error_message_empty_field': 'Required.',
+          'error_message_invalid_email': 'Please enter valid email.',
+          'error_message_invalid_phone': 'Please enter valid mobile number.',
+          'error_message_invalid_password': 'Password must be greater than 6 characters.',
 
         },
         'bn_BD': {
@@ -258,7 +260,6 @@ class Languages extends Translations {
           'label_first_name_for_edit': 'First Name',
           'label_phone_num': 'Phone number',
           'label_update': 'Update',
-          'label_manage_family_member': 'Manage Family Member',
           'label_has_cmed_account': 'Has CMED Account',
           'label_change_your_profile_picture': 'Change your profile picture',
           'label_height': 'Height',
@@ -277,6 +278,11 @@ class Languages extends Translations {
           'label_activity_level': 'Activity level',
           'label_food_preference': 'Food Preference',
           'label_search_by_doctors_name': 'Search by Doctor\'s Name',
+          'error_message_empty_field': 'Required.',
+          'error_message_invalid_email': 'Please enter valid email.',
+          'error_message_invalid_phone': 'Please enter valid mobile number.',
+          'error_message_invalid_password': 'Password must be greater than 6 characters.',
+
         },
       };
 }

@@ -3,7 +3,6 @@ import 'package:cmed_user_app_flutter/widget/cmed_password_field.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:get/get.dart';
-
 import '../../../../../utils/color_util.dart';
 import '../../../../../widget/cmed_text_field.dart';
 import '../../../../../widget/cmed_white_elevated_button.dart';
@@ -14,10 +13,6 @@ import '../../../signup/presentation/view/sign_up_page.dart';
 
 class LoginPage extends GetView<LoginController> {
   static String PATH = '/login_page';
-
-  TextEditingController name = TextEditingController();
-  TextEditingController password = TextEditingController();
-
 
   LoginPage({Key? key}) : super(key: key);
 
@@ -35,257 +30,266 @@ class LoginPage extends GetView<LoginController> {
             ),
           ),
           child: SingleChildScrollView(
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.center,
-              mainAxisAlignment: MainAxisAlignment.start,
-              children: [
-                const SizedBox(
-                  height: 32,
-                ),
+            child: Form(
+              key: controller.loginFormKey,
+              autovalidateMode: AutovalidateMode.onUserInteraction,
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.center,
+                mainAxisAlignment: MainAxisAlignment.start,
+                children: [
+                  const SizedBox(
+                    height: 32,
+                  ),
 
-                Stack(
-                  children: [
-                    Padding(
-                      padding: const EdgeInsets.only(right: 12.0),
-                      child: Align(
-                        alignment: Alignment.topRight,
-                        child: Column(
+                  Stack(
+                    children: [
+                      Padding(
+                        padding: const EdgeInsets.only(right: 12.0),
+                        child: Align(
+                          alignment: Alignment.topRight,
+                          child: Column(
+                            children: [
+                              SvgPicture.asset(
+                                "assets/images/language.svg",
+                              ),
+                              const SizedBox(
+                                height: 8,
+                              ),
+                              const Text("English",
+                                  style: TextStyle(
+                                      color: CMEDColor.blackColor,
+                                      fontSize: 14,
+                                      fontWeight: FontWeight.bold)),
+                              const SizedBox(
+                                height: 8,
+                              ),
+                            ],
+                          ),
+                        ),
+                      ),
+                      Align(
+                        alignment: Alignment.center,
+                        child: SvgPicture.asset(
+                          height: 130.0,
+                          // width : 120.0,
+                          "assets/images/logo.svg",
+                          alignment: Alignment.center,
+                        ),
+                      ),
+                    ],
+                  ),
+                  const SizedBox(
+                    height: 24.0,
+                  ),
+                  Row(
+                    children: const [
+                      Padding(
+                        padding: EdgeInsets.only(left: 12.0),
+                        child: Text("User ID",
+                            style: TextStyle(
+                              fontSize: 14,
+                              color: CMEDColor.blackColor,
+                              fontWeight: FontWeight.bold,
+                            )),
+                      ),
+                    ],
+                  ),
+                  const SizedBox(
+                    height: 4.0,
+                  ),
+
+                  Padding(
+                    padding: const EdgeInsets.fromLTRB(12.0, 0.0, 12.0, 0.0),
+                    child: CMEDTextField(
+                      textEditingController : controller.nameController,
+                      "User ID",
+                      prefixIcon: const Icon(
+                        Icons.person,
+                        color: CMEDColor.primaryColor,
+                      ),
+                      onSaved: (value){
+                        controller.userId = value!;
+                      },
+                      onValidator: (value){
+                        return controller.validatePhoneNumber(value!);
+                      },
+                    ),
+                  ),
+
+                  const SizedBox(
+                    height: 16,
+                  ),
+                  Row(
+                    children: const [
+                      Padding(
+                        padding: EdgeInsets.only(left: 12.0),
+                        child: Text("Password",
+                            style: TextStyle(
+                              fontSize: 14,
+                              color: CMEDColor.blackColor,
+                              fontWeight: FontWeight.bold,
+                            )),
+                      ),
+                    ],
+                  ),
+
+                  const SizedBox(
+                    height: 4.0,
+                  ),
+
+                  Padding(
+                    padding: const EdgeInsets.fromLTRB(12.0, 0.0, 12.0, 0.0),
+                    child: CMEDPasswordField(
+                      controller :controller.passwordController,
+                      "Password",
+                      prefixIcon: const Icon(
+                        Icons.lock,
+                        color: CMEDColor.primaryColor,
+                      ),
+                      suffixIcon: const Icon(
+                        Icons.visibility_off,
+                        color: CMEDColor.primaryColor,
+                      ),
+                    ),
+                  ),
+                  const SizedBox(
+                    height: 24.0,
+                  ),
+                  Padding(
+                    padding: const EdgeInsets.symmetric(
+                        vertical: 8.0, horizontal: 12.0),
+                    child: Stack(
+                      children: [
+                        Row(
                           children: [
-                            SvgPicture.asset(
-                              "assets/images/language.svg",
-                            ),
-                            const SizedBox(
-                              height: 8,
-                            ),
-                            const Text("English",
-                                style: TextStyle(
-                                    color: CMEDColor.blackColor,
-                                    fontSize: 14,
-                                    fontWeight: FontWeight.bold)),
-                            const SizedBox(
-                              height: 8,
+                            Expanded(
+                              child: CMEDWhiteElevatedButton(
+                                "Login",
+                                () => {
+                                  controller.doLogin(),
+
+                                  //
+                                },
+                              ),
                             ),
                           ],
                         ),
-                      ),
-                    ),
-                    Align(
-                      alignment: Alignment.center,
-                      child: SvgPicture.asset(
-                        height: 130.0,
-                        // width : 120.0,
-                        "assets/images/logo.svg",
-                        alignment: Alignment.center,
-                      ),
-                    ),
-                  ],
-                ),
-                const SizedBox(
-                  height: 24.0,
-                ),
-                Row(
-                  children: const [
-                    Padding(
-                      padding: EdgeInsets.only(left: 12.0),
-                      child: Text("User ID",
-                          style: TextStyle(
-                            fontSize: 14,
-                            color: CMEDColor.blackColor,
-                            fontWeight: FontWeight.bold,
-                          )),
-                    ),
-                  ],
-                ),
-                const SizedBox(
-                  height: 4.0,
-                ),
-
-                Padding(
-                  padding: const EdgeInsets.fromLTRB(12.0, 0.0, 12.0, 0.0),
-                  child: CMEDTextField(
-                    controller : name,
-                    "User ID",
-                    prefixIcon: const Icon(
-                      Icons.person,
-                      color: CMEDColor.primaryColor,
-                    ),
-
-                  ),
-                ),
-
-                const SizedBox(
-                  height: 16,
-                ),
-                Row(
-                  children: const [
-                    Padding(
-                      padding: EdgeInsets.only(left: 12.0),
-                      child: Text("Password",
-                          style: TextStyle(
-                            fontSize: 14,
-                            color: CMEDColor.blackColor,
-                            fontWeight: FontWeight.bold,
-                          )),
-                    ),
-                  ],
-                ),
-
-                const SizedBox(
-                  height: 4.0,
-                ),
-
-                Padding(
-                  padding: const EdgeInsets.fromLTRB(12.0, 0.0, 12.0, 0.0),
-                  child: CMEDPasswordField(
-                    controller :password,
-                    "Password",
-                    prefixIcon: const Icon(
-                      Icons.lock,
-                      color: CMEDColor.primaryColor,
-                    ),
-                    suffixIcon: const Icon(
-                      Icons.visibility_off,
-                      color: CMEDColor.primaryColor,
+                        Obx(() {
+                          if (controller.isSuccess.value) {
+                            Future.delayed(Duration.zero, () async {
+                              Get.off(HomePage(), binding: HomeBinding());
+                            });
+                          }
+                          return Visibility(
+                              visible: controller.isLoading.value,
+                              child: const Center(
+                                  child: CircularProgressIndicator()));
+                        }),
+                      ],
                     ),
                   ),
-                ),
-                const SizedBox(
-                  height: 24.0,
-                ),
-                Padding(
-                  padding: const EdgeInsets.symmetric(
-                      vertical: 8.0, horizontal: 12.0),
-                  child: Stack(
-                    children: [
-                      Row(
-                        children: [
-                          Expanded(
-                            child: CMEDWhiteElevatedButton(
-                              "Login",
-                              () => {
-                                controller.login(name.text, password.text),
 
-                                //
-                              },
-                            ),
-                          ),
-                        ],
-                      ),
-                      Obx(() {
-                        if (controller.isSuccess.value) {
-                          Future.delayed(Duration.zero, () async {
-                            Get.off(HomePage(), binding: HomeBinding());
-                          });
-                        }
-                        return Visibility(
-                            visible: controller.isLoading.value,
-                            child: const Center(
-                                child: CircularProgressIndicator()));
-                      }),
-                    ],
+                  const SizedBox(
+                    height: 16.0,
                   ),
-                ),
 
-                const SizedBox(
-                  height: 16.0,
-                ),
-
-                InkWell(
-                  onTap: () => {
-                    Get.toNamed(ForgotPasswordPage.PATH),
-                  },
-                  child: const Text(
-                    "Forgot password?",
-                    style: TextStyle(
-                        color: CMEDColor.primaryColor, fontSize: 14.0),
-                  ),
-                ),
-
-                // const Text(
-                //   "Forgot password?",
-                //   style:
-                //       TextStyle(color: CMEDColor.primaryColor, fontSize: 14.0),
-                // ),
-                const SizedBox(
-                  height: 24.0,
-                ),
-                Row(
-                  mainAxisAlignment: MainAxisAlignment.center,
-                  children: [
-                    const Text(
-                      "New User?",
+                  InkWell(
+                    onTap: () => {
+                      Get.toNamed(ForgotPasswordPage.PATH),
+                    },
+                    child: const Text(
+                      "Forgot password?",
                       style: TextStyle(
                           color: CMEDColor.primaryColor, fontSize: 14.0),
                     ),
-                    InkWell(
-                      onTap: () => {
-                        Get.toNamed(SignUpPage.PATH),
-                      },
-                      child: const Text(
-                        " Sign Up",
+                  ),
+
+                  // const Text(
+                  //   "Forgot password?",
+                  //   style:
+                  //       TextStyle(color: CMEDColor.primaryColor, fontSize: 14.0),
+                  // ),
+                  const SizedBox(
+                    height: 24.0,
+                  ),
+                  Row(
+                    mainAxisAlignment: MainAxisAlignment.center,
+                    children: [
+                      const Text(
+                        "New User?",
+                        style: TextStyle(
+                            color: CMEDColor.primaryColor, fontSize: 14.0),
+                      ),
+                      InkWell(
+                        onTap: () => {
+                          Get.toNamed(SignUpPage.PATH),
+                        },
+                        child: const Text(
+                          " Sign Up",
+                          style: TextStyle(
+                            color: CMEDColor.primaryColor,
+                            fontSize: 14.0,
+                            fontWeight: FontWeight.bold,
+                          ),
+                        ),
+                      ),
+                    ],
+                  ),
+                  const SizedBox(
+                    height: 24.0,
+                  ),
+                  Row(
+                    mainAxisAlignment: MainAxisAlignment.center,
+                    children: [
+                      const Text(
+                        "Powered By",
                         style: TextStyle(
                           color: CMEDColor.primaryColor,
-                          fontSize: 14.0,
+                          fontSize: 16.0,
                           fontWeight: FontWeight.bold,
                         ),
                       ),
-                    ),
-                  ],
-                ),
-                const SizedBox(
-                  height: 24.0,
-                ),
-                Row(
-                  mainAxisAlignment: MainAxisAlignment.center,
-                  children: [
-                    const Text(
-                      "Powered By",
-                      style: TextStyle(
-                        color: CMEDColor.primaryColor,
-                        fontSize: 16.0,
-                        fontWeight: FontWeight.bold,
+                      const SizedBox(
+                        width: 8.0,
                       ),
-                    ),
-                    const SizedBox(
-                      width: 8.0,
-                    ),
-                    SvgPicture.asset(
-                      "assets/images/cmed_logo.svg",
-                    ),
-                  ],
-                ),
+                      SvgPicture.asset(
+                        "assets/images/cmed_logo.svg",
+                      ),
+                    ],
+                  ),
 
-                const SizedBox(
-                  height: 200.0,
-                ),
-                Stack(
-                  children: const [
-                    Padding(
-                      padding: EdgeInsets.only(right: 12.0),
-                      child: Align(
-                        // alignment: Alignment.bottomRight,
-                        alignment: AlignmentDirectional.topEnd,
-                        child: Text("FAQ",
-                            style: TextStyle(
-                                color: CMEDColor.whiteColor,
-                                fontSize: 14,
-                                fontWeight: FontWeight.bold)),
+                  const SizedBox(
+                    height: 200.0,
+                  ),
+                  Stack(
+                    children: const [
+                      Padding(
+                        padding: EdgeInsets.only(right: 12.0),
+                        child: Align(
+                          // alignment: Alignment.bottomRight,
+                          alignment: AlignmentDirectional.topEnd,
+                          child: Text("FAQ",
+                              style: TextStyle(
+                                  color: CMEDColor.whiteColor,
+                                  fontSize: 14,
+                                  fontWeight: FontWeight.bold)),
+                        ),
                       ),
-                    ),
-                    Padding(
-                      padding: EdgeInsets.only(left: 12.0),
-                      child: Align(
-                        alignment: Alignment.bottomLeft,
-                        child: Text("Contact us",
-                            style: TextStyle(
-                                color: CMEDColor.whiteColor,
-                                fontSize: 14,
-                                fontWeight: FontWeight.bold)),
+                      Padding(
+                        padding: EdgeInsets.only(left: 12.0),
+                        child: Align(
+                          alignment: Alignment.bottomLeft,
+                          child: Text("Contact us",
+                              style: TextStyle(
+                                  color: CMEDColor.whiteColor,
+                                  fontSize: 14,
+                                  fontWeight: FontWeight.bold)),
+                        ),
                       ),
-                    ),
-                  ],
-                ),
-              ],
+                    ],
+                  ),
+                ],
+              ),
             ),
           ),
         ),
