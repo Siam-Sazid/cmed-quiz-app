@@ -2,6 +2,7 @@ import 'dart:io';
 
 import 'package:get/get_connect/connect.dart';
 
+import '../../../base/base_response_dto.dart';
 import '../../../env/environment.dart';
 import '../domain/dto/notification_dto.dart';
 import 'i_notification_remote_data_provider.dart';
@@ -18,32 +19,7 @@ class NotificationDataProvider extends GetConnect
   }
 
   @override
-  Future<List<NotificationDTO>> receiveData(String param) async {
-    var prescriptions = [
-      NotificationDTO(
-          0,
-          'Notification Title',
-          'Notification Subtitle',
-          'Notification Description',
-          'http://cmed-core.com/api/notification/image/0',
-          DateTime.now().millisecondsSinceEpoch),
-      NotificationDTO(
-          1,
-          'Notification Title',
-          'It is a long established fact that a reader will be distracted by the readable content of a page when looking at its layout. The point of using Lorem Ipsum is that it has a more-or-less normal distribution of letters, as opposed to using \'Content here, content here\',',
-          'It is a long established fact that a reader will be distracted by the readable content of a page when looking at its layout. The point of using Lorem Ipsum is that it has a more-or-less normal distribution of letters, as opposed to using \'Content here, content here\',',
-          'http://cmed-core.com/api/notification/image/0',
-          DateTime.now().millisecondsSinceEpoch),
-      NotificationDTO(
-          2,
-          'Notification Title',
-          'It is a long established fact that a reader will be distracted by the readable content of a page when looking at its layout. The point of using Lorem Ipsum is that it has a more-or-less normal distribution of letters, as opposed to using \'Content here, content here\',',
-          'It is a long established fact that a reader will be distracted by the readable content of a page when looking at its layout. The point of using Lorem Ipsum is that it has a more-or-less normal distribution of letters, as opposed to using \'Content here, content here\',',
-          'http://cmed-core.com/api/notification/image/0',
-          DateTime.now().millisecondsSinceEpoch),
-    ];
-    return prescriptions;
-  }
+  Future<Response<BaseResponseDTO<List<NotificationDTO?>>>> receiveData(String path) => get<BaseResponseDTO<List<NotificationDTO>>>(path);
 
   @override
   Future sendData(data, String param) {

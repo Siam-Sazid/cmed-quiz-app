@@ -51,8 +51,12 @@ class AllUrl {
     return "search";
   }
 
-  static String getNotificationListUrl(userId) {
-    return "notification_list";
+  static String getNotificationListUrl(userId, accessToken, page, size) {
+    return "api/v1/push-notification/user/$userId?access_token=$accessToken&page=$page&size=$size";
+  }
+
+  static String getNotificationUrl(id, accessToken) {
+    return "api/v1/push-notification/$id?access_token=$accessToken";
   }
 
   static String getFaqListUrl(userId) {
