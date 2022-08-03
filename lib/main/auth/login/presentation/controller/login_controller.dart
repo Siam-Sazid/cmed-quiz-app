@@ -79,6 +79,7 @@ class LoginController extends IBaseController {
 
  @override
   void onClose(){
+    super.onClose();
     nameController.dispose();
     passwordController.dispose();
  }
