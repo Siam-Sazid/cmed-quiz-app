@@ -1,4 +1,6 @@
+import 'package:cmed_user_app_flutter/main/healthrecord/domain/dto/doctor_dto.dart';
 import 'package:cmed_user_app_flutter/main/healthrecord/presentation/view/prescription_details.dart';
+import 'package:cmed_user_app_flutter/widget/bottomsheet/doctor_list_bottom_sheet.dart';
 import 'package:cmed_user_app_flutter/widget/cmed_white_elevated_icon_button.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
@@ -44,8 +46,14 @@ class PrescriptionList extends GetView<PrescriptionListController> {
                   const EdgeInsets.symmetric(horizontal: 12.0, vertical: 2),
               child: CMEDFilteringAndSortOption(
                 SizedBox(width: MediaQuery.of(context).size.width,
-                  height: 240,
-                  child: const Card(child: Text('Prescription filtering'),),),
+                  height: 420,
+                  child: DoctorListBottomSheet(
+                    doctorList: [
+                      DoctorDTO(0, 'Dr. Alamgir', 'CMED', 1234, 0, 'uuid'),
+                      DoctorDTO(1, 'Dr. Mahfuj', 'CMED', 1235, 0, 'uuid'),
+                      DoctorDTO(2, 'Dr. Yeasser', 'CMED', 1236, 0, 'uuid'),
+                    ],
+                  ),),
                 onClickSortButton: () => {
                   debugPrint("onClickSortButton click"),
                 },
