@@ -5,7 +5,9 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
 import '../../main/healthrecord/domain/dto/doctor_dto.dart';
+import '../../main/healthrecord/domain/dto/lab_test_dto.dart';
 import '../../main/healthrecord/presentation/view/item_doctor.dart';
+import '../../main/healthrecord/presentation/view/item_lab_test.dart';
 import '../../utils/color_util.dart';
 
 class DoctorListBottomSheet extends StatefulWidget {
@@ -18,7 +20,6 @@ class DoctorListBottomSheet extends StatefulWidget {
   @override
   State<DoctorListBottomSheet> createState() => _DoctorListBottomSheetState();
 }
-
 class _DoctorListBottomSheetState extends State<DoctorListBottomSheet> {
   @override
   Widget build(BuildContext context) {
@@ -38,14 +39,28 @@ class _DoctorListBottomSheetState extends State<DoctorListBottomSheet> {
                 crossAxisAlignment: CrossAxisAlignment.center,
                 children: [
                   Padding(
-                    padding: const EdgeInsets.all(12),
-                    child: Text(
-                      'label_filter'.tr,
-                      style: const TextStyle(
-                        fontSize: 16.0,
-                        color: CMEDColor.primaryColor,
-                        fontWeight: FontWeight.bold,
-                      ),
+                    padding: const EdgeInsets.all(12.0),
+                    child: Row(
+                      mainAxisSize: MainAxisSize.max,
+                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                      children: [
+                        Text(
+                          'label_filter'.tr,
+                          style: const TextStyle(
+                              color: CMEDColor.primaryColor,
+                              fontSize: 16,
+                              fontWeight: FontWeight.bold),
+                        ),
+                        InkWell(
+                          child: const Icon(
+                            Icons.cancel,
+                            color: Colors.red,
+                          ),
+                          onTap: () {
+                            Get.back();
+                          },
+                        ),
+                      ],
                     ),
                   ),
                   Padding(

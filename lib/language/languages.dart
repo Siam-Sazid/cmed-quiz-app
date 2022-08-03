@@ -139,6 +139,7 @@ class Languages extends Translations {
           'label_activity_level': 'Activity level',
           'label_food_preference': 'Food Preference',
           'label_search_by_doctors_name': 'Search by Doctor\'s Name',
+          'label_search_by_test_name': 'Search by Test Name',
 
         },
         'bn_BD': {
@@ -277,6 +278,7 @@ class Languages extends Translations {
           'label_activity_level': 'Activity level',
           'label_food_preference': 'Food Preference',
           'label_search_by_doctors_name': 'Search by Doctor\'s Name',
+          'label_search_by_test_name': 'Search by Test Name',
         },
       };
 }
