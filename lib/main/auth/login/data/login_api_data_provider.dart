@@ -9,7 +9,6 @@ class LoginDataProvider extends IRemoteDataProvider {
   void onInit() {
     super.onInit();
     initDecoder((data) =>  LoginResponseDTO.fromJson(data));
-
   }
 
   @override

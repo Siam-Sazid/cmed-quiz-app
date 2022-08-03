@@ -51,13 +51,43 @@ class AllUrl {
     return "search";
   }
 
-  static String getNotificationListUrl(userId, accessToken, page, size) {
-    return "api/v1/push-notification/user/$userId?access_token=$accessToken&page=$page&size=$size";
+
+  /// Notification Url starts here
+
+  static String getNotificationListUrl(userId, page, size) {
+    return "api/v1/push-notification/user/$userId?&page=$page&size=$size";
   }
 
-  static String getNotificationUrl(id, accessToken) {
-    return "api/v1/push-notification/$id?access_token=$accessToken";
+  static String getNotificationUrl(id, {showAvgSpendTime = true}) {
+    return "/api/v1/push-notification/{id}/user?showAvgSpendTime=$showAvgSpendTime";
   }
+
+  static String getUnseenNotificationCount(userId) {
+    return "api/v1/push-notification/user/$userId/count/unviewed";
+  }
+
+  static String updateViewStatus(userId, pushNotificationIds, viewed) {
+    return "api/v1/push-notification/user/$userId/viewed?pushNotificationId=$pushNotificationIds&viewed=$viewed";
+  }
+
+  static String updateNotification(id, notification) {
+    return "/api/v1/push-notification/$id";
+  }
+
+  static String updateNotificationAction(id, notification) {
+    return "/api/v1/push-notification/$id/actions";
+  }
+
+  static String updateNotificationCounter(id, userId, clickedAt, {click = true}) {
+    return "/api/v1/push-notification/$id/counters?userId=$userId&click=$click&clickedAt=$clickedAt";
+  }
+
+  static String updateReadDuration(id, userId, {showAvgSpendTime = true}) {
+    return "/api/v1/push-notification/$id/read-duration?userId=$userId&showAvgSpendTime=$showAvgSpendTime";
+  }
+
+  /// Notification Url ends here
+
 
   static String getFaqListUrl(userId) {
     return "faq_list";

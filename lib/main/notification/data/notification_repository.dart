@@ -27,4 +27,46 @@ class NotificationRepository implements INotificationBaseRepository {
       return response.body;
     }
   }
+
+  @override
+  Future receiveNotification(String path) {
+    // TODO: implement receiveNotification
+    throw UnimplementedError();
+  }
+
+  @override
+  Future receiveUnseenNotificationCount(String path) {
+    // TODO: implement receiveUnseenNotificationCount
+    throw UnimplementedError();
+  }
+
+  @override
+  Future updateNotification(String path) {
+    // TODO: implement updateNotification
+    throw UnimplementedError();
+  }
+
+  @override
+  Future updateNotificationAction(String path) {
+    // TODO: implement updateNotificationAction
+    throw UnimplementedError();
+  }
+
+  @override
+  Future updateNotificationCounter(String path) {
+    // TODO: implement updateNotificationCounter
+    throw UnimplementedError();
+  }
+
+  @override
+  Future updateReadDurationRemote(String path) {
+    // TODO: implement updateReadDurationRemote
+    throw UnimplementedError();
+  }
+
+  @override
+  Future updateViewStatus(String path) {
+    // TODO: implement updateViewStatus
+    throw UnimplementedError();
+  }
 }

@@ -31,7 +31,7 @@ class NotificationDetails extends GetView<NotificationDetailsController> {
                           padding: const EdgeInsets.all(8),
                           child: ClipRRect(
                               borderRadius: BorderRadius.circular(4),
-                              child: Image.network(controller.notification.value.imageUrl ?? ''))),
+                              child: Image.network(controller.notification.value.bannerUrl ?? ''))),
                       Padding(
                           padding: const EdgeInsets.symmetric(vertical: 8, horizontal: 12),
                           child: Text(controller.notification.value.title ?? '', style: CMEDTextUtils.header1TextStyle,)),
@@ -40,7 +40,7 @@ class NotificationDetails extends GetView<NotificationDetailsController> {
                           child: Text(controller.notification.value.description ?? '', style: CMEDTextUtils.labelTextStyle,)),
                       Padding(
                           padding: const EdgeInsets.symmetric(vertical: 8, horizontal: 12),
-                          child: Text('${controller.notification.value.date}', style: CMEDTextUtils.labelTextStyle,)),
+                          child: Text('${controller.notification.value.publishedAt}', style: CMEDTextUtils.labelTextStyle,)),
                     ],
                   ),
                 ),

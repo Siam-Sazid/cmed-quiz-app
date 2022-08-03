@@ -21,7 +21,7 @@ class NotificationDTO extends BaseDTO{
 
 
   NotificationDTO(
-      this.title,
+  {this.title,
       this.description,
       this.type,
       this.publishedAt,
@@ -37,7 +37,7 @@ class NotificationDTO extends BaseDTO{
       this.averageSpendTime,
       this.titleColor,
       this.subTitleColor,
-      this.backgroundColor);
+      this.backgroundColor});
 
   NotificationDTO.fromJson(Map<String, dynamic> json) {
     title = json['title'];
