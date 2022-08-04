@@ -20,14 +20,8 @@ class PrescriptionDataProvider extends GetConnect
   @override
   Future<List<PrescriptionDTO>> receiveData(String param) async {
     var prescriptions = [
-      PrescriptionDTO(
-          id: 0,
-          patientName: 'Yeassear Soumo',
-          prescribeDate: DateTime.now().millisecondsSinceEpoch),
-      PrescriptionDTO(
-          id: 1,
-          patientName: 'Mushfiqur Rahman',
-          prescribeDate: DateTime.now().millisecondsSinceEpoch)
+      PrescriptionDTO( 0, 'Yeassear Soumo', DateTime.now().millisecondsSinceEpoch),
+      PrescriptionDTO(1, 'Mushfiqur Rahman', DateTime.now().millisecondsSinceEpoch)
     ];
     return prescriptions;
   }

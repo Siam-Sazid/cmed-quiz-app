@@ -143,9 +143,9 @@ class CMEDHeaderWithoutBack extends BaseStatelessWidget {
 
   void showFamilyMemberList(){
     CMEDBottomSheetNavigator.openFamilyMemberListBottomSheet(items: [
-      FamilyMember(name: 'Samira Hoque',contactNumber: '01911987777',age: 'Age: 43',relation: 'Self'),
-      FamilyMember(name: 'Khaleda Akter',contactNumber: '0191198786',age: 'Age: 23',relation: 'Sister'),
-      FamilyMember(name: 'Kulsum Akter',contactNumber: '0191198332',age: 'Age: 2',relation: 'Sister'),
+      FamilyMember('Samira Hoque','01911987777', 25, 1),
+      FamilyMember('Khaleda Akter','0191198786', 23, 1),
+      FamilyMember('Kulsum Akter','0191198332', 29, 1),
     ]);
   }
 }

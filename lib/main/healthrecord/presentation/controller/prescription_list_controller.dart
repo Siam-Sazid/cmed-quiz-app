@@ -19,7 +19,7 @@ class PrescriptionListController extends IBaseController {
   getPrescriptions() {
     if (isLoading.isTrue) return;
     isLoading.value = true;
-    repository.receiveData(AllUrl.getPrescriptionListUrl()).then((value) {
+    repository.receiveData(AllUrl.getPrescriptionListUrl(0, 0, 0)).then((value) {
       isLoading.value = false;
       prescriptionList.value = value;
       debugPrint(value);

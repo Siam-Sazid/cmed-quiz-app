@@ -20,7 +20,7 @@ class LabReportListController extends IBaseController {
   getLabReports() {
     if (isLoading.isTrue) return;
     isLoading.value = true;
-    repository.receiveData(AllUrl.getLabReportListUrl()).then((value) {
+    repository.receiveData(AllUrl.getLabReportListUrl(0, 0, 0)).then((value) {
       isLoading.value = false;
       labReportList.value = value;
       debugPrint(value);

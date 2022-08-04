@@ -1,5 +1,3 @@
-import 'dart:ffi';
-
 class AllUrl {
   static String clientId = "client_id";
   static String clientSecret = "client_secret";

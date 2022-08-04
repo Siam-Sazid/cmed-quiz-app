@@ -29,10 +29,10 @@ class ItemFamilyMember extends StatelessWidget {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  Text(familyMember.name ?? '',
+                  Text(familyMember.firstNameEn ?? '',
                       style: CMEDTextUtils.listItemTitleTextStyle),
                   Text(
-                    familyMember.contactNumber ?? '',
+                    familyMember.phone ?? '',
                     style: CMEDTextUtils.listItemSubTitleTextStyle,
                   ),
                 ],
@@ -43,10 +43,10 @@ class ItemFamilyMember extends StatelessWidget {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.end,
             children:  [
-              Text(familyMember.relation ?? '',
+              Text(familyMember.relationWithHouseholdHead.toString() ?? '',
                   style: CMEDTextUtils.listItemSubTitleTextStyle),
               Text(
-                familyMember.age ?? '',
+                familyMember.birthday.toString() ?? '',
                 style: CMEDTextUtils.listItemSubTitleTextStyle,
               ),
 

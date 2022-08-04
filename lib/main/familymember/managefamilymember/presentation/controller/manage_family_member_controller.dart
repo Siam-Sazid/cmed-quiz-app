@@ -20,7 +20,7 @@ class ManageFamilyMemberController extends IBaseController {
   getSearchResult() {
     if (isLoading.isTrue) return;
     isLoading.value = true;
-    repository.receiveData(AllUrl.getFamilyMemberUrl()).then((value) {
+    repository.receiveData(AllUrl.getFamilyMembersUrl(0, 0, 0)).then((value) {
       isLoading.value = false;
       familyMemberList.value = value;
       debugPrint(value);
