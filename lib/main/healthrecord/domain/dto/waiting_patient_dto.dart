@@ -1,4 +1,4 @@
-class WaitingPatient {
+class WaitingPatientDTO {
   String? address;
   int? billAmount;
   String? billNo;
@@ -44,7 +44,7 @@ class WaitingPatient {
   String? updatedBy;
   String? updatedByPhone;
 
-  WaitingPatient(
+  WaitingPatientDTO(
       {this.address,
         this.billAmount,
         this.billNo,
@@ -90,7 +90,7 @@ class WaitingPatient {
         this.updatedBy,
         this.updatedByPhone});
 
-  WaitingPatient.fromJson(Map<String, dynamic> json) {
+  WaitingPatientDTO.fromJson(Map<String, dynamic> json) {
     address = json['address'];
     billAmount = json['billAmount'];
     billNo = json['billNo'];
@@ -185,4 +185,7 @@ class WaitingPatient {
     data['updatedByPhone'] = updatedByPhone;
     return data;
   }
+
+  static List<WaitingPatientDTO> listFromJson(list) =>
+      List<WaitingPatientDTO>.from(list.map((x) => WaitingPatientDTO.fromJson(x)));
 }
