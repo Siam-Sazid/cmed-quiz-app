@@ -1,34 +1,83 @@
 import 'package:cmed_user_app_flutter/base/base_dto.dart';
 
 class NotificationDTO extends BaseDTO{
-  int? id;
   String? title;
-  String? subtitle;
   String? description;
-  String? imageUrl;
-  int? date;
+  String? type;
+  int? publishedAt;
+  int? id;
+  String? uuid;
+  int? createdAt;
+  int? lastUpdated;
+  String? titleIconUrl;
+  String? subTitle;
+  String? bannerUrl;
+  int? viewCount;
+  int? clickCount;
+  int? averageSpendTime;
+  String? titleColor;
+  String? subTitleColor;
+  String? backgroundColor;
 
 
-  NotificationDTO(this.id, this.title, this.subtitle, this.description,
-      this.imageUrl, this.date);
+  NotificationDTO(
+  {this.title,
+      this.description,
+      this.type,
+      this.publishedAt,
+      this.id,
+      this.uuid,
+      this.createdAt,
+      this.lastUpdated,
+      this.titleIconUrl,
+      this.subTitle,
+      this.bannerUrl,
+      this.viewCount,
+      this.clickCount,
+      this.averageSpendTime,
+      this.titleColor,
+      this.subTitleColor,
+      this.backgroundColor});
 
   NotificationDTO.fromJson(Map<String, dynamic> json) {
-    id = json['id'];
     title = json['title'];
-    subtitle = json['subtitle'];
     description = json['description'];
-    imageUrl = json['imageUrl'];
-    date = json['date'];
+    type = json['type'];
+    publishedAt = json['publishedAt'];
+    id = json['id'];
+    uuid = json['uuid'];
+    createdAt = json['created_at'];
+    lastUpdated = json['last_updated'];
+    titleIconUrl = json['title_icon_url'];
+    subTitle = json['sub_title'];
+    bannerUrl = json['banner_url'];
+    viewCount = json['view_count'];
+    clickCount = json['click_count'];
+    averageSpendTime = json['average_spend_time'];
+    titleColor = json['title_color'];
+    subTitleColor = json['sub_title_color'];
+    backgroundColor = json['background_color'];
   }
 
   Map<String, dynamic> toJson() {
     final Map<String, dynamic> data = <String, dynamic>{};
-    data['id'] = id;
     data['title'] = title;
-    data['subtitle'] = subtitle;
     data['description'] = description;
-    data['imageUrl'] = imageUrl;
-    data['date'] = date;
+    data['type'] = type;
+    data['publishedAt'] = publishedAt;
+    data['id'] = id;
+    data['uuid'] = uuid;
+    data['created_at'] = createdAt;
+    data['last_updated'] = lastUpdated;
+    data['title_icon_url'] = titleIconUrl;
+    data['sub_title'] = subTitle;
+    data['banner_url'] = bannerUrl;
+    data['view_count'] = viewCount;
+    data['click_count'] = clickCount;
+    data['average_spend_time'] = averageSpendTime;
+    data['title_color'] = titleColor;
+    data['sub_title_color'] = subTitleColor;
+    data['background_color'] = backgroundColor;
     return data;
   }
 

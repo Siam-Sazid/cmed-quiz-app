@@ -11,24 +11,12 @@ class AllUrl {
     return "sign_up";
   }
 
-  static String getFamilyMemberUrl() {
-    return "family_member";
-  }
-
   static String getDoctorInfoUpUrl() {
     return "doctor_info";
   }
 
   static String getCmedAddListUrl() {
     return "cmed_add_list";
-  }
-
-  static String getLabReportListUrl() {
-    return "lab_report";
-  }
-
-  static String getPrescriptionListUrl() {
-    return "prescription";
   }
 
   static String getPrescriptionFileUrl(prescriptionId) {
@@ -51,9 +39,196 @@ class AllUrl {
     return "search";
   }
 
-  static String getNotificationListUrl(userId) {
-    return "notification_list";
+  /// Notification Url starts here
+
+  static String getNotificationListUrl(int userId, int page, int size) {
+    return "api/v1/push-notification/user/$userId?&page=$page&size=$size";
   }
+
+  static String getNotificationUrl(int id, {bool showAvgSpendTime = true}) {
+    return "/api/v1/push-notification/{id}/user?showAvgSpendTime=$showAvgSpendTime";
+  }
+
+  static String getUnseenNotificationCount(int userId) {
+    return "api/v1/push-notification/user/$userId/count/unviewed";
+  }
+
+  static String updateViewStatus(int userId, dynamic pushNotificationIds, bool viewed) {
+    return "api/v1/push-notification/user/$userId/viewed?pushNotificationId=$pushNotificationIds&viewed=$viewed";
+  }
+
+  //TODO send notification in @Body param
+  static String updateNotification(int id, dynamic notification) {
+    return "/api/v1/push-notification/$id";
+  }
+
+  //TODO send notification in @Body param
+  static String updateNotificationAction(int id, dynamic notification) {
+    return "/api/v1/push-notification/$id/actions";
+  }
+
+  static String updateNotificationCounter(int id, int userId, int clickedAt, {bool click = true}) {
+    return "/api/v1/push-notification/$id/counters?userId=$userId&click=$click&clickedAt=$clickedAt";
+  }
+
+  static String updateReadDuration(int id, int userId, {bool showAvgSpendTime = true}) {
+    return "/api/v1/push-notification/$id/read-duration?userId=$userId&showAvgSpendTime=$showAvgSpendTime";
+  }
+
+  /// Notification Url ends here
+
+  /// Prescription Url starts here
+
+  static String getPrescriptionListUrl(int userId, int page, int size) {
+    return "/api/v1/prescription/patient/$userId?&page=$page&size=$size";
+  }
+
+  /// Prescription Url ends here
+
+
+  /// Lab Report Url starts here
+
+  static String getLabReportListUrl(int userId, int page, int size) {
+    return "api/v1/lab/report/upload?user_id=$userId&page=$page&size=$size";
+  }
+
+  static String getLabReportInBase64Url(int id) {
+    return "/api/v1/lab/report/upload/view/$id";
+  }
+
+  //TODO send multipart as @Part file
+  static String uploadLabReportUrl(dynamic multipart, int userId, String fileType, String? name, String? doctorName, String? facilityName, int prescriptionDate, int? reportDate, String? reportName, String? labName) {
+    return "/api/v1/lab/report/upload?user_id=$userId&file_type=$fileType&name=$name&doctor_name=$doctorName&facility_name=$facilityName&prescription_date=$prescriptionDate&report_date=$reportDate&report_name=$reportName&lab_name=$labName";
+  }
+
+  /// Lab Report Url ends here
+
+
+  /// Measurement Url starts here
+
+  static String getMeasurementsUrl(int userId, int page, int size) {
+    return "api/v6/measurements?userId=$userId&page=$page&size=$size";
+  }
+
+  //TODO send measurement in @Body param
+  static String addMeasurementUrl(dynamic measurement) {
+    return "api/v6/measurements";
+  }
+
+  //TODO send measurement list in @Body param
+  static String addMeasurementsUrl(dynamic measurementList) {
+    return "api/v6/measurements/bulk";
+  }
+
+  /// Measurement Url ends here
+
+
+  /// FamilyMember Url starts here
+
+  static String getFamilyMemberOtpUrl(String userName, String phone) {
+    return "api/v6/members/{username}/get-add-family-member-otp?username=$userName&phone=$phone";
+  }
+
+  static String getFamilyMembersUrl(int userId, int page, int size) {
+    return "api/v6/members/my-family-members?userId=$userId&page=$page&size=$size";
+  }
+
+  static String getUserByUsernameUrl(String userName) {
+    return "api/v6/users/$userName";
+  }
+
+  //TODO send familyMember in @Body param
+  static String addFamilyMemberUrl(dynamic familyMember) {
+    return "api/v6/members";
+  }
+
+  //TODO send familyMember in @Body param
+  static String updateFamilyMemberUrl(int id, dynamic familyMember) {
+    return "api/v6/members/$id";
+  }
+
+  /// FamilyMember Url ends here
+
+
+  /// Feedback Url starts here
+
+  //TODO send feedback in @Body param
+  static String sendFeedbackUrl(dynamic feedback) {
+    return "/api/v6/feedbacks";
+  }
+
+  /// Feedback Url ends here
+
+  /// MasterData Url starts here
+
+  static String getMasterDataUrl() {
+    return "api/v6/label-registries";
+  }
+
+  /// MasterData Url ends here
+
+  /// Address Url starts here
+
+  static String getDivisionUrl(int page, int size) {
+    return "/api/v6/divisions?page=$page&size=$size";
+  }
+
+  static String getDistrictUrl(int page, int size) {
+    return "/api/v6/districts?page=$page&size=$size";
+  }
+
+  static String getThanaUrl(int page, int size) {
+    return "/api/v6/upazilas?page=$page&size=$size";
+  }
+
+  static String getUnionsUrl(int page, int size) {
+    return "/api/v6/unions?page=$page&size=$size";
+  }
+
+  static String getAddressUrl(int id, int page, int size) {
+    return "/api/v6/addresses/$id?page=$page&size=$size";
+  }
+
+  //TODO send address in @Body param
+  static String sendAddressUrl(dynamic address) {
+    return "/api/v6/addresses";
+  }
+
+  //TODO send address in @Body param
+  static String updateAddressUrl(int id, dynamic address) {
+    return "/api/v6/addresses/$id";
+  }
+
+  /// Address Url ends here
+
+  /// WaitingList Url starts here
+
+  static String getWaitingListUrl(int userId, int fromDate, int toDate, int status, int referTo, int page, int size) {
+    return "/api/v1/corporate/dhc/doctor/dashboard/patient/waiting?user_id=$userId&from_date=$fromDate&to_date=$toDate&status=$status&refer_to=$referTo&page=$page&size=$size";
+  }
+
+  /// WaitingList Url ends here
+
+  /// Referral Url starts here
+
+  static String getReferralsUrl(int userId, int createdBy, int prescriptionId, int page, int size) {
+    return "/api/v1/referrals?user_id=$userId&created_by=$createdBy&prescription_id=$prescriptionId&page=$page&size=$size";
+  }
+
+  //TODO send address in @Body param
+  static String sendReferralUrl(dynamic referral) {
+    return "/api/v1/referrals";
+  }
+
+  /// Referral Url ends here
+
+  /// Facility Url starts here
+
+  static String getFacilitiesUrl(String? query, int page, int size) {
+    return "api/v6/facility?q=$query&page=$page&size=$size";
+  }
+
+  /// Facility Url ends here
 
   static String getFaqListUrl(userId) {
     return "faq_list";

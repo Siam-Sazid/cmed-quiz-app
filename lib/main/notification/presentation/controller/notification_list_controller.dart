@@ -1,10 +1,13 @@
+import 'package:cmed_user_app_flutter/base/base_response_dto.dart';
+import 'package:cmed_user_app_flutter/main/notification/domain/dto/notification_dto.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import '../../../../api/all_url.dart';
 import '../../../../base/base_controller.dart';
 import '../../../../base/base_repositroy.dart';
 
-class NotificationListController extends IBaseController {
+class NotificationListController extends IBaseController
+    with StateMixin<List<Notification>> {
   var notificationList = [].obs;
   final IBaseRepository repository;
 
@@ -17,12 +20,17 @@ class NotificationListController extends IBaseController {
   }
 
   getNotifications(int userId) {
-    if (isLoading.isTrue) return;
-    isLoading.value = true;
-    repository.receiveData(AllUrl.getNotificationListUrl(userId)).then((value) {
-      isLoading.value = false;
-      notificationList.value = value;
-      debugPrint(value);
+    change(state, status: RxStatus.loading());
+    repository.receiveData(AllUrl.getNotificationListUrl(
+        userId, 0, 10)).then((value) {
+      var response = (value as Response<BaseResponseDTO<List<NotificationDTO>>>);
+      if (response.isOk) {
+        change(null, status: RxStatus.success());
+      } else {
+        change(null, status: RxStatus.error());
+      }
+      debugPrint(response.toString());
     });
+    change(state, status: RxStatus.error("error"));
   }
 }

@@ -1,67 +1,83 @@
 import '../../../../base/base_dto.dart';
 
 class LabReportDTO extends BaseDTO {
-  int? id;
   String? name;
+  int? referralId;
+  int? id;
+  String? uuid;
+  int? createdAt;
+  int? lastUpdated;
   String? facilityName;
+  int? reportDate;
   String? fileLink;
   String? fileType;
+  int? userId;
+  int? prescriptionId;
+  String? doctorName;
   String? reportName;
   String? labName;
+  int? prescriptionDate;
   String? uploadedBy;
-  int? userId;
-  int? reportDate;
-  int? lastUpdated;
-  int? createdAt;
-  String? uuid;
 
 
   LabReportDTO(
-      this.id,
       this.name,
+      this.referralId,
+      this.id,
+      this.uuid,
+      this.createdAt,
+      this.lastUpdated,
       this.facilityName,
+      this.reportDate,
       this.fileLink,
       this.fileType,
+      this.userId,
+      this.prescriptionId,
+      this.doctorName,
       this.reportName,
       this.labName,
-      this.uploadedBy,
-      this.userId,
-      this.reportDate,
-      this.lastUpdated,
-      this.createdAt,
-      this.uuid);
+      this.prescriptionDate,
+      this.uploadedBy);
 
   LabReportDTO.fromJson(Map<String, dynamic> json) {
-    id = json['id'];
     name = json['name'];
+    referralId = json['referralId'];
+    id = json['id'];
+    uuid = json['uuid'];
+    createdAt = json['created_at'];
+    lastUpdated = json['last_updated'];
     facilityName = json['facility_name'];
+    reportDate = json['report_date'];
     fileLink = json['file_link'];
     fileType = json['file_type'];
+    userId = json['user_id'];
+    prescriptionId = json['prescription_id'];
+    doctorName = json['doctor_name'];
     reportName = json['report_name'];
     labName = json['lab_name'];
+    prescriptionDate = json['prescription_date'];
     uploadedBy = json['uploaded_by'];
-    userId = json['user_id'];
-    reportDate = json['report_date'];
-    lastUpdated = json['last_updated'];
-    createdAt = json['created_at'];
-    uuid = json['uuid'];
   }
 
   Map<String, dynamic> toJson() {
     final Map<String, dynamic> data = <String, dynamic>{};
-    data['id'] = id;
     data['name'] = name;
+    data['referralId'] = referralId;
+    data['id'] = id;
+    data['uuid'] = uuid;
+    data['created_at'] = createdAt;
+    data['last_updated'] = lastUpdated;
     data['facility_name'] = facilityName;
+    data['report_date'] = reportDate;
     data['file_link'] = fileLink;
-    data['file_link'] = fileType;
+    data['file_type'] = fileType;
+    data['user_id'] = userId;
+    data['prescription_id'] = prescriptionId;
+    data['doctor_name'] = doctorName;
     data['report_name'] = reportName;
     data['lab_name'] = labName;
+    data['prescription_date'] = prescriptionDate;
     data['uploaded_by'] = uploadedBy;
-    data['user_id'] = userId;
-    data['report_date'] = reportDate;
-    data['last_updated'] = lastUpdated;
-    data['created_at'] = createdAt;
-    data['uuid'] = uuid;
     return data;
   }
 

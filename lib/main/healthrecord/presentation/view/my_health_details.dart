@@ -42,7 +42,7 @@ class MyHealthDetails extends GetView<MyHealthDetailsController> {
               const SizedBox(
                 height: 8,
               ),
-              ItemMyHealthMeasurement(MeasurementDTO(0, "TEMP", "Temperature", "Normal", DateTime.now().millisecondsSinceEpoch, "99.0", "C"))
+              ItemMyHealthMeasurement(MeasurementDTO(0, 1, {'value1':'65','value2':'168'}, 0, 0),)
             ],
           ),
         ),

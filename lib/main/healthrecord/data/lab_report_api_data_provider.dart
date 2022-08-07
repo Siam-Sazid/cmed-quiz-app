@@ -21,48 +21,7 @@ class LabReportDataProvider extends GetConnect
   @override
   Future<List<LabReportDTO>> receiveData(String param) async {
     var labReports = [
-      LabReportDTO(
-          0,
-          'CBC',
-          'Popular Diagnostics',
-          '',
-          '',
-          'Lab Name',
-          'Mahfuj',
-          '',
-          103845843,
-          48239239,
-          3458938,
-          4594353,
-          'hola-uuid-iidd'),
-      LabReportDTO(
-          1,
-          'Urin RE',
-          'Popular Diagnostics',
-          '',
-          '',
-          'Lab Name',
-          'Mahfuj',
-          '',
-          103845843,
-          48239239,
-          3458938,
-          4594353,
-          'hola-uuid-iidd'),
-      LabReportDTO(
-          2,
-          'X-Ray',
-          'Popular Diagnostics',
-          '',
-          '',
-          'Lab Name',
-          'Mahfuj',
-          '',
-          103845843,
-          48239239,
-          3458938,
-          4594353,
-          'hola-uuid-iidd'),
+      LabReportDTO("name", 0, 0, "ierajh-uuid-djhf", 0, 0, "facilityName", 0, "", "", 0, 0, "", "", "", 0, ""),
     ];
     return labReports;
   }

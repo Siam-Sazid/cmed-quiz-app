@@ -1,49 +1,24 @@
 import 'dart:io';
 
+import 'package:cmed_user_app_flutter/data/api_data_provider.dart';
 import 'package:get/get_connect/connect.dart';
 
+import '../../../base/base_response_dto.dart';
 import '../../../env/environment.dart';
 import '../domain/dto/notification_dto.dart';
 import 'i_notification_remote_data_provider.dart';
 
-class NotificationDataProvider extends GetConnect
+class NotificationDataProvider extends IRemoteDataProvider
     implements INotificationRemoteDataProvider {
+
   @override
   void onInit() {
     super.onInit();
-    httpClient.defaultDecoder = (list) => List<NotificationDTO>.from(
-        list.map((x) => NotificationDTO.fromJson(x)));
-    httpClient.timeout = const Duration(seconds: 20);
-    httpClient.baseUrl = Environment.environment?.baseUrl;
+    initDecoder((data) =>  NotificationDTO.listFromJson(data));
   }
 
   @override
-  Future<List<NotificationDTO>> receiveData(String param) async {
-    var prescriptions = [
-      NotificationDTO(
-          0,
-          'Notification Title',
-          'Notification Subtitle',
-          'Notification Description',
-          'http://cmed-core.com/api/notification/image/0',
-          DateTime.now().millisecondsSinceEpoch),
-      NotificationDTO(
-          1,
-          'Notification Title',
-          'It is a long established fact that a reader will be distracted by the readable content of a page when looking at its layout. The point of using Lorem Ipsum is that it has a more-or-less normal distribution of letters, as opposed to using \'Content here, content here\',',
-          'It is a long established fact that a reader will be distracted by the readable content of a page when looking at its layout. The point of using Lorem Ipsum is that it has a more-or-less normal distribution of letters, as opposed to using \'Content here, content here\',',
-          'http://cmed-core.com/api/notification/image/0',
-          DateTime.now().millisecondsSinceEpoch),
-      NotificationDTO(
-          2,
-          'Notification Title',
-          'It is a long established fact that a reader will be distracted by the readable content of a page when looking at its layout. The point of using Lorem Ipsum is that it has a more-or-less normal distribution of letters, as opposed to using \'Content here, content here\',',
-          'It is a long established fact that a reader will be distracted by the readable content of a page when looking at its layout. The point of using Lorem Ipsum is that it has a more-or-less normal distribution of letters, as opposed to using \'Content here, content here\',',
-          'http://cmed-core.com/api/notification/image/0',
-          DateTime.now().millisecondsSinceEpoch),
-    ];
-    return prescriptions;
-  }
+  Future<Response<BaseResponseDTO<List<NotificationDTO?>>>> receiveData(String path) => get<BaseResponseDTO<List<NotificationDTO>>>(path);
 
   @override
   Future sendData(data, String param) {
@@ -51,7 +26,44 @@ class NotificationDataProvider extends GetConnect
   }
 
   @override
-  Future<Response<File?>> receiveNotificationFile(String path) {
-    return get<File?>(path);
+  Future receiveNotification(String path) {
+    // TODO: implement receiveNotification
+    throw UnimplementedError();
+  }
+
+  @override
+  Future receiveUnseenNotificationCount(String path) {
+    // TODO: implement receiveUnseenNotificationCount
+    throw UnimplementedError();
+  }
+
+  @override
+  Future updateNotification(String path) {
+    // TODO: implement updateNotification
+    throw UnimplementedError();
+  }
+
+  @override
+  Future updateNotificationAction(String path) {
+    // TODO: implement updateNotificationAction
+    throw UnimplementedError();
+  }
+
+  @override
+  Future updateNotificationCounter(String path) {
+    // TODO: implement updateNotificationCounter
+    throw UnimplementedError();
+  }
+
+  @override
+  Future updateReadDurationRemote(String path) {
+    // TODO: implement updateReadDurationRemote
+    throw UnimplementedError();
+  }
+
+  @override
+  Future updateViewStatus(String path) {
+    // TODO: implement updateViewStatus
+    throw UnimplementedError();
   }
 }

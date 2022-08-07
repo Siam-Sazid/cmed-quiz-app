@@ -43,7 +43,7 @@ class ItemPrescription extends StatelessWidget {
             ],
           ),
           subtitle: Text(
-            "${item.prescribeDate ?? ''}" ,
+            "${item.createdAt ?? ''}" ,
             style: const TextStyle(color: CMEDColor.blackColor, fontSize: 10),
           ),
         ),

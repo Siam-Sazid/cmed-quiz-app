@@ -45,7 +45,7 @@ class ItemNotification extends StatelessWidget {
                           padding: const EdgeInsets.symmetric(
                               vertical: 2, horizontal: 8),
                           child: Text(
-                            '${item.subtitle}',
+                            '${item.subTitle}',
                             style: CMEDTextUtils.itemSubtitleTextStyle,
                             maxLines: 3,
                           ),
@@ -55,7 +55,7 @@ class ItemNotification extends StatelessWidget {
                               vertical: 2, horizontal: 8),
                           child: Row(
                             children: [
-                              Text('${item.date}',
+                              Text('${item.publishedAt}',
                                   style: CMEDTextUtils.itemSubtitleTextStyle),
                               const Spacer(),
                               const Text('See More',
