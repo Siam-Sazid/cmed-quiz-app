@@ -53,4 +53,7 @@ class Feedback {
     data['responded_by'] = respondedBy;
     return data;
   }
+
+  static List<Feedback> listFromJson(list) =>
+      List<Feedback>.from(list.map((x) => Feedback.fromJson(x)));
 }

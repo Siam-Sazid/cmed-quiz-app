@@ -169,10 +169,6 @@ class AllUrl {
 
   /// Address Url starts here
 
-  static String getUnionsUrl(int page, int size) {
-    return "/api/v6/unions?page=$page&size=$size";
-  }
-
   static String getDivisionUrl(int page, int size) {
     return "/api/v6/divisions?page=$page&size=$size";
   }
@@ -183,6 +179,10 @@ class AllUrl {
 
   static String getThanaUrl(int page, int size) {
     return "/api/v6/upazilas?page=$page&size=$size";
+  }
+
+  static String getUnionsUrl(int page, int size) {
+    return "/api/v6/unions?page=$page&size=$size";
   }
 
   static String getAddressUrl(int id, int page, int size) {
