@@ -43,13 +43,13 @@ class ItemManageFamilyMember extends StatelessWidget {
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      Text(familyMember.firstNameEn ?? '',
+                      Text("${familyMember.firstNameEn}",
                           style: CMEDTextUtils.listItemTitleTextStyle),
                       const SizedBox(
                         height: 4,
                       ),
                       Text(
-                        familyMember.phone ?? '',
+                        "${familyMember.phone}",
                         style: CMEDTextUtils.listItemSubTitleTextStyle,
                       ),
                     ],
@@ -60,13 +60,13 @@ class ItemManageFamilyMember extends StatelessWidget {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.end,
                 children:  [
-                  Text(familyMember.relationWithHouseholdHead.toString() ?? '',
+                  Text("${familyMember.relationWithHouseholdHead}",
                       style: CMEDTextUtils.listItemSubTitleTextStyle),
                   const SizedBox(
                     height: 4,
                   ),
                   Text(
-                    familyMember.birthday.toString() ?? '',
+                    "${familyMember.birthday}",
                     style: CMEDTextUtils.listItemSubTitleTextStyle,
                   ),
 

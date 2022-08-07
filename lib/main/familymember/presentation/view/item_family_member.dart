@@ -43,10 +43,10 @@ class ItemFamilyMember extends StatelessWidget {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.end,
             children:  [
-              Text(familyMember.relationWithHouseholdHead.toString() ?? '',
+              Text("${familyMember.relationWithHouseholdHead}",
                   style: CMEDTextUtils.listItemSubTitleTextStyle),
               Text(
-                familyMember.birthday.toString() ?? '',
+                "${familyMember.birthday}",
                 style: CMEDTextUtils.listItemSubTitleTextStyle,
               ),
 

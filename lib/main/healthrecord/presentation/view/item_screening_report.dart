@@ -39,14 +39,14 @@ class ItemScreeningReport extends StatelessWidget {
                         Padding(
                           padding: const EdgeInsets.symmetric(
                               vertical: 2, horizontal: 8),
-                          child: Text('${item.name}',
+                          child: Text('${item.measurementTypeCodeId}',
                               style: CMEDTextUtils.itemTitleTextStyle),
                         ),
                         Padding(
                           padding: const EdgeInsets.symmetric(
                               vertical: 2, horizontal: 8),
                           child: Text(
-                            item.status ?? '',
+                            item.result?.status ?? '',
                             style: const TextStyle(
                                 color: Colors.green,
                                 fontSize: 14,
@@ -56,7 +56,7 @@ class ItemScreeningReport extends StatelessWidget {
                         Padding(
                           padding: const EdgeInsets.symmetric(
                               vertical: 2, horizontal: 8),
-                          child: Text('Date: ${item.date}',
+                          child: Text('Date: ${item.measuredAt}',
                               style: CMEDTextUtils.itemSubtitleTextStyle),
                         ),
                       ],
@@ -66,8 +66,8 @@ class ItemScreeningReport extends StatelessWidget {
                   padding: const EdgeInsets.all(12), child:
               Row(
                 children: [
-                  Text(item.value ?? ''),
-                  Text(item.unit ?? '')
+                  Text("${item.result?.value}"),
+                  Text("${item.measurementTypeCodeId}")
                 ],
               ),)
             ],

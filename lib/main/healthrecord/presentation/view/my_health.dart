@@ -63,12 +63,12 @@ class MyHealth extends GetView<MyHealthController> {
                                   Column(
                                     children: [
                                       ItemHealthStatusLeft(
-                                          MeasurementDTO(0, '', '', '', 0, '', '')),
+                                          MeasurementDTO(0, 1, {'value1':'65','value2':'168'}, 0, 0),),
                                       const SizedBox(
                                         height: 36,
                                       ),
                                       ItemHealthStatusLeft(
-                                          MeasurementDTO(0, '', '', '', 0, '', ''))
+                                          MeasurementDTO(0, 1, {'value1':'65','value2':'168'}, 0, 0),)
                                     ],
                                   ),
                                   const Spacer(),
@@ -78,12 +78,12 @@ class MyHealth extends GetView<MyHealthController> {
                                   Column(
                                     children: [
                                       ItemHealthStatusRight(
-                                          MeasurementDTO(0, '', '', '', 0, '', '')),
+                                          MeasurementDTO(0, 1, {'value1':'65','value2':'168'}, 0, 0),),
                                       const SizedBox(
                                         height: 36,
                                       ),
                                       ItemHealthStatusRight(
-                                          MeasurementDTO(0, '', '', '', 0, '', ''))
+                                          MeasurementDTO(0, 1, {'value1':'65','value2':'168'}, 0, 0),)
                                     ],
                                   ),
                                 ],

@@ -14,10 +14,7 @@ class MyHealthDataProvider extends IRemoteDataProvider {
   @override
   Future<List<MeasurementDTO>> receiveData(String param) async {
     var measurements = [
-      MeasurementDTO(0, "TEMP", "Temperature", "Normal", DateTime.now().millisecondsSinceEpoch, "99.0", "C"),
-      MeasurementDTO(1, "BMI", "Body Mass Index", "Normal", DateTime.now().millisecondsSinceEpoch, "23.0", null),
-      MeasurementDTO(2, "BP", "Blood Pressure", "Normal", DateTime.now().millisecondsSinceEpoch, "120/80", "mmHg"),
-      MeasurementDTO(3, "SPO2", "Oxygen Saturation", "Normal", DateTime.now().millisecondsSinceEpoch, "99", "%"),
+      MeasurementDTO(0, 1, {'value1':'65','value2':'168'}, 0, 0),
     ];
     return measurements;
   }
