@@ -146,6 +146,7 @@ class Languages extends Translations {
           'error_message_invalid_phone': 'Please enter valid mobile number.',
           'error_message_invalid_password': 'Password must be greater than 6 characters.',
           'label_new_user': 'New User?',
+          'label_search_by_test_name': 'Search by Test Name',
 
         },
         'bn_BD': {
@@ -293,6 +294,7 @@ class Languages extends Translations {
           'error_message_invalid_password': 'Password must be greater than 6 characters.',
           'label_new_user': 'New User?',
 
+          'label_search_by_test_name': 'Search by Test Name',
         },
       };
 }

@@ -3,10 +3,12 @@ import 'package:cmed_user_app_flutter/main/healthrecord/presentation/view/lab_re
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
+import '../../../../widget/bottomsheet/lab_test_list_bottom_sheet.dart';
 import '../../../../widget/cmed_filtering_and_sort_options.dart';
 import '../../../../widget/cmed_from_to_date_picker.dart';
 import '../../../../widget/cmed_header_with_back.dart';
 import '../../../../widget/cmed_white_elevated_icon_button.dart';
+import '../../domain/dto/lab_test_dto.dart';
 import 'item_lab_report.dart';
 
 class LabReportList extends GetView<LabReportListController> {
@@ -44,8 +46,13 @@ class LabReportList extends GetView<LabReportListController> {
               const EdgeInsets.symmetric(horizontal: 12.0, vertical: 2),
               child: CMEDFilteringAndSortOption(
                 SizedBox(width: MediaQuery.of(context).size.width,
-                  height: 240,
-                  child: const Card(child: Text('Lab Report filtering'),),),
+                  height: 420,
+                  child:  LabTestListBottomSheet(
+                    labTestList: [
+                      LabTestDTO(0, 'CBC', 1234, 'uuid'),
+                      LabTestDTO(1, 'Urine RME', 1235, 'uuid'),
+                    ],
+                  ),),
                 onClickSortButton: () => {
                   debugPrint("onClickSortButton click"),
                 },
