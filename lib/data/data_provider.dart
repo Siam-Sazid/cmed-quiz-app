@@ -1,4 +1,4 @@
 abstract class IDataProvider{
-  Future receiveData(String param);
+  Future receiveData(String path);
   Future sendData(dynamic data,String param);
 }

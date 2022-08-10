@@ -1,9 +1,7 @@
 import 'package:cmed_user_app_flutter/base/base_stateless_widget.dart';
-import 'package:cmed_user_app_flutter/main/familymember/domain/dto/family_member_dto.dart';
 import 'package:flutter/material.dart';
 import '../utils/color_util.dart';
 import '../utils/text_utils.dart';
-import 'bottomsheet/bottom_sheet_navigator.dart';
 
 class CMEDHeaderWithoutBack extends BaseStatelessWidget {
   Function? onClickAction;
@@ -64,7 +62,6 @@ class CMEDHeaderWithoutBack extends BaseStatelessWidget {
                     children: [
                       InkWell(
                         onTap: () => {
-                          showFamilyMemberList(),
                           if (onClickAction != null) {onClickAction!()},
                         },
                         child: Text(
@@ -74,7 +71,6 @@ class CMEDHeaderWithoutBack extends BaseStatelessWidget {
                       ),
                       InkWell(
                           onTap: () => {
-                            showFamilyMemberList(),
                                 if (onClickAction != null) {onClickAction!()},
                               },
                           child: const SizedBox(
@@ -84,7 +80,6 @@ class CMEDHeaderWithoutBack extends BaseStatelessWidget {
                         children: [
                           InkWell(
                             onTap: () => {
-                              showFamilyMemberList(),
                               if (onClickAction != null)
                                 {onClickAction!()},
                             },
@@ -141,11 +136,4 @@ class CMEDHeaderWithoutBack extends BaseStatelessWidget {
     );
   }
 
-  void showFamilyMemberList(){
-    CMEDBottomSheetNavigator.openFamilyMemberListBottomSheet(items: [
-      FamilyMember('Samira Hoque','01911987777', 25, 1),
-      FamilyMember('Khaleda Akter','0191198786', 23, 1),
-      FamilyMember('Kulsum Akter','0191198332', 29, 1),
-    ]);
-  }
 }

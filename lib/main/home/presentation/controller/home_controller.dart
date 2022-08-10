@@ -2,13 +2,19 @@ import 'package:flutter/cupertino.dart';
 import 'package:get/get.dart';
 
 import '../../../../api/all_url.dart';
+import '../../../../api/api_constant.dart';
 import '../../../../base/base_controller.dart';
 import '../../../../base/base_repositroy.dart';
+import '../../../familymember/domain/dto/family_member_dto.dart';
+import '../../data/i_doctor_info_base_repository.dart';
 
 class HomeController extends IBaseController{
   var doctorInfoList = [].obs;
+  var notificationCount = 0.obs;
+  var familyMemberList = <FamilyMember>[].obs;
   final IBaseRepository repository;
-  HomeController({required this.repository});
+  final IDoctorInfoBaseRepository? doctorInfoRepository;
+  HomeController({required this.repository,this.doctorInfoRepository});
 
 
 
@@ -16,16 +22,26 @@ class HomeController extends IBaseController{
   @override
   void onInit() {
     super.onInit();
-    getSearchResult();
+    getAvailableDoctorList();
+    getFamilyMember();
   }
 
-  getSearchResult() {
+  getFamilyMember(){
+    repository.receiveData(AllUrl.getFamilyMembersUrl(loggedUserDTO?.loggedUserProfile?.userId ?? 0, ApiConstant.DEFAULT_PAGE_NUMBER, ApiConstant.PAGE_SIZE)).then((value){
+      debugPrint("value:$value");
+      if(value!=null) {
+        familyMemberList.value = value;
+      }
+    });
+  }
+
+  getAvailableDoctorList() {
     if (isLoading.isTrue) return;
-    isLoading.value = true;
-    repository.receiveData(AllUrl.getDoctorInfoUpUrl()).then((value) {
-      isLoading.value = false;
-      doctorInfoList.value = value;
-      debugPrint(value);
+       isLoading.value = true;
+       doctorInfoRepository?.receiveData(AllUrl.getAvailableDoctorListUrl()).then((value) {
+       isLoading.value = false;
+       doctorInfoList.value = value;
+       debugPrint("value:$value");
     });
   }
 

@@ -1,4 +1,5 @@
 import 'package:avatar_glow/avatar_glow.dart';
+import 'package:cmed_user_app_flutter/base/base_stateless_widget.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:get/get.dart';
@@ -8,20 +9,14 @@ import '../../main/familymember/domain/dto/family_member_dto.dart';
 import '../../main/familymember/managefamilymember/presentation/view/manage_family_member_page.dart';
 import '../../main/familymember/presentation/view/item_family_member.dart';
 import '../../utils/color_util.dart';
+import '../no_data_available.dart';
 
-class FamilyMemberListBottomSheet extends StatefulWidget {
+class FamilyMemberListBottomSheet extends BaseStatelessWidget {
   List<FamilyMember>? familyMemberList;
   Function? addNewMemberAction;
   Function? manageFamilyMemberAction;
   FamilyMemberListBottomSheet({Key? key,this.familyMemberList,this.addNewMemberAction,this.manageFamilyMemberAction}) : super(key: key);
 
-  @override
-  State<FamilyMemberListBottomSheet> createState() =>
-      _FamilyMemberListBottomSheetState();
-}
-
-class _FamilyMemberListBottomSheetState
-    extends State<FamilyMemberListBottomSheet> {
   @override
   Widget build(BuildContext context) {
     return InkWell(
@@ -30,7 +25,7 @@ class _FamilyMemberListBottomSheetState
       },
       child: Container(
         width: MediaQuery.of(context).size.width,
-        height: (MediaQuery.of(context).size.height / 2),
+        height: familyMemberList == null ?(MediaQuery.of(context).size.height / 2.8):(MediaQuery.of(context).size.height / 2),
         color: CMEDColor.whiteColor,
         child: Padding(
             padding: const EdgeInsets.all(0.0),
@@ -100,14 +95,14 @@ class _FamilyMemberListBottomSheetState
                   ),
                 ),
                 Visibility(
-                  visible: widget.familyMemberList!=null  && widget.familyMemberList!.isNotEmpty,
+                  visible: familyMemberList!=null  && familyMemberList!.isNotEmpty,
                   child: Expanded(
                     child: Scrollbar(
                       child: ListView.builder(
-                        itemCount: widget.familyMemberList!.length,
+                        itemCount: familyMemberList?.length ?? 0,
                         itemBuilder: (BuildContext context, int index) {
                           return ItemFamilyMember(
-                              widget.familyMemberList![index],
+                            familyMemberList![index],
                             onClickAction: () => {},
                           );
                         },
@@ -115,16 +110,18 @@ class _FamilyMemberListBottomSheetState
                     ),
                   ),
                 ),
+                Visibility(
+                    visible: familyMemberList==null  || familyMemberList!.isEmpty,
+                    child: const SizedBox(height: 8.0,)),
+
+               Visibility(
+                   visible: familyMemberList==null  || familyMemberList!.isEmpty,
+                   child: NoDataView(message: 'message_no_family_member'.tr,)),
                 const SizedBox(
                   height: 4,
                 ),
                 InkWell(
                   onTap: (){
-                    debugPrint("click on manageFamilyMemberAction");
-                    // if(widget.manageFamilyMemberAction!=null){
-                    //   widget.manageFamilyMemberAction!();
-                    //
-                    // }
                     Get.toNamed(ManageFamilyMemberPage.PATH);
                   },
                   child: Row(
@@ -167,10 +164,6 @@ class _FamilyMemberListBottomSheetState
                 ),
                 InkWell(
                   onTap: (){
-                    debugPrint("click on addNewMemberAction");
-                    // if(widget.addNewMemberAction!=null){
-                    //   widget.addNewMemberAction!();
-                    // }
                     Get.toNamed(AddFamilyMemberPage.PATH);
                   },
                   child: Row(
@@ -217,3 +210,4 @@ class _FamilyMemberListBottomSheetState
     );
   }
 }
+

@@ -8,6 +8,7 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:get_storage/get_storage.dart';
 import '../../base/base_stateless_widget.dart';
+import '../../main/home/presentation/controller/home_controller.dart';
 import '../../main/notification/presentation/view/notification_list.dart';
 import '../../main/profile/presentation/view/profile_tab_holder.dart';
 import '../../prefkey/pref_key.dart';
@@ -16,7 +17,9 @@ import '../dialog/cmed_dialog.dart';
 import 'drawer_menu_item.dart';
 
 class CMEDRightDrawer extends BaseStatelessWidget {
-  CMEDRightDrawer({Key? key}) : super(key: key);
+  HomeController controller;
+
+  CMEDRightDrawer(this.controller,{Key? key}) : super(key: key);
 
   @override
   Widget build(BuildContext context) {
@@ -69,8 +72,8 @@ class CMEDRightDrawer extends BaseStatelessWidget {
                               child: Column(
                                 crossAxisAlignment: CrossAxisAlignment.start,
                                 children: [
-                                   Text(
-                                   getSelectedDTO()?.getFullName() ?? '',
+                                  Text(
+                                    getSelectedDTO()?.getFullName() ?? '',
                                     style: const TextStyle(
                                         fontSize: 14,
                                         color: CMEDColor.primaryColor,
@@ -124,7 +127,7 @@ class CMEDRightDrawer extends BaseStatelessWidget {
                     NotificationList.PATH,
                   )
                 },
-                notificationCount: 1000,
+                notificationCount: controller.notificationCount.value,
               ),
               DrawerMenuItem(
                 'label_faq'.tr,
@@ -192,7 +195,7 @@ class CMEDRightDrawer extends BaseStatelessWidget {
     // getStorage.write(PrefKey.keyLoggedUserDTO, null);
     // getStorage.write(PrefKey.keySelectedUserDTO, null);
     Future.delayed(Duration.zero, () async {
-      Get.off(LoginPage(),binding: LoginBinding());
+      Get.off(LoginPage(), binding: LoginBinding());
     });
   }
 }

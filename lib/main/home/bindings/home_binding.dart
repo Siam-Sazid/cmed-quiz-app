@@ -15,9 +15,13 @@ import '../data/doctor_repository.dart';
 class HomeBinding extends BaseBinding{
   @override
   void dependencies() {
+    Get.put(HomeDataProvider());
+    Get.put(HomeRepository(Get.find<HomeDataProvider>()));
+
     Get.put(DoctorInfoDataProvider());
     Get.put(DoctorInfoRepository(Get.find<DoctorInfoDataProvider>()));
-    Get.put(HomeController(repository: Get.find<DoctorInfoRepository>()));
+
+    Get.put(HomeController(repository: Get.find<HomeRepository>(),doctorInfoRepository:Get.find<DoctorInfoRepository>() ));
   }
 
 }

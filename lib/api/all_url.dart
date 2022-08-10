@@ -15,12 +15,13 @@ class AllUrl {
     return "sign_up";
   }
 
-  static String getDoctorInfoUpUrl() {
+  static String getAvailableDoctorListUrl() {
     return "doctor_info";
   }
 
   static String getCmedAddListUrl() {
-    return "cmed_add_list";
+    return ""
+        "";
   }
 
   static String getPrescriptionFileUrl(prescriptionId) {

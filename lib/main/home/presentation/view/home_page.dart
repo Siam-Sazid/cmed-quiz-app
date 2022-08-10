@@ -26,18 +26,21 @@ class HomePage extends GetView<HomeController> {
   Widget build(BuildContext context) {
     return Scaffold(
       key: scaffoldKey,
-      endDrawer: CMEDRightDrawer(),
+      endDrawer: CMEDRightDrawer(controller),
       body: SafeArea(
         child: Column(
           children: [
             CMEDHeaderWithoutBack(
+              onClickAction: ()=>{
+                showFamilyMemberList(),
+              },
               onNavigationClick: () => {
                 if (scaffoldKey.currentState!.isDrawerOpen)
                   scaffoldKey.currentState!.closeEndDrawer()
                 else
                   scaffoldKey.currentState!.openEndDrawer()
               },
-              notificationCount: 1,
+              notificationCount: controller.notificationCount.value,
             ),
             const SizedBox(
               height: 4.0,
@@ -174,35 +177,41 @@ class HomePage extends GetView<HomeController> {
                     const SizedBox(
                       height: 16.0,
                     ),
-                    Row(
-                      children: const [
-                        Padding(
-                          padding: EdgeInsets.only(left: 16.0),
-                          child: Text("Doctors In Our Platform",
-                              style: TextStyle(
-                                fontSize: 14.0,
-                                color: CMEDColor.blackColor,
-                                fontWeight: FontWeight.bold,
-                              )),
-                        ),
-                      ],
+                    Visibility(
+                      visible: controller.doctorInfoList.isNotEmpty,
+                      child: Row(
+                        children:  [
+                          Padding(
+                            padding: const EdgeInsets.only(left: 16.0),
+                            child: Text('label_doctor_in_our_platform'.tr,
+                                style: const TextStyle(
+                                  fontSize: 14.0,
+                                  color: CMEDColor.blackColor,
+                                  fontWeight: FontWeight.bold,
+                                )),
+                          ),
+                        ],
+                      ),
                     ),
                     const SizedBox(
                       height: 4.0,
                     ),
-                    SizedBox(
-                      height: 240.0,
-                      child: Obx(
-                        () => Padding(
-                          padding: const EdgeInsets.all(4.0),
-                          child: ListView.builder(
-                            scrollDirection: Axis.horizontal,
-                            itemCount: controller.doctorInfoList.length,
-                            itemBuilder: (BuildContext context, int index) {
-                              return AvailableDoctorAds(
-                                controller.doctorInfoList[index],
-                              );
-                            },
+                    Visibility(
+                      visible: controller.doctorInfoList.isNotEmpty,
+                      child: SizedBox(
+                        height: 240.0,
+                        child: Obx(
+                          () => Padding(
+                            padding: const EdgeInsets.all(4.0),
+                            child: ListView.builder(
+                              scrollDirection: Axis.horizontal,
+                              itemCount: controller.doctorInfoList.length,
+                              itemBuilder: (BuildContext context, int index) {
+                                return AvailableDoctorAds(
+                                  controller.doctorInfoList[index],
+                                );
+                              },
+                            ),
                           ),
                         ),
                       ),
@@ -215,5 +224,9 @@ class HomePage extends GetView<HomeController> {
         ),
       ),
     );
+  }
+
+  void showFamilyMemberList(){
+    CMEDBottomSheetNavigator.openFamilyMemberListBottomSheet(items: controller.familyMemberList);
   }
 }

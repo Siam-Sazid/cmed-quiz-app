@@ -75,7 +75,7 @@ class FamilyMember{
   int? motherMemberId;
   String? mothersName;
   String? nationality;
-  int? nidNumber;
+  String? nidNumber;
   bool? oldAgePension;
   String? phone;
   bool? poor;
@@ -108,7 +108,12 @@ class FamilyMember{
     hypertensive = json['hypertensive'];
     religion = json['religion'];
     disable = json['disable'];
-    disabilities = json['disabilities'];
+    if (json['disabilities'] != null) {
+      disabilities = <DisabilityDTO>[];
+      json['disabilities'].forEach((v) {
+        disabilities!.add(DisabilityDTO.fromJson(v));
+      });
+    }
     dead = json['dead'];
     poor = json['poor'];
     govtOfficial = json['govtOfficial'];
@@ -142,23 +147,52 @@ class FamilyMember{
     hasCopd = json['has_copd'];
     diabetic = json['diabetic'];
     hasAsthma = json['has_asthma'];
+
     relationWithHouseholdHead = json['relation_with_household_head'];
-    relationWithHouseholdHeadObj = json['relation_with_household_head_obj'];
+    relationWithHouseholdHeadObj = json['relation_with_household_head_obj'] != null
+        ?  MasterDataDTO.fromJson(json['relation_with_household_head_obj'])
+        : null;
+
     gender = json['gender'];
-    genderObj = json['gender_obj'];
+    genderObj = json['gender_obj'] != null
+        ?  MasterDataDTO.fromJson(json['gender_obj'])
+        : null;
+
     bloodGroup = json['blood_group'];
-    bloodGroupObj = json['blood_group_obj'];
+    bloodGroupObj = json['blood_group_obj'] != null
+        ?  MasterDataDTO.fromJson(json['blood_group_obj'])
+        : null;
+
     maritalStatus = json['marital_status'];
-    maritalStatusObj = json['marital_status_obj'];
-    religionObj = json['religion_obj'];
+    maritalStatusObj = json['marital_status_obj'] != null
+        ?  MasterDataDTO.fromJson(json['marital_status_obj'])
+        : null;
+
+    religionObj = json['religion_obj'] != null
+        ?  MasterDataDTO.fromJson(json['religion_obj'])
+        : null;
+
     educationalQualification = json['educational_qualification'];
-    educationalQualificationObj = json['educational_qualification_obj'];
+    educationalQualificationObj = json['educational_qualification_obj'] != null
+        ?  MasterDataDTO.fromJson(json['educational_qualification_obj'])
+        : null;
+
     educationalInstitute = json['educational_institute'];
-    educationalInstituteObj = json['educational_institute_obj'];
+    educationalInstituteObj = json['educational_institute_obj'] != null
+        ?  MasterDataDTO.fromJson(json['educational_institute_obj'])
+        : null;
+
     primaryOccupation = json['primary_occupation'];
-    primaryOccupationObj = json['primary_occupation_obj'];
+    primaryOccupationObj = json['primary_occupation_obj'] != null
+        ?  MasterDataDTO.fromJson(json['primary_occupation_obj'])
+        : null;
+
+
     secondaryOccupation = json['secondary_occupation'];
-    secondaryOccupationObj = json['secondary_occupation_obj'];
+    secondaryOccupationObj = json['secondary_occupation_obj'] != null
+        ?  MasterDataDTO.fromJson(json['secondary_occupation_obj'])
+        : null;
+
     hasHealthCard = json['has_health_card'];
     healthCardIssueDate = json['health_card_issue_date'];
     healthCardExpiryDate = json['health_card_expiry_date'];
@@ -170,7 +204,14 @@ class FamilyMember{
     prosperitySchoolCenterNumber = json['prosperity_school_center_number'];
     coronaAffectedStatus = json['corona_affected_status'];
     vaccineTakenStatus = json['vaccine_taken_status'];
-    symptomsAfterTakenVaccine = json['symptoms_after_taken_vaccine'];
+
+    if (json['symptoms_after_taken_vaccine'] != null) {
+      symptomsAfterTakenVaccine = <SymptomsAfterTakenVaccine>[];
+      json['symptoms_after_taken_vaccine'].forEach((v) {
+        symptomsAfterTakenVaccine!.add(SymptomsAfterTakenVaccine.fromJson(v));
+      });
+    }
+
     isDeadDueToCorona = json['is_dead_due_to_corona'];
     oldAgePension = json['old_age_pension'];
     householdId = json['household_id'];
@@ -184,7 +225,13 @@ class FamilyMember{
     isHealthWorker = json['is_health_worker'];
     isGovtOfficial = json['is_govt_official'];
     isPoor = json['is_poor'];
-    relatedMembers = json['related_members'];
+
+    if (json['related_members'] != null) {
+      relatedMembers = <MasterDataDTO>[];
+      json['related_members'].forEach((v) {
+        relatedMembers!.add(MasterDataDTO.fromJson(v));
+      });
+    }
     healthCardNumber = json['health_card_number'];
     motherMemberId = json['mother_member_id'];
     motherMemberUUID = json['mother_member_UUID'];

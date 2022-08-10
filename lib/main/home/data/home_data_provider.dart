@@ -1,11 +1,25 @@
 import 'package:cmed_user_app_flutter/data/local_data_provider.dart';
-import 'package:cmed_user_app_flutter/main/auth/login/domain/dto/user_dto.dart';
-import 'package:get_storage/get_storage.dart';
+import 'package:flutter/foundation.dart';
+import 'package:get/get.dart';
+
+import '../../familymember/domain/dto/get_family_member_response_dto.dart';
+
 
 class HomeDataProvider extends ILocalDataProvider{
-  GetStorage getStorage = GetStorage();
+
   @override
-  Future <LoggedUserDTO?>receiveData(String param) async  =>  LoggedUserDTO();
+  void onInit() {
+    super.onInit();
+    initDecoder((data) =>  GetFamilyMemberResponseDTO.fromJson(data));
+  }
+
+
+  @override
+  Future<Response<GetFamilyMemberResponseDTO?>?> receiveData(String path) async {
+    final Response<GetFamilyMemberResponseDTO?>? response = await getDataWithAuthorization<GetFamilyMemberResponseDTO?>(path);
+    debugPrint("response:$response");
+    return response;
+  }
 
   @override
   Future sendData(data, String param) {
