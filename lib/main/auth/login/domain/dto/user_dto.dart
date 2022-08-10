@@ -1,3 +1,5 @@
+import 'package:cmed_user_app_flutter/main/auth/login/domain/dto/user_profile_dto.dart';
+
 class LoggedUserDTO {
   List<String>? aud;
   String? phone;
@@ -11,6 +13,7 @@ class LoggedUserDTO {
   String? jti;
   String? clientId;
   String? username;
+  UserProfile? loggedUserProfile;
 
   LoggedUserDTO(
       {this.aud,
@@ -24,7 +27,8 @@ class LoggedUserDTO {
       this.authorities,
       this.jti,
       this.clientId,
-      this.username});
+      this.username,
+      this.loggedUserProfile});
 
   LoggedUserDTO.fromJson(Map<String, dynamic> json) {
     aud = json['aud'].cast<String>();
@@ -39,6 +43,9 @@ class LoggedUserDTO {
     jti = json['jti'];
     clientId = json['client_id'];
     username = json['username'];
+    loggedUserProfile =  json['user_profile'] != null
+        ? UserProfile.fromJson(json['user_profile'])
+        : null;
   }
 
   Map<String, dynamic> toJson() {
@@ -55,6 +62,7 @@ class LoggedUserDTO {
     data['jti'] = jti;
     data['client_id'] = clientId;
     data['username'] = username;
+    data['user_profile'] = loggedUserProfile?.toJson();
     return data;
   }
 

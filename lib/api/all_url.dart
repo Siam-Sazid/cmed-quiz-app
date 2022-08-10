@@ -7,6 +7,10 @@ class AllUrl {
     return "oauth/token?grant_type=password&client_id=$clientId&client_secret=$clientSecret&lang=${language ?? 'en'}&username=$userName&password=$password";
   }
 
+  static String getProfileUrl(){
+    return "api/v6/profiles/me";
+  }
+
   static String getSignUpUrl() {
     return "sign_up";
   }

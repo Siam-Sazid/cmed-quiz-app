@@ -188,7 +188,7 @@ class CMEDRightDrawer extends BaseStatelessWidget {
   logout(GetStorage? getStorage) {
     getStorage?.write(PrefKey.keyIsLoggedIn, false);
     getStorage?.write(PrefKey.keyAccessToken, '');
-    getStorage?.write(PrefKey.keyAccessRefreshToken, '');
+    getStorage?.write(PrefKey.keyRefreshToken, '');
     // getStorage.write(PrefKey.keyLoggedUserDTO, null);
     // getStorage.write(PrefKey.keySelectedUserDTO, null);
     Future.delayed(Duration.zero, () async {

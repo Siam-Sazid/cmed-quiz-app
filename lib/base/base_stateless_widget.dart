@@ -1,5 +1,3 @@
-import 'dart:convert';
-
 import 'package:cmed_user_app_flutter/main/auth/login/domain/dto/user_dto.dart';
 import 'package:cmed_user_app_flutter/prefkey/pref_key.dart';
 import 'package:flutter/material.dart';
@@ -14,12 +12,13 @@ abstract class BaseStatelessWidget extends StatelessWidget {
     if (pref.read(PrefKey.keyLoggedUserDTO) != null) {
       return LoggedUserDTO.fromJson(pref.read(PrefKey.keyLoggedUserDTO));
     }
-    LoggedUserDTO();
+   return LoggedUserDTO();
   }
 
   LoggedUserDTO? getSelectedDTO() {
     if (pref.read(PrefKey.keySelectedUserDTO) != null) {
-      return LoggedUserDTO.fromJson(pref.read(PrefKey.keySelectedUserDTO));
+      LoggedUserDTO loggedUserDTO = LoggedUserDTO.fromJson(pref.read(PrefKey.keySelectedUserDTO));
+      return loggedUserDTO;
     }
     return getLoggedUserDTO();
   }

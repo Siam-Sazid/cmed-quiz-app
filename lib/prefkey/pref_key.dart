@@ -2,8 +2,9 @@ class PrefKey{
   static const String keyIsEnglishLanguageSelected = "is_english_language";
   static const String keyIsLoggedIn = "is_logged_in";
   static const String keyAccessToken = "access_token";
-  static const String keyAccessRefreshToken = "refresh_token";
+  static const String keyRefreshToken = "refresh_token";
   static const String keyIsDarkTheme = "is_dark_theme";
   static const String keyLoggedUserDTO = "logged_user_dto";
   static const String keySelectedUserDTO = "selected_user_dto";
+  static const String keySelectedUserProfileDTO = "selected_user_profile_dto";
 }

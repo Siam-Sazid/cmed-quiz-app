@@ -6,6 +6,7 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:jwt_decode/jwt_decode.dart';
 import '../../../../../prefkey/pref_key.dart';
+import '../../domain/dto/user_dto.dart';
 
 class LoginController extends IBaseController {
   final IBaseRepository repository;
@@ -23,8 +24,8 @@ class LoginController extends IBaseController {
   @override
   void onInit(){
     super.onInit();
-    nameController = TextEditingController();
-    passwordController = TextEditingController();
+    nameController = TextEditingController(text: '01798620003');
+    passwordController = TextEditingController(text: '01798620003');
   }
 
 
@@ -65,17 +66,23 @@ class LoginController extends IBaseController {
   void _setPreferenceData(LoginResponseDTO responseDTO){
     getStorage.write(PrefKey.keyIsLoggedIn, true);
     getStorage.write(PrefKey.keyAccessToken, responseDTO.accessToken);
-    getStorage.write(PrefKey.keyAccessRefreshToken, responseDTO.refreshToken);
-    getStorage.write(PrefKey.keyLoggedUserDTO, Jwt.parseJwt(responseDTO.accessToken??''));
-    getStorage.write(PrefKey.keySelectedUserDTO, Jwt.parseJwt(responseDTO.accessToken??''));
+    getStorage.write(PrefKey.keyRefreshToken, responseDTO.refreshToken);
+    LoggedUserDTO? loggedUserDTO = LoggedUserDTO.fromJson(Jwt.parseJwt(responseDTO.accessToken??''));
+    loggedUserDTO.loggedUserProfile = responseDTO.loggedUserProfile;
+    getStorage.write(PrefKey.keyLoggedUserDTO, loggedUserDTO.toJson());
+    getStorage.write(PrefKey.keySelectedUserDTO, loggedUserDTO.toJson());
+    if(responseDTO.loggedUserProfile!=null) {
+      getStorage.write(PrefKey.keySelectedUserProfileDTO, responseDTO.loggedUserProfile?.toJson());
+    }
   }
 
   void _resetPreferenceData() {
     getStorage.write(PrefKey.keyIsLoggedIn, false);
     getStorage.write(PrefKey.keyAccessToken, '');
-    getStorage.write(PrefKey.keyAccessRefreshToken, '');
+    getStorage.write(PrefKey.keyRefreshToken, '');
     getStorage.write(PrefKey.keyLoggedUserDTO, null);
     getStorage.write(PrefKey.keySelectedUserDTO, null);
+    getStorage.write(PrefKey.keySelectedUserProfileDTO, null);
   }
 
 
