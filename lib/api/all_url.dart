@@ -85,7 +85,7 @@ class AllUrl {
   /// Prescription Url starts here
 
   static String getPrescriptionListUrl(int userId, int page, int size) {
-    return "/api/v1/prescription/patient/$userId?&page=$page&size=$size";
+    return "api/v1/prescription/patient/$userId?page=$page&size=$size";
   }
 
   /// Prescription Url ends here

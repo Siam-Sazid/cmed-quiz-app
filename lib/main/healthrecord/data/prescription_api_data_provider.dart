@@ -15,8 +15,7 @@ class PrescriptionDataProvider extends IPrescriptionRemoteDataProvider {
   @override
   Future<Response<GetPrescriptionResponseDTO?>?> receiveData(
       String path) async {
-    final Response<GetPrescriptionResponseDTO?>? response =
-        await getDataWithAuthorization<GetPrescriptionResponseDTO?>(path);
+    final Response<GetPrescriptionResponseDTO?>? response = await getDataWithAuthorization<GetPrescriptionResponseDTO?>(path);
     debugPrint("response:$response");
     return response;
   }

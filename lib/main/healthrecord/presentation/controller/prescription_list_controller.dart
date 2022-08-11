@@ -21,9 +21,8 @@ class PrescriptionListController extends IBaseController {
   getPrescriptions() {
     if (isLoading.isTrue) return;
     isLoading.value = true;
-    repository
-        .receiveData(AllUrl.getPrescriptionListUrl(
-            loggedUserDTO?.loggedUserProfile?.userId ?? 0,
+    repository.receiveData(AllUrl.getPrescriptionListUrl(
+            selectedUserDTO?.loggedUserProfile?.userId ?? 0,
             ApiConstant.DEFAULT_PAGE_NUMBER,
             ApiConstant.PAGE_SIZE))
         .then((value) {

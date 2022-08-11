@@ -265,9 +265,19 @@ class PrescriptionDTO extends BaseDTO{
     chiefComplaintAdditionalNote = json['chiefComplaintAdditionalNote'];
     drugHistoryAdditionalNote = json['drugHistoryAdditionalNote'];
     diagnosisAdditionalNote = json['diagnosisAdditionalNote'];
-    patientPersonalHistory = json['patientPersonalHistory'];
-    patientAllergicHistory = json['patientAllergicHistory'];
-    patientFamilyHistory = json['patientFamilyHistory'];
+
+    patientPersonalHistory = json['patientPersonalHistory'] != null
+        ?  PatientPersonalHistoryDTO.fromJson(json['patientPersonalHistory'])
+        : null;
+
+    patientAllergicHistory = json['patientAllergicHistory'] != null
+        ?  PatientAllergicHistoryDTO.fromJson(json['patientAllergicHistory'])
+        : null;
+
+    patientFamilyHistory = json['patientFamilyHistory'] != null
+        ?  PatientFamilyHistoryDTO.fromJson(json['patientFamilyHistory'])
+        : null;
+
     createdBy = json['createdBy'];
     id = json['id'];
     uuid = json['uuid'];
