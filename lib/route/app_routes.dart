@@ -22,6 +22,7 @@ import '../main/auth/forgot-password/presentation/view/changed_password_page.dar
 import '../main/auth/forgot-password/presentation/view/forgot_password_page.dart';
 import '../main/auth/forgot-password/presentation/view/verification_code_page.dart';
 import '../main/auth/login/presentation/view/login_page.dart';
+import '../main/auth/signup/bindings/sign_up_binding.dart';
 import '../main/auth/signup/presentation/view/sign_up_page.dart';
 import '../main/contact/bindings/contact_cmed_binding.dart';
 import '../main/contact/presentation/view/contact_cmed_details.dart';
@@ -75,10 +76,7 @@ class AppRoutes {
             ? HomePage()
             : LoginPage()));
     list.add(GetPage(name: LoginPage.PATH, page: () => LoginPage()));
-    list.add(GetPage(
-      name: SignUpPage.PATH,
-      page: () => SignUpPage(),
-      transition: Transition.leftToRight,
+    list.add(GetPage(name: SignUpPage.PATH, binding: SignUpBinding(), page: () => SignUpPage(), transition: Transition.leftToRight,
       transitionDuration: const Duration(milliseconds: 100),
     ));
     list.add(GetPage(

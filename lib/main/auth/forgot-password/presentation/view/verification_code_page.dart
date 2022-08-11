@@ -68,9 +68,23 @@ class VerificationCodePage extends GetView<VerificationCodeController> {
                   height: 24.0,
                 ),
                 Padding(
-                  padding: const EdgeInsets.symmetric(horizontal: 88.0),
+                  padding: const EdgeInsets.symmetric(horizontal: 32.0),
                   child: Row(
                     children: [
+                      Expanded(
+                        flex: 1,
+                        child: CMEDTextFieldForOtp(""),
+                      ),
+                      const SizedBox(
+                        width: 8,
+                      ),
+                      Expanded(
+                        flex: 1,
+                        child: CMEDTextFieldForOtp(""),
+                      ),
+                      const SizedBox(
+                        width: 8,
+                      ),
                       Expanded(
                         flex: 1,
                         child: CMEDTextFieldForOtp(""),

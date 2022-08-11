@@ -1,3 +1,5 @@
+import 'package:cmed_user_app_flutter/main/auth/signup/domain/sign_up_dto.dart';
+
 class AllUrl {
   static String clientId = "client_id";
   static String clientSecret = "client_secret";
@@ -11,8 +13,8 @@ class AllUrl {
     return "api/v6/profiles/me";
   }
 
-  static String getSignUpUrl() {
-    return "sign_up";
+  static String getSignUpUrl(String token, SignUpDTO signUpDTO) {
+    return "/api/v6/register/token/$token/userDto/$signUpDTO";
   }
 
   static String getAvailableDoctorListUrl() {
