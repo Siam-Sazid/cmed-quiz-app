@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/svg.dart';
 
+import '../../../../utils/date_utils.dart';
 import '../../../../utils/text_utils.dart';
 import '../../domain/dto/lab_report_dto.dart';
 
@@ -36,7 +37,7 @@ class ItemLabReport extends StatelessWidget {
                     Padding(
                       padding: const EdgeInsets.symmetric(
                           vertical: 2, horizontal: 8),
-                      child: Text('Report Date: ${item.reportDate}',
+                      child: Text('${item.labName}',
                           style: CMEDTextUtils.itemTitleTextStyle),
                     ),
                     Padding(
@@ -51,14 +52,14 @@ class ItemLabReport extends StatelessWidget {
                       padding: const EdgeInsets.symmetric(
                           vertical: 2, horizontal: 8),
                       child: Text(
-                        item.name ?? '',
+                        'Completion Date: ${CustomDateUtils.format(item.reportDate)}',
                         style: CMEDTextUtils.itemSubtitleTextStyle,
                       ),
                     ),
                     Padding(
                       padding: const EdgeInsets.symmetric(
                           vertical: 2, horizontal: 8),
-                      child: Text('Uploaded: ${item.reportDate}',
+                      child: Text('Uploaded: ${CustomDateUtils.format(item.createdAt)}',
                           style: CMEDTextUtils.itemSubtitleTextStyle),
                     ),
                   ],
