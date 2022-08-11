@@ -6,8 +6,6 @@ import '../../../../base/base_dto.dart';
 class MeasurementDTO extends BaseDTO {
   Map<String, String>? inputs;
   String? meta;
-
-  // Null? ecgsymps;
   int? outcome;
   int? id;
   String? uuid;
@@ -29,14 +27,12 @@ class MeasurementDTO extends BaseDTO {
   int? measurementTypeCodeId;
   String? measurementTypeName;
   String? measurementTypeCode;
-  Null? bundleId;
+  int? bundleId;
   ResultDTO? result;
   int? measuredAt;
   Map<String, String>? inputsWithUnit;
   String? ecgGraphValue;
   String? tag;
-
-  // Location? location;
   bool? offline;
   int? createdById;
   String? createdByUuid;
@@ -168,6 +164,5 @@ class MeasurementDTO extends BaseDTO {
     return data;
   }
 
-  static List<MeasurementDTO> listFromJson(list) =>
-      List<MeasurementDTO>.from(list.map((x) => MeasurementDTO.fromJson(x)));
+  static List<MeasurementDTO> listFromJson(list) => List<MeasurementDTO>.from(list.map((x) => MeasurementDTO.fromJson(x)));
 }

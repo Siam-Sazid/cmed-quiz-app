@@ -4,15 +4,11 @@ import 'package:get/get.dart';
 
 import '../../../env/environment.dart';
 
-class ScreeningReportDataProvider extends GetConnect
-    implements IScreeningReportRemoteDataProvider {
+class ScreeningReportDataProvider extends IScreeningReportRemoteDataProvider {
   @override
   void onInit() {
     super.onInit();
-    httpClient.defaultDecoder = (list) =>
-        List<MeasurementDTO>.from(list.map((x) => MeasurementDTO.fromJson(x)));
-    httpClient.timeout = const Duration(seconds: 20);
-    httpClient.baseUrl = Environment.environment?.baseUrl;
+    initDecoder((list) => List<MeasurementDTO>.from(list.map((x) => MeasurementDTO.fromJson(x))));
   }
 
   @override
