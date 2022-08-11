@@ -1,6 +1,5 @@
+import 'package:cmed_user_app_flutter/data/local_data_provider.dart';
 
-import 'package:cmed_user_app_flutter/data/data_provider.dart';
-
-abstract class IPrescriptionRemoteDataProvider extends IDataProvider{
+abstract class IPrescriptionRemoteDataProvider extends ILocalDataProvider {
   Future receivePrescriptionFile(String path);
 }

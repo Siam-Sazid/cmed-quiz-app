@@ -95,7 +95,86 @@ class PrescriptionDTO extends BaseDTO{
   int? lastUpdated;
 
 
-  PrescriptionDTO(this.id, this.doctorName, this.createdAt);
+  PrescriptionDTO(
+      this.patientId,
+      this.patientUUID,
+      this.patientName,
+      this.patientPhone,
+      this.doctorId,
+      this.doctorUUID,
+      this.doctorName,
+      this.doctorPhone,
+      this.doctorBMDC,
+      this.doctorDegree,
+      this.doctorDesignation,
+      this.doctorTraining,
+      this.pulseRate,
+      this.anaemia,
+      this.oedema,
+      this.dehydration,
+      this.jaundice,
+      this.swellingFeetLegs,
+      this.swellingFaceEye,
+      this.feetExam,
+      this.thrushInfection,
+      this.bloodPressure,
+      this.heart,
+      this.lung,
+      this.abdomen,
+      this.cyanosis,
+      this.lymphNode,
+      this.specialNotes,
+      this.heartDescription,
+      this.lungDescription,
+      this.nextVisit,
+      this.nextVisitDate,
+      this.drugHistoryList,
+      this.medications,
+      this.complaints,
+      this.temperature,
+      this.respiratoryRate,
+      this.height,
+      this.weight,
+      this.bmi,
+      this.onExaminationOthers,
+      this.systematicExaminationOther,
+      this.doctorSignature,
+      this.suggestions,
+      this.referReason,
+      this.referTo,
+      this.referPlace,
+      this.ticketNo,
+      this.drugHistory,
+      this.ageOfMenarche,
+      this.menstruationCycle,
+      this.menstruationFlow,
+      this.menstruationPeriod,
+      this.menstruationLmpDate,
+      this.obsLmp,
+      this.obsEdd,
+      this.obsPara,
+      this.obsGravida,
+      this.obsAlc,
+      this.obsDeliveryType,
+      this.obsPvExam,
+      this.obsContraceptiveType,
+      this.sendSmsReport,
+      this.greetingMessage,
+      this.downloadAppUrl,
+      this.companyId,
+      this.completedDuration,
+      this.patientWaitingDuration,
+      this.chiefComplaintAdditionalNote,
+      this.drugHistoryAdditionalNote,
+      this.diagnosisAdditionalNote,
+      this.patientPersonalHistory,
+      this.patientAllergicHistory,
+      this.patientFamilyHistory,
+      this.createdBy,
+      this.id,
+      this.uuid,
+      this.createdAt,
+      this.lastUpdated);
 
   PrescriptionDTO.fromJson(Map<String, dynamic> json) {
     patientId = json['patientId'];
@@ -186,9 +265,19 @@ class PrescriptionDTO extends BaseDTO{
     chiefComplaintAdditionalNote = json['chiefComplaintAdditionalNote'];
     drugHistoryAdditionalNote = json['drugHistoryAdditionalNote'];
     diagnosisAdditionalNote = json['diagnosisAdditionalNote'];
-    patientPersonalHistory = json['patientPersonalHistory'];
-    patientAllergicHistory = json['patientAllergicHistory'];
-    patientFamilyHistory = json['patientFamilyHistory'];
+
+    patientPersonalHistory = json['patientPersonalHistory'] != null
+        ?  PatientPersonalHistoryDTO.fromJson(json['patientPersonalHistory'])
+        : null;
+
+    patientAllergicHistory = json['patientAllergicHistory'] != null
+        ?  PatientAllergicHistoryDTO.fromJson(json['patientAllergicHistory'])
+        : null;
+
+    patientFamilyHistory = json['patientFamilyHistory'] != null
+        ?  PatientFamilyHistoryDTO.fromJson(json['patientFamilyHistory'])
+        : null;
+
     createdBy = json['createdBy'];
     id = json['id'];
     uuid = json['uuid'];
