@@ -1,16 +1,18 @@
-import 'package:cmed_user_app_flutter/main/healthrecord/domain/dto/result_dto.dart';
 import 'package:cmed_user_app_flutter/main/masterdata/domain/dto/master_data_dto.dart';
-
 import '../../../../base/base_dto.dart';
+import '../../../../common/dto/location_dto.dart';
 
-class MeasurementDTO extends BaseDTO {
-  Map<String, String>? inputs;
+class MeasurementDTO  extends BaseDTO {
+  Map<String,dynamic>? inputs;
   String? meta;
+  String? ecgsymps;
   int? outcome;
   int? id;
   String? uuid;
   int? createdAt;
   int? lastUpdated;
+  int? createdById;
+  int? updatedById;
   int? memberId;
   int? appId;
   int? clientId;
@@ -30,55 +32,61 @@ class MeasurementDTO extends BaseDTO {
   int? bundleId;
   ResultDTO? result;
   int? measuredAt;
-  Map<String, String>? inputsWithUnit;
   String? ecgGraphValue;
   String? tag;
+  Location? location;
   bool? offline;
-  int? createdById;
   String? createdByUuid;
   int? companyId;
 
-  MeasurementDTO(this.id, this.userId, this.inputs, this.measurementTypeCodeId,
-      this.measuredAt,
-      {this.meta,
-      this.outcome,
-      this.uuid,
-      this.createdAt,
-      this.lastUpdated,
-      this.memberId,
-      this.appId,
-      this.clientId,
-      this.userUuid,
-      this.userFullName,
-      this.userFullNameBn,
-      this.userPhoneNumber,
-      this.userDateOfBirth,
-      this.userBloodGroup,
-      this.gender,
-      this.userEmail,
-      this.userNid,
-      this.measurementTypeName,
-      this.measurementTypeCode,
-      this.bundleId,
-      this.result,
-      this.inputsWithUnit,
-      this.ecgGraphValue,
-      this.tag,
-      this.offline,
-      this.createdById,
-      this.createdByUuid,
-      this.companyId});
+  MeasurementDTO(
+      {this.inputs,
+        this.meta,
+        this.ecgsymps,
+        this.outcome,
+        this.id,
+        this.uuid,
+        this.createdAt,
+        this.lastUpdated,
+        this.createdById,
+        this.updatedById,
+        this.memberId,
+        this.appId,
+        this.clientId,
+        this.userId,
+        this.userUuid,
+        this.userFullName,
+        this.userFullNameBn,
+        this.userPhoneNumber,
+        this.userDateOfBirth,
+        this.userBloodGroup,
+        this.gender,
+        this.userEmail,
+        this.userNid,
+        this.measurementTypeCodeId,
+        this.measurementTypeName,
+        this.measurementTypeCode,
+        this.bundleId,
+        this.result,
+        this.measuredAt,
+        this.ecgGraphValue,
+        this.tag,
+        this.location,
+        this.offline,
+        this.createdByUuid,
+        this.companyId});
 
   MeasurementDTO.fromJson(Map<String, dynamic> json) {
-    inputs =
-        // json['inputs'] != null ? Map.fromJson(json['inputs']) : null;
-        meta = json['meta'];
-    // ecgsymps = json['ecgsymps'];
+    inputs = json['inputs'];
+    meta = json['meta'];
+    ecgsymps = json['ecgsymps'];
     outcome = json['outcome'];
     id = json['id'];
     uuid = json['uuid'];
     createdAt = json['created_at'];
     lastUpdated = json['last_updated'];
+    createdById = json['created_by_id'];
+    updatedById = json['updated_by_id'];
     memberId = json['member_id'];
     appId = json['app_id'];
     clientId = json['client_id'];
@@ -100,32 +108,29 @@ class MeasurementDTO extends BaseDTO {
     bundleId = json['bundle_id'];
     result = json['result'] != null ? ResultDTO.fromJson(json['result']) : null;
     measuredAt = json['measured_at'];
-    // inputsWithUnit = json['inputs_with_unit'] != null
-    //     ? Map.fromJson(json['inputs_with_unit'])
-    //     : null;
     ecgGraphValue = json['ecg_graph_value'];
     tag = json['tag'];
-    // location = json['location'] != null
-    //     ? new Location.fromJson(json['location'])
-    //     : null;
+    location =
+    json['location'] != null ? Location.fromJson(json['location']) : null;
     offline = json['offline'];
-    createdById = json['created_by_id'];
     createdByUuid = json['created_by_uuid'];
     companyId = json['company_id'];
   }
 
   Map<String, dynamic> toJson() {
     final Map<String, dynamic> data = <String, dynamic>{};
-    // if (inputs != null) {
-    //   data['inputs'] = inputs!.toJson();
-    // }
+    if (inputs != null) {
+      data['inputs'] = inputs;
+    }
     data['meta'] = meta;
-    // data['ecgsymps'] = ecgsymps;
+    data['ecgsymps'] = ecgsymps;
     data['outcome'] = outcome;
     data['id'] = id;
     data['uuid'] = uuid;
     data['created_at'] = createdAt;
     data['last_updated'] = lastUpdated;
+    data['created_by_id'] = createdById;
+    data['updated_by_id'] = updatedById;
     data['member_id'] = memberId;
     data['app_id'] = appId;
     data['client_id'] = clientId;
@@ -149,20 +154,76 @@ class MeasurementDTO extends BaseDTO {
       data['result'] = result!.toJson();
     }
     data['measured_at'] = measuredAt;
-    // if (inputsWithUnit != null) {
-    //   data['inputs_with_unit'] = inputsWithUnit!.toJson();
-    // }
+
     data['ecg_graph_value'] = ecgGraphValue;
     data['tag'] = tag;
-    // if (location != null) {
-    //   data['location'] = location!.toJson();
-    // }
+    if (location != null) {
+      data['location'] = location!.toJson();
+    }
     data['offline'] = offline;
-    data['created_by_id'] = createdById;
     data['created_by_uuid'] = createdByUuid;
     data['company_id'] = companyId;
     return data;
   }
 
   static List<MeasurementDTO> listFromJson(list) => List<MeasurementDTO>.from(list.map((x) => MeasurementDTO.fromJson(x)));
+
 }
+
+class ResultDTO extends BaseDTO {
+  double? value;
+  String? status;
+  String? severity;
+  String? remarks;
+  String? suggestion;
+  String? suggestionBn;
+  String? engAdvice;
+  String? bnAdvice;
+  String? colorCode;
+  String? statusBn;
+
+
+  ResultDTO(
+      this.value,
+      this.status,
+      this.severity,
+      this.remarks,
+      this.suggestion,
+      this.suggestionBn,
+      this.engAdvice,
+      this.bnAdvice,
+      this.colorCode,
+      this.statusBn);
+
+  ResultDTO.fromJson(Map<String, dynamic> json) {
+    value = json['value'];
+    status = json['status'];
+    severity = json['severity'];
+    remarks = json['remarks'];
+    suggestion = json['suggestion'];
+    suggestionBn = json['suggestion_bn'];
+    engAdvice = json['eng_advice'];
+    bnAdvice = json['bn_advice'];
+    colorCode = json['color_code'];
+    statusBn = json['status_bn'];
+  }
+
+  Map<String, dynamic> toJson() {
+    final Map<String, dynamic> data = <String, dynamic>{};
+    data['value'] = value;
+    data['status'] = status;
+    data['severity'] = severity;
+    data['remarks'] = remarks;
+    data['suggestion'] = suggestion;
+    data['suggestion_bn'] = suggestionBn;
+    data['eng_advice'] = engAdvice;
+    data['bn_advice'] = bnAdvice;
+    data['color_code'] = colorCode;
+    data['status_bn'] = statusBn;
+    return data;
+  }
+
+  static List<ResultDTO> listFromJson(list) => List<ResultDTO>.from(list.map((x) => ResultDTO.fromJson(x)));
+}
+
+

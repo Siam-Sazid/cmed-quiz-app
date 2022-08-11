@@ -4,7 +4,6 @@ import 'package:cmed_user_app_flutter/utils/text_utils.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:get/get.dart';
-
 import '../../../../widget/cmed_header_with_back.dart';
 import '../controller/my_health_controller.dart';
 import 'item_health_status_left.dart';
@@ -63,12 +62,12 @@ class MyHealth extends GetView<MyHealthController> {
                                   Column(
                                     children: [
                                       ItemHealthStatusLeft(
-                                          MeasurementDTO(0, 1, {'value1':'65','value2':'168'}, 0, 0),),
+                                          MeasurementDTO( )),
                                       const SizedBox(
                                         height: 36,
                                       ),
                                       ItemHealthStatusLeft(
-                                          MeasurementDTO(0, 1, {'value1':'65','value2':'168'}, 0, 0),)
+                                          MeasurementDTO(),)
                                     ],
                                   ),
                                   const Spacer(),
@@ -78,12 +77,12 @@ class MyHealth extends GetView<MyHealthController> {
                                   Column(
                                     children: [
                                       ItemHealthStatusRight(
-                                          MeasurementDTO(0, 1, {'value1':'65','value2':'168'}, 0, 0),),
+                                          MeasurementDTO(),),
                                       const SizedBox(
                                         height: 36,
                                       ),
                                       ItemHealthStatusRight(
-                                          MeasurementDTO(0, 1, {'value1':'65','value2':'168'}, 0, 0),)
+                                          MeasurementDTO(),)
                                     ],
                                   ),
                                 ],
