@@ -1,7 +1,6 @@
 import 'package:cmed_user_app_flutter/main/healthrecord/domain/dto/measurement_dto.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-
 import '../../../../widget/cmed_from_to_date_picker.dart';
 import '../../../../widget/cmed_header_with_back.dart';
 import '../controller/my_health_details_controller.dart';
@@ -42,7 +41,7 @@ class MyHealthDetails extends GetView<MyHealthDetailsController> {
               const SizedBox(
                 height: 8,
               ),
-              ItemMyHealthMeasurement(MeasurementDTO(0, 1, {'value1':'65','value2':'168'}, 0, 0),)
+              ItemMyHealthMeasurement(MeasurementDTO(),)
             ],
           ),
         ),

@@ -3,25 +3,18 @@ import 'package:cmed_user_app_flutter/main/healthrecord/domain/dto/measurement_d
 import 'package:get/get.dart';
 
 import '../../../env/environment.dart';
+import '../domain/dto/get_measurement_response_dto.dart';
 
-class ScreeningReportDataProvider extends GetConnect
-    implements IScreeningReportRemoteDataProvider {
+class ScreeningReportDataProvider extends IScreeningReportRemoteDataProvider {
   @override
   void onInit() {
     super.onInit();
-    httpClient.defaultDecoder = (list) =>
-        List<MeasurementDTO>.from(list.map((x) => MeasurementDTO.fromJson(x)));
-    httpClient.timeout = const Duration(seconds: 20);
-    httpClient.baseUrl = Environment.environment?.baseUrl;
+    initDecoder((data) => GetMeasurementResponseDTO.fromJson(data));
   }
 
   @override
-  Future<List<MeasurementDTO>> receiveData(String param) async {
-    var measurements = [
-      MeasurementDTO(0, 1, {'value1':'65','value2':'168'}, 0, 0),
-    ];
-    return measurements;
-  }
+  Future<Response<GetMeasurementResponseDTO?>?> receiveData(String path) => getDataWithAuthorization<GetMeasurementResponseDTO?>(path);
+
 
   @override
   Future sendData(data, String param) {
