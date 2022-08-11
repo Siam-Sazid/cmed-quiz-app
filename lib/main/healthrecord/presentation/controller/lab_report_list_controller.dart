@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
 import '../../../../api/all_url.dart';
+import '../../../../api/api_constant.dart';
 import '../../../../base/base_controller.dart';
 import '../../../../base/base_repositroy.dart';
 
@@ -20,7 +21,7 @@ class LabReportListController extends IBaseController {
   getLabReports() {
     if (isLoading.isTrue) return;
     isLoading.value = true;
-    repository.receiveData(AllUrl.getLabReportListUrl(0, 0, 0)).then((value) {
+    repository.receiveData(AllUrl.getLabReportListUrl(selectedUserDTO?.loggedUserProfile?.userId ?? 0, ApiConstant.DEFAULT_PAGE_NUMBER, ApiConstant.PAGE_SIZE)).then((value) {
       isLoading.value = false;
       labReportList.value = value;
       debugPrint(value);
