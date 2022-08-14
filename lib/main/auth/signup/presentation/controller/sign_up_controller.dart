@@ -1,4 +1,4 @@
-import 'package:cmed_user_app_flutter/main/auth/login/domain/dto/user_dto.dart';
+import 'package:cmed_user_app_flutter/main/auth/signup/data/sign_up_repository.dart';
 import 'package:cmed_user_app_flutter/main/auth/signup/domain/sign_up_dto.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
@@ -8,7 +8,7 @@ import '../../../../../base/base_controller.dart';
 import '../../../../../base/base_repositroy.dart';
 
 class SignUpController extends IBaseController {
-  final IBaseRepository repository;
+  final IBaseRepository repository ;
 
 
   late TextEditingController phoneNumController ;
@@ -46,8 +46,14 @@ class SignUpController extends IBaseController {
     );
     if(isLoading.isTrue) return;
     isLoading.value = true;
-    repository.receiveData(AllUrl.getSignUpUrl("",signUpDTO!)).then((value) {
+    repository.receiveData(AllUrl.getOTP(phoneNumController.text.trim())).then((value) {
+      if(value != null && value is Response){
+        isSuccess.value = true;
+      }else {
+        isSuccess.value = false;
+      }
       isLoading.value = false;
+
     });
   }
 
