@@ -20,7 +20,7 @@ class ScreeningReportListController extends IBaseController {
   getScreeningReports() {
     if (isLoading.isTrue) return;
     isLoading.value = true;
-    repository.receiveData(AllUrl.getMeasurementsUrl(loggedUserDTO?.loggedUserProfile?.userId??0, ApiConstant.DEFAULT_PAGE_NUMBER, ApiConstant.PAGE_SIZE)).then((value) {
+    repository.receiveData(AllUrl.getMeasurementsUrl(selectedUserDTO?.loggedUserProfile?.userId??0, ApiConstant.DEFAULT_PAGE_NUMBER, ApiConstant.PAGE_SIZE)).then((value) {
       isLoading.value = false;
       screeningReportList.value = value;
       debugPrint("value:$value");
