@@ -1,4 +1,3 @@
-import 'package:cmed_user_app_flutter/main/auth/signup/data/sign_up_repository.dart';
 import 'package:cmed_user_app_flutter/main/auth/signup/domain/sign_up_dto.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
@@ -47,7 +46,7 @@ class SignUpController extends IBaseController {
     if(isLoading.isTrue) return;
     isLoading.value = true;
     repository.receiveData(AllUrl.getOTP(phoneNumController.text.trim())).then((value) {
-      if(value != null && value is Response){
+      if(value != null && value is String){
         isSuccess.value = true;
       }else {
         isSuccess.value = false;

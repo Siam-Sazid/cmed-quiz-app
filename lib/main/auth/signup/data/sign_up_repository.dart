@@ -1,3 +1,4 @@
+import 'package:flutter/foundation.dart';
 import 'package:get/get.dart';
 
 import '../../../../base/base_repositroy.dart';
@@ -10,10 +11,10 @@ class SignUpRepository implements IBaseRepository{
   SignUpRepository( this.provider);
 
   @override
-  Future<Response<ResponseBody>?> receiveData(String param)  async {
+  Future<String?> receiveData(String param)  async {
     final response = await provider.receiveData(param);
-    if(response==null)return null;
-    print("response:$response");
+    if(response == null )return null;
+    debugPrint("response:$response");
     if (response.status.hasError) {
        return null;
     }else {
