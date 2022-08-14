@@ -53,6 +53,7 @@ flutter:
      - assets/images/settings/
      - assets/images/drawer/
      - assets/images/payment/
+     - assets/images/screening/
 
   #   - images/a_dot_burr.jpeg
   #   - images/a_dot_ham.jpeg
