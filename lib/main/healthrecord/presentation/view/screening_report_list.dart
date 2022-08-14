@@ -29,7 +29,7 @@ class ScreeningReportList extends GetView<ScreeningReportListController> {
             ),
             Padding(
               padding:
-              const EdgeInsets.symmetric(horizontal: 12.0, vertical: 8),
+                  const EdgeInsets.symmetric(horizontal: 12.0, vertical: 8),
               child: CMEDFromToDatePicker(
                 onClickFromDate: () => {
                   debugPrint("onClickFromDate click"),
@@ -41,11 +41,15 @@ class ScreeningReportList extends GetView<ScreeningReportListController> {
             ),
             Padding(
               padding:
-              const EdgeInsets.symmetric(horizontal: 12.0, vertical: 2),
+                  const EdgeInsets.symmetric(horizontal: 12.0, vertical: 2),
               child: CMEDFilteringAndSortOption(
-                SizedBox(width: MediaQuery.of(context).size.width,
+                SizedBox(
+                  width: MediaQuery.of(context).size.width,
                   height: 240,
-                  child: const Card(child: Text('Screening Report filtering'),),),
+                  child: const Card(
+                    child: Text('Screening Report filtering'),
+                  ),
+                ),
                 onClickSortButton: () => {
                   debugPrint("onClickSortButton click"),
                 },
@@ -55,22 +59,31 @@ class ScreeningReportList extends GetView<ScreeningReportListController> {
               ),
             ),
             Obx(
-                  () => Expanded(
-                child: ListView.builder(
-                  itemCount: controller.screeningReportList.length,
-                  itemBuilder: (BuildContext context, int index) {
-                    return ItemScreeningReport(
-                      controller.screeningReportList[index],
-                      onClickAction: () => {
-                        Get.toNamed(ScreeningReportDetails.PATH, arguments: [
-                          {
-                            "screeningReportId":
-                            controller.screeningReportList[index].id
-                          }
-                        ])
+              () => Expanded(
+                child: Stack(
+                  children: [
+                    ListView.builder(
+                      itemCount: controller.screeningReportList.length,
+                      itemBuilder: (BuildContext context, int index) {
+                        return ItemScreeningReport(
+                          controller.screeningReportList[index],
+                          onClickAction: () => {
+                            Get.toNamed(ScreeningReportDetails.PATH,
+                                arguments: [
+                                  {
+                                    "screeningReportId":
+                                        controller.screeningReportList[index].id
+                                  }
+                                ])
+                          },
+                        );
                       },
-                    );
-                  },
+                    ),
+                    Visibility(
+                        visible: controller.isLoading.value,
+                        child:
+                            const Center(child: CircularProgressIndicator())),
+                  ],
                 ),
               ),
             ),
@@ -81,7 +94,7 @@ class ScreeningReportList extends GetView<ScreeningReportListController> {
                         padding: const EdgeInsets.symmetric(
                             vertical: 12.0, horizontal: 12.0),
                         child: CMEDWhiteIconElevatedButton('label_download'.tr,
-                                () => {}, Icons.calendar_today_outlined))),
+                            () => {}, Icons.calendar_today_outlined))),
                 Expanded(
                     child: Padding(
                         padding: const EdgeInsets.symmetric(
