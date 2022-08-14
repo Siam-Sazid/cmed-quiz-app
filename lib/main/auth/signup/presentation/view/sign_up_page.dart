@@ -1,12 +1,9 @@
-import 'dart:ffi';
-
-import 'package:cmed_user_app_flutter/main/auth/signup/domain/sign_up_dto.dart';
+import 'package:cmed_user_app_flutter/main/auth/forgot-password/bindings/verification_code_binding.dart';
 import 'package:cmed_user_app_flutter/main/auth/signup/presentation/controller/sign_up_controller.dart';
 import 'package:cmed_user_app_flutter/widget/cmed_password_field.dart';
 import 'package:cmed_user_app_flutter/widget/cmed_radio_button.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter_svg/svg.dart';
 import 'package:get/get.dart';
 import 'package:get/get_state_manager/src/simple/get_view.dart';
 
@@ -24,7 +21,7 @@ class SignUpPage extends GetView<SignUpController> {
 
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
+    return  Scaffold(
       body: SafeArea(
         child: Container(
           width: double.infinity,
@@ -340,24 +337,39 @@ class SignUpPage extends GetView<SignUpController> {
                   Padding(
                     padding: const EdgeInsets.symmetric(
                         vertical: 8.0, horizontal: 12.0),
-                    child: Row(
+                    child: Stack(
                       children: [
-                        Expanded(
-                          child: CMEDWhiteElevatedButton(
-                            "Sign Up",
-                                () => {
-                                  // Get.toNamed(VerificationCodePage.PATH),
-                                  controller.signUp()
-                            },
-                          ),
+                        Row(
+                          children: [
+                            Expanded(
+                              child: CMEDWhiteElevatedButton(
+                                'label_login'.tr,
+                                    () => {
+                                  controller.signUp(),
+
+                                  //
+                                },
+                              ),
+                            ),
+                          ],
                         ),
+                        Obx(() {
+                          if (controller.isSuccess.value) {
+                            Future.delayed(Duration.zero, () async {
+                              Get.off(VerificationCodePage(), binding: VerificationCodeBinding());
+                            });
+                          }
+                          return Visibility(
+                              visible: controller.isLoading.value,
+                              child: const Center(
+                                  child: CircularProgressIndicator()));
+                        }),
                       ],
                     ),
                   ),
                   const SizedBox(
                     height: 32.0,
                   ),
-
                 ],
               ),
             ),
