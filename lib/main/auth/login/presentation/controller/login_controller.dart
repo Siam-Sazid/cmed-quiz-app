@@ -29,7 +29,7 @@ class LoginController extends IBaseController {
   }
 
 
-  String? validatePhoneNumber(String value){
+  String? validatePhoneNumber(String value) {
     if(!GetUtils.isPhoneNumber(value)){
       return 'error_message_invalid_phone'.tr;
     }

@@ -1,4 +1,5 @@
 import 'package:cmed_user_app_flutter/utils/color_util.dart';
+import 'package:cmed_user_app_flutter/utils/date_utils.dart';
 import 'package:cmed_user_app_flutter/utils/text_utils.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/svg.dart';
@@ -6,7 +7,6 @@ import 'package:get/get.dart';
 
 import '../../../../widget/cmed_header_with_back.dart';
 import '../../../../widget/cmed_white_elevated_icon_button.dart';
-import '../../../auth/login/domain/dto/user_dto.dart';
 import '../controller/screening_report_details_controller.dart';
 
 class ScreeningReportDetails extends GetView<ScreeningReportDetailsController> {
@@ -41,8 +41,10 @@ class ScreeningReportDetails extends GetView<ScreeningReportDetailsController> {
                       ),
                       Padding(
                           padding: const EdgeInsets.all(8),
-                          child:
-                              Text("${'label_service_date'.tr}27 July, 2022", style: CMEDTextUtils.header1TextStyle,)),
+                          child: Text(
+                            "${'label_service_date'.tr}${CustomDateUtils.format(controller.screeningReport.value.measuredAt)}",
+                            style: CMEDTextUtils.header1TextStyle,
+                          )),
                       const Spacer(),
                     ],
                   ),
@@ -60,7 +62,7 @@ class ScreeningReportDetails extends GetView<ScreeningReportDetailsController> {
                       Padding(
                           padding: const EdgeInsets.all(8),
                           child: Text(
-                            'label_body_temperature'.tr,
+                            "${controller.screeningReport.value.measurementTypeName}",
                             style: CMEDTextUtils.header1TextStyle,
                           )),
                       const Divider(
@@ -77,7 +79,7 @@ class ScreeningReportDetails extends GetView<ScreeningReportDetailsController> {
                                 decoration: BoxDecoration(
                                     borderRadius: BorderRadius.circular(120),
                                     border: Border.all(
-                                        color: Colors.green,
+                                        color: Color(controller.screeningReport.value.getColorCode()),
                                         width: 4.0,
                                         style: BorderStyle.solid)),
                                 child: Column(
@@ -87,18 +89,20 @@ class ScreeningReportDetails extends GetView<ScreeningReportDetailsController> {
                                     SvgPicture.asset(
                                         width: 40,
                                         "assets/images/screening/ic_temp.svg"),
-                                    const Padding(
-                                        padding: EdgeInsets.all(8),
-                                        child: Text('Normal')),
+                                    Padding(
+                                        padding: const EdgeInsets.all(8),
+                                        child: Text('${controller.screeningReport.value.result?.status}', maxLines: 1,),),
                                     const Spacer(),
                                   ],
                                 )),
                           ),
-                          Padding(
-                              padding: const EdgeInsets.all(8),
-                              child: Text(
-                                'label_body_temperature'.tr,
-                              ))
+                          Expanded(
+                            child: Padding(
+                                padding: const EdgeInsets.all(8),
+                                child: Text(
+                                  controller.screeningReport.value.result?.engAdvice ?? "",
+                                )),
+                          )
                         ],
                       ),
                       const Divider(
@@ -108,7 +112,7 @@ class ScreeningReportDetails extends GetView<ScreeningReportDetailsController> {
                       Padding(
                           padding: const EdgeInsets.only(top: 12, bottom: 8),
                           child: Text(
-                            'label_body_temperature'.tr,
+                            "${controller.screeningReport.value.measurementTypeName}",
                             style: CMEDTextUtils.header1TextStyle,
                           )),
                       const Padding(
@@ -121,7 +125,7 @@ class ScreeningReportDetails extends GetView<ScreeningReportDetailsController> {
                           padding: const EdgeInsets.symmetric(
                               vertical: 4, horizontal: 8),
                           child: Text(
-                            'unit_fahrenheit'.tr,
+                            controller.screeningReport.value.getMeasurementValueString(),
                           )),
                     ],
                   ),

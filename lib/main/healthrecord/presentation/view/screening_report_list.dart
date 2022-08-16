@@ -71,8 +71,8 @@ class ScreeningReportList extends GetView<ScreeningReportListController> {
                             Get.toNamed(ScreeningReportDetails.PATH,
                                 arguments: [
                                   {
-                                    "screeningReportId":
-                                        controller.screeningReportList[index].id
+                                    "screeningReport":
+                                        controller.screeningReportList[index]
                                   }
                                 ])
                           },

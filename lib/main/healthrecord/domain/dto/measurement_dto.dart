@@ -204,6 +204,30 @@ class MeasurementDTO extends BaseDTO {
     } else if (measurementTypeCodeId == MeasurementType.WAVE_COUNT.value) {}
     return value;
   }
+  String getMeasurementUnitString() {
+    String unit = "";
+    if (measurementTypeCodeId == MeasurementType.BP.value) {
+      unit = 'mmHg';
+    } else if (measurementTypeCodeId == MeasurementType.BMI.value) {
+      unit = 'Ratio';
+    } else if (measurementTypeCodeId == MeasurementType.GLU.value) {
+      unit = 'mmol/L';
+    } else if (measurementTypeCodeId == MeasurementType.TEMP.value) {
+      unit = 'Fahrenheit';
+    } else if (measurementTypeCodeId == MeasurementType.PULSE_RATE.value) {
+      unit = 'bpm';
+    } else if (measurementTypeCodeId == MeasurementType.RESPIRATION_RATE.value) {
+    } else if (measurementTypeCodeId == MeasurementType.ECG.value) {
+    } else if (measurementTypeCodeId == MeasurementType.SpO2.value) {
+      unit = '%';
+    } else if (measurementTypeCodeId == MeasurementType.MUAC.value) {
+      unit = 'cm';
+    } else if (measurementTypeCodeId == MeasurementType.HFA.value) {
+    } else if (measurementTypeCodeId == MeasurementType.WFA.value) {
+    } else if (measurementTypeCodeId == MeasurementType.CORONA_COVID19_V2.value || measurementTypeCodeId == MeasurementType.COVID19.value) {
+    } else if (measurementTypeCodeId == MeasurementType.WAVE_COUNT.value) {}
+    return unit;
+  }
 
   int getColorCode() {
     return int.parse(result?.colorCode?.replaceAll('#', '0xff') ??
