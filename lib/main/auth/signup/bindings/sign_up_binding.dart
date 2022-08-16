@@ -11,11 +11,11 @@ import '../presentation/controller/sign_up_controller.dart';
 class SignUpBinding extends BaseBinding {
   @override
   void dependencies() {
-    // Get.lazyPut<IDataProvider>(() => SignUpDataProvider());
-    // Get.lazyPut<IBaseRepository>(() => SignUpRepository(Get.find()));
-    // Get.lazyPut<SignUpController>(() => SignUpController(repository: Get.find<SignUpRepository>()));
-    Get.put(SignUpDataProvider());
-    Get.put(SignUpRepository(Get.find<SignUpDataProvider>()));
-    Get.put(SignUpController(repository: Get.find<SignUpRepository>()));
+    Get.lazyPut<IDataProvider>(() => SignUpDataProvider());
+    Get.lazyPut<IBaseRepository>(() => SignUpRepository(Get.find()));
+    Get.lazyPut<SignUpController>(() => SignUpController(repository: Get.find()));
+    // Get.put(SignUpDataProvider());
+    // Get.put(SignUpRepository(Get.find<SignUpDataProvider>()));
+    // Get.put(SignUpController(repository: Get.find<SignUpRepository>()));
   }
 }

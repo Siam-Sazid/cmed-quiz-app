@@ -9,7 +9,7 @@ import '../../../../../base/base_repositroy.dart';
 class SignUpController extends IBaseController {
   final IBaseRepository repository ;
 
-
+  final GlobalKey<FormState> signUpFormKey = GlobalKey<FormState>();
   late TextEditingController phoneNumController ;
   late TextEditingController passwordController;
   late TextEditingController confirmPasswordController;
@@ -22,7 +22,12 @@ class SignUpController extends IBaseController {
   late TextEditingController diabeticController;
   late TextEditingController hypertesiveController;
   SignUpDTO? signUpDTO;
+  var userId = '';
+  var password = '';
+  var firstName = '';
+  var lastName = '';
   var isPasswordHidden = true.obs;
+
   SignUpController({required this.repository});
 
   @override
@@ -30,6 +35,7 @@ class SignUpController extends IBaseController {
     super.onInit();
     phoneNumController = TextEditingController();
     passwordController = TextEditingController();
+    confirmPasswordController = TextEditingController();
     firstNameController = TextEditingController();
     lastNameController = TextEditingController();
 
@@ -44,6 +50,9 @@ class SignUpController extends IBaseController {
       lastName: lastNameController.text.trim(),
     );
     if(isLoading.isTrue) return;
+    final isValid = signUpFormKey.currentState!.validate();
+    if(!isValid)return;
+    signUpFormKey.currentState!.save();
     isLoading.value = true;
     repository.receiveData(AllUrl.getOTP(phoneNumController.text.trim())).then((value) {
       if(value != null && value is String){
@@ -63,11 +72,34 @@ class SignUpController extends IBaseController {
     return null;
   }
 
+  String? firstNameIsEmpty(String value){
+    if(value == null|| value.isEmpty){
+      return 'error_massage_for_first_name'.tr;
+    }
+    return null;
+  }
+  String? lastNameIsEmpty(String value){
+    if(value == null|| value.isEmpty){
+      return 'error_massage_for_last_name'.tr;
+    }
+    return null;
+  }
+
   String? validatePassword(String value){
     if(value.length<6){
       return 'error_message_invalid_password'.tr;
     }
     return null;
+  }
+
+  @override
+  void onClose(){
+    super.onClose();
+    phoneNumController.dispose();
+    passwordController.dispose();
+    confirmPasswordController.dispose();
+    firstNameController.dispose();
+    lastNameController.dispose();
   }
 
 }

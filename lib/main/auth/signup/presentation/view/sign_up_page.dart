@@ -2,6 +2,7 @@ import 'package:cmed_user_app_flutter/main/auth/forgot-password/bindings/verific
 import 'package:cmed_user_app_flutter/main/auth/signup/presentation/controller/sign_up_controller.dart';
 import 'package:cmed_user_app_flutter/widget/cmed_password_field.dart';
 import 'package:cmed_user_app_flutter/widget/cmed_radio_button.dart';
+import 'package:cmed_user_app_flutter/widget/cmed_birth_date_picker.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
@@ -10,6 +11,7 @@ import 'package:get/get_state_manager/src/simple/get_view.dart';
 import '../../../../../utils/color_util.dart';
 import '../../../../../widget/cmed_checkbox.dart';
 import '../../../../../widget/cmed_dropdown_view.dart';
+import '../../../../../widget/cmed_from_to_date_picker.dart';
 import '../../../../../widget/cmed_text_field.dart';
 import '../../../../../widget/cmed_white_elevated_button.dart';
 import '../../../forgot-password/presentation/view/verification_code_page.dart';
@@ -21,7 +23,7 @@ class SignUpPage extends GetView<SignUpController> {
 
   @override
   Widget build(BuildContext context) {
-    return  Scaffold(
+    return Scaffold(
       body: SafeArea(
         child: Container(
           width: double.infinity,
@@ -34,6 +36,7 @@ class SignUpPage extends GetView<SignUpController> {
           ),
           child: SingleChildScrollView(
             child: Form(
+              key: controller.signUpFormKey,
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.center,
                 mainAxisAlignment: MainAxisAlignment.start,
@@ -44,7 +47,7 @@ class SignUpPage extends GetView<SignUpController> {
                   // SvgPicture.asset(
                   //   "assets/images/logo.svg",
                   // ),
-                   Text('title_sign_up'.tr,
+                  Text('title_sign_up'.tr,
                       style: const TextStyle(
                         fontSize: 18,
                         color: CMEDColor.primaryColor,
@@ -70,33 +73,41 @@ class SignUpPage extends GetView<SignUpController> {
                               "assets/images/bd.png",
                             ),
                           ),
-                            Expanded(
+                          Expanded(
                             flex: 7,
-                            child: TextFormField(
-                                controller: controller.phoneNumController,
-                                onSaved: (value){
-                                controller.signUpDTO?.phone = value!;
-                                },
-                                validator: (value){
-                                return controller.validatePhoneNumber(value!);
-                                },
-                                textAlignVertical: TextAlignVertical.center,
-                                style: const TextStyle(
-                                    color: CMEDColor.textFieldTextColor,
-                                    fontSize: 14),
-                                obscureText: false,
-                                decoration: const InputDecoration(
-                                    hintText: "Contact Number",
-                                    border: InputBorder.none,
-                                    prefixIcon: Icon(
-                                      Icons.arrow_drop_down_outlined,
-                                      color: CMEDColor.primaryColor,
-                                    ),
-                                    hintStyle: TextStyle(
-                                        color: CMEDColor.textFieldHintColor,
-                                        fontSize: 14),
-                                    fillColor: CMEDColor.accentBackgroundColor,
-                                    filled: true)),
+                            child: Column(
+                              crossAxisAlignment: CrossAxisAlignment.start,
+                              children: [
+                                TextFormField(
+                                  controller: controller.phoneNumController,
+                                  textAlignVertical: TextAlignVertical.center,
+                                  style: const TextStyle(
+                                      color: CMEDColor.textFieldTextColor,
+                                      fontSize: 14),
+                                  obscureText: false,
+                                  decoration: const InputDecoration(
+                                      hintText: "Contact Number",
+                                      border: InputBorder.none,
+                                      prefixIcon: Icon(
+                                        Icons.arrow_drop_down_outlined,
+                                        color: CMEDColor.primaryColor,
+                                      ),
+                                      hintStyle: TextStyle(
+                                          color: CMEDColor.textFieldHintColor,
+                                          fontSize: 14),
+                                      fillColor:
+                                          CMEDColor.accentBackgroundColor,
+                                      filled: true),
+                                  onSaved: (value) {
+                                    controller.userId = value!;
+                                  },
+                                  validator: (value) {
+                                    return controller
+                                        .validatePhoneNumber(value!);
+                                  },
+                                ),
+                              ],
+                            ),
                           ),
                         ],
                       ),
@@ -109,11 +120,23 @@ class SignUpPage extends GetView<SignUpController> {
                   Padding(
                     padding: const EdgeInsets.fromLTRB(12.0, 0.0, 12.0, 0.0),
                     child: CMEDPasswordField(
+                      textEditingController: controller.passwordController,
+                      isPasswordHidden: controller.isPasswordHidden.value,
                       'label_password'.tr,
                       suffixIcon: const Icon(
                         Icons.visibility_off,
                         color: CMEDColor.primaryColor,
                       ),
+                      onSaved: (value) {
+                        controller.password = value!;
+                      },
+                      onValidator: (value) {
+                        return controller.validatePassword(value!);
+                      },
+                      showHidePassword: () => {
+                        controller.isPasswordHidden.value =
+                            !controller.isPasswordHidden.value,
+                      },
                     ),
                   ),
                   const SizedBox(
@@ -122,11 +145,28 @@ class SignUpPage extends GetView<SignUpController> {
                   Padding(
                     padding: const EdgeInsets.fromLTRB(12.0, 0.0, 12.0, 0.0),
                     child: CMEDPasswordField(
+                      textEditingController:
+                          controller.confirmPasswordController,
+                      isPasswordHidden: controller.isPasswordHidden.value,
                       'label_confirm_password'.tr,
                       suffixIcon: const Icon(
                         Icons.visibility_off,
                         color: CMEDColor.primaryColor,
                       ),
+                      onSaved: (value) {
+                        controller.password = value!;
+                      },
+                      onValidator: (value) {
+                        if (controller.passwordController.text !=
+                            controller.confirmPasswordController.text) {
+                          return "password not match";
+                        }
+                        return controller.validatePassword(value!);
+                      },
+                      showHidePassword: () => {
+                        controller.isPasswordHidden.value =
+                            !controller.isPasswordHidden.value,
+                      },
                     ),
                   ),
                   const SizedBox(
@@ -135,7 +175,14 @@ class SignUpPage extends GetView<SignUpController> {
                   Padding(
                     padding: const EdgeInsets.fromLTRB(12.0, 0.0, 12.0, 0.0),
                     child: CMEDTextField(
+                      textEditingController: controller.firstNameController,
                       'label_first_name'.tr,
+                      onSaved: (value) {
+                        controller.firstName = value!;
+                      },
+                      onValidator: (value) {
+                        return controller.firstNameIsEmpty(value!);
+                      },
                     ),
                   ),
                   const SizedBox(
@@ -144,7 +191,14 @@ class SignUpPage extends GetView<SignUpController> {
                   Padding(
                     padding: const EdgeInsets.fromLTRB(12.0, 0.0, 12.0, 0.0),
                     child: CMEDTextField(
+                      textEditingController: controller.lastNameController,
                       'label_last_name'.tr,
+                      onSaved: (value) {
+                        controller.lastName = value!;
+                      },
+                      onValidator: (value) {
+                        return controller.lastNameIsEmpty(value!);
+                      },
                     ),
                   ),
                   const SizedBox(
@@ -152,12 +206,13 @@ class SignUpPage extends GetView<SignUpController> {
                   ),
                   Padding(
                     padding: const EdgeInsets.fromLTRB(12.0, 0.0, 12.0, 0.0),
-                    child: CMEDTextField(
-                      'label_date_of_birth'.tr,
-                      suffixIcon: const Icon(
-                        Icons.calendar_today,
-                        color: CMEDColor.primaryColor,
-                      ),
+                    child: CMEDBirthDatePicker(
+                      onClickFromDate: () => {
+                        debugPrint("onClickFromDate click"),
+                      },
+                      onClickToDate: () => {
+                        debugPrint("onClickToDate click"),
+                      },
                     ),
                   ),
                   const SizedBox(
@@ -172,14 +227,28 @@ class SignUpPage extends GetView<SignUpController> {
                   const SizedBox(
                     height: 8.0,
                   ),
-                  CMEDDropdownWidget ( [DropdownItem('Male',value: 0),DropdownItem('Female',value: 1)],dropdownTitle: "Gender",onItemSelected: (item){
-                    DropdownItem data = item;
-                    debugPrint("item: ${data.label} value: ${data.value}");
-                  },),
+                  CMEDDropdownWidget(
+                    [
+                      DropdownItem('Male', value: 0),
+                      DropdownItem('Female', value: 1)
+                    ],
+                    dropdownTitle: "Gender",
+                    onItemSelected: (item) {
+                      DropdownItem data = item;
+                      debugPrint("item: ${data.label} value: ${data.value}");
+                    },
+                  ),
                   const SizedBox(
                     height: 8.0,
                   ),
-                CMEDDropdownWidget ([DropdownItem('A+'),DropdownItem('A-'),DropdownItem('O+')],dropdownTitle: "Blood Group",),
+                  CMEDDropdownWidget(
+                    [
+                      DropdownItem('A+'),
+                      DropdownItem('A-'),
+                      DropdownItem('O+')
+                    ],
+                    dropdownTitle: "Blood Group",
+                  ),
 
                   const SizedBox(
                     height: 8.0,
@@ -247,7 +316,7 @@ class SignUpPage extends GetView<SignUpController> {
                           Padding(
                             padding: const EdgeInsets.all(5.0),
                             child: CMEDRadioButton(
-                                  (data) {},
+                              (data) {},
                               [
                                 RadioItem("Yes", value: 0),
                                 RadioItem("No", value: 1)
@@ -261,7 +330,12 @@ class SignUpPage extends GetView<SignUpController> {
                   ),
                   Padding(
                     padding: const EdgeInsets.fromLTRB(12.0, 0.0, 12.0, 0.0),
-                    child:   CMEDCheckbox(false,label: 'label_agree_to_term_condition'.tr,textColor: CMEDColor.primaryColor,textSize: 16,),
+                    child: CMEDCheckbox(
+                      false,
+                      label: 'label_agree_to_term_condition'.tr,
+                      textColor: CMEDColor.primaryColor,
+                      textSize: 16,
+                    ),
                   ),
                   const SizedBox(
                     height: 16.0,
@@ -290,21 +364,32 @@ class SignUpPage extends GetView<SignUpController> {
                   // ),
 
                   Padding(
-                    padding: const EdgeInsets.fromLTRB(20.0,0.0,32.0,0.0),
-                    child: RichText( text: const TextSpan(
-                      text: 'By proceeding, you acknowledge that you have read and agree to the ',
-                      style: TextStyle(color: CMEDColor.blackColor,fontSize: 16.0,), /*defining default style is optional */
-                      children: <TextSpan>[
-                        TextSpan(
-                            text: 'Terms and Conditions', style: TextStyle(fontWeight: FontWeight.bold ,color: CMEDColor.primaryColor, fontSize: 16.0)),
-                        // TextSpan(
-                        //     text: ' colorful',
-                        //     style: TextStyle(color: Colors.lightGreenAccent)),
-                        // TextSpan(
-                        //     text: ' large',
-                        //     style: TextStyle(color: Colors.cyanAccent, fontSize: 40)),
-                      ],
-                    ),),
+                    padding: const EdgeInsets.fromLTRB(20.0, 0.0, 32.0, 0.0),
+                    child: RichText(
+                      text: const TextSpan(
+                        text:
+                            'By proceeding, you acknowledge that you have read and agree to the ',
+                        style: TextStyle(
+                          color: CMEDColor.blackColor,
+                          fontSize: 16.0,
+                        ),
+                        /*defining default style is optional */
+                        children: <TextSpan>[
+                          TextSpan(
+                              text: 'Terms and Conditions',
+                              style: TextStyle(
+                                  fontWeight: FontWeight.bold,
+                                  color: CMEDColor.primaryColor,
+                                  fontSize: 16.0)),
+                          // TextSpan(
+                          //     text: ' colorful',
+                          //     style: TextStyle(color: Colors.lightGreenAccent)),
+                          // TextSpan(
+                          //     text: ' large',
+                          //     style: TextStyle(color: Colors.cyanAccent, fontSize: 40)),
+                        ],
+                      ),
+                    ),
                   ),
 
                   const SizedBox(
@@ -313,21 +398,31 @@ class SignUpPage extends GetView<SignUpController> {
 
                   Center(
                     child: Padding(
-                      padding: const EdgeInsets.fromLTRB(20.0,0.0,48.0,0.0),
-                      child: RichText( text: const TextSpan(
-                        text: 'Use of CMED service is subject to the ',
-                        style: TextStyle(color: CMEDColor.blackColor,fontSize: 16.0,), /*defining default style is optional */
-                        children: <TextSpan>[
-                          TextSpan(
-                              text: 'Privacy policy', style: TextStyle(fontWeight: FontWeight.bold ,color: CMEDColor.primaryColor, fontSize: 16.0)),
-                          // TextSpan(
-                          //     text: ' colorful',
-                          //     style: TextStyle(color: Colors.lightGreenAccent)),
-                          // TextSpan(
-                          //     text: ' large',
-                          //     style: TextStyle(color: Colors.cyanAccent, fontSize: 40)),
-                        ],
-                      ),),
+                      padding: const EdgeInsets.fromLTRB(20.0, 0.0, 48.0, 0.0),
+                      child: RichText(
+                        text: const TextSpan(
+                          text: 'Use of CMED service is subject to the ',
+                          style: TextStyle(
+                            color: CMEDColor.blackColor,
+                            fontSize: 16.0,
+                          ),
+                          /*defining default style is optional */
+                          children: <TextSpan>[
+                            TextSpan(
+                                text: 'Privacy policy',
+                                style: TextStyle(
+                                    fontWeight: FontWeight.bold,
+                                    color: CMEDColor.primaryColor,
+                                    fontSize: 16.0)),
+                            // TextSpan(
+                            //     text: ' colorful',
+                            //     style: TextStyle(color: Colors.lightGreenAccent)),
+                            // TextSpan(
+                            //     text: ' large',
+                            //     style: TextStyle(color: Colors.cyanAccent, fontSize: 40)),
+                          ],
+                        ),
+                      ),
                     ),
                   ),
 
@@ -344,7 +439,7 @@ class SignUpPage extends GetView<SignUpController> {
                             Expanded(
                               child: CMEDWhiteElevatedButton(
                                 'label_login'.tr,
-                                    () => {
+                                () => {
                                   controller.signUp(),
 
                                   //
@@ -356,7 +451,8 @@ class SignUpPage extends GetView<SignUpController> {
                         Obx(() {
                           if (controller.isSuccess.value) {
                             Future.delayed(Duration.zero, () async {
-                              Get.off(VerificationCodePage(), binding: VerificationCodeBinding());
+                              Get.off(VerificationCodePage(),
+                                  binding: VerificationCodeBinding());
                             });
                           }
                           return Visibility(
