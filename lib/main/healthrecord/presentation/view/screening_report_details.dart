@@ -79,7 +79,9 @@ class ScreeningReportDetails extends GetView<ScreeningReportDetailsController> {
                                 decoration: BoxDecoration(
                                     borderRadius: BorderRadius.circular(120),
                                     border: Border.all(
-                                        color: Color(controller.screeningReport.value.getColorCode()),
+                                        color: Color(controller
+                                            .screeningReport.value
+                                            .getColorCode()),
                                         width: 4.0,
                                         style: BorderStyle.solid)),
                                 child: Column(
@@ -90,8 +92,13 @@ class ScreeningReportDetails extends GetView<ScreeningReportDetailsController> {
                                         width: 40,
                                         "assets/images/screening/ic_temp.svg"),
                                     Padding(
-                                        padding: const EdgeInsets.all(8),
-                                        child: Text('${controller.screeningReport.value.result?.status}', maxLines: 1,),),
+                                      padding: const EdgeInsets.all(8),
+                                      child: Text(
+                                        '${controller.screeningReport.value.result?.status}',
+                                        maxLines: 1,
+                                        textAlign: TextAlign.center,
+                                      ),
+                                    ),
                                     const Spacer(),
                                   ],
                                 )),
@@ -100,7 +107,9 @@ class ScreeningReportDetails extends GetView<ScreeningReportDetailsController> {
                             child: Padding(
                                 padding: const EdgeInsets.all(8),
                                 child: Text(
-                                  controller.screeningReport.value.result?.engAdvice ?? "",
+                                  controller.screeningReport.value.result
+                                          ?.engAdvice ??
+                                      "",
                                 )),
                           )
                         ],
@@ -109,24 +118,111 @@ class ScreeningReportDetails extends GetView<ScreeningReportDetailsController> {
                         height: 1,
                         color: CMEDColor.primaryColor,
                       ),
-                      Padding(
-                          padding: const EdgeInsets.only(top: 12, bottom: 8),
-                          child: Text(
-                            "${controller.screeningReport.value.measurementTypeName}",
-                            style: CMEDTextUtils.header1TextStyle,
-                          )),
-                      const Padding(
-                          padding:
-                              EdgeInsets.symmetric(vertical: 4, horizontal: 8),
-                          child: Text(
-                            '98',
-                          )),
-                      Padding(
-                          padding: const EdgeInsets.symmetric(
-                              vertical: 4, horizontal: 8),
-                          child: Text(
-                            controller.screeningReport.value.getMeasurementValueString(),
-                          )),
+                      Row(
+                        mainAxisAlignment: MainAxisAlignment.center,
+                        children: [
+                          Visibility(
+                            visible:
+                                controller.screeningReport.value.getValue1() !=
+                                    null,
+                            child: Expanded(
+                              child: Column(
+                                children: [
+                                  Padding(
+                                      padding: const EdgeInsets.only(
+                                          top: 12, bottom: 8),
+                                      child: Text(
+                                        "${controller.screeningReport.value.getValue1Title()}",
+                                        textAlign: TextAlign.center,
+                                        style: CMEDTextUtils.header1TextStyle,
+                                      )),
+                                  Padding(
+                                      padding: const EdgeInsets.symmetric(
+                                          vertical: 4, horizontal: 8),
+                                      child: Text(
+                                        "${controller.screeningReport.value.getValue1()}",
+                                        style: CMEDTextUtils
+                                            .measurementResultValueStyle,
+                                      )),
+                                  Padding(
+                                      padding: const EdgeInsets.symmetric(
+                                          vertical: 4, horizontal: 8),
+                                      child: Text(
+                                        controller.screeningReport.value
+                                            .getValue1Unit(),
+                                      )),
+                                ],
+                              ),
+                            ),
+                          ),
+                          Visibility(
+                            visible:
+                                controller.screeningReport.value.getValue2() !=
+                                    null,
+                            child: Expanded(
+                              child: Column(
+                                children: [
+                                  Padding(
+                                      padding: const EdgeInsets.only(
+                                          top: 12, bottom: 8),
+                                      child: Text(
+                                        "${controller.screeningReport.value.getValue2Title()}",
+                                        textAlign: TextAlign.center,
+                                        style: CMEDTextUtils.header1TextStyle,
+                                      )),
+                                  Padding(
+                                      padding: const EdgeInsets.symmetric(
+                                          vertical: 4, horizontal: 8),
+                                      child: Text(
+                                          "${controller.screeningReport.value.getValue2()}",
+                                          style: CMEDTextUtils
+                                              .measurementResultValueStyle)),
+                                  Padding(
+                                      padding: const EdgeInsets.symmetric(
+                                          vertical: 4, horizontal: 8),
+                                      child: Text(
+                                        controller.screeningReport.value
+                                            .getValue2Unit(),
+                                      )),
+                                ],
+                              ),
+                            ),
+                          ),
+                          Visibility(
+                            visible:
+                                controller.screeningReport.value.getValue3() !=
+                                    null,
+                            child: Expanded(
+                              child: Column(
+                                children: [
+                                  Padding(
+                                      padding: const EdgeInsets.only(
+                                          top: 12, bottom: 8),
+                                      child: Text(
+                                        "${controller.screeningReport.value.getValue3Title()}",
+                                        textAlign: TextAlign.center,
+                                        style: CMEDTextUtils.header1TextStyle,
+                                      )),
+                                  Padding(
+                                      padding: const EdgeInsets.symmetric(
+                                          vertical: 4, horizontal: 8),
+                                      child: Text(
+                                          "${controller.screeningReport.value.getValue3()}",
+                                          style: CMEDTextUtils
+                                              .measurementResultValueStyle)),
+                                  Padding(
+                                      padding: const EdgeInsets.symmetric(
+                                          vertical: 4, horizontal: 8),
+                                      child: Text(
+                                        controller.screeningReport.value
+                                            .getValue3Unit(),
+                                      )),
+                                ],
+                              ),
+                            ),
+                          ),
+                        ],
+                      )
                     ],
                   ),
                 ),

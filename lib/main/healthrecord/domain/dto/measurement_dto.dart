@@ -174,8 +174,8 @@ class MeasurementDTO extends BaseDTO {
   String getMeasurementValueString() {
     String value = "";
     if (measurementTypeCodeId == MeasurementType.BP.value) {
-      value =
-          '${inputs!["SYSTOLIC"]}/${inputs!["DIASTOLIC"]} mmHg'.replaceAll(".0", "");
+      value = '${inputs!["SYSTOLIC"]}/${inputs!["DIASTOLIC"]} mmHg'
+          .replaceAll(".0", "");
     } else if (measurementTypeCodeId == MeasurementType.BMI.value) {
       value = result?.value?.toStringAsFixed(
               result?.value?.truncateToDouble() == result?.value ? 0 : 2) ??
@@ -204,6 +204,7 @@ class MeasurementDTO extends BaseDTO {
     } else if (measurementTypeCodeId == MeasurementType.WAVE_COUNT.value) {}
     return value;
   }
+
   String getMeasurementUnitString() {
     String unit = "";
     if (measurementTypeCodeId == MeasurementType.BP.value) {
@@ -216,7 +217,8 @@ class MeasurementDTO extends BaseDTO {
       unit = 'Fahrenheit';
     } else if (measurementTypeCodeId == MeasurementType.PULSE_RATE.value) {
       unit = 'bpm';
-    } else if (measurementTypeCodeId == MeasurementType.RESPIRATION_RATE.value) {
+    } else if (measurementTypeCodeId ==
+        MeasurementType.RESPIRATION_RATE.value) {
     } else if (measurementTypeCodeId == MeasurementType.ECG.value) {
     } else if (measurementTypeCodeId == MeasurementType.SpO2.value) {
       unit = '%';
@@ -224,9 +226,126 @@ class MeasurementDTO extends BaseDTO {
       unit = 'cm';
     } else if (measurementTypeCodeId == MeasurementType.HFA.value) {
     } else if (measurementTypeCodeId == MeasurementType.WFA.value) {
-    } else if (measurementTypeCodeId == MeasurementType.CORONA_COVID19_V2.value || measurementTypeCodeId == MeasurementType.COVID19.value) {
+    } else if (measurementTypeCodeId ==
+            MeasurementType.CORONA_COVID19_V2.value ||
+        measurementTypeCodeId == MeasurementType.COVID19.value) {
     } else if (measurementTypeCodeId == MeasurementType.WAVE_COUNT.value) {}
     return unit;
+  }
+
+  String? getValue1Title() {
+    String? value;
+    if (measurementTypeCodeId == MeasurementType.BP.value) {
+      value = "Systolic";
+    } else if (measurementTypeCodeId == MeasurementType.BMI.value) {
+      value = "Height";
+    } else if (measurementTypeCodeId == MeasurementType.TEMP.value ||
+        measurementTypeCodeId == MeasurementType.SpO2.value ||
+        measurementTypeCodeId == MeasurementType.PULSE_RATE.value ||
+        measurementTypeCodeId == MeasurementType.GLU.value) {
+      value = measurementTypeName;
+    }
+    return value;
+  }
+
+  String getValue2Title() {
+    String value = "";
+    if (measurementTypeCodeId == MeasurementType.BP.value) {
+      value = "Diastolic";
+    } else if (measurementTypeCodeId == MeasurementType.BMI.value) {
+      value = "BMI";
+    }
+    return value;
+  }
+
+  String? getValue3Title() {
+    String? value;
+    if (measurementTypeCodeId == MeasurementType.BP.value) {
+    } else if (measurementTypeCodeId == MeasurementType.BMI.value) {
+      value = "Weight";
+    }
+    return value;
+  }
+
+  String? getValue1() {
+    String? value;
+    if (measurementTypeCodeId == MeasurementType.BP.value) {
+      value = inputs!["SYSTOLIC"]?.toStringAsFixed(
+              inputs!["SYSTOLIC"]?.truncateToDouble() == inputs!["SYSTOLIC"]
+                  ? 0
+                  : 2) ??
+          "";
+    } else if (measurementTypeCodeId == MeasurementType.BMI.value) {
+      value = inputs!["HEIGHT"]?.toStringAsFixed(
+              inputs!["HEIGHT"]?.truncateToDouble() == inputs!["HEIGHT"]
+                  ? 0
+                  : 2) ??
+          "";
+    } else if (measurementTypeCodeId == MeasurementType.BMI.value ||
+        measurementTypeCodeId == MeasurementType.TEMP.value ||
+        measurementTypeCodeId == MeasurementType.SpO2.value ||
+        measurementTypeCodeId == MeasurementType.PULSE_RATE.value ||
+        measurementTypeCodeId == MeasurementType.GLU.value) {
+      value = result?.value?.toStringAsFixed(
+              result?.value?.truncateToDouble() == result?.value ? 0 : 2) ??
+          "";
+    }
+    return value;
+  }
+
+  String? getValue2() {
+    String? value;
+    if (measurementTypeCodeId == MeasurementType.BP.value) {
+      value = inputs!["DIASTOLIC"]?.toStringAsFixed(
+              inputs!["DIASTOLIC"]?.truncateToDouble() == inputs!["DIASTOLIC"]
+                  ? 0
+                  : 2) ??
+          "";
+    } else if (measurementTypeCodeId == MeasurementType.BMI.value) {
+      value = result?.value?.toStringAsFixed(
+              result?.value?.truncateToDouble() == result?.value ? 0 : 2) ??
+          "";
+    }
+    return value;
+  }
+
+  String? getValue3() {
+    String? value;
+    if (measurementTypeCodeId == MeasurementType.BP.value) {
+    } else if (measurementTypeCodeId == MeasurementType.BMI.value) {
+      value = inputs!["WEIGHT"]?.toStringAsFixed(
+              inputs!["WEIGHT"]?.truncateToDouble() == inputs!["WEIGHT"]
+                  ? 0
+                  : 2) ??
+          "";
+    }
+    return value;
+  }
+
+  String getValue1Unit() {
+    String value = "";
+    if (measurementTypeCodeId == MeasurementType.BMI.value) {
+      value = "Feet Inch";
+    } else {
+      value = getMeasurementUnitString();
+    }
+    return value;
+  }
+
+  String getValue2Unit() {
+    String value = "";
+    value = getMeasurementUnitString();
+    return value;
+  }
+
+  String getValue3Unit() {
+    String value = "";
+    if (measurementTypeCodeId == MeasurementType.BMI.value) {
+      value = "Kilogram";
+    } else {
+      value = getMeasurementValueString();
+    }
+    return value;
   }
 
   int getColorCode() {
@@ -260,7 +379,7 @@ class MeasurementDTO extends BaseDTO {
     } else if (measurementTypeCodeId == MeasurementType.WFA.value) {
       // path = "assets/images/screening/ic_bp.svg";
     } else if (measurementTypeCodeId ==
-        MeasurementType.CORONA_COVID19_V2.value ||
+            MeasurementType.CORONA_COVID19_V2.value ||
         measurementTypeCodeId == MeasurementType.COVID19.value) {
       // path = "assets/images/screening/ic_bp.svg";
     } else if (measurementTypeCodeId == MeasurementType.WAVE_COUNT.value) {
