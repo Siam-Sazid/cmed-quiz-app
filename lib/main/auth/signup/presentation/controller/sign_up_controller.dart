@@ -42,7 +42,7 @@ class SignUpController extends IBaseController {
 
   }
 
-  signUp() {
+  getOtp() {
     signUpDTO = SignUpDTO(
       phone: phoneNumController.text.trim(),
       password:  passwordController.text.trim() ,

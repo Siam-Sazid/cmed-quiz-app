@@ -73,14 +73,16 @@ class VerificationCodePage extends GetView<VerificationCodeController> {
                     children: [
                       Expanded(
                         flex: 1,
-                        child: CMEDTextFieldForOtp(""),
+                        child: CMEDTextFieldForOtp("",
+                        textEditingController: controller.otpControllerOne,),
                       ),
                       const SizedBox(
                         width: 8,
                       ),
                       Expanded(
                         flex: 1,
-                        child: CMEDTextFieldForOtp(""),
+                        child: CMEDTextFieldForOtp("",
+                          textEditingController: controller.otpControllerTwo,),
                       ),
                       const SizedBox(
                         width: 8,
@@ -184,7 +186,8 @@ class VerificationCodePage extends GetView<VerificationCodeController> {
                         child: CMEDWhiteElevatedButton(
                           'label_verify'.tr,
                               () => {
-                            Get.toNamed(ChangedPasswordPage.PATH),
+                            controller.registerUser()
+                            // Get.toNamed(ChangedPasswordPage.PATH),
                           },
                         ),
                       ),

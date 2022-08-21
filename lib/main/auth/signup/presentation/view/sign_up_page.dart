@@ -440,7 +440,7 @@ class SignUpPage extends GetView<SignUpController> {
                               child: CMEDWhiteElevatedButton(
                                 'label_login'.tr,
                                 () => {
-                                  controller.signUp(),
+                                  controller.getOtp(),
 
                                   //
                                 },

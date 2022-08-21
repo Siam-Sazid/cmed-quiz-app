@@ -2,19 +2,18 @@ import 'package:cmed_user_app_flutter/utils/color_util.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
-class CMEDTextFieldForOtp extends StatefulWidget {
+import '../base/base_stateless_widget.dart';
+
+class CMEDTextFieldForOtp extends BaseStatelessWidget {
  String hintText;
- CMEDTextFieldForOtp(this.hintText, {Key? key,}) :super(key: key);
+ TextEditingController? textEditingController;
+ CMEDTextFieldForOtp(this.hintText, {Key? key,this.textEditingController,}) :super(key: key);
 
-  @override
-  State<CMEDTextFieldForOtp> createState() => _CMEDTextFieldForOtp();
-}
+ @override
+ Widget build(BuildContext context) {
+   return _entryField(context);
+ }
 
-class _CMEDTextFieldForOtp extends State<CMEDTextFieldForOtp> {
-  @override
-  Widget build(BuildContext context) {
-    return _entryField(context);
-  }
 
   Widget _entryField(BuildContext context) {
     return Container(
@@ -30,11 +29,12 @@ class _CMEDTextFieldForOtp extends State<CMEDTextFieldForOtp> {
               keyboardType: TextInputType.number,
               maxLength: 1,
               textAlign:TextAlign.center,
+              controller: textEditingController,
               textInputAction: TextInputAction.next,
               style: const TextStyle(color: CMEDColor.textFieldTextColor,fontSize: 14),
               obscureText:false,
               decoration: InputDecoration(
-                  hintText:widget.hintText,
+                  hintText:hintText,
                   counterText: "",
                   border: InputBorder.none,
                   hintStyle: const TextStyle(color:CMEDColor.textFieldHintColor,fontSize: 14),

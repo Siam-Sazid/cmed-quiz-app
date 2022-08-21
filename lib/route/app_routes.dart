@@ -1,3 +1,4 @@
+import 'package:cmed_user_app_flutter/main/auth/forgot-password/bindings/verification_code_binding.dart';
 import 'package:cmed_user_app_flutter/main/faq/bindings/faq_list_binding.dart';
 import 'package:cmed_user_app_flutter/main/healthrecord/bindings/lab_report_details_binding.dart';
 import 'package:cmed_user_app_flutter/main/healthrecord/bindings/my_health_binding.dart';
@@ -82,7 +83,7 @@ class AppRoutes {
     list.add(GetPage(
         name: ForgotPasswordPage.PATH, page: () => ForgotPasswordPage()));
     list.add(GetPage(
-        name: VerificationCodePage.PATH, page: () => VerificationCodePage()));
+        name: VerificationCodePage.PATH, binding: VerificationCodeBinding(), page: () => VerificationCodePage()));
     list.add(GetPage(
         name: ChangedPasswordPage.PATH, page: () => ChangedPasswordPage()));
     list.add(GetPage(
