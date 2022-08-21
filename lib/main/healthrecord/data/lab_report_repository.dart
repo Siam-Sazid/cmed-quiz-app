@@ -1,5 +1,6 @@
 import 'package:cmed_user_app_flutter/main/healthrecord/data/i_lab_report_base_repository.dart';
 import 'package:cmed_user_app_flutter/main/healthrecord/data/i_lab_report_remote_data_provider.dart';
+import 'package:cmed_user_app_flutter/main/healthrecord/domain/dto/get_lab_report_base_64_response_dto.dart';
 import 'package:cmed_user_app_flutter/main/healthrecord/domain/dto/lab_report_dto.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:get/get.dart';
@@ -41,14 +42,18 @@ class LabReportRepository implements ILabReportBaseRepository {
   }
 
   @override
-  Future receiveLabReportFile(String path) async {
-    final response = await provider.receiveLabReportFile(path);
-    if (response == null) return null;
-    debugPrint("response:$response");
-    if (response.status.hasError) {
+  Future<GetLabReportBase64ResponseDTO?> receiveLabReportFile(String path) async {
+    try {
+      Response<GetLabReportBase64ResponseDTO?>? response = await provider.receiveLabReportFile(path);
+      if (response == null) return null;
+      if (response.status.hasError) {
+        return null;
+      } else {
+        return response.body;
+      }
+    } catch (e) {
+      debugPrint("$e");
       return null;
-    } else {
-      return response.body;
     }
   }
 }

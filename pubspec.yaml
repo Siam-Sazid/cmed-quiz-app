@@ -25,6 +25,7 @@ dependencies:
   package_info_plus: ^1.4.2
   url_launcher: ^6.1.5
   marquee: ^2.2.3
+  file: ^6.1.4
 
 
 
