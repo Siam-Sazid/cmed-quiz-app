@@ -1,3 +1,5 @@
+import 'dart:ffi';
+
 import 'package:cmed_user_app_flutter/main/auth/forgot-password/bindings/verification_code_binding.dart';
 import 'package:cmed_user_app_flutter/main/auth/signup/presentation/controller/sign_up_controller.dart';
 import 'package:cmed_user_app_flutter/widget/cmed_password_field.dart';
@@ -20,7 +22,7 @@ class SignUpPage extends GetView<SignUpController> {
   static String PATH = '/sign_up_page';
 
   SignUpPage({Key? key}) : super(key: key);
-
+  var v;
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -213,6 +215,7 @@ class SignUpPage extends GetView<SignUpController> {
                       onClickToDate: () => {
                         debugPrint("onClickToDate click"),
                       },
+
                     ),
                   ),
                   const SizedBox(
@@ -277,12 +280,19 @@ class SignUpPage extends GetView<SignUpController> {
                           Padding(
                             padding: const EdgeInsets.all(5.0),
                             child: CMEDRadioButton(
-                              (data) {},
+                                textEditingController: controller.diabeticController,
+                              (data) {
+                                debugPrint("data:$data");
+                                controller.diabetic= data.value;
+                              },
                               [
                                 RadioItem("Yes", value: 0),
                                 RadioItem("No", value: 1)
                               ],
+
                               isHorizontal: true,
+
+
                             ),
                           ),
                         ],
@@ -316,7 +326,10 @@ class SignUpPage extends GetView<SignUpController> {
                           Padding(
                             padding: const EdgeInsets.all(5.0),
                             child: CMEDRadioButton(
-                              (data) {},
+                              (data) {
+                                debugPrint("data:$data");
+                                controller.hypertesive= data.value;
+                              },
                               [
                                 RadioItem("Yes", value: 0),
                                 RadioItem("No", value: 1)
@@ -452,7 +465,10 @@ class SignUpPage extends GetView<SignUpController> {
                           if (controller.isSuccess.value) {
                             Future.delayed(Duration.zero, () async {
                               Get.off(VerificationCodePage(),
-                                  binding: VerificationCodeBinding());
+                                  binding: VerificationCodeBinding(),arguments: {
+                                    "signUpDTO":
+                                    controller.signUpDTO
+                                  });
                             });
                           }
                           return Visibility(

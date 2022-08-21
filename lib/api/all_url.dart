@@ -13,8 +13,8 @@ class AllUrl {
     return "api/v6/profiles/me";
   }
 
-  static String getSignUpUrl(String token, SignUpDTO signUpDTO) {
-    return "/api/v6/register/token/$token/userDto/$signUpDTO";
+  static String getSignUpUrl( SignUpDTO signUpDTO ,String token) {
+    return "/api/v6/register/$signUpDTO/token=$token";
   }
   static String getOTP(String identity){
     return "api/v6/register/verify?identity=$identity";

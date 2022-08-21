@@ -1,4 +1,6 @@
 
+import 'package:get/get.dart';
+
 import '../../../../base/base_repositroy.dart';
 import '../../../../data/data_provider.dart';
 import '../../login/domain/dto/user_dto.dart';
@@ -22,7 +24,7 @@ class VerificationCodeRepository implements IBaseRepository {
   }
 
   @override
-  Future<LoggedUserDTO> sendData(String param, dynamic data) async {
+  Future<Response> sendData(String param, dynamic data) async {
     final response = await provider.receiveData(param);
     if (response.status.hasError) {
       return Future.error(response.statusText!);

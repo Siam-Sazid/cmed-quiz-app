@@ -1,3 +1,5 @@
+import 'dart:ffi';
+
 import 'package:cmed_user_app_flutter/main/auth/signup/domain/sign_up_dto.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
@@ -7,7 +9,9 @@ import '../../../../../base/base_controller.dart';
 import '../../../../../base/base_repositroy.dart';
 
 class SignUpController extends IBaseController {
+
   final IBaseRepository repository ;
+  var signUpDto = SignUpDTO().obs;
 
   final GlobalKey<FormState> signUpFormKey = GlobalKey<FormState>();
   late TextEditingController phoneNumController ;
@@ -26,6 +30,8 @@ class SignUpController extends IBaseController {
   var password = '';
   var firstName = '';
   var lastName = '';
+  var  diabetic ;
+  var  hypertesive ;
   var isPasswordHidden = true.obs;
 
   SignUpController({required this.repository});
@@ -38,17 +44,39 @@ class SignUpController extends IBaseController {
     confirmPasswordController = TextEditingController();
     firstNameController = TextEditingController();
     lastNameController = TextEditingController();
-
+    diabeticController = TextEditingController();
+    dobController = TextEditingController();
 
   }
 
   getOtp() {
+
     signUpDTO = SignUpDTO(
       phone: phoneNumController.text.trim(),
       password:  passwordController.text.trim() ,
       firstName: firstNameController.text.trim(),
       lastName: lastNameController.text.trim(),
+      birthday: 157838713600,
+      gender: 1,
+      bloodGroup: 1,
+      role: "user",
+      username: "hgggg12bnbn"
+
     );
+    if(diabetic == 1){
+      signUpDTO!.diabetic = false;
+    } else if(diabetic == 0){
+      signUpDTO!.diabetic = true;
+    }
+    if(hypertesive == 1){
+      signUpDTO!.hypertesive = false;
+    } else if(hypertesive == 0){
+      signUpDTO!.hypertesive = true;
+    }
+
+    // signUpDto.value = signUpDTO as SignUpDTO;
+
+
     if(isLoading.isTrue) return;
     final isValid = signUpFormKey.currentState!.validate();
     if(!isValid)return;

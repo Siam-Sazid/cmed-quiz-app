@@ -89,21 +89,24 @@ class VerificationCodePage extends GetView<VerificationCodeController> {
                       ),
                       Expanded(
                         flex: 1,
-                        child: CMEDTextFieldForOtp(""),
+                        child: CMEDTextFieldForOtp("",
+                          textEditingController: controller.otpControllerThree,),
                       ),
                       const SizedBox(
                         width: 8,
                       ),
                       Expanded(
                         flex: 1,
-                        child: CMEDTextFieldForOtp(""),
+                        child: CMEDTextFieldForOtp("",
+                        textEditingController: controller.otpControllerFour,),
                       ),
                       const SizedBox(
                         width: 8,
                       ),
                       Expanded(
                         flex: 1,
-                        child: CMEDTextFieldForOtp(""),
+                        child: CMEDTextFieldForOtp("",
+                        textEditingController: controller.otpControllerFive,),
                       ),
                      const SizedBox(
                         width: 8,
@@ -111,6 +114,7 @@ class VerificationCodePage extends GetView<VerificationCodeController> {
                       Expanded(
                         flex: 1,
                         child: TextFormField(
+                          controller: controller.otpControllerSix,
                             textAlignVertical: TextAlignVertical.center,
                             keyboardType: TextInputType.number,
                             maxLength: 1,
