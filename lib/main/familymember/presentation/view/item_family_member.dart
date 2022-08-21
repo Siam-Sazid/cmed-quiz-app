@@ -1,7 +1,6 @@
 import 'package:cmed_user_app_flutter/main/familymember/domain/dto/family_member_dto.dart';
-import 'package:cmed_user_app_flutter/utils/date_utils.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter_svg/flutter_svg.dart';
+
 import '../../../../utils/text_utils.dart';
 
 class ItemFamilyMember extends StatelessWidget {

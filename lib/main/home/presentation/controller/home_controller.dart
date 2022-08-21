@@ -6,6 +6,7 @@ import '../../../../api/all_url.dart';
 import '../../../../api/api_constant.dart';
 import '../../../../base/base_controller.dart';
 import '../../../../base/base_repositroy.dart';
+import '../../../familymember/data/i_family_member_base_repository.dart';
 import '../../../familymember/domain/dto/family_member_dto.dart';
 import '../../data/i_doctor_info_base_repository.dart';
 
@@ -16,9 +17,9 @@ class HomeController extends IBaseController{
   var familyMemberList = <FamilyMember>[].obs;
   final IBaseRepository repository;
   final IDoctorInfoBaseRepository? doctorInfoRepository;
-  HomeController({required this.repository,this.doctorInfoRepository});
+  final IFamilyMemberBaseRepository? familyMemberRepository;
 
-
+  HomeController({required this.repository,this.doctorInfoRepository,this.familyMemberRepository});
 
 
   @override
@@ -29,7 +30,7 @@ class HomeController extends IBaseController{
   }
 
   getFamilyMember(){
-    repository.receiveData(AllUrl.getFamilyMembersUrl(loggedUserDTO?.loggedUserProfile?.userId ?? 0, ApiConstant.DEFAULT_PAGE_NUMBER, ApiConstant.PAGE_SIZE)).then((value){
+    familyMemberRepository?.receiveData(AllUrl.getFamilyMembersUrl(loggedUserDTO?.loggedUserProfile?.userId ?? 0, ApiConstant.DEFAULT_PAGE_NUMBER, ApiConstant.PAGE_SIZE)).then((value){
       debugPrint("value:$value");
       if(value!=null) {
         DateTime dateTime;
