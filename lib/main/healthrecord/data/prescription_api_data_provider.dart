@@ -1,30 +1,19 @@
 import 'dart:io';
 
 import 'package:cmed_user_app_flutter/main/healthrecord/data/i_prescription_remote_data_provider.dart';
-import 'package:cmed_user_app_flutter/main/healthrecord/domain/dto/prescription_dto.dart';
+import 'package:cmed_user_app_flutter/main/healthrecord/domain/dto/get_prescription_response_dto.dart';
 import 'package:get/get_connect/connect.dart';
 
-import '../../../env/environment.dart';
-
-class PrescriptionDataProvider extends GetConnect
-    implements IPrescriptionRemoteDataProvider {
+class PrescriptionDataProvider extends IPrescriptionRemoteDataProvider {
   @override
   void onInit() {
     super.onInit();
-    httpClient.defaultDecoder = (list) => List<PrescriptionDTO>.from(
-        list.map((x) => PrescriptionDTO.fromJson(x)));
-    httpClient.timeout = const Duration(seconds: 20);
-    httpClient.baseUrl = Environment.environment?.baseUrl;
+    initDecoder((data) => GetPrescriptionResponseDTO.fromJson(data));
   }
 
   @override
-  Future<List<PrescriptionDTO>> receiveData(String param) async {
-    var prescriptions = [
-      PrescriptionDTO( 0, 'Yeassear Soumo', DateTime.now().millisecondsSinceEpoch),
-      PrescriptionDTO(1, 'Mushfiqur Rahman', DateTime.now().millisecondsSinceEpoch)
-    ];
-    return prescriptions;
-  }
+  Future<Response<GetPrescriptionResponseDTO?>?> receiveData(String path) =>
+      getDataWithAuthorization<GetPrescriptionResponseDTO?>(path);
 
   @override
   Future sendData(data, String param) {

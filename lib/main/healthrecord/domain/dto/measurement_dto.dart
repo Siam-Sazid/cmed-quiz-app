@@ -1,18 +1,20 @@
-import 'package:cmed_user_app_flutter/main/healthrecord/domain/dto/result_dto.dart';
 import 'package:cmed_user_app_flutter/main/masterdata/domain/dto/master_data_dto.dart';
+import 'package:flutter/material.dart';
 
 import '../../../../base/base_dto.dart';
+import '../../../../common/dto/location_dto.dart';
 
 class MeasurementDTO extends BaseDTO {
-  Map<String, String>? inputs;
+  Map<String, dynamic>? inputs;
   String? meta;
-
-  // Null? ecgsymps;
+  String? ecgsymps;
   int? outcome;
   int? id;
   String? uuid;
   int? createdAt;
   int? lastUpdated;
+  int? createdById;
+  int? updatedById;
   int? memberId;
   int? appId;
   int? clientId;
@@ -29,29 +31,31 @@ class MeasurementDTO extends BaseDTO {
   int? measurementTypeCodeId;
   String? measurementTypeName;
   String? measurementTypeCode;
-  Null? bundleId;
+  int? bundleId;
   ResultDTO? result;
   int? measuredAt;
-  Map<String, String>? inputsWithUnit;
   String? ecgGraphValue;
   String? tag;
-
-  // Location? location;
+  Location? location;
   bool? offline;
-  int? createdById;
   String? createdByUuid;
   int? companyId;
 
-  MeasurementDTO(this.id, this.userId, this.inputs, this.measurementTypeCodeId,
-      this.measuredAt,
-      {this.meta,
+  MeasurementDTO(
+      {this.inputs,
+      this.meta,
+      this.ecgsymps,
       this.outcome,
+      this.id,
       this.uuid,
       this.createdAt,
       this.lastUpdated,
+      this.createdById,
+      this.updatedById,
       this.memberId,
       this.appId,
       this.clientId,
+      this.userId,
       this.userUuid,
       this.userFullName,
       this.userFullNameBn,
@@ -61,28 +65,30 @@ class MeasurementDTO extends BaseDTO {
       this.gender,
       this.userEmail,
       this.userNid,
+      this.measurementTypeCodeId,
       this.measurementTypeName,
       this.measurementTypeCode,
       this.bundleId,
       this.result,
-      this.inputsWithUnit,
+      this.measuredAt,
       this.ecgGraphValue,
       this.tag,
+      this.location,
       this.offline,
-      this.createdById,
       this.createdByUuid,
       this.companyId});
 
   MeasurementDTO.fromJson(Map<String, dynamic> json) {
-    inputs =
-        // json['inputs'] != null ? Map.fromJson(json['inputs']) : null;
-        meta = json['meta'];
-    // ecgsymps = json['ecgsymps'];
+    inputs = json['inputs'];
+    meta = json['meta'];
+    ecgsymps = json['ecgsymps'];
     outcome = json['outcome'];
     id = json['id'];
     uuid = json['uuid'];
     createdAt = json['created_at'];
     lastUpdated = json['last_updated'];
+    createdById = json['created_by_id'];
+    updatedById = json['updated_by_id'];
     memberId = json['member_id'];
     appId = json['app_id'];
     clientId = json['client_id'];
@@ -104,32 +110,29 @@ class MeasurementDTO extends BaseDTO {
     bundleId = json['bundle_id'];
     result = json['result'] != null ? ResultDTO.fromJson(json['result']) : null;
     measuredAt = json['measured_at'];
-    // inputsWithUnit = json['inputs_with_unit'] != null
-    //     ? Map.fromJson(json['inputs_with_unit'])
-    //     : null;
     ecgGraphValue = json['ecg_graph_value'];
     tag = json['tag'];
-    // location = json['location'] != null
-    //     ? new Location.fromJson(json['location'])
-    //     : null;
+    location =
+        json['location'] != null ? Location.fromJson(json['location']) : null;
     offline = json['offline'];
-    createdById = json['created_by_id'];
     createdByUuid = json['created_by_uuid'];
     companyId = json['company_id'];
   }
 
   Map<String, dynamic> toJson() {
     final Map<String, dynamic> data = <String, dynamic>{};
-    // if (inputs != null) {
-    //   data['inputs'] = inputs!.toJson();
-    // }
+    if (inputs != null) {
+      data['inputs'] = inputs;
+    }
     data['meta'] = meta;
-    // data['ecgsymps'] = ecgsymps;
+    data['ecgsymps'] = ecgsymps;
     data['outcome'] = outcome;
     data['id'] = id;
     data['uuid'] = uuid;
     data['created_at'] = createdAt;
     data['last_updated'] = lastUpdated;
+    data['created_by_id'] = createdById;
+    data['updated_by_id'] = updatedById;
     data['member_id'] = memberId;
     data['app_id'] = appId;
     data['client_id'] = clientId;
@@ -153,16 +156,13 @@ class MeasurementDTO extends BaseDTO {
       data['result'] = result!.toJson();
     }
     data['measured_at'] = measuredAt;
-    // if (inputsWithUnit != null) {
-    //   data['inputs_with_unit'] = inputsWithUnit!.toJson();
-    // }
+
     data['ecg_graph_value'] = ecgGraphValue;
     data['tag'] = tag;
-    // if (location != null) {
-    //   data['location'] = location!.toJson();
-    // }
+    if (location != null) {
+      data['location'] = location!.toJson();
+    }
     data['offline'] = offline;
-    data['created_by_id'] = createdById;
     data['created_by_uuid'] = createdByUuid;
     data['company_id'] = companyId;
     return data;
@@ -170,4 +170,298 @@ class MeasurementDTO extends BaseDTO {
 
   static List<MeasurementDTO> listFromJson(list) =>
       List<MeasurementDTO>.from(list.map((x) => MeasurementDTO.fromJson(x)));
+
+  String getMeasurementValueString() {
+    String value = "";
+    if (measurementTypeCodeId == MeasurementType.BP.value) {
+      value = '${inputs!["SYSTOLIC"]}/${inputs!["DIASTOLIC"]} mmHg'
+          .replaceAll(".0", "");
+    } else if (measurementTypeCodeId == MeasurementType.BMI.value) {
+      value = result?.value?.toStringAsFixed(
+              result?.value?.truncateToDouble() == result?.value ? 0 : 2) ??
+          "";
+    } else if (measurementTypeCodeId == MeasurementType.GLU.value) {
+      value = '${inputs!["SUGAR"]} mmol/L';
+    } else if (measurementTypeCodeId == MeasurementType.TEMP.value) {
+      value = '${inputs!["TEMP"]}\u2109';
+    } else if (measurementTypeCodeId == MeasurementType.PULSE_RATE.value) {
+      value = '${inputs!["PULSE_RATE"]} bpm';
+    } else if (measurementTypeCodeId ==
+        MeasurementType.RESPIRATION_RATE.value) {
+      value = '${inputs!["RESPIRATION_RATE"]}'.replaceAll(".0", "");
+    } else if (measurementTypeCodeId == MeasurementType.ECG.value) {
+    } else if (measurementTypeCodeId == MeasurementType.SpO2.value) {
+      value = '${inputs!["SPO2"]}%';
+    } else if (measurementTypeCodeId == MeasurementType.MUAC.value) {
+      value = '${result?.value ?? ""} cm';
+    } else if (measurementTypeCodeId == MeasurementType.HFA.value) {
+      value = '${result?.value ?? ""}';
+    } else if (measurementTypeCodeId == MeasurementType.WFA.value) {
+      value = '${result?.value ?? ""}';
+    } else if (measurementTypeCodeId ==
+            MeasurementType.CORONA_COVID19_V2.value ||
+        measurementTypeCodeId == MeasurementType.COVID19.value) {
+    } else if (measurementTypeCodeId == MeasurementType.WAVE_COUNT.value) {}
+    return value;
+  }
+
+  String getMeasurementUnitString() {
+    String unit = "";
+    if (measurementTypeCodeId == MeasurementType.BP.value) {
+      unit = 'mmHg';
+    } else if (measurementTypeCodeId == MeasurementType.BMI.value) {
+      unit = 'Ratio';
+    } else if (measurementTypeCodeId == MeasurementType.GLU.value) {
+      unit = 'mmol/L';
+    } else if (measurementTypeCodeId == MeasurementType.TEMP.value) {
+      unit = 'Fahrenheit';
+    } else if (measurementTypeCodeId == MeasurementType.PULSE_RATE.value) {
+      unit = 'bpm';
+    } else if (measurementTypeCodeId ==
+        MeasurementType.RESPIRATION_RATE.value) {
+    } else if (measurementTypeCodeId == MeasurementType.ECG.value) {
+    } else if (measurementTypeCodeId == MeasurementType.SpO2.value) {
+      unit = '%';
+    } else if (measurementTypeCodeId == MeasurementType.MUAC.value) {
+      unit = 'cm';
+    } else if (measurementTypeCodeId == MeasurementType.HFA.value) {
+    } else if (measurementTypeCodeId == MeasurementType.WFA.value) {
+    } else if (measurementTypeCodeId ==
+            MeasurementType.CORONA_COVID19_V2.value ||
+        measurementTypeCodeId == MeasurementType.COVID19.value) {
+    } else if (measurementTypeCodeId == MeasurementType.WAVE_COUNT.value) {}
+    return unit;
+  }
+
+  String? getValue1Title() {
+    String? value;
+    if (measurementTypeCodeId == MeasurementType.BP.value) {
+      value = "Systolic";
+    } else if (measurementTypeCodeId == MeasurementType.BMI.value) {
+      value = "Height";
+    } else if (measurementTypeCodeId == MeasurementType.TEMP.value ||
+        measurementTypeCodeId == MeasurementType.SpO2.value ||
+        measurementTypeCodeId == MeasurementType.PULSE_RATE.value ||
+        measurementTypeCodeId == MeasurementType.GLU.value) {
+      value = measurementTypeName;
+    }
+    return value;
+  }
+
+  String getValue2Title() {
+    String value = "";
+    if (measurementTypeCodeId == MeasurementType.BP.value) {
+      value = "Diastolic";
+    } else if (measurementTypeCodeId == MeasurementType.BMI.value) {
+      value = "BMI";
+    }
+    return value;
+  }
+
+  String? getValue3Title() {
+    String? value;
+    if (measurementTypeCodeId == MeasurementType.BP.value) {
+    } else if (measurementTypeCodeId == MeasurementType.BMI.value) {
+      value = "Weight";
+    }
+    return value;
+  }
+
+  String? getValue1() {
+    String? value;
+    if (measurementTypeCodeId == MeasurementType.BP.value) {
+      value = inputs!["SYSTOLIC"]?.toStringAsFixed(
+              inputs!["SYSTOLIC"]?.truncateToDouble() == inputs!["SYSTOLIC"]
+                  ? 0
+                  : 2) ??
+          "";
+    } else if (measurementTypeCodeId == MeasurementType.BMI.value) {
+      value = inputs!["HEIGHT"]?.toStringAsFixed(
+              inputs!["HEIGHT"]?.truncateToDouble() == inputs!["HEIGHT"]
+                  ? 0
+                  : 2) ??
+          "";
+    } else if (measurementTypeCodeId == MeasurementType.BMI.value ||
+        measurementTypeCodeId == MeasurementType.TEMP.value ||
+        measurementTypeCodeId == MeasurementType.SpO2.value ||
+        measurementTypeCodeId == MeasurementType.PULSE_RATE.value ||
+        measurementTypeCodeId == MeasurementType.GLU.value) {
+      value = result?.value?.toStringAsFixed(
+              result?.value?.truncateToDouble() == result?.value ? 0 : 2) ??
+          "";
+    }
+    return value;
+  }
+
+  String? getValue2() {
+    String? value;
+    if (measurementTypeCodeId == MeasurementType.BP.value) {
+      value = inputs!["DIASTOLIC"]?.toStringAsFixed(
+              inputs!["DIASTOLIC"]?.truncateToDouble() == inputs!["DIASTOLIC"]
+                  ? 0
+                  : 2) ??
+          "";
+    } else if (measurementTypeCodeId == MeasurementType.BMI.value) {
+      value = result?.value?.toStringAsFixed(
+              result?.value?.truncateToDouble() == result?.value ? 0 : 2) ??
+          "";
+    }
+    return value;
+  }
+
+  String? getValue3() {
+    String? value;
+    if (measurementTypeCodeId == MeasurementType.BP.value) {
+    } else if (measurementTypeCodeId == MeasurementType.BMI.value) {
+      value = inputs!["WEIGHT"]?.toStringAsFixed(
+              inputs!["WEIGHT"]?.truncateToDouble() == inputs!["WEIGHT"]
+                  ? 0
+                  : 2) ??
+          "";
+    }
+    return value;
+  }
+
+  String getValue1Unit() {
+    String value = "";
+    if (measurementTypeCodeId == MeasurementType.BMI.value) {
+      value = "Feet Inch";
+    } else {
+      value = getMeasurementUnitString();
+    }
+    return value;
+  }
+
+  String getValue2Unit() {
+    String value = "";
+    value = getMeasurementUnitString();
+    return value;
+  }
+
+  String getValue3Unit() {
+    String value = "";
+    if (measurementTypeCodeId == MeasurementType.BMI.value) {
+      value = "Kilogram";
+    } else {
+      value = getMeasurementValueString();
+    }
+    return value;
+  }
+
+  int getColorCode() {
+    return int.parse(result?.colorCode?.replaceAll('#', '0xff') ??
+        Colors.black54.toString());
+  }
+
+  String getAssetPath() {
+    var path = "";
+    if (measurementTypeCodeId == MeasurementType.BP.value) {
+      path = "assets/images/screening/ic_bp.svg";
+    } else if (measurementTypeCodeId == MeasurementType.BMI.value) {
+      path = "assets/images/screening/ic_bmi.svg";
+    } else if (measurementTypeCodeId == MeasurementType.GLU.value) {
+      path = "assets/images/screening/ic_glu.svg";
+    } else if (measurementTypeCodeId == MeasurementType.TEMP.value) {
+      path = "assets/images/screening/ic_temp.svg";
+    } else if (measurementTypeCodeId == MeasurementType.PULSE_RATE.value) {
+      path = "assets/images/screening/ic_pulse.svg";
+    } else if (measurementTypeCodeId ==
+        MeasurementType.RESPIRATION_RATE.value) {
+      path = "assets/images/screening/ic_pulse.svg";
+    } else if (measurementTypeCodeId == MeasurementType.ECG.value) {
+      path = "assets/images/screening/ic_ecg.svg";
+    } else if (measurementTypeCodeId == MeasurementType.SpO2.value) {
+      path = "assets/images/screening/ic_spo2.svg";
+    } else if (measurementTypeCodeId == MeasurementType.MUAC.value) {
+      path = "assets/images/screening/ic_muac.svg";
+    } else if (measurementTypeCodeId == MeasurementType.HFA.value) {
+      // path = "assets/images/screening/ic_bp.svg";
+    } else if (measurementTypeCodeId == MeasurementType.WFA.value) {
+      // path = "assets/images/screening/ic_bp.svg";
+    } else if (measurementTypeCodeId ==
+            MeasurementType.CORONA_COVID19_V2.value ||
+        measurementTypeCodeId == MeasurementType.COVID19.value) {
+      // path = "assets/images/screening/ic_bp.svg";
+    } else if (measurementTypeCodeId == MeasurementType.WAVE_COUNT.value) {
+      // path = "assets/images/screening/ic_bp.svg";
+    }
+    return path;
+  }
+}
+
+class ResultDTO extends BaseDTO {
+  double? value;
+  String? status;
+  String? severity;
+  String? remarks;
+  String? suggestion;
+  String? suggestionBn;
+  String? engAdvice;
+  String? bnAdvice;
+  String? colorCode;
+  String? statusBn;
+
+  ResultDTO(
+      this.value,
+      this.status,
+      this.severity,
+      this.remarks,
+      this.suggestion,
+      this.suggestionBn,
+      this.engAdvice,
+      this.bnAdvice,
+      this.colorCode,
+      this.statusBn);
+
+  ResultDTO.fromJson(Map<String, dynamic> json) {
+    value = json['value'];
+    status = json['status'];
+    severity = json['severity'];
+    remarks = json['remarks'];
+    suggestion = json['suggestion'];
+    suggestionBn = json['suggestion_bn'];
+    engAdvice = json['eng_advice'];
+    bnAdvice = json['bn_advice'];
+    colorCode = json['color_code'];
+    statusBn = json['status_bn'];
+  }
+
+  Map<String, dynamic> toJson() {
+    final Map<String, dynamic> data = <String, dynamic>{};
+    data['value'] = value;
+    data['status'] = status;
+    data['severity'] = severity;
+    data['remarks'] = remarks;
+    data['suggestion'] = suggestion;
+    data['suggestion_bn'] = suggestionBn;
+    data['eng_advice'] = engAdvice;
+    data['bn_advice'] = bnAdvice;
+    data['color_code'] = colorCode;
+    data['status_bn'] = statusBn;
+    return data;
+  }
+
+  static List<ResultDTO> listFromJson(list) =>
+      List<ResultDTO>.from(list.map((x) => ResultDTO.fromJson(x)));
+}
+
+enum MeasurementType {
+  BP(1),
+  TEMP(2),
+  BMI(3),
+  GLU(4),
+  PULSE_RATE(5),
+  RESPIRATION_RATE(6),
+  WAVE_COUNT(9),
+  ECG(7),
+  SpO2(8),
+  MUAC(10),
+  COVID19(11),
+  CORONA_COVID19_V2(12),
+  HFA(16),
+  WFA(17);
+
+  const MeasurementType(this.value);
+
+  final int value;
 }

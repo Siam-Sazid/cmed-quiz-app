@@ -45,7 +45,8 @@ class PrescriptionList extends GetView<PrescriptionListController> {
               padding:
                   const EdgeInsets.symmetric(horizontal: 12.0, vertical: 2),
               child: CMEDFilteringAndSortOption(
-                SizedBox(width: MediaQuery.of(context).size.width,
+                SizedBox(
+                  width: MediaQuery.of(context).size.width,
                   height: 420,
                   child: DoctorListBottomSheet(
                     doctorList: [
@@ -53,7 +54,8 @@ class PrescriptionList extends GetView<PrescriptionListController> {
                       DoctorDTO(1, 'Dr. Mahfuj', 'CMED', 1235, 0, 'uuid'),
                       DoctorDTO(2, 'Dr. Yeasser', 'CMED', 1236, 0, 'uuid'),
                     ],
-                  ),),
+                  ),
+                ),
                 onClickSortButton: () => {
                   debugPrint("onClickSortButton click"),
                 },
@@ -64,21 +66,29 @@ class PrescriptionList extends GetView<PrescriptionListController> {
             ),
             Obx(
               () => Expanded(
-                child: ListView.builder(
-                  itemCount: controller.prescriptionList.length,
-                  itemBuilder: (BuildContext context, int index) {
-                    return ItemPrescription(
-                      controller.prescriptionList[index],
-                      onClickAction: () => {
-                        Get.toNamed(PrescriptionDetails.PATH, arguments: [
-                          {
-                            "prescriptionId":
-                                controller.prescriptionList[index].id
-                          }
-                        ])
+                child: Stack(
+                  children: [
+                    ListView.builder(
+                      itemCount: controller.prescriptionList.length,
+                      itemBuilder: (BuildContext context, int index) {
+                        return ItemPrescription(
+                          controller.prescriptionList[index],
+                          onClickAction: () => {
+                            Get.toNamed(PrescriptionDetails.PATH, arguments: [
+                              {
+                                "prescriptionId":
+                                    controller.prescriptionList[index].id
+                              }
+                            ])
+                          },
+                        );
                       },
-                    );
-                  },
+                    ),
+                    Visibility(
+                        visible: controller.isLoading.value,
+                        child:
+                            const Center(child: CircularProgressIndicator())),
+                  ],
                 ),
               ),
             ),

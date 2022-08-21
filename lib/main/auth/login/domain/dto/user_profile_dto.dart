@@ -1,11 +1,11 @@
 class UserProfile {
   String? additionalNote;
-  int? birthCertificateNumber;
+  String? birthCertificateNumber;
   String? birthPlace;
   int? birthday;
   BloodGroupDTO? bloodGroupDTO;
   int? bloodGroup;
-  int? companyEmployeeId;
+  String? companyEmployeeId;
   String? companyJobTitle;
   bool? coronaAffectedStatus;
   String? dateOfConception;
@@ -40,7 +40,7 @@ class UserProfile {
   bool? hasKidneyDisease;
   double? healthCardCost;
   String? healthCardIssueDate;
-  int? healthCardNumber;
+  String? healthCardNumber;
   double? height;
   bool? hypertensive;
   int? id;
@@ -69,7 +69,7 @@ class UserProfile {
   bool? pregnant;
   int? presentAddressId;
   int? primaryOccupation;
-  int? prosperitySchoolCenterNumber;
+  String? prosperitySchoolCenterNumber;
   RelationWithHouseholdHeadDTO? relationWithHouseholdHeadObj;
   int? religion;
   bool? schoolGoingChildren;

@@ -2,8 +2,10 @@ import 'package:cmed_user_app_flutter/main/healthrecord/data/i_lab_report_base_r
 import 'package:cmed_user_app_flutter/main/healthrecord/data/i_lab_report_remote_data_provider.dart';
 import 'package:cmed_user_app_flutter/main/healthrecord/domain/dto/lab_report_dto.dart';
 import 'package:flutter/cupertino.dart';
+import 'package:get/get.dart';
 
 import '../../auth/login/domain/dto/user_dto.dart';
+import '../domain/dto/get_lab_report_response_dto.dart';
 
 class LabReportRepository implements ILabReportBaseRepository {
 
@@ -13,15 +15,19 @@ class LabReportRepository implements ILabReportBaseRepository {
 
   @override
   Future<List<LabReportDTO>?> receiveData(String param) async {
-    final response = await provider.receiveData(param);
-    if (response == null) return null;
-    print("response:$response");
-    return response;
-    // if (response.status.hasError) {
-    //   return null;
-    // } else {
-    //   return response.body;
-    // }
+    try {
+      Response<GetLabReportResponseDTO?>? response =
+      await provider.receiveData(param);
+      if (response == null) return null;
+      if (response.status.hasError) {
+        return null;
+      } else {
+        return response.body?.data;
+      }
+    } catch (e) {
+      debugPrint("$e");
+      return null;
+    }
   }
 
   @override

@@ -10,7 +10,7 @@ class FamilyMember{
   String? addressUuid;
   double? babyWeight;
   String? birthPlace;
-  int? birthRegistrationCardNo;
+  String? birthRegistrationCardNo;
   int? birthRegistrationUpdateDate;
   int? birthday;
   int? bloodGroup;
