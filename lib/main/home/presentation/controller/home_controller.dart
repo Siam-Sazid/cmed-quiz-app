@@ -11,6 +11,7 @@ import '../../data/i_doctor_info_base_repository.dart';
 class HomeController extends IBaseController{
   var doctorInfoList = [].obs;
   var notificationCount = 0.obs;
+  var isProfilePictureError = false.obs;
   var familyMemberList = <FamilyMember>[].obs;
   final IBaseRepository repository;
   final IDoctorInfoBaseRepository? doctorInfoRepository;
@@ -34,6 +35,7 @@ class HomeController extends IBaseController{
       }
     });
   }
+
 
   getAvailableDoctorList() {
     if (isLoading.isTrue) return;

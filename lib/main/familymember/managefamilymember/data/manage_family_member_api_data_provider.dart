@@ -20,9 +20,9 @@ class ManageFamilyMemberDataProvider extends GetConnect
   @override
   Future<List<FamilyMember>> receiveData(String param) async {
     var familyMember = [
-      FamilyMember('Samira Hoque','01911987777', 25, 1),
-      FamilyMember('Khaleda Akter','0191198786', 23, 1),
-      FamilyMember('Kulsum Akter','0191198332', 29, 1),
+      FamilyMember(),
+      FamilyMember(),
+      FamilyMember(),
     ];
     return familyMember;
   }

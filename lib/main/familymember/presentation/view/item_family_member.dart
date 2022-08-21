@@ -1,5 +1,6 @@
 import 'package:cmed_user_app_flutter/main/familymember/domain/dto/family_member_dto.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_svg/flutter_svg.dart';
 import '../../../../utils/text_utils.dart';
 
 
@@ -16,12 +17,7 @@ class ItemFamilyMember extends StatelessWidget {
         const SizedBox(width: 8,),
         Padding(
           padding: const EdgeInsets.all(8),
-          child: CircleAvatar(
-            radius: 24,
-            backgroundColor: Colors.grey.shade100,
-            backgroundImage:
-            const AssetImage('assets/images/profile_demo.png'),
-          ),
+          child: SvgPicture.asset(width: 48,"assets/images/default_user.svg")
         ),
         Expanded(
             child: Padding(

@@ -1,5 +1,6 @@
 import 'package:cmed_user_app_flutter/main/familymember/domain/dto/symptoms_after_taken_vaccine_dto.dart';
 
+import '../../../../env/environment.dart';
 import '../../../masterdata/domain/dto/master_data_dto.dart';
 import 'disability_dto.dart';
 
@@ -63,6 +64,7 @@ class FamilyMember{
   bool? isGovtOfficial;
   bool? isHealthWorker;
   bool? isPoor;
+  String? photo;
   int? lastMeasured;
   String? lastNameBn;
   String? lastNameEn;
@@ -102,7 +104,104 @@ class FamilyMember{
   bool? vaccineTakenStatus;
 
 
-  FamilyMember(this.firstNameEn, this.phone, this.birthday, this.relationWithHouseholdHead);
+  FamilyMember({
+      this.userId,
+      this.addressId,
+      this.userUuid,
+      this.addressUuid,
+      this.babyWeight,
+      this.birthPlace,
+      this.birthRegistrationCardNo,
+      this.birthRegistrationUpdateDate,
+      this.birthday,
+      this.bloodGroup,
+      this.bloodGroupObj,
+      this.coronaAffectedStatus,
+      this.createdById,
+      this.createdByUuid,
+      this.dateOfConception,
+      this.dateOfDeath,
+      this.dead,
+      this.deadDueToCorona,
+      this.diabetic,
+      this.disabilities,
+      this.disable,
+      this.doesEarn,
+      this.doesGoToProsperitySchool,
+      this.eddDate,
+      this.educationalInstitute,
+      this.educationalInstituteObj,
+      this.educationalQualification,
+      this.educationalQualificationObj,
+      this.email,
+      this.familyMember,
+      this.fathersName,
+      this.firstNameBn,
+      this.firstNameEn,
+      this.freedomFighter,
+      this.gender,
+      this.genderObj,
+      this.govtOfficial,
+      this.hadStroke,
+      this.hasAsthma,
+      this.hasBirthCertificate,
+      this.hasCancer,
+      this.hasCardiovascularDisease,
+      this.hasCopd,
+      this.hasHealthCard,
+      this.hasKidneyDisease,
+      this.healthCardCost,
+      this.healthCardExpiryDate,
+      this.healthCardIssueDate,
+      this.healthCardNumber,
+      this.householdHead,
+      this.householdId,
+      this.householdUuid,
+      this.hypertensive,
+      this.id,
+      this.isDeadDueToCorona,
+      this.isFamilyMember,
+      this.isGovtOfficial,
+      this.isHealthWorker,
+      this.isPoor,
+      this.photo,
+      this.lastMeasured,
+      this.lastNameBn,
+      this.lastNameEn,
+      this.lmpDate,
+      this.maritalStatus,
+      this.maritalStatusObj,
+      this.memberId,
+      this.monthlyIncome,
+      this.motherMemberUUID,
+      this.motherMemberId,
+      this.mothersName,
+      this.nationality,
+      this.nidNumber,
+      this.oldAgePension,
+      this.phone,
+      this.poor,
+      this.pregnancyIdentificationDate,
+      this.pregnant,
+      this.primaryOccupation,
+      this.primaryOccupationObj,
+      this.prosperitySchoolCenterNumber,
+      this.reason,
+      this.referDate,
+      this.relatedMembers,
+      this.relationWithHouseholdHead,
+      this.relationWithHouseholdHeadObj,
+      this.religion,
+      this.religionObj,
+      this.schoolGoingChildren,
+      this.secondaryOccupation,
+      this.createdAt,
+      this.lastUpdated,
+      this.secondaryOccupationObj,
+      this.symptomsAfterTakenVaccine,
+      this.username,
+      this.uuid,
+      this.vaccineTakenStatus});
 
   FamilyMember.fromJson(Map<String, dynamic> json) {
     hypertensive = json['hypertensive'];
@@ -225,6 +324,7 @@ class FamilyMember{
     isHealthWorker = json['is_health_worker'];
     isGovtOfficial = json['is_govt_official'];
     isPoor = json['is_poor'];
+    photo = json['photo'];
 
     if (json['related_members'] != null) {
       relatedMembers = <MasterDataDTO>[];
@@ -281,6 +381,7 @@ class FamilyMember{
     data['nationality'] = nationality;
     data['birth_place'] = birthPlace;
     data['phone'] = phone;
+    data['photo'] = photo;
     data['birthday'] = birthday;
     data['household_head'] = householdHead;
     data['has_cardiovascular_disease'] = hasCardiovascularDisease;
@@ -350,6 +451,11 @@ class FamilyMember{
     data['created_by_uuid'] = createdByUuid;
     data['email'] = email;
     return data;
+  }
+
+  String getPhotoUrl(){
+    return "${Environment.environment?.baseUrl}$photo";
+    // return "https://s3.o7planning.com/images/boy-128.png";
   }
 
   static List<FamilyMember> listFromJson(list) =>
