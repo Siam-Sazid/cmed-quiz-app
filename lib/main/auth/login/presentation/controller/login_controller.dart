@@ -24,12 +24,12 @@ class LoginController extends IBaseController {
   @override
   void onInit(){
     super.onInit();
-    nameController = TextEditingController(text: '01798620003');
-    passwordController = TextEditingController(text: '01798620003');
+    nameController = TextEditingController(text: '01450067008');
+    passwordController = TextEditingController(text: '01450067008');
   }
 
 
-  String? validatePhoneNumber(String value){
+  String? validatePhoneNumber(String value) {
     if(!GetUtils.isPhoneNumber(value)){
       return 'error_message_invalid_phone'.tr;
     }

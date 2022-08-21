@@ -14,7 +14,7 @@ class LoginDataProvider extends IRemoteDataProvider {
   }
 
   @override
-  Future<Response<LoginResponseDTO>?> receiveData(String path) async{
+  Future<Response<LoginResponseDTO>?> receiveData(String path) async {
     initDecoder((data) =>  LoginResponseDTO.fromJson(data));
     final Response<LoginResponseDTO>? response = await getData<LoginResponseDTO>(path);
     if(response != null && response.isOk && response.body?.accessToken!=null){

@@ -4,6 +4,7 @@ import 'package:cmed_user_app_flutter/main/healthrecord/bindings/my_health_bindi
 import 'package:cmed_user_app_flutter/main/healthrecord/bindings/prescription_details_binding.dart';
 import 'package:cmed_user_app_flutter/main/healthrecord/bindings/prescription_list_binding.dart';
 import 'package:cmed_user_app_flutter/main/healthrecord/bindings/screening_reeport_list_binding.dart';
+import 'package:cmed_user_app_flutter/main/healthrecord/bindings/screening_report_details_binding.dart';
 import 'package:cmed_user_app_flutter/main/healthrecord/presentation/view/health_record_home_page.dart';
 import 'package:cmed_user_app_flutter/main/healthrecord/presentation/view/lab_report_details.dart';
 import 'package:cmed_user_app_flutter/main/healthrecord/presentation/view/lab_report_list.dart';
@@ -154,7 +155,7 @@ class AppRoutes {
         page: () => ScreeningReportList()));
     list.add(GetPage(
         name: ScreeningReportDetails.PATH,
-        binding: ScreeningReportListBinding(),
+        binding: ScreeningReportDetailsBinding(),
         page: () => ScreeningReportDetails()));
 
     list.add(GetPage(
