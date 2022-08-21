@@ -102,9 +102,11 @@ class FamilyMember{
   String? username;
   String? uuid;
   bool? vaccineTakenStatus;
+  String? ageInText;
 
 
   FamilyMember({
+      this.ageInText,
       this.userId,
       this.addressId,
       this.userUuid,

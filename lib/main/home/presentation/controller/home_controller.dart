@@ -1,3 +1,4 @@
+import 'package:age_calculator/age_calculator.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:get/get.dart';
 
@@ -31,6 +32,11 @@ class HomeController extends IBaseController{
     repository.receiveData(AllUrl.getFamilyMembersUrl(loggedUserDTO?.loggedUserProfile?.userId ?? 0, ApiConstant.DEFAULT_PAGE_NUMBER, ApiConstant.PAGE_SIZE)).then((value){
       debugPrint("value:$value");
       if(value!=null) {
+        DateTime dateTime;
+        for (FamilyMember f in value){
+          dateTime = DateTime.fromMillisecondsSinceEpoch(f.birthday??0);
+          f.ageInText = "${AgeCalculator.age(dateTime).years}";
+        }
         familyMemberList.value = value;
       }
     });
