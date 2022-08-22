@@ -22,7 +22,6 @@ class SignUpPage extends GetView<SignUpController> {
   static String PATH = '/sign_up_page';
 
   SignUpPage({Key? key}) : super(key: key);
-  var v;
   @override
   Widget build(BuildContext context) {
     return Scaffold(

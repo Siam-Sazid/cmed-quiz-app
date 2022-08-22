@@ -16,6 +16,8 @@ class VerificationCodeController extends IBaseController {
   var isLoggedIn = false.obs;
   final IBaseRepository repository;
 
+  final GlobalKey<FormState> otpVerificationFormKey = GlobalKey<FormState>();
+
   late TextEditingController otpControllerOne;
 
   late TextEditingController otpControllerTwo;
@@ -56,6 +58,7 @@ class VerificationCodeController extends IBaseController {
         otpControllerFive.text.trim() +
         otpControllerSix.text.trim();
     if (isLoading.isTrue) return;
+    otpVerificationFormKey.currentState!.save();
     isLoading.value = true;
     repository.sendData(AllUrl.getSignUpUrl(token), dataToSend).then((value) {
       if (value != null && value is LoginResponseDTO) {
