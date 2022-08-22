@@ -60,7 +60,7 @@ class SignUpController extends IBaseController {
       gender: 1,
       bloodGroup: 1,
       role: "user",
-      username: "hgggg12bnbn"
+      username: phoneNumController.text.trim(),
 
     );
     if(diabetic == 1){

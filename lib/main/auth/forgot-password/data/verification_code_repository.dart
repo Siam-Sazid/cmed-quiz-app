@@ -1,8 +1,10 @@
 
+import 'package:flutter/cupertino.dart';
 import 'package:get/get.dart';
 
 import '../../../../base/base_repositroy.dart';
 import '../../../../data/data_provider.dart';
+import '../../login/domain/dto/login_response_dto.dart';
 import '../../login/domain/dto/user_dto.dart';
 
 class VerificationCodeRepository implements IBaseRepository {
@@ -12,24 +14,35 @@ class VerificationCodeRepository implements IBaseRepository {
   VerificationCodeRepository(this.provider);
 
   @override
-  Future<List<LoggedUserDTO>?> receiveData(String param) async {
-    final response = await provider.receiveData(param);
-    if (response == null) return null;
-    print("response:$response");
-    if (response.status.hasError) {
+  Future<LoginResponseDTO?> receiveData(String param)  async {
+    try{
+      final  response = await provider.receiveData(param);
+      if(response==null)return null;
+      if (response.status.hasError) {
+        return null;
+      }else {
+        return response.body;
+      }
+    }catch (e){
+      debugPrint("$e");
       return null;
-    } else {
-      return response.body;
     }
+
   }
 
   @override
-  Future<Response> sendData(String param, dynamic data) async {
-    final response = await provider.receiveData(param);
-    if (response.status.hasError) {
-      return Future.error(response.statusText!);
-    } else {
-      return response.body;
+  Future<LoginResponseDTO?> sendData(String param,dynamic data) async {
+    try{
+      final  response = await provider.sendData(param,data);
+      if(response==null)return null;
+      if (response.status.hasError) {
+        return null;
+      }else {
+        return response.body;
+      }
+    }catch (e){
+      debugPrint("$e");
+      return null;
     }
   }
 }

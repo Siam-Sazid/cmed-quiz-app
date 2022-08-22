@@ -1,3 +1,4 @@
+import 'package:cmed_user_app_flutter/main/auth/forgot-password/presentation/controller/verification_code_controller.dart';
 import 'package:cmed_user_app_flutter/main/auth/signup/domain/sign_up_dto.dart';
 import 'package:get/get_connect/connect.dart';
 import '../../../../api/all_url.dart';
@@ -12,13 +13,13 @@ class VerificationCodeDataProvider extends IRemoteDataProvider {
   void onInit() {
     super.onInit();
     initDecoder((data) =>  List<LoggedUserDTO>.from(data.map((x) => LoggedUserDTO.fromJson(x))));
-    initDecoder((data) =>  List<SignUpDTO>.from(data.map((x) => SignUpDTO.fromJson(x))));
+
   }
 
   @override
   Future<Response<LoginResponseDTO>?> receiveData(String path) async  {
     initDecoder((data) =>  LoginResponseDTO.fromJson(data));
-    final Response<LoginResponseDTO>? response = await postData(path, SignUpDTO());
+    final Response<LoginResponseDTO>? response = await postData<LoginResponseDTO>(path, SignUpDTO);
     if(response != null && response.isOk && response.body?.accessToken!=null){
       getStorage.write(PrefKey.keyAccessToken,response.body?.accessToken);
       initDecoder((data) =>  UserProfile.fromJson(data));
@@ -29,6 +30,15 @@ class VerificationCodeDataProvider extends IRemoteDataProvider {
   }
 
     @override
-    Future<Response<LoggedUserDTO>> sendData(data, String path) => post(path, data);
-
+    Future<Response<LoginResponseDTO>?> sendData(String path,data) async  {
+       initDecoder((data) =>  LoginResponseDTO.fromJson(data));
+      final Response<LoginResponseDTO>? response = await postData<LoginResponseDTO>(path,data);
+      if(response != null && response.isOk && response.body?.accessToken!=null){
+        getStorage.write(PrefKey.keyAccessToken,response.body?.accessToken);
+        initDecoder((data) =>  UserProfile.fromJson(data));
+        final Response<UserProfile>? profileResponse = await getDataWithAuthorization<UserProfile>(AllUrl.getProfileUrl());
+        response.body?.loggedUserProfile = profileResponse?.body;
+      }
+      return response;
+    }
 }

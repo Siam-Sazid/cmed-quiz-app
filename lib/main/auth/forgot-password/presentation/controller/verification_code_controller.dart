@@ -1,27 +1,41 @@
-import 'package:cmed_user_app_flutter/main/auth/login/domain/dto/user_profile_dto.dart';
+import 'dart:convert';
+
 import 'package:flutter/cupertino.dart';
 import 'package:get/get.dart';
+import 'package:jwt_decode/jwt_decode.dart';
+
 import '../../../../../api/all_url.dart';
 import '../../../../../base/base_controller.dart';
 import '../../../../../base/base_repositroy.dart';
+import '../../../../../prefkey/pref_key.dart';
+import '../../../login/domain/dto/login_response_dto.dart';
+import '../../../login/domain/dto/user_dto.dart';
 import '../../../signup/domain/sign_up_dto.dart';
 
 class VerificationCodeController extends IBaseController {
   var isLoggedIn = false.obs;
   final IBaseRepository repository;
 
-  late TextEditingController otpControllerOne ;
-  late TextEditingController otpControllerTwo ;
-  late TextEditingController otpControllerThree ;
-  late TextEditingController otpControllerFour ;
-  late TextEditingController otpControllerFive ;
-  late TextEditingController otpControllerSix ;
+  late TextEditingController otpControllerOne;
+
+  late TextEditingController otpControllerTwo;
+
+  late TextEditingController otpControllerThree;
+
+  late TextEditingController otpControllerFour;
+
+  late TextEditingController otpControllerFive;
+
+  late TextEditingController otpControllerSix;
+
   dynamic argumentData = Get.arguments;
   var signUpDto = SignUpDTO().obs;
+  var signUpDTO = SignUpDTO();
 
   VerificationCodeController({required this.repository});
+
   @override
-  void onInit(){
+  void onInit() {
     super.onInit();
     otpControllerOne = TextEditingController();
     otpControllerTwo = TextEditingController();
@@ -31,26 +45,41 @@ class VerificationCodeController extends IBaseController {
     otpControllerSix = TextEditingController();
     signUpDto.value = argumentData['signUpDTO'];
     debugPrint(signUpDto.value.toString());
-
   }
 
-  registerUser(){
-    // UserProfile()
-    var token = otpControllerOne.text.trim() + otpControllerTwo.text.trim() + otpControllerThree.text.trim() + otpControllerFour.text.trim() + otpControllerFive.text.trim() + otpControllerSix.text.trim();
-
-    if(isLoading.isTrue) return;
+  registerUser() {
+    var dataToSend = jsonEncode(signUpDto.value);
+    var token = otpControllerOne.text.trim() +
+        otpControllerTwo.text.trim() +
+        otpControllerThree.text.trim() +
+        otpControllerFour.text.trim() +
+        otpControllerFive.text.trim() +
+        otpControllerSix.text.trim();
+    if (isLoading.isTrue) return;
     isLoading.value = true;
-    repository.receiveData(AllUrl.getSignUpUrl(signUpDto.value,token)).then((value) {
-      if(value != null && value is String){
+    repository.sendData(AllUrl.getSignUpUrl(token), dataToSend).then((value) {
+      if (value != null && value is LoginResponseDTO) {
+        _setPreferenceData(value);
         isSuccess.value = true;
-      }else {
+      } else {
         isSuccess.value = false;
       }
       isLoading.value = false;
-
     });
-
   }
 
-
+  void _setPreferenceData(LoginResponseDTO responseDTO) {
+    getStorage.write(PrefKey.keyIsLoggedIn, true);
+    getStorage.write(PrefKey.keyAccessToken, responseDTO.accessToken);
+    getStorage.write(PrefKey.keyRefreshToken, responseDTO.refreshToken);
+    LoggedUserDTO? loggedUserDTO =
+        LoggedUserDTO.fromJson(Jwt.parseJwt(responseDTO.accessToken ?? ''));
+    loggedUserDTO.loggedUserProfile = responseDTO.loggedUserProfile;
+    getStorage.write(PrefKey.keyLoggedUserDTO, loggedUserDTO.toJson());
+    getStorage.write(PrefKey.keySelectedUserDTO, loggedUserDTO.toJson());
+    if (responseDTO.loggedUserProfile != null) {
+      getStorage.write(PrefKey.keySelectedUserProfileDTO,
+          responseDTO.loggedUserProfile?.toJson());
+    }
+  }
 }

@@ -21,7 +21,7 @@ class NotificationDataProvider extends IRemoteDataProvider
   Future<Response<BaseResponseDTO<List<NotificationDTO?>>>> receiveData(String path) => get<BaseResponseDTO<List<NotificationDTO>>>(path);
 
   @override
-  Future sendData(data, String param) {
+  Future sendData(String param,data) {
     throw UnimplementedError();
   }
 

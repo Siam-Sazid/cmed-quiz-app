@@ -22,6 +22,6 @@ class SignUpDataProvider extends IRemoteDataProvider {
   }
 
   @override
-  Future<Response<ResponseBody>> sendData(data, String path) =>
+  Future<Response<ResponseBody>> sendData( String path,data) =>
       post(path, data);
 }
