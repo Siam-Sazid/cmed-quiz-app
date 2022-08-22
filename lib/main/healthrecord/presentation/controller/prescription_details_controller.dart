@@ -4,9 +4,11 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
 import '../../../../base/base_controller.dart';
+import '../../domain/dto/prescription_dto.dart';
 
 class PrescriptionDetailsController extends IBaseController {
   dynamic argumentData = Get.arguments;
+  var prescription = PrescriptionDTO().obs;
 
   final IPrescriptionBaseRepository repository;
 
@@ -14,14 +16,13 @@ class PrescriptionDetailsController extends IBaseController {
 
   @override
   void onInit() {
-    var prescriptionId = argumentData[0]['prescriptionId'];
-    // getPrescriptionFile(prescriptionId);
-    print(prescriptionId);
+    prescription.value = argumentData[0][PRESCRIPTION];
+    getPrescriptionFile(prescription.value.id);
     super.onInit();
   }
 
-  void getPrescriptionFile(int prescriptionId) {
-    if (isLoading.isTrue) return;
+  void getPrescriptionFile(int? prescriptionId) {
+    if (isLoading.isTrue || prescriptionId == null) return;
     isLoading.value = true;
     repository.receivePrescriptionFile(AllUrl.getPrescriptionFileUrl(prescriptionId)).then((value) {
       isLoading.value = false;

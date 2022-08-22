@@ -8,6 +8,7 @@ import 'package:get/get.dart';
 import '../../../../widget/cmed_filtering_and_sort_options.dart';
 import '../../../../widget/cmed_from_to_date_picker.dart';
 import '../../../../widget/cmed_header_with_back.dart';
+import '../../domain/dto/prescription_dto.dart';
 import '../controller/prescription_list_controller.dart';
 import 'item_prescription.dart';
 
@@ -76,8 +77,7 @@ class PrescriptionList extends GetView<PrescriptionListController> {
                           onClickAction: () => {
                             Get.toNamed(PrescriptionDetails.PATH, arguments: [
                               {
-                                "prescriptionId":
-                                    controller.prescriptionList[index].id
+                                PRESCRIPTION: controller.prescriptionList[index]
                               }
                             ])
                           },

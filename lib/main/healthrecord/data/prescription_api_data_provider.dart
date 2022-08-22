@@ -1,5 +1,3 @@
-import 'dart:io';
-
 import 'package:cmed_user_app_flutter/main/healthrecord/data/i_prescription_remote_data_provider.dart';
 import 'package:cmed_user_app_flutter/main/healthrecord/domain/dto/get_prescription_response_dto.dart';
 import 'package:get/get_connect/connect.dart';
@@ -21,7 +19,8 @@ class PrescriptionDataProvider extends IPrescriptionRemoteDataProvider {
   }
 
   @override
-  Future<Response<File?>> receivePrescriptionFile(String path) {
-    return get<File?>(path);
+  Future<Response?> receivePrescriptionFile(String path) async {
+    var s = await getDataWithAuthorization<Response?>(path);
+    return s;
   }
 }

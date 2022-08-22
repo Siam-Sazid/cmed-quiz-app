@@ -24,10 +24,6 @@ class AllUrl {
         "";
   }
 
-  static String getPrescriptionFileUrl(prescriptionId) {
-    return "prescription_file";
-  }
-
   static String getScreeningReportListUrl() {
     return "screening_reports";
   }
@@ -82,6 +78,10 @@ class AllUrl {
 
   static String getPrescriptionListUrl(int userId, int page, int size) {
     return "api/v1/prescription/patient/$userId?page=$page&size=$size";
+  }
+
+  static String getPrescriptionFileUrl(prescriptionId) {
+    return "api/v1/prescription/email/report/download?prescription_id=$prescriptionId";
   }
 
   /// Prescription Url ends here

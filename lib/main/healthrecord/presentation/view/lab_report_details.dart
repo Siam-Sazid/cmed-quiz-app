@@ -1,6 +1,7 @@
 import 'dart:io';
 
 import 'package:cmed_user_app_flutter/utils/color_util.dart';
+import 'package:cmed_user_app_flutter/utils/date_utils.dart';
 import 'package:cmed_user_app_flutter/utils/text_utils.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
@@ -51,7 +52,7 @@ class LabReportDetails extends GetView<LabReportDetailsController> {
                                   Padding(
                                       padding: const EdgeInsets.symmetric(
                                           vertical: 4, horizontal: 8),
-                                      child: Text('17 July 2021'.tr,
+                                      child: Text(CustomDateUtils.format(controller.labReport.value.reportDate),
                                           style: CMEDTextUtils
                                               .itemSubtitleTextStyle))
                                 ],
@@ -70,7 +71,7 @@ class LabReportDetails extends GetView<LabReportDetailsController> {
                                   Padding(
                                       padding: const EdgeInsets.symmetric(
                                           vertical: 4, horizontal: 8),
-                                      child: Text('17 July 2021'.tr,
+                                      child: Text("${controller.labReport.value.labName}\n${controller.labReport.value.reportName}".replaceAll("null", ""),
                                           style: CMEDTextUtils
                                               .itemSubtitleTextStyle))
                                 ],
