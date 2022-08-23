@@ -1,3 +1,5 @@
+import 'package:cmed_user_app_flutter/main/auth/login/domain/dto/user_dto.dart';
+import 'package:cmed_user_app_flutter/main/auth/login/domain/dto/user_profile_dto.dart';
 import 'package:cmed_user_app_flutter/main/familymember/domain/dto/symptoms_after_taken_vaccine_dto.dart';
 
 import '../../../../env/environment.dart';
@@ -451,6 +453,37 @@ class FamilyMember {
     data['created_by_uuid'] = createdByUuid;
     data['email'] = email;
     return data;
+  }
+
+  LoggedUserDTO toLoggedUserDTO(){
+    LoggedUserDTO item = LoggedUserDTO();
+    item.phone = phone;
+    item.userName = username;
+    item.id = userId;
+    item.firstName = firstNameEn;
+    item.lastName = lastNameEn;
+
+    UserProfile profile = UserProfile();
+    profile.presentAddressId = addressId;
+    profile.birthday = birthday;
+    profile.bloodGroup = bloodGroup;
+    profile.diabetic = diabetic;
+    profile.userId = userId;
+    profile.phone = phone;
+    profile.firstName = firstNameEn;
+    profile.lastName = lastNameEn;
+    profile.firstNameBn = firstNameBn;
+    profile.lastNameBn = lastNameBn;
+    profile.nationalId = nidNumber;
+    profile.primaryOccupation = primaryOccupation;
+    profile.secondaryOccupation = secondaryOccupation;
+    profile.gender = gender;
+    // profile.genderDTO = genderObj;
+    profile.hasCancer = hasCancer;
+    profile.hasCardiovascularDisease = hasCardiovascularDisease;
+    profile.hasCopd = hasCopd;
+    item.loggedUserProfile =  profile;
+    return item;
   }
 
   String getFullName() {

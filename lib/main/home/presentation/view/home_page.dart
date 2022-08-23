@@ -1,3 +1,4 @@
+import 'package:cmed_user_app_flutter/main/auth/login/domain/dto/user_dto.dart';
 import 'package:cmed_user_app_flutter/main/healthrecord/presentation/view/health_record_home_page.dart';
 import 'package:cmed_user_app_flutter/main/healthscreening/presentation/view/screening_report_home_page.dart';
 import 'package:cmed_user_app_flutter/main/home/presentation/controller/home_controller.dart';
@@ -13,6 +14,7 @@ import '../../../../widget/ads/cmed_available_doctor_ads.dart';
 import '../../../../widget/bottomsheet/bottom_sheet_navigator.dart';
 import '../../../../widget/cmed_dropdown_view.dart';
 import '../../../../widget/dialog/cmed_dialog.dart';
+import '../../../familymember/domain/dto/family_member_dto.dart';
 import 'item_home_header_card.dart';
 
 class HomePage extends GetView<HomeController> {
@@ -31,9 +33,14 @@ class HomePage extends GetView<HomeController> {
           children: [
             Obx(() {
               return CMEDHeaderWithoutBack(
+                controller.currentSelectedUser.value,
                 isProfilePictureLoadError: controller.isProfilePictureError.value,
                 onClickAction: () => {
-                  showFamilyMemberList(),
+                  showFamilyMemberList((item){
+                    FamilyMember fm = item;
+                    controller.setSelectedUserDTO(fm.toLoggedUserDTO());
+                    Get.back();
+                  }),
                 },
                 onProfileImageLoadError: ()=>{
                   controller.isProfilePictureError.value = true,
@@ -234,8 +241,8 @@ class HomePage extends GetView<HomeController> {
     );
   }
 
-  void showFamilyMemberList() {
+  void showFamilyMemberList(Function onItemSelect) {
     CMEDBottomSheetNavigator.openFamilyMemberListBottomSheet(
-        items: controller.familyMemberList);
+        items: controller.familyMemberList,onItemSelect:onItemSelect );
   }
 }

@@ -16,7 +16,7 @@ class ManageFamilyMemberPage extends GetView<ManageFamilyMemberController> {
             CMEDHeaderWithBack(
               'label_manage_family_member'.tr,
               onClickAction: () => {
-                debugPrint("Family member  from  Blood Pressure"),
+
               },
             ),
 

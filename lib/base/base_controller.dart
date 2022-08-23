@@ -21,6 +21,8 @@ abstract class IBaseController extends GetxController {
 
     if (getStorage.read(PrefKey.keySelectedUserDTO) != null) {
       selectedUserDTO = LoggedUserDTO.fromJson(getStorage.read(PrefKey.keySelectedUserDTO));
+    }else {
+      selectedUserDTO = loggedUserDTO;
     }
   }
 }

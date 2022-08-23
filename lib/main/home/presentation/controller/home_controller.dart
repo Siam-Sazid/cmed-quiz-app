@@ -1,6 +1,7 @@
 import 'dart:convert';
 
 import 'package:age_calculator/age_calculator.dart';
+import 'package:cmed_user_app_flutter/main/auth/login/domain/dto/user_dto.dart';
 import 'package:cmed_user_app_flutter/prefkey/pref_key.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:get/get.dart';
@@ -21,6 +22,7 @@ class HomeController extends ManageFamilyMemberController {
   var notificationCount = 0.obs;
   var isProfilePictureError = false.obs;
   final IDoctorInfoBaseRepository? doctorInfoRepository;
+  var currentSelectedUser = LoggedUserDTO().obs;
 
   final IBaseRepository repository;
 
@@ -32,10 +34,16 @@ class HomeController extends ManageFamilyMemberController {
   @override
   void onInit() {
     super.onInit();
+    currentSelectedUser.value = selectedUserDTO!;
     getAvailableDoctorList();
     getFamilyMember();
   }
 
+
+  setSelectedUserDTO(LoggedUserDTO selectedUserDTO){
+    currentSelectedUser.value = selectedUserDTO;
+    getStorage.write(PrefKey.keySelectedUserDTO, selectedUserDTO.toJson());
+  }
 
 
   getAvailableDoctorList() {
