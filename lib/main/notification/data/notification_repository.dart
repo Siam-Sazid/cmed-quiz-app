@@ -1,8 +1,9 @@
+import 'package:cmed_user_app_flutter/main/notification/domain/dto/notification_dto.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-import '../../../base/base_response_dto.dart';
+
 import '../../auth/login/domain/dto/user_dto.dart';
-import '../domain/dto/notification_dto.dart';
+import '../domain/dto/get_notification_response_dto.dart';
 import 'i_notification_base_repository.dart';
 import 'i_notification_remote_data_provider.dart';
 
@@ -12,10 +13,19 @@ class NotificationRepository implements INotificationBaseRepository {
   NotificationRepository(this.provider);
 
   @override
-  Future<Response<BaseResponseDTO<List<NotificationDTO>>>> receiveData(String param) async {
-    final response = await provider.receiveData(param);
-    debugPrint("response:$response");
-    return response;
+  Future<List<NotificationDTO?>?> receiveData(String param) async {
+    try {
+      Response<GetNotificationResponseDTO?>? response = await provider.receiveData(param);
+      if (response == null) return null;
+      if (response.status.hasError) {
+        return null;
+      } else {
+        return response.body?.content;
+      }
+    } catch (e) {
+      debugPrint("$e");
+      return null;
+    }
   }
 
   @override

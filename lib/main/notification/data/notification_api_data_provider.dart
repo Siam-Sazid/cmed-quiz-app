@@ -5,6 +5,7 @@ import 'package:get/get_connect/connect.dart';
 
 import '../../../base/base_response_dto.dart';
 import '../../../env/environment.dart';
+import '../domain/dto/get_notification_response_dto.dart';
 import '../domain/dto/notification_dto.dart';
 import 'i_notification_remote_data_provider.dart';
 
@@ -14,11 +15,11 @@ class NotificationDataProvider extends IRemoteDataProvider
   @override
   void onInit() {
     super.onInit();
-    initDecoder((data) =>  NotificationDTO.listFromJson(data));
+    initDecoder((data) =>  GetNotificationResponseDTO.fromJson(data));
   }
 
   @override
-  Future<Response<BaseResponseDTO<List<NotificationDTO?>>>> receiveData(String path) => get<BaseResponseDTO<List<NotificationDTO>>>(path);
+  Future<Response<GetNotificationResponseDTO?>> receiveData(String path) => getDataWithAuthorization<GetNotificationResponseDTO?>(path);
 
   @override
   Future sendData(data, String param) {

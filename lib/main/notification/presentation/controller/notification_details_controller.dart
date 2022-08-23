@@ -18,7 +18,7 @@ class NotificationDetailsController extends IBaseController {
 
   @override
   void onInit() {
-    var notificationId = argumentData[0]['notificationId'];
+    var notificationId = argumentData[0][NOTIFICATION_ID];
     print(notificationId);
     super.onInit();
   }

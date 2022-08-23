@@ -84,3 +84,6 @@ class NotificationDTO extends BaseDTO{
   static List<NotificationDTO> listFromJson(list) =>
       List<NotificationDTO>.from(list.map((x) => NotificationDTO.fromJson(x)));
 }
+
+const NOTIFICATION_ID = "NOTIFICATION_ID";
+const NOTIFICATION = "NOTIFICATION";
