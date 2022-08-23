@@ -37,6 +37,5 @@ class MasterDataDTO extends BaseDTO{
     return data;
   }
 
-  static List<MasterDataDTO> listFromJson(list) =>
-      List<MasterDataDTO>.from(list.map((x) => MasterDataDTO.fromJson(x)));
+  static List<MasterDataDTO> listFromJson(list) => List<MasterDataDTO>.from(list.map((x) => MasterDataDTO.fromJson(x)));
 }
