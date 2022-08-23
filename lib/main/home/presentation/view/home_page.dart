@@ -8,7 +8,6 @@ import 'package:cmed_user_app_flutter/widget/cmed_header_without_back.dart';
 import 'package:cmed_user_app_flutter/widget/drawer/cmed_right_drawer.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-
 import '../../../../utils/color_util.dart';
 import '../../../../widget/ads/cmed_available_doctor_ads.dart';
 import '../../../../widget/bottomsheet/bottom_sheet_navigator.dart';
@@ -30,18 +29,25 @@ class HomePage extends GetView<HomeController> {
       body: SafeArea(
         child: Column(
           children: [
-            CMEDHeaderWithoutBack(
-              onClickAction: ()=>{
-                showFamilyMemberList(),
-              },
-              onNavigationClick: () => {
-                if (scaffoldKey.currentState!.isDrawerOpen)
-                  scaffoldKey.currentState!.closeEndDrawer()
-                else
-                  scaffoldKey.currentState!.openEndDrawer()
-              },
-              notificationCount: controller.notificationCount.value,
-            ),
+            Obx(() {
+              return CMEDHeaderWithoutBack(
+                isProfilePictureLoadError: controller.isProfilePictureError.value,
+                onClickAction: () => {
+                  showFamilyMemberList(),
+                },
+                onProfileImageLoadError: ()=>{
+                  controller.isProfilePictureError.value = true,
+                },
+
+                onNavigationClick: () => {
+                  if (scaffoldKey.currentState!.isDrawerOpen)
+                    scaffoldKey.currentState!.closeEndDrawer()
+                  else
+                    scaffoldKey.currentState!.openEndDrawer()
+                },
+                notificationCount: controller.notificationCount.value,
+              );
+            }),
             const SizedBox(
               height: 4.0,
             ),
@@ -129,12 +135,14 @@ class HomePage extends GetView<HomeController> {
                                 onClickAction: () => {
                                   CMEDDialogs.showDoubleButtonDialog(
                                       'label_dialog_call_doctor'.tr,
-                                centerImageUrl:'assets/images/img_customer_service.svg',
+                                      centerImageUrl:
+                                          'assets/images/img_customer_service.svg',
                                       onPositiveButtonClick: () => {
                                             CMEDBottomSheetNavigator
                                                 .openCompanySelectionBottomSheet(
                                                     () => {}, [
-                                              DropdownItem('CMED Health Limited'),
+                                              DropdownItem(
+                                                  'CMED Health Limited'),
                                               DropdownItem('CMED Events'),
                                             ]),
                                           })
@@ -164,8 +172,8 @@ class HomePage extends GetView<HomeController> {
                                   Get.toNamed(PaymentPage.PATH),
                                 },
                               ),
-                              ItemServiceCard(
-                                  'Search', "assets/images/home/home_search.svg",
+                              ItemServiceCard('Search',
+                                  "assets/images/home/home_search.svg",
                                   onClickAction: () => {
                                         Get.toNamed(SearchHomePage.PATH),
                                       }),
@@ -180,7 +188,7 @@ class HomePage extends GetView<HomeController> {
                     Visibility(
                       visible: controller.doctorInfoList.isNotEmpty,
                       child: Row(
-                        children:  [
+                        children: [
                           Padding(
                             padding: const EdgeInsets.only(left: 16.0),
                             child: Text('label_doctor_in_our_platform'.tr,
@@ -226,7 +234,8 @@ class HomePage extends GetView<HomeController> {
     );
   }
 
-  void showFamilyMemberList(){
-    CMEDBottomSheetNavigator.openFamilyMemberListBottomSheet(items: controller.familyMemberList);
+  void showFamilyMemberList() {
+    CMEDBottomSheetNavigator.openFamilyMemberListBottomSheet(
+        items: controller.familyMemberList);
   }
 }

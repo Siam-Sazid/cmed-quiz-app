@@ -1,3 +1,5 @@
+import 'package:cmed_user_app_flutter/env/environment.dart';
+
 class UserProfile {
   String? additionalNote;
   String? birthCertificateNumber;
@@ -373,6 +375,10 @@ class UserProfile {
     data['vaccine_taken_status'] = vaccineTakenStatus;
     data['weight'] = weight;
     return data;
+  }
+  String getProfilePhotoUrl(){
+    return "${Environment.environment?.baseUrl}$photo";
+    // return "https://s3.o7planning.com/images/boy-128.png";
   }
 }
 
