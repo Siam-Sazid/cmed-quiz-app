@@ -42,8 +42,8 @@ class AllUrl {
     return "api/v1/push-notification/user/$userId?&page=$page&size=$size";
   }
 
-  static String getNotificationUrl(int id, {bool showAvgSpendTime = true}) {
-    return "/api/v1/push-notification/{id}/user?showAvgSpendTime=$showAvgSpendTime";
+  static String getNotificationUrl(int id, int userId, {bool showAvgSpendTime = true}) {
+    return "api/v1/push-notification/$id/user?showAvgSpendTime=$showAvgSpendTime&userId=$userId";
   }
 
   static String getUnseenNotificationCount(int userId) {

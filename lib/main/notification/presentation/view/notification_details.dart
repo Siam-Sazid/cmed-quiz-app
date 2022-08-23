@@ -1,3 +1,4 @@
+import 'package:cmed_user_app_flutter/utils/date_utils.dart';
 import 'package:cmed_user_app_flutter/utils/text_utils.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
@@ -23,27 +24,40 @@ class NotificationDetails extends GetView<NotificationDetailsController> {
             Padding(
               padding: const EdgeInsets.all(8),
               child: Expanded(
-                child: Card(
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      Padding(
-                          padding: const EdgeInsets.all(8),
-                          child: ClipRRect(
-                              borderRadius: BorderRadius.circular(4),
-                              child: Image.network(controller.notification.value.bannerUrl ?? ''))),
-                      Padding(
-                          padding: const EdgeInsets.symmetric(vertical: 8, horizontal: 12),
-                          child: Text(controller.notification.value.title ?? '', style: CMEDTextUtils.header1TextStyle,)),
-                      Padding(
-                          padding: const EdgeInsets.symmetric(horizontal: 12),
-                          child: Text(controller.notification.value.description ?? '', style: CMEDTextUtils.labelTextStyle,)),
-                      Padding(
-                          padding: const EdgeInsets.symmetric(vertical: 8, horizontal: 12),
-                          child: Text('${controller.notification.value.publishedAt}', style: CMEDTextUtils.labelTextStyle,)),
-                    ],
-                  ),
-                ),
+                child: Obx(()=> (
+                    Stack(
+                      children: [
+                        Card(
+                          child: Column(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: [
+                              Visibility(
+                                visible: controller.notification.value.bannerUrl?.isNotEmpty == true,
+                                child: Padding(
+                                    padding: const EdgeInsets.all(8),
+                                    child: ClipRRect(
+                                        borderRadius: BorderRadius.circular(4),
+                                        child: Image.network(controller.notification.value.bannerUrl ?? ''))),
+                              ),
+                              Padding(
+                                  padding: const EdgeInsets.symmetric(vertical: 8, horizontal: 12),
+                                  child: Text(controller.notification.value.title ?? '', style: CMEDTextUtils.header1TextStyle,)),
+                              Padding(
+                                  padding: const EdgeInsets.symmetric(horizontal: 12),
+                                  child: Text(controller.notification.value.description ?? '', style: CMEDTextUtils.labelTextStyle,)),
+                              Padding(
+                                  padding: const EdgeInsets.symmetric(vertical: 8, horizontal: 12),
+                                  child: Text(CustomDateUtils.format(controller.notification.value.publishedAt, format: CustomDateUtils.DD_MMM_YYYY_HH_MM_A), style: CMEDTextUtils.labelTextStyle,)),
+                            ],
+                          ),
+                        ),
+                        Visibility(
+                            visible: controller.isLoading.value,
+                            child:
+                            const Center(child: CircularProgressIndicator()))
+                      ],
+                    )
+                )),
               ),
             )
           ],

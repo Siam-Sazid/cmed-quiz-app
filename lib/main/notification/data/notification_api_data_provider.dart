@@ -28,8 +28,8 @@ class NotificationDataProvider extends IRemoteDataProvider
 
   @override
   Future receiveNotification(String path) {
-    // TODO: implement receiveNotification
-    throw UnimplementedError();
+    initDecoder((data) => NotificationDTO.fromJson(data));
+    return getDataWithAuthorization<NotificationDTO?>(path);
   }
 
   @override

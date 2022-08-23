@@ -18,15 +18,16 @@ class NotificationDetailsController extends IBaseController {
 
   @override
   void onInit() {
-    var notificationId = argumentData[0][NOTIFICATION_ID];
-    print(notificationId);
     super.onInit();
+    var notificationId = argumentData[0][NOTIFICATION_ID];
+    getNotification(notificationId);
+    print(notificationId);
   }
 
   getNotification(int notificationId) {
     if (isLoading.isTrue) return;
     isLoading.value = true;
-    repository.receiveData(AllUrl.getNotificationUrl(notificationId)).then((value) {
+    repository.receiveNotification(AllUrl.getNotificationUrl(notificationId, selectedUserDTO?.loggedUserProfile?.userId ?? 0)).then((value) {
       isLoading.value = false;
       notification.value = value;
       debugPrint(value);

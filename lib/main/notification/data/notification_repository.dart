@@ -39,9 +39,19 @@ class NotificationRepository implements INotificationBaseRepository {
   }
 
   @override
-  Future receiveNotification(String path) {
-    // TODO: implement receiveNotification
-    throw UnimplementedError();
+  Future<NotificationDTO?> receiveNotification(String path) async {
+    try {
+      Response<NotificationDTO?>? response = await provider.receiveNotification(path);
+      if (response == null) return null;
+      if (response.status.hasError) {
+        return null;
+      } else {
+        return response.body;
+      }
+    } catch (e) {
+      debugPrint("$e");
+      return null;
+    }
   }
 
   @override
