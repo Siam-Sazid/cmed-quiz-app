@@ -1,5 +1,6 @@
 import 'package:cmed_user_app_flutter/base/base_stateless_widget.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_svg/flutter_svg.dart';
 import '../utils/color_util.dart';
 import '../utils/text_utils.dart';
 
@@ -8,9 +9,15 @@ class CMEDHeaderWithoutBack extends BaseStatelessWidget {
   Function? onNavigationClick;
   int? notificationCount;
   String? notificationCountText;
+  Function? onProfileImageLoadError;
+  bool? isProfilePictureLoadError = false;
 
   CMEDHeaderWithoutBack(
-      {this.onClickAction, this.onNavigationClick, this.notificationCount}) {
+      {this.onClickAction,
+      this.onNavigationClick,
+      this.notificationCount,
+      this.isProfilePictureLoadError,
+      this.onProfileImageLoadError}) {
     if (notificationCount == null || notificationCount! <= 0) {
       notificationCountText = '';
     } else {
@@ -38,8 +45,17 @@ class CMEDHeaderWithoutBack extends BaseStatelessWidget {
             child: CircleAvatar(
               radius: 32,
               backgroundColor: Colors.grey.shade100,
-              backgroundImage:
-                  const AssetImage('assets/images/profile_demo.png'),
+              backgroundImage: NetworkImage(
+                getSelectedDTO()?.loggedUserProfile?.getProfilePhotoUrl() ?? '',
+              ),
+              onBackgroundImageError: (exception, stackTrace) => {
+                isProfilePictureLoadError = true,
+                if (onProfileImageLoadError != null)
+                  onProfileImageLoadError!()
+              },
+              child: (isProfilePictureLoadError ?? false)
+                  ? SvgPicture.asset("assets/images/default_user.svg")
+                  : null,
             ),
           ),
           Expanded(
@@ -80,8 +96,7 @@ class CMEDHeaderWithoutBack extends BaseStatelessWidget {
                         children: [
                           InkWell(
                             onTap: () => {
-                              if (onClickAction != null)
-                                {onClickAction!()},
+                              if (onClickAction != null) {onClickAction!()},
                             },
                             child: const Icon(
                               Icons.arrow_drop_down_outlined,
@@ -135,5 +150,4 @@ class CMEDHeaderWithoutBack extends BaseStatelessWidget {
       ),
     );
   }
-
 }

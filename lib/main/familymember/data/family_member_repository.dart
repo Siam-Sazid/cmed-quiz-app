@@ -1,0 +1,52 @@
+import 'package:cmed_user_app_flutter/main/familymember/domain/dto/family_member_dto.dart';
+import 'package:flutter/material.dart';
+import 'package:get/get.dart';
+import '../../auth/login/domain/dto/user_dto.dart';
+import '../domain/dto/get_family_member_response_dto.dart';
+import 'i_family_member_base_repository.dart';
+import 'i_family_member_remote_data_provider.dart';
+
+
+class FamilyMemberRepository implements IFamilyMemberBaseRepository {
+  final IFamilyMemberRemoteDataProvider provider;
+
+  FamilyMemberRepository(this.provider);
+
+  @override
+  Future<List<FamilyMember>?> receiveData(String param) async {
+    try{
+      Response<GetFamilyMemberResponseDTO?>? response = await provider.receiveData(param);
+      if(response == null)return null;
+      if (response.status.hasError) {
+        return null;
+      }else {
+        return response.body?.content;
+      }
+    }catch (e){
+      debugPrint("$e");
+      return null;
+    }
+  }
+  @override
+  Future<LoggedUserDTO> sendData(String param, dynamic data) async {
+    final response = await provider.receiveData(param);
+    if (response.status.hasError) {
+      return Future.error(response.statusText!);
+    } else {
+      return response.body;
+    }
+  }
+
+
+  @override
+  Future addFamilyMember(FamilyMember familyMember) {
+    // TODO: implement addFamilyMember
+    throw UnimplementedError();
+  }
+
+  @override
+  Future updateFamilyMember(FamilyMember familyMember) {
+    // TODO: implement updateFamilyMember
+    throw UnimplementedError();
+  }
+}

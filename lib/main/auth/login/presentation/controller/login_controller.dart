@@ -1,7 +1,8 @@
 import 'package:cmed_user_app_flutter/api/all_url.dart';
 import 'package:cmed_user_app_flutter/base/base_controller.dart';
-import 'package:cmed_user_app_flutter/base/base_repositroy.dart';
+import 'package:cmed_user_app_flutter/main/auth/login/data/login_repository.dart';
 import 'package:cmed_user_app_flutter/main/auth/login/domain/dto/login_response_dto.dart';
+import 'package:cmed_user_app_flutter/main/masterdata/data/master_data_repository.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:jwt_decode/jwt_decode.dart';
@@ -9,70 +10,83 @@ import '../../../../../prefkey/pref_key.dart';
 import '../../domain/dto/user_dto.dart';
 
 class LoginController extends IBaseController {
-  final IBaseRepository repository;
+  final LoginRepository loginRepository;
+  final MasterDataRepository? masterDataRepository;
 
   final GlobalKey<FormState> loginFormKey = GlobalKey<FormState>();
-  late TextEditingController nameController ;
+  late TextEditingController nameController;
+
   late TextEditingController passwordController;
-   var userId = '';
-   var password = '';
-   var isPasswordHidden = true.obs;
+  var userId = '';
+  var password = '';
+  var isPasswordHidden = true.obs;
 
-
-  LoginController({required this.repository});
+  LoginController({required this.loginRepository, this.masterDataRepository});
 
   @override
-  void onInit(){
+  void onInit() {
     super.onInit();
     nameController = TextEditingController(text: '01450067008');
     passwordController = TextEditingController(text: '01450067008');
   }
 
-
   String? validatePhoneNumber(String value) {
-    if(!GetUtils.isPhoneNumber(value)){
+    if (!GetUtils.isPhoneNumber(value)) {
       return 'error_message_invalid_phone'.tr;
     }
     return null;
   }
 
-  String? validatePassword(String value){
-    if(value.length<6){
+  String? validatePassword(String value) {
+    if (value.length < 6) {
       return 'error_message_invalid_password'.tr;
     }
     return null;
   }
 
-
   doLogin() {
-    if(isLoading.isTrue) return;
+    if (isLoading.isTrue) return;
     final isValid = loginFormKey.currentState!.validate();
-    if(!isValid)return;
+    if (!isValid) return;
     loginFormKey.currentState!.save();
 
     isLoading.value = true;
-    repository.receiveData(AllUrl.getLoginUrl(nameController.text.trim(),passwordController.text.trim())).then((value) {
-      if(value != null && value is LoginResponseDTO){
-        _setPreferenceData(value);
+    loginRepository
+        .receiveData(AllUrl.getLoginUrl(
+            nameController.text.trim(), passwordController.text.trim()))
+        .then((value) {
+      if (value != null) {
+        _getMasterData(value);
+      } else {
+        isSuccess.value = false;
+      }
+    });
+  }
+
+  void _getMasterData(LoginResponseDTO responseDTO) {
+    masterDataRepository?.receiveData(AllUrl.getMasterDataUrl()).then((value) {
+      if (value != null) {
+        _setPreferenceData(responseDTO);
         isSuccess.value = true;
-      }else {
+      } else {
         isSuccess.value = false;
       }
       isLoading.value = false;
     });
   }
 
-
-  void _setPreferenceData(LoginResponseDTO responseDTO){
+  void _setPreferenceData(LoginResponseDTO responseDTO) {
     getStorage.write(PrefKey.keyIsLoggedIn, true);
     getStorage.write(PrefKey.keyAccessToken, responseDTO.accessToken);
     getStorage.write(PrefKey.keyRefreshToken, responseDTO.refreshToken);
-    LoggedUserDTO? loggedUserDTO = LoggedUserDTO.fromJson(Jwt.parseJwt(responseDTO.accessToken??''));
+    LoggedUserDTO? loggedUserDTO =
+        LoggedUserDTO.fromJson(Jwt.parseJwt(responseDTO.accessToken ?? ''));
     loggedUserDTO.loggedUserProfile = responseDTO.loggedUserProfile;
     getStorage.write(PrefKey.keyLoggedUserDTO, loggedUserDTO.toJson());
     getStorage.write(PrefKey.keySelectedUserDTO, loggedUserDTO.toJson());
-    if(responseDTO.loggedUserProfile!=null) {
-      getStorage.write(PrefKey.keySelectedUserProfileDTO, responseDTO.loggedUserProfile?.toJson());
+    if (responseDTO.loggedUserProfile != null) {
+      getStorage.write(PrefKey.keySelectedUserProfileDTO,
+          responseDTO.loggedUserProfile?.toJson());
     }
   }
 
@@ -85,12 +99,10 @@ class LoginController extends IBaseController {
     getStorage.write(PrefKey.keySelectedUserProfileDTO, null);
   }
 
-
-
- @override
-  void onClose(){
+  @override
+  void onClose() {
     super.onClose();
     nameController.dispose();
     passwordController.dispose();
- }
+  }
 }

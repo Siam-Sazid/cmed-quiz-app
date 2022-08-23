@@ -29,14 +29,6 @@ class AllUrl {
         "";
   }
 
-  static String getPrescriptionFileUrl(prescriptionId) {
-    return "prescription_file";
-  }
-
-  static String getLabReportFileUrl(prescriptionId) {
-    return "prescription_file";
-  }
-
   static String getScreeningReportListUrl() {
     return "screening_reports";
   }
@@ -93,6 +85,10 @@ class AllUrl {
     return "api/v1/prescription/patient/$userId?page=$page&size=$size";
   }
 
+  static String getPrescriptionFileUrl(prescriptionId, token) {
+    return "api/v1/prescription/email/report/download?prescription_id=$prescriptionId&access_token=$token";
+  }
+
   /// Prescription Url ends here
 
 
@@ -103,7 +99,7 @@ class AllUrl {
   }
 
   static String getLabReportInBase64Url(int id) {
-    return "/api/v1/lab/report/upload/view/$id";
+    return "api/v1/lab/report/upload/view/$id";
   }
 
   //TODO send multipart as @Part file
