@@ -32,8 +32,8 @@ abstract class IRemoteDataProvider extends GetConnect implements IDataProvider {
     return get<T>(url);
   }
 
-  getDataWithAuthorization<T>(url) {
-    return get<T>(url, headers: _getAuthorization());
+  getDataWithAuthorization<T>(url,{String? contentType= 'application/json'}) {
+    return get<T>(url, headers: _getAuthorization(contentType: contentType));
   }
 
   postData<T>(url, data) {

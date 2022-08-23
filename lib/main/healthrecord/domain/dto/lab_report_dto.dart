@@ -19,9 +19,8 @@ class LabReportDTO extends BaseDTO {
   int? prescriptionDate;
   String? uploadedBy;
 
-
   LabReportDTO(
-      this.name,
+      {this.name,
       this.referralId,
       this.id,
       this.uuid,
@@ -37,7 +36,7 @@ class LabReportDTO extends BaseDTO {
       this.reportName,
       this.labName,
       this.prescriptionDate,
-      this.uploadedBy);
+      this.uploadedBy});
 
   LabReportDTO.fromJson(Map<String, dynamic> json) {
     name = json['name'];
@@ -84,3 +83,5 @@ class LabReportDTO extends BaseDTO {
   static List<LabReportDTO> listFromJson(list) =>
       List<LabReportDTO>.from(list.map((x) => LabReportDTO.fromJson(x)));
 }
+
+const String LAB_REPORT = "LAB_REPORT";

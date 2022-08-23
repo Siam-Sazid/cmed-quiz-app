@@ -8,6 +8,7 @@ import '../../../../widget/cmed_filtering_and_sort_options.dart';
 import '../../../../widget/cmed_from_to_date_picker.dart';
 import '../../../../widget/cmed_header_with_back.dart';
 import '../../../../widget/cmed_white_elevated_icon_button.dart';
+import '../../domain/dto/lab_report_dto.dart';
 import '../../domain/dto/lab_test_dto.dart';
 import 'item_lab_report.dart';
 
@@ -72,7 +73,7 @@ class LabReportList extends GetView<LabReportListController> {
                           controller.labReportList[index],
                           onClickAction: () => {
                             Get.toNamed(LabReportDetails.PATH, arguments: [
-                              {"prescriptionId": controller.labReportList[index].id}
+                              {LAB_REPORT: controller.labReportList[index]}
                             ])
                           },
                         );

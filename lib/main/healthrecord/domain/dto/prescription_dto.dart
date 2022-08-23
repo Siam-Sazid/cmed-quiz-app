@@ -6,7 +6,7 @@ import 'package:cmed_user_app_flutter/main/healthrecord/domain/dto/patient_perso
 
 import 'medication_dto.dart';
 
-class PrescriptionDTO extends BaseDTO{
+class PrescriptionDTO extends BaseDTO {
   int? patientId;
   String? patientUUID;
   String? patientName;
@@ -39,11 +39,13 @@ class PrescriptionDTO extends BaseDTO{
   String? lungDescription;
   String? nextVisit;
   int? nextVisitDate;
+
   // Null? customMedicines;
   // Null? customMedicalAdvices;
   String? drugHistoryList;
   List<MedicationDTO>? medications;
   List<ComplaintDTO>? complaints;
+
   // Null? comorbidity;
   // Null? medicalInvestigations;
   // Null? medicalAdvices;
@@ -94,9 +96,8 @@ class PrescriptionDTO extends BaseDTO{
   int? createdAt;
   int? lastUpdated;
 
-
   PrescriptionDTO(
-      this.patientId,
+      {this.patientId,
       this.patientUUID,
       this.patientName,
       this.patientPhone,
@@ -174,7 +175,7 @@ class PrescriptionDTO extends BaseDTO{
       this.id,
       this.uuid,
       this.createdAt,
-      this.lastUpdated);
+      this.lastUpdated});
 
   PrescriptionDTO.fromJson(Map<String, dynamic> json) {
     patientId = json['patientId'];
@@ -267,15 +268,15 @@ class PrescriptionDTO extends BaseDTO{
     diagnosisAdditionalNote = json['diagnosisAdditionalNote'];
 
     patientPersonalHistory = json['patientPersonalHistory'] != null
-        ?  PatientPersonalHistoryDTO.fromJson(json['patientPersonalHistory'])
+        ? PatientPersonalHistoryDTO.fromJson(json['patientPersonalHistory'])
         : null;
 
     patientAllergicHistory = json['patientAllergicHistory'] != null
-        ?  PatientAllergicHistoryDTO.fromJson(json['patientAllergicHistory'])
+        ? PatientAllergicHistoryDTO.fromJson(json['patientAllergicHistory'])
         : null;
 
     patientFamilyHistory = json['patientFamilyHistory'] != null
-        ?  PatientFamilyHistoryDTO.fromJson(json['patientFamilyHistory'])
+        ? PatientFamilyHistoryDTO.fromJson(json['patientFamilyHistory'])
         : null;
 
     createdBy = json['createdBy'];
@@ -383,3 +384,5 @@ class PrescriptionDTO extends BaseDTO{
   static List<PrescriptionDTO> listFromJson(list) =>
       List<PrescriptionDTO>.from(list.map((x) => PrescriptionDTO.fromJson(x)));
 }
+
+const String PRESCRIPTION = "PRESCRIPTION";
