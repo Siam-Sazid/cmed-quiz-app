@@ -1,6 +1,5 @@
 import 'package:cmed_user_app_flutter/main/familymember/domain/dto/family_member_dto.dart';
 import 'package:flutter/material.dart';
-
 import '../../../../utils/text_utils.dart';
 
 class ItemFamilyMember extends StatelessWidget {
@@ -50,7 +49,7 @@ class ItemFamilyMember extends StatelessWidget {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.end,
             children: [
-              Text("${familyMember.relationWithHouseholdHead}",
+              Text(familyMember.relationWithHouseholdHeadObj?.labelEn ??'Self',
                   style: CMEDTextUtils.listItemSubTitleTextStyle),
               Text(
                 "Age: ${familyMember.ageInText ?? ''}",
