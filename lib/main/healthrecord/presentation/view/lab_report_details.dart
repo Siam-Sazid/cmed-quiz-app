@@ -1,3 +1,7 @@
+import 'dart:io';
+
+import 'package:cmed_user_app_flutter/utils/color_util.dart';
+import 'package:cmed_user_app_flutter/utils/date_utils.dart';
 import 'package:cmed_user_app_flutter/utils/text_utils.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
@@ -48,7 +52,7 @@ class LabReportDetails extends GetView<LabReportDetailsController> {
                                   Padding(
                                       padding: const EdgeInsets.symmetric(
                                           vertical: 4, horizontal: 8),
-                                      child: Text('17 July 2021'.tr,
+                                      child: Text(CustomDateUtils.format(controller.labReport.value.reportDate),
                                           style: CMEDTextUtils
                                               .itemSubtitleTextStyle))
                                 ],
@@ -67,7 +71,7 @@ class LabReportDetails extends GetView<LabReportDetailsController> {
                                   Padding(
                                       padding: const EdgeInsets.symmetric(
                                           vertical: 4, horizontal: 8),
-                                      child: Text('17 July 2021'.tr,
+                                      child: Text("${controller.labReport.value.labName}\n${controller.labReport.value.reportName}".replaceAll("null", ""),
                                           style: CMEDTextUtils
                                               .itemSubtitleTextStyle))
                                 ],
@@ -84,13 +88,47 @@ class LabReportDetails extends GetView<LabReportDetailsController> {
             Padding(
               padding: const EdgeInsets.all(8),
               child: Row(
-                children: const [
+                children: [
                   Expanded(
                     child: Card(
                       child: Center(
-                        child: Padding(
-                            padding: EdgeInsets.symmetric(vertical: 160),
-                            child: Text("Content")),
+                        child: Obx(
+                          () => (Stack(
+                            children: [
+                              Visibility(
+                                visible: !controller.isLoading.value &&
+                                    !controller.isPreviewAvailable.value,
+                                child: Padding(
+                                  padding: const EdgeInsets.all(32),
+                                  child: Row(
+                                    mainAxisAlignment: MainAxisAlignment.center,
+                                    children: const [
+                                      Icon(
+                                        Icons.warning_amber,
+                                        color: CMEDColor.colorYellow,
+                                      ),
+                                      Padding(
+                                          padding: EdgeInsets.symmetric(
+                                              horizontal: 8),
+                                          child: Text("Preview unavailable!"))
+                                    ],
+                                  ),
+                                ),
+                              ),
+                              Visibility(
+                                visible: !controller.isLoading.value &&
+                                    controller.isPreviewAvailable.value,
+                                child: Image.file(
+                                  File(controller.imageUri.value),
+                                ),
+                              ),
+                              Visibility(
+                                  visible: controller.isLoading.value,
+                                  child: const Center(
+                                      child: CircularProgressIndicator()))
+                            ],
+                          )),
+                        ),
                       ),
                     ),
                   )
@@ -105,7 +143,7 @@ class LabReportDetails extends GetView<LabReportDetailsController> {
                         padding: const EdgeInsets.symmetric(
                             vertical: 12.0, horizontal: 12.0),
                         child: CMEDWhiteIconElevatedButton('label_download'.tr,
-                                () => {}, Icons.calendar_today_outlined))),
+                            () => {}, Icons.calendar_today_outlined))),
                 Expanded(
                     child: Padding(
                         padding: const EdgeInsets.symmetric(

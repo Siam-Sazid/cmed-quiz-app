@@ -1,8 +1,9 @@
 import 'package:cmed_user_app_flutter/widget/cmed_white_elevated_icon_button.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
+import 'package:syncfusion_flutter_pdfviewer/pdfviewer.dart';
+
 import '../../../../widget/cmed_header_with_back.dart';
-import '../../../auth/login/domain/dto/user_dto.dart';
 import '../controller/prescription_details_controller.dart';
 
 class PrescriptionDetails extends GetView<PrescriptionDetailsController> {
@@ -23,7 +24,8 @@ class PrescriptionDetails extends GetView<PrescriptionDetailsController> {
             const SizedBox(
               height: 8,
             ),
-            const Spacer(),
+            Obx(() => Expanded(
+                child: SfPdfViewer.network(controller.prescriptionLink.value,))),
             Row(
               children: [
                 Expanded(
@@ -31,7 +33,7 @@ class PrescriptionDetails extends GetView<PrescriptionDetailsController> {
                         padding: const EdgeInsets.symmetric(
                             vertical: 12.0, horizontal: 12.0),
                         child: CMEDWhiteIconElevatedButton('label_download'.tr,
-                                () => {}, Icons.calendar_today_outlined))),
+                            () => {}, Icons.calendar_today_outlined))),
                 Expanded(
                     child: Padding(
                         padding: const EdgeInsets.symmetric(

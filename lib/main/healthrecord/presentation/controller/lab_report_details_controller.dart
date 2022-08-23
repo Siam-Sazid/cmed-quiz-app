@@ -1,11 +1,23 @@
+import 'dart:convert';
+
+import 'package:cmed_user_app_flutter/main/healthrecord/domain/dto/get_lab_report_base_64_response_dto.dart';
+import 'package:cmed_user_app_flutter/utils/date_utils.dart';
+import 'package:file/file.dart';
+import 'package:file/local.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
+
 import '../../../../api/all_url.dart';
 import '../../../../base/base_controller.dart';
 import '../../data/i_lab_report_base_repository.dart';
+import '../../domain/dto/lab_report_dto.dart';
 
 class LabReportDetailsController extends IBaseController {
   dynamic argumentData = Get.arguments;
+
+  var labReport = LabReportDTO().obs;
+  var imageUri = ''.obs;
+  var isPreviewAvailable = false.obs;
 
   final ILabReportBaseRepository repository;
 
@@ -13,18 +25,48 @@ class LabReportDetailsController extends IBaseController {
 
   @override
   void onInit() {
-    var labReportId = argumentData[0]['labReportId'];
-    getPrescriptionFile(labReportId);
-    print(labReportId);
+    labReport.value = argumentData[0][LAB_REPORT];
+    getLabReportFile((labReport.value).id);
+    debugPrint(labReport.value.toString());
     super.onInit();
   }
 
-  void getPrescriptionFile(int labReportId) {
-    if (isLoading.isTrue) return;
+  void getLabReportFile(int? labReportId) {
+    if (isLoading.isTrue || labReportId == null) return;
     isLoading.value = true;
-    repository.receiveLabReportFile(AllUrl.getLabReportFileUrl(labReportId)).then((value) {
-      isLoading.value = false;
+    repository
+        .receiveLabReportFile(AllUrl.getLabReportInBase64Url(labReportId))
+        .then((value) {
+      writeFile(value);
       debugPrint("request complete");
     });
+  }
+
+  Future<void> writeFile(value) async {
+    var contentBytes = const Base64Decoder().convert(
+        (base64.normalize((value as GetLabReportBase64ResponseDTO).content!)));
+    const FileSystem fs = LocalFileSystem();
+    final Directory tmp = await fs.systemTempDirectory.createTemp('example_');
+    var fileName =
+        "${loggedUserDTO?.firstName}_${labReport.value.labName}_${labReport.value.reportName}_${CustomDateUtils.format(labReport.value.createdAt, format: CustomDateUtils.YYYYMMDD_HHMMSS)}."
+            .replaceAll('null', '')
+            .replaceAll("__", "_");
+    var fileExtension =
+        labReport.value.fileLink?.replaceAll(RegExp('.*\\.'), '');
+    final File outputFile = tmp.childFile("$fileName$fileExtension");
+    await outputFile.writeAsBytes(contentBytes);
+    imageUri.value = outputFile.path;
+    isLoading.value = false;
+    if (fileExtension?.toLowerCase() == "png" ||
+        fileExtension?.toLowerCase() == "jpg" ||
+        fileExtension?.toLowerCase() == "jpeg" ||
+        fileExtension?.toLowerCase() == "gif" ||
+        fileExtension?.toLowerCase() == "webp" ||
+        fileExtension?.toLowerCase() == "bmp" ||
+        fileExtension?.toLowerCase() == "wbmp") {
+      isPreviewAvailable.value = true;
+    }
+
+      debugPrint(outputFile.path);
   }
 }

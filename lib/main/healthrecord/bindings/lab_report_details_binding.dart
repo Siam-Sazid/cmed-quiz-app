@@ -11,8 +11,8 @@ import '../presentation/controller/lab_report_details_controller.dart';
 class LabReportDetailsBinding extends BaseBinding {
   @override
   void dependencies() {
-    Get.lazyPut<IDataProvider>(() => LabReportDataProvider());
-    Get.lazyPut<IBaseRepository>(() => LabReportRepository(Get.find()));
-    Get.lazyPut<LabReportDetailsController>(() => LabReportDetailsController(repository: Get.find()), fenix: true);
+    Get.put(LabReportDataProvider());
+    Get.put(LabReportRepository(Get.find<LabReportDataProvider>()));
+    Get.put(LabReportDetailsController(repository: Get.find<LabReportRepository>()));
   }
 }

@@ -40,14 +40,17 @@ class PrescriptionRepository implements IPrescriptionBaseRepository {
   }
 
   @override
-  Future receivePrescriptionFile(String param) async {
-    final response = await provider.receivePrescriptionFile(param);
-    if (response == null) return null;
-    debugPrint("response:$response");
-    if (response.status.hasError) {
+  Future<dynamic> receivePrescriptionFile(String param) async {try {
+      var response = await provider.receivePrescriptionFile(param);
+      if (response == null) return null;
+      if (response.status.hasError) {
+        return null;
+      } else {
+        return response.body?.data;
+      }
+    } catch (e) {
+      debugPrint("$e");
       return null;
-    } else {
-      return response.body;
     }
   }
 }
