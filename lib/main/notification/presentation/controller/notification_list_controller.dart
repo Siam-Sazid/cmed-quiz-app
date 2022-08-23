@@ -21,9 +21,15 @@ class NotificationListController extends IBaseController {
   }
 
   getNotifications() {
-    repository.receiveData(AllUrl.getNotificationListUrl(selectedUserDTO?.loggedUserProfile?.userId ?? 0, ApiConstant.DEFAULT_PAGE_NUMBER, ApiConstant.PAGE_SIZE)).then((value) {
-      notificationList.value = value;
-      debugPrint(value.toString());
+    if (isLoading.isTrue) return;
+    isLoading.value = true;
+    repository.receiveData(AllUrl.getNotificationListUrl(selectedUserDTO?.loggedUserProfile?.userId ?? 0, ApiConstant.DEFAULT_PAGE_NUMBER, ApiConstant.PAGE_SIZE))
+        .then((value) {
+      debugPrint("value:$value");
+      isLoading.value = false;
+      if (value != null) {
+        notificationList.value = value;
+      }
     });
   }
 }
