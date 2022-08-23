@@ -31,7 +31,10 @@ class SignUpController extends IBaseController {
   var firstName = '';
   var lastName = '';
   var  diabetic ;
+  var  gender ;
+  var  bloodGroup ;
   var  hypertesive ;
+  var birthdate;
   var isPasswordHidden = true.obs;
 
   SignUpController({required this.repository});
@@ -57,10 +60,11 @@ class SignUpController extends IBaseController {
       firstName: firstNameController.text.trim(),
       lastName: lastNameController.text.trim(),
       birthday: 157838713600,
-      gender: 1,
-      bloodGroup: 1,
+      gender: gender,
+      bloodGroup: bloodGroup,
       role: "user",
       username: phoneNumController.text.trim(),
+
 
     );
     if(diabetic == 1){
