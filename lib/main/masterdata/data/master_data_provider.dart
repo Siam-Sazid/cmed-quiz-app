@@ -9,10 +9,7 @@ class MasterDataProvider extends IRemoteDataProvider{
     initDecoder ((list) =>  List<MasterDataDTO>.from(list.map((x) => MasterDataDTO.fromJson(x))));
   }
   @override
-  Future<Response<List<MasterDataDTO>?>?> receiveData(String path) async {
-    final Response<List<MasterDataDTO>?>? response = await getDataWithAuthorization<List<MasterDataDTO>?>(path);
-    return response;
-  }
+  Future<Response<List<MasterDataDTO>?>?> receiveData(String path) => getDataWithAuthorization<List<MasterDataDTO>?>(path);
 
   @override
   Future sendData(data, String param) {

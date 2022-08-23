@@ -37,17 +37,19 @@ class ItemLabReport extends StatelessWidget {
                     Padding(
                       padding: const EdgeInsets.symmetric(
                           vertical: 2, horizontal: 8),
-                      child: Text('${item.labName}',
+                      child: Text("${item.labName?.isEmpty == true ? "N/A" : item.labName}",
                           style: CMEDTextUtils.itemTitleTextStyle),
                     ),
-                    Padding(
+                    Visibility(
+                      visible: (item.facilityName != null && item.facilityName?.isNotEmpty == true),
+                        child: Padding(
                       padding: const EdgeInsets.symmetric(
                           vertical: 2, horizontal: 8),
                       child: Text(
                         item.facilityName ?? '',
                         style: CMEDTextUtils.itemSubtitleTextStyle,
                       ),
-                    ),
+                    )),
                     Padding(
                       padding: const EdgeInsets.symmetric(
                           vertical: 2, horizontal: 8),
