@@ -35,8 +35,11 @@ class ItemFamilyMember extends StatelessWidget {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              Text(familyMember.firstNameEn ?? '',
+              Text(familyMember.getFullName(),
                   style: CMEDTextUtils.listItemTitleTextStyle),
+              const SizedBox(
+                height: 4,
+              ),
               Text(
                 familyMember.phone ?? '',
                 style: CMEDTextUtils.listItemSubTitleTextStyle,
