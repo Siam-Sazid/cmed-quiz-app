@@ -80,8 +80,8 @@ class AllUrl {
     return "api/v1/prescription/patient/$userId?page=$page&size=$size";
   }
 
-  static String getPrescriptionFileUrl(prescriptionId) {
-    return "api/v1/prescription/email/report/download?prescription_id=$prescriptionId";
+  static String getPrescriptionFileUrl(prescriptionId, token) {
+    return "api/v1/prescription/email/report/download?prescription_id=$prescriptionId&access_token=$token";
   }
 
   /// Prescription Url ends here
