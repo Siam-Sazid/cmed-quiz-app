@@ -25,6 +25,9 @@ class SignUpController extends IBaseController {
   late TextEditingController bloodGroupController;
   late TextEditingController diabeticController;
   late TextEditingController hypertesiveController;
+  late TextEditingController yearController;
+  late TextEditingController monthController;
+  late TextEditingController dayController;
   SignUpDTO? signUpDTO;
   var userId = '';
   var password = '';
@@ -36,6 +39,7 @@ class SignUpController extends IBaseController {
   var  hypertesive ;
   var birthdate;
   var isPasswordHidden = true.obs;
+  var isConfirmPasswordHidden = true.obs;
 
   SignUpController({required this.repository});
 
@@ -49,6 +53,9 @@ class SignUpController extends IBaseController {
     lastNameController = TextEditingController();
     diabeticController = TextEditingController();
     dobController = TextEditingController();
+    yearController = TextEditingController();
+    monthController = TextEditingController();
+    dayController = TextEditingController();
 
   }
 
@@ -93,7 +100,7 @@ class SignUpController extends IBaseController {
 
   String? validatePhoneNumber(String value){
     if(!GetUtils.isPhoneNumber(value)){
-      return 'error_message_invalid_phone'.tr;
+      return '';
     }
     return null;
   }
@@ -107,6 +114,12 @@ class SignUpController extends IBaseController {
   String? lastNameIsEmpty(String value){
     if(value == null|| value.isEmpty){
       return 'error_massage_for_last_name'.tr;
+    }
+    return null;
+  }
+  String? yearIsEmpty(String value){
+    if(value == null|| value.isEmpty){
+      return 'error_massage_for_Year'.tr;
     }
     return null;
   }

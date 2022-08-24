@@ -21,7 +21,8 @@ class SignUpPage extends GetView<SignUpController> {
   SignUpPage({Key? key}) : super(key: key);
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
+    return Obx(() => Scaffold(
+
       body: SafeArea(
         child: Container(
           width: double.infinity,
@@ -67,46 +68,50 @@ class SignUpPage extends GetView<SignUpController> {
                           Expanded(
                             flex: 1,
                             child: Image.asset(
-                              width: 48.0,
+                              // width: 48.0,
                               "assets/images/bd.png",
                             ),
                           ),
                           Expanded(
                             flex: 7,
-                            child: Column(
-                              crossAxisAlignment: CrossAxisAlignment.start,
-                              children: [
-                                TextFormField(
-                                  controller: controller.phoneNumController,
-                                  textAlignVertical: TextAlignVertical.center,
-                                  keyboardType: TextInputType.number,
-                                  maxLength: 11,
-                                  style: const TextStyle(
-                                      color: CMEDColor.textFieldTextColor,
-                                      fontSize: 14),
-                                  obscureText: false,
-                                  decoration: const InputDecoration(
-                                      hintText: "Contact Number",
-                                      border: InputBorder.none,
-                                      prefixIcon: Icon(
-                                        Icons.arrow_drop_down_outlined,
-                                        color: CMEDColor.primaryColor,
-                                      ),
-                                      hintStyle: TextStyle(
-                                          color: CMEDColor.textFieldHintColor,
-                                          fontSize: 14),
-                                      fillColor:
-                                          CMEDColor.accentBackgroundColor,
-                                      filled: true),
-                                  onSaved: (value) {
-                                    controller.userId = value!;
-                                  },
-                                  validator: (value) {
-                                    return controller
-                                        .validatePhoneNumber(value!);
-                                  },
-                                ),
-                              ],
+                            child: SizedBox(
+                              child: Column(
+                                crossAxisAlignment: CrossAxisAlignment.start,
+                                children: [
+                                  TextFormField(
+                                    textAlign: TextAlign.start,
+                                    controller: controller.phoneNumController,
+                                    textAlignVertical: TextAlignVertical.center,
+                                    keyboardType: TextInputType.number,
+                                     maxLength: 11,
+                                    style: const TextStyle(
+                                        color: CMEDColor.textFieldTextColor,
+                                        fontSize: 14),
+                                    obscureText: false,
+                                    decoration: const InputDecoration(
+                                        hintText: "Contact Number",
+                                        border: InputBorder.none,
+                                         counterText: "",
+                                        prefixIcon: Icon(
+                                          Icons.arrow_drop_down_outlined,
+                                          color: CMEDColor.primaryColor,
+                                        ),
+                                        hintStyle: TextStyle(
+                                            color: CMEDColor.textFieldHintColor,
+                                            fontSize: 14),
+                                        fillColor:
+                                            CMEDColor.accentBackgroundColor,
+                                        filled: true),
+                                    onSaved: (value) {
+                                      controller.userId = value!;
+                                    },
+                                    // validator: (value) {
+                                    //   return controller
+                                    //       .validatePhoneNumber(value!);
+                                    // },
+                                  ),
+                                ],
+                              ),
                             ),
                           ),
                         ],
@@ -115,7 +120,7 @@ class SignUpPage extends GetView<SignUpController> {
                   ),
 
                   const SizedBox(
-                    height: 8.0,
+                    height: 10.0,
                   ),
                   Padding(
                     padding: const EdgeInsets.fromLTRB(12.0, 0.0, 12.0, 0.0),
@@ -134,20 +139,19 @@ class SignUpPage extends GetView<SignUpController> {
                         return controller.validatePassword(value!);
                       },
                       showHidePassword: () => {
-                        controller.isPasswordHidden.value =
-                            !controller.isPasswordHidden.value,
+                        controller.isPasswordHidden.value = !controller.isPasswordHidden.value,
                       },
                     ),
                   ),
                   const SizedBox(
-                    height: 8.0,
+                    height: 5.0,
                   ),
                   Padding(
                     padding: const EdgeInsets.fromLTRB(12.0, 0.0, 12.0, 0.0),
                     child: CMEDPasswordField(
                       textEditingController:
                           controller.confirmPasswordController,
-                      isPasswordHidden: controller.isPasswordHidden.value,
+                      isPasswordHidden: controller.isConfirmPasswordHidden.value,
                       'label_confirm_password'.tr,
                       suffixIcon: const Icon(
                         Icons.visibility_off,
@@ -164,13 +168,13 @@ class SignUpPage extends GetView<SignUpController> {
                         return controller.validatePassword(value!);
                       },
                       showHidePassword: () => {
-                        controller.isPasswordHidden.value =
-                            !controller.isPasswordHidden.value,
+                        controller.isConfirmPasswordHidden.value =
+                            !controller.isConfirmPasswordHidden.value,
                       },
                     ),
                   ),
                   const SizedBox(
-                    height: 8.0,
+                    height: 5.0,
                   ),
                   Padding(
                     padding: const EdgeInsets.fromLTRB(12.0, 0.0, 12.0, 0.0),
@@ -186,7 +190,7 @@ class SignUpPage extends GetView<SignUpController> {
                     ),
                   ),
                   const SizedBox(
-                    height: 8.0,
+                    height: 5.0,
                   ),
                   Padding(
                     padding: const EdgeInsets.fromLTRB(12.0, 0.0, 12.0, 0.0),
@@ -202,7 +206,7 @@ class SignUpPage extends GetView<SignUpController> {
                     ),
                   ),
                   const SizedBox(
-                    height: 8.0,
+                    height: 12.0,
                   ),
                   Padding(
                     padding: const EdgeInsets.fromLTRB(12.0, 0.0, 12.0, 0.0),
@@ -214,16 +218,107 @@ class SignUpPage extends GetView<SignUpController> {
                     ),
                   ),
                   const SizedBox(
-                    height: 8.0,
+                    height: 16.0,
                   ),
                   Padding(
                     padding: const EdgeInsets.fromLTRB(12.0, 0.0, 12.0, 0.0),
-                    child: CMEDTextField(
-                      'label_year_month_day'.tr,
+                    child:  Row(
+                  children: [
+                  Expanded(
+                  flex: 1,
+                    child: TextFormField(
+                      textAlign: TextAlign.start,
+                     // controller: controller.yearController,
+                      textAlignVertical: TextAlignVertical.center,
+                      keyboardType: TextInputType.number,
+                      maxLength: 4,
+                      style: const TextStyle(
+                          color: CMEDColor.textFieldTextColor,
+                          fontSize: 14),
+                      obscureText: false,
+                      decoration: const InputDecoration(
+                          hintText: "Year*",
+                          border: InputBorder.none,
+                          counterText: "",
+                          hintStyle: TextStyle(
+                              color: CMEDColor.textFieldHintColor,
+                              fontSize: 14),
+                          fillColor:
+                          CMEDColor.accentBackgroundColor,
+                          filled: true),
+                      // validator: (value) {
+                      //   return controller.yearIsEmpty(value!);
+                      // },
+
+
                     ),
                   ),
                   const SizedBox(
-                    height: 8.0,
+                    width: 8.0,
+                  ),
+                  Expanded(
+                    flex: 1,
+                    child: TextFormField(
+                      textAlign: TextAlign.start,
+                      controller: controller.monthController,
+                      textAlignVertical: TextAlignVertical.center,
+                      keyboardType: TextInputType.number,
+                      maxLength: 2,
+                      style: const TextStyle(
+                          color: CMEDColor.textFieldTextColor,
+                          fontSize: 14),
+                      obscureText: false,
+                      decoration: const InputDecoration(
+                          hintText: "Month",
+                          border: InputBorder.none,
+                          counterText: "",
+                          hintStyle: TextStyle(
+                              color: CMEDColor.textFieldHintColor,
+                              fontSize: 14),
+                          fillColor:
+                          CMEDColor.accentBackgroundColor,
+                          filled: true),
+
+
+                    ),
+                  ),
+                  const SizedBox(
+                    width: 8,
+                  ),
+                  Expanded(
+                    flex: 1,
+                    child: TextFormField(
+                      textAlign: TextAlign.start,
+                      controller: controller.dayController,
+                      textAlignVertical: TextAlignVertical.center,
+                      keyboardType: TextInputType.number,
+                      maxLength: 2,
+                      style: const TextStyle(
+                          color: CMEDColor.textFieldTextColor,
+                          fontSize: 14),
+                      obscureText: false,
+                      decoration: const InputDecoration(
+                          hintText: "Day",
+                          border: InputBorder.none,
+                          counterText: "",
+                          hintStyle: TextStyle(
+                              color: CMEDColor.textFieldHintColor,
+                              fontSize: 14),
+                          fillColor:
+                          CMEDColor.accentBackgroundColor,
+                          filled: true),
+
+
+                    ),
+                  ),
+
+                ],
+              ),
+                  ),
+
+
+                  const SizedBox(
+                    height: 16.0,
                   ),
                   CMEDDropdownForGenderWidget(
                     [
@@ -239,7 +334,7 @@ class SignUpPage extends GetView<SignUpController> {
                     },
                   ),
                   const SizedBox(
-                    height: 8.0,
+                    height: 16.0,
                   ),
                   CMEDDropdownForGenderWidget(
                     [
@@ -262,7 +357,7 @@ class SignUpPage extends GetView<SignUpController> {
                   ),
 
                   const SizedBox(
-                    height: 8.0,
+                    height: 12.0,
                   ),
                   Padding(
                     padding: const EdgeInsets.fromLTRB(8.0, 0.0, 8.0, 0.0),
@@ -299,7 +394,6 @@ class SignUpPage extends GetView<SignUpController> {
                               ],
 
                               isHorizontal: true,
-
 
                             ),
                           ),
@@ -496,6 +590,7 @@ class SignUpPage extends GetView<SignUpController> {
           ),
         ),
       ),
+    )
     );
   }
 }
