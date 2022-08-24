@@ -1,16 +1,15 @@
-import 'package:cmed_user_app_flutter/base/base_response_dto.dart';
-import 'package:cmed_user_app_flutter/main/notification/domain/dto/get_notification_response_dto.dart';
+import 'package:cmed_user_app_flutter/main/notification/data/i_notification_base_repository.dart';
 import 'package:cmed_user_app_flutter/main/notification/domain/dto/notification_dto.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
+
 import '../../../../api/all_url.dart';
 import '../../../../api/api_constant.dart';
 import '../../../../base/base_controller.dart';
-import '../../../../base/base_repositroy.dart';
 
 class NotificationListController extends IBaseController {
   var notificationList = [].obs;
-  final IBaseRepository repository;
+  final INotificationBaseRepository repository;
 
   NotificationListController({required this.repository});
 
@@ -23,13 +22,26 @@ class NotificationListController extends IBaseController {
   getNotifications() {
     if (isLoading.isTrue) return;
     isLoading.value = true;
-    repository.receiveData(AllUrl.getNotificationListUrl(selectedUserDTO?.loggedUserProfile?.userId ?? 0, ApiConstant.DEFAULT_PAGE_NUMBER, ApiConstant.PAGE_SIZE))
+    repository.receiveData(AllUrl.getNotificationListUrl(
+            selectedUserDTO?.loggedUserProfile?.userId ?? 0,
+            ApiConstant.DEFAULT_PAGE_NUMBER,
+            ApiConstant.PAGE_SIZE))
         .then((value) {
       debugPrint("value:$value");
       isLoading.value = false;
       if (value != null) {
-        notificationList.value = value;
+        var notifications = value as List<NotificationDTO>;
+        notificationList.value = notifications;
+        var unviewedNotifications = notifications.where((element) => element.userStatistics?.viewed == false);
+        List<int?> unviewedNotificationIds = unviewedNotifications.map((e) => e.id).toList();
+        updateViewStatus(unviewedNotificationIds);
       }
+    });
+  }
+
+  updateViewStatus(unviewedNotificationIds) {
+    repository.updateViewStatus(AllUrl.updateViewStatus(selectedUserDTO?.loggedUserProfile?.userId ?? -1, [269,269])).then((value) {
+      debugPrint("value:$value");
     });
   }
 }

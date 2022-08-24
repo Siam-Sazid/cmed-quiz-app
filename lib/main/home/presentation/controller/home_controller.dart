@@ -2,6 +2,8 @@ import 'dart:convert';
 
 import 'package:age_calculator/age_calculator.dart';
 import 'package:cmed_user_app_flutter/main/auth/login/domain/dto/user_dto.dart';
+import 'package:cmed_user_app_flutter/main/notification/data/i_notification_base_repository.dart';
+import 'package:cmed_user_app_flutter/main/notification/domain/dto/unseen_notification_count_dto.dart';
 import 'package:cmed_user_app_flutter/prefkey/pref_key.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:get/get.dart';
@@ -22,6 +24,7 @@ class HomeController extends ManageFamilyMemberController {
   var notificationCount = 0.obs;
   var isProfilePictureError = false.obs;
   final IDoctorInfoBaseRepository? doctorInfoRepository;
+  final INotificationBaseRepository? notificationBaseRepository;
   var currentSelectedUser = LoggedUserDTO().obs;
 
   final IBaseRepository repository;
@@ -29,6 +32,7 @@ class HomeController extends ManageFamilyMemberController {
   HomeController(
       {required this.repository,
       this.doctorInfoRepository,
+      this.notificationBaseRepository,
      familyMemberRepository}) : super(familyMemberRepository: familyMemberRepository);
 
   @override
@@ -37,6 +41,7 @@ class HomeController extends ManageFamilyMemberController {
     currentSelectedUser.value = selectedUserDTO!;
     getAvailableDoctorList();
     getFamilyMember();
+    getNotificationCount();
   }
 
 
@@ -55,6 +60,14 @@ class HomeController extends ManageFamilyMemberController {
       isLoading.value = false;
       doctorInfoList.value = value;
       debugPrint("value:$value");
+    });
+  }
+
+  void getNotificationCount () {
+    notificationBaseRepository?.receiveUnseenNotificationCount(AllUrl.getUnseenNotificationCount(currentSelectedUser.value.loggedUserProfile?.userId ?? -1)).then((value) {
+      notificationCount.value = (value as UnviewedNotificationDTO).unviewed ?? 0;
+      debugPrint(notificationCount.value.toString());
+
     });
   }
 }

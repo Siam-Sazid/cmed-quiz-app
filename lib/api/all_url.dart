@@ -50,7 +50,7 @@ class AllUrl {
     return "api/v1/push-notification/user/$userId/count/unviewed";
   }
 
-  static String updateViewStatus(int userId, dynamic pushNotificationIds, bool viewed) {
+  static String updateViewStatus(int userId, dynamic pushNotificationIds, {bool viewed = true}) {
     return "api/v1/push-notification/user/$userId/viewed?pushNotificationId=$pushNotificationIds&viewed=$viewed";
   }
 
@@ -65,11 +65,11 @@ class AllUrl {
   }
 
   static String updateNotificationCounter(int id, int userId, int clickedAt, {bool click = true}) {
-    return "/api/v1/push-notification/$id/counters?userId=$userId&click=$click&clickedAt=$clickedAt";
+    return "api/v1/push-notification/$id/counters?userId=$userId&click=$click&clickedAt=$clickedAt";
   }
 
-  static String updateReadDuration(int id, int userId, {bool showAvgSpendTime = true}) {
-    return "/api/v1/push-notification/$id/read-duration?userId=$userId&showAvgSpendTime=$showAvgSpendTime";
+  static String updateReadDuration(int id, int userId, int readDurationSec) {
+    return "api/v1/push-notification/$id/read-duration?readDurationSec=$readDurationSec&userId=$userId";
   }
 
   /// Notification Url ends here

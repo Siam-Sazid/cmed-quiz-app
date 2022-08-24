@@ -1,10 +1,11 @@
 import 'package:cmed_user_app_flutter/base/base_dto.dart';
 
-class NotificationDTO extends BaseDTO{
+class NotificationDTO extends BaseDTO {
   String? title;
   String? description;
   String? type;
   int? publishedAt;
+  UserStatistics? userStatistics;
   int? id;
   String? uuid;
   int? createdAt;
@@ -19,12 +20,12 @@ class NotificationDTO extends BaseDTO{
   String? subTitleColor;
   String? backgroundColor;
 
-
   NotificationDTO(
-  {this.title,
+      {this.title,
       this.description,
       this.type,
       this.publishedAt,
+      this.userStatistics,
       this.id,
       this.uuid,
       this.createdAt,
@@ -44,6 +45,9 @@ class NotificationDTO extends BaseDTO{
     description = json['description'];
     type = json['type'];
     publishedAt = json['publishedAt'];
+    userStatistics = json['userStatistics'] != null
+        ? UserStatistics.fromJson(json['userStatistics'])
+        : null;
     id = json['id'];
     uuid = json['uuid'];
     createdAt = json['created_at'];
@@ -65,6 +69,9 @@ class NotificationDTO extends BaseDTO{
     data['description'] = description;
     data['type'] = type;
     data['publishedAt'] = publishedAt;
+    if (userStatistics != null) {
+      data['userStatistics'] = userStatistics!.toJson();
+    }
     data['id'] = id;
     data['uuid'] = uuid;
     data['created_at'] = createdAt;
@@ -83,6 +90,25 @@ class NotificationDTO extends BaseDTO{
 
   static List<NotificationDTO> listFromJson(list) =>
       List<NotificationDTO>.from(list.map((x) => NotificationDTO.fromJson(x)));
+}
+
+class UserStatistics {
+  int? clickCount;
+  bool? viewed;
+
+  UserStatistics({this.clickCount, this.viewed});
+
+  UserStatistics.fromJson(Map<String, dynamic> json) {
+    clickCount = json['clickCount'];
+    viewed = json['viewed'];
+  }
+
+  Map<String, dynamic> toJson() {
+    final Map<String, dynamic> data = <String, dynamic>{};
+    data['clickCount'] = clickCount;
+    data['viewed'] = viewed;
+    return data;
+  }
 }
 
 const NOTIFICATION_ID = "NOTIFICATION_ID";

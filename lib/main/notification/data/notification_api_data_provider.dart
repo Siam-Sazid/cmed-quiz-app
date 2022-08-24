@@ -7,6 +7,7 @@ import '../../../base/base_response_dto.dart';
 import '../../../env/environment.dart';
 import '../domain/dto/get_notification_response_dto.dart';
 import '../domain/dto/notification_dto.dart';
+import '../domain/dto/unseen_notification_count_dto.dart';
 import 'i_notification_remote_data_provider.dart';
 
 class NotificationDataProvider extends IRemoteDataProvider
@@ -15,11 +16,13 @@ class NotificationDataProvider extends IRemoteDataProvider
   @override
   void onInit() {
     super.onInit();
-    initDecoder((data) =>  GetNotificationResponseDTO.fromJson(data));
   }
 
   @override
-  Future<Response<GetNotificationResponseDTO?>> receiveData(String path) => getDataWithAuthorization<GetNotificationResponseDTO?>(path);
+  Future<Response<GetNotificationResponseDTO?>> receiveData(String path) {
+    initDecoder((data) =>  GetNotificationResponseDTO.fromJson(data));
+    return getDataWithAuthorization<GetNotificationResponseDTO?>(path);
+  }
 
   @override
   Future sendData(data, String param) {
@@ -33,9 +36,9 @@ class NotificationDataProvider extends IRemoteDataProvider
   }
 
   @override
-  Future receiveUnseenNotificationCount(String path) {
-    // TODO: implement receiveUnseenNotificationCount
-    throw UnimplementedError();
+  Future<Response<UnviewedNotificationDTO?>?> receiveUnseenNotificationCount(String path) {
+    initDecoder((data) => UnviewedNotificationDTO.fromJson(data));
+    return getDataWithAuthorization<UnviewedNotificationDTO?>(path);
   }
 
   @override
@@ -51,20 +54,20 @@ class NotificationDataProvider extends IRemoteDataProvider
   }
 
   @override
-  Future updateNotificationCounter(String path) {
-    // TODO: implement updateNotificationCounter
-    throw UnimplementedError();
+  Future<Response<void>?> updateNotificationCounter(String path) {
+    initDecoder((data) => (data));
+    return patchDataWithAuthorization<void>(path, null);
   }
 
   @override
-  Future updateReadDurationRemote(String path) {
-    // TODO: implement updateReadDurationRemote
-    throw UnimplementedError();
+  Future<Response<void>?> updateReadDurationRemote(String path) {
+    initDecoder((data) => (data));
+    return patchDataWithAuthorization<void>(path, null);
   }
 
   @override
-  Future updateViewStatus(String path) {
-    // TODO: implement updateViewStatus
-    throw UnimplementedError();
+  Future<Response<void>?> updateViewStatus(String path) {
+    initDecoder((data) => (data));
+    return patchDataWithAuthorization<void>(path, null);
   }
 }
