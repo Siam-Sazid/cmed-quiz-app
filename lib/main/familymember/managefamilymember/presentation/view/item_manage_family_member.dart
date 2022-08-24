@@ -26,24 +26,26 @@ class ItemManageFamilyMember extends StatelessWidget {
         shadowColor: CMEDColor.primaryColor,
         child: Row(
           children: [
-            const SizedBox(width: 8,
-            height: 8,),
+            const SizedBox(width: 8,),
             Padding(
               padding: const EdgeInsets.all(8),
               child: CircleAvatar(
-                radius: 32,
+                radius: 28,
                 backgroundColor: Colors.grey.shade100,
-                backgroundImage:
-                const AssetImage('assets/images/profile_demo.png'),
+                backgroundImage: NetworkImage(
+                  familyMember.getPhotoUrl(),
+                ),
               ),
+              // child: SvgPicture.asset(width: 48,"assets/images/default_user.svg")
             ),
             Expanded(
+              flex: 6,
                 child: Padding(
                   padding: const EdgeInsets.symmetric(vertical: 4,horizontal: 2),
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      Text("${familyMember.firstNameEn}",
+                      Text(familyMember.getFullName(),
                           style: CMEDTextUtils.listItemTitleTextStyle),
                       const SizedBox(
                         height: 4,
@@ -55,27 +57,31 @@ class ItemManageFamilyMember extends StatelessWidget {
                     ],
                   ),
                 )),
-            Padding(
-              padding: const EdgeInsets.symmetric(horizontal: 16.0),
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.end,
-                children:  [
-                  Text("${familyMember.relationWithHouseholdHead}",
-                      style: CMEDTextUtils.listItemSubTitleTextStyle),
-                  const SizedBox(
-                    height: 4,
-                  ),
-                  Text(
-                    "${familyMember.birthday}",
-                    style: CMEDTextUtils.listItemSubTitleTextStyle,
-                  ),
+            Expanded(
+              flex: 4,
+              child: Padding(
+                padding: const EdgeInsets.symmetric(horizontal: 8.0),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.end,
+                  mainAxisAlignment: MainAxisAlignment.end,
+                  children:  [
+                    Text(familyMember.relationWithHouseholdHeadObj?.labelEn ??'Self',
+                        style: CMEDTextUtils.listItemSubTitleTextStyle),
+                    const SizedBox(
+                      height: 4,
+                    ),
+                    Text(
+                      "Age: ${familyMember.ageInText ?? ''}",
+                      style: CMEDTextUtils.listItemSubTitleTextStyle,
+                    ),
 
-                ],
+                  ],
+                ),
               ),
             ),
             InkWell(
               onTap: () => {
-                Get.toNamed(EditFamilyMemberPage.PATH),
+                Get.toNamed(EditFamilyMemberPage.PATH,arguments: [{FAMILY_MEMBER_ARGUMENT:familyMember}]),
               },
               child: Padding(
                 padding: const EdgeInsets.fromLTRB(0.0,8.0,8.0,8.0),

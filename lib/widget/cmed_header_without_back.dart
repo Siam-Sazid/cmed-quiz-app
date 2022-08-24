@@ -1,6 +1,7 @@
 import 'package:cmed_user_app_flutter/base/base_stateless_widget.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
+import '../main/auth/login/domain/dto/user_dto.dart';
 import '../utils/color_util.dart';
 import '../utils/text_utils.dart';
 
@@ -11,8 +12,10 @@ class CMEDHeaderWithoutBack extends BaseStatelessWidget {
   String? notificationCountText;
   Function? onProfileImageLoadError;
   bool? isProfilePictureLoadError = false;
+  LoggedUserDTO selectedUserDTO;
 
   CMEDHeaderWithoutBack(
+      this.selectedUserDTO,
       {this.onClickAction,
       this.onNavigationClick,
       this.notificationCount,
@@ -46,7 +49,7 @@ class CMEDHeaderWithoutBack extends BaseStatelessWidget {
               radius: 32,
               backgroundColor: Colors.grey.shade100,
               backgroundImage: NetworkImage(
-                getSelectedDTO()?.loggedUserProfile?.getProfilePhotoUrl() ?? '',
+                selectedUserDTO.loggedUserProfile?.getProfilePhotoUrl() ?? '',
               ),
               onBackgroundImageError: (exception, stackTrace) => {
                 isProfilePictureLoadError = true,
@@ -67,7 +70,7 @@ class CMEDHeaderWithoutBack extends BaseStatelessWidget {
                 Padding(
                   padding:
                       const EdgeInsets.symmetric(vertical: 2, horizontal: 8),
-                  child: Text(getSelectedDTO()?.getFullName() ?? '',
+                  child: Text(selectedUserDTO.getFullName(),
                       style: CMEDTextUtils.itemTitleTextStyle),
                 ),
                 Padding(
@@ -81,7 +84,7 @@ class CMEDHeaderWithoutBack extends BaseStatelessWidget {
                           if (onClickAction != null) {onClickAction!()},
                         },
                         child: Text(
-                          getSelectedDTO()?.phone ?? '',
+                          selectedUserDTO.phone ?? '',
                           style: CMEDTextUtils.itemSubtitleTextStyle,
                         ),
                       ),

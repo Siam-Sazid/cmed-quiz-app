@@ -3,7 +3,6 @@ import 'package:cmed_user_app_flutter/main/familymember/managefamilymember/prese
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import '../../../../../widget/cmed_header_with_back.dart';
-import '../../../../auth/login/domain/dto/user_dto.dart';
 
 class ManageFamilyMemberPage extends GetView<ManageFamilyMemberController> {
   static String PATH = '/manage_family_member_page';
@@ -17,7 +16,7 @@ class ManageFamilyMemberPage extends GetView<ManageFamilyMemberController> {
             CMEDHeaderWithBack(
               'label_manage_family_member'.tr,
               onClickAction: () => {
-                debugPrint("Family member  from  Blood Pressure"),
+
               },
             ),
 

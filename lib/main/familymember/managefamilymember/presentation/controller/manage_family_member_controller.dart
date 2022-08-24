@@ -1,29 +1,47 @@
-import 'package:flutter/cupertino.dart';
+import 'dart:convert';
+import 'package:age_calculator/age_calculator.dart';
+import 'package:cmed_user_app_flutter/api/api_constant.dart';
 import 'package:get/get.dart';
-
 import '../../../../../api/all_url.dart';
 import '../../../../../base/base_controller.dart';
-import '../../../../../base/base_repositroy.dart';
+import '../../../../../prefkey/pref_key.dart';
+import '../../../../masterdata/domain/dto/master_data_dto.dart';
+import '../../../../masterdata/utils/master_data_constant.dart';
+import '../../../data/i_family_member_base_repository.dart';
+import '../../../domain/dto/family_member_dto.dart';
 
 class ManageFamilyMemberController extends IBaseController {
-  var familyMemberList = [].obs;
-  final IBaseRepository repository;
-
-  ManageFamilyMemberController({required this.repository});
+  var familyMemberList = <FamilyMember>[].obs;
+  List<MasterDataDTO>? relationList = [];
+  final IFamilyMemberBaseRepository? familyMemberRepository;
+  ManageFamilyMemberController({required this.familyMemberRepository});
 
   @override
   void onInit() {
     super.onInit();
-    getSearchResult();
+    getFamilyMember();
   }
 
-  getSearchResult() {
-    if (isLoading.isTrue) return;
-    isLoading.value = true;
-    repository.receiveData(AllUrl.getFamilyMembersUrl(0, 0, 0)).then((value) {
-      isLoading.value = false;
-      familyMemberList.value = value;
-      debugPrint(value);
+  getFamilyMember() {
+    if(getStorage.read(PrefKey.keyFamilyMemberList)!=null) {
+      var fmList = jsonDecode(getStorage.read(PrefKey.keyFamilyMemberList));
+      familyMemberList.value =  List<FamilyMember>.from(fmList.map((model) => FamilyMember.fromJson(model)));
+    }
+    familyMemberRepository?.receiveData(AllUrl.getFamilyMembersUrl(loggedUserDTO?.loggedUserProfile?.userId ?? 0, ApiConstant.DEFAULT_PAGE_NUMBER, ApiConstant.PAGE_SIZE)).then((value) {
+      if (value != null) {
+        if(getStorage.read(MasterDataTypeConstant.TYPE_RELATION_KEY)!=null) {
+          var list = jsonDecode(getStorage.read(MasterDataTypeConstant.TYPE_RELATION_KEY));
+          relationList = List<MasterDataDTO>.from(list.map((model) => MasterDataDTO.fromJson(model)));
+        }
+        for (FamilyMember f in value) {
+          DateTime dateTime = DateTime.fromMillisecondsSinceEpoch(f.birthday ?? 0);
+          f.ageInText = "${AgeCalculator.age(dateTime).years}";
+          f.relationWithHouseholdHeadObj = relationList?.where((element) => element.value == f.relationWithHouseholdHead).single;
+        }
+        getStorage.write(PrefKey.keyFamilyMemberList, jsonEncode(value));
+        familyMemberList.value = value;
+      }
     });
   }
+
 }
