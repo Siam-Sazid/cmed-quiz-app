@@ -1,3 +1,4 @@
+import 'package:cmed_user_app_flutter/main/masterdata/domain/dto/master_data_dto.dart';
 import 'package:cmed_user_app_flutter/utils/color_util.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
@@ -6,7 +7,7 @@ import 'package:group_radio_button/group_radio_button.dart';
 class CMEDRadioButton extends StatefulWidget {
 
    Function onSelectedItem;
-   List<RadioItem> radioItems = [];
+   List<MasterDataDTO> radioItems = [];
    TextEditingController? textEditingController;
    bool? isHorizontal = false;
    bool? isSelectDefaultValue = false;
@@ -19,13 +20,13 @@ class CMEDRadioButton extends StatefulWidget {
 }
 
 class _CMEDRadioButtonState extends State<CMEDRadioButton> {
-  RadioItem? _selectedValue = RadioItem('');
+  MasterDataDTO? _selectedValue = MasterDataDTO(labelEn: '');
   @override
   Widget build(BuildContext context) {
     if(widget.isSelectDefaultValue !=null  && widget.isSelectDefaultValue!) {
       _selectedValue ??= widget.radioItems[0];
     }
-    return RadioGroup<RadioItem>.builder(
+    return RadioGroup<MasterDataDTO>.builder(
       direction: widget.isHorizontal ?? false?Axis.horizontal:Axis.vertical,
       groupValue: _selectedValue!,
       horizontalAlignment: MainAxisAlignment.spaceEvenly,
@@ -35,7 +36,7 @@ class _CMEDRadioButtonState extends State<CMEDRadioButton> {
 
             widget.onSelectedItem(value);
             if (kDebugMode) {
-              print("selectedValue: ${value.label} value: ${value.value}");
+              print("selectedValue: ${value.labelEn} value: ${value.value}");
             }
           }),
       items: widget.radioItems,
@@ -45,16 +46,9 @@ class _CMEDRadioButtonState extends State<CMEDRadioButton> {
       ),
       itemBuilder: (item) =>
           RadioButtonBuilder(
-            item.label,
+            item.labelEn??'',
           ),
       activeColor: CMEDColor.primaryColor,
     );
   }
-}
-
-class  RadioItem{
-  String label;
-  String? labelBn;
-  int? value;
-  RadioItem(this.label,{ this.labelBn,this.value});
 }

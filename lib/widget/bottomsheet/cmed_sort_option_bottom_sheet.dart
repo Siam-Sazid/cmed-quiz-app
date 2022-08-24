@@ -1,3 +1,4 @@
+import 'package:cmed_user_app_flutter/main/masterdata/domain/dto/master_data_dto.dart';
 import 'package:cmed_user_app_flutter/utils/color_util.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
@@ -57,7 +58,7 @@ class CMEDSortOptionBottomSheets extends StatelessWidget {
               ),
               CMEDRadioButton((data){
 
-              },[RadioItem('label_most_recent'.tr,value: 0),RadioItem('label_older'.tr,value: 1)]),
+              },[MasterDataDTO(labelEn: 'label_most_recent'.tr,value: 0),MasterDataDTO(labelEn: 'label_older'.tr,value: 1)]),
               const SizedBox(
                 height: 8,
               ),

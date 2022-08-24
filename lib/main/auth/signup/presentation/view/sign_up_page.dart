@@ -1,23 +1,16 @@
-import 'dart:ffi';
-
 import 'package:cmed_user_app_flutter/enum/blood_group_enum.dart';
 import 'package:cmed_user_app_flutter/enum/gender_enum.dart';
 import 'package:cmed_user_app_flutter/main/auth/forgot-password/bindings/verification_code_binding.dart';
-import 'package:cmed_user_app_flutter/main/auth/login/domain/dto/user_profile_dto.dart';
 import 'package:cmed_user_app_flutter/main/auth/signup/presentation/controller/sign_up_controller.dart';
+import 'package:cmed_user_app_flutter/main/masterdata/domain/dto/master_data_dto.dart';
+import 'package:cmed_user_app_flutter/widget/cmed_birth_date_picker.dart';
 import 'package:cmed_user_app_flutter/widget/cmed_password_field.dart';
 import 'package:cmed_user_app_flutter/widget/cmed_radio_button.dart';
-import 'package:cmed_user_app_flutter/widget/cmed_birth_date_picker.dart';
-import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-import 'package:get/get_state_manager/src/simple/get_view.dart';
-
 import '../../../../../utils/color_util.dart';
 import '../../../../../widget/cmed_checkbox.dart';
-import '../../../../../widget/cmed_dropdown_view.dart';
 import '../../../../../widget/cmed_dropdown_view_for_gender.dart';
-import '../../../../../widget/cmed_from_to_date_picker.dart';
 import '../../../../../widget/cmed_text_field.dart';
 import '../../../../../widget/cmed_white_elevated_button.dart';
 import '../../../forgot-password/presentation/view/verification_code_page.dart';
@@ -301,8 +294,8 @@ class SignUpPage extends GetView<SignUpController> {
                                 controller.diabetic= data.value;
                               },
                               [
-                                RadioItem("Yes", value: 0),
-                                RadioItem("No", value: 1)
+                                MasterDataDTO(labelEn: "Yes", value: 0),
+                                MasterDataDTO(labelEn: "No", value: 1)
                               ],
 
                               isHorizontal: true,
@@ -346,8 +339,8 @@ class SignUpPage extends GetView<SignUpController> {
                                 controller.hypertesive= data.value;
                               },
                               [
-                                RadioItem("Yes", value: 0),
-                                RadioItem("No", value: 1)
+                                MasterDataDTO(labelEn: "Yes", value: 0),
+                                MasterDataDTO(labelEn: "No", value: 1)
                               ],
                               isHorizontal: true,
                             ),

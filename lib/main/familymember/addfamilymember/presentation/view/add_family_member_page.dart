@@ -1,6 +1,5 @@
-import 'dart:ffi';
-
 import 'package:cmed_user_app_flutter/main/familymember/addfamilymember/presentation/controller/add_family_member_controller.dart';
+import 'package:cmed_user_app_flutter/main/masterdata/domain/dto/master_data_dto.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import '../../../../../utils/color_util.dart';
@@ -91,14 +90,14 @@ class AddFamilyMemberPage extends GetView<AddFamilyMemberController> {
                                   color: CMEDColor.accentBackgroundColor,
                                   height: 48,
                                   child: CMEDRadioButton((data) {
-                                    RadioItem radioItem = data;
+                                    MasterDataDTO radioItem = data;
                                     debugPrint("data:$data");
                                     controller.hasCMEDAccount.value = radioItem.value ?? 0;
                                     controller.isSelectOption.value = true;
                                   },
                                     [
-                                      RadioItem("Yes", value: 0),
-                                      RadioItem("No", value: 1)
+                                      MasterDataDTO(labelEn: "Yes", value: 0),
+                                      MasterDataDTO(labelEn: "No", value: 1)
                                     ],
                                     isHorizontal: true,),
                                 ),

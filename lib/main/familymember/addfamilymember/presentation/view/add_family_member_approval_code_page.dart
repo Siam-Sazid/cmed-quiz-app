@@ -1,4 +1,5 @@
 import 'package:cmed_user_app_flutter/main/auth/signup/presentation/view/sign_up_page.dart';
+import 'package:cmed_user_app_flutter/main/masterdata/domain/dto/master_data_dto.dart';
 import 'package:cmed_user_app_flutter/widget/cmed_text_field.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
@@ -83,8 +84,8 @@ class AddFamilyMemberApprovalCodePage extends GetView<AddFamilyMemberApprovalCod
                           height: 48,
                           child: CMEDRadioButton((data) {},
                             [
-                              RadioItem("Yes", value: 0),
-                              RadioItem("No", value: 1)
+                              MasterDataDTO(labelEn: "Yes", value: 0),
+                              MasterDataDTO(labelEn: "No", value: 1)
                             ],
                             isHorizontal: true,),
                         ),
