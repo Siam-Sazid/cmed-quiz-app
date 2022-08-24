@@ -150,6 +150,8 @@ class Languages extends Translations {
           'message_no_data': 'No data available.',
           'message_no_family_member': 'No family member available. Add your family member now.',
           'label_doctor_in_our_platform': 'Doctors In Our Platform',
+          'error_massage_for_first_name': 'First Name Is empty',
+          'error_massage_for_last_name': 'Last Name Is empty',
 
 
         },
@@ -301,6 +303,8 @@ class Languages extends Translations {
           'message_no_data': 'No data available.',
           'message_no_family_member': 'No family member available. Add your family member now.',
           'label_doctor_in_our_platform': 'Doctors In Our Platform',
+          'error_massage_for_first_name': 'First Name Is empty',
+          'error_massage_for_last_name': 'Last Name Is empty',
         },
       };
 }

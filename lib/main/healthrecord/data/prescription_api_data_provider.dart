@@ -17,7 +17,7 @@ class PrescriptionDataProvider extends IPrescriptionRemoteDataProvider {
       getDataWithAuthorization<GetPrescriptionResponseDTO?>(path);
 
   @override
-  Future sendData(data, String param) {
+  Future sendData( String param,data) {
     throw UnimplementedError();
   }
 

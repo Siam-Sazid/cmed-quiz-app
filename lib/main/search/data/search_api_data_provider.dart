@@ -33,7 +33,7 @@ class SearchDataProvider extends GetConnect
   }
 
   @override
-  Future sendData(data, String param) {
+  Future sendData(String param,data) {
     throw UnimplementedError();
   }
 

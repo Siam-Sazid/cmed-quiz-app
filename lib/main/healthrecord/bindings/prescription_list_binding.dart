@@ -11,7 +11,6 @@ class PrescriptionListBinding extends BaseBinding {
   void dependencies() {
     Get.put(PrescriptionDataProvider());
     Get.put(PrescriptionRepository(Get.find<PrescriptionDataProvider>()));
-    Get.put(PrescriptionListController(
-        repository: Get.find<PrescriptionRepository>()));
+    Get.put(PrescriptionListController(repository: Get.find<PrescriptionRepository>()));
   }
 }
