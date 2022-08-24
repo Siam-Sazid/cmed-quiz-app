@@ -1,4 +1,3 @@
-import 'package:cmed_user_app_flutter/main/auth/login/domain/dto/user_dto.dart';
 import 'package:cmed_user_app_flutter/main/healthrecord/presentation/view/health_record_home_page.dart';
 import 'package:cmed_user_app_flutter/main/healthscreening/presentation/view/screening_report_home_page.dart';
 import 'package:cmed_user_app_flutter/main/home/presentation/controller/home_controller.dart';
@@ -10,6 +9,7 @@ import 'package:cmed_user_app_flutter/widget/drawer/cmed_right_drawer.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import '../../../../utils/color_util.dart';
+import '../../../../utils/date_utils.dart';
 import '../../../../widget/ads/cmed_available_doctor_ads.dart';
 import '../../../../widget/bottomsheet/bottom_sheet_navigator.dart';
 import '../../../../widget/cmed_dropdown_view.dart';
@@ -60,7 +60,7 @@ class HomePage extends GetView<HomeController> {
             ),
             Expanded(
               child: SingleChildScrollView(
-                child: Column(
+                child: Obx(()=> Column(
                   // crossAxisAlignment: CrossAxisAlignment.center,
                   // mainAxisAlignment: MainAxisAlignment.start,
                   children: [
@@ -74,31 +74,31 @@ class HomePage extends GetView<HomeController> {
                               "Age",
                               "assets/images/home/ic_gender.svg",
                               "assets/images/home/circle_for_profile.svg",
-                              subTitle: '28Y 3M 20D',
+                              subTitle: CustomDateUtils.getYearMonthDayFromLong(controller.currentSelectedUser.value.loggedUserProfile?.birthday),
                             ),
                             ItemHomeHeaderCard(
                               "Blood Group",
                               "assets/images/home/ic_blood_group.svg",
                               "assets/images/home/blood_circle.svg",
-                              subTitle: 'A+',
+                              subTitle: controller.currentSelectedUser.value.loggedUserProfile?.bloodGroupDTO?.labelEn ?? 'N/A',
                             ),
                             ItemHomeHeaderCard(
                               "Pregnancy",
                               "assets/images/home/ic_pregnant.svg",
                               "assets/images/home/pregnancy_circle.svg",
-                              subTitle: 'Yes',
+                              subTitle: (controller.currentSelectedUser.value.loggedUserProfile?.pregnant ?? false) ? 'Yes':'No',
                             ),
                             ItemHomeHeaderCard(
                               "Diabetes",
                               "assets/images/home/ic_diabetes.svg",
                               "assets/images/home/d_circle.svg",
-                              subTitle: 'Yes',
+                              subTitle: (controller.currentSelectedUser.value.loggedUserProfile?.diabetic ?? false) ? 'Yes':'No',
                             ),
                             ItemHomeHeaderCard(
                               "Hypertensive",
                               "assets/images/home/ic_hypertensive.svg",
                               "assets/images/home/h_circle.svg",
-                              subTitle: 'Yes',
+                              subTitle: (controller.currentSelectedUser.value.loggedUserProfile?.hypertensive ?? false) ? 'Yes':'No',
                             ),
                           ],
                         ),
@@ -232,7 +232,7 @@ class HomePage extends GetView<HomeController> {
                       ),
                     ),
                   ],
-                ),
+                )),
               ),
             ),
           ],

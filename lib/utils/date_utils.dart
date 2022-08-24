@@ -1,3 +1,4 @@
+import 'package:age_calculator/age_calculator.dart';
 import 'package:intl/intl.dart';
 
 class CustomDateUtils {
@@ -7,10 +8,12 @@ class CustomDateUtils {
 
   static String format(int? timeInMilliseconds, {String format = DD_MMM_YYYY}) {
     if(timeInMilliseconds == null) return 'N/A';
-    String formattedDate;
-    formattedDate = DateFormat(format).format(
-        DateTime.fromMillisecondsSinceEpoch(timeInMilliseconds));
+   return DateFormat(format).format(DateTime.fromMillisecondsSinceEpoch(timeInMilliseconds));
+  }
 
-    return formattedDate;
+  static String getYearMonthDayFromLong(int? timeInMilliseconds) {
+    if(timeInMilliseconds == null) return 'N/A';
+    DateTime dateTime = DateTime.fromMillisecondsSinceEpoch(timeInMilliseconds);
+    return "${AgeCalculator.age(dateTime).years}Y ${AgeCalculator.age(dateTime).months}M ${AgeCalculator.age(dateTime).days}D";
   }
 }

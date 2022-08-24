@@ -467,6 +467,7 @@ class FamilyMember {
     profile.presentAddressId = addressId;
     profile.birthday = birthday;
     profile.bloodGroup = bloodGroup;
+    profile.bloodGroupDTO = bloodGroupObj;
     profile.diabetic = diabetic;
     profile.userId = userId;
     profile.phone = phone;
@@ -478,6 +479,7 @@ class FamilyMember {
     profile.primaryOccupation = primaryOccupation;
     profile.secondaryOccupation = secondaryOccupation;
     profile.gender = gender;
+    profile.hypertensive = hypertensive;
     // profile.genderDTO = genderObj;
     profile.hasCancer = hasCancer;
     profile.hasCardiovascularDisease = hasCardiovascularDisease;

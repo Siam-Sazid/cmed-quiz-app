@@ -13,6 +13,7 @@ import '../../../domain/dto/family_member_dto.dart';
 class ManageFamilyMemberController extends IBaseController {
   var familyMemberList = <FamilyMember>[].obs;
   List<MasterDataDTO>? relationList = [];
+  List<MasterDataDTO>? bloodGroupList = [];
   final IFamilyMemberBaseRepository? familyMemberRepository;
   ManageFamilyMemberController({required this.familyMemberRepository});
 
@@ -20,6 +21,7 @@ class ManageFamilyMemberController extends IBaseController {
   void onInit() {
     super.onInit();
     generateRelationList();
+    generateBloodGroupList();
     getFamilyMember();
   }
 
@@ -33,10 +35,15 @@ class ManageFamilyMemberController extends IBaseController {
         if(relationList == null ||relationList!.isEmpty) {
           generateRelationList();
         }
+
+        if(bloodGroupList == null ||bloodGroupList!.isEmpty) {
+          generateBloodGroupList();
+        }
         for (FamilyMember f in value) {
           DateTime dateTime = DateTime.fromMillisecondsSinceEpoch(f.birthday ?? 0);
           f.ageInText = "${AgeCalculator.age(dateTime).years}";
           f.relationWithHouseholdHeadObj = relationList?.where((element) => element.value == f.relationWithHouseholdHead).single;
+          f.bloodGroupObj = bloodGroupList?.where((element) => element.value == f.bloodGroup).single;
         }
         getStorage.write(PrefKey.keyFamilyMemberList, jsonEncode(value));
         familyMemberList.value = value;
@@ -48,6 +55,13 @@ class ManageFamilyMemberController extends IBaseController {
     if(getStorage.read(MasterDataTypeConstant.TYPE_RELATION_KEY)!=null) {
       var list = jsonDecode(getStorage.read(MasterDataTypeConstant.TYPE_RELATION_KEY));
       relationList = List<MasterDataDTO>.from(list.map((model) => MasterDataDTO.fromJson(model)));
+    }
+  }
+
+  void generateBloodGroupList(){
+    if(getStorage.read(MasterDataTypeConstant.TYPE_BLOOD_GROUP_KEY)!=null) {
+      var list = jsonDecode(getStorage.read(MasterDataTypeConstant.TYPE_BLOOD_GROUP_KEY));
+      bloodGroupList = List<MasterDataDTO>.from(list.map((model) => MasterDataDTO.fromJson(model)));
     }
   }
 
