@@ -19,15 +19,18 @@ import 'package:get/get.dart';
 import 'package:get_storage/get_storage.dart';
 import 'package:jwt_decode/jwt_decode.dart';
 
+import '../main/auth/forgot-password/bindings/verification_code_binding.dart';
 import '../main/auth/forgot-password/presentation/view/changed_password_page.dart';
 import '../main/auth/forgot-password/presentation/view/forgot_password_page.dart';
 import '../main/auth/forgot-password/presentation/view/verification_code_page.dart';
 import '../main/auth/login/presentation/view/login_page.dart';
+import '../main/auth/signup/bindings/sign_up_binding.dart';
 import '../main/auth/signup/presentation/view/sign_up_page.dart';
 import '../main/contact/bindings/contact_cmed_binding.dart';
 import '../main/contact/presentation/view/contact_cmed_details.dart';
 import '../main/familymember/addfamilymember/presentation/view/add_family_member_approval_code_page.dart';
 import '../main/familymember/addfamilymember/presentation/view/add_family_member_page.dart';
+import '../main/familymember/managefamilymember/bindings/edit_family_member_binding.dart';
 import '../main/familymember/managefamilymember/bindings/manage_family_member_binding.dart';
 import '../main/familymember/managefamilymember/presentation/view/edit_family_member_page.dart';
 import '../main/familymember/managefamilymember/presentation/view/manage_family_member_page.dart';
