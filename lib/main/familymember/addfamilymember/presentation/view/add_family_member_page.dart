@@ -1,15 +1,18 @@
+import 'dart:ffi';
+
 import 'package:cmed_user_app_flutter/main/familymember/addfamilymember/presentation/controller/add_family_member_controller.dart';
-import 'package:cmed_user_app_flutter/widget/cmed_text_field.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import '../../../../../utils/color_util.dart';
 import '../../../../../widget/cmed_dropdown_view.dart';
 import '../../../../../widget/cmed_header_with_back.dart';
 import '../../../../../widget/cmed_radio_button.dart';
+import '../../../../../widget/cmed_text_field_for_number.dart';
 import '../../../../../widget/cmed_white_elevated_button.dart';
 import '../../../../../widget/dialog/cmed_dialog.dart';
-import '../../../../auth/login/domain/dto/user_dto.dart';
-import 'add_family_member_approval_code_page.dart';
+import '../../../../auth/forgot-password/bindings/verification_code_binding.dart';
+import '../../../../auth/forgot-password/presentation/view/verification_code_page.dart';
+
 
 class AddFamilyMemberPage extends GetView<AddFamilyMemberController> {
   static String PATH = '/add_family_member_page';
@@ -29,118 +32,147 @@ class AddFamilyMemberPage extends GetView<AddFamilyMemberController> {
             const SizedBox(
               height: 12,
             ),
-            Padding(
-              padding: const EdgeInsets.symmetric(horizontal: 12.0),
-              child: Card(
-                shadowColor: CMEDColor.primaryColor,
-                elevation: 2,
-                child: Padding(
-                  padding: const EdgeInsets.all(4.0),
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    mainAxisAlignment: MainAxisAlignment.start,
-                    children: <Widget>[
-                      const SizedBox(
-                        height: 6.0,
-                      ),
-                       Padding(
-                        padding: const EdgeInsets.symmetric(vertical: 0.0,horizontal: 12),
-                        child: Text('label_relationship'.tr,
-                        style: const TextStyle(
-                          fontSize: 14.0,
-                          color: CMEDColor.blackColor,
-                          fontWeight: FontWeight.bold,
-                        ),),
-                      ),
-                      const SizedBox(
-                        height: 4.0,
-                      ),
-                      CMEDDropdownWidget ( [DropdownItem('Sister',value: 0),DropdownItem('Brother',value: 1),
-                        DropdownItem('Daughter',value: 1),DropdownItem('Father',value: 1),DropdownItem('Mother',value: 1),DropdownItem('Son',value: 1),
-                      ],dropdownTitle: "Sister",onItemSelected: (item){
-                        DropdownItem data = item;
-                        debugPrint("item: ${data.label} value: ${data.value}");
-                      },),
+            Expanded(
+              child: Form(
+                key: controller.addFamilyMemberFormKey,
+                child: Column(
+                  children: [
+                    Padding(
+                      padding: const EdgeInsets.symmetric(horizontal: 12.0),
+                      child: Card(
+                        shadowColor: CMEDColor.primaryColor,
+                        elevation: 2,
+                        child: Padding(
+                          padding: const EdgeInsets.all(4.0),
+                          child: Column(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            mainAxisAlignment: MainAxisAlignment.start,
+                            children: <Widget>[
+                              const SizedBox(
+                                height: 6.0,
+                              ),
+                              Padding(
+                                padding: const EdgeInsets.symmetric(vertical: 0.0,horizontal: 12),
+                                child: Text('label_relationship'.tr,
+                                  style: const TextStyle(
+                                    fontSize: 14.0,
+                                    color: CMEDColor.blackColor,
+                                    fontWeight: FontWeight.bold,
+                                  ),),
+                              ),
+                              const SizedBox(
+                                height: 4.0,
+                              ),
+                              CMEDDropdownWidget ( [DropdownItem('Sister',value: 1),DropdownItem('Brother',value: 1),
+                                DropdownItem('Daughter',value: 1),DropdownItem('Father',value: 1),DropdownItem('Mother',value: 1),DropdownItem('Son',value: 1),
+                              ],dropdownTitle: "Sister",onItemSelected: (item){
+                                DropdownItem data = item;
+                                debugPrint("item: ${data.label} value: ${data.value}");
+                              },),
 
-                      const SizedBox(
-                        height: 24.0,
-                      ),
-                       Padding(
-                        padding: const EdgeInsets.symmetric(vertical: 0.0,horizontal: 12),
-                        child: Text('label_has_cmed_account'.tr,
-                          style:const TextStyle(
-                            fontSize: 14.0,
-                            color: CMEDColor.blackColor,
-                            fontWeight: FontWeight.bold,
-                          ),),
-                      ),
-                      const SizedBox(
-                        height: 4.0,
-                      ),
-                      Padding(
-                        padding: const EdgeInsets.symmetric(vertical: 0.0,horizontal: 12),
-                        child: Container(
-                          color: CMEDColor.accentBackgroundColor,
-                          height: 48,
-                          child: CMEDRadioButton((data) {},
-                            [
-                              RadioItem("Yes", value: 0),
-                              RadioItem("No", value: 1)
+                              const SizedBox(
+                                height: 24.0,
+                              ),
+                              Padding(
+                                padding: const EdgeInsets.symmetric(vertical: 0.0,horizontal: 12),
+                                child: Text('label_has_cmed_account'.tr,
+                                  style:const TextStyle(
+                                    fontSize: 14.0,
+                                    color: CMEDColor.blackColor,
+                                    fontWeight: FontWeight.bold,
+                                  ),),
+                              ),
+                              const SizedBox(
+                                height: 4.0,
+                              ),
+                              Padding(
+                                padding: const EdgeInsets.symmetric(vertical: 0.0,horizontal: 12),
+                                child: Container(
+                                  color: CMEDColor.accentBackgroundColor,
+                                  height: 48,
+                                  child: CMEDRadioButton((data) {
+                                    RadioItem radioItem = data;
+                                    debugPrint("data:$data");
+                                    controller.hasCMEDAccount.value = radioItem.value ?? 0;
+                                    controller.isSelectOption.value = true;
+                                  },
+                                    [
+                                      RadioItem("Yes", value: 0),
+                                      RadioItem("No", value: 1)
+                                    ],
+                                    isHorizontal: true,),
+                                ),
+                              ),
+                              const SizedBox(
+                                height: 24.0,
+                              ),
+                              Obx(() =>  Visibility(
+                                visible: controller.isSelectOption.value,
+                                child: Padding(
+                                  padding:  const EdgeInsets.symmetric(vertical: 0.0,horizontal: 12),
+                                  child:  CMEDTextFieldForNumber('label_phone_num'.tr,
+                                    textEditingController: controller.phoneNumController,
+                                    onValidator: (value) {
+                                      return controller.validatePhoneNumber(value!);
+                                    },
+                                  ),
+                                ),
+                              )),
+                              const SizedBox(
+                                height: 6.0,
+                              ),
+
+
                             ],
-                            isHorizontal: true,),
+                          ),
                         ),
                       ),
-                      const SizedBox(
-                        height: 24.0,
-                      ),
-                       Padding(
-                        padding:  const EdgeInsets.symmetric(vertical: 0.0,horizontal: 12),
-                        child:  Text('label_phone_num'.tr,
-                          style:const TextStyle(
-                            fontSize: 14.0,
-                            color: CMEDColor.blackColor,
-                            fontWeight: FontWeight.bold,
-                          ),),
-                      ),
-                      const SizedBox(
-                        height: 4.0,
-                      ),
-                      Padding(
-                        padding:  EdgeInsets.symmetric(vertical: 0.0,horizontal: 12),
-                        child: CMEDTextField("0162434343"),
-                      ),
-                      const SizedBox(
-                        height: 6.0,
-                      ),
+                    ),
+                    const Spacer(),
+                    Padding(
+                      padding:
+                      const EdgeInsets.symmetric(vertical: 8.0, horizontal: 12.0),
+                      child: Stack(
+                        children: [
+                        Row(
+                          children: [
+                            Expanded(
+                              child: CMEDWhiteElevatedButton(
+                                'label_next'.tr,
+                                    () => {
+                                  CMEDDialogs.showDoubleButtonDialog(
+                                      'will be added as your family member',
+                                      centerImageUrl:'assets/images/family_member.svg',
+                                      onPositiveButtonClick: () => {
+                                        controller.getFamilyMemberOTP()
+                                      })
+                                },
+                              ),
+                            ),
+                          ],
+                        ),
+                          Obx(() {
+                            if (controller.isSuccess.value) {
+                              Future.delayed(Duration.zero, () async {
+                                Get.off(VerificationCodePage(),
+                                    binding: VerificationCodeBinding(),arguments: {
 
-
-                    ],
-                  ),
+                                    });
+                              });
+                            }
+                            return Visibility(
+                                visible: controller.isLoading.value,
+                                child: const Center(
+                                    child: CircularProgressIndicator()));
+                          }),
+                ],
+                      ),
+                    ),
+                  ],
                 ),
               ),
             ),
-            const Spacer(),
-            Padding(
-              padding:
-              const EdgeInsets.symmetric(vertical: 8.0, horizontal: 12.0),
-              child: Row(
-                children: [
-                  Expanded(
-                    child: CMEDWhiteElevatedButton(
-                      'label_next'.tr,
-                          () => {
-                            CMEDDialogs.showDoubleButtonDialog(
-                                'will be added as your family member',
-                                centerImageUrl:'assets/images/family_member.svg',
-                                onPositiveButtonClick: () => {
-                                 Get.toNamed(AddFamilyMemberApprovalCodePage.PATH),
-                                })
-                      },
-                    ),
-                  ),
-                ],
-              ),
-            ),
+            
           ],
         ),
       ),

@@ -86,6 +86,8 @@ class SignUpPage extends GetView<SignUpController> {
                                 TextFormField(
                                   controller: controller.phoneNumController,
                                   textAlignVertical: TextAlignVertical.center,
+                                  keyboardType: TextInputType.number,
+                                  maxLength: 11,
                                   style: const TextStyle(
                                       color: CMEDColor.textFieldTextColor,
                                       fontSize: 14),

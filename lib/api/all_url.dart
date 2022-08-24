@@ -16,8 +16,12 @@ class AllUrl {
   static String getSignUpUrl(String token) {
     return "api/v6/register?token=$token";
   }
+
   static String getOTP(String identity){
     return "api/v6/register/verify?identity=$identity";
+  }
+  static String getFamilyMemberOTP(String userName,String identity){
+    return "api/v6/members/$userName/get-add-family-member-otp?phone=$identity";
   }
 
   static String getAvailableDoctorListUrl() {
