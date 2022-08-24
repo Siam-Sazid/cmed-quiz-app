@@ -67,16 +67,10 @@ class SignUpController extends IBaseController {
 
 
     );
-    if(diabetic == 1){
-      signUpDTO!.diabetic = false;
-    } else if(diabetic == 0){
-      signUpDTO!.diabetic = true;
-    }
-    if(hypertesive == 1){
-      signUpDTO!.hypertesive = false;
-    } else if(hypertesive == 0){
-      signUpDTO!.hypertesive = true;
-    }
+    signUpDTO?.diabetic = (diabetic==1?true:false);
+
+    if(hypertesive == 1)
+      signUpDTO?.hypertesive = (hypertesive==1?true:false);
 
     // signUpDto.value = signUpDTO as SignUpDTO;
 

@@ -55,11 +55,11 @@ class AddFamilyMemberApprovalCodePage extends GetView<AddFamilyMemberApprovalCod
                       const SizedBox(
                         height: 4.0,
                       ),
-                      CMEDDropdownWidget ( [DropdownItem('Sister',value: 0),DropdownItem('Brother',value: 1),
-                        DropdownItem('Daughter',value: 1),DropdownItem('Father',value: 1),DropdownItem('Mother',value: 1),DropdownItem('Son',value: 1),
+                      CMEDDropdownWidget ( [MasterDataDTO(labelEn: 'Sister',value: 0),MasterDataDTO(labelEn:'Brother',value: 1),
+                        MasterDataDTO(labelEn:'Daughter',value: 1),MasterDataDTO(labelEn:'Father',value: 1),MasterDataDTO(labelEn:'Mother',value: 1),MasterDataDTO(labelEn:'Son',value: 1),
                       ],dropdownTitle: "Sister",onItemSelected: (item){
-                        DropdownItem data = item;
-                        debugPrint("item: ${data.label} value: ${data.value}");
+                        MasterDataDTO data = item;
+                        debugPrint("item: ${data.labelEn} value: ${data.value}");
                       },),
 
                       const SizedBox(

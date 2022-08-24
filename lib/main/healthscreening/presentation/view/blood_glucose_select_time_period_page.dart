@@ -1,8 +1,6 @@
+import 'package:cmed_user_app_flutter/main/masterdata/domain/dto/master_data_dto.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter/src/widgets/framework.dart';
 import 'package:get/get.dart';
-import 'package:get/get_state_manager/src/simple/get_view.dart';
-
 import '../../../../utils/color_util.dart';
 import '../../../../utils/text_utils.dart';
 import '../../../../widget/cmed_dropdown_view.dart';
@@ -54,7 +52,7 @@ class BloodGlucoseSelectTimePeriodPage extends GetView<BpInputController> {
                       ),
                       Row(
                         children: [
-                          Expanded(child: CMEDDropdownWidget ([DropdownItem('Fasting'),DropdownItem('Random'),DropdownItem('OGTT')],dropdownTitle: 'label_select_time_period'.tr,)),
+                          Expanded(child: CMEDDropdownWidget ([MasterDataDTO(labelEn: 'Fasting'),MasterDataDTO(labelEn: 'Random'),MasterDataDTO(labelEn: 'OGTT')],dropdownTitle: 'label_select_time_period'.tr,)),
                         ],
                       ),
 

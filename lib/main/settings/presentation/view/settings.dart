@@ -3,10 +3,10 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
 import '../../../../widget/bottomsheet/bottom_sheet_navigator.dart';
-import '../../../../widget/cmed_dropdown_view.dart';
 import '../../../../widget/cmed_header_with_back.dart';
 import '../../../auth/forgot-password/presentation/view/forgot_password_page.dart';
 import '../../../healthrecord/presentation/view/item_health_record_home.dart';
+import '../../../masterdata/domain/dto/master_data_dto.dart';
 import '../controller/settings_controller.dart';
 import 'delete_account.dart';
 
@@ -40,8 +40,8 @@ class Settings extends GetView<SettingsController> {
                       CMEDBottomSheetNavigator
                           .openCompanySelectionBottomSheet(
                               () => {}, [
-                        DropdownItem('CMED Health Limited'),
-                        DropdownItem('CMED Events'),
+                        MasterDataDTO(labelEn: 'CMED Health Limited'),
+                        MasterDataDTO(labelEn: 'CMED Events'),
                       ])
                     },
                   ),

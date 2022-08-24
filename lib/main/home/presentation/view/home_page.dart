@@ -2,6 +2,7 @@ import 'package:cmed_user_app_flutter/main/healthrecord/presentation/view/health
 import 'package:cmed_user_app_flutter/main/healthscreening/presentation/view/screening_report_home_page.dart';
 import 'package:cmed_user_app_flutter/main/home/presentation/controller/home_controller.dart';
 import 'package:cmed_user_app_flutter/main/home/presentation/view/item_service_card.dart';
+import 'package:cmed_user_app_flutter/main/masterdata/domain/dto/master_data_dto.dart';
 import 'package:cmed_user_app_flutter/main/payment/presentation/view/payment_page.dart';
 import 'package:cmed_user_app_flutter/main/search/presentation/view/search_home_page.dart';
 import 'package:cmed_user_app_flutter/widget/cmed_header_without_back.dart';
@@ -245,9 +246,8 @@ class HomePage extends GetView<HomeController> {
             CMEDBottomSheetNavigator
                 .openCompanySelectionBottomSheet(
                     () => {}, [
-              DropdownItem(
-                  'CMED Health Limited'),
-              DropdownItem('CMED Events'),
+              MasterDataDTO(labelEn: 'CMED Health Limited'),
+              MasterDataDTO(labelEn:'CMED Events'),
             ]),
           });
     }else {

@@ -1,7 +1,7 @@
 import 'package:cmed_user_app_flutter/main/familymember/domain/dto/family_member_dto.dart';
-import 'package:cmed_user_app_flutter/widget/cmed_dropdown_view.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
+import '../../main/masterdata/domain/dto/master_data_dto.dart';
 import 'cmed_company_selection_bottom_sheet.dart';
 import 'cmed_sort_option_bottom_sheet.dart';
 import 'family_member_list_bottom_sheet.dart';
@@ -40,7 +40,7 @@ class CMEDBottomSheetNavigator {
     );
   }
 
-  static void openCompanySelectionBottomSheet(Function function,List<DropdownItem> items) {
+  static void openCompanySelectionBottomSheet(Function function,List<MasterDataDTO> items) {
     Get.bottomSheet(CMEDCompanySelectionBottomSheets(items,function),
       // barrierColor: CMEDColor.colorTransparent,
       isDismissible: true,

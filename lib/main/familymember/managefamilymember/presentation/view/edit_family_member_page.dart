@@ -6,6 +6,7 @@ import '../../../../../widget/cmed_dropdown_view.dart';
 import '../../../../../widget/cmed_header_with_back.dart';
 import '../../../../../widget/cmed_text_field.dart';
 import '../../../../../widget/cmed_white_elevated_button.dart';
+import '../../../../masterdata/domain/dto/master_data_dto.dart';
 import '../controller/edit_family_member_controller.dart';
 
 class EditFamilyMemberPage extends GetView<EditFamilyMemberController> {
@@ -208,14 +209,14 @@ class EditFamilyMemberPage extends GetView<EditFamilyMemberController> {
                               ),
                               CMEDDropdownWidget(
                                 [
-                                  DropdownItem('Male', value: 0),
-                                  DropdownItem('Female', value: 1),
+                                  MasterDataDTO(labelEn: 'Male', value: 0),
+                                  MasterDataDTO(labelEn: 'Female', value: 1),
                                 ],
                                 dropdownTitle: "Gender",
                                 onItemSelected: (item) {
-                                  DropdownItem data = item;
+                                  MasterDataDTO data = item;
                                   debugPrint(
-                                      "item: ${data.label} value: ${data.value}");
+                                      "item: ${data.labelEn} value: ${data.value}");
                                 },
                               ),
                               const SizedBox(
@@ -238,18 +239,13 @@ class EditFamilyMemberPage extends GetView<EditFamilyMemberController> {
                               ),
                               CMEDDropdownWidget(
                                 [
-                                  DropdownItem('Sister', value: 0),
-                                  DropdownItem('Brother', value: 1),
-                                  DropdownItem('Daughter', value: 1),
-                                  DropdownItem('Father', value: 1),
-                                  DropdownItem('Mother', value: 1),
-                                  DropdownItem('Son', value: 1),
+                                  MasterDataDTO(labelEn: 'Sister', value: 0),
                                 ],
                                 dropdownTitle: "Sister",
                                 onItemSelected: (item) {
-                                  DropdownItem data = item;
+                                  MasterDataDTO data = item;
                                   debugPrint(
-                                      "item: ${data.label} value: ${data.value}");
+                                      "item: ${data.labelEn} value: ${data.value}");
                                 },
                               ),
                               const SizedBox(

@@ -1,10 +1,11 @@
+import 'package:cmed_user_app_flutter/main/masterdata/domain/dto/master_data_dto.dart';
 import 'package:cmed_user_app_flutter/utils/color_util.dart';
 import 'package:dropdown_button2/dropdown_button2.dart';
 import 'package:flutter/material.dart';
 
 class CMEDDropdownWidget extends StatefulWidget {
   final String? dropdownTitle;
-  final List<DropdownItem> items;
+  final List<MasterDataDTO> items;
 
   final Function? onItemSelected;
   Color? color;
@@ -29,7 +30,7 @@ class CMEDDropdownWidget extends StatefulWidget {
 }
 
 class _CMEDDropdownWidgetState extends State<CMEDDropdownWidget> {
-  DropdownItem? selectedValue;
+  MasterDataDTO? selectedValue;
 
   @override
   Widget build(BuildContext context) {
@@ -45,10 +46,10 @@ class _CMEDDropdownWidgetState extends State<CMEDDropdownWidget> {
               style: const TextStyle(fontSize: 14, color: Colors.black),
             ),
             items: widget.items
-                .map((item) => DropdownMenuItem<DropdownItem>(
+                .map((item) => DropdownMenuItem<MasterDataDTO>(
               value: item,
               child: Text(
-                item.label,
+                item.labelEn??'',
                 style: const TextStyle(
                   fontSize: 14,
                 ),
@@ -58,7 +59,7 @@ class _CMEDDropdownWidgetState extends State<CMEDDropdownWidget> {
             value: selectedValue,
             onChanged: (value) {
               setState(() {
-                selectedValue = value as DropdownItem;
+                selectedValue = value as MasterDataDTO;
                 if(widget.onItemSelected!=null) {
                   widget.onItemSelected!(selectedValue);
                 }
@@ -85,9 +86,9 @@ class _CMEDDropdownWidgetState extends State<CMEDDropdownWidget> {
   }
 }
 
-class  DropdownItem{
-  String label;
-  String? labelBn;
-  int? value;
-  DropdownItem(this.label,{ this.labelBn,this.value});
-}
+// class  DropdownItem{
+//   String label;
+//   String? labelBn;
+//   int? value;
+//   DropdownItem(this.label,{ this.labelBn,this.value});
+// }
