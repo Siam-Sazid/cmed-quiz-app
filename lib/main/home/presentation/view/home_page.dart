@@ -8,6 +8,7 @@ import 'package:cmed_user_app_flutter/widget/cmed_header_without_back.dart';
 import 'package:cmed_user_app_flutter/widget/drawer/cmed_right_drawer.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
+import 'package:permission_handler/permission_handler.dart';
 import '../../../../utils/color_util.dart';
 import '../../../../utils/date_utils.dart';
 import '../../../../widget/ads/cmed_available_doctor_ads.dart';
@@ -143,19 +144,7 @@ class HomePage extends GetView<HomeController> {
                                 "assets/images/home/home_call_a_doctor.svg",
                                 subTitle: '(24/7)',
                                 onClickAction: () => {
-                                  CMEDDialogs.showDoubleButtonDialog(
-                                      'label_dialog_call_doctor'.tr,
-                                      centerImageUrl:
-                                          'assets/images/img_customer_service.svg',
-                                      onPositiveButtonClick: () => {
-                                            CMEDBottomSheetNavigator
-                                                .openCompanySelectionBottomSheet(
-                                                    () => {}, [
-                                              DropdownItem(
-                                                  'CMED Health Limited'),
-                                              DropdownItem('CMED Events'),
-                                            ]),
-                                          })
+                                 requestCallPermission(),
                                 },
                               ),
                               ItemServiceCard(
@@ -242,6 +231,29 @@ class HomePage extends GetView<HomeController> {
         ),
       ),
     );
+  }
+
+  Future<void> requestCallPermission() async {
+    final status = await Permission.phone.request();
+    if(GetPlatform.isIOS || status == PermissionStatus.granted) {
+      CMEDDialogs.showDoubleButtonDialog(
+          'label_dialog_call_doctor'.tr,
+          centerImageUrl:
+          'assets/images/img_customer_service.svg',
+          onPositiveButtonClick: () =>
+          {
+            CMEDBottomSheetNavigator
+                .openCompanySelectionBottomSheet(
+                    () => {}, [
+              DropdownItem(
+                  'CMED Health Limited'),
+              DropdownItem('CMED Events'),
+            ]),
+          });
+    }else {
+      // openAppSettings();
+    }
+
   }
 
   void showFamilyMemberList(Function onItemSelect) {
