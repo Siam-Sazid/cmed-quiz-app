@@ -37,6 +37,7 @@ class CMEDTextFieldForNumber extends BaseStatelessWidget {
           TextFormField(
             textAlignVertical: TextAlignVertical.center,
             keyboardType: TextInputType.number,
+            maxLength: 11,
             style: const TextStyle(
                 color: CMEDColor.textFieldTextColor, fontSize: 14),
             obscureText: false,

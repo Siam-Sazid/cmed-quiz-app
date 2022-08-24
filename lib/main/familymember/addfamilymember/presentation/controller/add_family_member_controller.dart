@@ -8,6 +8,7 @@ import '../../dto/family_member_otp_response.dart';
 class AddFamilyMemberController extends ManageFamilyMemberController {
 
   late TextEditingController phoneNumController ;
+  final GlobalKey<FormState> addFamilyMemberFormKey = GlobalKey<FormState>();
 
 
   AddFamilyMemberController({required familyMemberRepository}) : super(familyMemberRepository:familyMemberRepository);
@@ -19,9 +20,15 @@ class AddFamilyMemberController extends ManageFamilyMemberController {
   void onInit(){
     super.onInit();
     phoneNumController = TextEditingController();
+    getFamilyMemberOTP();
   }
 
   getFamilyMemberOTP(){
+    if(isLoading.isTrue) return;
+    final isValid = addFamilyMemberFormKey.currentState!.validate();
+    if(!isValid)return;
+    addFamilyMemberFormKey.currentState!.save();
+    isLoading.value = true;
     familyMemberRepository?.receiveData(AllUrl.getFamilyMemberOTP(loggedUserDTO?.username ?? "",phoneNumController.text.trim())).then((value) {
       if(value != null && value is FamilyMemberOTPResponse){
         isSuccess.value = true;
