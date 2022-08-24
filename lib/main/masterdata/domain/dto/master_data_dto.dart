@@ -1,6 +1,6 @@
 import 'package:cmed_user_app_flutter/base/base_dto.dart';
 
-class MasterDataDTO extends BaseDTO{
+class MasterDataDTO extends BaseDTO {
   int? id;
   String? uuid;
   int? createdAt;
@@ -10,6 +10,17 @@ class MasterDataDTO extends BaseDTO{
   int? type;
   int? value;
   int? gender;
+
+  MasterDataDTO(
+      {this.id,
+      this.uuid,
+      this.createdAt,
+      this.lastUpdated,
+      this.labelEn,
+      this.labelBn,
+      this.type,
+      this.value,
+      this.gender});
 
   MasterDataDTO.fromJson(Map<String, dynamic> json) {
     id = json['id'];
@@ -37,5 +48,6 @@ class MasterDataDTO extends BaseDTO{
     return data;
   }
 
-  static List<MasterDataDTO> listFromJson(list) => List<MasterDataDTO>.from(list.map((x) => MasterDataDTO.fromJson(x)));
+  static List<MasterDataDTO> listFromJson(list) =>
+      List<MasterDataDTO>.from(list.map((x) => MasterDataDTO.fromJson(x)));
 }

@@ -25,6 +25,7 @@ dependencies:
   jwt_decode: ^0.3.1
   logger: ^1.1.0
   package_info_plus: ^1.4.2
+  permission_handler:
   url_launcher: ^6.1.5
   marquee: ^2.2.3
   file: ^6.1.4

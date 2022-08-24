@@ -480,7 +480,7 @@ class FamilyMember {
     profile.secondaryOccupation = secondaryOccupation;
     profile.gender = gender;
     profile.hypertensive = hypertensive;
-    // profile.genderDTO = genderObj;
+    profile.genderDTO = genderObj;
     profile.hasCancer = hasCancer;
     profile.hasCardiovascularDisease = hasCardiovascularDisease;
     profile.hasCopd = hasCopd;

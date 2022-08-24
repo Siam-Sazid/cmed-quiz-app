@@ -8,6 +8,7 @@ enum BloodGroupEnum{
   BG_AB_POSITIVE(7, "AB+", "এবি+"),
   BG_AB_NEGATIVE(8, "AB-", "এবি-"),
   BG_UNKNOWN(9, "Unknown", "অজানা");
+
   const BloodGroupEnum( this.value,this.nameEn,this.nameBn);
   final int value;
   final String nameEn;
