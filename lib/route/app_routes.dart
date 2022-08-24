@@ -1,4 +1,3 @@
-import 'package:cmed_user_app_flutter/main/auth/forgot-password/bindings/verification_code_binding.dart';
 import 'package:cmed_user_app_flutter/main/faq/bindings/faq_list_binding.dart';
 import 'package:cmed_user_app_flutter/main/healthrecord/bindings/lab_report_details_binding.dart';
 import 'package:cmed_user_app_flutter/main/healthrecord/bindings/my_health_binding.dart';
@@ -24,7 +23,6 @@ import '../main/auth/forgot-password/presentation/view/changed_password_page.dar
 import '../main/auth/forgot-password/presentation/view/forgot_password_page.dart';
 import '../main/auth/forgot-password/presentation/view/verification_code_page.dart';
 import '../main/auth/login/presentation/view/login_page.dart';
-import '../main/auth/signup/bindings/sign_up_binding.dart';
 import '../main/auth/signup/presentation/view/sign_up_page.dart';
 import '../main/contact/bindings/contact_cmed_binding.dart';
 import '../main/contact/presentation/view/contact_cmed_details.dart';
@@ -100,7 +98,9 @@ class AppRoutes {
         binding: ManageFamilyMemberBinding(),
         page: () => ManageFamilyMemberPage()));
     list.add(GetPage(
-        name: EditFamilyMemberPage.PATH, page: () => EditFamilyMemberPage()));
+        name: EditFamilyMemberPage.PATH,
+        binding: EditFamilyMemberBinding(),
+        page: () => EditFamilyMemberPage()));
     list.add(GetPage(
         name: ScreeningReportHomePage.PATH,
         page: () => ScreeningReportHomePage()));

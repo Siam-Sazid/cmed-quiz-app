@@ -1,12 +1,16 @@
+import 'dart:convert';
+
 import 'package:cmed_user_app_flutter/api/all_url.dart';
 import 'package:cmed_user_app_flutter/base/base_controller.dart';
 import 'package:cmed_user_app_flutter/main/auth/login/data/login_repository.dart';
 import 'package:cmed_user_app_flutter/main/auth/login/domain/dto/login_response_dto.dart';
 import 'package:cmed_user_app_flutter/main/masterdata/data/master_data_repository.dart';
+import 'package:cmed_user_app_flutter/main/masterdata/domain/dto/master_data_dto.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:jwt_decode/jwt_decode.dart';
 import '../../../../../prefkey/pref_key.dart';
+import '../../../../masterdata/utils/master_data_constant.dart';
 import '../../domain/dto/user_dto.dart';
 
 class LoginController extends IBaseController {
@@ -66,6 +70,12 @@ class LoginController extends IBaseController {
   void _getMasterData(LoginResponseDTO responseDTO) {
     masterDataRepository?.receiveData(AllUrl.getMasterDataUrl()).then((value) {
       if (value != null) {
+        if(value.isNotEmpty){
+          List<MasterDataDTO>? bloodGroupList = value.where((element) => element.type == MasterDataTypeConstant.TYPE_BLOOD_GROUP).toList();
+          getStorage.write(MasterDataTypeConstant.TYPE_BLOOD_GROUP_KEY, jsonEncode(bloodGroupList));
+          List<MasterDataDTO>? relationList = value.where((element) => element.type == MasterDataTypeConstant.TYPE_RELATION).toList();
+          getStorage.write(MasterDataTypeConstant.TYPE_RELATION_KEY, jsonEncode(relationList));
+        }
         _setPreferenceData(responseDTO);
         isSuccess.value = true;
       } else {

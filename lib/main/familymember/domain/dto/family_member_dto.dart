@@ -1,10 +1,12 @@
+import 'package:cmed_user_app_flutter/main/auth/login/domain/dto/user_dto.dart';
+import 'package:cmed_user_app_flutter/main/auth/login/domain/dto/user_profile_dto.dart';
 import 'package:cmed_user_app_flutter/main/familymember/domain/dto/symptoms_after_taken_vaccine_dto.dart';
 
 import '../../../../env/environment.dart';
 import '../../../masterdata/domain/dto/master_data_dto.dart';
 import 'disability_dto.dart';
 
-class FamilyMember{
+class FamilyMember {
   int? userId;
   int? addressId;
   String? userUuid;
@@ -104,9 +106,8 @@ class FamilyMember{
   bool? vaccineTakenStatus;
   String? ageInText;
 
-
-  FamilyMember({
-      this.ageInText,
+  FamilyMember(
+      {this.ageInText,
       this.userId,
       this.addressId,
       this.userUuid,
@@ -250,48 +251,48 @@ class FamilyMember{
     hasAsthma = json['has_asthma'];
 
     relationWithHouseholdHead = json['relation_with_household_head'];
-    relationWithHouseholdHeadObj = json['relation_with_household_head_obj'] != null
-        ?  MasterDataDTO.fromJson(json['relation_with_household_head_obj'])
-        : null;
+    relationWithHouseholdHeadObj =
+        json['relation_with_household_head_obj'] != null
+            ? MasterDataDTO.fromJson(json['relation_with_household_head_obj'])
+            : null;
 
     gender = json['gender'];
     genderObj = json['gender_obj'] != null
-        ?  MasterDataDTO.fromJson(json['gender_obj'])
+        ? MasterDataDTO.fromJson(json['gender_obj'])
         : null;
 
     bloodGroup = json['blood_group'];
     bloodGroupObj = json['blood_group_obj'] != null
-        ?  MasterDataDTO.fromJson(json['blood_group_obj'])
+        ? MasterDataDTO.fromJson(json['blood_group_obj'])
         : null;
 
     maritalStatus = json['marital_status'];
     maritalStatusObj = json['marital_status_obj'] != null
-        ?  MasterDataDTO.fromJson(json['marital_status_obj'])
+        ? MasterDataDTO.fromJson(json['marital_status_obj'])
         : null;
 
     religionObj = json['religion_obj'] != null
-        ?  MasterDataDTO.fromJson(json['religion_obj'])
+        ? MasterDataDTO.fromJson(json['religion_obj'])
         : null;
 
     educationalQualification = json['educational_qualification'];
     educationalQualificationObj = json['educational_qualification_obj'] != null
-        ?  MasterDataDTO.fromJson(json['educational_qualification_obj'])
+        ? MasterDataDTO.fromJson(json['educational_qualification_obj'])
         : null;
 
     educationalInstitute = json['educational_institute'];
     educationalInstituteObj = json['educational_institute_obj'] != null
-        ?  MasterDataDTO.fromJson(json['educational_institute_obj'])
+        ? MasterDataDTO.fromJson(json['educational_institute_obj'])
         : null;
 
     primaryOccupation = json['primary_occupation'];
     primaryOccupationObj = json['primary_occupation_obj'] != null
-        ?  MasterDataDTO.fromJson(json['primary_occupation_obj'])
+        ? MasterDataDTO.fromJson(json['primary_occupation_obj'])
         : null;
-
 
     secondaryOccupation = json['secondary_occupation'];
     secondaryOccupationObj = json['secondary_occupation_obj'] != null
-        ?  MasterDataDTO.fromJson(json['secondary_occupation_obj'])
+        ? MasterDataDTO.fromJson(json['secondary_occupation_obj'])
         : null;
 
     hasHealthCard = json['has_health_card'];
@@ -393,8 +394,7 @@ class FamilyMember{
     data['diabetic'] = diabetic;
     data['has_asthma'] = hasAsthma;
     data['relation_with_household_head'] = relationWithHouseholdHead;
-    data['relation_with_household_head_obj'] =
-        relationWithHouseholdHeadObj;
+    data['relation_with_household_head_obj'] = relationWithHouseholdHeadObj;
     data['gender'] = gender;
     data['gender_obj'] = genderObj;
     data['blood_group'] = bloodGroup;
@@ -455,11 +455,51 @@ class FamilyMember{
     return data;
   }
 
-  String getPhotoUrl(){
+  LoggedUserDTO toLoggedUserDTO(){
+    LoggedUserDTO item = LoggedUserDTO();
+    item.phone = phone;
+    item.userName = username;
+    item.id = userId;
+    item.firstName = firstNameEn;
+    item.lastName = lastNameEn;
+
+    UserProfile profile = UserProfile();
+    profile.presentAddressId = addressId;
+    profile.birthday = birthday;
+    profile.bloodGroup = bloodGroup;
+    profile.diabetic = diabetic;
+    profile.userId = userId;
+    profile.phone = phone;
+    profile.firstName = firstNameEn;
+    profile.lastName = lastNameEn;
+    profile.firstNameBn = firstNameBn;
+    profile.lastNameBn = lastNameBn;
+    profile.nationalId = nidNumber;
+    profile.primaryOccupation = primaryOccupation;
+    profile.secondaryOccupation = secondaryOccupation;
+    profile.gender = gender;
+    // profile.genderDTO = genderObj;
+    profile.hasCancer = hasCancer;
+    profile.hasCardiovascularDisease = hasCardiovascularDisease;
+    profile.hasCopd = hasCopd;
+    item.loggedUserProfile =  profile;
+    return item;
+  }
+
+  String getFullName() {
+    return "$firstNameEn ${lastNameEn ?? ''}";
+  }
+
+  String getPhotoUrl() {
     return "${Environment.environment?.baseUrl}$photo";
     // return "https://s3.o7planning.com/images/boy-128.png";
+  }
+
+  bool isPhotoAvailable(){
+    return photo!=null && photo!.isNotEmpty;
   }
 
   static List<FamilyMember> listFromJson(list) =>
       List<FamilyMember>.from(list.map((x) => FamilyMember.fromJson(x)));
 }
+const String FAMILY_MEMBER_ARGUMENT = "FAMILY_MEMBER_ARGUMENT";

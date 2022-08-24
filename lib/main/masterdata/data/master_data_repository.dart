@@ -1,12 +1,12 @@
 import 'package:cmed_user_app_flutter/main/masterdata/data/master_data_provider.dart';
 import 'package:cmed_user_app_flutter/main/masterdata/domain/dto/master_data_dto.dart';
+import 'package:cmed_user_app_flutter/main/masterdata/utils/master_data_constant.dart';
 import 'package:get/get.dart';
 
 import '../../../base/base_repositroy.dart';
 
 class MasterDataRepository extends IBaseRepository {
   final MasterDataProvider provider;
-
   MasterDataRepository(this.provider);
 
   @override

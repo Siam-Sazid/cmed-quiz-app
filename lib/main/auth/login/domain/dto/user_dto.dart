@@ -15,35 +15,41 @@ class LoggedUserDTO {
   String? username;
   UserProfile? loggedUserProfile;
 
-  LoggedUserDTO(
-      {this.aud,
-      this.phone,
-      this.userName,
-      this.scope,
-      this.lastName,
-      this.id,
-      this.exp,
-      this.firstName,
-      this.authorities,
-      this.jti,
-      this.clientId,
-      this.username,
-      this.loggedUserProfile});
+  LoggedUserDTO({this.aud,
+    this.phone,
+    this.userName,
+    this.scope,
+    this.lastName,
+    this.id,
+    this.exp,
+    this.firstName,
+    this.authorities,
+    this.jti,
+    this.clientId,
+    this.username,
+    this.loggedUserProfile});
 
   LoggedUserDTO.fromJson(Map<String, dynamic> json) {
-    aud = json['aud'].cast<String>();
+    if (json['aud'] != null) {
+      aud = json['aud'].cast<String>();
+    }
     phone = json['phone'];
     userName = json['user_name'];
-    scope = json['scope'].cast<String>();
+    if (json['scope'] != null) {
+      scope = json['scope'].cast<String>();
+    }
+
     lastName = json['last_name'];
     id = json['id'];
     exp = json['exp'];
     firstName = json['first_name'];
-    authorities = json['authorities'].cast<String>();
+    authorities = json['authorities'] != null
+        ? json['authorities'].cast<String>()
+        : [];
     jti = json['jti'];
     clientId = json['client_id'];
     username = json['username'];
-    loggedUserProfile =  json['user_profile'] != null
+    loggedUserProfile = json['user_profile'] != null
         ? UserProfile.fromJson(json['user_profile'])
         : null;
   }

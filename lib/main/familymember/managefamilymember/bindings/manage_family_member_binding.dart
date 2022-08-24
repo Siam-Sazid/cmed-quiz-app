@@ -9,6 +9,6 @@ class ManageFamilyMemberBinding extends BaseBinding {
   void dependencies() {
     Get.put(FamilyMemberDataProvider());
     Get.put(FamilyMemberRepository(Get.find<FamilyMemberDataProvider>()));
-    Get.put(ManageFamilyMemberController(repository: Get.find<FamilyMemberRepository>()));
+    Get.put(ManageFamilyMemberController(familyMemberRepository: Get.find<FamilyMemberRepository>()));
   }
 }
