@@ -498,3 +498,4 @@ class FamilyMember {
   static List<FamilyMember> listFromJson(list) =>
       List<FamilyMember>.from(list.map((x) => FamilyMember.fromJson(x)));
 }
+const String FAMILY_MEMBER_ARGUMENT = "FAMILY_MEMBER_ARGUMENT";

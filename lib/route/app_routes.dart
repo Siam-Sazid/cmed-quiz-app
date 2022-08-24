@@ -1,3 +1,4 @@
+import 'package:cmed_user_app_flutter/main/familymember/managefamilymember/bindings/edit_family_member_binding.dart';
 import 'package:cmed_user_app_flutter/main/faq/bindings/faq_list_binding.dart';
 import 'package:cmed_user_app_flutter/main/healthrecord/bindings/lab_report_details_binding.dart';
 import 'package:cmed_user_app_flutter/main/healthrecord/bindings/my_health_binding.dart';
@@ -101,7 +102,9 @@ class AppRoutes {
         binding: ManageFamilyMemberBinding(),
         page: () => ManageFamilyMemberPage()));
     list.add(GetPage(
-        name: EditFamilyMemberPage.PATH, page: () => EditFamilyMemberPage()));
+        name: EditFamilyMemberPage.PATH,
+        binding: EditFamilyMemberBinding(),
+        page: () => EditFamilyMemberPage()));
     list.add(GetPage(
         name: ScreeningReportHomePage.PATH,
         page: () => ScreeningReportHomePage()));

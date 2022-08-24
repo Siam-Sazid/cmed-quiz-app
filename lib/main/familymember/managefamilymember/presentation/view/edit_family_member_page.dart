@@ -19,7 +19,6 @@ class EditFamilyMemberPage extends GetView<EditFamilyMemberController> {
             CMEDHeaderWithBack(
               "Edit Family Member",
               onClickAction: () => {
-                debugPrint("Family member  from  Blood Pressure"),
               },
             ),
             const SizedBox(
@@ -32,7 +31,7 @@ class EditFamilyMemberPage extends GetView<EditFamilyMemberController> {
                 radius: 48,
                 backgroundColor: Colors.grey.shade100,
                 backgroundImage:
-                const AssetImage('assets/images/profile_demo.png'),
+                 NetworkImage(controller.familyMember.value.getPhotoUrl()),
               ),
             ),
             const SizedBox(

@@ -81,7 +81,7 @@ class ItemManageFamilyMember extends StatelessWidget {
             ),
             InkWell(
               onTap: () => {
-                Get.toNamed(EditFamilyMemberPage.PATH),
+                Get.toNamed(EditFamilyMemberPage.PATH,arguments: [{FAMILY_MEMBER_ARGUMENT:familyMember}]),
               },
               child: Padding(
                 padding: const EdgeInsets.fromLTRB(0.0,8.0,8.0,8.0),
