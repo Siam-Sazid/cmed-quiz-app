@@ -6,10 +6,10 @@ import '../../../../../utils/color_util.dart';
 import '../../../../../widget/cmed_dropdown_view.dart';
 import '../../../../../widget/cmed_header_with_back.dart';
 import '../../../../../widget/cmed_radio_button.dart';
+import '../../../../../widget/cmed_text_field_for_number.dart';
 import '../../../../../widget/cmed_white_elevated_button.dart';
 import '../../../../../widget/dialog/cmed_dialog.dart';
-import '../../../../auth/login/domain/dto/user_dto.dart';
-import 'add_family_member_approval_code_page.dart';
+
 
 class AddFamilyMemberPage extends GetView<AddFamilyMemberController> {
   static String PATH = '/add_family_member_page';
@@ -82,7 +82,12 @@ class AddFamilyMemberPage extends GetView<AddFamilyMemberController> {
                         child: Container(
                           color: CMEDColor.accentBackgroundColor,
                           height: 48,
-                          child: CMEDRadioButton((data) {},
+                          child: CMEDRadioButton((data) {
+                              RadioItem radioItem = data;
+                              debugPrint("data:$data");
+                              controller.hasCMEDAccount.value = radioItem.value ?? 0;
+                              controller.isSelectOption.value = true;
+                            },
                             [
                               RadioItem("Yes", value: 0),
                               RadioItem("No", value: 1)
@@ -93,22 +98,18 @@ class AddFamilyMemberPage extends GetView<AddFamilyMemberController> {
                       const SizedBox(
                         height: 24.0,
                       ),
-                       Padding(
-                        padding:  const EdgeInsets.symmetric(vertical: 0.0,horizontal: 12),
-                        child:  Text('label_phone_num'.tr,
-                          style:const TextStyle(
-                            fontSize: 14.0,
-                            color: CMEDColor.blackColor,
-                            fontWeight: FontWeight.bold,
-                          ),),
+                      Obx(() =>  Visibility(
+                         visible: controller.isSelectOption.value,
+                         child: Padding(
+                          padding:  const EdgeInsets.symmetric(vertical: 0.0,horizontal: 12),
+                          child:  CMEDTextFieldForNumber('label_phone_num'.tr,
+                            textEditingController: controller.phoneNumController,
+                            onValidator: (value) {
+                              return controller.validatePhoneNumber(value!);
+                            },
+                           ),
                       ),
-                      const SizedBox(
-                        height: 4.0,
-                      ),
-                      Padding(
-                        padding:  EdgeInsets.symmetric(vertical: 0.0,horizontal: 12),
-                        child: CMEDTextField("0162434343"),
-                      ),
+                      )),
                       const SizedBox(
                         height: 6.0,
                       ),
@@ -133,7 +134,7 @@ class AddFamilyMemberPage extends GetView<AddFamilyMemberController> {
                                 'will be added as your family member',
                                 centerImageUrl:'assets/images/family_member.svg',
                                 onPositiveButtonClick: () => {
-                                 Get.toNamed(AddFamilyMemberApprovalCodePage.PATH),
+                                 controller.getFamilyMemberOTP()
                                 })
                       },
                     ),

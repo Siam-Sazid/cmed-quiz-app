@@ -5,7 +5,7 @@ import 'package:cmed_user_app_flutter/env/environment.dart';
 import 'dart:io';
 
 class ApiClient {
-  // late Dio _dio;
+  // late dto _dio;
   // var options = BaseOptions(
   //   baseUrl: Environment.environment?.baseUrl  ?? BaseUrl.baseDevURL,
   //   connectTimeout: 30000,
@@ -13,7 +13,7 @@ class ApiClient {
   // );
 
   ApiClient() {
-    // _dio = Dio(options);
+    // _dio = dto(options);
     // (_dio.httpClientAdapter as DefaultHttpClientAdapter).onHttpClientCreate =
     //     (HttpClient client) {
     //   client.badCertificateCallback =
@@ -22,7 +22,7 @@ class ApiClient {
     // };
   }
 
-  // Dio getDio() {
+  // dto getDio() {
   //   return _dio;
   // }
 
