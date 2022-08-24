@@ -1,19 +1,27 @@
+import 'package:cmed_user_app_flutter/main/auth/signup/data/sign_up_repository.dart';
+import 'package:flutter/material.dart';
 import 'package:get/get_connect/connect.dart';
 
 import '../../../../data/api_data_provider.dart';
-import '../../login/domain/dto/user_dto.dart';
+import '../../../../env/environment.dart';
 
 class SignUpDataProvider extends IRemoteDataProvider {
   @override
   void onInit() {
     super.onInit();
-    // httpClient.defaultDecoder = (list)  => List<UserDTO>.from(list.map((x) => UserDTO.fromJson(x)));
-    initDecoder((data) =>  List<LoggedUserDTO>.from(data.map((x) => LoggedUserDTO.fromJson(x))));
+    initDecoder((data) => data);
   }
 
   @override
-  Future<Response<List<LoggedUserDTO>?>> receiveData(String path) => get<List<LoggedUserDTO>?>(path);
+  Future<Response<dynamic>?> receiveData(String path) async {
+    final Response<dynamic>? response = await postData(path, null);
+    if (response != null && response.isOk) {
+      debugPrint("response:$response");
+    }
+    return response;
+  }
 
   @override
-  Future<Response<LoggedUserDTO>> sendData(data, String path) => post(path, data);
+  Future<Response<ResponseBody>> sendData( String path,data) =>
+      post(path, data);
 }

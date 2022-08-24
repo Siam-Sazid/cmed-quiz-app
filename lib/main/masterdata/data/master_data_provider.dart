@@ -12,7 +12,7 @@ class MasterDataProvider extends IRemoteDataProvider{
   Future<Response<List<MasterDataDTO>?>?> receiveData(String path) => getDataWithAuthorization<List<MasterDataDTO>?>(path);
 
   @override
-  Future sendData(data, String param) {
+  Future sendData(String param,data) {
     throw UnimplementedError();
   }
 

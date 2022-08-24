@@ -11,8 +11,12 @@ import '../presentation/controller/verification_code_controller.dart';
 class VerificationCodeBinding extends BaseBinding {
   @override
   void dependencies() {
-    Get.lazyPut<IDataProvider>(() => VerificationCodeDataProvider());
-    Get.lazyPut<IBaseRepository>(() => VerificationCodeRepository(Get.find()));
-    Get.lazyPut<VerificationCodeController>(() => VerificationCodeController(repository: Get.find()));
+    // Get.lazyPut<IDataProvider>(() => VerificationCodeDataProvider());
+    // Get.lazyPut<IBaseRepository>(() => VerificationCodeRepository(Get.find()));
+    // Get.lazyPut<VerificationCodeController>(() => VerificationCodeController(repository: Get.find()));
+
+    Get.put(VerificationCodeDataProvider());
+    Get.put(VerificationCodeRepository(Get.find<VerificationCodeDataProvider>()));
+    Get.put(VerificationCodeController(repository: Get.find<VerificationCodeRepository>()));
   }
 }

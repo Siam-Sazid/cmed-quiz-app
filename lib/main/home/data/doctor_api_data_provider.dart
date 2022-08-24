@@ -32,7 +32,7 @@ class DoctorInfoDataProvider extends IDoctorInfoRemoteDataProvider {
   }
 
   @override
-  Future sendData(data, String param) {
+  Future sendData(String param,data) {
     throw UnimplementedError();
   }
   @override

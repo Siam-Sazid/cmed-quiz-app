@@ -1,4 +1,3 @@
-import 'package:cmed_user_app_flutter/main/familymember/managefamilymember/bindings/edit_family_member_binding.dart';
 import 'package:cmed_user_app_flutter/main/faq/bindings/faq_list_binding.dart';
 import 'package:cmed_user_app_flutter/main/healthrecord/bindings/lab_report_details_binding.dart';
 import 'package:cmed_user_app_flutter/main/healthrecord/bindings/my_health_binding.dart';
@@ -77,16 +76,13 @@ class AppRoutes {
             ? HomePage()
             : LoginPage()));
     list.add(GetPage(name: LoginPage.PATH, page: () => LoginPage()));
-    list.add(GetPage(
-      name: SignUpPage.PATH,
-      page: () => SignUpPage(),
-      transition: Transition.leftToRight,
+    list.add(GetPage(name: SignUpPage.PATH, binding: SignUpBinding(), page: () => SignUpPage(), transition: Transition.leftToRight,
       transitionDuration: const Duration(milliseconds: 100),
     ));
     list.add(GetPage(
         name: ForgotPasswordPage.PATH, page: () => ForgotPasswordPage()));
     list.add(GetPage(
-        name: VerificationCodePage.PATH, page: () => VerificationCodePage()));
+        name: VerificationCodePage.PATH, binding: VerificationCodeBinding(), page: () => VerificationCodePage()));
     list.add(GetPage(
         name: ChangedPasswordPage.PATH, page: () => ChangedPasswordPage()));
     list.add(GetPage(

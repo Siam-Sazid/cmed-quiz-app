@@ -25,7 +25,7 @@ class FamilyMemberDataProvider extends IFamilyMemberRemoteDataProvider {
   }
 
   @override
-  Future sendData(data, String param) {
+  Future sendData(String param,data) {
     // TODO: implement sendData
     throw UnimplementedError();
   }

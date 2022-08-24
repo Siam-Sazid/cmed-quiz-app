@@ -7,11 +7,12 @@ class CMEDRadioButton extends StatefulWidget {
 
    Function onSelectedItem;
    List<RadioItem> radioItems = [];
+   TextEditingController? textEditingController;
    bool? isHorizontal = false;
    bool? isSelectDefaultValue = false;
 
 
-  CMEDRadioButton(this.onSelectedItem,this.radioItems,{Key? key,this.isHorizontal,this.isSelectDefaultValue}) : super(key: key);
+  CMEDRadioButton(this.onSelectedItem,this.radioItems,{Key? key, this.textEditingController,this.isHorizontal,this.isSelectDefaultValue}) : super(key: key);
 
   @override
   State<CMEDRadioButton> createState() => _CMEDRadioButtonState();
@@ -31,6 +32,7 @@ class _CMEDRadioButtonState extends State<CMEDRadioButton> {
       onChanged: (value) =>
           setState(() {
             _selectedValue = value!;
+
             widget.onSelectedItem(value);
             if (kDebugMode) {
               print("selectedValue: ${value.label} value: ${value.value}");
