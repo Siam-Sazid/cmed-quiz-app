@@ -495,6 +495,10 @@ class FamilyMember {
     // return "https://s3.o7planning.com/images/boy-128.png";
   }
 
+  bool isPhotoAvailable(){
+    return photo!=null && photo!.isNotEmpty;
+  }
+
   static List<FamilyMember> listFromJson(list) =>
       List<FamilyMember>.from(list.map((x) => FamilyMember.fromJson(x)));
 }

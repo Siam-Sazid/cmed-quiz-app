@@ -19,6 +19,7 @@ class ManageFamilyMemberController extends IBaseController {
   @override
   void onInit() {
     super.onInit();
+    generateRelationList();
     getFamilyMember();
   }
 
@@ -29,9 +30,8 @@ class ManageFamilyMemberController extends IBaseController {
     }
     familyMemberRepository?.receiveData(AllUrl.getFamilyMembersUrl(loggedUserDTO?.loggedUserProfile?.userId ?? 0, ApiConstant.DEFAULT_PAGE_NUMBER, ApiConstant.PAGE_SIZE)).then((value) {
       if (value != null) {
-        if(getStorage.read(MasterDataTypeConstant.TYPE_RELATION_KEY)!=null) {
-          var list = jsonDecode(getStorage.read(MasterDataTypeConstant.TYPE_RELATION_KEY));
-          relationList = List<MasterDataDTO>.from(list.map((model) => MasterDataDTO.fromJson(model)));
+        if(relationList == null ||relationList!.isEmpty) {
+          generateRelationList();
         }
         for (FamilyMember f in value) {
           DateTime dateTime = DateTime.fromMillisecondsSinceEpoch(f.birthday ?? 0);
@@ -42,6 +42,13 @@ class ManageFamilyMemberController extends IBaseController {
         familyMemberList.value = value;
       }
     });
+  }
+
+  void generateRelationList(){
+    if(getStorage.read(MasterDataTypeConstant.TYPE_RELATION_KEY)!=null) {
+      var list = jsonDecode(getStorage.read(MasterDataTypeConstant.TYPE_RELATION_KEY));
+      relationList = List<MasterDataDTO>.from(list.map((model) => MasterDataDTO.fromJson(model)));
+    }
   }
 
 }
