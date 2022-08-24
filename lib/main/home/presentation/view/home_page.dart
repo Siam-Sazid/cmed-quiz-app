@@ -82,11 +82,14 @@ class HomePage extends GetView<HomeController> {
                               "assets/images/home/blood_circle.svg",
                               subTitle: controller.currentSelectedUser.value.loggedUserProfile?.bloodGroupDTO?.labelEn ?? 'N/A',
                             ),
-                            ItemHomeHeaderCard(
-                              "Pregnancy",
-                              "assets/images/home/ic_pregnant.svg",
-                              "assets/images/home/pregnancy_circle.svg",
-                              subTitle: (controller.currentSelectedUser.value.loggedUserProfile?.pregnant ?? false) ? 'Yes':'No',
+                            Visibility(
+                              visible:(controller.currentSelectedUser.value.loggedUserProfile?.pregnant ?? false) ,
+                              child: ItemHomeHeaderCard(
+                                "Pregnancy",
+                                "assets/images/home/ic_pregnant.svg",
+                                "assets/images/home/pregnancy_circle.svg",
+                                subTitle: (controller.currentSelectedUser.value.loggedUserProfile?.pregnant ?? false) ? 'Yes':'No',
+                              ),
                             ),
                             ItemHomeHeaderCard(
                               "Diabetes",

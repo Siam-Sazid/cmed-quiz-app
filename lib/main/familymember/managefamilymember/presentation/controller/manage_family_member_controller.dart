@@ -4,6 +4,7 @@ import 'package:cmed_user_app_flutter/api/api_constant.dart';
 import 'package:get/get.dart';
 import '../../../../../api/all_url.dart';
 import '../../../../../base/base_controller.dart';
+import '../../../../../enum/gender_enum.dart';
 import '../../../../../prefkey/pref_key.dart';
 import '../../../../masterdata/domain/dto/master_data_dto.dart';
 import '../../../../masterdata/utils/master_data_constant.dart';
@@ -44,6 +45,8 @@ class ManageFamilyMemberController extends IBaseController {
           f.ageInText = "${AgeCalculator.age(dateTime).years}";
           f.relationWithHouseholdHeadObj = relationList?.where((element) => element.value == f.relationWithHouseholdHead).single;
           f.bloodGroupObj = bloodGroupList?.where((element) => element.value == f.bloodGroup).single;
+          GenderEnum genderEnum =  GenderEnum.values.where((element) => element.value == f.gender).single;
+          f.genderObj = MasterDataDTO(labelEn:genderEnum.genderFull,value: genderEnum.value, labelBn: genderEnum.genderFullBn );
         }
         getStorage.write(PrefKey.keyFamilyMemberList, jsonEncode(value));
         familyMemberList.value = value;
