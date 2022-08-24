@@ -215,9 +215,6 @@ class SignUpPage extends GetView<SignUpController> {
                       onClickFromDate: () => {
                         debugPrint("onClickFromDate click"),
                       },
-                      onClickToDate: () => {
-                        debugPrint("onClickToDate click"),
-                      },
 
                     ),
                   ),
