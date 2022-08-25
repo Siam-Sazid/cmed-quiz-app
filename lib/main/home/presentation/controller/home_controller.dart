@@ -27,10 +27,12 @@ class HomeController extends ManageFamilyMemberController {
   var facilityDTO = FacilityDTO().obs;
   var companyList = <CompanyDTO>[].obs;
   var selectedCompanyDTO = CompanyDTO().obs;
+  var savedCompanyDTO = CompanyDTO().obs;
   var companyDropdownList = <MasterDataDTO>[].obs;
 
   var isEligibleForTelemedicine = false.obs;
   var isAssignToMultipleCompany = false.obs;
+  var isDoNotAskMeAgain = false.obs;
 
   final IDoctorInfoBaseRepository? doctorInfoRepository;
   final IBaseRepository repository;
@@ -51,6 +53,16 @@ class HomeController extends ManageFamilyMemberController {
     _getCompanies();
   }
 
+  bool isDoNotAskMeAgainSelected(){
+    if(getStorage.read(PrefKey.keyIsDoNotAskAgain)!=null) {
+      isDoNotAskMeAgain.value = getStorage.read(PrefKey.keyIsDoNotAskAgain);
+    }
+    if(isDoNotAskMeAgain.value){
+      savedCompanyDTO.value = CompanyDTO.fromJson(getStorage.read(PrefKey.keySavedCompanyDTO));
+    }
+    return isDoNotAskMeAgain.value;
+  }
+
   setSelectedUserDTO(LoggedUserDTO selectedUserDTO) {
     currentSelectedUser.value = selectedUserDTO;
     getStorage.write(PrefKey.keySelectedUserDTO, selectedUserDTO.toJson());
@@ -59,9 +71,7 @@ class HomeController extends ManageFamilyMemberController {
   getAvailableDoctorList() {
     if (isLoading.isTrue) return;
     isLoading.value = true;
-    doctorInfoRepository
-        ?.receiveData(AllUrl.getAvailableDoctorListUrl())
-        .then((value) {
+    doctorInfoRepository?.receiveData(AllUrl.getAvailableDoctorListUrl()).then((value) {
       isLoading.value = false;
       doctorInfoList.value = value;
       debugPrint("value:$value");
@@ -84,11 +94,13 @@ class HomeController extends ManageFamilyMemberController {
   _getCompanies() {
     if(getStorage.read(PrefKey.keyCompanyList)!=null){
       var cList = jsonDecode(getStorage.read(PrefKey.keyCompanyList));
+      companyList.clear();
       companyList.value =  List<CompanyDTO>.from(cList.map((model) => CompanyDTO.fromJson(model)));
       _selectCompanyToRefer(companyList);
     }
       telemedicineRepository?.getCompanies(AllUrl.geCompaniesUrl(loggedUserDTO?.id ?? 0)).then((value) => {
       if (value != null && value is List<CompanyDTO>){
+        companyList.clear(),
         companyList.value = value.where((element) => element.isTelemedicineAllowed??false).toList(),
         getStorage.write(PrefKey.keyCompanyList,  jsonEncode(value.where((element) => element.isTelemedicineAllowed??false).toList())),
         _selectCompanyToRefer(companyList),
@@ -101,6 +113,11 @@ class HomeController extends ManageFamilyMemberController {
     isAssignToMultipleCompany.value = list.length>1;
     if(!isAssignToMultipleCompany.value){
       selectedCompanyDTO.value = list[0];
+    }else {
+      companyDropdownList.clear();
+      for (CompanyDTO c in list){
+        companyDropdownList.add(MasterDataDTO(value: c.companyUserId,labelEn: c.companyName));
+      }
     }
   }
 
