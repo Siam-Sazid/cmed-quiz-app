@@ -43,6 +43,7 @@ import '../main/healthrecord/presentation/view/my_health_details.dart';
 import '../main/healthrecord/presentation/view/prescription_details.dart';
 import '../main/healthrecord/presentation/view/prescription_list.dart';
 import '../main/healthrecord/presentation/view/screening_report_list.dart';
+import '../main/healthscreening/binding/bp_input_binding.dart';
 import '../main/healthscreening/presentation/view/blood_glucose_input_page.dart';
 import '../main/healthscreening/presentation/view/blood_glucose_select_time_period_page.dart';
 import '../main/healthscreening/presentation/view/bmi_input_page.dart';
@@ -112,7 +113,7 @@ class AppRoutes {
     list.add(GetPage(
         name: MeasurementSelectedOptionsPage.PATH,
         page: () => MeasurementSelectedOptionsPage()));
-    list.add(GetPage(name: BpInputPage.PATH, page: () => BpInputPage()));
+    list.add(GetPage(name: BpInputPage.PATH, binding: BpInputBinding(), page: () => BpInputPage()));
     list.add(GetPage(
         name: BloodGlucoseSelectTimePeriodPage.PATH,
         page: () => BloodGlucoseSelectTimePeriodPage()));

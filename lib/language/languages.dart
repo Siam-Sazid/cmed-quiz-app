@@ -152,6 +152,8 @@ class Languages extends Translations {
           'label_doctor_in_our_platform': 'Doctors In Our Platform',
           'error_massage_for_first_name': 'First Name Is empty',
           'error_massage_for_last_name': 'Last Name Is empty',
+          'error_message_invalid_range': 'Please enter valid range',
+
 
 
         },
@@ -305,6 +307,7 @@ class Languages extends Translations {
           'label_doctor_in_our_platform': 'Doctors In Our Platform',
           'error_massage_for_first_name': 'First Name Is empty',
           'error_massage_for_last_name': 'Last Name Is empty',
+          'error_message_invalid_range': 'Please enter valid range',
         },
       };
 }

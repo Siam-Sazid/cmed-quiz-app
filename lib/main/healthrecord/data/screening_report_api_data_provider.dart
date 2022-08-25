@@ -17,7 +17,8 @@ class ScreeningReportDataProvider extends IScreeningReportRemoteDataProvider {
 
 
   @override
-  Future sendData( String param,data) {
-    throw UnimplementedError();
+  Future<Response<MeasurementDTO?>?> sendData( String param, data) {
+    initDecoder((data) => MeasurementDTO.fromJson(data));
+    return postDataWithAuthorization<MeasurementDTO>(param, data);
   }
 }

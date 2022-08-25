@@ -465,3 +465,8 @@ enum MeasurementType {
 
   final int value;
 }
+
+enum BPAttribute {
+  SYSTOLIC,
+  DIASTOLIC;
+}
