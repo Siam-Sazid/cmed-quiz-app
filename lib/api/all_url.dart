@@ -1,4 +1,3 @@
-import 'package:cmed_user_app_flutter/main/auth/signup/domain/sign_up_dto.dart';
 
 class AllUrl {
   static String clientId = "client_id";
@@ -239,6 +238,10 @@ class AllUrl {
   }
 
   /// Facility Url ends here
+
+  static String geCompaniesUrl(int? userId) {
+    return "api/v6/employees/by/$userId";
+  }
 
   static String getFaqListUrl(userId) {
     return "faq_list";

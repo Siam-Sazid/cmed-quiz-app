@@ -1,0 +1,38 @@
+import 'package:cmed_user_app_flutter/base/base_dto.dart';
+
+
+class CompanyDTO extends BaseDTO {
+  int? companyId;
+  String? companyUuid;
+  int? companyUserId;
+  String? companyName;
+  bool? isTelemedicineAllowed;
+
+  CompanyDTO(
+      {this.companyId,
+      this.companyUuid,
+      this.companyUserId,
+      this.companyName,
+      this.isTelemedicineAllowed});
+
+  CompanyDTO.fromJson(Map<String,dynamic> json){
+    companyId = json['company_id'];
+    companyUuid = json['company_uuid'];
+    companyUserId = json['company_user_id'];
+    companyName = json['company_name'];
+    isTelemedicineAllowed = json['is_telemedicine_allowed'];
+  }
+
+  CompanyDTO.toJson(){
+    Map<String,dynamic> data = <String,dynamic>{};
+    data['company_id'] = companyId;
+    data['company_uuid'] = companyUuid;
+    data['company_user_id'] = companyUserId;
+    data['company_name'] = companyName;
+    data['is_telemedicine_allowed'] = isTelemedicineAllowed;
+  }
+
+  static List<CompanyDTO> listFromJson(list) =>
+      List<CompanyDTO>.from(list.map((x) => CompanyDTO.fromJson(x)));
+
+}
