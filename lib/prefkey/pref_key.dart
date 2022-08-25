@@ -8,4 +8,6 @@ class PrefKey{
   static const String keySelectedUserDTO = "selected_user_dto";
   static const String keySelectedUserProfileDTO = "selected_user_profile_dto";
   static const String keyFamilyMemberList = "family_member_list";
+  static const String keyCompanyList = "facility_list";
+  static const String keyFacilityDTO = "facility_dto";
 }

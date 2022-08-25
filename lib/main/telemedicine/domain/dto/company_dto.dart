@@ -23,13 +23,14 @@ class CompanyDTO extends BaseDTO {
     isTelemedicineAllowed = json['is_telemedicine_allowed'];
   }
 
-  CompanyDTO.toJson(){
+  Map<String, dynamic> toJson() {
     Map<String,dynamic> data = <String,dynamic>{};
     data['company_id'] = companyId;
     data['company_uuid'] = companyUuid;
     data['company_user_id'] = companyUserId;
     data['company_name'] = companyName;
     data['is_telemedicine_allowed'] = isTelemedicineAllowed;
+    return data;
   }
 
   static List<CompanyDTO> listFromJson(list) =>
