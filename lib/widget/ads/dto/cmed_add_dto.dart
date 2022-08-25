@@ -24,6 +24,5 @@ class CmedAddDTO extends BaseDTO{
     return data;
   }
 
-  static List<CmedAddDTO> listFromJson(list) =>
-      List<CmedAddDTO>.from(list.map((x) => CmedAddDTO.fromJson(x)));
+  static List<CmedAddDTO> listFromJson(list) => List<CmedAddDTO>.from(list.map((x) => CmedAddDTO.fromJson(x)));
 }

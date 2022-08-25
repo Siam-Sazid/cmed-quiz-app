@@ -8,6 +8,7 @@ import 'package:cmed_user_app_flutter/main/telemedicine/domain/dto/company_dto.d
 import 'package:cmed_user_app_flutter/main/telemedicine/domain/dto/facility_dto.dart';
 import 'package:cmed_user_app_flutter/prefkey/pref_key.dart';
 import 'package:cmed_user_app_flutter/utils/toast_utils.dart';
+import 'package:cmed_user_app_flutter/widget/ads/data/i_ads_repository.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:get/get.dart';
 import 'package:url_launcher/url_launcher.dart';
@@ -16,7 +17,6 @@ import '../../../../base/base_repositroy.dart';
 import '../../../familymember/managefamilymember/presentation/controller/manage_family_member_controller.dart';
 import '../../../telemedicine/domain/dto/post_refer_request_dto.dart';
 import '../../../telemedicine/domain/dto/refer_dto.dart';
-import '../../data/i_doctor_info_base_repository.dart';
 
 class HomeController extends ManageFamilyMemberController {
   var doctorInfoList = [].obs;
@@ -34,13 +34,13 @@ class HomeController extends ManageFamilyMemberController {
   var isAssignToMultipleCompany = false.obs;
   var isDoNotAskMeAgain = false.obs;
 
-  final IDoctorInfoBaseRepository? doctorInfoRepository;
+  final IAdsBaseRepository? adsRepository;
   final IBaseRepository repository;
   final ITelemedicineRepository? telemedicineRepository;
 
   HomeController(
       {required this.repository,
-      this.doctorInfoRepository,
+      this.adsRepository,
       this.telemedicineRepository,
       familyMemberRepository}) : super(familyMemberRepository: familyMemberRepository);
 
@@ -71,7 +71,7 @@ class HomeController extends ManageFamilyMemberController {
   getAvailableDoctorList() {
     if (isLoading.isTrue) return;
     isLoading.value = true;
-    doctorInfoRepository?.receiveData(AllUrl.getAvailableDoctorListUrl()).then((value) {
+    adsRepository?.receiveData(AllUrl.getAvailableDoctorListUrl()).then((value) {
       isLoading.value = false;
       doctorInfoList.value = value;
       debugPrint("value:$value");

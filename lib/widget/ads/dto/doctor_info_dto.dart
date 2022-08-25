@@ -1,4 +1,5 @@
 import 'package:cmed_user_app_flutter/base/base_dto.dart';
+import 'package:cmed_user_app_flutter/env/environment.dart';
 
 class DoctorInfoDTO extends BaseDTO{
   int? id;
@@ -46,5 +47,8 @@ class DoctorInfoDTO extends BaseDTO{
   }
 
 
+  String getProfileImage(){
+    return "${Environment.environment?.baseUrl}$image";
+  }
   static List<DoctorInfoDTO> listFromJson(list) =>List<DoctorInfoDTO>.from(list.map((x) => DoctorInfoDTO.fromJson(x)));
 }

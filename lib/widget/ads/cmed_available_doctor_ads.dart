@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import '../../utils/color_util.dart';
 import 'dto/doctor_info_dto.dart';
+
 class AvailableDoctorAds extends StatelessWidget {
   DoctorInfoDTO item;
   Function? onClickAction;
@@ -36,7 +37,7 @@ class AvailableDoctorAds extends StatelessWidget {
                 ),
                 ClipRRect(
                     borderRadius: BorderRadius.circular(8.0),
-                    child: Image.network(item.image ?? '', fit: BoxFit.cover,height: 100.0,)),
+                    child: Image.network(item.getProfileImage(), fit: BoxFit.cover,height: 100.0,)),
                 const SizedBox(
                   height: 8,
                 ),
