@@ -99,7 +99,7 @@ class RegisterFamilyMemberController extends ManageFamilyMemberController {
     if (!isValid) return;
     registerFamilyMemberFormKey.currentState!.save();
     isLoading.value = true;
-    familyMemberRepository?.addFamilyMember(AllUrl.addFamilyMemberUrl(),familyMember!).then((value) {
+    familyMemberRepository?.addFamilyMember(AllUrl.addFamilyMemberUrl(),dataToSend).then((value) {
       if (value != null && value is FamilyMember) {
         isSuccess.value = true;
       } else {

@@ -40,9 +40,9 @@ class FamilyMemberRepository implements IFamilyMemberBaseRepository {
 
 
   @override
-  Future<FamilyMember?> addFamilyMember(String param,FamilyMember familyMember) async{
+  Future<FamilyMember?> addFamilyMember(String param,dynamic data) async{
     try{
-      Response<FamilyMember?>? response = await provider.addFamilyMember(param,familyMember);
+      Response<FamilyMember?>? response = await provider.addFamilyMember(param,data);
       if(response == null)return null;
       if (response.status.hasError) {
         return null;
