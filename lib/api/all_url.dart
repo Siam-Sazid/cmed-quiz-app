@@ -50,8 +50,8 @@ class AllUrl {
     return "api/v1/push-notification/user/$userId/count/unviewed";
   }
 
-  static String updateViewStatus(int userId, dynamic pushNotificationIds, {bool viewed = true}) {
-    return "api/v1/push-notification/user/$userId/viewed?pushNotificationId=$pushNotificationIds&viewed=$viewed";
+  static String updateViewStatus(int userId, {bool viewed = true}) {
+    return "api/v1/push-notification/user/$userId/viewed?viewed=$viewed";
   }
 
   //TODO send notification in @Body param

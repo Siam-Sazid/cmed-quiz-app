@@ -56,18 +56,18 @@ class NotificationDataProvider extends IRemoteDataProvider
   @override
   Future<Response<void>?> updateNotificationCounter(String path) {
     initDecoder((data) => (data));
-    return patchDataWithAuthorization<void>(path, null);
+    return patchDataWithAuthorization<void>(path);
   }
 
   @override
   Future<Response<void>?> updateReadDurationRemote(String path) {
     initDecoder((data) => (data));
-    return patchDataWithAuthorization<void>(path, null);
+    return patchDataWithAuthorization<void>(path);
   }
 
   @override
-  Future<Response<void>?> updateViewStatus(String path) {
+  Future<Response<void>?> updateViewStatus(String path, query) {
     initDecoder((data) => (data));
-    return patchDataWithAuthorization<void>(path, null);
+    return patchDataWithAuthorization<void>(path, query: query);
   }
 }

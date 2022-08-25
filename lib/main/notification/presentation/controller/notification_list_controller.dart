@@ -1,3 +1,5 @@
+import 'dart:convert';
+
 import 'package:cmed_user_app_flutter/main/notification/data/i_notification_base_repository.dart';
 import 'package:cmed_user_app_flutter/main/notification/domain/dto/notification_dto.dart';
 import 'package:flutter/material.dart';
@@ -40,7 +42,7 @@ class NotificationListController extends IBaseController {
   }
 
   updateViewStatus(unviewedNotificationIds) {
-    repository.updateViewStatus(AllUrl.updateViewStatus(selectedUserDTO?.loggedUserProfile?.userId ?? -1, [269,269])).then((value) {
+    repository.updateViewStatus(AllUrl.updateViewStatus(selectedUserDTO?.loggedUserProfile?.userId ?? -1), {"pushNotificationId": jsonEncode(274)}).then((value) {
       debugPrint("value:$value");
     });
   }

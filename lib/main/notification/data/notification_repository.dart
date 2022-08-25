@@ -118,9 +118,9 @@ class NotificationRepository implements INotificationBaseRepository {
   }
 
   @override
-  Future<Response<void>?> updateViewStatus(String path) async {
+  Future<Response<void>?> updateViewStatus(String path, query) async {
     try {
-      Response<void>? response = await provider.updateViewStatus(path);
+      Response<void>? response = await provider.updateViewStatus(path, query);
       if (response == null) return null;
       if (response.status.hasError) {
         return null;
