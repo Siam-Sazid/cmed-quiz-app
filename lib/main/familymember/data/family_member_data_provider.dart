@@ -14,9 +14,13 @@ class FamilyMemberDataProvider extends IFamilyMemberRemoteDataProvider {
   }
 
   @override
-  Future addFamilyMember(String path,FamilyMember familyMember) {
-    // TODO: implement addFamilyMember
-    throw UnimplementedError();
+  Future addFamilyMember(String path,FamilyMember familyMember) async {
+    initDecoder((data) =>   FamilyMember.fromJson(data));
+    final Response<FamilyMember>? response = await postDataWithAuthorization<FamilyMember>(path,familyMember);
+    if (response != null && response.isOk) {
+      debugPrint("response:$response");
+    }
+    return response;
   }
 
   @override

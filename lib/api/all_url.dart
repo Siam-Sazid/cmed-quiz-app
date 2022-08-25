@@ -24,6 +24,10 @@ class AllUrl {
     return "api/v6/members/$userName/get-add-family-member-otp?phone=$identity";
   }
 
+  static String registerFamilyMember(){
+    return "api/v6/members";
+  }
+
   static String getAvailableDoctorListUrl() {
     return "doctor_info";
   }
@@ -148,7 +152,7 @@ class AllUrl {
   }
 
   //TODO send familyMember in @Body param
-  static String addFamilyMemberUrl(dynamic familyMember) {
+  static String addFamilyMemberUrl() {
     return "api/v6/members";
   }
 

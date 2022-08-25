@@ -28,6 +28,9 @@ class FamilyMemberOtpVerificationCodeController extends IBaseController {
   dynamic argumentData = Get.arguments;
   var familyMemberOtpResponse = FamilyMemberOTPResponse().obs;
   var phoneNumber;
+  var houseHoldId;
+
+  FamilyMemberOTPResponse? familyMemberOTPResponse;
 
 
   FamilyMemberOtpVerificationCodeController({required this.repository});
@@ -44,6 +47,7 @@ class FamilyMemberOtpVerificationCodeController extends IBaseController {
     phoneNumber =argumentData['phoneNumber'];
     familyMemberOtpResponse.value = argumentData['familyMemberOtpResponse'];
     debugPrint(familyMemberOtpResponse.value.toString());
+    houseHoldId = familyMemberOtpResponse.value.householdId;
   }
 
   otpCheck() {

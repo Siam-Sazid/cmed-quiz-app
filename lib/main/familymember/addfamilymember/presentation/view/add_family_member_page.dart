@@ -142,7 +142,7 @@ class AddFamilyMemberPage extends GetView<AddFamilyMemberController> {
                                 'label_next'.tr,
                                     () => {
                                   CMEDDialogs.showDoubleButtonDialog(
-                                      'will be added as your family member',
+                                      'register ${controller.phoneNumController.text} as a new user',
                                       centerImageUrl:'assets/images/family_member.svg',
                                       onPositiveButtonClick: () => {
                                         controller.getFamilyMemberOTP()

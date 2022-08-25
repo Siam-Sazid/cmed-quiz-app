@@ -40,9 +40,19 @@ class FamilyMemberRepository implements IFamilyMemberBaseRepository {
 
 
   @override
-  Future addFamilyMember(FamilyMember familyMember) {
-    // TODO: implement addFamilyMember
-    throw UnimplementedError();
+  Future<FamilyMember?> addFamilyMember(String param,FamilyMember familyMember) async{
+    try{
+      Response<FamilyMember?>? response = await provider.addFamilyMember(param,familyMember);
+      if(response == null)return null;
+      if (response.status.hasError) {
+        return null;
+      }else {
+        return response.body;
+      }
+    }catch (e){
+      debugPrint("$e");
+      return null;
+    }
   }
 
   @override

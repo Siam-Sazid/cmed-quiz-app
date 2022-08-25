@@ -1,6 +1,5 @@
-import 'package:cmed_user_app_flutter/main/auth/forgot-password/presentation/controller/verification_code_controller.dart';
-import 'package:cmed_user_app_flutter/main/auth/login/presentation/view/login_page.dart';
 import 'package:cmed_user_app_flutter/main/familymember/addfamilymember/addfamilymemberotpverificationcode/presentation/controller/family_member_otp_verification_code_controller.dart';
+import 'package:cmed_user_app_flutter/main/familymember/addfamilymember/registerfamilymember/bindings/register_family_member_binding.dart';
 import 'package:cmed_user_app_flutter/widget/cmed_timer_countdown.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
@@ -11,7 +10,7 @@ import 'package:get/get_state_manager/src/simple/get_view.dart';
 import '../../../../../../utils/color_util.dart';
 import '../../../../../../widget/cmed_text_field_for_otp.dart';
 import '../../../../../../widget/cmed_white_elevated_button.dart';
-import '../../../../../auth/signup/presentation/view/sign_up_page.dart';
+import '../../../registerfamilymember/presentation/view/register_family_member_page.dart';
 
 class FamilyMemebrOtpVerificationCodePage
     extends GetView<FamilyMemberOtpVerificationCodeController> {
@@ -210,7 +209,12 @@ class FamilyMemebrOtpVerificationCodePage
                         Obx(() {
                           if (controller.tokenMatch.value == 'true') {
                             Future.delayed(Duration.zero, () async {
-                              Get.toNamed(SignUpPage.PATH);
+                              Get.off(RegisterFamilyMemberPage(),
+                                  binding: RegisterFamilyMemberBinding(),arguments: {
+                                    "phoneNumber":controller.phoneNumber,
+                                    "houseHoldId": controller.houseHoldId,
+                                  });
+
                             });
                           } else if (controller.tokenMatch.value == 'false') {
                             Future.delayed(Duration.zero, () async {
