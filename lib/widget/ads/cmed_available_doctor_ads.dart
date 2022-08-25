@@ -45,11 +45,27 @@ class AvailableDoctorAds extends StatelessWidget {
                     overflow: TextOverflow.ellipsis,
                     maxLines: 1,
                     style:
-                    const TextStyle(fontSize: 14, color: CMEDColor.blackColor,fontWeight: FontWeight.bold,)),
+                    const TextStyle(fontSize: 14, color: CMEDColor.blackColor,fontWeight: FontWeight.w600,)),
+                const SizedBox(
+                  height: 2,
+                ),
+                Text(item.training
+                    ?? "",
+                  style:
+                  const TextStyle(fontSize: 10, color: CMEDColor.blackColor),
+                ),
                 const SizedBox(
                   height: 2,
                 ),
                 Text(item.designation
+                    ?? "",
+                  style:
+                  const TextStyle(fontSize: 10, color: CMEDColor.blackColor),
+                ),
+                const SizedBox(
+                  height: 2,
+                ),
+                Text(item.institutionName
                     ?? "",
                   style:
                   const TextStyle(fontSize: 10, color: CMEDColor.blackColor),
@@ -62,31 +78,7 @@ class AvailableDoctorAds extends StatelessWidget {
                   style:
                   const TextStyle(fontSize: 10, color: CMEDColor.blackColor),
                 ),
-                const SizedBox(
-                  height: 2,
-                ),
-                Text(item.onlineConsultancy
-                    ?? "",
-                  style:
-                  const TextStyle(fontSize: 10, color: CMEDColor.blackColor),
-                ),
 
-                Row(
-                  children: [
-                    const Text('Service charged:',
-                      style:
-                      TextStyle(fontSize: 10, color: CMEDColor.blackColor),
-                    ),
-                    const SizedBox(width: 4,),
-                    Expanded(
-                      child: Text(item.serviceCharge
-                          ?? "",
-                        style:
-                        const TextStyle(fontSize: 10, color: CMEDColor.blackColor),
-                      ),
-                    ),
-                  ],
-                ),
               ],
             ),
           ),
