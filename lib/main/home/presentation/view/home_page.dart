@@ -14,7 +14,6 @@ import '../../../../utils/color_util.dart';
 import '../../../../utils/date_utils.dart';
 import '../../../../widget/ads/cmed_available_doctor_ads.dart';
 import '../../../../widget/bottomsheet/bottom_sheet_navigator.dart';
-import '../../../../widget/cmed_dropdown_view.dart';
 import '../../../../widget/dialog/cmed_dialog.dart';
 import '../../../familymember/domain/dto/family_member_dto.dart';
 import 'item_home_header_card.dart';
@@ -63,8 +62,6 @@ class HomePage extends GetView<HomeController> {
             Expanded(
               child: SingleChildScrollView(
                 child: Obx(()=> Column(
-                  // crossAxisAlignment: CrossAxisAlignment.center,
-                  // mainAxisAlignment: MainAxisAlignment.start,
                   children: [
                     Padding(
                       padding: const EdgeInsets.all(4.0),
@@ -243,17 +240,27 @@ class HomePage extends GetView<HomeController> {
           'assets/images/img_customer_service.svg',
           onPositiveButtonClick: () =>
           {
-            CMEDBottomSheetNavigator
-                .openCompanySelectionBottomSheet(
-                    () => {}, [
-              MasterDataDTO(labelEn: 'CMED Health Limited'),
-              MasterDataDTO(labelEn:'CMED Events'),
-            ]),
+            _referToTelemedicine(),
           });
-    }else {
-      // openAppSettings();
     }
 
+  }
+
+  _referToTelemedicine(){
+    if(controller.isEligibleForTelemedicine.value) {
+      if(controller.isAssignToMultipleCompany.value) {
+        CMEDBottomSheetNavigator
+            .openCompanySelectionBottomSheet(
+                () => {}, [
+          MasterDataDTO(labelEn: 'CMED Health Limited'),
+          MasterDataDTO(labelEn: 'CMED Events'),
+        ]);
+      }else {
+        controller.referToTelemedicine(controller.selectedCompanyDTO.value.companyUserId??0);
+      }
+    }else {
+      CMEDDialogs.showSingleButtonDialog("Sorry, this feature is not available for you.", centerImageUrl:'assets/images/img_customer_service.svg',);
+    }
   }
 
   void showFamilyMemberList(Function onItemSelect) {

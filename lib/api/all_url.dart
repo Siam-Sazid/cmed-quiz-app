@@ -225,8 +225,8 @@ class AllUrl {
   }
 
   //TODO send address in @Body param
-  static String sendReferralUrl(dynamic referral) {
-    return "/api/v1/referrals";
+  static String sendReferralUrl() {
+    return "api/v1/referrals";
   }
 
   /// Referral Url ends here

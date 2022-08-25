@@ -3,7 +3,7 @@ import 'package:cmed_user_app_flutter/main/telemedicine/domain/dto/refer_dto.dar
 class PostReferResponseDTO {
   ReferDTO? referDTO;
   String? status;
-  int? code;
+  String? code;
 
   PostReferResponseDTO({this.referDTO, this.status, this.code});
 

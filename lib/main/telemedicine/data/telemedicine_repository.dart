@@ -4,6 +4,7 @@ import 'package:cmed_user_app_flutter/main/telemedicine/domain/dto/facility_dto.
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import '../domain/dto/get_facility_response_dto.dart';
+import '../domain/dto/post_refer_response_dto.dart';
 import 'i_telemedicine_data_provider.dart';
 
 class TelemedicineRepository extends ITelemedicineRepository{
@@ -41,8 +42,15 @@ class TelemedicineRepository extends ITelemedicineRepository{
   }
 
   @override
-  Future sendData(String param, data) {
-    // TODO: implement sendData
-    throw UnimplementedError();
+  Future<PostReferResponseDTO?> sendData(String param, data) async {
+    try {
+      Response<PostReferResponseDTO?>? response = await provider.sendData(param,data);
+      if(response == null || response.status.hasError)return null;
+      return response.body;
+    }catch(e){
+      debugPrint("$e");
+      return null;
+    }
+
   }
 }
