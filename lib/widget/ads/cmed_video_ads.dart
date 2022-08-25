@@ -38,7 +38,7 @@ class ItemCmedVideoAds extends StatelessWidget {
                       padding: const EdgeInsets.all(8),
                       child: ClipRRect(
                         borderRadius: BorderRadius.circular(6),
-                        child: Image.network(item.image??''),
+                        child: Image.network(item.getProfileImage()),
                       ),
                     ),
                   ),

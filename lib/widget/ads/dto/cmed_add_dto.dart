@@ -1,5 +1,7 @@
 import 'package:cmed_user_app_flutter/base/base_dto.dart';
 
+import '../../../env/environment.dart';
+
 class CmedAddDTO extends BaseDTO{
   int? id;
   String? title;
@@ -25,6 +27,10 @@ class CmedAddDTO extends BaseDTO{
     data['video_url'] = url;
     data['video_url_code'] = videoUrlCode;
     return data;
+  }
+
+  String getProfileImage(){
+    return "${Environment.environment?.baseUrl}$image";
   }
 
   static List<CmedAddDTO> listFromJson(list) => List<CmedAddDTO>.from(list.map((x) => CmedAddDTO.fromJson(x)));
