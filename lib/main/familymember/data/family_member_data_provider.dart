@@ -25,7 +25,6 @@ class FamilyMemberDataProvider extends IFamilyMemberRemoteDataProvider {
     final Response<GetFamilyMemberResponseDTO?>? response = await getDataWithAuthorization<GetFamilyMemberResponseDTO?>(path);
     return response;
   }
-
   @override
   Future sendData(String param,data) {
     // TODO: implement sendData
@@ -38,6 +37,7 @@ class FamilyMemberDataProvider extends IFamilyMemberRemoteDataProvider {
     throw UnimplementedError();
   }
 
+  @override
   Future<Response<FamilyMemberOTPResponse>?> getOTP(String path) async {
     initDecoder((data) =>   FamilyMemberOTPResponse.fromJson(data));
     final Response<FamilyMemberOTPResponse>? response = await getDataWithAuthorization<FamilyMemberOTPResponse>(path);

@@ -1,3 +1,5 @@
+import 'package:cmed_user_app_flutter/main/familymember/addfamilymember/addfamilymemberotpverificationcode/bindings/family_member_otp_verification_code_binding.dart';
+import 'package:cmed_user_app_flutter/main/familymember/addfamilymember/addfamilymemberotpverificationcode/presentation/view/family_member_otp_verification_code_page.dart';
 import 'package:cmed_user_app_flutter/main/familymember/addfamilymember/presentation/controller/add_family_member_controller.dart';
 import 'package:cmed_user_app_flutter/main/masterdata/domain/dto/master_data_dto.dart';
 import 'package:flutter/material.dart';
@@ -153,9 +155,11 @@ class AddFamilyMemberPage extends GetView<AddFamilyMemberController> {
                           Obx(() {
                             if (controller.isSuccess.value) {
                               Future.delayed(Duration.zero, () async {
-                                Get.off(VerificationCodePage(),
-                                    binding: VerificationCodeBinding(),arguments: {
-
+                                Get.off(FamilyMemebrOtpVerificationCodePage(),
+                                    binding: FamilyMemberOtpVerificationCodeBinding(),arguments: {
+                                      "familyMemberOtpResponse":
+                                      controller.familyMemberOTPResponse,
+                                      "phoneNumber":controller.phoneNumController,
                                     });
                               });
                             }

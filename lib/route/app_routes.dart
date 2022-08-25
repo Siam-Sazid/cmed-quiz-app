@@ -1,3 +1,5 @@
+import 'package:cmed_user_app_flutter/main/familymember/addfamilymember/addfamilymemberotpverificationcode/bindings/family_member_otp_verification_code_binding.dart';
+import 'package:cmed_user_app_flutter/main/familymember/addfamilymember/addfamilymemberotpverificationcode/presentation/view/family_member_otp_verification_code_page.dart';
 import 'package:cmed_user_app_flutter/main/familymember/addfamilymember/bindings/add_family_member_approval_code_binding.dart';
 import 'package:cmed_user_app_flutter/main/faq/bindings/faq_list_binding.dart';
 import 'package:cmed_user_app_flutter/main/healthrecord/bindings/lab_report_details_binding.dart';
@@ -93,8 +95,8 @@ class AppRoutes {
     list.add(GetPage(
         name: HomePage.PATH, binding: HomeBinding(), page: () => HomePage()));
     list.add(GetPage(name: PaymentPage.PATH, page: () => PaymentPage()));
-    list.add(GetPage(
-        name: AddFamilyMemberPage.PATH,binding:AddFamilyMemberBinding(), page: () => AddFamilyMemberPage()));
+    list.add(GetPage(name: AddFamilyMemberPage.PATH,binding:AddFamilyMemberBinding(), page: () => AddFamilyMemberPage()));
+    list.add(GetPage(name: FamilyMemebrOtpVerificationCodePage.PATH,binding:FamilyMemberOtpVerificationCodeBinding(), page: () => FamilyMemebrOtpVerificationCodePage()));
     list.add(GetPage(
         name: AddFamilyMemberApprovalCodePage.PATH,
         page: () => AddFamilyMemberApprovalCodePage()));

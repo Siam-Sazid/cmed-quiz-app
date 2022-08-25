@@ -7,4 +7,5 @@ import '../../../data/api_data_provider.dart';
 abstract class IFamilyMemberRemoteDataProvider extends IRemoteDataProvider{
  Future addFamilyMember(String path,FamilyMember familyMember);
  Future updateFamilyMember(String path,FamilyMember familyMember);
+ Future getOTP(String path);
 }

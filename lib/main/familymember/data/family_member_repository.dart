@@ -51,9 +51,10 @@ class FamilyMemberRepository implements IFamilyMemberBaseRepository {
     throw UnimplementedError();
   }
 
+  @override
   Future<FamilyMemberOTPResponse?> getOTP(String param)  async {
     try{
-      Response<FamilyMemberOTPResponse?>? response = await provider.receiveData(param);
+      Response<FamilyMemberOTPResponse?>? response = await provider.getOTP(param);
       if(response == null)return null;
       if (response.status.hasError) {
         return null;

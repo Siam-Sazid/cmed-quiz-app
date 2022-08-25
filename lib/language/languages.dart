@@ -306,6 +306,7 @@ class Languages extends Translations {
           'label_doctor_in_our_platform': 'Doctors In Our Platform',
           'error_massage_for_first_name': 'First Name Is empty',
           'error_massage_for_last_name': 'Last Name Is empty',
+          'error_massage_otp_not_matched': 'otp not matched',
         },
       };
 }
