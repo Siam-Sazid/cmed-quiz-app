@@ -112,7 +112,7 @@ class HomeController extends ManageFamilyMemberController {
     isEligibleForTelemedicine.value = list.isNotEmpty;
     isAssignToMultipleCompany.value = list.length>1;
     if(!isAssignToMultipleCompany.value){
-      selectedCompanyDTO.value = list[0];
+      selectedCompanyDTO.value = list.isNotEmpty?list[0]:CompanyDTO();
     }else {
       companyDropdownList.clear();
       for (CompanyDTO c in list){

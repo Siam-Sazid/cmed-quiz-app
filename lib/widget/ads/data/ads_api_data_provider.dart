@@ -1,6 +1,6 @@
 import 'package:cmed_user_app_flutter/widget/ads/dto/get_available_doctors_ads_response_dto.dart';
-
-import '../../../widget/ads/dto/doctor_info_dto.dart';
+import 'package:cmed_user_app_flutter/widget/ads/dto/get_video_ads_response_dto.dart';
+import 'package:get/get.dart';
 import 'i_ads_data_provider.dart';
 
 class AdsDataProvider extends IAdsRemoteDataProvider {
@@ -11,9 +11,9 @@ class AdsDataProvider extends IAdsRemoteDataProvider {
   }
 
   @override
-  Future<GetAvailableDoctorResponseDTO?> receiveData(String path) async {
+  Future<Response<GetAvailableDoctorResponseDTO?>> receiveData(String path) async {
     initDecoder((data) =>  GetAvailableDoctorResponseDTO.fromJson(data));
-  return await getDataWithAuthorization<GetAvailableDoctorResponseDTO>(path);
+  return await getDataWithAuthorization<GetAvailableDoctorResponseDTO?>(path);
   }
 
   @override
@@ -22,9 +22,9 @@ class AdsDataProvider extends IAdsRemoteDataProvider {
   }
 
   @override
-  Future receiveVideoAds(String path) {
-    // TODO: implement receiveVideoAds
-    throw UnimplementedError();
+  Future<Response<GetVideoAdsResponseDTO?>> receiveVideoAds(String path) async {
+    initDecoder((data) =>  GetVideoAdsResponseDTO.fromJson(data));
+    return await getDataWithAuthorization<GetVideoAdsResponseDTO?>(path);
   }
 
 }

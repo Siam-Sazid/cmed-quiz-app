@@ -1,30 +1,30 @@
-import 'package:flutter/material.dart';
+import 'package:cmed_user_app_flutter/api/api_constant.dart';
+import 'package:cmed_user_app_flutter/widget/ads/data/i_ads_repository.dart';
+import 'package:cmed_user_app_flutter/widget/ads/dto/cmed_add_dto.dart';
 import 'package:get/get.dart';
-
 import '../../../../api/all_url.dart';
 import '../../../../base/base_controller.dart';
-import '../../../../base/base_repositroy.dart';
-import '../../data/i_health_record_base_repository.dart';
 
 class HealthRecordController extends IBaseController {
   var cmedAddList = [].obs;
-  final IHealthRecordBaseRepository repository;
+  final IAdsBaseRepository repository;
 
   HealthRecordController({required this.repository});
 
   @override
   void onInit() {
     super.onInit();
-    getCmedAdds();
+    _getCmedVideoAds();
   }
 
-  getCmedAdds() {
+  _getCmedVideoAds() {
     if (isLoading.isTrue) return;
-    isLoading.value = true;
-    repository.receiveCmedAdds(AllUrl.getCmedAddListUrl()).then((value) {
+     isLoading.value = true;
+     repository.receiveVideoAds(AllUrl.getCmedVideoAdsListUrl(ApiConstant.DEFAULT_PAGE_NUMBER,ApiConstant.PAGE_SIZE)).then((value) {
       isLoading.value = false;
-      cmedAddList.value = value;
-      debugPrint(value);
+      if(value!=null && value is List<CmedAddDTO>) {
+        cmedAddList.value = value;
+      }
     });
   }
 }

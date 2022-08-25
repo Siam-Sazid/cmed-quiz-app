@@ -24,12 +24,11 @@ class AllUrl {
   }
 
   static String getAvailableDoctorListUrl() {
-    return "doctor_info";
+    return "api/v1/doctor";
   }
 
-  static String getCmedAddListUrl() {
-    return ""
-        "";
+  static String getCmedVideoAdsListUrl(int page,int size) {
+    return "api/v1/remote/config?app_name=USER_APP&page=$page&size=$size";
   }
 
   static String getScreeningReportListUrl() {
