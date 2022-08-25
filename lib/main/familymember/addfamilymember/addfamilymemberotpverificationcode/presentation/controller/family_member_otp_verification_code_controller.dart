@@ -56,8 +56,9 @@ class FamilyMemberOtpVerificationCodeController extends IBaseController {
     if(token == familyMemberOtpResponse.value.verificationCode){
       tokenMatch.value = 'true';
     }
-    else
+    else {
       tokenMatch.value = 'false';
+    }
     if (isLoading.isTrue) return;
     otpVerificationFormKey.currentState!.save();
     isLoading.value = true;

@@ -33,6 +33,7 @@ class VerificationCodeController extends IBaseController {
   dynamic argumentData = Get.arguments;
   var signUpDto = SignUpDTO().obs;
   var signUpDTO = SignUpDTO();
+  var phoneNumber;
 
   VerificationCodeController({required this.repository});
 
@@ -45,6 +46,7 @@ class VerificationCodeController extends IBaseController {
     otpControllerFour = TextEditingController();
     otpControllerFive = TextEditingController();
     otpControllerSix = TextEditingController();
+    phoneNumber =argumentData['phoneNumber'];
     signUpDto.value = argumentData['signUpDTO'];
     debugPrint(signUpDto.value.toString());
   }
