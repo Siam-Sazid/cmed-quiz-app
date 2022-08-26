@@ -141,12 +141,25 @@ class AddFamilyMemberPage extends GetView<AddFamilyMemberController> {
                               child: CMEDWhiteElevatedButton(
                                 'label_next'.tr,
                                     () => {
-                                  CMEDDialogs.showDoubleButtonDialog(
-                                      'register ${controller.phoneNumController.text} as a new user',
-                                      centerImageUrl:'assets/images/family_member.svg',
-                                      onPositiveButtonClick: () => {
-                                        controller.getFamilyMemberOTP()
-                                      })
+                                      if(controller.hasCMEDAccount == 1){
+                                        CMEDDialogs.showDoubleButtonDialog(
+                                            'register ${controller
+                                                .phoneNumController
+                                                .text} as a new user',
+                                            centerImageUrl: 'assets/images/family_member.svg',
+                                            onPositiveButtonClick: () =>
+                                            {
+                                              controller.getFamilyMemberOTP()
+                                            })
+                                      }else if (controller.hasCMEDAccount == 0){
+                                        CMEDDialogs.showDoubleButtonDialog(
+                                            'add as a family member',
+                                            centerImageUrl: 'assets/images/family_member.svg',
+                                            onPositiveButtonClick: () =>
+                                            {
+                                             // controller.getFamilyMemberOTP()
+                                            })
+                                      }
                                 },
                               ),
                             ),
