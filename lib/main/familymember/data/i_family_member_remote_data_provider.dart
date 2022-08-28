@@ -8,4 +8,5 @@ abstract class IFamilyMemberRemoteDataProvider extends IRemoteDataProvider{
  Future addFamilyMember(String path,dynamic data);
  Future updateFamilyMember(String path,FamilyMember familyMember);
  Future getOTP(String path);
+ Future getUser(String path);
 }

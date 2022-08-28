@@ -1,4 +1,5 @@
 
+import 'package:cmed_user_app_flutter/main/familymember/addfamilymember/dto/user_dto.dart';
 import 'package:cmed_user_app_flutter/main/familymember/managefamilymember/presentation/controller/manage_family_member_controller.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:get/get.dart';
@@ -7,15 +8,18 @@ import '../../../../auth/signup/domain/sign_up_dto.dart';
 import '../../dto/family_member_otp_response.dart';
 
 class AddFamilyMemberController extends ManageFamilyMemberController {
+  var isUserFound = false.obs;
 
   late TextEditingController phoneNumController ;
   final GlobalKey<FormState> addFamilyMemberFormKey = GlobalKey<FormState>();
+  String userName = '';
 
 
   AddFamilyMemberController({required familyMemberRepository}) : super(familyMemberRepository:familyMemberRepository);
 
   var hasCMEDAccount = 0.obs;
   var isSelectOption = false.obs;
+  var isLoadingForUser = false.obs;
   SignUpDTO? signUpDTO;
   FamilyMemberOTPResponse? familyMemberOTPResponse;
 
@@ -23,6 +27,24 @@ class AddFamilyMemberController extends ManageFamilyMemberController {
   void onInit(){
     super.onInit();
     phoneNumController = TextEditingController();
+
+  }
+
+  getUser(){
+    if(isLoadingForUser.isTrue) return;
+    isLoadingForUser.value = true;
+    if(hasCMEDAccount.value ==0){
+      familyMemberRepository?.getUser(AllUrl.getUserByUsernameUrl(phoneNumController.text.trim())).then((value){
+        if(value != null && value is UserDTO){
+          isUserFound.value = true;
+           userName = value.firstName!;
+        }
+        else {
+          isUserFound.value = false;
+        }
+        isLoadingForUser.value = false;
+      });
+    }
 
   }
 

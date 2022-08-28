@@ -1,4 +1,5 @@
 
+import 'package:cmed_user_app_flutter/main/familymember/addfamilymember/dto/user_dto.dart';
 import 'package:cmed_user_app_flutter/main/familymember/domain/dto/family_member_dto.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get_connect/http/src/response/response.dart';
@@ -45,6 +46,16 @@ class FamilyMemberDataProvider extends IFamilyMemberRemoteDataProvider {
   Future<Response<FamilyMemberOTPResponse>?> getOTP(String path) async {
     initDecoder((data) =>   FamilyMemberOTPResponse.fromJson(data));
     final Response<FamilyMemberOTPResponse>? response = await getDataWithAuthorization<FamilyMemberOTPResponse>(path);
+    if (response != null && response.isOk) {
+      debugPrint("response:$response");
+    }
+    return response;
+  }
+
+  @override
+  Future<Response<UserDTO>?> getUser(String path) async {
+    initDecoder((data) =>   UserDTO.fromJson(data));
+    final Response<UserDTO>? response = await getDataWithAuthorization<UserDTO>(path);
     if (response != null && response.isOk) {
       debugPrint("response:$response");
     }

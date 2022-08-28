@@ -141,7 +141,7 @@ class AddFamilyMemberPage extends GetView<AddFamilyMemberController> {
                               child: CMEDWhiteElevatedButton(
                                 'label_next'.tr,
                                     () => {
-                                      if(controller.hasCMEDAccount == 1){
+                                      if(controller.hasCMEDAccount.value == 1){
                                         CMEDDialogs.showDoubleButtonDialog(
                                             'register ${controller
                                                 .phoneNumController
@@ -151,18 +151,32 @@ class AddFamilyMemberPage extends GetView<AddFamilyMemberController> {
                                             {
                                               controller.getFamilyMemberOTP()
                                             })
-                                      }else if (controller.hasCMEDAccount == 0){
-                                        CMEDDialogs.showDoubleButtonDialog(
-                                            'add as a family member',
-                                            centerImageUrl: 'assets/images/family_member.svg',
-                                            onPositiveButtonClick: () =>
-                                            {
-                                             // controller.getFamilyMemberOTP()
-                                            })
+                                      }else if (controller.hasCMEDAccount.value == 0){
+                                        controller.getUser(),
+
                                       }
                                 },
                               ),
                             ),
+                            Obx(() {
+                              if (controller.isUserFound.value && controller.hasCMEDAccount.value == 0) {
+                                Future.delayed(Duration.zero, () async {
+                                  CMEDDialogs.showDoubleButtonDialog(
+                                      '${controller
+                                          .userName
+                                          .toString()} will be added as a family member.',
+                                      centerImageUrl: 'assets/images/family_member.svg',
+                                      onPositiveButtonClick: () =>
+                                      {
+                                        controller.getFamilyMemberOTP()
+                                      });
+                                });
+                              }
+                              return Visibility(
+                                  visible: controller.isLoadingForUser.value,
+                                  child: const Center(
+                                      child: CircularProgressIndicator()));
+                            }),
                           ],
                         ),
                           Obx(() {
