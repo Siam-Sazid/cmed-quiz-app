@@ -1,14 +1,12 @@
 
+import 'package:cmed_user_app_flutter/main/profile/presentation/controller/i_profile_controller.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
-import '../../../../base/base_controller.dart';
-import '../../../../base/base_repositroy.dart';
 
-class ProfileTabController extends IBaseController  with SingleGetTickerProviderMixin {
+class ProfileTabController extends IProfileController  with SingleGetTickerProviderMixin {
   late TabController tabController;
-  final IBaseRepository? repository;
-  ProfileTabController({ this.repository});
+  ProfileTabController({repository}):super(repository);
 
   @override
   void onInit() {

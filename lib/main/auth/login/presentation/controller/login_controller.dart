@@ -80,6 +80,9 @@ class LoginController extends IBaseController {
           }
           List<MasterDataDTO>? relationList = value.where((element) => element.type == MasterDataTypeConstant.TYPE_RELATION).toList();
           getStorage.write(MasterDataTypeConstant.TYPE_RELATION_KEY, jsonEncode(relationList));
+
+          List<MasterDataDTO>? occupationList = value.where((element) => element.type == MasterDataTypeConstant.TYPE_OCCUPATION).toList();
+          getStorage.write(MasterDataTypeConstant.TYPE_OCCUPATION_KEY, jsonEncode(occupationList));
         }
         _setPreferenceData(responseDTO);
         isSuccess.value = true;
