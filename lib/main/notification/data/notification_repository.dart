@@ -1,8 +1,12 @@
+import 'dart:ffi';
+
+import 'package:cmed_user_app_flutter/main/notification/domain/dto/notification_dto.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-import '../../../base/base_response_dto.dart';
+
 import '../../auth/login/domain/dto/user_dto.dart';
-import '../domain/dto/notification_dto.dart';
+import '../domain/dto/get_notification_response_dto.dart';
+import '../domain/dto/unseen_notification_count_dto.dart';
 import 'i_notification_base_repository.dart';
 import 'i_notification_remote_data_provider.dart';
 
@@ -12,10 +16,19 @@ class NotificationRepository implements INotificationBaseRepository {
   NotificationRepository(this.provider);
 
   @override
-  Future<Response<BaseResponseDTO<List<NotificationDTO>>>> receiveData(String param) async {
-    final response = await provider.receiveData(param);
-    debugPrint("response:$response");
-    return response;
+  Future<List<NotificationDTO?>?> receiveData(String param) async {
+    try {
+      Response<GetNotificationResponseDTO?>? response = await provider.receiveData(param);
+      if (response == null) return null;
+      if (response.status.hasError) {
+        return null;
+      } else {
+        return response.body?.content;
+      }
+    } catch (e) {
+      debugPrint("$e");
+      return null;
+    }
   }
 
   @override
@@ -29,15 +42,35 @@ class NotificationRepository implements INotificationBaseRepository {
   }
 
   @override
-  Future receiveNotification(String path) {
-    // TODO: implement receiveNotification
-    throw UnimplementedError();
+  Future<NotificationDTO?> receiveNotification(String path) async {
+    try {
+      Response<NotificationDTO?>? response = await provider.receiveNotification(path);
+      if (response == null) return null;
+      if (response.status.hasError) {
+        return null;
+      } else {
+        return response.body;
+      }
+    } catch (e) {
+      debugPrint("$e");
+      return null;
+    }
   }
 
   @override
-  Future receiveUnseenNotificationCount(String path) {
-    // TODO: implement receiveUnseenNotificationCount
-    throw UnimplementedError();
+  Future<UnviewedNotificationDTO?> receiveUnseenNotificationCount(String path) async {
+    try {
+      Response<UnviewedNotificationDTO?>? response = await provider.receiveUnseenNotificationCount(path);
+      if (response == null) return null;
+      if (response.status.hasError) {
+        return null;
+      } else {
+        return response.body;
+      }
+    } catch (e) {
+      debugPrint("$e");
+      return null;
+    }
   }
 
   @override
@@ -53,20 +86,50 @@ class NotificationRepository implements INotificationBaseRepository {
   }
 
   @override
-  Future updateNotificationCounter(String path) {
-    // TODO: implement updateNotificationCounter
-    throw UnimplementedError();
+  Future<Response<void>?> updateNotificationCounter(String path) async {
+    try {
+      Response<void>? response = await provider.updateNotificationCounter(path);
+      if (response == null) return null;
+      if (response.status.hasError) {
+        return null;
+      } else {
+        return response;
+      }
+    } catch (e) {
+      debugPrint("$e");
+      return null;
+    }
   }
 
   @override
-  Future updateReadDurationRemote(String path) {
-    // TODO: implement updateReadDurationRemote
-    throw UnimplementedError();
+  Future<Response<void>?> updateReadDurationRemote(String path) async {
+    try {
+      Response<void>? response = await provider.updateReadDurationRemote(path);
+      if (response == null) return null;
+      if (response.status.hasError) {
+        return null;
+      } else {
+        return response;
+      }
+    } catch (e) {
+      debugPrint("$e");
+      return null;
+    }
   }
 
   @override
-  Future updateViewStatus(String path) {
-    // TODO: implement updateViewStatus
-    throw UnimplementedError();
+  Future<Response<void>?> updateViewStatus(String path, query) async {
+    try {
+      Response<void>? response = await provider.updateViewStatus(path, query);
+      if (response == null) return null;
+      if (response.status.hasError) {
+        return null;
+      } else {
+        return response;
+      }
+    } catch (e) {
+      debugPrint("$e");
+      return null;
+    }
   }
 }
