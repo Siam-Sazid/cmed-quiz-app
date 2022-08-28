@@ -1,7 +1,9 @@
+import 'package:cached_network_image/cached_network_image.dart';
 import 'package:cmed_user_app_flutter/utils/text_utils.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/svg.dart';
 
+import '../../env/environment.dart';
 import '../../utils/color_util.dart';
 import '../../utils/url_utils.dart';
 import 'dto/cmed_add_dto.dart';
@@ -38,7 +40,23 @@ class ItemCmedVideoAds extends StatelessWidget {
                       padding: const EdgeInsets.all(8),
                       child: ClipRRect(
                         borderRadius: BorderRadius.circular(6),
-                        child: Image.network(item.getProfileImage()),
+                          child: CachedNetworkImage(
+                              imageUrl: item.getProfileImage(),
+                              imageBuilder: (context, imageProvider) => Container(
+                                decoration: BoxDecoration(
+                                  image: DecorationImage(
+                                    fit: BoxFit.cover,
+                                    image: imageProvider,
+                                  ),
+                                ),
+                              ),
+                              placeholder: (context, url) =>  Icon(
+                                  Icons.downloading,
+                                  color: Environment.environment?.primaryAccent
+                              ),
+                              errorWidget: (context, url, error) =>
+                                  SvgPicture.asset("assets/images/common/img_placeholder_stethoscope.svg",width:(MediaQuery.of(context).size.width)-60,fit: BoxFit.cover,)
+                          )
                       ),
                     ),
                   ),
