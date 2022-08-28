@@ -8,6 +8,7 @@ import '../../../../../api/all_url.dart';
 import '../../../../../base/base_controller.dart';
 import '../../../../../base/base_repositroy.dart';
 import '../../../../../prefkey/pref_key.dart';
+import '../../../../../utils/toast_utils.dart';
 import '../../../login/domain/dto/login_response_dto.dart';
 import '../../../login/domain/dto/user_dto.dart';
 import '../../../signup/domain/sign_up_dto.dart';
@@ -68,6 +69,7 @@ class VerificationCodeController extends IBaseController {
         isSuccess.value = true;
       } else {
         isSuccess.value = false;
+        CMEDToastUtils.showErrorToast('error_massage_something_wrong'.tr);
       }
       isLoading.value = false;
     });

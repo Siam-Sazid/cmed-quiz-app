@@ -186,6 +186,7 @@ class FamilyMemebrOtpVerificationCodePage
                                 ),
                               ),
                               onEnd: () {
+                                controller.isSendOtpVisible.value == true;
                                 print("Timer finished");
                               },
                               timeTextStyle: const TextStyle(
@@ -211,7 +212,7 @@ class FamilyMemebrOtpVerificationCodePage
                                 children: [
                                   Expanded(
                                     child: CMEDWhiteElevatedButton(
-                                      'label_verify'.tr,
+                                      'label_register'.tr,
                                       () => {
                                         controller.otpCheck()
                                         // Get.toNamed(ChangedPasswordPage.PATH),
@@ -261,12 +262,19 @@ class FamilyMemebrOtpVerificationCodePage
                         const SizedBox(
                           height: 16.0,
                         ),
-                        Text('label_send_the_code_again'.tr,
-                            style: const TextStyle(
-                              fontSize: 14,
-                              color: CMEDColor.primaryColor,
-                              fontWeight: FontWeight.bold,
-                            )),
+                        Obx(() {
+                          return Visibility(
+                            visible: controller.isSendOtpVisible.value,
+                            child: Text('label_send_the_code_again'.tr,
+                                style: const TextStyle(
+                                  fontSize: 14,
+                                  color: CMEDColor.primaryColor,
+                                  fontWeight: FontWeight.bold,
+                                )),
+                          );
+
+                        },
+                        ),
                       ],
                     ),
                   ),

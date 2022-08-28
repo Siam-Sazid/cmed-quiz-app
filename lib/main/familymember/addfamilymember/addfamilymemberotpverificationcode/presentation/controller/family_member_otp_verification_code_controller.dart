@@ -16,6 +16,7 @@ import '../../../../managefamilymember/presentation/controller/manage_family_mem
 class FamilyMemberOtpVerificationCodeController extends ManageFamilyMemberController {
   var isLoggedIn = false.obs;
   var isUserAdd = false.obs;
+  var isSendOtpVisible = false.obs;
   var tokenMatch = ''.obs;
   // final IBaseRepository repository;
 
