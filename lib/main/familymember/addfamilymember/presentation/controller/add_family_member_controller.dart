@@ -4,6 +4,7 @@ import 'package:flutter/cupertino.dart';
 import 'package:get/get.dart';
 
 import '../../../../../api/all_url.dart';
+import '../../../../../utils/toast_utils.dart';
 import '../../../../auth/signup/domain/sign_up_dto.dart';
 import '../../dto/family_member_otp_response.dart';
 
@@ -62,6 +63,7 @@ class AddFamilyMemberController extends ManageFamilyMemberController {
           );
         } else {
           isUserFound.value = false;
+          CMEDToastUtils.showErrorToast('error_massage_user_not_found'.tr);
         }
         isLoadingForUser.value = false;
       });

@@ -157,6 +157,7 @@ class Languages extends Translations {
           'label_verification': 'Verification',
 
           'error_massage_something_wrong': 'Something went wrong, please try again later.',
+          'error_massage_user_not_found': 'User not found',
 
         },
         'bn_BD': {
@@ -313,6 +314,7 @@ class Languages extends Translations {
           'error_massage_otp_not_matched': 'otp not matched',
           'label_verification': 'Verification',
           'error_massage_something_wrong': 'Something went wrong, please try again later.',
+          'error_massage_user_not_found': 'User not found',
         },
       };
 }

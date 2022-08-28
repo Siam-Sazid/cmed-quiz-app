@@ -9,6 +9,7 @@ import 'package:get/get.dart';
 import '../../../../../../api/all_url.dart';
 import '../../../../../../base/base_controller.dart';
 import '../../../../../../base/base_repositroy.dart';
+import '../../../../../../utils/toast_utils.dart';
 import '../../../../domain/dto/family_member_dto.dart';
 import '../../../../managefamilymember/presentation/controller/manage_family_member_controller.dart';
 
@@ -100,6 +101,7 @@ class FamilyMemberOtpVerificationCodeController extends ManageFamilyMemberContro
             isUserAdd.value = true;
           } else {
             isUserAdd.value = false;
+            CMEDToastUtils.showErrorToast('error_massage_something_wrong'.tr);
           }
           isLoading.value = false;
         });

@@ -7,6 +7,7 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
 import '../../../../../../api/all_url.dart';
+import '../../../../../../utils/toast_utils.dart';
 import '../../../../domain/dto/family_member_dto.dart';
 import '../../../../managefamilymember/presentation/controller/manage_family_member_controller.dart';
 
@@ -104,6 +105,7 @@ class RegisterFamilyMemberController extends ManageFamilyMemberController {
         isSuccess.value = true;
       } else {
         isSuccess.value = false;
+        CMEDToastUtils.showErrorToast('error_massage_something_wrong'.tr);
       }
       isLoading.value = false;
     });

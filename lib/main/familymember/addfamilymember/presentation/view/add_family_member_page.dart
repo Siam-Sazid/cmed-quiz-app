@@ -135,29 +135,33 @@ class AddFamilyMemberPage extends GetView<AddFamilyMemberController> {
                       const EdgeInsets.symmetric(vertical: 8.0, horizontal: 12.0),
                       child: Stack(
                         children: [
-                        Row(
-                          children: [
-                            Expanded(
-                              child: CMEDWhiteElevatedButton(
-                                'label_next'.tr,
-                                    () => {
-                                      if(controller.hasCMEDAccount.value == 1){
-                                        CMEDDialogs.showDoubleButtonDialog(
-                                            'register ${controller
-                                                .phoneNumController
-                                                .text} as a new user',
-                                            centerImageUrl: 'assets/images/family_member.svg',
-                                            onPositiveButtonClick: () =>
-                                            {
-                                              controller.getFamilyMemberOTP()
-                                            })
-                                      }else if (controller.hasCMEDAccount.value == 0){
-                                        controller.getUser(),
+                        Stack(
+                          children:[ Row(
+                            children: [
+                              Expanded(
+                                child: CMEDWhiteElevatedButton(
+                                  'label_next'.tr,
+                                      () => {
+                                        if(controller.hasCMEDAccount.value == 1){
+                                          CMEDDialogs.showDoubleButtonDialog(
+                                              'register ${controller
+                                                  .phoneNumController
+                                                  .text} as a new user',
+                                              centerImageUrl: 'assets/images/family_member.svg',
+                                              onPositiveButtonClick: () =>
+                                              {
+                                                controller.getFamilyMemberOTP()
+                                              })
+                                        }else if (controller.hasCMEDAccount.value == 0){
+                                          controller.getUser(),
 
-                                      }
-                                },
+                                        }
+                                  },
+                                ),
                               ),
-                            ),
+
+                            ],
+                          ),
                             Obx(() {
                               if (controller.isUserFound.value && controller.hasCMEDAccount.value == 0) {
                                 Future.delayed(Duration.zero, () async {
@@ -177,7 +181,7 @@ class AddFamilyMemberPage extends GetView<AddFamilyMemberController> {
                                   child: const Center(
                                       child: CircularProgressIndicator()));
                             }),
-                          ],
+                ],
                         ),
                           Obx(() {
                             if (controller.isSuccess.value) {
