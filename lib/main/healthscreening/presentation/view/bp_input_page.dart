@@ -1,8 +1,8 @@
-import 'package:cmed_user_app_flutter/main/healthrecord/bindings/screening_report_details_binding.dart';
 import 'package:cmed_user_app_flutter/main/healthrecord/presentation/view/screening_report_details.dart';
 import 'package:cmed_user_app_flutter/main/healthscreening/presentation/controller/bp_input_controller.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
+
 import '../../../../utils/color_util.dart';
 import '../../../../utils/text_utils.dart';
 import '../../../../widget/cmed_header_with_back.dart';
@@ -46,33 +46,35 @@ class BpInputPage extends GetView<BpInputController> {
                             height: 4,
                           ),
                           Padding(
-                            padding: const EdgeInsets.symmetric(horizontal: 2.0),
+                            padding:
+                                const EdgeInsets.symmetric(horizontal: 2.0),
                             child: Text(
                               'input_label_systolic_bp'.tr,
                               style: CMEDTextUtils.inputTextLabelStyle,
                             ),
                           ),
                           CMEDTextField('input_hint_systolic_bp'.tr,
-                              textEditingController: controller.systolicController,
-                              onSaved: (value) {
-                            controller.systolic = value!;
-                          },
-                              onValidator: (value) {
-                                return controller.validateSystolic(value!);
-                              }),
+                              inputType: TextInputType.number,
+                              textEditingController:
+                                  controller.systolicController,
+                              onSaved: (value) {}, onValidator: (value) {
+                            return controller.validateSystolic(value!);
+                          }),
                           const SizedBox(
                             height: 4,
                           ),
                           Text('input_label_diastolic_bp'.tr,
                               style: CMEDTextUtils.inputTextLabelStyle),
-                          CMEDTextField('input_hint_systolic_bp'.tr,
-                            textEditingController: controller.diastolicController,
-                            onSaved: (value) {
-                              controller.diastolic = value!;
-                            },
+                          CMEDTextField(
+                            'input_hint_systolic_bp'.tr,
+                            inputType: TextInputType.number,
+                            textEditingController:
+                                controller.diastolicController,
+                            onSaved: (value) {},
                             onValidator: (value) {
                               return controller.validateDiastolic(value!);
-                            },),
+                            },
+                          ),
                           const SizedBox(
                             height: 4,
                           ),
@@ -80,28 +82,35 @@ class BpInputPage extends GetView<BpInputController> {
                             'input_label_pulse_rate'.tr,
                             style: CMEDTextUtils.inputTextLabelStyle,
                           ),
-                          CMEDTextField('input_hint_bpm'.tr,),
+                          CMEDTextField('input_hint_bpm'.tr,
+                              inputType: TextInputType.number,
+                              textEditingController:
+                                  controller.pulseController,
+                              onSaved: (value) {}, onValidator: (value) {
+                            return controller.validatePulse(value!);
+                          }),
                         ],
                       ),
                     ),
                   ),
                 ),
                 Padding(
-                  padding:
-                      const EdgeInsets.symmetric(vertical: 8.0, horizontal: 12.0),
+                  padding: const EdgeInsets.symmetric(
+                      vertical: 8.0, horizontal: 12.0),
                   child: Stack(
-                    children :[ Row(
-                      children: [
-                        Expanded(
-                          child: CMEDWhiteElevatedButton(
-                            'label_enter'.tr,
-                            () => {
-                              controller.sendBpMeasurement(),
-                            },
+                    children: [
+                      Row(
+                        children: [
+                          Expanded(
+                            child: CMEDWhiteElevatedButton(
+                              'label_enter'.tr,
+                              () => {
+                                controller.sendBpAndPulseMeasurement(),
+                              },
+                            ),
                           ),
-                        ),
-                      ],
-                    ),
+                        ],
+                      ),
                       Obx(() {
                         if (controller.isSuccess.value) {
                           Future.delayed(Duration.zero, () async {
@@ -109,7 +118,7 @@ class BpInputPage extends GetView<BpInputController> {
                                 arguments: [
                                   {
                                     "screeningReport":
-                                    controller.screeningReport.value
+                                        controller.screeningReport.value
                                   }
                                 ]);
                           });

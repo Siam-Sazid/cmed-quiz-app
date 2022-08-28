@@ -470,3 +470,7 @@ enum BPAttribute {
   SYSTOLIC,
   DIASTOLIC;
 }
+
+enum PulseAttribute {
+  PULSE_RATE;
+}

@@ -1,6 +1,7 @@
 import 'package:cmed_user_app_flutter/api/all_url.dart';
 import 'package:cmed_user_app_flutter/main/healthrecord/data/screening_report_repository.dart';
 import 'package:cmed_user_app_flutter/main/healthrecord/domain/dto/measurement_dto.dart';
+import 'package:cmed_user_app_flutter/main/healthscreening/measurementconstants.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
@@ -15,34 +16,73 @@ class BpInputController extends IBaseController {
 
   late TextEditingController systolicController;
   late TextEditingController diastolicController;
+  late TextEditingController pulseController;
 
   var screeningReport = MeasurementDTO().obs;
-
-  var systolic = '';
-  var diastolic = '';
 
   @override
   void onInit() {
     super.onInit();
     systolicController = TextEditingController();
     diastolicController = TextEditingController();
+    pulseController = TextEditingController();
   }
 
   String? validateSystolic(String value) {
-    if (!GetUtils.isNumericOnly(value)) {
+    if (!GetUtils.isNumericOnly(value) || !GetUtils.isNumericOnly(diastolicController.value.text)) {
       return 'error_message_invalid_range'.tr;
+    }
+    if (GetUtils.isGreaterThan(
+            double.parse(value), MeasurementConstant.MAX_SYSTOLIC) ||
+        GetUtils.isLowerThan(
+            double.parse(value), MeasurementConstant.MIN_SYSTOLIC)) {
+      return 'error_message_invalid_range'.tr;
+    }
+    if (diastolicController.value.text.isBlank == false &&
+        (GetUtils.isEqual(double.parse(value),
+                double.parse(diastolicController.value.text)) ||
+            GetUtils.isLowerThan(double.parse(value),
+                double.parse(diastolicController.value.text)))) {
+      return 'error_systolic_is_equal_or_less_than_diastolic'.tr;
     }
     return null;
   }
 
   String? validateDiastolic(String value) {
+    if (!GetUtils.isNumericOnly(value) || !GetUtils.isNumericOnly(systolicController.value.text)) {
+      return 'error_message_invalid_range'.tr;
+    }
+    if (GetUtils.isGreaterThan(
+            double.parse(value), MeasurementConstant.MAX_DIASTOLIC) ||
+        GetUtils.isLowerThan(
+            double.parse(value), MeasurementConstant.MIN_DIASTOLIC)) {
+      return 'error_message_invalid_range'.tr;
+    }
+    if (systolicController.value.text.isBlank == false &&
+        (GetUtils.isEqual(double.parse(value),
+                double.parse(systolicController.value.text)) ||
+            GetUtils.isGreaterThan(double.parse(value),
+                double.parse(systolicController.value.text)))) {
+      return 'error_diastolic_is_equal_or_greater_than_systolic'.tr;
+    }
+    return null;
+  }
+
+  String? validatePulse(String value) {
+    if(value.isEmpty) return null;
     if (!GetUtils.isNumericOnly(value)) {
+      return 'error_message_invalid_range'.tr;
+    }
+    if (GetUtils.isGreaterThan(
+            double.parse(value), MeasurementConstant.MAX_PULSE) ||
+        GetUtils.isLowerThan(
+            double.parse(value), MeasurementConstant.MIN_PULSE)) {
       return 'error_message_invalid_range'.tr;
     }
     return null;
   }
 
-  void sendBpMeasurement() {
+  void sendBpAndPulseMeasurement() {
     if (isLoading.isTrue) return;
     final isValid = screeningReportFormKey.currentState!.validate();
     if (!isValid) return;
@@ -55,9 +95,42 @@ class BpInputController extends IBaseController {
         measurementTypeCodeId: MeasurementType.BP.value,
         measuredAt: DateTime.now().millisecondsSinceEpoch,
         inputs: {
-          BPAttribute.SYSTOLIC.name: double.parse(systolic),
-          BPAttribute.DIASTOLIC.name: double.parse(diastolic)
+          BPAttribute.SYSTOLIC.name:
+              double.parse(systolicController.value.text),
+          BPAttribute.DIASTOLIC.name:
+              double.parse(diastolicController.value.text)
         });
+
+    if(pulseController.value.text.isNotEmpty) {
+      var pulseMeasurement = MeasurementDTO(
+          userId: selectedUserDTO?.loggedUserProfile?.userId,
+          measurementTypeCodeId: MeasurementType.PULSE_RATE.value,
+          measuredAt: DateTime
+              .now()
+              .millisecondsSinceEpoch,
+          inputs: {
+            PulseAttribute.PULSE_RATE.name:
+            double.parse(pulseController.value.text),
+          });
+
+      repository
+          .sendData(AllUrl.addMeasurementUrl(), (pulseMeasurement).toJson())
+          .then((value) {
+            sendBP(measurement);
+      });
+    } else {
+      sendBP(measurement);
+    }
+  }
+
+  @override
+  void onClose() {
+    super.onClose();
+    systolicController.dispose();
+    diastolicController.dispose();
+  }
+
+  void sendBP(MeasurementDTO measurement) {
     repository
         .sendData(AllUrl.addMeasurementUrl(), (measurement).toJson())
         .then((value) {
@@ -68,12 +141,5 @@ class BpInputController extends IBaseController {
         isSuccess.value = true;
       }
     });
-  }
-
-  @override
-  void onClose() {
-    super.onClose();
-    systolicController.dispose();
-    diastolicController.dispose();
   }
 }

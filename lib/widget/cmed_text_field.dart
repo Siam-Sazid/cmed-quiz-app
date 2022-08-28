@@ -9,6 +9,7 @@ class CMEDTextField extends BaseStatelessWidget {
   TextEditingController? textEditingController;
   Function? onSaved;
   Function? onValidator;
+  TextInputType? inputType;
 
   CMEDTextField(
     this.hintText, {
@@ -18,6 +19,7 @@ class CMEDTextField extends BaseStatelessWidget {
     this.textEditingController,
     this.onSaved,
     this.onValidator,
+    this.inputType,
   }) : super(key: key);
 
   @override
@@ -45,6 +47,7 @@ class CMEDTextField extends BaseStatelessWidget {
                 onSaved!(value!);
               }
             },
+            keyboardType: inputType,
             validator: (value){
               if(onValidator!=null){
                 return onValidator!(value);
@@ -54,6 +57,7 @@ class CMEDTextField extends BaseStatelessWidget {
             } ,
             decoration: InputDecoration(
               hintText: hintText,
+              errorMaxLines: 2,
               border: InputBorder.none,
               hintStyle: const TextStyle(
                   color: CMEDColor.textFieldHintColor, fontSize: 14),

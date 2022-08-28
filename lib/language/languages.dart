@@ -156,6 +156,9 @@ class Languages extends Translations {
           'error_message_invalid_range': 'Please enter valid range',
           'error_massage_something_wrong': 'Something went wrong, please try again later.',
 
+          'error_systolic_is_equal_or_less_than_diastolic': 'Systolic cannot be equal or less than diastolic',
+          'error_diastolic_is_equal_or_greater_than_systolic': 'Diastolic cannot be equal or greater than systolic',
+
         },
         'bn_BD': {
           'greeting': 'হ্যালো',
@@ -310,6 +313,9 @@ class Languages extends Translations {
           'error_massage_for_last_name': 'Last Name Is empty',
           'error_massage_something_wrong': 'Something went wrong, please try again later.',
           'error_message_invalid_range': 'Please enter valid range',
+
+          'error_systolic_is_equal_or_less_than_diastolic': 'Systolic cannot be equal or less than diastolic',
+          'error_diastolic_is_equal_or_greater_than_systolic': 'Diastolic cannot be equal or greater than systolic',
         },
       };
 }
