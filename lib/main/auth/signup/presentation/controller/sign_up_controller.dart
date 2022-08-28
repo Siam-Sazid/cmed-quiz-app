@@ -7,6 +7,7 @@ import 'package:get/get.dart';
 import '../../../../../api/all_url.dart';
 import '../../../../../base/base_controller.dart';
 import '../../../../../base/base_repositroy.dart';
+import '../../../../../utils/toast_utils.dart';
 
 class SignUpController extends IBaseController {
 
@@ -92,6 +93,7 @@ class SignUpController extends IBaseController {
         isSuccess.value = true;
       }else {
         isSuccess.value = false;
+        CMEDToastUtils.showErrorToast('error_massage_something_wrong'.tr);
       }
       isLoading.value = false;
 

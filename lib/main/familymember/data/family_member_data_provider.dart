@@ -1,4 +1,5 @@
 
+import 'package:cmed_user_app_flutter/main/familymember/addfamilymember/dto/user_dto.dart';
 import 'package:cmed_user_app_flutter/main/familymember/domain/dto/family_member_dto.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get_connect/http/src/response/response.dart';
@@ -14,9 +15,13 @@ class FamilyMemberDataProvider extends IFamilyMemberRemoteDataProvider {
   }
 
   @override
-  Future addFamilyMember(String path,FamilyMember familyMember) {
-    // TODO: implement addFamilyMember
-    throw UnimplementedError();
+  Future addFamilyMember(String path,dynamic data) async {
+    initDecoder((data) =>   FamilyMember.fromJson(data));
+    final Response<FamilyMember>? response = await postDataWithAuthorization<FamilyMember>(path,data);
+    if (response != null && response.isOk) {
+      debugPrint("response:$response");
+    }
+    return response;
   }
 
   @override
@@ -25,7 +30,6 @@ class FamilyMemberDataProvider extends IFamilyMemberRemoteDataProvider {
     final Response<GetFamilyMemberResponseDTO?>? response = await getDataWithAuthorization<GetFamilyMemberResponseDTO?>(path);
     return response;
   }
-
   @override
   Future sendData(String param,data) {
     // TODO: implement sendData
@@ -38,9 +42,20 @@ class FamilyMemberDataProvider extends IFamilyMemberRemoteDataProvider {
     throw UnimplementedError();
   }
 
+  @override
   Future<Response<FamilyMemberOTPResponse>?> getOTP(String path) async {
     initDecoder((data) =>   FamilyMemberOTPResponse.fromJson(data));
     final Response<FamilyMemberOTPResponse>? response = await getDataWithAuthorization<FamilyMemberOTPResponse>(path);
+    if (response != null && response.isOk) {
+      debugPrint("response:$response");
+    }
+    return response;
+  }
+
+  @override
+  Future<Response<UserDTO>?> getUser(String path) async {
+    initDecoder((data) =>   UserDTO.fromJson(data));
+    final Response<UserDTO>? response = await getDataWithAuthorization<UserDTO>(path);
     if (response != null && response.isOk) {
       debugPrint("response:$response");
     }

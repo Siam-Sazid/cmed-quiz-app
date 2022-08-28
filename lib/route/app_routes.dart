@@ -28,9 +28,13 @@ import '../main/auth/signup/bindings/sign_up_binding.dart';
 import '../main/auth/signup/presentation/view/sign_up_page.dart';
 import '../main/contact/bindings/contact_cmed_binding.dart';
 import '../main/contact/presentation/view/contact_cmed_details.dart';
+import '../main/familymember/addfamilymember/addfamilymemberotpverificationcode/bindings/family_member_otp_verification_code_binding.dart';
+import '../main/familymember/addfamilymember/addfamilymemberotpverificationcode/presentation/view/family_member_otp_verification_code_page.dart';
 import '../main/familymember/addfamilymember/bindings/add_family_member_binding.dart';
 import '../main/familymember/addfamilymember/presentation/view/add_family_member_approval_code_page.dart';
 import '../main/familymember/addfamilymember/presentation/view/add_family_member_page.dart';
+import '../main/familymember/addfamilymember/registerfamilymember/bindings/register_family_member_binding.dart';
+import '../main/familymember/addfamilymember/registerfamilymember/presentation/view/register_family_member_page.dart';
 import '../main/familymember/managefamilymember/bindings/edit_family_member_binding.dart';
 import '../main/familymember/managefamilymember/bindings/manage_family_member_binding.dart';
 import '../main/familymember/managefamilymember/presentation/view/edit_family_member_page.dart';
@@ -94,8 +98,9 @@ class AppRoutes {
     list.add(GetPage(
         name: HomePage.PATH, binding: HomeBinding(), page: () => HomePage()));
     list.add(GetPage(name: PaymentPage.PATH, page: () => PaymentPage()));
-    list.add(GetPage(
-        name: AddFamilyMemberPage.PATH,binding:AddFamilyMemberBinding(), page: () => AddFamilyMemberPage()));
+    list.add(GetPage(name: AddFamilyMemberPage.PATH,binding:AddFamilyMemberBinding(), page: () => AddFamilyMemberPage()));
+    list.add(GetPage(name: FamilyMemebrOtpVerificationCodePage.PATH,binding:FamilyMemberOtpVerificationCodeBinding(), page: () => FamilyMemebrOtpVerificationCodePage()));
+    list.add(GetPage(name: RegisterFamilyMemberPage.PATH,binding:RegisterFamilyMemberBinding(), page: () => RegisterFamilyMemberPage()));
     list.add(GetPage(
         name: AddFamilyMemberApprovalCodePage.PATH,
         page: () => AddFamilyMemberApprovalCodePage()));

@@ -52,7 +52,7 @@ class VerificationCodePage extends GetView<VerificationCodeController> {
                         color: CMEDColor.blackColor,
                         fontWeight: FontWeight.bold,
                       )),
-                  const Text("to 01625264703",
+                   Text('to ' + controller.phoneNumber.text,
                       style: TextStyle(
                         fontSize: 14,
                         color: CMEDColor.blackColor,
