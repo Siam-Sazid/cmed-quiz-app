@@ -11,9 +11,9 @@ class PersonalProfileController extends IProfileController {
   List<MasterDataDTO>? relationList = [];
   List<MasterDataDTO>? bloodGroupList = [];
   List<MasterDataDTO>? occupationList = [];
-  var relation = "".obs ;
   var bloodGroup = MasterDataDTO().obs ;
   var occupation = MasterDataDTO().obs ;
+
   PersonalProfileController({repository}) : super(repository);
 
   @override

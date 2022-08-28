@@ -236,7 +236,7 @@ class PersonalProfilePage extends GetView<PersonalProfileController> {
                                Padding(
                                  padding: const EdgeInsets.symmetric(horizontal: 2.0),
                                  child: Text(
-                                   '5 ft 9 in',
+                                 controller.height.value,
                                    style: CMEDTextUtils.inputTextLabelStyleForProfileValue,
                                  ),
                                ),
