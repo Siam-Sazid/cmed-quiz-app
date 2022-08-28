@@ -23,7 +23,7 @@ class ItemCmedVideoAds extends StatelessWidget {
         child: InkWell(
           onTap: () => {
             if (onClickAction != null) {onClickAction!()},
-            UrlUtils.launchURL(item.url?? '')
+            UrlUtils.launchURL(item.url ?? '')
           },
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.center,
@@ -32,31 +32,38 @@ class ItemCmedVideoAds extends StatelessWidget {
                 alignment: Alignment.center,
                 children: [
                   Container(
-                    margin: const EdgeInsets.symmetric(vertical: 12, horizontal: 8),
+                    margin:
+                        const EdgeInsets.symmetric(vertical: 12, horizontal: 8),
                     decoration: BoxDecoration(
                         borderRadius: BorderRadius.circular(8),
                         color: CMEDColor.cardBorderColor),
                     child: Padding(
                       padding: const EdgeInsets.all(8),
-                      child: ClipRRect(
-                        borderRadius: BorderRadius.circular(6),
-                          child: CachedNetworkImage(
-                              imageUrl: item.getProfileImage(),
-                              imageBuilder: (context, imageProvider) => Container(
-                                decoration: BoxDecoration(
-                                  image: DecorationImage(
-                                    fit: BoxFit.cover,
-                                    image: imageProvider,
-                                  ),
-                                ),
-                              ),
-                              placeholder: (context, url) =>  Icon(
-                                  Icons.downloading,
-                                  color: Environment.environment?.primaryAccent
-                              ),
-                              errorWidget: (context, url, error) =>
-                                  SvgPicture.asset("assets/images/common/img_placeholder_stethoscope.svg",width:(MediaQuery.of(context).size.width)-60,fit: BoxFit.cover,)
-                          )
+                      child: AspectRatio(
+                        aspectRatio: 2.2,
+                        child: ClipRRect(
+                            borderRadius: BorderRadius.circular(6),
+                            child: CachedNetworkImage(
+                                imageUrl: item.getProfileImage(),
+                                imageBuilder: (context, imageProvider) =>
+                                    Container(
+                                      decoration: BoxDecoration(
+                                        image: DecorationImage(
+                                          fit: BoxFit.cover,
+                                          image: imageProvider,
+                                        ),
+                                      ),
+                                    ),
+                                placeholder: (context, url) => Icon(
+                                    Icons.downloading,
+                                    color:
+                                        Environment.environment?.primaryAccent),
+                                errorWidget: (context, url, error) =>
+                                    SvgPicture.asset(
+                                      "assets/images/common/img_placeholder_stethoscope.svg",
+                                      width: MediaQuery.of(context).size.width,
+                                      fit: BoxFit.cover,
+                                    ))),
                       ),
                     ),
                   ),
@@ -66,7 +73,8 @@ class ItemCmedVideoAds extends StatelessWidget {
               Row(
                 children: [
                   Padding(
-                    padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
+                    padding:
+                        const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
                     child: Text(
                       item.title ?? '',
                       style: CMEDTextUtils.itemTitleTextStyle,
@@ -81,4 +89,3 @@ class ItemCmedVideoAds extends StatelessWidget {
     );
   }
 }
-

@@ -55,7 +55,7 @@ class AvailableDoctorAds extends StatelessWidget {
                       color: Environment.environment?.primaryAccent
                     ),
                     errorWidget: (context, url, error) =>
-                        SvgPicture.asset("assets/images/common/img_placeholder_person.svg",fit: BoxFit.cover,)
+                        SvgPicture.asset("assets/images/common/img_placeholder_stethoscope.svg",fit: BoxFit.cover,)
                   ),
                 ),
                     // child: Image.network(item.getProfileImage(), fit: BoxFit.cover,height: 100.0,)),
