@@ -281,10 +281,16 @@ class MeasurementDTO extends BaseDTO {
                   ? 0
                   : 2) ??
           "";
+    }  else if (measurementTypeCodeId == MeasurementType.SpO2.value) {
+      value = inputs!["SPO2"]?.toStringAsFixed(
+              inputs!["SPO2"]?.truncateToDouble() == inputs!["SPO2"] ? 0 : 2) ??
+          "";
+    }   else if (measurementTypeCodeId == MeasurementType.PULSE_RATE.value) {
+      value = inputs!["PULSE_RATE"]?.toStringAsFixed(
+              inputs!["PULSE_RATE"]?.truncateToDouble() == inputs!["PULSE_RATE"] ? 0 : 2) ??
+          "";
     } else if (measurementTypeCodeId == MeasurementType.BMI.value ||
         measurementTypeCodeId == MeasurementType.TEMP.value ||
-        measurementTypeCodeId == MeasurementType.SpO2.value ||
-        measurementTypeCodeId == MeasurementType.PULSE_RATE.value ||
         measurementTypeCodeId == MeasurementType.GLU.value) {
       value = result?.value?.toStringAsFixed(
               result?.value?.truncateToDouble() == result?.value ? 0 : 2) ??
@@ -473,4 +479,8 @@ enum BPAttribute {
 
 enum PulseAttribute {
   PULSE_RATE;
+}
+
+enum SPO2Attribute {
+  SPO2;
 }

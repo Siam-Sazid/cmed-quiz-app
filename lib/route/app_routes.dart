@@ -44,6 +44,7 @@ import '../main/healthrecord/presentation/view/prescription_details.dart';
 import '../main/healthrecord/presentation/view/prescription_list.dart';
 import '../main/healthrecord/presentation/view/screening_report_list.dart';
 import '../main/healthscreening/binding/bp_input_binding.dart';
+import '../main/healthscreening/binding/oxygen_saturation_input_binding.dart';
 import '../main/healthscreening/presentation/view/blood_glucose_input_page.dart';
 import '../main/healthscreening/presentation/view/blood_glucose_select_time_period_page.dart';
 import '../main/healthscreening/presentation/view/bmi_input_page.dart';
@@ -121,6 +122,7 @@ class AppRoutes {
         name: BloodGlucoseInputPage.PATH, page: () => BloodGlucoseInputPage()));
     list.add(GetPage(
         name: OxygenSaturationInputPage.PATH,
+        binding: OxygenSaturationInputBinding(),
         page: () => OxygenSaturationInputPage()));
     list.add(GetPage(name: TempInputPage.PATH, page: () => TempInputPage()));
     list.add(GetPage(name: BmiInputPage.PATH, page: () => BmiInputPage()));

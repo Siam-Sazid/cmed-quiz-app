@@ -128,6 +128,7 @@ class BpInputController extends IBaseController {
     super.onClose();
     systolicController.dispose();
     diastolicController.dispose();
+    pulseController.dispose();
   }
 
   void sendBP(MeasurementDTO measurement) {
