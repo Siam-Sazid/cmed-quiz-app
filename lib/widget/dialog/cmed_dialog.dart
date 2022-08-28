@@ -67,5 +67,45 @@ class CMEDDialogs {
         ));
   }
 
-  static void showSingleButtonDialog() {}
+  static void showSingleButtonDialog(String titleText,{String? positiveButtonText,String? centerImageUrl,Function? onButtonClick,}) {
+    Get.defaultDialog(
+        title: titleText,
+        titlePadding:
+        const EdgeInsets.symmetric(horizontal: 16.0, vertical: 16),
+        titleStyle: CMEDTextUtils.alertTitleTextStyle,
+        content: Column(
+          mainAxisAlignment: MainAxisAlignment.center,
+          children: [
+            SvgPicture.asset(
+                centerImageUrl ?? ''),
+            const SizedBox(
+              height: 16,
+            ),
+            Row(
+              crossAxisAlignment: CrossAxisAlignment.center,
+              mainAxisAlignment: MainAxisAlignment.center,
+              children: [
+                const SizedBox(
+                  width: 10,
+                ),
+                CMEDPrimaryElevatedButton(
+                  positiveButtonText ?? 'label_ok'.tr,
+                      () => {
+                    Get.back(),
+                    if (onButtonClick != null)
+                      onButtonClick(),
+                  },
+                  buttonBgColor: Colors.green,
+                  fontSize: 14,
+                  fontWeight: FontWeight.bold,
+                  height: 42,
+                ),
+                const SizedBox(
+                  width: 10,
+                ),
+              ],
+            ),
+          ],
+        ));
+  }
 }
