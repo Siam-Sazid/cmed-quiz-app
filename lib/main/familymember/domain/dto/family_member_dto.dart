@@ -467,6 +467,7 @@ class FamilyMember {
     profile.presentAddressId = addressId;
     profile.birthday = birthday;
     profile.bloodGroup = bloodGroup;
+    profile.bloodGroupDTO = bloodGroupObj;
     profile.diabetic = diabetic;
     profile.userId = userId;
     profile.phone = phone;
@@ -478,7 +479,8 @@ class FamilyMember {
     profile.primaryOccupation = primaryOccupation;
     profile.secondaryOccupation = secondaryOccupation;
     profile.gender = gender;
-    // profile.genderDTO = genderObj;
+    profile.hypertensive = hypertensive;
+    profile.genderDTO = genderObj;
     profile.hasCancer = hasCancer;
     profile.hasCardiovascularDisease = hasCardiovascularDisease;
     profile.hasCopd = hasCopd;
@@ -493,6 +495,10 @@ class FamilyMember {
   String getPhotoUrl() {
     return "${Environment.environment?.baseUrl}$photo";
     // return "https://s3.o7planning.com/images/boy-128.png";
+  }
+
+  bool isPhotoAvailable(){
+    return photo!=null && photo!.isNotEmpty;
   }
 
   static List<FamilyMember> listFromJson(list) =>

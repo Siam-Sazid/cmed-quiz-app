@@ -1,11 +1,12 @@
 import 'package:cmed_user_app_flutter/env/environment.dart';
+import 'package:cmed_user_app_flutter/main/masterdata/domain/dto/master_data_dto.dart';
 
 class UserProfile {
   String? additionalNote;
   String? birthCertificateNumber;
   String? birthPlace;
   int? birthday;
-  BloodGroupDTO? bloodGroupDTO;
+  MasterDataDTO? bloodGroupDTO;
   int? bloodGroup;
   String? companyEmployeeId;
   String? companyJobTitle;
@@ -30,7 +31,7 @@ class UserProfile {
   String? firstNameBn;
   bool? freedomFighter;
   int? gender;
-  GenderDTO? genderDTO;
+  MasterDataDTO? genderDTO;
   bool? govtOfficial;
   bool? hadStroke;
   bool? hasAsthma;
@@ -52,7 +53,7 @@ class UserProfile {
   String? lastName;
   String? lastNameBn;
   int? lmpDate;
-  MaritalStatusDTO? maritalStatusDTO;
+  MasterDataDTO? maritalStatusDTO;
   int? maritalStatus;
   String? motherName;
   String? motherNameBn;
@@ -72,7 +73,7 @@ class UserProfile {
   int? presentAddressId;
   int? primaryOccupation;
   String? prosperitySchoolCenterNumber;
-  RelationWithHouseholdHeadDTO? relationWithHouseholdHeadObj;
+  MasterDataDTO? relationWithHouseholdHeadObj;
   int? religion;
   bool? schoolGoingChildren;
   int? secondaryOccupation;
@@ -171,7 +172,7 @@ class UserProfile {
     birthday = json['birthday'];
     bloodGroup = json['blood_group'];
     bloodGroupDTO = json['blood_group_obj'] != null
-        ? BloodGroupDTO.fromJson(json['blood_group_obj'])
+        ? MasterDataDTO.fromJson(json['blood_group_obj'])
         : null;
     companyEmployeeId = json['company_employee_id'];
     companyJobTitle = json['company_job_title'];
@@ -202,7 +203,7 @@ class UserProfile {
     freedomFighter = json['freedom_fighter'];
     gender = json['gender'];
     genderDTO = json['genderObj'] != null
-        ? GenderDTO.fromJson(json['genderObj'])
+        ? MasterDataDTO.fromJson(json['genderObj'])
         : null;
     govtOfficial = json['govtOfficial'];
     hadStroke = json['had_stroke'];
@@ -226,7 +227,7 @@ class UserProfile {
     lastNameBn = json['last_name_bn'];
     lmpDate = json['lmp_date'];
     maritalStatusDTO = json['maritalStatusObj'] != null
-        ?  MaritalStatusDTO.fromJson(json['maritalStatusObj'])
+        ?  MasterDataDTO.fromJson(json['maritalStatusObj'])
         : null;
     maritalStatus = json['marital_status'];
 
@@ -250,7 +251,7 @@ class UserProfile {
     prosperitySchoolCenterNumber = json['prosperity_school_center_number'];
     relationWithHouseholdHeadObj =
         json['relation_with_household_head_obj'] != null
-            ?  RelationWithHouseholdHeadDTO.fromJson(
+            ?  MasterDataDTO.fromJson(
                 json['relation_with_household_head_obj'])
             : null;
     religion = json['religion'];
@@ -382,30 +383,7 @@ class UserProfile {
   }
 }
 
-class BloodGroupDTO {
-  String? colorCode;
-  int? id;
-  String? labelBn;
-  String? labelEn;
 
-  BloodGroupDTO({this.colorCode, this.id, this.labelBn, this.labelEn});
-
-  BloodGroupDTO.fromJson(Map<String, dynamic> json) {
-    colorCode = json['colorCode'];
-    id = json['id'];
-    labelBn = json['labelBn'];
-    labelEn = json['labelEn'];
-  }
-
-  Map<String, dynamic> toJson() {
-    final Map<String, dynamic> data = <String, dynamic>{};
-    data['colorCode'] = colorCode;
-    data['id'] = id;
-    data['labelBn'] = labelBn;
-    data['labelEn'] = labelEn;
-    return data;
-  }
-}
 
 class DisabilitiesDTO {
   String? name;
@@ -423,31 +401,6 @@ class DisabilitiesDTO {
   }
 }
 
-class RelationWithHouseholdHeadDTO {
-  int? id;
-  String? labelBn;
-  String? labelEn;
-  int? type;
-
-  RelationWithHouseholdHeadDTO(
-      {this.id, this.labelBn, this.labelEn, this.type});
-
-  RelationWithHouseholdHeadDTO.fromJson(Map<String, dynamic> json) {
-    id = json['id'];
-    labelBn = json['labelBn'];
-    labelEn = json['labelEn'];
-    type = json['type'];
-  }
-
-  Map<String, dynamic> toJson() {
-    final Map<String, dynamic> data = <String, dynamic>{};
-    data['id'] = id;
-    data['labelBn'] = labelBn;
-    data['labelEn'] = labelEn;
-    data['type'] = type;
-    return data;
-  }
-}
 
 class SymptomsAfterTakenVaccineDTO {
   String? description;
@@ -468,52 +421,3 @@ class SymptomsAfterTakenVaccineDTO {
   }
 }
 
-class GenderDTO {
-  String? colorCode;
-  int? id;
-  String? labelBn;
-  String? labelEn;
-
-  GenderDTO({this.colorCode, this.id, this.labelBn, this.labelEn});
-
-  GenderDTO.fromJson(Map<String, dynamic> json) {
-    colorCode = json['colorCode'];
-    id = json['id'];
-    labelBn = json['labelBn'];
-    labelEn = json['labelEn'];
-  }
-
-  Map<String, dynamic> toJson() {
-    final Map<String, dynamic> data =  <String, dynamic>{};
-    data['colorCode'] = colorCode;
-    data['id'] = id;
-    data['labelBn'] = labelBn;
-    data['labelEn'] = labelEn;
-    return data;
-  }
-}
-
-class MaritalStatusDTO {
-  String? colorCode;
-  int? id;
-  String? labelBn;
-  String? labelEn;
-
-  MaritalStatusDTO({this.colorCode, this.id, this.labelBn, this.labelEn});
-
-  MaritalStatusDTO.fromJson(Map<String, dynamic> json) {
-    colorCode = json['colorCode'];
-    id = json['id'];
-    labelBn = json['labelBn'];
-    labelEn = json['labelEn'];
-  }
-
-  Map<String, dynamic> toJson() {
-    final Map<String, dynamic> data = <String, dynamic>{};
-    data['colorCode'] = colorCode;
-    data['id'] = id;
-    data['labelBn'] = labelBn;
-    data['labelEn'] = labelEn;
-    return data;
-  }
-}

@@ -71,7 +71,7 @@ class _ItemHomeHeaderCardState extends State<ItemHomeHeaderCard> {
                   padding: const EdgeInsets.symmetric(horizontal: 5.0),
                   child: Text(widget.subTitle ?? "",
                       style: const TextStyle(
-                          fontWeight: FontWeight.bold,
+                          fontWeight: FontWeight.w600,
                           fontSize: 10,
                           color: CMEDColor.blackColor)),
                 ),

@@ -2,8 +2,6 @@ import 'package:cmed_user_app_flutter/main/healthrecord/data/i_prescription_remo
 import 'package:cmed_user_app_flutter/main/healthrecord/domain/dto/get_prescription_response_dto.dart';
 import 'package:get/get_connect/connect.dart';
 
-import '../../../env/environment.dart';
-import '../domain/dto/get_lab_report_base_64_response_dto.dart';
 
 class PrescriptionDataProvider extends IPrescriptionRemoteDataProvider {
   @override
@@ -17,7 +15,7 @@ class PrescriptionDataProvider extends IPrescriptionRemoteDataProvider {
       getDataWithAuthorization<GetPrescriptionResponseDTO?>(path);
 
   @override
-  Future sendData(data, String param) {
+  Future sendData( String param,data) {
     throw UnimplementedError();
   }
 

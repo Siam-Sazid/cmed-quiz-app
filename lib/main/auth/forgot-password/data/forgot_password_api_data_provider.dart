@@ -14,5 +14,5 @@ class ForgotPasswordDataProvider extends IRemoteDataProvider {
   Future<Response<List<LoggedUserDTO>?>> receiveData(String path) => get<List<LoggedUserDTO>?>(path);
 
   @override
-  Future<Response<LoggedUserDTO>> sendData(data, String path) => post(path, data);
+  Future<Response<LoggedUserDTO>> sendData( String path,data) => post(path, data);
 }

@@ -1,4 +1,4 @@
-import 'package:cmed_user_app_flutter/main/familymember/managefamilymember/bindings/edit_family_member_binding.dart';
+import 'package:cmed_user_app_flutter/main/familymember/addfamilymember/bindings/add_family_member_approval_code_binding.dart';
 import 'package:cmed_user_app_flutter/main/faq/bindings/faq_list_binding.dart';
 import 'package:cmed_user_app_flutter/main/healthrecord/bindings/lab_report_details_binding.dart';
 import 'package:cmed_user_app_flutter/main/healthrecord/bindings/my_health_binding.dart';
@@ -20,15 +20,19 @@ import 'package:get/get.dart';
 import 'package:get_storage/get_storage.dart';
 import 'package:jwt_decode/jwt_decode.dart';
 
+import '../main/auth/forgot-password/bindings/verification_code_binding.dart';
 import '../main/auth/forgot-password/presentation/view/changed_password_page.dart';
 import '../main/auth/forgot-password/presentation/view/forgot_password_page.dart';
 import '../main/auth/forgot-password/presentation/view/verification_code_page.dart';
 import '../main/auth/login/presentation/view/login_page.dart';
+import '../main/auth/signup/bindings/sign_up_binding.dart';
 import '../main/auth/signup/presentation/view/sign_up_page.dart';
 import '../main/contact/bindings/contact_cmed_binding.dart';
 import '../main/contact/presentation/view/contact_cmed_details.dart';
+import '../main/familymember/addfamilymember/bindings/add_family_member_binding.dart';
 import '../main/familymember/addfamilymember/presentation/view/add_family_member_approval_code_page.dart';
 import '../main/familymember/addfamilymember/presentation/view/add_family_member_page.dart';
+import '../main/familymember/managefamilymember/bindings/edit_family_member_binding.dart';
 import '../main/familymember/managefamilymember/bindings/manage_family_member_binding.dart';
 import '../main/familymember/managefamilymember/presentation/view/edit_family_member_page.dart';
 import '../main/familymember/managefamilymember/presentation/view/manage_family_member_page.dart';
@@ -77,23 +81,20 @@ class AppRoutes {
             ? HomePage()
             : LoginPage()));
     list.add(GetPage(name: LoginPage.PATH, page: () => LoginPage()));
-    list.add(GetPage(
-      name: SignUpPage.PATH,
-      page: () => SignUpPage(),
-      transition: Transition.leftToRight,
+    list.add(GetPage(name: SignUpPage.PATH, binding: SignUpBinding(), page: () => SignUpPage(), transition: Transition.leftToRight,
       transitionDuration: const Duration(milliseconds: 100),
     ));
     list.add(GetPage(
         name: ForgotPasswordPage.PATH, page: () => ForgotPasswordPage()));
     list.add(GetPage(
-        name: VerificationCodePage.PATH, page: () => VerificationCodePage()));
+        name: VerificationCodePage.PATH, binding: VerificationCodeBinding(), page: () => VerificationCodePage()));
     list.add(GetPage(
         name: ChangedPasswordPage.PATH, page: () => ChangedPasswordPage()));
     list.add(GetPage(
         name: HomePage.PATH, binding: HomeBinding(), page: () => HomePage()));
     list.add(GetPage(name: PaymentPage.PATH, page: () => PaymentPage()));
     list.add(GetPage(
-        name: AddFamilyMemberPage.PATH, page: () => AddFamilyMemberPage()));
+        name: AddFamilyMemberPage.PATH,binding:AddFamilyMemberBinding(), page: () => AddFamilyMemberPage()));
     list.add(GetPage(
         name: AddFamilyMemberApprovalCodePage.PATH,
         page: () => AddFamilyMemberApprovalCodePage()));

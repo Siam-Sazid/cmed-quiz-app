@@ -1,4 +1,5 @@
 import 'package:cmed_user_app_flutter/main/auth/signup/presentation/view/sign_up_page.dart';
+import 'package:cmed_user_app_flutter/main/masterdata/domain/dto/master_data_dto.dart';
 import 'package:cmed_user_app_flutter/widget/cmed_text_field.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
@@ -54,11 +55,11 @@ class AddFamilyMemberApprovalCodePage extends GetView<AddFamilyMemberApprovalCod
                       const SizedBox(
                         height: 4.0,
                       ),
-                      CMEDDropdownWidget ( [DropdownItem('Sister',value: 0),DropdownItem('Brother',value: 1),
-                        DropdownItem('Daughter',value: 1),DropdownItem('Father',value: 1),DropdownItem('Mother',value: 1),DropdownItem('Son',value: 1),
+                      CMEDDropdownWidget ( [MasterDataDTO(labelEn: 'Sister',value: 0),MasterDataDTO(labelEn:'Brother',value: 1),
+                        MasterDataDTO(labelEn:'Daughter',value: 1),MasterDataDTO(labelEn:'Father',value: 1),MasterDataDTO(labelEn:'Mother',value: 1),MasterDataDTO(labelEn:'Son',value: 1),
                       ],dropdownTitle: "Sister",onItemSelected: (item){
-                        DropdownItem data = item;
-                        debugPrint("item: ${data.label} value: ${data.value}");
+                        MasterDataDTO data = item;
+                        debugPrint("item: ${data.labelEn} value: ${data.value}");
                       },),
 
                       const SizedBox(
@@ -83,8 +84,8 @@ class AddFamilyMemberApprovalCodePage extends GetView<AddFamilyMemberApprovalCod
                           height: 48,
                           child: CMEDRadioButton((data) {},
                             [
-                              RadioItem("Yes", value: 0),
-                              RadioItem("No", value: 1)
+                              MasterDataDTO(labelEn: "Yes", value: 0),
+                              MasterDataDTO(labelEn: "No", value: 1)
                             ],
                             isHorizontal: true,),
                         ),

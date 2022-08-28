@@ -1,37 +1,50 @@
 import 'dart:convert';
-
-import 'package:age_calculator/age_calculator.dart';
+import 'package:cmed_user_app_flutter/api/api_constant.dart';
+import 'package:cmed_user_app_flutter/enum/facility_enum.dart';
 import 'package:cmed_user_app_flutter/main/auth/login/domain/dto/user_dto.dart';
 import 'package:cmed_user_app_flutter/main/notification/data/i_notification_base_repository.dart';
 import 'package:cmed_user_app_flutter/main/notification/domain/dto/unseen_notification_count_dto.dart';
+import 'package:cmed_user_app_flutter/main/masterdata/domain/dto/master_data_dto.dart';
+import 'package:cmed_user_app_flutter/main/telemedicine/data/i_telemedicine_repository.dart';
+import 'package:cmed_user_app_flutter/main/telemedicine/domain/dto/company_dto.dart';
+import 'package:cmed_user_app_flutter/main/telemedicine/domain/dto/facility_dto.dart';
 import 'package:cmed_user_app_flutter/prefkey/pref_key.dart';
+import 'package:cmed_user_app_flutter/utils/toast_utils.dart';
+import 'package:cmed_user_app_flutter/widget/ads/data/i_ads_repository.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:get/get.dart';
-
+import 'package:url_launcher/url_launcher.dart';
 import '../../../../api/all_url.dart';
-import '../../../../api/api_constant.dart';
-import '../../../../base/base_controller.dart';
 import '../../../../base/base_repositroy.dart';
-import '../../../familymember/data/i_family_member_base_repository.dart';
-import '../../../familymember/domain/dto/family_member_dto.dart';
 import '../../../familymember/managefamilymember/presentation/controller/manage_family_member_controller.dart';
-import '../../../masterdata/domain/dto/master_data_dto.dart';
-import '../../../masterdata/utils/master_data_constant.dart';
-import '../../data/i_doctor_info_base_repository.dart';
+import '../../../telemedicine/domain/dto/post_refer_request_dto.dart';
+import '../../../telemedicine/domain/dto/refer_dto.dart';
 
 class HomeController extends ManageFamilyMemberController {
   var doctorInfoList = [].obs;
   var notificationCount = 0.obs;
   var isProfilePictureError = false.obs;
-  final IDoctorInfoBaseRepository? doctorInfoRepository;
   final INotificationBaseRepository? notificationBaseRepository;
   var currentSelectedUser = LoggedUserDTO().obs;
 
+  var facilityDTO = FacilityDTO().obs;
+  var companyList = <CompanyDTO>[].obs;
+  var selectedCompanyDTO = CompanyDTO().obs;
+  var savedCompanyDTO = CompanyDTO().obs;
+  var companyDropdownList = <MasterDataDTO>[].obs;
+
+  var isEligibleForTelemedicine = false.obs;
+  var isAssignToMultipleCompany = false.obs;
+  var isDoNotAskMeAgain = false.obs;
+
+  final IAdsBaseRepository? adsRepository;
   final IBaseRepository repository;
+  final ITelemedicineRepository? telemedicineRepository;
 
   HomeController(
       {required this.repository,
-      this.doctorInfoRepository,
+      this.adsRepository,
+      this.telemedicineRepository,
       this.notificationBaseRepository,
      familyMemberRepository}) : super(familyMemberRepository: familyMemberRepository);
 
@@ -40,23 +53,30 @@ class HomeController extends ManageFamilyMemberController {
     super.onInit();
     currentSelectedUser.value = selectedUserDTO!;
     getAvailableDoctorList();
-    getFamilyMember();
+    _getFacilities();
+    _getCompanies();
     getNotificationCount();
   }
 
+  bool isDoNotAskMeAgainSelected(){
+    if(getStorage.read(PrefKey.keyIsDoNotAskAgain)!=null) {
+      isDoNotAskMeAgain.value = getStorage.read(PrefKey.keyIsDoNotAskAgain);
+    }
+    if(isDoNotAskMeAgain.value){
+      savedCompanyDTO.value = CompanyDTO.fromJson(getStorage.read(PrefKey.keySavedCompanyDTO));
+    }
+    return isDoNotAskMeAgain.value;
+  }
 
-  setSelectedUserDTO(LoggedUserDTO selectedUserDTO){
+  setSelectedUserDTO(LoggedUserDTO selectedUserDTO) {
     currentSelectedUser.value = selectedUserDTO;
     getStorage.write(PrefKey.keySelectedUserDTO, selectedUserDTO.toJson());
   }
 
-
   getAvailableDoctorList() {
     if (isLoading.isTrue) return;
     isLoading.value = true;
-    doctorInfoRepository
-        ?.receiveData(AllUrl.getAvailableDoctorListUrl())
-        .then((value) {
+    adsRepository?.receiveData(AllUrl.getAvailableDoctorListUrl()).then((value) {
       isLoading.value = false;
       doctorInfoList.value = value;
       debugPrint("value:$value");
@@ -69,5 +89,82 @@ class HomeController extends ManageFamilyMemberController {
       debugPrint(notificationCount.value.toString());
 
     });
+  }
+
+  _getFacilities() {
+    if(getStorage.read(PrefKey.keyFacilityDTO)!=null){
+      facilityDTO.value = FacilityDTO.fromJson(getStorage.read(PrefKey.keyFacilityDTO));
+    }
+    telemedicineRepository?.receiveData(AllUrl.getFacilitiesUrl(ReferralEnum.TELEMEDICINE.name, ApiConstant.DEFAULT_PAGE_NUMBER, ApiConstant.SMALL_PAGE_SIZE))
+        .then((value) => {
+              if (value != null && value is List<FacilityDTO>){
+                  facilityDTO.value = value[0],
+                  getStorage.write(PrefKey.keyFacilityDTO, facilityDTO.value.toJson()),
+                },
+            });
+  }
+
+  _getCompanies() {
+    if(getStorage.read(PrefKey.keyCompanyList)!=null){
+      var cList = jsonDecode(getStorage.read(PrefKey.keyCompanyList));
+      companyList.clear();
+      companyList.value =  List<CompanyDTO>.from(cList.map((model) => CompanyDTO.fromJson(model)));
+      _selectCompanyToRefer(companyList);
+    }
+      telemedicineRepository?.getCompanies(AllUrl.geCompaniesUrl(loggedUserDTO?.id ?? 0)).then((value) => {
+      if (value != null && value is List<CompanyDTO>){
+        companyList.clear(),
+        companyList.value = value.where((element) => element.isTelemedicineAllowed??false).toList(),
+        getStorage.write(PrefKey.keyCompanyList,  jsonEncode(value.where((element) => element.isTelemedicineAllowed??false).toList())),
+        _selectCompanyToRefer(companyList),
+      },
+    });
+  }
+
+  _selectCompanyToRefer(List<CompanyDTO> list ){
+    isEligibleForTelemedicine.value = list.isNotEmpty;
+    isAssignToMultipleCompany.value = list.length>1;
+    if(!isAssignToMultipleCompany.value){
+      selectedCompanyDTO.value = list.isNotEmpty?list[0]:CompanyDTO();
+    }else {
+      companyDropdownList.clear();
+      for (CompanyDTO c in list){
+        companyDropdownList.add(MasterDataDTO(value: c.companyUserId,labelEn: c.companyName));
+      }
+    }
+  }
+
+  ReferDTO _getReferDTO(int companyUserId){
+    ReferDTO dto = ReferDTO();
+    dto.createdById = companyUserId;
+    dto.facilityId = facilityDTO.value.id;
+    dto.userId = selectedUserDTO?.id;
+    dto.referTo = ReferralEnum.TELEMEDICINE.name;
+    dto.disease = ReferralEnum.OTHER.name;
+    dto.reason = ReferralEnum.OTHER.name;
+    dto.referStatus = ReferralEnum.WAITING.name;
+    return dto;
+  }
+  bool isReferring = false;
+  referToTelemedicine(int companyUserId){
+    if(isReferring)return;
+    isReferring = true;
+    telemedicineRepository?.sendData(AllUrl.sendReferralUrl(), PostReferRequestDTO(_getReferDTO(companyUserId)).toJson()).then((value) => {
+    isReferring = false,
+      if(value!=null){
+         _makePhoneCall(facilityDTO.value.phone??"01551058980"),
+      }else {
+        CMEDToastUtils.showErrorToast('error_massage_something_wrong'.tr),
+      }
+    });
+  }
+
+
+  Future<void> _makePhoneCall(String phoneNumber) async {
+    final Uri launchUri = Uri(
+      scheme: 'tel',
+      path: phoneNumber,
+    );
+    await launch(launchUri.toString());
   }
 }

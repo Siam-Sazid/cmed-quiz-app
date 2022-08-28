@@ -1,3 +1,4 @@
+import 'package:cmed_user_app_flutter/main/auth/forgot-password/presentation/view/verification_code_page.dart';
 import 'package:cmed_user_app_flutter/main/auth/login/presentation/controller/login_controller.dart';
 import 'package:cmed_user_app_flutter/widget/cmed_password_field.dart';
 import 'package:flutter/material.dart';
@@ -143,10 +144,6 @@ class LoginPage extends GetView<LoginController> {
                       textEditingController: controller.passwordController,
                       isPasswordHidden:controller.isPasswordHidden.value,
                       'label_password'.tr,
-                      prefixIcon: const Icon(
-                        Icons.lock,
-                        color: CMEDColor.primaryColor,
-                      ),
                       suffixIcon: const Icon(
                         Icons.visibility_off,
                         color: CMEDColor.primaryColor,

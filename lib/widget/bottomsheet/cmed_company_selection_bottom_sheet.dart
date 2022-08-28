@@ -1,18 +1,26 @@
+import 'package:cmed_user_app_flutter/main/sidemenu/menu_dashboard_page.dart';
+import 'package:cmed_user_app_flutter/prefkey/pref_key.dart';
 import 'package:cmed_user_app_flutter/utils/color_util.dart';
 import 'package:cmed_user_app_flutter/widget/cmed_white_elevated_button.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:get/get.dart';
+import 'package:get_storage/get_storage.dart';
+import '../../main/masterdata/domain/dto/master_data_dto.dart';
+import '../../main/telemedicine/domain/dto/company_dto.dart';
 import '../cmed_checkbox.dart';
 import '../cmed_dropdown_view.dart';
 
 
 class CMEDCompanySelectionBottomSheets extends StatelessWidget {
   Function onClickAction;
-  final List<DropdownItem> dropdownItems;
+  final List<MasterDataDTO> dropdownItems;
+  MasterDataDTO? selectedItem;
+  GetStorage c = GetStorage ();
 
-
-  CMEDCompanySelectionBottomSheets(this.dropdownItems,this.onClickAction);
+  CMEDCompanySelectionBottomSheets(this.dropdownItems,this.onClickAction){
+    selectedItem = dropdownItems[0];
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -77,11 +85,22 @@ class CMEDCompanySelectionBottomSheets extends StatelessWidget {
               const SizedBox(
                 height: 4,
               ),
-              CMEDDropdownWidget (dropdownItems,dropdownTitle: dropdownItems[0].label,),
+              CMEDDropdownWidget (dropdownItems,dropdownTitle: dropdownItems[0].labelEn,onItemSelected: (data){
+                selectedItem = data;
+              },),
               const SizedBox(
                 height: 4,
               ),
-              CMEDCheckbox(false,label: 'label_do_not_ask_'.tr),
+              CMEDCheckbox(false,label: 'label_do_not_ask_'.tr,onClick: (data){
+                if(data is bool){
+                  getStorage.write(PrefKey.keyIsDoNotAskAgain,data);
+                  if(data){
+                    getStorage.write(PrefKey.keySavedCompanyDTO,CompanyDTO(companyName: selectedItem?.labelEn,companyUserId: selectedItem?.value).toJson());
+                  }else {
+                    getStorage.write(PrefKey.keySavedCompanyDTO,null);
+                  }
+                }
+              },),
 
               const Spacer(),
               Row(
@@ -90,8 +109,8 @@ class CMEDCompanySelectionBottomSheets extends StatelessWidget {
                     child: Padding(
                       padding: const EdgeInsets.symmetric(vertical: 8.0,horizontal: 16.0),
                       child: CMEDWhiteElevatedButton('label_done'.tr,()=>{
+                        onClickAction(selectedItem),
                         Get.back(),
-                        onClickAction,
                       }),
                     ),
                   ),

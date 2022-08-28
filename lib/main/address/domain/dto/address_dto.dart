@@ -3,20 +3,24 @@ class Address {
   String? uuid;
   int? createdAt;
   int? lastUpdated;
+  int? createdById;
+  int? updatedById;
   String? address;
   int? divisionId;
   int? districtId;
   int? upazilaId;
   int? unionId;
   int? villageId;
-  int? lat;
-  int? lng;
+  double? lat;
+  double? lng;
 
   Address(
       {this.id,
         this.uuid,
         this.createdAt,
         this.lastUpdated,
+        this.createdById,
+        this.updatedById,
         this.address,
         this.divisionId,
         this.districtId,
@@ -31,6 +35,8 @@ class Address {
     uuid = json['uuid'];
     createdAt = json['created_at'];
     lastUpdated = json['last_updated'];
+    createdById = json['created_by_id'];
+    updatedById = json['updated_by_id'];
     address = json['address'];
     divisionId = json['division_id'];
     districtId = json['district_id'];
@@ -47,6 +53,8 @@ class Address {
     data['uuid'] = uuid;
     data['created_at'] = createdAt;
     data['last_updated'] = lastUpdated;
+    data['created_by_id'] = createdById;
+    data['updated_by_id'] = updatedById;
     data['address'] = address;
     data['division_id'] = divisionId;
     data['district_id'] = districtId;
@@ -57,7 +65,4 @@ class Address {
     data['lng'] = lng;
     return data;
   }
-  static List<Address> listFromJson(list) =>
-      List<Address>.from(list.map((x) => Address.fromJson(x)));
-
 }

@@ -1,12 +1,9 @@
 
-import 'package:get/get.dart';
+import 'package:cmed_user_app_flutter/main/familymember/managefamilymember/presentation/controller/manage_family_member_controller.dart';
 
-import '../../../../../base/base_controller.dart';
-import '../../../../../base/base_repositroy.dart';
+import '../../../data/i_family_member_base_repository.dart';
 
-class AddFamilyMemberApprovalCodeController extends IBaseController {
-  var isLoggedIn = false.obs;
-  final IBaseRepository repository;
-
-  AddFamilyMemberApprovalCodeController({required this.repository});
+class AddFamilyMemberApprovalCodeController extends ManageFamilyMemberController {
+  final IFamilyMemberBaseRepository repository;
+  AddFamilyMemberApprovalCodeController({required this.repository}) : super(familyMemberRepository: repository);
 }

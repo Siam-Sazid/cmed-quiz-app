@@ -1,3 +1,4 @@
+
 class AllUrl {
   static String clientId = "client_id";
   static String clientSecret = "client_secret";
@@ -11,17 +12,23 @@ class AllUrl {
     return "api/v6/profiles/me";
   }
 
-  static String getSignUpUrl() {
-    return "sign_up";
+  static String getSignUpUrl(String token) {
+    return "api/v6/register?token=$token";
+  }
+
+  static String getOTP(String identity){
+    return "api/v6/register/verify?identity=$identity";
+  }
+  static String getFamilyMemberOTP(String userName,String identity){
+    return "api/v6/members/$userName/get-add-family-member-otp?phone=$identity";
   }
 
   static String getAvailableDoctorListUrl() {
-    return "doctor_info";
+    return "api/v1/doctor";
   }
 
-  static String getCmedAddListUrl() {
-    return ""
-        "";
+  static String getCmedVideoAdsListUrl(int page,int size) {
+    return "api/v1/remote/config?app_name=USER_APP&page=$page&size=$size";
   }
 
   static String getScreeningReportListUrl() {
@@ -217,8 +224,8 @@ class AllUrl {
   }
 
   //TODO send address in @Body param
-  static String sendReferralUrl(dynamic referral) {
-    return "/api/v1/referrals";
+  static String sendReferralUrl() {
+    return "api/v1/referrals";
   }
 
   /// Referral Url ends here
@@ -230,6 +237,10 @@ class AllUrl {
   }
 
   /// Facility Url ends here
+
+  static String geCompaniesUrl(int? userId) {
+    return "api/v6/employees/by/$userId";
+  }
 
   static String getFaqListUrl(userId) {
     return "faq_list";

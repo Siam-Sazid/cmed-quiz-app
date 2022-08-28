@@ -7,6 +7,7 @@ class Languages extends Translations {
           'greeting': 'Hello',
           'yes': 'Yes',
           'no': 'No',
+          'label_ok': 'OK',
           'label_enter': 'Enter',
           'label_next': 'Next',
           'label_select_time_period': 'Select Time Period',
@@ -150,13 +151,16 @@ class Languages extends Translations {
           'message_no_data': 'No data available.',
           'message_no_family_member': 'No family member available. Add your family member now.',
           'label_doctor_in_our_platform': 'Doctors In Our Platform',
-
+          'error_massage_for_first_name': 'First Name Is empty',
+          'error_massage_for_last_name': 'Last Name Is empty',
+          'error_massage_something_wrong': 'Something went wrong, please try again later.',
 
         },
         'bn_BD': {
           'greeting': 'হ্যালো',
           'yes': 'হ্যাঁ',
           'no': 'না',
+          'label_ok': 'OK',
           'label_enter': 'Enter',
           'label_next': 'Next',
           'label_select_time_period': 'Select Time Period',
@@ -301,6 +305,9 @@ class Languages extends Translations {
           'message_no_data': 'No data available.',
           'message_no_family_member': 'No family member available. Add your family member now.',
           'label_doctor_in_our_platform': 'Doctors In Our Platform',
+          'error_massage_for_first_name': 'First Name Is empty',
+          'error_massage_for_last_name': 'Last Name Is empty',
+          'error_massage_something_wrong': 'Something went wrong, please try again later.',
         },
       };
 }

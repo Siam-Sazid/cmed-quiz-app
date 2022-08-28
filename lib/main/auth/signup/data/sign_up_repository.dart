@@ -1,3 +1,6 @@
+import 'package:flutter/foundation.dart';
+import 'package:get/get.dart';
+
 import '../../../../base/base_repositroy.dart';
 import '../../../../data/data_provider.dart';
 import '../../login/domain/dto/user_dto.dart';
@@ -8,19 +11,19 @@ class SignUpRepository implements IBaseRepository{
   SignUpRepository( this.provider);
 
   @override
-  Future<List<LoggedUserDTO>?> receiveData(String param)  async {
+  Future<String?> receiveData(String param)  async {
     final response = await provider.receiveData(param);
-    if(response==null)return null;
-    print("response:$response");
+    if(response == null )return null;
+    debugPrint("response:$response");
     if (response.status.hasError) {
-      return null;
+       return null;
     }else {
       return response.body;
     }
   }
 
   @override
-  Future<LoggedUserDTO> sendData(String param,dynamic data) async {
+  Future<Response> sendData(String param,dynamic data) async {
     final response = await provider.receiveData(param);
     if (response.status.hasError) {
       return Future.error(response.statusText!);
@@ -31,4 +34,7 @@ class SignUpRepository implements IBaseRepository{
 
 
 
+}
+
+class ResponseBody {
 }

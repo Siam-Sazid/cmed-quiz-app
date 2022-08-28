@@ -2,6 +2,7 @@ import 'package:cmed_user_app_flutter/main/familymember/domain/dto/family_member
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import '../../auth/login/domain/dto/user_dto.dart';
+import '../addfamilymember/dto/family_member_otp_response.dart';
 import '../domain/dto/get_family_member_response_dto.dart';
 import 'i_family_member_base_repository.dart';
 import 'i_family_member_remote_data_provider.dart';
@@ -48,5 +49,20 @@ class FamilyMemberRepository implements IFamilyMemberBaseRepository {
   Future updateFamilyMember(FamilyMember familyMember) {
     // TODO: implement updateFamilyMember
     throw UnimplementedError();
+  }
+
+  Future<FamilyMemberOTPResponse?> getOTP(String param)  async {
+    try{
+      Response<FamilyMemberOTPResponse?>? response = await provider.receiveData(param);
+      if(response == null)return null;
+      if (response.status.hasError) {
+        return null;
+      }else {
+        return response.body;
+      }
+    }catch (e){
+      debugPrint("$e");
+      return null;
+    }
   }
 }

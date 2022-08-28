@@ -4,6 +4,8 @@ class District {
   String? uuid;
   int? createdAt;
   int? lastUpdated;
+  int? createdById;
+  int? updatedById;
   String? nameEn;
   String? nameBn;
   int? divisionId;
@@ -16,6 +18,8 @@ class District {
         this.uuid,
         this.createdAt,
         this.lastUpdated,
+        this.createdById,
+        this.updatedById,
         this.nameEn,
         this.nameBn,
         this.divisionId,
@@ -28,6 +32,8 @@ class District {
     uuid = json['uuid'];
     createdAt = json['created_at'];
     lastUpdated = json['last_updated'];
+    createdById = json['created_by_id'];
+    updatedById = json['updated_by_id'];
     nameEn = json['name_en'];
     nameBn = json['name_bn'];
     divisionId = json['division_id'];
@@ -42,6 +48,8 @@ class District {
     data['uuid'] = uuid;
     data['created_at'] = createdAt;
     data['last_updated'] = lastUpdated;
+    data['created_by_id'] = createdById;
+    data['updated_by_id'] = updatedById;
     data['name_en'] = nameEn;
     data['name_bn'] = nameBn;
     data['division_id'] = divisionId;
