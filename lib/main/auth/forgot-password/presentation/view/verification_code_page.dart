@@ -1,4 +1,5 @@
 import 'package:cmed_user_app_flutter/main/auth/forgot-password/presentation/controller/verification_code_controller.dart';
+import 'package:cmed_user_app_flutter/main/auth/login/presentation/view/login_page.dart';
 import 'package:cmed_user_app_flutter/widget/cmed_timer_countdown.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
@@ -9,9 +10,6 @@ import 'package:get/get_state_manager/src/simple/get_view.dart';
 import '../../../../../utils/color_util.dart';
 import '../../../../../widget/cmed_text_field_for_otp.dart';
 import '../../../../../widget/cmed_white_elevated_button.dart';
-import '../../../../home/bindings/home_binding.dart';
-import '../../../../home/presentation/view/home_page.dart';
-import 'changed_password_page.dart';
 
 
 class VerificationCodePage extends GetView<VerificationCodeController> {
@@ -211,7 +209,7 @@ class VerificationCodePage extends GetView<VerificationCodeController> {
                         Obx(() {
                           if (controller.isSuccess.value) {
                             Future.delayed(Duration.zero, () async {
-                              Get.off(HomePage(), binding: HomeBinding());
+                              Get.toNamed(LoginPage.PATH);
                             });
                           }
                           return Visibility(

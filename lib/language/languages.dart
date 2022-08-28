@@ -155,7 +155,6 @@ class Languages extends Translations {
           'error_massage_for_last_name': 'Last Name Is empty',
           'error_massage_something_wrong': 'Something went wrong, please try again later.',
 
-
         },
         'bn_BD': {
           'greeting': 'হ্যালো',
