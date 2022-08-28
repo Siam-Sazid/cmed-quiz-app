@@ -7,7 +7,8 @@ class CMEDCheckbox extends StatefulWidget {
   bool isSelected;
   Color? textColor;
   double? textSize;
-   CMEDCheckbox(this.isSelected,{Key? key,this.label,this.textColor,this.textSize}) : super(key: key);
+  Function? onClick;
+   CMEDCheckbox(this.isSelected,{Key? key,this.label,this.textColor,this.textSize,this.onClick}) : super(key: key);
 
   @override
   State<CMEDCheckbox> createState() => _CMEDCheckboxState();
@@ -24,6 +25,9 @@ class _CMEDCheckboxState extends State<CMEDCheckbox> {
           onChanged: (bool? value) {
             setState(() {
               widget.isSelected = value ?? false;
+              if(widget.onClick!=null){
+                widget.onClick!(widget.isSelected);
+              }
             });
           },
         ), //Ch
@@ -32,6 +36,9 @@ class _CMEDCheckboxState extends State<CMEDCheckbox> {
           onTap: (){
             setState(() {
               widget.isSelected = !widget.isSelected;
+              if(widget.onClick!=null){
+                widget.onClick!(widget.isSelected);
+              }
             });
           },
           child: Text(

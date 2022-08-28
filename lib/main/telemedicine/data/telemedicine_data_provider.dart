@@ -1,0 +1,31 @@
+import 'package:cmed_user_app_flutter/main/telemedicine/data/i_telemedicine_data_provider.dart';
+import 'package:cmed_user_app_flutter/main/telemedicine/domain/dto/get_facility_response_dto.dart';
+import 'package:get/get.dart';
+import '../domain/dto/company_dto.dart';
+import '../domain/dto/post_refer_response_dto.dart';
+
+class TelemedicineDataProvider extends ITelemedicineDataProvider {
+  @override
+  void onInit() {
+    initDecoder((data) => GetFacilityResponseDTO.fromJson(data));
+    super.onInit();
+  }
+
+  @override
+  Future<Response<List<CompanyDTO>?>> getCompanies(String path) async {
+    initDecoder((data) => CompanyDTO.listFromJson(data));
+    return await getDataWithAuthorization<List<CompanyDTO>?>(path);
+  }
+
+  @override
+  Future<Response<GetFacilityResponseDTO?>?> receiveData(String path) async {
+    initDecoder((data) => GetFacilityResponseDTO.fromJson(data));
+    return await getDataWithAuthorization<GetFacilityResponseDTO?>(path);
+  }
+
+  @override
+  Future<Response<PostReferResponseDTO?>?> sendData(String param, data) async {
+    initDecoder((data) => PostReferResponseDTO.fromJson(data));
+    return await postDataWithAuthorization<PostReferResponseDTO?>(param, data);
+  }
+}

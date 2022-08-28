@@ -1,4 +1,3 @@
-import 'package:cmed_user_app_flutter/main/auth/signup/domain/sign_up_dto.dart';
 
 class AllUrl {
   static String clientId = "client_id";
@@ -29,12 +28,11 @@ class AllUrl {
   }
 
   static String getAvailableDoctorListUrl() {
-    return "doctor_info";
+    return "api/v1/doctor";
   }
 
-  static String getCmedAddListUrl() {
-    return ""
-        "";
+  static String getCmedVideoAdsListUrl(int page,int size) {
+    return "api/v1/remote/config?app_name=USER_APP&page=$page&size=$size";
   }
 
   static String getScreeningReportListUrl() {
@@ -231,8 +229,8 @@ class AllUrl {
   }
 
   //TODO send address in @Body param
-  static String sendReferralUrl(dynamic referral) {
-    return "/api/v1/referrals";
+  static String sendReferralUrl() {
+    return "api/v1/referrals";
   }
 
   /// Referral Url ends here
@@ -244,6 +242,10 @@ class AllUrl {
   }
 
   /// Facility Url ends here
+
+  static String geCompaniesUrl(int? userId) {
+    return "api/v6/employees/by/$userId";
+  }
 
   static String getFaqListUrl(userId) {
     return "faq_list";

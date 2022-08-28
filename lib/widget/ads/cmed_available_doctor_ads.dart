@@ -1,6 +1,10 @@
+import 'package:cmed_user_app_flutter/env/environment.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_svg/flutter_svg.dart';
 import '../../utils/color_util.dart';
 import 'dto/doctor_info_dto.dart';
+import 'package:cached_network_image/cached_network_image.dart';
+
 class AvailableDoctorAds extends StatelessWidget {
   DoctorInfoDTO item;
   Function? onClickAction;
@@ -26,7 +30,7 @@ class AvailableDoctorAds extends StatelessWidget {
             }
           },
           child: Padding(
-            padding: const EdgeInsets.symmetric(horizontal: 8.0,vertical: 4.0),
+            padding: const EdgeInsets.symmetric(horizontal: 6.0,vertical: 2.0),
             child: Column(
               mainAxisAlignment: MainAxisAlignment.start,
               crossAxisAlignment: CrossAxisAlignment.start,
@@ -35,21 +39,55 @@ class AvailableDoctorAds extends StatelessWidget {
                   height: 4,
                 ),
                 ClipRRect(
-                    borderRadius: BorderRadius.circular(8.0),
-                    child: Image.network(item.image ?? '', fit: BoxFit.cover,height: 100.0,)),
+                    borderRadius: BorderRadius.circular(6.0),
+                  child: CachedNetworkImage(
+                    imageUrl: item.getProfileImage(),
+                    imageBuilder: (context, imageProvider) => Container(
+                      decoration: BoxDecoration(
+                        image: DecorationImage(
+                          fit: BoxFit.cover,
+                          image: imageProvider,
+                        ),
+                      ),
+                    ),
+                    placeholder: (context, url) =>  Icon(
+                      Icons.downloading,
+                      color: Environment.environment?.primaryAccent
+                    ),
+                    errorWidget: (context, url, error) =>
+                        SvgPicture.asset("assets/images/common/img_placeholder_stethoscope.svg",fit: BoxFit.cover,)
+                  ),
+                ),
+                    // child: Image.network(item.getProfileImage(), fit: BoxFit.cover,height: 100.0,)),
                 const SizedBox(
-                  height: 8,
+                  height: 4,
                 ),
                 Text(
                     item.name ?? "",
                     overflow: TextOverflow.ellipsis,
                     maxLines: 1,
                     style:
-                    const TextStyle(fontSize: 14, color: CMEDColor.blackColor,fontWeight: FontWeight.bold,)),
+                    const TextStyle(fontSize: 14, color: CMEDColor.blackColor,fontWeight: FontWeight.w600,)),
+                const SizedBox(
+                  height: 2,
+                ),
+                Text(item.training
+                    ?? "",
+                  style:
+                  const TextStyle(fontSize: 10, color: CMEDColor.blackColor),
+                ),
                 const SizedBox(
                   height: 2,
                 ),
                 Text(item.designation
+                    ?? "",
+                  style:
+                  const TextStyle(fontSize: 10, color: CMEDColor.blackColor),
+                ),
+                const SizedBox(
+                  height: 2,
+                ),
+                Text(item.institutionName
                     ?? "",
                   style:
                   const TextStyle(fontSize: 10, color: CMEDColor.blackColor),
@@ -62,31 +100,7 @@ class AvailableDoctorAds extends StatelessWidget {
                   style:
                   const TextStyle(fontSize: 10, color: CMEDColor.blackColor),
                 ),
-                const SizedBox(
-                  height: 2,
-                ),
-                Text(item.onlineConsultancy
-                    ?? "",
-                  style:
-                  const TextStyle(fontSize: 10, color: CMEDColor.blackColor),
-                ),
 
-                Row(
-                  children: [
-                    const Text('Service charged:',
-                      style:
-                      TextStyle(fontSize: 10, color: CMEDColor.blackColor),
-                    ),
-                    const SizedBox(width: 4,),
-                    Expanded(
-                      child: Text(item.serviceCharge
-                          ?? "",
-                        style:
-                        const TextStyle(fontSize: 10, color: CMEDColor.blackColor),
-                      ),
-                    ),
-                  ],
-                ),
               ],
             ),
           ),
