@@ -10,4 +10,6 @@ class PrefKey{
   static const String keyFamilyMemberList = "family_member_list";
   static const String keyCompanyList = "facility_list";
   static const String keyFacilityDTO = "facility_dto";
+  static const String keySavedCompanyDTO = "saved_company_dto";
+  static const String keyIsDoNotAskAgain = "do_not_ask_again";
 }

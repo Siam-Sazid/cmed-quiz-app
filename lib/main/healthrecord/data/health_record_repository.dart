@@ -1,14 +1,14 @@
-import 'package:cmed_user_app_flutter/main/healthrecord/data/i_health_record_base_repository.dart';
 import 'package:cmed_user_app_flutter/main/healthrecord/domain/dto/lab_report_dto.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
+import '../../../base/base_repositroy.dart';
+import '../../../widget/ads/data/i_ads_data_provider.dart';
 import '../../auth/login/domain/dto/user_dto.dart';
 import '../domain/dto/get_lab_report_response_dto.dart';
-import 'i_health_record_remote_data_provider.dart';
 
-class HealthRecordRepository implements IHealthRecordBaseRepository {
-  final IHealthRecordRemoteDataProvider provider;
+class HealthRecordRepository implements IBaseRepository {
+  final IAdsRemoteDataProvider provider;
 
   HealthRecordRepository(this.provider);
 
@@ -39,16 +39,4 @@ class HealthRecordRepository implements IHealthRecordBaseRepository {
     }
   }
 
-  @override
-  Future receiveCmedAdds(String path) async {
-    final response = await provider.receiveCmedAdds(path);
-    if (response == null) return null;
-    print("response:$response");
-    return response;
-    // if (response.status.hasError) {
-    //   return null;
-    // } else {
-    //   return response.body;
-    // }
-  }
 }

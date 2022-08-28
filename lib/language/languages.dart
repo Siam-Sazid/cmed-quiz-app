@@ -7,6 +7,7 @@ class Languages extends Translations {
           'greeting': 'Hello',
           'yes': 'Yes',
           'no': 'No',
+          'label_ok': 'OK',
           'label_enter': 'Enter',
           'label_next': 'Next',
           'label_select_time_period': 'Select Time Period',
@@ -153,14 +154,14 @@ class Languages extends Translations {
           'error_massage_for_first_name': 'First Name Is empty',
           'error_massage_for_last_name': 'Last Name Is empty',
           'error_message_invalid_range': 'Please enter valid range',
-
-
+          'error_massage_something_wrong': 'Something went wrong, please try again later.',
 
         },
         'bn_BD': {
           'greeting': 'হ্যালো',
           'yes': 'হ্যাঁ',
           'no': 'না',
+          'label_ok': 'OK',
           'label_enter': 'Enter',
           'label_next': 'Next',
           'label_select_time_period': 'Select Time Period',
@@ -307,6 +308,7 @@ class Languages extends Translations {
           'label_doctor_in_our_platform': 'Doctors In Our Platform',
           'error_massage_for_first_name': 'First Name Is empty',
           'error_massage_for_last_name': 'Last Name Is empty',
+          'error_massage_something_wrong': 'Something went wrong, please try again later.',
           'error_message_invalid_range': 'Please enter valid range',
         },
       };

@@ -2,17 +2,19 @@ import 'package:cmed_user_app_flutter/base/base_dto.dart';
 
 class ReferDTO extends BaseDTO {
   String? uuid;
-  int?facilityId;
+  int? facilityId;
+  int? createdById;
   int? userId;
   String? referTo;
   String? disease;
   String? reason;
   String? referStatus;
-  String? referDate;
+  int? referDate;
 
   ReferDTO(
       {this.uuid,
       this.facilityId,
+      this.createdById,
       this.userId,
       this.referTo,
       this.disease,
@@ -23,6 +25,7 @@ class ReferDTO extends BaseDTO {
   ReferDTO.fromJson(Map<String, dynamic> json) {
     uuid = json['uuid'];
     facilityId = json['facilityId'];
+    createdById = json['created_by_id'];
     userId = json['userId'];
     referTo = json['referTo'];
     disease = json['disease'];
@@ -35,6 +38,7 @@ class ReferDTO extends BaseDTO {
     final Map<String, dynamic> data = <String, dynamic>{};
     data['uuid'] = uuid;
     data['facilityId'] = facilityId;
+    data['created_by_id'] = createdById;
     data['userId'] = userId;
     data['referTo'] = referTo;
     data['disease'] = disease;

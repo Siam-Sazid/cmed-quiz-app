@@ -16,4 +16,10 @@ class CustomDateUtils {
     DateTime dateTime = DateTime.fromMillisecondsSinceEpoch(timeInMilliseconds);
     return "${AgeCalculator.age(dateTime).years}Y ${AgeCalculator.age(dateTime).months}M ${AgeCalculator.age(dateTime).days}D";
   }
+
+  static String getYearFromLong(int? timeInMilliseconds) {
+    if(timeInMilliseconds == null) return 'N/A';
+    DateTime dateTime = DateTime.fromMillisecondsSinceEpoch(timeInMilliseconds);
+    return "${AgeCalculator.age(dateTime).years}";
+  }
 }

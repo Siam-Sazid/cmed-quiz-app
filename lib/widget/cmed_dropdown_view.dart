@@ -85,10 +85,3 @@ class _CMEDDropdownWidgetState extends State<CMEDDropdownWidget> {
     );
   }
 }
-
-// class  DropdownItem{
-//   String label;
-//   String? labelBn;
-//   int? value;
-//   DropdownItem(this.label,{ this.labelBn,this.value});
-// }
