@@ -3,11 +3,12 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import '../../utils/color_util.dart';
 
+import '../../utils/text_utils.dart';
 import '../cmed_white_elevated_button.dart';
 
 class CMEDInputDialogs {
-  static void showDoubleButtonDialog(String titleText,
-      {String? positiveButtonText,String? negativeButtonText,Function? onPositiveButtonClick, Function? onNegativeButtonClick,String? nameTitle}) {
+  static void showSingleInputDialog(String titleText,
+      {String? onClickButton, String? inputLabelText}) {
     Get.defaultDialog(
         title: titleText,
         titlePadding:
@@ -15,9 +16,8 @@ class CMEDInputDialogs {
         titleStyle: const TextStyle(
             color: CMEDColor.primaryColor,
             fontSize: 14,
-            fontWeight: FontWeight.bold
-        ),
-        content: Container(
+            fontWeight: FontWeight.w700),
+        content: SizedBox(
           width: 320.0,
           child: Padding(
             padding: const EdgeInsets.all(8.0),
@@ -25,28 +25,33 @@ class CMEDInputDialogs {
               crossAxisAlignment: CrossAxisAlignment.start,
               mainAxisAlignment: MainAxisAlignment.start,
               children: [
-                 Text(nameTitle ?? ''),
+                Visibility(
+                    visible: inputLabelText != null,
+                    child: Text(
+                      inputLabelText ?? '',
+                      style: CMEDTextUtils.inputTextLabelStyle,
+                    )),
                 CMEDTextField(""),
                 const SizedBox(
                   height: 16.0,
                 ),
                 Padding(
-                  padding:
-                  const EdgeInsets.symmetric(vertical: 8.0, horizontal: 2.0),
+                  padding: const EdgeInsets.symmetric(
+                      vertical: 8.0, horizontal: 2.0),
                   child: Row(
                     children: [
                       Expanded(
                         child: CMEDWhiteElevatedButton(
                           'label_save'.tr,
-                              () => {
-
+                          () => {
+                            if (onClickButton != null){onClickButton,},
+                            Get.back()
                           },
                         ),
                       ),
                     ],
                   ),
                 ),
-
               ],
             ),
           ),

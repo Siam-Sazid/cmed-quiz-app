@@ -10,6 +10,7 @@ import 'package:get_storage/get_storage.dart';
 import '../../base/base_stateless_widget.dart';
 import '../../main/home/presentation/controller/home_controller.dart';
 import '../../main/notification/presentation/view/notification_list.dart';
+import '../../main/profile/presentation/view/personal_profile.dart';
 import '../../main/profile/presentation/view/profile_tab_holder.dart';
 import '../../prefkey/pref_key.dart';
 import '../../utils/url_utils.dart';
@@ -60,7 +61,7 @@ class CMEDRightDrawer extends BaseStatelessWidget {
                         onTap: () {
                           // this will be profile page
                           Get.toNamed(
-                            ProfileTabHolderPage.PATH,
+                            PersonalProfilePage.PATH,
                           );
                         },
                         child: Row(
