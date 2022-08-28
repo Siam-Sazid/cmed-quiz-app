@@ -184,8 +184,9 @@ class AddFamilyMemberPage extends GetView<AddFamilyMemberController> {
                               Future.delayed(Duration.zero, () async {
                                 Get.off(FamilyMemebrOtpVerificationCodePage(),
                                     binding: FamilyMemberOtpVerificationCodeBinding(),arguments: {
-                                      "familyMemberOtpResponse":
-                                      controller.familyMemberOTPResponse,
+                                  "isExistingUser":controller.isExistingUser,
+                                      "familyMemberOtpResponse": controller.familyMemberOTPResponse,
+                                      "userDto": controller.userDTO,
                                       "phoneNumber":controller.phoneNumController,
                                     });
                               });

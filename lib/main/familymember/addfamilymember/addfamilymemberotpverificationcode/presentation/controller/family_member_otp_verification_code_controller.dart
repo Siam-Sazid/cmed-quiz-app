@@ -1,14 +1,22 @@
+import 'dart:convert';
+
 import 'package:cmed_user_app_flutter/main/familymember/addfamilymember/dto/family_member_otp_response.dart';
+import 'package:cmed_user_app_flutter/main/familymember/addfamilymember/dto/user_dto.dart';
 import 'package:flutter/cupertino.dart';
+import 'package:flutter_cupertino_date_picker_fork/flutter_cupertino_date_picker_fork.dart';
 import 'package:get/get.dart';
 
+import '../../../../../../api/all_url.dart';
 import '../../../../../../base/base_controller.dart';
 import '../../../../../../base/base_repositroy.dart';
+import '../../../../domain/dto/family_member_dto.dart';
+import '../../../../managefamilymember/presentation/controller/manage_family_member_controller.dart';
 
-class FamilyMemberOtpVerificationCodeController extends IBaseController {
+class FamilyMemberOtpVerificationCodeController extends ManageFamilyMemberController {
   var isLoggedIn = false.obs;
+  var isUserAdd = false.obs;
   var tokenMatch = ''.obs;
-  final IBaseRepository repository;
+  // final IBaseRepository repository;
 
   final GlobalKey<FormState> otpVerificationFormKey = GlobalKey<FormState>();
 
@@ -27,13 +35,17 @@ class FamilyMemberOtpVerificationCodeController extends IBaseController {
 
   dynamic argumentData = Get.arguments;
   var familyMemberOtpResponse = FamilyMemberOTPResponse().obs;
+  var userDto = UserDTO().obs;
   var phoneNumber;
   var houseHoldId;
+  var isExistingUser = '';
+  FamilyMember? familyMember;
 
   FamilyMemberOTPResponse? familyMemberOTPResponse;
+  FamilyMemberOtpVerificationCodeController({required familyMemberRepository})
+      : super(familyMemberRepository: familyMemberRepository);
 
 
-  FamilyMemberOtpVerificationCodeController({required this.repository});
 
   @override
   void onInit() {
@@ -46,6 +58,8 @@ class FamilyMemberOtpVerificationCodeController extends IBaseController {
     otpControllerSix = TextEditingController();
     phoneNumber =argumentData['phoneNumber'];
     familyMemberOtpResponse.value = argumentData['familyMemberOtpResponse'];
+    isExistingUser = argumentData['isExistingUser'];
+    userDto.value = argumentData['userDto'];
     debugPrint(familyMemberOtpResponse.value.toString());
     houseHoldId = familyMemberOtpResponse.value.householdId;
   }
@@ -59,6 +73,39 @@ class FamilyMemberOtpVerificationCodeController extends IBaseController {
         otpControllerSix.text.trim();
     if(token == familyMemberOtpResponse.value.verificationCode){
       tokenMatch.value = 'true';
+      if(isExistingUser=="true"){
+        familyMember = FamilyMember(
+          id: userDto.value.id,
+          // userId: userDto.value.id,
+          userUuid: userDto.value.uuid,
+          phone: userDto.value.phone,
+            firstNameEn: userDto.value.firstName,
+            firstNameBn:userDto.value.firstName,
+            lastNameEn: userDto.value.lastName,
+            lastNameBn: userDto.value.lastName,
+            birthday: userDto.value.birthday,
+            gender: userDto.value.gender,
+            bloodGroup: userDto.value.bloodGroup,
+            username:userDto.value.phone,
+            hasHealthCard: false,
+            relationWithHouseholdHead: 1,
+            householdId: houseHoldId,
+            educationalQualification: 17, // (required) others = 17
+            primaryOccupation: 65
+
+        );
+        var dataToSend = jsonEncode(familyMember);
+        familyMemberRepository?.addFamilyMember(AllUrl.addFamilyMemberUrl(),dataToSend).then((value) {
+          if (value != null && value is FamilyMember) {
+            isUserAdd.value = true;
+          } else {
+            isUserAdd.value = false;
+          }
+          isLoading.value = false;
+        });
+      }
+
+
     }
     else {
       tokenMatch.value = 'false';

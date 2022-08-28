@@ -71,8 +71,8 @@ class UserDTO {
     role = json['role'];
     roles = json['roles'].cast<int>();
     bloodGroup = json['blood_group'];
-    height = json['height'].toDouble();
-    weight = json['weight'].toDouble();
+    height =  json['height'] == null ? 0.0:json['height'].toDouble();
+    weight =  json['weight'] == null ? 0.0:json['weight'].toDouble();
     createdBy = json['created_by'];
   }
 

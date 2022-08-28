@@ -82,7 +82,7 @@ class RegisterFamilyMemberController extends ManageFamilyMemberController {
         birthday: 157838713600,
         gender: gender,
         bloodGroup: bloodGroup,
-        username: phoneNumController.text.trim(),
+        //username: phoneNumController.text.trim(),
         hasHealthCard: false,
         relationWithHouseholdHead: 1,
         householdId: houseHoldId,

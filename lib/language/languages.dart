@@ -153,6 +153,7 @@ class Languages extends Translations {
           'error_massage_for_first_name': 'First Name Is empty',
           'error_massage_for_last_name': 'Last Name Is empty',
           'error_massage_for_Year': 'Year Is empty',
+          'label_verification': 'Verification',
 
 
         },
@@ -307,6 +308,7 @@ class Languages extends Translations {
           'error_massage_for_first_name': 'First Name Is empty',
           'error_massage_for_last_name': 'Last Name Is empty',
           'error_massage_otp_not_matched': 'otp not matched',
+          'label_verification': 'Verification',
         },
       };
 }
