@@ -15,7 +15,7 @@ class FamilyMemberDataProvider extends IFamilyMemberRemoteDataProvider {
   }
 
   @override
-  Future addFamilyMember(String path,dynamic data) async {
+  Future<Response<FamilyMember>?>addFamilyMember(String path,dynamic data) async {
     initDecoder((data) =>   FamilyMember.fromJson(data));
     final Response<FamilyMember>? response = await postDataWithAuthorization<FamilyMember>(path,data);
     if (response != null && response.isOk) {

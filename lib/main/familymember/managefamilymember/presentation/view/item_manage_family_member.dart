@@ -1,4 +1,6 @@
+import 'package:cached_network_image/cached_network_image.dart';
 import 'package:cmed_user_app_flutter/main/familymember/domain/dto/family_member_dto.dart';
+import 'package:cmed_user_app_flutter/utils/utils.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:get/get.dart';
@@ -29,12 +31,20 @@ class ItemManageFamilyMember extends StatelessWidget {
             const SizedBox(width: 8,),
             Padding(
               padding: const EdgeInsets.all(8),
-              child: CircleAvatar(
-                radius: 28,
-                backgroundColor: Colors.grey.shade100,
-                backgroundImage: NetworkImage(
-                  familyMember.getPhotoUrl(),
+              child: CachedNetworkImage(
+                imageUrl: familyMember.getPhotoUrl(),
+                imageBuilder: (context, imageProvider) => Container(
+                  width: Utils.DEFAULT_PROFILE_IMAGE_SIZE,
+                  height:Utils.DEFAULT_PROFILE_IMAGE_SIZE,
+                  decoration: BoxDecoration(
+                    shape: BoxShape.circle,
+                    color: Colors.grey.shade100,
+                    image: DecorationImage(
+                        image: imageProvider, fit: BoxFit.cover),
+                  ),
                 ),
+                placeholder: (context, url) => SvgPicture.asset("assets/images/default_user.svg",width: Utils.DEFAULT_PROFILE_IMAGE_SIZE,),
+                errorWidget: (context, url, error) => SvgPicture.asset("assets/images/default_user.svg",width: Utils.DEFAULT_PROFILE_IMAGE_SIZE),
               ),
               // child: SvgPicture.asset(width: 48,"assets/images/default_user.svg")
             ),

@@ -23,7 +23,6 @@ import '../../../telemedicine/domain/dto/refer_dto.dart';
 class HomeController extends ManageFamilyMemberController {
   var doctorInfoList = [].obs;
   var notificationCount = 0.obs;
-  var isProfilePictureError = false.obs;
   final INotificationBaseRepository? notificationBaseRepository;
   var currentSelectedUser = LoggedUserDTO().obs;
 

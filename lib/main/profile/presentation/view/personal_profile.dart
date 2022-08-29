@@ -1,6 +1,8 @@
+import 'package:cached_network_image/cached_network_image.dart';
 import 'package:cmed_user_app_flutter/main/profile/presentation/controller/personal_profile_controller.dart';
 import 'package:cmed_user_app_flutter/utils/date_utils.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_svg/flutter_svg.dart';
 import 'package:get/get.dart';
 import '../../../../utils/color_util.dart';
 import '../../../../utils/text_utils.dart';
@@ -60,12 +62,21 @@ class PersonalProfilePage extends GetView<PersonalProfileController> {
                                    ),
                                    Expanded(
                                      flex: 1,
-                                     child: CircleAvatar(
-                                     radius: 28,
-                                     backgroundColor: Colors.grey.shade100,
-                                     backgroundImage:
-                                     const AssetImage('assets/images/profile_demo.png'),
-                                   ),
+                                     child: CachedNetworkImage(
+                                       imageUrl: controller.userProfile.value.getProfilePhotoUrl(),
+                                       imageBuilder: (context, imageProvider) => Container(
+                                         width: 80.0,
+                                         height: 80.0,
+                                         decoration: BoxDecoration(
+                                           shape: BoxShape.circle,
+                                           color: Colors.grey.shade100,
+                                           image: DecorationImage(
+                                               image: imageProvider, fit: BoxFit.cover),
+                                         ),
+                                       ),
+                                       placeholder: (context, url) => SvgPicture.asset("assets/images/default_user.svg"),
+                                       errorWidget: (context, url, error) => SvgPicture.asset("assets/images/default_user.svg"),
+                                     ),
                                    ),
                                  ],
                                ),
@@ -115,7 +126,7 @@ class PersonalProfilePage extends GetView<PersonalProfileController> {
                                Padding(
                                  padding: const EdgeInsets.symmetric(horizontal: 2.0),
                                  child: Text(
-                                   controller.userProfile.value.lastName??'N/A',
+                                   controller.userProfile.value.lastName?.trim()??'N/A',
                                    style: CMEDTextUtils.inputTextLabelStyleForProfileValue,
                                  ),
                                ),
@@ -135,7 +146,7 @@ class PersonalProfilePage extends GetView<PersonalProfileController> {
                                Padding(
                                  padding: const EdgeInsets.symmetric(horizontal: 2.0),
                                  child: Text(
-                                   controller.userProfile.value.email??'N/A',
+                                   controller.userProfile.value.email?.trim()??'N/A',
                                    style: CMEDTextUtils.inputTextLabelStyleForProfileValue,
                                  ),
                                ),
@@ -253,13 +264,13 @@ class PersonalProfilePage extends GetView<PersonalProfileController> {
                                const SizedBox(
                                  height: 4,
                                ),
-                               Padding(
+                               Obx(() => Padding(
                                  padding: const EdgeInsets.symmetric(horizontal: 2.0),
                                  child: Text(
-                                   "Dhaka",
+                                 controller.showAbleAddress.value,
                                    style: CMEDTextUtils.inputTextLabelStyleForProfileValue,
                                  ),
-                               ),
+                               )),
                                const SizedBox(
                                  height: 8,
                                ),

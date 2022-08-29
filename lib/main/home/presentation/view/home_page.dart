@@ -36,7 +36,6 @@ class HomePage extends GetView<HomeController> {
             Obx(() {
               return CMEDHeaderWithoutBack(
                 controller.currentSelectedUser.value,
-                isProfilePictureLoadError: controller.isProfilePictureError.value,
                 onClickAction: () => {
                   showFamilyMemberList((item) {
                     FamilyMember fm = item;
@@ -44,7 +43,6 @@ class HomePage extends GetView<HomeController> {
                     Get.back();
                   }),
                 },
-                onProfileImageLoadError: () => {controller.isProfilePictureError.value = true,},
                 onNavigationClick: () => {
                   if (scaffoldKey.currentState!.isDrawerOpen)
                     scaffoldKey.currentState!.closeEndDrawer()

@@ -1,13 +1,15 @@
-import 'package:cmed_user_app_flutter/main/home/bindings/home_binding.dart';
-import 'package:cmed_user_app_flutter/main/home/presentation/view/home_page.dart';
+import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:get/get.dart';
 import '../../../../../utils/color_util.dart';
+import '../../../../../utils/utils.dart';
 import '../../../../../widget/cmed_dropdown_view.dart';
 import '../../../../../widget/cmed_header_with_back.dart';
 import '../../../../../widget/cmed_text_field.dart';
 import '../../../../../widget/cmed_white_elevated_button.dart';
+import '../../../../home/bindings/home_binding.dart';
+import '../../../../home/presentation/view/home_page.dart';
 import '../../../../masterdata/domain/dto/master_data_dto.dart';
 import '../controller/edit_family_member_controller.dart';
 
@@ -28,15 +30,21 @@ class EditFamilyMemberPage extends GetView<EditFamilyMemberController> {
                   height: 12,
                 ),
 
-                CircleAvatar(
-                    radius: 48,
-                    backgroundColor: Colors.grey.shade100,
-                    backgroundImage: NetworkImage(
-                        controller.familyMember.value.getPhotoUrl()),
-                    child: !controller.familyMember.value.isPhotoAvailable()
-                        ? SvgPicture.asset(
-                            width: 96, "assets/images/default_user.svg")
-                        : null),
+                 CachedNetworkImage(
+                  imageUrl: controller.familyMember.value.getPhotoUrl(),
+                  imageBuilder: (context, imageProvider) => Container(
+                    width: Utils.DEFAULT_PROFILE_IMAGE_SIZE_LARGE,
+                    height: Utils.DEFAULT_PROFILE_IMAGE_SIZE_LARGE,
+                    decoration: BoxDecoration(
+                      shape: BoxShape.circle,
+                      color: Colors.grey.shade100,
+                      image: DecorationImage(
+                          image: imageProvider, fit: BoxFit.cover),
+                    ),
+                  ),
+                  placeholder: (context, url) => SvgPicture.asset("assets/images/default_user.svg",width: Utils.DEFAULT_PROFILE_IMAGE_SIZE_LARGE,),
+                  errorWidget: (context, url, error) => SvgPicture.asset("assets/images/default_user.svg",width: Utils.DEFAULT_PROFILE_IMAGE_SIZE_LARGE),
+                ),
 
                 const SizedBox(
                   height: 12,
