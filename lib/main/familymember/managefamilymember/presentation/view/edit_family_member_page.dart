@@ -1,3 +1,5 @@
+import 'package:cmed_user_app_flutter/main/home/bindings/home_binding.dart';
+import 'package:cmed_user_app_flutter/main/home/presentation/view/home_page.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:get/get.dart';
@@ -266,15 +268,32 @@ class EditFamilyMemberPage extends GetView<EditFamilyMemberController> {
                 Padding(
                   padding: const EdgeInsets.symmetric(
                       vertical: 8.0, horizontal: 12.0),
-                  child: Row(
-                    children: [
-                      Expanded(
-                        child: CMEDWhiteElevatedButton(
-                          'label_update'.tr,
-                          () => {},
+                  child: Stack(
+                    children:[ Row(
+                      children: [
+                        Expanded(
+                          child: CMEDWhiteElevatedButton(
+                            'label_update'.tr,
+                            () => {
+                              controller.updateMember()
+                            },
+                          ),
                         ),
-                      ),
-                    ],
+                      ],
+                    ),
+                      Obx(() {
+                        if (controller.isSuccess.value) {
+                          Future.delayed(Duration.zero, () async {
+                            Get.off(HomePage(),
+                                binding: HomeBinding());
+                          });
+                        }
+                        return Visibility(
+                            visible: controller.isLoading.value,
+                            child: const Center(
+                                child: CircularProgressIndicator()));
+                      }),
+          ],
                   ),
                 ),
               ],

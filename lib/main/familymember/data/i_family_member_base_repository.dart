@@ -4,7 +4,7 @@ import '../../../../base/base_repositroy.dart';
 
 abstract class  IFamilyMemberBaseRepository extends IBaseRepository{
   Future addFamilyMember(String param,dynamic data);
-  Future updateFamilyMember(FamilyMember familyMember);
+  Future updateFamilyMember(String param,dynamic data);
   Future getOTP(String param) ;
   Future getUser(String param) ;
 

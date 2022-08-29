@@ -155,7 +155,7 @@ class AllUrl {
   }
 
   //TODO send familyMember in @Body param
-  static String updateFamilyMemberUrl(int id, dynamic familyMember) {
+  static String updateFamilyMemberUrl(int id) {
     return "api/v6/members/$id";
   }
 
