@@ -2,6 +2,8 @@ import 'dart:convert';
 import 'package:cmed_user_app_flutter/api/api_constant.dart';
 import 'package:cmed_user_app_flutter/enum/facility_enum.dart';
 import 'package:cmed_user_app_flutter/main/auth/login/domain/dto/user_dto.dart';
+import 'package:cmed_user_app_flutter/main/notification/data/i_notification_base_repository.dart';
+import 'package:cmed_user_app_flutter/main/notification/domain/dto/unseen_notification_count_dto.dart';
 import 'package:cmed_user_app_flutter/main/masterdata/domain/dto/master_data_dto.dart';
 import 'package:cmed_user_app_flutter/main/telemedicine/data/i_telemedicine_repository.dart';
 import 'package:cmed_user_app_flutter/main/telemedicine/domain/dto/company_dto.dart';
@@ -21,7 +23,7 @@ import '../../../telemedicine/domain/dto/refer_dto.dart';
 class HomeController extends ManageFamilyMemberController {
   var doctorInfoList = [].obs;
   var notificationCount = 0.obs;
-  var isProfilePictureError = false.obs;
+  final INotificationBaseRepository? notificationBaseRepository;
   var currentSelectedUser = LoggedUserDTO().obs;
 
   var facilityDTO = FacilityDTO().obs;
@@ -42,7 +44,8 @@ class HomeController extends ManageFamilyMemberController {
       {required this.repository,
       this.adsRepository,
       this.telemedicineRepository,
-      familyMemberRepository}) : super(familyMemberRepository: familyMemberRepository);
+      this.notificationBaseRepository,
+     familyMemberRepository}) : super(familyMemberRepository: familyMemberRepository);
 
   @override
   void onInit() {
@@ -51,6 +54,7 @@ class HomeController extends ManageFamilyMemberController {
     getAvailableDoctorList();
     _getFacilities();
     _getCompanies();
+    getNotificationCount();
   }
 
   bool isDoNotAskMeAgainSelected(){
@@ -75,6 +79,14 @@ class HomeController extends ManageFamilyMemberController {
       isLoading.value = false;
       doctorInfoList.value = value;
       debugPrint("value:$value");
+    });
+  }
+
+  void getNotificationCount () {
+    notificationBaseRepository?.receiveUnseenNotificationCount(AllUrl.getUnseenNotificationCount(currentSelectedUser.value.loggedUserProfile?.userId ?? -1)).then((value) {
+      notificationCount.value = (value as UnviewedNotificationDTO).unviewed ?? 0;
+      debugPrint(notificationCount.value.toString());
+
     });
   }
 

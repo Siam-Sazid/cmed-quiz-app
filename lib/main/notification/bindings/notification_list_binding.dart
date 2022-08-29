@@ -11,7 +11,6 @@ class NotificationListBinding extends BaseBinding {
   void dependencies() {
     Get.put(NotificationDataProvider());
     Get.put(NotificationRepository(Get.find<NotificationDataProvider>()));
-    Get.put(NotificationListController(
-        repository: Get.find<NotificationRepository>()));
+    Get.put(NotificationListController(repository: Get.find<NotificationRepository>()));
   }
 }

@@ -31,8 +31,8 @@ class LoginController extends IBaseController {
   @override
   void onInit() {
     super.onInit();
-    nameController = TextEditingController(text: '01450067008');
-    passwordController = TextEditingController(text: '01450067008');
+    nameController = TextEditingController(text: '01798620003');
+    passwordController = TextEditingController(text: '01798620003');
   }
 
   String? validatePhoneNumber(String value) {
@@ -80,6 +80,9 @@ class LoginController extends IBaseController {
           }
           List<MasterDataDTO>? relationList = value.where((element) => element.type == MasterDataTypeConstant.TYPE_RELATION).toList();
           getStorage.write(MasterDataTypeConstant.TYPE_RELATION_KEY, jsonEncode(relationList));
+
+          List<MasterDataDTO>? occupationList = value.where((element) => element.type == MasterDataTypeConstant.TYPE_OCCUPATION).toList();
+          getStorage.write(MasterDataTypeConstant.TYPE_OCCUPATION_KEY, jsonEncode(occupationList));
         }
         _setPreferenceData(responseDTO);
         isSuccess.value = true;

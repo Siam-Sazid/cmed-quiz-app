@@ -1,3 +1,4 @@
+import 'package:cmed_user_app_flutter/main/familymember/addfamilymember/dto/user_dto.dart';
 import 'package:cmed_user_app_flutter/main/familymember/domain/dto/family_member_dto.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
@@ -28,6 +29,8 @@ class FamilyMemberRepository implements IFamilyMemberBaseRepository {
       return null;
     }
   }
+
+
   @override
   Future<LoggedUserDTO> sendData(String param, dynamic data) async {
     final response = await provider.receiveData(param);
@@ -40,9 +43,19 @@ class FamilyMemberRepository implements IFamilyMemberBaseRepository {
 
 
   @override
-  Future addFamilyMember(FamilyMember familyMember) {
-    // TODO: implement addFamilyMember
-    throw UnimplementedError();
+  Future<FamilyMember?> addFamilyMember(String param,dynamic data) async{
+    try{
+      Response<FamilyMember?>? response = await provider.addFamilyMember(param,data);
+      if(response == null)return null;
+      if (response.status.hasError) {
+        return null;
+      }else {
+        return response.body;
+      }
+    }catch (e){
+      debugPrint("$e");
+      return null;
+    }
   }
 
   @override
@@ -51,9 +64,27 @@ class FamilyMemberRepository implements IFamilyMemberBaseRepository {
     throw UnimplementedError();
   }
 
+  @override
   Future<FamilyMemberOTPResponse?> getOTP(String param)  async {
     try{
-      Response<FamilyMemberOTPResponse?>? response = await provider.receiveData(param);
+      Response<FamilyMemberOTPResponse?>? response = await provider.getOTP(param);
+      if(response == null)return null;
+      if (response.status.hasError) {
+        return null;
+      }else {
+        return response.body;
+      }
+    }catch (e){
+      debugPrint("$e");
+      return null;
+    }
+  }
+
+  @override
+  Future<UserDTO?> getUser(String param) async {
+
+    try{
+      Response<UserDTO?>? response = await provider.getUser(param);
       if(response == null)return null;
       if (response.status.hasError) {
         return null;

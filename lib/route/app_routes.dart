@@ -1,4 +1,3 @@
-import 'package:cmed_user_app_flutter/main/familymember/addfamilymember/bindings/add_family_member_approval_code_binding.dart';
 import 'package:cmed_user_app_flutter/main/faq/bindings/faq_list_binding.dart';
 import 'package:cmed_user_app_flutter/main/healthrecord/bindings/lab_report_details_binding.dart';
 import 'package:cmed_user_app_flutter/main/healthrecord/bindings/my_health_binding.dart';
@@ -32,9 +31,13 @@ import '../main/auth/signup/bindings/sign_up_binding.dart';
 import '../main/auth/signup/presentation/view/sign_up_page.dart';
 import '../main/contact/bindings/contact_cmed_binding.dart';
 import '../main/contact/presentation/view/contact_cmed_details.dart';
+import '../main/familymember/addfamilymember/addfamilymemberotpverificationcode/bindings/family_member_otp_verification_code_binding.dart';
+import '../main/familymember/addfamilymember/addfamilymemberotpverificationcode/presentation/view/family_member_otp_verification_code_page.dart';
 import '../main/familymember/addfamilymember/bindings/add_family_member_binding.dart';
 import '../main/familymember/addfamilymember/presentation/view/add_family_member_approval_code_page.dart';
 import '../main/familymember/addfamilymember/presentation/view/add_family_member_page.dart';
+import '../main/familymember/addfamilymember/registerfamilymember/bindings/register_family_member_binding.dart';
+import '../main/familymember/addfamilymember/registerfamilymember/presentation/view/register_family_member_page.dart';
 import '../main/familymember/managefamilymember/bindings/edit_family_member_binding.dart';
 import '../main/familymember/managefamilymember/bindings/manage_family_member_binding.dart';
 import '../main/familymember/managefamilymember/presentation/view/edit_family_member_page.dart';
@@ -61,7 +64,9 @@ import '../main/home/bindings/home_binding.dart';
 import '../main/home/presentation/view/home_page.dart';
 import '../main/notification/bindings/notification_list_binding.dart';
 import '../main/payment/presentation/view/payment_page.dart';
+import '../main/profile/binding/personal_profile_binding.dart';
 import '../main/profile/binding/profile_tab_holder_binding.dart';
+import '../main/profile/presentation/view/personal_profile.dart';
 import '../main/profile/presentation/view/profile_tab_holder.dart';
 import '../main/search/presentation/view/search_home_page.dart';
 import '../main/search/presentation/view/susastho_seba_kendro_list_page.dart';
@@ -99,8 +104,9 @@ class AppRoutes {
     list.add(GetPage(
         name: HomePage.PATH, binding: HomeBinding(), page: () => HomePage()));
     list.add(GetPage(name: PaymentPage.PATH, page: () => PaymentPage()));
-    list.add(GetPage(
-        name: AddFamilyMemberPage.PATH,binding:AddFamilyMemberBinding(), page: () => AddFamilyMemberPage()));
+    list.add(GetPage(name: AddFamilyMemberPage.PATH,binding:AddFamilyMemberBinding(), page: () => AddFamilyMemberPage()));
+    list.add(GetPage(name: FamilyMemebrOtpVerificationCodePage.PATH,binding:FamilyMemberOtpVerificationCodeBinding(), page: () => FamilyMemebrOtpVerificationCodePage()));
+    list.add(GetPage(name: RegisterFamilyMemberPage.PATH,binding:RegisterFamilyMemberBinding(), page: () => RegisterFamilyMemberPage()));
     list.add(GetPage(
         name: AddFamilyMemberApprovalCodePage.PATH,
         page: () => AddFamilyMemberApprovalCodePage()));
@@ -204,6 +210,13 @@ class AppRoutes {
         name: ProfileTabHolderPage.PATH,
         binding: ProfileTabBinding(),
         page: () => ProfileTabHolderPage()));
+
+    list.add(GetPage(
+        name: PersonalProfilePage.PATH,
+        binding: PersonalProfileBinding(),
+        page: () => PersonalProfilePage()));
+
+
     list.add(GetPage(
         name: DeleteAccount.PATH,
         binding: SettingsBinding(),

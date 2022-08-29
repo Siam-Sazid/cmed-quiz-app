@@ -238,7 +238,7 @@ class UserProfile {
     nationality = json['nationality'];
     numberOfTeeth = json['number_of_teeth'];
     oldAgePension = json['old_age_pension'];
-    organizationName = json['organization_name'];
+    organizationName = json['organization'];
     passportNumber = json['passport_number'];
     permanentAddressId = json['permanent_address_id'];
     phone = json['phone'];
@@ -349,7 +349,7 @@ class UserProfile {
     data['nationality'] = nationality;
     data['number_of_teeth'] = numberOfTeeth;
     data['old_age_pension'] = oldAgePension;
-    data['organization_name'] = organizationName;
+    data['organization'] = organizationName;
     data['passport_number'] = passportNumber;
     data['permanent_address_id'] = permanentAddressId;
     data['phone'] = phone;
@@ -379,7 +379,7 @@ class UserProfile {
   }
   String getProfilePhotoUrl(){
     return "${Environment.environment?.baseUrl}$photo";
-    // return "https://s3.o7planning.com/images/boy-128.png";
+    // return "https://ask-mortgage-question.sarojroy.com/files/questions/image-picker-96af9434-ee13-4f50-81bb-2a4521cbd754-46982-00003ca5dcc6c835-630c46872c28b610610174.jpg";
   }
 }
 

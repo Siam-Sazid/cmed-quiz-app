@@ -1,15 +1,19 @@
+import 'package:cached_network_image/cached_network_image.dart';
 import 'package:cmed_user_app_flutter/main/auth/login/bindings/login_binding.dart';
 import 'package:cmed_user_app_flutter/main/auth/login/presentation/view/login_page.dart';
 import 'package:cmed_user_app_flutter/main/contact/presentation/view/contact_cmed_details.dart';
 import 'package:cmed_user_app_flutter/main/faq/presentation/view/faq_list.dart';
 import 'package:cmed_user_app_flutter/main/settings/presentation/view/settings.dart';
 import 'package:cmed_user_app_flutter/utils/color_util.dart';
+import 'package:cmed_user_app_flutter/utils/utils.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_svg/svg.dart';
 import 'package:get/get.dart';
 import 'package:get_storage/get_storage.dart';
 import '../../base/base_stateless_widget.dart';
 import '../../main/home/presentation/controller/home_controller.dart';
 import '../../main/notification/presentation/view/notification_list.dart';
+import '../../main/profile/presentation/view/personal_profile.dart';
 import '../../main/profile/presentation/view/profile_tab_holder.dart';
 import '../../prefkey/pref_key.dart';
 import '../../utils/url_utils.dart';
@@ -41,26 +45,32 @@ class CMEDRightDrawer extends BaseStatelessWidget {
                       const SizedBox(
                         height: 8,
                       ),
-                      const Align(
+                       Align(
                         alignment: Alignment.centerLeft,
                         child: Padding(
-                            padding: EdgeInsets.symmetric(
-                                vertical: 8, horizontal: 24),
-                            child: CircleAvatar(
-                              backgroundColor: Colors.white,
-                              radius: 24,
-                              child: CircleAvatar(
-                                radius: 20,
-                                backgroundImage: AssetImage(
-                                    'assets/images/profile_demo.png'),
+                            padding: const EdgeInsets.symmetric(vertical: 8, horizontal: 24),
+                          child: CachedNetworkImage(
+                            imageUrl:  getSelectedDTO()?.loggedUserProfile?.getProfilePhotoUrl() ?? '',
+                            imageBuilder: (context, imageProvider) => Container(
+                              width: Utils.DEFAULT_PROFILE_IMAGE_SIZE,
+                              height: Utils.DEFAULT_PROFILE_IMAGE_SIZE,
+                              decoration: BoxDecoration(
+                                shape: BoxShape.circle,
+                                color: Colors.grey.shade100,
+                                image: DecorationImage(
+                                    image: imageProvider, fit: BoxFit.cover),
                               ),
-                            )),
+                            ),
+                            placeholder: (context, url) => SvgPicture.asset("assets/images/default_user.svg"),
+                            errorWidget: (context, url, error) => SvgPicture.asset("assets/images/default_user.svg"),
+                          ),
+                        ),
                       ),
                       InkWell(
                         onTap: () {
                           // this will be profile page
                           Get.toNamed(
-                            ProfileTabHolderPage.PATH,
+                            PersonalProfilePage.PATH,
                           );
                         },
                         child: Row(

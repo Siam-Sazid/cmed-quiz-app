@@ -23,6 +23,10 @@ class AllUrl {
     return "api/v6/members/$userName/get-add-family-member-otp?phone=$identity";
   }
 
+  static String registerFamilyMember(){
+    return "api/v6/members";
+  }
+
   static String getAvailableDoctorListUrl() {
     return "api/v1/doctor";
   }
@@ -49,16 +53,16 @@ class AllUrl {
     return "api/v1/push-notification/user/$userId?&page=$page&size=$size";
   }
 
-  static String getNotificationUrl(int id, {bool showAvgSpendTime = true}) {
-    return "/api/v1/push-notification/{id}/user?showAvgSpendTime=$showAvgSpendTime";
+  static String getNotificationUrl(int id, int userId, {bool showAvgSpendTime = true}) {
+    return "api/v1/push-notification/$id/user?showAvgSpendTime=$showAvgSpendTime&userId=$userId";
   }
 
   static String getUnseenNotificationCount(int userId) {
     return "api/v1/push-notification/user/$userId/count/unviewed";
   }
 
-  static String updateViewStatus(int userId, dynamic pushNotificationIds, bool viewed) {
-    return "api/v1/push-notification/user/$userId/viewed?pushNotificationId=$pushNotificationIds&viewed=$viewed";
+  static String updateViewStatus(int userId, {bool viewed = true}) {
+    return "api/v1/push-notification/user/$userId/viewed?viewed=$viewed";
   }
 
   //TODO send notification in @Body param
@@ -72,11 +76,11 @@ class AllUrl {
   }
 
   static String updateNotificationCounter(int id, int userId, int clickedAt, {bool click = true}) {
-    return "/api/v1/push-notification/$id/counters?userId=$userId&click=$click&clickedAt=$clickedAt";
+    return "api/v1/push-notification/$id/counters?userId=$userId&click=$click&clickedAt=$clickedAt";
   }
 
-  static String updateReadDuration(int id, int userId, {bool showAvgSpendTime = true}) {
-    return "/api/v1/push-notification/$id/read-duration?userId=$userId&showAvgSpendTime=$showAvgSpendTime";
+  static String updateReadDuration(int id, int userId, int readDurationSec) {
+    return "api/v1/push-notification/$id/read-duration?readDurationSec=$readDurationSec&userId=$userId";
   }
 
   /// Notification Url ends here
@@ -146,7 +150,7 @@ class AllUrl {
   }
 
   //TODO send familyMember in @Body param
-  static String addFamilyMemberUrl(dynamic familyMember) {
+  static String addFamilyMemberUrl() {
     return "api/v6/members";
   }
 
@@ -154,6 +158,7 @@ class AllUrl {
   static String updateFamilyMemberUrl(int id, dynamic familyMember) {
     return "api/v6/members/$id";
   }
+
 
   /// FamilyMember Url ends here
 
@@ -178,23 +183,23 @@ class AllUrl {
   /// Address Url starts here
 
   static String getDivisionUrl(int page, int size) {
-    return "/api/v6/divisions?page=$page&size=$size";
+    return "api/v6/divisions?page=$page&size=$size";
   }
 
   static String getDistrictUrl(int page, int size) {
-    return "/api/v6/districts?page=$page&size=$size";
+    return "api/v6/districts?page=$page&size=$size";
   }
 
   static String getThanaUrl(int page, int size) {
-    return "/api/v6/upazilas?page=$page&size=$size";
+    return "api/v6/upazilas?page=$page&size=$size";
   }
 
   static String getUnionsUrl(int page, int size) {
-    return "/api/v6/unions?page=$page&size=$size";
+    return "api/v6/unions?page=$page&size=$size";
   }
 
-  static String getAddressUrl(int id, int page, int size) {
-    return "/api/v6/addresses/$id?page=$page&size=$size";
+  static String getAddressUrl(int id) {
+    return "api/v6/addresses/$id";
   }
 
   //TODO send address in @Body param

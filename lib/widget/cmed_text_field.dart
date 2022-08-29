@@ -37,6 +37,7 @@ class CMEDTextField extends BaseStatelessWidget {
             height: 2,
           ),
           TextFormField(
+
             textAlignVertical: TextAlignVertical.center,
             style: const TextStyle(
                 color: CMEDColor.textFieldTextColor, fontSize: 14),

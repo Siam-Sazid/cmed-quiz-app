@@ -569,7 +569,8 @@ class SignUpPage extends GetView<SignUpController> {
                               Get.off(VerificationCodePage(),
                                   binding: VerificationCodeBinding(),arguments: {
                                     "signUpDTO":
-                                    controller.signUpDTO
+                                    controller.signUpDTO,
+                                    "phoneNumber":controller.phoneNumController,
                                   });
                             });
                           }

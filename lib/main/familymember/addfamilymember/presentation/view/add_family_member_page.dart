@@ -1,3 +1,5 @@
+import 'package:cmed_user_app_flutter/main/familymember/addfamilymember/addfamilymemberotpverificationcode/bindings/family_member_otp_verification_code_binding.dart';
+import 'package:cmed_user_app_flutter/main/familymember/addfamilymember/addfamilymemberotpverificationcode/presentation/view/family_member_otp_verification_code_page.dart';
 import 'package:cmed_user_app_flutter/main/familymember/addfamilymember/presentation/controller/add_family_member_controller.dart';
 import 'package:cmed_user_app_flutter/main/masterdata/domain/dto/master_data_dto.dart';
 import 'package:flutter/material.dart';
@@ -133,29 +135,63 @@ class AddFamilyMemberPage extends GetView<AddFamilyMemberController> {
                       const EdgeInsets.symmetric(vertical: 8.0, horizontal: 12.0),
                       child: Stack(
                         children: [
-                        Row(
-                          children: [
-                            Expanded(
-                              child: CMEDWhiteElevatedButton(
-                                'label_next'.tr,
-                                    () => {
-                                  CMEDDialogs.showDoubleButtonDialog(
-                                      'will be added as your family member',
-                                      centerImageUrl:'assets/images/family_member.svg',
-                                      onPositiveButtonClick: () => {
-                                        controller.getFamilyMemberOTP()
-                                      })
-                                },
+                        Stack(
+                          children:[ Row(
+                            children: [
+                              Expanded(
+                                child: CMEDWhiteElevatedButton(
+                                  'label_next'.tr,
+                                      () => {
+                                        if(controller.hasCMEDAccount.value == 1){
+                                          CMEDDialogs.showDoubleButtonDialog(
+                                              'register ${controller
+                                                  .phoneNumController
+                                                  .text} as a new user',
+                                              centerImageUrl: 'assets/images/family_member.svg',
+                                              onPositiveButtonClick: () =>
+                                              {
+                                                controller.getFamilyMemberOTP()
+                                              })
+                                        }else if (controller.hasCMEDAccount.value == 0){
+                                          controller.getUser(),
+
+                                        }
+                                  },
+                                ),
                               ),
-                            ),
-                          ],
+
+                            ],
+                          ),
+                            Obx(() {
+                              if (controller.isUserFound.value && controller.hasCMEDAccount.value == 0) {
+                                Future.delayed(Duration.zero, () async {
+                                  CMEDDialogs.showDoubleButtonDialog(
+                                      '${controller
+                                          .userName
+                                          .toString()} will be added as a family member.',
+                                      centerImageUrl: 'assets/images/family_member.svg',
+                                      onPositiveButtonClick: () =>
+                                      {
+                                        controller.getFamilyMemberOTP()
+                                      });
+                                });
+                              }
+                              return Visibility(
+                                  visible: controller.isLoadingForUser.value,
+                                  child: const Center(
+                                      child: CircularProgressIndicator()));
+                            }),
+                ],
                         ),
                           Obx(() {
                             if (controller.isSuccess.value) {
                               Future.delayed(Duration.zero, () async {
-                                Get.off(VerificationCodePage(),
-                                    binding: VerificationCodeBinding(),arguments: {
-
+                                Get.off(FamilyMemebrOtpVerificationCodePage(),
+                                    binding: FamilyMemberOtpVerificationCodeBinding(),arguments: {
+                                  "isExistingUser":controller.isExistingUser,
+                                      "familyMemberOtpResponse": controller.familyMemberOTPResponse,
+                                      "userDto": controller.userDTO,
+                                      "phoneNumber":controller.phoneNumController,
                                     });
                               });
                             }
