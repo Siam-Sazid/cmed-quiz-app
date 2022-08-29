@@ -1,7 +1,7 @@
+import 'package:cmed_user_app_flutter/main/healthrecord/domain/dto/measurement_dto.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:get/get.dart';
-
 import '../../../../utils/color_util.dart';
 import '../../../../utils/text_utils.dart';
 import '../../../../widget/cmed_header_with_back.dart';
@@ -17,144 +17,270 @@ class BmiInputPage extends GetView<BmiInputController> {
   Widget build(BuildContext context) {
     return Scaffold(
       body: SafeArea(
-        child: Column(
-          children: [
-            CMEDHeaderWithBack(
-              "Bmi",
-              onClickAction: () => {
-                debugPrint("Family member  from  Blood Pressure"),
-              },
-            ),
-            const SizedBox(
-              height: 12,
-            ),
-            Padding(
-              padding: const EdgeInsets.all(12.0),
-              child: Card(
-                shadowColor: CMEDColor.primaryColor,
-                elevation: 2,
-                child: Padding(
-                  padding: const EdgeInsets.all(16.0),
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    mainAxisAlignment: MainAxisAlignment.start,
-                    children: <Widget>[
-                      const SizedBox(
-                        height: 4,
-                      ),
-                      Row(
-                        crossAxisAlignment: CrossAxisAlignment.center,
-                        mainAxisAlignment: MainAxisAlignment.start,
-                        children: [
-                          const SizedBox(
-                            width: 2,
-                          ),
-                          Expanded(
-                              flex: 7,
-                              child: Text('title_measurement_in_feet_inch'.tr,
-                                  style: const TextStyle(
-                                      color: CMEDColor.blackColor,
-                                      fontSize: 14,
-                                      fontWeight: FontWeight.bold))),
-                          const SizedBox(
-                            width: 8,
-                          ),
-                          Expanded(
-                            flex: 1,
-                            child: SvgPicture.asset(
-                              width: 42,
-                              "assets/images/measurement/icon_reverse.svg",
+        child: Form(
+          key: controller.screeningReportFormKey,
+          autovalidateMode: AutovalidateMode.onUserInteraction,
+          child: Column(
+            children: [
+              CMEDHeaderWithBack(
+                "Bmi",
+                onClickAction: () => {
+                  debugPrint("Family member  from  Blood Pressure"),
+                },
+              ),
+              const SizedBox(
+                height: 12,
+              ),
+              Padding(
+                padding: const EdgeInsets.all(12.0),
+                child: Card(
+                  shadowColor: CMEDColor.primaryColor,
+                  elevation: 2,
+                  child: Padding(
+                    padding: const EdgeInsets.all(16.0),
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      mainAxisAlignment: MainAxisAlignment.start,
+                      children: <Widget>[
+                        const SizedBox(
+                          height: 4,
+                        ),
+                        Row(
+                          crossAxisAlignment: CrossAxisAlignment.center,
+                          mainAxisAlignment: MainAxisAlignment.start,
+                          children: [
+                            const SizedBox(
+                              width: 2,
+                            ),
+                            Expanded(
+                                flex: 7,
+                                child: Obx(() {
+                                  return Text(
+                                      controller.heightUnit.value ==
+                                              BmiUnit.FEET_INCH.name
+                                          ? 'title_measurement_in_feet_inch'.tr
+                                          : 'title_measurement_centimeter'.tr,
+                                      style: const TextStyle(
+                                          color: CMEDColor.blackColor,
+                                          fontSize: 14,
+                                          fontWeight: FontWeight.bold));
+                                })),
+                            const SizedBox(
+                              width: 8,
+                            ),
+                            Expanded(
+                              flex: 1,
+                              child: InkWell(
+                                onTap: () => {controller.toggleHeightUnit()},
+                                child: SvgPicture.asset(
+                                  width: 42,
+                                  "assets/images/measurement/icon_reverse.svg",
+                                ),
+                              ),
+                            ),
+                          ],
+                        ),
+                        const SizedBox(
+                          height: 16,
+                        ),
+                        Obx(
+                          () => Visibility(
+                            visible: controller.heightUnit.value ==
+                                BmiUnit.CENTIMETER.name,
+                            child: Column(
+                              crossAxisAlignment: CrossAxisAlignment.start,
+                              children: [
+                                Padding(
+                                  padding: const EdgeInsets.symmetric(
+                                      horizontal: 2.0),
+                                  child: Text(
+                                    'input_label_input_height_cm'.tr,
+                                    style: CMEDTextUtils.inputTextLabelStyle,
+                                  ),
+                                ),
+                                const SizedBox(
+                                  height: 4,
+                                ),
+                                CMEDTextField('input_hint_cm'.tr,
+                                    inputType: TextInputType.number,
+                                    textEditingController: controller
+                                        .heightInCentimeterEditTextController,
+                                    onSaved: (value) {}, onValidator: (value) {
+                                  return controller
+                                      .validateHeightInCentimeter(value!);
+                                }),
+                              ],
                             ),
                           ),
-                        ],
-                      ),
-                      const SizedBox(
-                        height: 4,
-                      ),
-                      Padding(
-                        padding: const EdgeInsets.symmetric(horizontal: 2.0),
-                        child: Text(
-                          'input_label_input_height_cm'.tr,
-                          style: CMEDTextUtils.inputTextLabelStyle,
                         ),
-                      ),
-                      const SizedBox(
-                        height: 4,
-                      ),
-                      CMEDTextField('input_hint_temp'.tr),
-                      const SizedBox(
-                        height: 4,
-                      ),
-                      Row(
-                        crossAxisAlignment: CrossAxisAlignment.center,
-                        mainAxisAlignment: MainAxisAlignment.start,
-                        children: [
-                          const SizedBox(
-                            width: 2,
-                          ),
-                          Expanded(
-                              flex: 1,
-                              child: Text('label_input_height_feet'.tr,
-                                  style: const TextStyle(
-                                      color: CMEDColor.blackColor,
-                                      fontSize: 14,
-                                      fontWeight: FontWeight.bold))),
-                          const SizedBox(
-                            width: 4,
-                          ),
-                          Expanded(
-                              flex: 1,
-                              child: Text('label_input_height_inch'.tr,
-                                  style: const TextStyle(
-                                      color: CMEDColor.blackColor,
-                                      fontSize: 14,
-                                      fontWeight: FontWeight.bold))),
-                        ],
-                      ),
-                      const SizedBox(
-                        height: 4,
-                      ),
-                      Row(
-                        crossAxisAlignment: CrossAxisAlignment.center,
-                        mainAxisAlignment: MainAxisAlignment.start,
-                        children: [
-                          Expanded(
-                            flex: 1,
-                            child: CMEDTextField(
-                                'input_label_hint_height_feet'.tr),
-                          ),
-                          const SizedBox(
-                            width: 4,
-                          ),
-                          Expanded(
-                            flex: 1,
-                            child: CMEDTextField(
-                                'input_label_hint_height_inch'.tr),
-                          ),
-                        ],
-                      )
-                    ],
+                        Obx(() => Visibility(
+                            visible: controller.heightUnit.value ==
+                                BmiUnit.FEET_INCH.name,
+                            child: Column(
+                              children: [
+                                Row(
+                                  crossAxisAlignment: CrossAxisAlignment.center,
+                                  mainAxisAlignment: MainAxisAlignment.start,
+                                  children: [
+                                    const SizedBox(
+                                      width: 2,
+                                    ),
+                                    Expanded(
+                                        flex: 1,
+                                        child: Text(
+                                            'label_input_height_feet'.tr,
+                                            style: const TextStyle(
+                                                color: CMEDColor.blackColor,
+                                                fontSize: 14,
+                                                fontWeight: FontWeight.bold))),
+                                    const SizedBox(
+                                      width: 4,
+                                    ),
+                                    Expanded(
+                                        flex: 1,
+                                        child: Text(
+                                            'label_input_height_inch'.tr,
+                                            style: const TextStyle(
+                                                color: CMEDColor.blackColor,
+                                                fontSize: 14,
+                                                fontWeight: FontWeight.bold))),
+                                  ],
+                                ),
+                                const SizedBox(
+                                  height: 4,
+                                ),
+                                Row(
+                                  crossAxisAlignment: CrossAxisAlignment.center,
+                                  mainAxisAlignment: MainAxisAlignment.start,
+                                  children: [
+                                    Expanded(
+                                      flex: 1,
+                                      child: CMEDTextField(
+                                          'input_label_hint_height_feet'.tr,
+                                          inputType: TextInputType.number,
+                                          textEditingController: controller
+                                              .heightInFeetEditTextController,
+                                          onSaved: (value) {},
+                                          onValidator: (value) {
+                                        return controller
+                                            .validateHeightInFeet(value!);
+                                      }),
+                                    ),
+                                    const SizedBox(
+                                      width: 4,
+                                    ),
+                                    Expanded(
+                                      flex: 1,
+                                      child: CMEDTextField(
+                                          'input_label_hint_height_inch'.tr,
+                                          inputType: TextInputType.number,
+                                          textEditingController: controller
+                                              .heightInInchEditTextController,
+                                          onSaved: (value) {},
+                                          onValidator: (value) {
+                                        return controller
+                                            .validateHeightInInch(value!);
+                                      }),
+                                    ),
+                                  ],
+                                ),
+                              ],
+                            ))),
+                        const SizedBox(
+                          height: 16,
+                        ),
+                        Obx(() => Column(
+                              crossAxisAlignment: CrossAxisAlignment.start,
+                              children: [
+                                Row(
+                                  crossAxisAlignment: CrossAxisAlignment.center,
+                                  mainAxisAlignment: MainAxisAlignment.start,
+                                  children: [
+                                    const SizedBox(
+                                      width: 2,
+                                    ),
+                                    Expanded(
+                                        flex: 7,
+                                        child: Text(
+                                          controller.weightUnit.value ==
+                                                  BmiUnit.KG.name
+                                              ? 'title_measurement_in_kg'.tr
+                                              : 'title_measurement_in_lb'.tr,
+                                          style: const TextStyle(
+                                              color: CMEDColor.blackColor,
+                                              fontSize: 14,
+                                              fontWeight: FontWeight.bold),
+                                        )),
+                                    const SizedBox(
+                                      width: 8,
+                                    ),
+                                    Expanded(
+                                      flex: 1,
+                                      child: InkWell(
+                                        onTap: () =>
+                                            {controller.toggleWeightUnit()},
+                                        child: SvgPicture.asset(
+                                          width: 42,
+                                          "assets/images/measurement/icon_reverse.svg",
+                                        ),
+                                      ),
+                                    ),
+                                  ],
+                                ),
+                                const SizedBox(
+                                  height: 4,
+                                ),
+                                Padding(
+                                  padding: const EdgeInsets.symmetric(
+                                      horizontal: 2.0),
+                                  child: Text(
+                                    controller.weightUnit.value ==
+                                            BmiUnit.KG.name
+                                        ? 'input_label_input_weight_kg'.tr
+                                        : 'input_label_input_weight_lb'.tr,
+                                    style: CMEDTextUtils.inputTextLabelStyle,
+                                  ),
+                                ),
+                                const SizedBox(
+                                  height: 4,
+                                ),
+                                CMEDTextField(
+                                    controller.weightUnit.value ==
+                                            BmiUnit.KG.name
+                                        ? 'input_hint_kg'.tr
+                                        : 'input_hint_lb'.tr,
+                                    inputType: TextInputType.number,
+                                    textEditingController: controller
+                                        .heightInCentimeterEditTextController,
+                                    onSaved: (value) {}, onValidator: (value) {
+                                  return controller
+                                      .validateHeightInCentimeter(value!);
+                                }),
+                              ],
+                            ))
+                      ],
+                    ),
                   ),
                 ),
               ),
-            ),
-            Padding(
-              padding:
-                  const EdgeInsets.symmetric(vertical: 8.0, horizontal: 12.0),
-              child: Row(
-                children: [
-                  Expanded(
-                    child: CMEDWhiteElevatedButton(
-                      'label_next'.tr,
-                      () => {
-                        Get.toNamed(MeasurementResultPage.PATH),
-                      },
+              Padding(
+                padding:
+                    const EdgeInsets.symmetric(vertical: 8.0, horizontal: 12.0),
+                child: Row(
+                  children: [
+                    Expanded(
+                      child: CMEDWhiteElevatedButton(
+                        'label_next'.tr,
+                        () => {
+                          Get.toNamed(MeasurementResultPage.PATH),
+                        },
+                      ),
                     ),
-                  ),
-                ],
+                  ],
+                ),
               ),
-            ),
-          ],
+            ],
+          ),
         ),
       ),
     );

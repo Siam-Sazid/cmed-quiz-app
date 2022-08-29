@@ -1,3 +1,4 @@
+import 'package:cmed_user_app_flutter/main/healthrecord/domain/dto/measurement_dto.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:get/get.dart';
@@ -54,19 +55,29 @@ class TempInputPage extends GetView<TempInputController> {
                             ),
                             Expanded(
                                 flex: 7,
-                                child: Text('title_measurement_in_°F'.tr,
-                                    style: const TextStyle(
-                                        color: CMEDColor.blackColor,
-                                        fontSize: 14,
-                                        fontWeight: FontWeight.bold))),
+                                child: Obx(() {
+                                  return Text(
+                                      controller.temperatureUnit.value ==
+                                              TemperatureUnit.FAHRENHEIT.name
+                                          ? 'title_measurement_in_f'.tr
+                                          : 'title_measurement_in_c'.tr,
+                                      style: const TextStyle(
+                                          color: CMEDColor.blackColor,
+                                          fontSize: 14,
+                                          fontWeight: FontWeight.bold));
+                                })),
                             const SizedBox(
                               width: 8,
                             ),
                             Expanded(
                               flex: 1,
-                              child: SvgPicture.asset(
-                                width: 42,
-                                "assets/images/measurement/icon_reverse.svg",
+                              child: InkWell(
+                                onTap: () =>
+                                    {controller.toggleTemperatureUnit()},
+                                child: SvgPicture.asset(
+                                  width: 42,
+                                  "assets/images/measurement/icon_reverse.svg",
+                                ),
                               ),
                             ),
                           ],
@@ -84,12 +95,16 @@ class TempInputPage extends GetView<TempInputController> {
                         const SizedBox(
                           height: 4,
                         ),
-                        CMEDTextField('input_hint_temp'.tr,
+                        Obx(() => CMEDTextField(controller.temperatureUnit.value ==
+                            TemperatureUnit.FAHRENHEIT.name
+                            ? 'input_hint_temp_f'.tr
+                            : 'input_hint_temp_c'.tr,
                             inputType: TextInputType.number,
-                            textEditingController: controller.temperatureEditTextController,
+                            textEditingController:
+                            controller.temperatureEditTextController,
                             onSaved: (value) {}, onValidator: (value) {
                               return controller.validateTemperatureInput(value!);
-                            }),
+                            })),
                         const SizedBox(
                           height: 4,
                         ),

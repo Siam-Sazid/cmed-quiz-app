@@ -16,6 +16,8 @@ class TempInputController extends IBaseController {
 
   late TextEditingController temperatureEditTextController;
 
+  var temperatureUnit = TemperatureUnit.FAHRENHEIT.name.obs;
+
   var screeningReport = MeasurementDTO().obs;
 
   @override
@@ -25,13 +27,13 @@ class TempInputController extends IBaseController {
   }
 
   String? validateTemperatureInput(String value) {
-    if (!GetUtils.isNumericOnly(value)) {
+    if (!GetUtils.isNum(value)) {
       return 'error_message_invalid_range'.tr;
     }
     if (GetUtils.isGreaterThan(
-            double.parse(value), MeasurementConstant.MAX_TEMPERATURE_F) ||
+            double.parse(value), temperatureUnit.value == TemperatureUnit.FAHRENHEIT.name ? MeasurementConstant.MAX_TEMPERATURE_F : MeasurementConstant.MAX_TEMPERATURE_C) ||
         GetUtils.isLowerThan(
-            double.parse(value), MeasurementConstant.MIN_TEMPERATURE_F)) {
+            double.parse(value), temperatureUnit.value == TemperatureUnit.FAHRENHEIT.name ? MeasurementConstant.MIN_TEMPERATURE_F : MeasurementConstant.MIN_TEMPERATURE_C)) {
       return 'error_message_invalid_range'.tr;
     }
     return null;
@@ -51,7 +53,7 @@ class TempInputController extends IBaseController {
         measuredAt: DateTime.now().millisecondsSinceEpoch,
         inputs: {
           TemperatureAttribute.TEMP.name:
-              double.parse(temperatureEditTextController.value.text),
+              double.parse(temperatureUnit.value == TemperatureUnit.FAHRENHEIT.name ? temperatureEditTextController.value.text : getTemperatureInFahrenheit(temperatureEditTextController.value.text) ),
         });
 
     repository
@@ -71,4 +73,22 @@ class TempInputController extends IBaseController {
     super.onClose();
     temperatureEditTextController.dispose();
   }
+
+  toggleTemperatureUnit() {
+    if(temperatureUnit.value == TemperatureUnit.FAHRENHEIT.name) {
+      temperatureUnit.value = TemperatureUnit.CELSIUS.name;
+      var value = ((double.parse(temperatureEditTextController.value.text) - 32) * 5) / 9;
+      temperatureEditTextController.text = value.toStringAsFixed(value.truncateToDouble() == value ? 0 : 2);
+    } else {
+      temperatureUnit.value = TemperatureUnit.FAHRENHEIT.name;
+      temperatureEditTextController.text = getTemperatureInFahrenheit(temperatureEditTextController.text);
+    }
+    debugPrint(temperatureEditTextController.text.toString());
+  }
+
+  String getTemperatureInFahrenheit(String text) {
+    var value = ((double.parse(temperatureEditTextController.value.text) * 9) / 5) + 32;
+    return value.toStringAsFixed(value.truncateToDouble() == value ? 0 : 1);
+  }
+
 }

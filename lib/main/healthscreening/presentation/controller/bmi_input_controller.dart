@@ -20,7 +20,9 @@ class BmiInputController extends IBaseController {
   late TextEditingController weightEditTextController;
 
   var heightInCentimeter = ''.obs;
-  var weightInKg = ''.obs;
+  var weight = ''.obs;
+  var weightUnit = BmiUnit.KG.name.obs;
+  var heightUnit = BmiUnit.FEET_INCH.name.obs;
 
   var screeningReport = MeasurementDTO().obs;
 
@@ -86,7 +88,7 @@ class BmiInputController extends IBaseController {
         measuredAt: DateTime.now().millisecondsSinceEpoch,
         inputs: {
           BmiAttribute.HEIGHT.name: heightInCentimeter,
-          BmiAttribute.WEIGHT.name: weightInKg.value,
+          BmiAttribute.WEIGHT.name: weight.value,
         });
 
     repository
@@ -108,5 +110,21 @@ class BmiInputController extends IBaseController {
     heightInInchEditTextController.dispose();
     heightInCentimeterEditTextController.dispose();
     weightEditTextController.dispose();
+  }
+
+  toggleHeightUnit() {
+    if(heightUnit.value == BmiUnit.FEET_INCH.name) {
+      heightUnit.value = BmiUnit.CENTIMETER.name;
+    } else {
+      heightUnit.value = BmiUnit.FEET_INCH.name;
+    }
+  }
+
+  toggleWeightUnit() {
+    if(weightUnit.value == BmiUnit.KG.name) {
+      weightUnit.value = BmiUnit.LB.name;
+    } else {
+      weightUnit.value = BmiUnit.KG.name;
+    }
   }
 }

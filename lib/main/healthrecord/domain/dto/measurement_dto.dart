@@ -290,9 +290,7 @@ class MeasurementDTO extends BaseDTO {
               inputs!["PULSE_RATE"]?.truncateToDouble() == inputs!["PULSE_RATE"] ? 0 : 2) ??
           "";
     } else if (measurementTypeCodeId == MeasurementType.TEMP.value) {
-      value = inputs!["TEMP"]?.toStringAsFixed(
-              inputs!["TEMP"]?.truncateToDouble() == inputs!["TEMP"] ? 0 : 2) ??
-          "";
+      value = "${inputs!["TEMP"]?.toStringAsFixed(inputs!["TEMP"]?.truncateToDouble() == inputs!["TEMP"] ? 0 : 2) ?? ""}°";
     } else if (measurementTypeCodeId == MeasurementType.GLU.value) {
       value = inputs!["SUGAR"]?.toStringAsFixed(
               inputs!["SUGAR"]?.truncateToDouble() == inputs!["SUGAR"] ? 0 : 2) ??
@@ -315,8 +313,7 @@ class MeasurementDTO extends BaseDTO {
                   : 2) ??
           "";
     } else if (measurementTypeCodeId == MeasurementType.BMI.value) {
-      value = result?.value?.toStringAsFixed(
-              result?.value?.truncateToDouble() == result?.value ? 0 : 2) ??
+      value = result?.value?.toStringAsFixed(result?.value?.truncateToDouble() == result?.value ? 0 : 2) ??
           "";
     }
     return value;
@@ -499,6 +496,18 @@ enum TemperatureAttribute {
 enum BmiAttribute {
   HEIGHT,
   WEIGHT;
+}
+
+enum BmiUnit{
+  CENTIMETER,
+  FEET_INCH,
+  KG,
+  LB;
+}
+
+enum TemperatureUnit{
+  FAHRENHEIT,
+  CELSIUS;
 }
 enum BloodGlucoseAttribute {
   SUGAR;
