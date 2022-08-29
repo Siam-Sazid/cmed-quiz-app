@@ -5,6 +5,7 @@ import 'package:cmed_user_app_flutter/main/address/data/i_address_repository.dar
 import 'package:cmed_user_app_flutter/main/address/domain/dto/address_dto.dart';
 import 'package:cmed_user_app_flutter/main/profile/presentation/controller/i_profile_controller.dart';
 import 'package:cmed_user_app_flutter/utils/utils.dart';
+import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import '../../../masterdata/domain/dto/master_data_dto.dart';
 import '../../../masterdata/utils/master_data_constant.dart';
@@ -17,6 +18,14 @@ class PersonalProfileController extends IProfileController {
   var occupation = MasterDataDTO().obs ;
   var remoteAddress = Address().obs ;
   var showAbleAddress = "N/A".obs;
+
+  late TextEditingController firstNameController;
+  late TextEditingController lastNameController;
+  late TextEditingController emailController;
+  late TextEditingController nationalIdController;
+  late TextEditingController heightInchController;
+  late TextEditingController heightFtController;
+
   IAddressRepository? addressRepository;
 
   PersonalProfileController({this.addressRepository,repository}) : super(repository);
@@ -24,18 +33,28 @@ class PersonalProfileController extends IProfileController {
   @override
   void onInit() {
     super.onInit();
-    generateBloodGroupList();
-    generateRelationList();
-    generateOccupationList();
-    getRemoteAddress();
+    _generateBloodGroupList();
+    _generateRelationList();
+    _generateOccupationList();
+    _getRemoteAddress();
+    _initTextEditorController();
 
+  }
+
+  _initTextEditorController(){
+    firstNameController = TextEditingController(text:userProfile.value.firstName);
+    lastNameController = TextEditingController(text:userProfile.value.lastName);
+    emailController = TextEditingController(text:userProfile.value.email);
+    nationalIdController = TextEditingController(text:userProfile.value.nationalId);
+    heightFtController = TextEditingController(text:Utils.getFeetFromCentimeter(userProfile.value.height).toString());
+    heightInchController = TextEditingController(text:Utils.getInchFromCentimeter(userProfile.value.height).toStringAsFixed(1));
   }
 
   updateProfile(){
 
   }
 
-  getRemoteAddress(){
+  _getRemoteAddress(){
     addressRepository?.receiveData(AllUrl.getAddressUrl(userProfile.value.presentAddressId ?? (loggedUserDTO?.loggedUserProfile?.presentAddressId??0) )).then((value) => {
       if(value !=null && value is Address){
         remoteAddress.value = value,
@@ -48,14 +67,14 @@ class PersonalProfileController extends IProfileController {
     });
   }
 
-  void generateRelationList(){
+  void _generateRelationList(){
     if(getStorage.read(MasterDataTypeConstant.TYPE_RELATION_KEY)!=null) {
       var list = jsonDecode(getStorage.read(MasterDataTypeConstant.TYPE_RELATION_KEY));
       relationList = List<MasterDataDTO>.from(list.map((model) => MasterDataDTO.fromJson(model)));
     }
   }
 
-  void generateOccupationList(){
+  void _generateOccupationList(){
     if(getStorage.read(MasterDataTypeConstant.TYPE_OCCUPATION_KEY)!=null) {
       var list = jsonDecode(getStorage.read(MasterDataTypeConstant.TYPE_OCCUPATION_KEY));
       occupationList = List<MasterDataDTO>.from(list.map((model) => MasterDataDTO.fromJson(model)));
@@ -63,7 +82,7 @@ class PersonalProfileController extends IProfileController {
     }
   }
 
-  void generateBloodGroupList(){
+  void _generateBloodGroupList(){
     if(getStorage.read(MasterDataTypeConstant.TYPE_BLOOD_GROUP_KEY)!=null) {
       var list = jsonDecode(getStorage.read(MasterDataTypeConstant.TYPE_BLOOD_GROUP_KEY));
       bloodGroupList = List<MasterDataDTO>.from(list.map((model) => MasterDataDTO.fromJson(model)));
