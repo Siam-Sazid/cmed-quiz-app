@@ -15,6 +15,7 @@ import '../../../signup/domain/sign_up_dto.dart';
 
 class VerificationCodeController extends IBaseController {
   var isLoggedIn = false.obs;
+  var isSendOtpVisible = false.obs;
   final IBaseRepository repository;
 
   final GlobalKey<FormState> otpVerificationFormKey = GlobalKey<FormState>();
