@@ -24,7 +24,7 @@ class TempInputController extends IBaseController {
     temperatureEditTextController = TextEditingController();
   }
 
-  String? validateSystolic(String value) {
+  String? validateTemperatureInput(String value) {
     if (!GetUtils.isNumericOnly(value)) {
       return 'error_message_invalid_range'.tr;
     }

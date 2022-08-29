@@ -289,13 +289,16 @@ class MeasurementDTO extends BaseDTO {
       value = inputs!["PULSE_RATE"]?.toStringAsFixed(
               inputs!["PULSE_RATE"]?.truncateToDouble() == inputs!["PULSE_RATE"] ? 0 : 2) ??
           "";
-    }    else if (measurementTypeCodeId == MeasurementType.TEMP.value) {
+    } else if (measurementTypeCodeId == MeasurementType.TEMP.value) {
       value = inputs!["TEMP"]?.toStringAsFixed(
               inputs!["TEMP"]?.truncateToDouble() == inputs!["TEMP"] ? 0 : 2) ??
           "";
+    } else if (measurementTypeCodeId == MeasurementType.GLU.value) {
+      value = inputs!["SUGAR"]?.toStringAsFixed(
+              inputs!["SUGAR"]?.truncateToDouble() == inputs!["SUGAR"] ? 0 : 2) ??
+          "";
     } else if (measurementTypeCodeId == MeasurementType.BMI.value ||
-        measurementTypeCodeId == MeasurementType.TEMP.value ||
-        measurementTypeCodeId == MeasurementType.GLU.value) {
+        measurementTypeCodeId == MeasurementType.TEMP.value) {
       value = result?.value?.toStringAsFixed(
               result?.value?.truncateToDouble() == result?.value ? 0 : 2) ??
           "";
@@ -491,4 +494,22 @@ enum SPO2Attribute {
 
 enum TemperatureAttribute {
   TEMP;
+}
+
+enum BmiAttribute {
+  HEIGHT,
+  WEIGHT;
+}
+enum BloodGlucoseAttribute {
+  SUGAR;
+}
+
+enum GlucoseTag {
+  RANDOM(9),
+  FASTING(10),
+  OGTT(11);
+
+  const GlucoseTag(this.tagId);
+
+  final int tagId;
 }

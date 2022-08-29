@@ -1,12 +1,12 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:get/get.dart';
+
 import '../../../../utils/color_util.dart';
 import '../../../../utils/text_utils.dart';
 import '../../../../widget/cmed_header_with_back.dart';
 import '../../../../widget/cmed_text_field.dart';
 import '../../../../widget/cmed_white_elevated_button.dart';
-import '../../../auth/login/domain/dto/user_dto.dart';
 import '../../result/presentation/view/measurement_result_page.dart';
 import '../controller/bmi_input_controller.dart';
 
@@ -68,7 +68,6 @@ class BmiInputPage extends GetView<BmiInputController> {
                           ),
                         ],
                       ),
-
                       const SizedBox(
                         height: 4,
                       ),
@@ -121,14 +120,16 @@ class BmiInputPage extends GetView<BmiInputController> {
                         children: [
                           Expanded(
                             flex: 1,
-                            child: CMEDTextField('input_label_hint_height_feet'.tr),
+                            child: CMEDTextField(
+                                'input_label_hint_height_feet'.tr),
                           ),
                           const SizedBox(
                             width: 4,
                           ),
                           Expanded(
                             flex: 1,
-                            child: CMEDTextField('input_label_hint_height_inch'.tr),
+                            child: CMEDTextField(
+                                'input_label_hint_height_inch'.tr),
                           ),
                         ],
                       )
@@ -146,7 +147,7 @@ class BmiInputPage extends GetView<BmiInputController> {
                     child: CMEDWhiteElevatedButton(
                       'label_next'.tr,
                       () => {
-                      Get.toNamed(MeasurementResultPage.PATH),
+                        Get.toNamed(MeasurementResultPage.PATH),
                       },
                     ),
                   ),

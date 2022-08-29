@@ -88,7 +88,7 @@ class TempInputPage extends GetView<TempInputController> {
                             inputType: TextInputType.number,
                             textEditingController: controller.temperatureEditTextController,
                             onSaved: (value) {}, onValidator: (value) {
-                              return controller.validateSystolic(value!);
+                              return controller.validateTemperatureInput(value!);
                             }),
                         const SizedBox(
                           height: 4,

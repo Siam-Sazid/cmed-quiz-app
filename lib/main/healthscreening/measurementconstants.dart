@@ -42,4 +42,6 @@ class MeasurementConstant {
   static const double MIN_SPO2 = 0.0;
 
   static const double MAX_SPO2 = 100.0;
+
+  static const String GLUCOSE_TIME_PERIOD = "GLUCOSE_TIME_PERIOD";
 }

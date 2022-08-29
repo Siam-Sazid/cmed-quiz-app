@@ -1,78 +1,106 @@
+import 'package:cmed_user_app_flutter/main/healthscreening/presentation/controller/blood_glucose_input_controller.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
+
 import '../../../../utils/color_util.dart';
 import '../../../../utils/text_utils.dart';
 import '../../../../widget/cmed_header_with_back.dart';
 import '../../../../widget/cmed_text_field.dart';
 import '../../../../widget/cmed_white_elevated_button.dart';
-import '../../../auth/login/domain/dto/user_dto.dart';
-import '../controller/bp_input_controller.dart';
+import '../../../healthrecord/presentation/view/screening_report_details.dart';
 
-class BloodGlucoseInputPage extends GetView<BpInputController> {
+class BloodGlucoseInputPage extends GetView<BloodGlucoseInputController> {
   static String PATH = '/blood_glucose_input_page';
 
   @override
   Widget build(BuildContext context) {
     return Scaffold(
       body: SafeArea(
-        child: Column(
-          children: [
-            CMEDHeaderWithBack(
-              "Blood Glucose",
-              onClickAction: () => {
-                debugPrint("Family member  from  Blood Pressure"),
-              },
-            ),
-            const SizedBox(
-              height: 12,
-            ),
-            Padding(
-              padding: const EdgeInsets.all(12.0),
-              child: Card(
-                shadowColor: CMEDColor.primaryColor,
-                elevation: 2,
-                child: Padding(
-                  padding: const EdgeInsets.all(16.0),
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    mainAxisAlignment: MainAxisAlignment.start,
-                    children: <Widget>[
-                      const SizedBox(
-                        height: 4,
-                      ),
-                      Padding(
-                        padding: const EdgeInsets.symmetric(horizontal: 2.0),
-                        child: Text(
-                          'input_label_glucose'.tr,
-                          style: CMEDTextUtils.inputTextLabelStyle,
+        child: Form(
+          key: controller.screeningReportFormKey,
+          autovalidateMode: AutovalidateMode.onUserInteraction,
+          child: Column(
+            children: [
+              CMEDHeaderWithBack(
+                "Blood Glucose",
+                onClickAction: () => {
+                  debugPrint("Family member  from  Blood Pressure"),
+                },
+              ),
+              const SizedBox(
+                height: 12,
+              ),
+              Padding(
+                padding: const EdgeInsets.all(12.0),
+                child: Card(
+                  shadowColor: CMEDColor.primaryColor,
+                  elevation: 2,
+                  child: Padding(
+                    padding: const EdgeInsets.all(16.0),
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      mainAxisAlignment: MainAxisAlignment.start,
+                      children: <Widget>[
+                        const SizedBox(
+                          height: 4,
                         ),
-                      ),
-                      CMEDTextField('input_hint_glucose'.tr),
-                      const SizedBox(
-                        height: 4,
-                      ),
-                    ],
+                        Padding(
+                          padding: const EdgeInsets.symmetric(horizontal: 2.0),
+                          child: Text(
+                            'input_label_glucose'.tr,
+                            style: CMEDTextUtils.inputTextLabelStyle,
+                          ),
+                        ),
+                        CMEDTextField('input_hint_glucose'.tr,
+                            inputType: TextInputType.number,
+                            textEditingController:
+                                controller.bloodGlucoseEditTextController,
+                            onSaved: (value) {}, onValidator: (value) {
+                          return controller.validateGlucoseInput(value!);
+                        }),
+                        const SizedBox(
+                          height: 4,
+                        ),
+                      ],
+                    ),
                   ),
                 ),
               ),
-            ),
-            Padding(
-              padding:
-                  const EdgeInsets.symmetric(vertical: 8.0, horizontal: 12.0),
-              child: Row(
+              Stack(
                 children: [
-                  Expanded(
-                    child: CMEDWhiteElevatedButton(
-                      'label_enter'.tr,
-                      () => {
-                        Get.back(),
-                      },
+                  Padding(
+                    padding: const EdgeInsets.symmetric(
+                        vertical: 8.0, horizontal: 12.0),
+                    child: Row(
+                      children: [
+                        Expanded(
+                          child: CMEDWhiteElevatedButton(
+                            'label_enter'.tr,
+                            () => {
+                              controller.sendMeasurement(),
+                            },
+                          ),
+                        ),
+                      ],
                     ),
                   ),
+                  Obx(() {
+                    if (controller.isSuccess.value) {
+                      Future.delayed(Duration.zero, () async {
+                        Get.toNamed(ScreeningReportDetails.PATH, arguments: [
+                          {"screeningReport": controller.screeningReport.value}
+                        ]);
+                      });
+                    }
+                    return Visibility(
+                        visible: controller.isLoading.value,
+                        child:
+                            const Center(child: CircularProgressIndicator()));
+                  }),
                 ],
               ),
-            ),
-          ],
+            ],
+          ),
         ),
       ),
     );
