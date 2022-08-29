@@ -493,8 +493,8 @@ class FamilyMember {
   }
 
   String getPhotoUrl() {
-    return "${Environment.environment?.baseUrl}$photo";
-    // return "https://s3.o7planning.com/images/boy-128.png";
+    // return "${Environment.environment?.baseUrl}$photo";
+    return "https://ask-mortgage-question.sarojroy.com/files/questions/image-picker-96af9434-ee13-4f50-81bb-2a4521cbd754-46982-00003ca5dcc6c835-630c46872c28b610610174.jpg";
   }
 
   bool isPhotoAvailable(){

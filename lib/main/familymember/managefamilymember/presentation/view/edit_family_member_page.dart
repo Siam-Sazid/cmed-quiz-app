@@ -1,4 +1,5 @@
 import 'package:cached_network_image/cached_network_image.dart';
+import 'package:cmed_user_app_flutter/utils/utils.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:get/get.dart';
@@ -30,8 +31,8 @@ class EditFamilyMemberPage extends GetView<EditFamilyMemberController> {
                  CachedNetworkImage(
                   imageUrl: controller.familyMember.value.getPhotoUrl(),
                   imageBuilder: (context, imageProvider) => Container(
-                    width: 90.0,
-                    height: 90.0,
+                    width: Utils.DEFAULT_PROFILE_IMAGE_SIZE_LARGE,
+                    height: Utils.DEFAULT_PROFILE_IMAGE_SIZE_LARGE,
                     decoration: BoxDecoration(
                       shape: BoxShape.circle,
                       color: Colors.grey.shade100,
@@ -39,8 +40,8 @@ class EditFamilyMemberPage extends GetView<EditFamilyMemberController> {
                           image: imageProvider, fit: BoxFit.cover),
                     ),
                   ),
-                  placeholder: (context, url) => SvgPicture.asset("assets/images/default_user.svg",width: 90,),
-                  errorWidget: (context, url, error) => SvgPicture.asset("assets/images/default_user.svg",width: 90),
+                  placeholder: (context, url) => SvgPicture.asset("assets/images/default_user.svg",width: Utils.DEFAULT_PROFILE_IMAGE_SIZE_LARGE,),
+                  errorWidget: (context, url, error) => SvgPicture.asset("assets/images/default_user.svg",width: Utils.DEFAULT_PROFILE_IMAGE_SIZE_LARGE),
                 ),
 
                 const SizedBox(

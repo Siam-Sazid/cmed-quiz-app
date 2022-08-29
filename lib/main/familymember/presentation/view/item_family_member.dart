@@ -1,5 +1,6 @@
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:cmed_user_app_flutter/main/familymember/domain/dto/family_member_dto.dart';
+import 'package:cmed_user_app_flutter/utils/utils.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import '../../../../utils/text_utils.dart';
@@ -30,8 +31,8 @@ class ItemFamilyMember extends StatelessWidget {
             child: CachedNetworkImage(
               imageUrl: familyMember.getPhotoUrl(),
               imageBuilder: (context, imageProvider) => Container(
-                width: 60.0,
-                height: 60.0,
+                width: Utils.DEFAULT_PROFILE_IMAGE_SIZE_SMALL,
+                height: Utils.DEFAULT_PROFILE_IMAGE_SIZE_SMALL,
                 decoration: BoxDecoration(
                   shape: BoxShape.circle,
                   color: Colors.grey.shade100,
@@ -39,8 +40,8 @@ class ItemFamilyMember extends StatelessWidget {
                       image: imageProvider, fit: BoxFit.cover),
                 ),
               ),
-              placeholder: (context, url) => SvgPicture.asset("assets/images/default_user.svg",width: 40,),
-              errorWidget: (context, url, error) => SvgPicture.asset("assets/images/default_user.svg",width: 40),
+              placeholder: (context, url) => SvgPicture.asset("assets/images/default_user.svg",width: Utils.DEFAULT_PROFILE_IMAGE_SIZE_SMALL,),
+              errorWidget: (context, url, error) => SvgPicture.asset("assets/images/default_user.svg",width: Utils.DEFAULT_PROFILE_IMAGE_SIZE_SMALL),
             ),
             // child: SvgPicture.asset(width: 48,"assets/images/default_user.svg")
           ),

@@ -1,6 +1,9 @@
 class Utils{
   static const int DEFAULT_OCCUPATION_VALUE = 65;
   static const int DEFAULT_EDUCATION_QUALIFICATION_VALUE = 17;
+  static const  double DEFAULT_PROFILE_IMAGE_SIZE = 60;
+  static const  double DEFAULT_PROFILE_IMAGE_SIZE_LARGE = 80;
+  static const double DEFAULT_PROFILE_IMAGE_SIZE_SMALL = 40;
 
 static double getInchFromCentimeter(double? centimeter){
   if(centimeter == null)return  0;

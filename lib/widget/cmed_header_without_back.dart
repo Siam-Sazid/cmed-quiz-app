@@ -1,5 +1,6 @@
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:cmed_user_app_flutter/base/base_stateless_widget.dart';
+import 'package:cmed_user_app_flutter/utils/utils.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import '../main/auth/login/domain/dto/user_dto.dart';
@@ -45,8 +46,8 @@ class CMEDHeaderWithoutBack extends BaseStatelessWidget {
             child: CachedNetworkImage(
               imageUrl: selectedUserDTO.loggedUserProfile?.getProfilePhotoUrl() ?? '',
               imageBuilder: (context, imageProvider) => Container(
-                width: 90.0,
-                height: 90.0,
+                width: Utils.DEFAULT_PROFILE_IMAGE_SIZE,
+                height: Utils.DEFAULT_PROFILE_IMAGE_SIZE,
                 decoration: BoxDecoration(
                   shape: BoxShape.circle,
                   color: Colors.grey.shade100,

@@ -65,8 +65,8 @@ class PersonalProfilePage extends GetView<PersonalProfileController> {
                                      child: CachedNetworkImage(
                                        imageUrl: controller.userProfile.value.getProfilePhotoUrl(),
                                        imageBuilder: (context, imageProvider) => Container(
-                                         width: 90.0,
-                                         height: 90.0,
+                                         width: 80.0,
+                                         height: 80.0,
                                          decoration: BoxDecoration(
                                            shape: BoxShape.circle,
                                            color: Colors.grey.shade100,
