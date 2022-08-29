@@ -1,3 +1,4 @@
+import 'package:cached_network_image/cached_network_image.dart';
 import 'package:cmed_user_app_flutter/base/base_stateless_widget.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
@@ -10,17 +11,13 @@ class CMEDHeaderWithoutBack extends BaseStatelessWidget {
   Function? onNavigationClick;
   int? notificationCount;
   String? notificationCountText;
-  Function? onProfileImageLoadError;
-  bool? isProfilePictureLoadError = false;
   LoggedUserDTO selectedUserDTO;
 
   CMEDHeaderWithoutBack(
       this.selectedUserDTO,
       {this.onClickAction,
       this.onNavigationClick,
-      this.notificationCount,
-      this.isProfilePictureLoadError,
-      this.onProfileImageLoadError}) {
+      this.notificationCount,}) {
     if (notificationCount == null || notificationCount! <= 0) {
       notificationCountText = '';
     } else {
@@ -45,20 +42,20 @@ class CMEDHeaderWithoutBack extends BaseStatelessWidget {
         children: [
           Padding(
             padding: const EdgeInsets.all(8),
-            child: CircleAvatar(
-              radius: 32,
-              backgroundColor: Colors.grey.shade100,
-              backgroundImage: NetworkImage(
-                selectedUserDTO.loggedUserProfile?.getProfilePhotoUrl() ?? '',
+            child: CachedNetworkImage(
+              imageUrl: selectedUserDTO.loggedUserProfile?.getProfilePhotoUrl() ?? '',
+              imageBuilder: (context, imageProvider) => Container(
+                width: 90.0,
+                height: 90.0,
+                decoration: BoxDecoration(
+                  shape: BoxShape.circle,
+                  color: Colors.grey.shade100,
+                  image: DecorationImage(
+                      image: imageProvider, fit: BoxFit.cover),
+                ),
               ),
-              onBackgroundImageError: (exception, stackTrace) => {
-                isProfilePictureLoadError = true,
-                if (onProfileImageLoadError != null)
-                  onProfileImageLoadError!()
-              },
-              child: (isProfilePictureLoadError ?? false)
-                  ? SvgPicture.asset("assets/images/default_user.svg")
-                  : null,
+              placeholder: (context, url) => SvgPicture.asset("assets/images/default_user.svg"),
+              errorWidget: (context, url, error) => SvgPicture.asset("assets/images/default_user.svg"),
             ),
           ),
           Expanded(

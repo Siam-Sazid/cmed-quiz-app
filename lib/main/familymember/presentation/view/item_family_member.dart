@@ -1,5 +1,7 @@
+import 'package:cached_network_image/cached_network_image.dart';
 import 'package:cmed_user_app_flutter/main/familymember/domain/dto/family_member_dto.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_svg/flutter_svg.dart';
 import '../../../../utils/text_utils.dart';
 
 class ItemFamilyMember extends StatelessWidget {
@@ -25,12 +27,20 @@ class ItemFamilyMember extends StatelessWidget {
           ),
           Padding(
             padding: const EdgeInsets.all(8),
-            child: CircleAvatar(
-              radius: 28,
-              backgroundColor: Colors.grey.shade100,
-              backgroundImage: NetworkImage(
-                familyMember.getPhotoUrl(),
+            child: CachedNetworkImage(
+              imageUrl: familyMember.getPhotoUrl(),
+              imageBuilder: (context, imageProvider) => Container(
+                width: 60.0,
+                height: 60.0,
+                decoration: BoxDecoration(
+                  shape: BoxShape.circle,
+                  color: Colors.grey.shade100,
+                  image: DecorationImage(
+                      image: imageProvider, fit: BoxFit.cover),
+                ),
               ),
+              placeholder: (context, url) => SvgPicture.asset("assets/images/default_user.svg",width: 40,),
+              errorWidget: (context, url, error) => SvgPicture.asset("assets/images/default_user.svg",width: 40),
             ),
             // child: SvgPicture.asset(width: 48,"assets/images/default_user.svg")
           ),
