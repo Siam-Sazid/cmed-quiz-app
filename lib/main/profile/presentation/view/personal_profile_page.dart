@@ -2,14 +2,17 @@ import 'package:cached_network_image/cached_network_image.dart';
 import 'package:cmed_user_app_flutter/main/profile/presentation/controller/personal_profile_controller.dart';
 import 'package:cmed_user_app_flutter/utils/date_utils.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:get/get.dart';
 import '../../../../utils/color_util.dart';
 import '../../../../utils/text_utils.dart';
 import '../../../../widget/cmed_header_with_back_without_username.dart';
 import '../../../../widget/dialog/cmed_input_dialog.dart';
+
 class PersonalProfilePage extends GetView<PersonalProfileController> {
   static String PATH = '/personal_profile_page';
+
   PersonalProfilePage({Key? key}) : super(key: key);
 
    @override
@@ -38,7 +41,7 @@ class PersonalProfilePage extends GetView<PersonalProfileController> {
                          elevation: 2,
                          child: Padding(
                            padding: const EdgeInsets.all(16.0),
-                           child: Column(
+                           child: Obx(() => Column(
                              crossAxisAlignment: CrossAxisAlignment.start,
                              mainAxisAlignment: MainAxisAlignment.start,
                              children: <Widget>[
@@ -87,9 +90,18 @@ class PersonalProfilePage extends GetView<PersonalProfileController> {
                                InkWell(
                                  onTap:  () => {
                                    CMEDInputDialogs.showSingleInputDialog(
-                                     'Edit Your First Name',
-                                     inputLabelText :  'label_first_name_for_edit'.tr,
-                                     textEditingController: controller.firstNameController
+                                       'Edit Your First Name',
+                                       inputLabelText :  'label_first_name_for_edit'.tr,
+                                       textEditingController: controller.firstNameController,
+                                       onSaved: (value) {
+                                         controller.firstNameController = value!;
+                                       },
+                                       onValidator: (value) {
+                                         return controller.validateFirstName(value);
+                                       },
+                                       onClickButton: ()=>{
+
+                                       }
 
                                    ),
                                  },
@@ -128,7 +140,16 @@ class PersonalProfilePage extends GetView<PersonalProfileController> {
                                    CMEDInputDialogs.showSingleInputDialog(
                                      'Edit Your Last Name',
                                      inputLabelText :  'label_last_name'.tr,
-                                     textEditingController:  controller.lastNameController
+                                     textEditingController:  controller.lastNameController,
+                                       formKey: controller.formKey,
+                                       onSaved: (value) {
+                                         controller.lastName = value!;
+                                       },
+                                       onValidator: (value) {
+                                         return controller.validateLastName(value);
+                                       },
+                                     onClickButton: ()=>{
+                                     }
                                    ),
                                  },
                                  child: Column(
@@ -148,7 +169,7 @@ class PersonalProfilePage extends GetView<PersonalProfileController> {
                                      Padding(
                                        padding: const EdgeInsets.symmetric(horizontal: 2.0),
                                        child: Text(
-                                         controller.userProfile.value.lastName?.trim()??'N/A',
+                                         controller.userProfile.value.getLastName(),
                                          style: CMEDTextUtils.inputTextLabelStyleForProfileValue,
                                        ),
                                      ),
@@ -163,8 +184,18 @@ class PersonalProfilePage extends GetView<PersonalProfileController> {
                                  onTap:  () => {
                                    CMEDInputDialogs.showSingleInputDialog(
                                        'Edit Your Email',
+                                       keyboardType:  TextInputType.emailAddress,
                                        inputLabelText :  'label_email_id'.tr,
-                                       textEditingController: controller.emailController
+                                       textEditingController: controller.emailController,
+                                       onSaved: (value) {
+                                         controller.emailController = value!;
+                                       },
+                                       onValidator: (value) {
+                                         return controller.validateEmail(value);
+                                       },
+                                       onClickButton: ()=>{
+
+                                       }
 
                                    ),
                                  },
@@ -202,7 +233,20 @@ class PersonalProfilePage extends GetView<PersonalProfileController> {
                                    CMEDInputDialogs.showSingleInputDialog(
                                        'Edit Your NID',
                                        inputLabelText :  'label_nid'.tr,
-                                       textEditingController: controller.nationalIdController
+                                       keyboardType:  TextInputType.number,
+                                       inputFormatters: [
+                                         FilteringTextInputFormatter.digitsOnly
+                                       ],
+                                       textEditingController: controller.nationalIdController,
+                                       formKey: controller.formKey,
+                                       onSaved: (value) {
+                                         controller.nationalId = value!;
+                                       },
+                                       onValidator: (value) {
+                                         return controller.validateNationalId(value);
+                                       },
+                                       onClickButton: ()=>{
+                                       }
 
                                    ),
                                  },
@@ -223,7 +267,7 @@ class PersonalProfilePage extends GetView<PersonalProfileController> {
                                      Padding(
                                        padding: const EdgeInsets.symmetric(horizontal: 2.0),
                                        child: Text(
-                                         controller.userProfile.value.nationalId ?? 'N/A',
+                                         controller.userProfile.value.getNationalId(),
                                          style: CMEDTextUtils.inputTextLabelStyleForProfileValue,
                                        ),
                                      ),
@@ -329,12 +373,20 @@ class PersonalProfilePage extends GetView<PersonalProfileController> {
                                ),
                                InkWell(
                                  onTap:  () => {
-                                   CMEDInputDialogs.showSingleInputDialog(
-                                       'Edit Your Height',
-                                       inputLabelText :  'label_height'.tr,
-                                       textEditingController: controller.heightFtController
-
-                                   ),
+                                   // CMEDInputDialogs.showSingleInputDialog(
+                                   //     'Edit Your Height',
+                                   //     inputLabelText :  'label_height'.tr,
+                                   //     textEditingController: controller.heightFtController,
+                                   //     onSaved: (value) {
+                                   //       controller.heightFtController = value!;
+                                   //     },
+                                   //     onValidator: (value) {
+                                   //       return controller.validateEmail(value);
+                                   //     },
+                                   //     onClickButton: ()=>{
+                                   //     }
+                                   //
+                                   // ),
                                  },
                                  child: Column(
                                    mainAxisAlignment: MainAxisAlignment.start,
@@ -447,7 +499,7 @@ class PersonalProfilePage extends GetView<PersonalProfileController> {
                                  height: 6,
                                ),
                              ],
-                           ),
+                           )),
                          ),
                        ),
                      ),

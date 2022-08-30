@@ -107,14 +107,6 @@ class LoginController extends IBaseController {
     }
   }
 
-  void _resetPreferenceData() {
-    getStorage.write(PrefKey.keyIsLoggedIn, false);
-    getStorage.write(PrefKey.keyAccessToken, '');
-    getStorage.write(PrefKey.keyRefreshToken, '');
-    getStorage.write(PrefKey.keyLoggedUserDTO, null);
-    getStorage.write(PrefKey.keySelectedUserDTO, null);
-    getStorage.write(PrefKey.keySelectedUserProfileDTO, null);
-  }
 
   @override
   void onClose() {
