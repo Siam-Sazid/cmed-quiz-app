@@ -1,7 +1,7 @@
-import 'package:cmed_user_app_flutter/main/auth/forgot-password/presentation/view/verification_code_page.dart';
 import 'package:cmed_user_app_flutter/main/auth/login/presentation/controller/login_controller.dart';
 import 'package:cmed_user_app_flutter/widget/cmed_password_field.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:get/get.dart';
 import '../../../../../utils/color_util.dart';
@@ -102,12 +102,13 @@ class LoginPage extends GetView<LoginController> {
                   Padding(
                     padding: const EdgeInsets.fromLTRB(12.0, 0.0, 12.0, 0.0),
                     child: CMEDTextField(
+                      keyboardType:  TextInputType.number,
+                      inputFormatters: [
+                        FilteringTextInputFormatter.digitsOnly
+                      ],
                       textEditingController: controller.nameController,
                       'label_user_id'.tr,
-                      prefixIcon: const Icon(
-                        Icons.person,
-                        color: CMEDColor.primaryColor,
-                      ),
+                      prefixIcon: const Icon(Icons.person, color: CMEDColor.primaryColor,),
                       onSaved: (value) {
                         controller.userId = value!;
                       },

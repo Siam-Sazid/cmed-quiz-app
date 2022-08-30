@@ -3,6 +3,7 @@ import 'package:cmed_user_app_flutter/main/auth/login/bindings/login_binding.dar
 import 'package:cmed_user_app_flutter/main/auth/login/presentation/view/login_page.dart';
 import 'package:cmed_user_app_flutter/main/contact/presentation/view/contact_cmed_details.dart';
 import 'package:cmed_user_app_flutter/main/faq/presentation/view/faq_list.dart';
+import 'package:cmed_user_app_flutter/main/profile/presentation/view/personal_profile_page.dart';
 import 'package:cmed_user_app_flutter/main/settings/presentation/view/settings.dart';
 import 'package:cmed_user_app_flutter/utils/color_util.dart';
 import 'package:cmed_user_app_flutter/utils/utils.dart';
@@ -13,8 +14,6 @@ import 'package:get_storage/get_storage.dart';
 import '../../base/base_stateless_widget.dart';
 import '../../main/home/presentation/controller/home_controller.dart';
 import '../../main/notification/presentation/view/notification_list.dart';
-import '../../main/profile/presentation/view/personal_profile.dart';
-import '../../main/profile/presentation/view/profile_tab_holder.dart';
 import '../../prefkey/pref_key.dart';
 import '../../utils/url_utils.dart';
 import '../dialog/cmed_dialog.dart';

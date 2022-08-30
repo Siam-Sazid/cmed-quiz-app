@@ -1,14 +1,21 @@
 import 'package:cmed_user_app_flutter/widget/cmed_text_field.dart';
+import 'package:cmed_user_app_flutter/widget/cmed_white_elevated_button.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:get/get.dart';
 import '../../utils/color_util.dart';
 
 import '../../utils/text_utils.dart';
-import '../cmed_white_elevated_button.dart';
 
 class CMEDInputDialogs {
   static void showSingleInputDialog(String titleText,
-      {String? onClickButton, String? inputLabelText, TextEditingController? textEditingController}) {
+      {Function? onClickButton, String? inputLabelText,
+        TextEditingController? textEditingController,
+        Function? onSaved, Function? onValidator,
+        GlobalKey<FormState>? formKey,
+        TextInputType? keyboardType,
+        List<TextInputFormatter>? inputFormatters,
+      }) {
     Get.defaultDialog(
       radius: 4,
         backgroundColor:Colors.grey.shade100,
@@ -20,7 +27,6 @@ class CMEDInputDialogs {
             fontWeight: FontWeight.w700),
         content: Container(
           color: CMEDColor.whiteColor,
-          width: 320.0,
           child: Padding(
             padding: const EdgeInsets.symmetric(horizontal: 12.0),
             child: Column(
@@ -36,9 +42,12 @@ class CMEDInputDialogs {
                       inputLabelText ?? '',
                       style: CMEDTextUtils.inputTextLabelStyle,
                     )),
-                CMEDTextField("",textEditingController:textEditingController ,),
+                Form(
+                  key: formKey,
+                    autovalidateMode: AutovalidateMode.onUserInteraction,
+                    child: CMEDTextField(inputLabelText??'',textEditingController:textEditingController,onValidator: onValidator,onSaved: onSaved,keyboardType: keyboardType,inputFormatters: inputFormatters,)),
                 const SizedBox(
-                  height: 12.0,
+                  height: 16.0,
                 ),
                 Padding(
                   padding: const EdgeInsets.symmetric(
@@ -49,17 +58,28 @@ class CMEDInputDialogs {
                         child: CMEDWhiteElevatedButton(
                           'label_save'.tr,
                           () => {
-                            if (onClickButton != null){onClickButton,},
+                            if (onClickButton != null){onClickButton(),},
                             Get.back()
                           },
+                        ),
+                      ),
+                      const SizedBox(
+                        width: 12.0,
+                      ),
+                      Expanded(
+                        child: CMEDWhiteElevatedButton(
+                          'label_cancel'.tr,
+                              () => {
+                            Get.back()
+                          },
+                          buttonTextColor:CMEDColor.colorRed,
                         ),
                       ),
                     ],
                   ),
                 ),
-                const SizedBox(
-                  height: 2.0,
-                ),
+
+
               ],
             ),
           ),

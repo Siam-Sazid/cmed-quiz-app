@@ -8,7 +8,9 @@ class CMEDWhiteElevatedButton extends StatefulWidget {
   double? width;
   double? height;
   Function onClickAction;
-  CMEDWhiteElevatedButton(this.buttonText, this.onClickAction,{Key? key,this.width,this.height}) :super(key: key);
+  Color? buttonBgColor;
+  Color? buttonTextColor;
+  CMEDWhiteElevatedButton(this.buttonText, this.onClickAction,{Key? key,this.width,this.height,this.buttonBgColor,this.buttonTextColor}) :super(key: key);
 
   @override
   State<CMEDWhiteElevatedButton> createState() => _CMEDWhiteElevatedButtonState();
@@ -23,7 +25,7 @@ class _CMEDWhiteElevatedButtonState extends State<CMEDWhiteElevatedButton> {
   Widget _widget(BuildContext context) {
    return ElevatedButton(
      style: ElevatedButton.styleFrom(
-         primary:CMEDColor.whiteColor,
+         primary: widget.buttonBgColor ?? CMEDColor.whiteColor,
          shadowColor: CMEDColor.primaryColor,
          fixedSize:  Size(widget.width ?? 220, widget.height ?? 48),
          shape: RoundedRectangleBorder(
@@ -34,7 +36,7 @@ class _CMEDWhiteElevatedButtonState extends State<CMEDWhiteElevatedButton> {
      onPressed: () {
        widget.onClickAction();
      },
-     child: Text(widget.buttonText, style: const TextStyle(fontSize: 14,color: CMEDColor.primaryColor,fontWeight: FontWeight.bold),),
+     child: Text(widget.buttonText, style:  TextStyle(fontSize: 14,color: widget.buttonTextColor ?? CMEDColor.primaryColor,fontWeight: FontWeight.bold),),
    );
   }
 }

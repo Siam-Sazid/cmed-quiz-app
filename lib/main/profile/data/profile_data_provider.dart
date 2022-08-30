@@ -1,4 +1,6 @@
 import 'package:cmed_user_app_flutter/main/auth/login/domain/dto/user_profile_dto.dart';
+import 'package:flutter/material.dart';
+import 'package:get/get.dart';
 
 import 'i_profile_data_provider.dart';
 
@@ -28,9 +30,11 @@ class ProfileDataProvider extends IProfileDataProvider{
   }
 
   @override
-  Future updateProfile(String path, UserProfile profile) {
-    // TODO: implement updateProfile
-    throw UnimplementedError();
+  Future <Response<UserProfile>?>updateProfile(String path, UserProfile profile) async {
+    initDecoder((data) => UserProfile.fromJson(data));
+    Response<UserProfile>? response  = await patchDataWithAuthorization<UserProfile>(path,data:profile.toJson());
+    debugPrint("response:$response");
+    return response;
   }
 
 }

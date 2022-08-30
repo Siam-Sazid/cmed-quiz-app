@@ -1,5 +1,7 @@
 import 'package:cmed_user_app_flutter/main/auth/login/domain/dto/user_profile_dto.dart';
 import 'package:cmed_user_app_flutter/main/profile/data/i_profile_data_provider.dart';
+import 'package:flutter/material.dart';
+import 'package:get/get.dart';
 
 import 'i_profile_repository.dart';
 
@@ -32,9 +34,16 @@ class ProfileRepository extends IProfileRepository{
   }
 
   @override
-  Future updateProfile(String path, UserProfile profile) {
-    // TODO: implement updateProfile
-    throw UnimplementedError();
+  Future<UserProfile?> updateProfile(String path, UserProfile profile) async {
+    try{
+      Response<UserProfile?>? response = await provider.updateProfile(path,profile);
+      if(response == null || response.status.hasError)return null;
+        return response.body;
+    }catch (e){
+      debugPrint("$e");
+      return null;
+    }
+
   }
   
 }

@@ -1,6 +1,7 @@
 import 'package:cmed_user_app_flutter/base/base_stateless_widget.dart';
 import 'package:cmed_user_app_flutter/utils/color_util.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 
 class CMEDTextField extends BaseStatelessWidget {
   String hintText;
@@ -9,18 +10,19 @@ class CMEDTextField extends BaseStatelessWidget {
   TextEditingController? textEditingController;
   Function? onSaved;
   Function? onValidator;
-  TextInputType? inputType;
+  TextInputType? keyboardType;
+  List<TextInputFormatter>? inputFormatters;
 
-  CMEDTextField(
-    this.hintText, {
-    Key? key,
-    this.prefixIcon,
-    this.suffixIcon,
-    this.textEditingController,
-    this.onSaved,
-    this.onValidator,
-    this.inputType,
-  }) : super(key: key);
+  CMEDTextField(this.hintText,
+      {Key? key,
+      this.prefixIcon,
+      this.suffixIcon,
+      this.textEditingController,
+      this.onSaved,
+      this.onValidator,
+      this.keyboardType,
+      this.inputFormatters})
+      : super(key: key);
 
   @override
   Widget build(BuildContext context) {
@@ -37,10 +39,10 @@ class CMEDTextField extends BaseStatelessWidget {
             height: 2,
           ),
           TextFormField(
-
+            keyboardType: keyboardType??TextInputType.text,
+            inputFormatters: inputFormatters,
             textAlignVertical: TextAlignVertical.center,
-            style: const TextStyle(
-                color: CMEDColor.textFieldTextColor, fontSize: 14),
+            style: const TextStyle(color: CMEDColor.textFieldTextColor, fontSize: 14),
             obscureText: false,
             controller: textEditingController,
             onSaved: (value) {
@@ -48,20 +50,18 @@ class CMEDTextField extends BaseStatelessWidget {
                 onSaved!(value!);
               }
             },
-            keyboardType: inputType,
-            validator: (value){
-              if(onValidator!=null){
+            validator: (value) {
+              if (onValidator != null) {
                 return onValidator!(value);
-              }else {
+              } else {
                 return null;
               }
-            } ,
+            },
             decoration: InputDecoration(
               hintText: hintText,
               errorMaxLines: 2,
               border: InputBorder.none,
-              hintStyle: const TextStyle(
-                  color: CMEDColor.textFieldHintColor, fontSize: 14),
+              hintStyle: const TextStyle(color: CMEDColor.textFieldHintColor, fontSize: 14),
               prefixIcon: prefixIcon,
               suffixIcon: suffixIcon,
               fillColor: CMEDColor.accentBackgroundColor,

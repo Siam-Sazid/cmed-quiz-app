@@ -99,7 +99,7 @@ class TempInputPage extends GetView<TempInputController> {
                             TemperatureUnit.FAHRENHEIT.name
                             ? 'input_hint_temp_f'.tr
                             : 'input_hint_temp_c'.tr,
-                            inputType: TextInputType.number,
+                            keyboardType: TextInputType.number,
                             textEditingController:
                             controller.temperatureEditTextController,
                             onSaved: (value) {}, onValidator: (value) {

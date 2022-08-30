@@ -105,7 +105,7 @@ class BmiInputPage extends GetView<BmiInputController> {
                                     height: 4,
                                   ),
                                   CMEDTextField('input_hint_cm'.tr,
-                                      inputType: TextInputType.number,
+                                      keyboardType: TextInputType.number,
                                       textEditingController: controller
                                           .heightInCentimeterEditTextController,
                                       onSaved: (value) {},
@@ -165,7 +165,7 @@ class BmiInputPage extends GetView<BmiInputController> {
                                         flex: 1,
                                         child: CMEDTextField(
                                             'input_label_hint_height_feet'.tr,
-                                            inputType: TextInputType.number,
+                                            keyboardType: TextInputType.number,
                                             textEditingController: controller
                                                 .heightInFeetEditTextController,
                                             onSaved: (value) {},
@@ -181,7 +181,7 @@ class BmiInputPage extends GetView<BmiInputController> {
                                         flex: 1,
                                         child: CMEDTextField(
                                             'input_label_hint_height_inch'.tr,
-                                            inputType: TextInputType.number,
+                                            keyboardType: TextInputType.number,
                                             textEditingController: controller
                                                 .heightInInchEditTextController,
                                             onSaved: (value) {},
@@ -258,7 +258,7 @@ class BmiInputPage extends GetView<BmiInputController> {
                                               BmiUnit.KG.name
                                           ? 'input_hint_kg'.tr
                                           : 'input_hint_lb'.tr,
-                                      inputType: TextInputType.number,
+                                      keyboardType: TextInputType.number,
                                       textEditingController:
                                           controller.weightEditTextController,
                                       onSaved: (value) {},

@@ -54,7 +54,7 @@ class BpInputPage extends GetView<BpInputController> {
                             ),
                           ),
                           CMEDTextField('input_hint_systolic_bp'.tr,
-                              inputType: TextInputType.number,
+                              keyboardType: TextInputType.number,
                               textEditingController:
                                   controller.systolicController,
                               onSaved: (value) {}, onValidator: (value) {
@@ -67,7 +67,7 @@ class BpInputPage extends GetView<BpInputController> {
                               style: CMEDTextUtils.inputTextLabelStyle),
                           CMEDTextField(
                             'input_hint_systolic_bp'.tr,
-                            inputType: TextInputType.number,
+                            keyboardType: TextInputType.number,
                             textEditingController:
                                 controller.diastolicController,
                             onSaved: (value) {},
@@ -83,7 +83,7 @@ class BpInputPage extends GetView<BpInputController> {
                             style: CMEDTextUtils.inputTextLabelStyle,
                           ),
                           CMEDTextField('input_hint_bpm'.tr,
-                              inputType: TextInputType.number,
+                              keyboardType: TextInputType.number,
                               textEditingController:
                                   controller.pulseController,
                               onSaved: (value) {}, onValidator: (value) {

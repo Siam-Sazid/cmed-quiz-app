@@ -54,7 +54,7 @@ class OxygenSaturationInputPage extends GetView<OxygenSaturationController> {
                             ),
                           ),
                           CMEDTextField('input_hint_oxygen_saturation'.tr,
-                              inputType: TextInputType.number,
+                              keyboardType: TextInputType.number,
                               textEditingController: controller.spo2Controller,
                               onSaved: (value) {}, onValidator: (value) {
                             return controller.validateSystolic(value!);

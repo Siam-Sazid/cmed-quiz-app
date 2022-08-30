@@ -3,6 +3,7 @@ import 'dart:convert';
 import 'package:cmed_user_app_flutter/api/all_url.dart';
 import 'package:cmed_user_app_flutter/main/address/data/i_address_repository.dart';
 import 'package:cmed_user_app_flutter/main/address/domain/dto/address_dto.dart';
+import 'package:cmed_user_app_flutter/main/auth/login/domain/dto/user_profile_dto.dart';
 import 'package:cmed_user_app_flutter/main/profile/presentation/controller/i_profile_controller.dart';
 import 'package:cmed_user_app_flutter/utils/utils.dart';
 import 'package:flutter/material.dart';
@@ -11,20 +12,35 @@ import '../../../masterdata/domain/dto/master_data_dto.dart';
 import '../../../masterdata/utils/master_data_constant.dart';
 
 class PersonalProfileController extends IProfileController {
+
   List<MasterDataDTO>? relationList = [];
   List<MasterDataDTO>? bloodGroupList = [];
   List<MasterDataDTO>? occupationList = [];
+
   var bloodGroup = MasterDataDTO().obs ;
   var occupation = MasterDataDTO().obs ;
   var remoteAddress = Address().obs ;
   var showAbleAddress = "N/A".obs;
 
+  final GlobalKey<FormState> formKey = GlobalKey<FormState>();
+
   late TextEditingController firstNameController;
+  var firstName = '';
+
   late TextEditingController lastNameController;
+  var lastName = '';
+
   late TextEditingController emailController;
+  var email = '';
+
   late TextEditingController nationalIdController;
+  var nationalId = '';
+
   late TextEditingController heightInchController;
+  var heightInch = '';
+
   late TextEditingController heightFtController;
+  var heightFt = '';
 
   IAddressRepository? addressRepository;
 
@@ -51,7 +67,22 @@ class PersonalProfileController extends IProfileController {
   }
 
   updateProfile(){
-
+    if (isLoading.isTrue) return;
+    // final isValid = formKey.currentState?.validate();
+    // if (!isValid) return;
+    userProfile.value.firstName = firstNameController.text.trim().isNotEmpty? firstNameController.text.trim():userProfile.value.firstName;
+    userProfile.value.lastName =  lastNameController.text.trim().isNotEmpty?lastNameController.text.trim():userProfile.value.lastName;
+    userProfile.value.email = emailController.text.trim().isNotEmpty?emailController.text.trim():userProfile.value.email;
+    userProfile.value.nationalId = nationalIdController.text.trim().isNotEmpty? nationalIdController.text.trim():userProfile.value.nationalId;
+    isLoading.value = true;
+    repository?.updateProfile(AllUrl.getUpdateProfileUrl(userProfile.value.userId),  userProfile.value).then((value) => {
+    isLoading.value = false,
+      if(value!=null && value is UserProfile){
+        userProfile.value = value,
+        // LoggedUserDTO loggedUserDTO = LoggedUserDTO();
+        // getStorage.write(PrefKey.sele, value)
+      }
+    });
   }
 
   _getRemoteAddress(){
@@ -88,5 +119,47 @@ class PersonalProfileController extends IProfileController {
       bloodGroupList = List<MasterDataDTO>.from(list.map((model) => MasterDataDTO.fromJson(model)));
       bloodGroup.value = bloodGroupList?.where((element) => element.value == userProfile.value.bloodGroup).single  ?? MasterDataDTO();
     }
+  }
+
+  String? validateFirstName(String? value) {
+
+    if (GetUtils.isNullOrBlank(value??'')??false) {
+      return 'error_massage_for_first_name'.tr;
+    }
+    return null;
+  }
+
+  String? validateLastName(String? value) {
+
+    if (GetUtils.isNullOrBlank(value??'')??false) {
+      return 'error_massage_for_last_name'.tr;
+    }
+    return null;
+  }
+
+  String? validateNationalId(String? value) {
+    if(value == null || value.trim().isEmpty)return null;
+    if (!GetUtils.isLengthBetween(value,10,17)) {
+      return 'error_message_invalid_nid'.tr;
+    }
+    return null;
+  }
+
+  String? validateEmail(String? value) {
+    if(value == null || value.trim().isEmpty)return null;
+    if (!GetUtils.isEmail(value)) {
+      return 'error_message_invalid_email'.tr;
+    }
+    return null;
+  }
+
+  @override
+  void onClose() {
+    super.onClose();
+    firstNameController.dispose();
+    lastNameController.dispose();
+    emailController.dispose();
+    nationalIdController.dispose();
+    heightFtController.dispose();
   }
 }

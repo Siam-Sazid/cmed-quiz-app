@@ -1,6 +1,7 @@
 import 'dart:convert';
 import 'package:age_calculator/age_calculator.dart';
 import 'package:cmed_user_app_flutter/api/api_constant.dart';
+import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import '../../../../../api/all_url.dart';
 import '../../../../../base/base_controller.dart';
@@ -43,10 +44,23 @@ class ManageFamilyMemberController extends IBaseController {
         for (FamilyMember f in value) {
           DateTime dateTime = DateTime.fromMillisecondsSinceEpoch(f.birthday ?? 0);
           f.ageInText = "${AgeCalculator.age(dateTime).years}";
-          f.relationWithHouseholdHeadObj = relationList?.where((element) => element.value == f.relationWithHouseholdHead).single;
-          f.bloodGroupObj = bloodGroupList?.where((element) => element.value == f.bloodGroup).single;
-          GenderEnum genderEnum =  GenderEnum.values.where((element) => element.value == f.gender).single;
-          f.genderObj = MasterDataDTO(labelEn:genderEnum.genderFull,value: genderEnum.value, labelBn: genderEnum.genderFullBn );
+          try{
+            f.relationWithHouseholdHeadObj = relationList?.firstWhere((element) => element.value == f.relationWithHouseholdHead );
+          }catch (e){
+            debugPrint("e:$e");
+          }
+        try{
+          f.bloodGroupObj = (bloodGroupList?.firstWhere((element) => element.value == f.bloodGroup));
+        }catch (e){
+          debugPrint("e:$e");
+        }
+          try{
+            GenderEnum genderEnum =  GenderEnum.values.firstWhere((element) => element.value == f.gender);
+            f.genderObj = MasterDataDTO(labelEn:genderEnum.genderFull,value: genderEnum.value, labelBn: genderEnum.genderFullBn );
+          }catch (e){
+            debugPrint("e:$e");
+          }
+
         }
         getStorage.write(PrefKey.keyFamilyMemberList, jsonEncode(value));
         familyMemberList.value = value;
