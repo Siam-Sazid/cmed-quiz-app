@@ -3,6 +3,7 @@ import 'dart:convert';
 import 'package:cmed_user_app_flutter/api/all_url.dart';
 import 'package:cmed_user_app_flutter/main/address/data/i_address_repository.dart';
 import 'package:cmed_user_app_flutter/main/address/domain/dto/address_dto.dart';
+import 'package:cmed_user_app_flutter/main/auth/login/domain/dto/user_profile_dto.dart';
 import 'package:cmed_user_app_flutter/main/profile/presentation/controller/i_profile_controller.dart';
 import 'package:cmed_user_app_flutter/utils/utils.dart';
 import 'package:flutter/material.dart';
@@ -74,7 +75,14 @@ class PersonalProfileController extends IProfileController {
     userProfile.value.email = emailController.text.trim().isNotEmpty?emailController.text.trim():userProfile.value.email;
     userProfile.value.nationalId = nationalIdController.text.trim().isNotEmpty? nationalIdController.text.trim():userProfile.value.nationalId;
     isLoading.value = true;
-    debugPrint("userProfile: ${userProfile.value.toJson()}");
+    repository?.updateProfile(AllUrl.getUpdateProfileUrl(userProfile.value.userId),  userProfile.value).then((value) => {
+    isLoading.value = false,
+      if(value!=null && value is UserProfile){
+        userProfile.value = value,
+        // LoggedUserDTO loggedUserDTO = LoggedUserDTO();
+        // getStorage.write(PrefKey.sele, value)
+      }
+    });
   }
 
   _getRemoteAddress(){
