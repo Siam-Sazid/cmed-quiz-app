@@ -18,6 +18,8 @@ class EditFamilyMemberController extends ManageFamilyMemberController {
   late TextEditingController firstNameController;
   late TextEditingController lastNameController;
   late TextEditingController emailController;
+  var gender;
+  var relation;
   late TextEditingController ageController;
 
   EditFamilyMemberController({required this.repository}):super(familyMemberRepository: repository);

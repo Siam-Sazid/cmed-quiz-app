@@ -196,8 +196,7 @@ class EditFamilyMemberPage extends GetView<EditFamilyMemberController> {
                                 padding: const EdgeInsets.symmetric(
                                     vertical: 0.0, horizontal: 12),
                                 child: CMEDTextField("",
-                                    textEditingController:
-                                        controller.ageController),
+                                    textEditingController: controller.ageController),
                               ),
                               const SizedBox(
                                 height: 8.0,
@@ -225,7 +224,9 @@ class EditFamilyMemberPage extends GetView<EditFamilyMemberController> {
                                 dropdownTitle: "Gender",
                                 onItemSelected: (item) {
                                   MasterDataDTO data = item;
+                                  controller.gender= data.value;
                                   debugPrint(
+
                                       "item: ${data.labelEn} value: ${data.value}");
                                 },
                               ),
@@ -254,6 +255,7 @@ class EditFamilyMemberPage extends GetView<EditFamilyMemberController> {
                                 dropdownTitle: "Sister",
                                 onItemSelected: (item) {
                                   MasterDataDTO data = item;
+                                  controller.relation = item.value;
                                   debugPrint(
                                       "item: ${data.labelEn} value: ${data.value}");
                                 },
