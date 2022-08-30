@@ -123,7 +123,11 @@ class PersonalProfileController extends IProfileController {
     if(getStorage.read(MasterDataTypeConstant.TYPE_OCCUPATION_KEY)!=null) {
       var list = jsonDecode(getStorage.read(MasterDataTypeConstant.TYPE_OCCUPATION_KEY));
       occupationList = List<MasterDataDTO>.from(list.map((model) => MasterDataDTO.fromJson(model)));
-      occupation.value = occupationList?.where((element) => element.value == (userProfile.value.primaryOccupation ?? Utils.DEFAULT_OCCUPATION_VALUE)).single  ?? MasterDataDTO();
+      try{
+        occupation.value = occupationList?.firstWhere((element) => element.value == (userProfile.value.primaryOccupation ?? Utils.DEFAULT_OCCUPATION_VALUE))  ?? MasterDataDTO();
+      }catch(e){
+        debugPrint("e:$e");
+      }
     }
   }
 
@@ -131,7 +135,11 @@ class PersonalProfileController extends IProfileController {
     if(getStorage.read(MasterDataTypeConstant.TYPE_BLOOD_GROUP_KEY)!=null) {
       var list = jsonDecode(getStorage.read(MasterDataTypeConstant.TYPE_BLOOD_GROUP_KEY));
       bloodGroupList = List<MasterDataDTO>.from(list.map((model) => MasterDataDTO.fromJson(model)));
-      bloodGroup.value = bloodGroupList?.where((element) => element.value == userProfile.value.bloodGroup).single  ?? MasterDataDTO();
+      try{
+        bloodGroup.value = bloodGroupList?.firstWhere((element) => element.value == userProfile.value.bloodGroup)  ?? MasterDataDTO();
+      }catch(e){
+        debugPrint("e:$e");
+      }
     }
   }
 
