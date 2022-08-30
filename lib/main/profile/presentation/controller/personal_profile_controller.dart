@@ -67,9 +67,14 @@ class PersonalProfileController extends IProfileController {
 
   updateProfile(){
     if (isLoading.isTrue) return;
-    final isValid = formKey.currentState!.validate();
-    if (!isValid) return;
+    // final isValid = formKey.currentState?.validate();
+    // if (!isValid) return;
+    userProfile.value.firstName = firstNameController.text.trim().isNotEmpty? firstNameController.text.trim():userProfile.value.firstName;
+    userProfile.value.lastName =  lastNameController.text.trim().isNotEmpty?lastNameController.text.trim():userProfile.value.lastName;
+    userProfile.value.email = emailController.text.trim().isNotEmpty?emailController.text.trim():userProfile.value.email;
+    userProfile.value.nationalId = nationalIdController.text.trim().isNotEmpty? nationalIdController.text.trim():userProfile.value.nationalId;
     isLoading.value = true;
+    debugPrint("userProfile: ${userProfile.value.toJson()}");
   }
 
   _getRemoteAddress(){
