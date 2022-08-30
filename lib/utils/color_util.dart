@@ -5,6 +5,7 @@ class CMEDColor {
   static const primaryColorWithFiftyPercentOpacity = Color(0x80006FC7);
   static const whiteColor = Color(0xFFFFFFFF);
   static const cardBgColor = Color(0xFFFFFFFF);
+  static const selectedItemColor = Color(0xFFE8F6FE);
   static const colorTransparent = Colors.transparent;
   static const colorGray = Colors.grey;
   static const cardShadowColor = Color(0xFF006FC7);

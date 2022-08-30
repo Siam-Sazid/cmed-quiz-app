@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
 import '../../main/masterdata/domain/dto/master_data_dto.dart';
+import '../../main/masterdata/view/master_data_item.dart';
 import '../../utils/color_util.dart';
 import '../../utils/text_utils.dart';
 import '../cmed_white_elevated_button.dart';
@@ -74,10 +75,100 @@ class CMEDDropdownDialog{
                   ),
                 ),
 
-
+                const SizedBox(
+                  height: 12.0,
+                ),
               ],
             ),
           ),
         ));
   }
+
+  static void showDropdownListDialog(String titleText,List<MasterDataDTO> items,MasterDataDTO currentItem, {Function? onItemSelected, String? labelText,}) {
+    MasterDataDTO? selectedItem = currentItem;
+    Get.defaultDialog(
+        radius: 4,
+        backgroundColor: Colors.grey.shade100,
+        title: titleText,
+        titlePadding: const EdgeInsets.symmetric(horizontal: 16.0, vertical: 8.0),
+        titleStyle:  const TextStyle(
+            color: CMEDColor.primaryColor,
+            fontSize: 14,
+            fontWeight: FontWeight.w700),
+        content: Container(
+          height: items.length<5?200:300,
+          width: Get.width,
+          color: CMEDColor.whiteColor,
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            mainAxisAlignment: MainAxisAlignment.start,
+            children: [
+              const SizedBox(
+                height: 8.0,
+              ),
+              Visibility(
+                  visible: labelText != null,
+                  child: Text(
+                    labelText ?? '',
+                    style: CMEDTextUtils.inputTextLabelStyle,
+                  )),
+
+              Expanded(
+                child: ListView.builder(
+                  shrinkWrap: false,
+                  scrollDirection:Axis.vertical ,
+                  itemCount: items.length,
+                  itemBuilder: (BuildContext context, int index) {
+                    return ItemMasterData(items[index]);
+                  },
+                ),
+              ),
+
+              const SizedBox(
+                height: 16.0,
+              ),
+              Padding(
+                padding: const EdgeInsets.symmetric(
+                    vertical: 0.0, horizontal: 4.0),
+                child: Row(
+                  children: [
+                    const SizedBox(
+                      width: 4.0,
+                    ),
+                    Expanded(
+                      child: CMEDWhiteElevatedButton(
+                        'label_save'.tr,
+                            () => {
+                          if(onItemSelected!=null)onItemSelected(selectedItem),
+                          Get.back()
+                        },
+                      ),
+                    ),
+                    const SizedBox(
+                      width: 12.0,
+                    ),
+                    Expanded(
+                      child: CMEDWhiteElevatedButton(
+                        'label_cancel'.tr,
+                            () => {
+                          Get.back()
+                        },
+                        buttonTextColor:CMEDColor.colorRed,
+                      ),
+                    ),
+                    const SizedBox(
+                      width: 4.0,
+                    ),
+                  ],
+                ),
+              ),
+
+              const SizedBox(
+                height: 16.0,
+              ),
+            ],
+          ),
+        ));
+  }
+
 }

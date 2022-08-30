@@ -13,8 +13,7 @@ abstract class IProfileController extends IBaseController {
   List<MasterDataDTO> genderList = [];
   var gender = "".obs;
   var genderObject = MasterDataDTO().obs;
-
-  var relation = "".obs;
+  var relation = MasterDataDTO().obs;
 
   var height = "".obs;
 
@@ -29,10 +28,13 @@ abstract class IProfileController extends IBaseController {
     userProfile.value = profile ?? UserProfile();
     try{
       for (GenderEnum g in GenderEnum.values){
-        genderList.add(MasterDataDTO(value: g.value,labelEn: g.genderFull));
+
         if(g.value == userProfile.value.gender){
+          genderList.add(MasterDataDTO(value: g.value,labelEn: g.genderFull,isSelected: true));
           gender.value = g.genderFull;
           genderObject.value = MasterDataDTO(value: g.value,labelEn: g.genderFull);
+        }else {
+          genderList.add(MasterDataDTO(value: g.value,labelEn: g.genderFull,isSelected: false));
         }
       }
     }catch(e){

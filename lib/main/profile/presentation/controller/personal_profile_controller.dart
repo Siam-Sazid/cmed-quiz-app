@@ -116,6 +116,16 @@ class PersonalProfileController extends IProfileController {
     if(getStorage.read(MasterDataTypeConstant.TYPE_RELATION_KEY)!=null) {
       var list = jsonDecode(getStorage.read(MasterDataTypeConstant.TYPE_RELATION_KEY));
       relationList = List<MasterDataDTO>.from(list.map((model) => MasterDataDTO.fromJson(model)));
+      try{
+        for(MasterDataDTO o in relationList){
+          if(o.value == (userProfile.value.relationWithHouseholdHead ?? MasterDataTypeConstant.TYPE_RELATION_SELF_VALUE)){
+            o.isSelected = true;
+            relation.value = o;
+            return;
+          }
+        }}catch(e){
+        debugPrint("e:$e");
+      }
     }
   }
 
@@ -124,8 +134,13 @@ class PersonalProfileController extends IProfileController {
       var list = jsonDecode(getStorage.read(MasterDataTypeConstant.TYPE_OCCUPATION_KEY));
       occupationList = List<MasterDataDTO>.from(list.map((model) => MasterDataDTO.fromJson(model)));
       try{
-        occupation.value = occupationList.firstWhere((element) => element.value == (userProfile.value.primaryOccupation ?? Utils.DEFAULT_OCCUPATION_VALUE));
-      }catch(e){
+        for(MasterDataDTO o in occupationList){
+          if(o.value == userProfile.value.primaryOccupation){
+            o.isSelected = true;
+            occupation.value = o;
+            return;
+          }
+        }}catch(e){
         debugPrint("e:$e");
       }
     }
@@ -136,7 +151,13 @@ class PersonalProfileController extends IProfileController {
       var list = jsonDecode(getStorage.read(MasterDataTypeConstant.TYPE_BLOOD_GROUP_KEY));
       bloodGroupList = List<MasterDataDTO>.from(list.map((model) => MasterDataDTO.fromJson(model)));
       try{
-        bloodGroup.value = bloodGroupList.firstWhere((element) => element.value == userProfile.value.bloodGroup);
+      for(MasterDataDTO bg in bloodGroupList){
+        if(bg.value == userProfile.value.bloodGroup){
+          bg.isSelected = true;
+          bloodGroup.value = bg;
+          return;
+        }
+      }
       }catch(e){
         debugPrint("e:$e");
       }

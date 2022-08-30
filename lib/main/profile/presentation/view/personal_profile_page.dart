@@ -284,7 +284,7 @@ class PersonalProfilePage extends GetView<PersonalProfileController> {
                                ),
                                InkWell(
                                  onTap:  () => {
-                                   CMEDDropdownDialog.showSingleDropdownDialog('Edit Gender',controller.genderList,controller.genderObject.value,onItemSelected: (data){
+                                   CMEDDropdownDialog.showDropdownListDialog('Edit Gender',controller.genderList,controller.genderObject.value,onItemSelected: (data){
                                      MasterDataDTO masterData = data;
                                      controller.genderObject.value = masterData;
                                      controller.gender.value = masterData.labelEn??'';
@@ -354,7 +354,15 @@ class PersonalProfilePage extends GetView<PersonalProfileController> {
                                  height: 8,
                                ),
                                InkWell(
-                                 onTap:  () => {},
+                                 onTap:  () => {
+                                   CMEDDropdownDialog.showSingleDropdownDialog('Edit Blood Group',controller.bloodGroupList,controller.bloodGroup.value,onItemSelected: (data){
+                                     MasterDataDTO masterData = data;
+                                     controller.bloodGroup.value = masterData;
+                                     controller.userProfile.value.bloodGroup = masterData.value;
+                                     controller.userProfile.value.bloodGroupDTO = masterData;
+                                     controller.updateProfile();
+                                   }),
+                                 },
                                  child: Column(
                                    mainAxisAlignment: MainAxisAlignment.start,
                                    crossAxisAlignment: CrossAxisAlignment.start,
@@ -460,7 +468,14 @@ class PersonalProfilePage extends GetView<PersonalProfileController> {
                                  height: 8,
                                ),
                                InkWell(
-                                 onTap:  () => {},
+                                 onTap:  () => {
+                                   CMEDDropdownDialog.showDropdownListDialog('Edit Occupation',controller.occupationList,controller.occupation.value,onItemSelected: (data){
+                                     MasterDataDTO masterData = data;
+                                     controller.occupation.value = masterData;
+                                     controller.userProfile.value.primaryOccupation = masterData.value;
+                                     controller.updateProfile();
+                                   }),
+                                 },
                                  child: Column(
                                    mainAxisAlignment: MainAxisAlignment.start,
                                    crossAxisAlignment: CrossAxisAlignment.start,
