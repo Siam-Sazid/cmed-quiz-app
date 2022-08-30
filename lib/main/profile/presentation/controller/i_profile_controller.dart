@@ -1,6 +1,8 @@
 import 'package:cmed_user_app_flutter/main/auth/login/domain/dto/user_profile_dto.dart';
+import 'package:cmed_user_app_flutter/main/masterdata/domain/dto/master_data_dto.dart';
 import 'package:cmed_user_app_flutter/main/profile/data/i_profile_repository.dart';
 import 'package:cmed_user_app_flutter/utils/utils.dart';
+import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
 import '../../../../base/base_controller.dart';
@@ -8,7 +10,9 @@ import '../../../../enum/gender_enum.dart';
 
 abstract class IProfileController extends IBaseController {
   var userProfile = UserProfile().obs;
+  List<MasterDataDTO> genderList = [];
   var gender = "".obs;
+  var genderObject = MasterDataDTO().obs;
 
   var relation = "".obs;
 
@@ -23,10 +27,18 @@ abstract class IProfileController extends IBaseController {
 
   initUserProfile(UserProfile? profile) {
     userProfile.value = profile ?? UserProfile();
-    GenderEnum genderEnum = GenderEnum.values
-        .where((element) => element.value == userProfile.value.gender)
-        .single;
-    gender.value = genderEnum.genderFull;
+    try{
+      for (GenderEnum g in GenderEnum.values){
+        genderList.add(MasterDataDTO(value: g.value,labelEn: g.genderFull));
+        if(g.value == userProfile.value.gender){
+          gender.value = g.genderFull;
+          genderObject.value = MasterDataDTO(value: g.value,labelEn: g.genderFull);
+        }
+      }
+    }catch(e){
+      debugPrint("e:$e");
+    }
+
     if (userProfile.value.height == null || userProfile.value.height! < 1.0) {
       height.value = "N/A";
     }

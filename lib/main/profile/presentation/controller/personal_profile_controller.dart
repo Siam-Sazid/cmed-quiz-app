@@ -15,9 +15,9 @@ import '../../../masterdata/utils/master_data_constant.dart';
 
 class PersonalProfileController extends IProfileController {
 
-  List<MasterDataDTO>? relationList = [];
-  List<MasterDataDTO>? bloodGroupList = [];
-  List<MasterDataDTO>? occupationList = [];
+  List<MasterDataDTO> relationList = [];
+  List<MasterDataDTO> bloodGroupList = [];
+  List<MasterDataDTO> occupationList = [];
 
   var bloodGroup = MasterDataDTO().obs ;
   var occupation = MasterDataDTO().obs ;
@@ -124,7 +124,7 @@ class PersonalProfileController extends IProfileController {
       var list = jsonDecode(getStorage.read(MasterDataTypeConstant.TYPE_OCCUPATION_KEY));
       occupationList = List<MasterDataDTO>.from(list.map((model) => MasterDataDTO.fromJson(model)));
       try{
-        occupation.value = occupationList?.firstWhere((element) => element.value == (userProfile.value.primaryOccupation ?? Utils.DEFAULT_OCCUPATION_VALUE))  ?? MasterDataDTO();
+        occupation.value = occupationList.firstWhere((element) => element.value == (userProfile.value.primaryOccupation ?? Utils.DEFAULT_OCCUPATION_VALUE));
       }catch(e){
         debugPrint("e:$e");
       }
@@ -136,7 +136,7 @@ class PersonalProfileController extends IProfileController {
       var list = jsonDecode(getStorage.read(MasterDataTypeConstant.TYPE_BLOOD_GROUP_KEY));
       bloodGroupList = List<MasterDataDTO>.from(list.map((model) => MasterDataDTO.fromJson(model)));
       try{
-        bloodGroup.value = bloodGroupList?.firstWhere((element) => element.value == userProfile.value.bloodGroup)  ?? MasterDataDTO();
+        bloodGroup.value = bloodGroupList.firstWhere((element) => element.value == userProfile.value.bloodGroup);
       }catch(e){
         debugPrint("e:$e");
       }
