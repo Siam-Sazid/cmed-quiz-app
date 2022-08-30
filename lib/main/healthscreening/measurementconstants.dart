@@ -39,6 +39,10 @@ class MeasurementConstant {
 
   static const double HEIGHT_CENTIMETER_MAX = 243.81;
 
+  static const double WEIGHT_MIN = 0.0;
+
+  static const double WEIGHT_MAX = 600;
+
   static const double MIN_SPO2 = 0.0;
 
   static const double MAX_SPO2 = 100.0;
