@@ -3,8 +3,10 @@ import 'dart:convert';
 import 'package:cmed_user_app_flutter/api/all_url.dart';
 import 'package:cmed_user_app_flutter/main/address/data/i_address_repository.dart';
 import 'package:cmed_user_app_flutter/main/address/domain/dto/address_dto.dart';
+import 'package:cmed_user_app_flutter/main/auth/login/domain/dto/user_dto.dart';
 import 'package:cmed_user_app_flutter/main/auth/login/domain/dto/user_profile_dto.dart';
 import 'package:cmed_user_app_flutter/main/profile/presentation/controller/i_profile_controller.dart';
+import 'package:cmed_user_app_flutter/prefkey/pref_key.dart';
 import 'package:cmed_user_app_flutter/utils/utils.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
@@ -79,10 +81,22 @@ class PersonalProfileController extends IProfileController {
     isLoading.value = false,
       if(value!=null && value is UserProfile){
         userProfile.value = value,
-        // LoggedUserDTO loggedUserDTO = LoggedUserDTO();
-        // getStorage.write(PrefKey.sele, value)
+        _setUpdatedProfileToLocalStorage(value),
       }
     });
+  }
+
+  _setUpdatedProfileToLocalStorage(UserProfile up){
+    LoggedUserDTO loggedUserDTO = LoggedUserDTO();
+    loggedUserDTO.username = selectedUserDTO?.username;
+    loggedUserDTO.id = up.userId;
+    loggedUserDTO.phone = up.phone;
+    loggedUserDTO.firstName = up.firstName;
+    loggedUserDTO.lastName = up.lastName;
+    loggedUserDTO.loggedUserProfile = up;
+    getStorage.write(PrefKey.keySelectedUserDTO, loggedUserDTO.toJson());
+    getStorage.write(PrefKey.keySelectedUserProfileDTO, up.toJson());
+
   }
 
   _getRemoteAddress(){
