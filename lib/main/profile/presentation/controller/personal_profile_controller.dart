@@ -3,7 +3,10 @@ import 'dart:convert';
 import 'package:cmed_user_app_flutter/api/all_url.dart';
 import 'package:cmed_user_app_flutter/main/address/data/i_address_repository.dart';
 import 'package:cmed_user_app_flutter/main/address/domain/dto/address_dto.dart';
+import 'package:cmed_user_app_flutter/main/auth/login/domain/dto/user_dto.dart';
+import 'package:cmed_user_app_flutter/main/auth/login/domain/dto/user_profile_dto.dart';
 import 'package:cmed_user_app_flutter/main/profile/presentation/controller/i_profile_controller.dart';
+import 'package:cmed_user_app_flutter/prefkey/pref_key.dart';
 import 'package:cmed_user_app_flutter/utils/utils.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
@@ -67,9 +70,33 @@ class PersonalProfileController extends IProfileController {
 
   updateProfile(){
     if (isLoading.isTrue) return;
-    final isValid = formKey.currentState!.validate();
-    if (!isValid) return;
+    // final isValid = formKey.currentState?.validate();
+    // if (!isValid) return;
+    userProfile.value.firstName = firstNameController.text.trim().isNotEmpty? firstNameController.text.trim():userProfile.value.firstName;
+    userProfile.value.lastName =  lastNameController.text.trim().isNotEmpty?lastNameController.text.trim():userProfile.value.lastName;
+    userProfile.value.email = emailController.text.trim().isNotEmpty?emailController.text.trim():userProfile.value.email;
+    userProfile.value.nationalId = nationalIdController.text.trim().isNotEmpty? nationalIdController.text.trim():userProfile.value.nationalId;
     isLoading.value = true;
+    repository?.updateProfile(AllUrl.getUpdateProfileUrl(userProfile.value.userId),  userProfile.value).then((value) => {
+    isLoading.value = false,
+      if(value!=null && value is UserProfile){
+        userProfile.value = value,
+        _setUpdatedProfileToLocalStorage(value),
+      }
+    });
+  }
+
+  _setUpdatedProfileToLocalStorage(UserProfile up){
+    LoggedUserDTO loggedUserDTO = LoggedUserDTO();
+    loggedUserDTO.username = selectedUserDTO?.username;
+    loggedUserDTO.id = up.userId;
+    loggedUserDTO.phone = up.phone;
+    loggedUserDTO.firstName = up.firstName;
+    loggedUserDTO.lastName = up.lastName;
+    loggedUserDTO.loggedUserProfile = up;
+    getStorage.write(PrefKey.keySelectedUserDTO, loggedUserDTO.toJson());
+    getStorage.write(PrefKey.keySelectedUserProfileDTO, up.toJson());
+
   }
 
   _getRemoteAddress(){
@@ -96,7 +123,11 @@ class PersonalProfileController extends IProfileController {
     if(getStorage.read(MasterDataTypeConstant.TYPE_OCCUPATION_KEY)!=null) {
       var list = jsonDecode(getStorage.read(MasterDataTypeConstant.TYPE_OCCUPATION_KEY));
       occupationList = List<MasterDataDTO>.from(list.map((model) => MasterDataDTO.fromJson(model)));
-      occupation.value = occupationList?.where((element) => element.value == (userProfile.value.primaryOccupation ?? Utils.DEFAULT_OCCUPATION_VALUE)).single  ?? MasterDataDTO();
+      try{
+        occupation.value = occupationList?.firstWhere((element) => element.value == (userProfile.value.primaryOccupation ?? Utils.DEFAULT_OCCUPATION_VALUE))  ?? MasterDataDTO();
+      }catch(e){
+        debugPrint("e:$e");
+      }
     }
   }
 
@@ -104,7 +135,11 @@ class PersonalProfileController extends IProfileController {
     if(getStorage.read(MasterDataTypeConstant.TYPE_BLOOD_GROUP_KEY)!=null) {
       var list = jsonDecode(getStorage.read(MasterDataTypeConstant.TYPE_BLOOD_GROUP_KEY));
       bloodGroupList = List<MasterDataDTO>.from(list.map((model) => MasterDataDTO.fromJson(model)));
-      bloodGroup.value = bloodGroupList?.where((element) => element.value == userProfile.value.bloodGroup).single  ?? MasterDataDTO();
+      try{
+        bloodGroup.value = bloodGroupList?.firstWhere((element) => element.value == userProfile.value.bloodGroup)  ?? MasterDataDTO();
+      }catch(e){
+        debugPrint("e:$e");
+      }
     }
   }
 

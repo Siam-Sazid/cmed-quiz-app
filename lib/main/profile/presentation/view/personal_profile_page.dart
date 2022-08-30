@@ -100,7 +100,7 @@ class PersonalProfilePage extends GetView<PersonalProfileController> {
                                          return controller.validateFirstName(value);
                                        },
                                        onClickButton: ()=>{
-
+                                         controller.updateProfile()
                                        }
 
                                    ),
@@ -149,6 +149,7 @@ class PersonalProfilePage extends GetView<PersonalProfileController> {
                                          return controller.validateLastName(value);
                                        },
                                      onClickButton: ()=>{
+                                       controller.updateProfile()
                                      }
                                    ),
                                  },
@@ -194,7 +195,7 @@ class PersonalProfilePage extends GetView<PersonalProfileController> {
                                          return controller.validateEmail(value);
                                        },
                                        onClickButton: ()=>{
-
+                                         controller.updateProfile()
                                        }
 
                                    ),
@@ -246,6 +247,7 @@ class PersonalProfilePage extends GetView<PersonalProfileController> {
                                          return controller.validateNationalId(value);
                                        },
                                        onClickButton: ()=>{
+                                         controller.updateProfile()
                                        }
 
                                    ),

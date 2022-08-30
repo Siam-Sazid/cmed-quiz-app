@@ -11,6 +11,9 @@ class AllUrl {
   static String getProfileUrl(){
     return "api/v6/profiles/me";
   }
+  static String getUpdateProfileUrl(int? id){
+    return "api/v6/user/$id/profiles";
+  }
 
   static String getSignUpUrl(String token) {
     return "api/v6/register?token=$token";

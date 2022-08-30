@@ -1,5 +1,5 @@
-import 'package:cmed_user_app_flutter/widget/cmed_primary_elevated_button.dart';
 import 'package:cmed_user_app_flutter/widget/cmed_text_field.dart';
+import 'package:cmed_user_app_flutter/widget/cmed_white_elevated_button.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:get/get.dart';
@@ -55,7 +55,7 @@ class CMEDInputDialogs {
                   child: Row(
                     children: [
                       Expanded(
-                        child: CMEDPrimaryElevatedButton(
+                        child: CMEDWhiteElevatedButton(
                           'label_save'.tr,
                           () => {
                             if (onClickButton != null){onClickButton(),},
@@ -63,33 +63,23 @@ class CMEDInputDialogs {
                           },
                         ),
                       ),
-                    ],
-                  ),
-                ),
-                const SizedBox(
-                  height: 12.0,
-                ),
-                Padding(
-                  padding: const EdgeInsets.symmetric(
-                      vertical: 0.0, horizontal: 2.0),
-                  child: Row(
-                    children: [
+                      const SizedBox(
+                        width: 12.0,
+                      ),
                       Expanded(
-                        child: CMEDPrimaryElevatedButton(
+                        child: CMEDWhiteElevatedButton(
                           'label_cancel'.tr,
                               () => {
                             Get.back()
                           },
-                          buttonBgColor: CMEDColor.colorRed,
+                          buttonTextColor:CMEDColor.colorRed,
                         ),
                       ),
                     ],
                   ),
                 ),
 
-                const SizedBox(
-                  height: 0.0,
-                ),
+
               ],
             ),
           ),
