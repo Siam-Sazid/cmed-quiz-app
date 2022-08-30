@@ -1,56 +1,94 @@
+import 'package:cmed_user_app_flutter/widget/cmed_primary_elevated_button.dart';
 import 'package:cmed_user_app_flutter/widget/cmed_text_field.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:get/get.dart';
 import '../../utils/color_util.dart';
 
 import '../../utils/text_utils.dart';
-import '../cmed_white_elevated_button.dart';
 
 class CMEDInputDialogs {
   static void showSingleInputDialog(String titleText,
-      {String? onClickButton, String? inputLabelText}) {
+      {Function? onClickButton, String? inputLabelText,
+        TextEditingController? textEditingController,
+        Function? onSaved, Function? onValidator,
+        GlobalKey<FormState>? formKey,
+        TextInputType? keyboardType,
+        List<TextInputFormatter>? inputFormatters,
+      }) {
     Get.defaultDialog(
+      radius: 4,
+        backgroundColor:Colors.grey.shade100,
         title: titleText,
-        titlePadding:
-            const EdgeInsets.symmetric(horizontal: 16.0, vertical: 12.0),
-        titleStyle: const TextStyle(
+        titlePadding: const EdgeInsets.symmetric(horizontal: 16.0, vertical: 8.0),
+        titleStyle:  const TextStyle(
             color: CMEDColor.primaryColor,
             fontSize: 14,
             fontWeight: FontWeight.w700),
-        content: SizedBox(
-          width: 320.0,
+        content: Container(
+          color: CMEDColor.whiteColor,
           child: Padding(
-            padding: const EdgeInsets.all(8.0),
+            padding: const EdgeInsets.symmetric(horizontal: 12.0),
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               mainAxisAlignment: MainAxisAlignment.start,
               children: [
+                const SizedBox(
+                  height: 8.0,
+                ),
                 Visibility(
                     visible: inputLabelText != null,
                     child: Text(
                       inputLabelText ?? '',
                       style: CMEDTextUtils.inputTextLabelStyle,
                     )),
-                CMEDTextField(""),
+                Form(
+                  key: formKey,
+                    autovalidateMode: AutovalidateMode.onUserInteraction,
+                    child: CMEDTextField(inputLabelText??'',textEditingController:textEditingController,onValidator: onValidator,onSaved: onSaved,keyboardType: keyboardType,inputFormatters: inputFormatters,)),
                 const SizedBox(
                   height: 16.0,
                 ),
                 Padding(
                   padding: const EdgeInsets.symmetric(
-                      vertical: 8.0, horizontal: 2.0),
+                      vertical: 0.0, horizontal: 2.0),
                   child: Row(
                     children: [
                       Expanded(
-                        child: CMEDWhiteElevatedButton(
+                        child: CMEDPrimaryElevatedButton(
                           'label_save'.tr,
                           () => {
-                            if (onClickButton != null){onClickButton,},
+                            if (onClickButton != null){onClickButton(),},
                             Get.back()
                           },
                         ),
                       ),
                     ],
                   ),
+                ),
+                const SizedBox(
+                  height: 12.0,
+                ),
+                Padding(
+                  padding: const EdgeInsets.symmetric(
+                      vertical: 0.0, horizontal: 2.0),
+                  child: Row(
+                    children: [
+                      Expanded(
+                        child: CMEDPrimaryElevatedButton(
+                          'label_cancel'.tr,
+                              () => {
+                            Get.back()
+                          },
+                          buttonBgColor: CMEDColor.colorRed,
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
+
+                const SizedBox(
+                  height: 0.0,
                 ),
               ],
             ),
