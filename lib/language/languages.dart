@@ -187,6 +187,9 @@ class Languages extends Translations {
           'message_login_fail': 'Login fail. Please check your internet connection and login credential.',
           'message_address_fail': 'Address fetch fail. Please check your internet connection and try again later.',
           'message_profile_update_fail': 'Profile update fail. Please check your internet connection and try again later.',
+          'message_no_prescription': 'No prescription yet, call susastho telemedicine for wellness suggestions.',
+          'message_no_lab_report': 'No lab report yet, call susastho telemedicine to   do lab tests for healthy living.',
+          'message_no_measurement': 'No measurement yet, please measure your health vitals to know health risks.',
 
         },
         'bn_BD': {
@@ -365,6 +368,15 @@ class Languages extends Translations {
           'label_edit_blood_group': 'Edit Blood Group',
           'label_edit_occupation': 'Edit Occupation',
           'label_edit_height': 'Edit Your Height',
+          'label_input_height_cm': 'Input Height (cm)',
+          'hint_input_height_cm': 'cm',
+          'message_input_data': 'Please input data.',
+          'message_login_fail': 'Login fail. Please check your internet connection and login credential.',
+          'message_address_fail': 'Address fetch fail. Please check your internet connection and try again later.',
+          'message_profile_update_fail': 'Profile update fail. Please check your internet connection and try again later.',
+          'message_no_prescription': 'No prescription yet, call susastho telemedicine for wellness suggestions.',
+          'message_no_lab_report': 'No lab report yet, call susastho telemedicine to   do lab tests for healthy living.',
+          'message_no_measurement': 'No measurement yet, please measure your health vitals to know health risks.',
         },
       };
 }

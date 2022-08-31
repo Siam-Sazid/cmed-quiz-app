@@ -8,6 +8,7 @@ import '../../../../widget/cmed_filtering_and_sort_options.dart';
 import '../../../../widget/cmed_from_to_date_picker.dart';
 import '../../../../widget/cmed_header_with_back.dart';
 import '../../../../widget/cmed_white_elevated_icon_button.dart';
+import '../../../../widget/no_data_available.dart';
 import '../../domain/dto/lab_report_dto.dart';
 import '../../domain/dto/lab_test_dto.dart';
 import 'item_lab_report.dart';
@@ -31,8 +32,7 @@ class LabReportList extends GetView<LabReportListController> {
               height: 8,
             ),
             Padding(
-              padding:
-              const EdgeInsets.symmetric(horizontal: 12.0, vertical: 8),
+              padding: const EdgeInsets.symmetric(horizontal: 12.0, vertical: 8),
               child: CMEDFromToDatePicker(
                 onClickFromDate: () => {
                   debugPrint("onClickFromDate click"),
@@ -43,17 +43,18 @@ class LabReportList extends GetView<LabReportListController> {
               ),
             ),
             Padding(
-              padding:
-              const EdgeInsets.symmetric(horizontal: 12.0, vertical: 2),
+              padding: const EdgeInsets.symmetric(horizontal: 12.0, vertical: 2),
               child: CMEDFilteringAndSortOption(
-                SizedBox(width: MediaQuery.of(context).size.width,
+                SizedBox(
+                  width: MediaQuery.of(context).size.width,
                   height: 420,
-                  child:  LabTestListBottomSheet(
+                  child: LabTestListBottomSheet(
                     labTestList: [
                       LabTestDTO(0, 'CBC', 1234, 'uuid'),
                       LabTestDTO(1, 'Urine RME', 1235, 'uuid'),
                     ],
-                  ),),
+                  ),
+                ),
                 onClickSortButton: () => {
                   debugPrint("onClickSortButton click"),
                 },
@@ -63,38 +64,46 @@ class LabReportList extends GetView<LabReportListController> {
               ),
             ),
             Obx(
-              () => Expanded(
-                child: Stack(
-                  children: [
-                    ListView.builder(
-                      itemCount: controller.labReportList.length,
-                      itemBuilder: (BuildContext context, int index) {
-                        return ItemLabReport(
-                          controller.labReportList[index],
-                          onClickAction: () => {
-                            Get.toNamed(LabReportDetails.PATH, arguments: [
-                              {LAB_REPORT: controller.labReportList[index]}
-                            ])
-                          },
-                        );
-                      },
-                    ),
-                    Visibility(
-                        visible: controller.isLoading.value,
-                        child:
-                        const Center(child: CircularProgressIndicator())),
-                  ],
+              () => Visibility(
+                visible: controller.isLoading.value || controller.labReportList.isNotEmpty,
+                child: Expanded(
+                  child: Stack(
+                    children: [
+                      ListView.builder(
+                        itemCount: controller.labReportList.length,
+                        itemBuilder: (BuildContext context, int index) {
+                          return ItemLabReport(
+                            controller.labReportList[index],
+                            onClickAction: () => {
+                              Get.toNamed(LabReportDetails.PATH, arguments: [
+                                {LAB_REPORT: controller.labReportList[index]}
+                              ])
+                            },
+                          );
+                        },
+                      ),
+                      Visibility(visible: controller.isLoading.value, child: const Center(child: CircularProgressIndicator())),
+                    ],
+                  ),
                 ),
               ),
             ),
+            Obx(() => Visibility(
+                visible: !controller.isLoading.value  && controller.labReportList.isEmpty,
+                child: const SizedBox(
+                  height: 8.0,
+                ))),
+            Obx(() => Visibility(
+                visible: !controller.isLoading.value && controller.labReportList.isEmpty,
+                child: NoDataView(
+                  message: 'message_no_lab_report'.tr,
+                ))),
             Padding(
-              padding:
-                  const EdgeInsets.symmetric(vertical: 8.0, horizontal: 12.0),
+              padding: const EdgeInsets.symmetric(vertical: 8.0, horizontal: 12.0),
               child: Row(
                 children: [
                   Expanded(
-                    child: CMEDWhiteIconElevatedButton('label_upload'.tr,
-                        () => {}, Icons.file_upload_outlined),
+                    child: CMEDWhiteIconElevatedButton('label_upload'.tr, () => {}, Icons.file_upload_outlined),
                   ),
                 ],
               ),
