@@ -1,53 +1,56 @@
 import 'package:cmed_user_app_flutter/main/search/domain/dto/search_dto.dart';
+import 'package:cmed_user_app_flutter/main/telemedicine/domain/dto/facility_dto.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/svg.dart';
 
 import '../../../../utils/color_util.dart';
 
-class ItemSearch extends StatelessWidget {
-  SearchDTO item;
+class ItemSearch extends StatefulWidget {
+  FacilityDTO item;
   Function? onClickAction;
+  String defaultImagePath;
 
-  ItemSearch(this.item, {Key? key, this.onClickAction}) : super(key: key);
+  ItemSearch(this.item,this.defaultImagePath, {Key? key, this.onClickAction}) : super(key: key);
+  @override
+  State<ItemSearch> createState() => _ItemSearch();
+}
 
+class _ItemSearch extends State<ItemSearch> {
   @override
   Widget build(BuildContext context) {
-    return Container(
-      // margin: const EdgeInsets.symmetric(vertical: 0, horizontal: 8),
-      child: Card(
-        elevation: 2,
-        child: ListTile(
-          onTap: () {
-            if (onClickAction != null) {
-              onClickAction!();
-            }
-          },
-          isThreeLine: true,
+    return Card(
+      elevation: 2,
+      child: ListTile(
 
-          leading: _getLeadingWidget(),
-
-          // trailing: const SizedBox(
-          //     height: double.infinity,
-          //     child: Icon(Icons.navigate_next, color: CMEDColor.blackColor)),
-          title: Column(
-            crossAxisAlignment: CrossAxisAlignment.center,
-            children:  [
-              Align(
-                alignment: Alignment.centerLeft,
-                child: Text(
-                  item.name ?? "",
-                  style: const TextStyle(
-                      color: CMEDColor.blackColor,
-                      fontSize: 12,
-                      fontWeight: FontWeight.w600),
-                ),
+        onTap: () {
+          if (widget.onClickAction != null) {
+            widget.onClickAction!();
+          }
+        },
+        isThreeLine: true,
+        leading: _getLeadingWidget(),
+        title: Column(
+          crossAxisAlignment: CrossAxisAlignment.center,
+          mainAxisAlignment: MainAxisAlignment.center,
+          children:  [
+            Align(
+              alignment: Alignment.centerLeft,
+              child: Text(
+                widget.item.nameEn ?? "",
+                style: const TextStyle(
+                    color: CMEDColor.blackColor,
+                    fontSize: 12,
+                    fontWeight: FontWeight.w600),
               ),
-            ],
-          ),
-          subtitle: Padding(
-            padding: const EdgeInsets.fromLTRB(0.0,4.0,0.0,0.0),
+            ),
+          ],
+        ),
+        subtitle: Padding(
+          padding: const EdgeInsets.fromLTRB(0.0,4.0,0.0,0.0),
+          child: Align(
+            alignment: Alignment.centerLeft,
             child: Text(
-              item.address ?? "" ,
+              widget.item.address?.addressDetails?.getShowAbleAddress() ?? "" ,
               style: const TextStyle(color: CMEDColor.blackColor, fontSize: 12),
             ),
           ),
@@ -68,8 +71,9 @@ class ItemSearch extends StatelessWidget {
           ),
         color: CMEDColor.accentBackgroundColor,
         // height: double.infinity,
-        child: SvgPicture.asset(width: 48, "assets/images/search/medicine.svg"),
+        child: SvgPicture.asset(width: 48, widget.defaultImagePath),
       ),
     );
   }
+
 }
