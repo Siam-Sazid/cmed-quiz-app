@@ -125,8 +125,8 @@ class AllUrl {
     return "api/v6/measurements?userId=$userId&page=$page&size=$size";
   }
 
-  //TODO send measurement in @Body param
-  static String addMeasurementUrl(dynamic measurement) {
+
+  static String addMeasurementUrl() {
     return "api/v6/measurements";
   }
 
