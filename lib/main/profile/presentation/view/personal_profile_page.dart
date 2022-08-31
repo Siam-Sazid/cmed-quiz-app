@@ -1,4 +1,5 @@
 import 'package:cached_network_image/cached_network_image.dart';
+import 'package:cmed_user_app_flutter/main/masterdata/domain/dto/master_data_dto.dart';
 import 'package:cmed_user_app_flutter/main/profile/presentation/controller/personal_profile_controller.dart';
 import 'package:cmed_user_app_flutter/utils/date_utils.dart';
 import 'package:flutter/material.dart';
@@ -8,6 +9,7 @@ import 'package:get/get.dart';
 import '../../../../utils/color_util.dart';
 import '../../../../utils/text_utils.dart';
 import '../../../../widget/cmed_header_with_back_without_username.dart';
+import '../../../../widget/dialog/cmed_dropdown_dialog.dart';
 import '../../../../widget/dialog/cmed_input_dialog.dart';
 
 class PersonalProfilePage extends GetView<PersonalProfileController> {
@@ -281,7 +283,16 @@ class PersonalProfilePage extends GetView<PersonalProfileController> {
                                  height: 8,
                                ),
                                InkWell(
-                                 onTap:  () => {},
+                                 onTap:  () => {
+                                   CMEDDropdownDialog.showDropdownListDialog('Edit Gender',controller.genderList,controller.genderObject.value,onItemSelected: (data){
+                                     MasterDataDTO masterData = data;
+                                     controller.genderObject.value = masterData;
+                                     controller.gender.value = masterData.labelEn??'';
+                                     controller.userProfile.value.gender = masterData.value;
+                                     controller.userProfile.value.genderDTO = masterData;
+                                     controller.updateProfile();
+                                   }),
+                                 },
                                  child: Column(
                                    mainAxisAlignment: MainAxisAlignment.start,
                                    crossAxisAlignment: CrossAxisAlignment.start,
@@ -343,7 +354,15 @@ class PersonalProfilePage extends GetView<PersonalProfileController> {
                                  height: 8,
                                ),
                                InkWell(
-                                 onTap:  () => {},
+                                 onTap:  () => {
+                                   CMEDDropdownDialog.showDropdownListDialog('Edit Blood Group',controller.bloodGroupList,controller.bloodGroup.value,onItemSelected: (data){
+                                     MasterDataDTO masterData = data;
+                                     controller.bloodGroup.value = masterData;
+                                     controller.userProfile.value.bloodGroup = masterData.value;
+                                     controller.userProfile.value.bloodGroupDTO = masterData;
+                                     controller.updateProfile();
+                                   }),
+                                 },
                                  child: Column(
                                    mainAxisAlignment: MainAxisAlignment.start,
                                    crossAxisAlignment: CrossAxisAlignment.start,
@@ -449,7 +468,14 @@ class PersonalProfilePage extends GetView<PersonalProfileController> {
                                  height: 8,
                                ),
                                InkWell(
-                                 onTap:  () => {},
+                                 onTap:  () => {
+                                   CMEDDropdownDialog.showDropdownListDialog('Edit Occupation',controller.occupationList,controller.occupation.value,onItemSelected: (data){
+                                     MasterDataDTO masterData = data;
+                                     controller.occupation.value = masterData;
+                                     controller.userProfile.value.primaryOccupation = masterData.value;
+                                     controller.updateProfile();
+                                   }),
+                                 },
                                  child: Column(
                                    mainAxisAlignment: MainAxisAlignment.start,
                                    crossAxisAlignment: CrossAxisAlignment.start,

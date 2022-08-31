@@ -3,8 +3,10 @@ import 'dart:convert';
 import 'package:cmed_user_app_flutter/api/all_url.dart';
 import 'package:cmed_user_app_flutter/main/address/data/i_address_repository.dart';
 import 'package:cmed_user_app_flutter/main/address/domain/dto/address_dto.dart';
+import 'package:cmed_user_app_flutter/main/auth/login/domain/dto/user_dto.dart';
 import 'package:cmed_user_app_flutter/main/auth/login/domain/dto/user_profile_dto.dart';
 import 'package:cmed_user_app_flutter/main/profile/presentation/controller/i_profile_controller.dart';
+import 'package:cmed_user_app_flutter/prefkey/pref_key.dart';
 import 'package:cmed_user_app_flutter/utils/utils.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
@@ -13,9 +15,9 @@ import '../../../masterdata/utils/master_data_constant.dart';
 
 class PersonalProfileController extends IProfileController {
 
-  List<MasterDataDTO>? relationList = [];
-  List<MasterDataDTO>? bloodGroupList = [];
-  List<MasterDataDTO>? occupationList = [];
+  List<MasterDataDTO> relationList = [];
+  List<MasterDataDTO> bloodGroupList = [];
+  List<MasterDataDTO> occupationList = [];
 
   var bloodGroup = MasterDataDTO().obs ;
   var occupation = MasterDataDTO().obs ;
@@ -79,10 +81,22 @@ class PersonalProfileController extends IProfileController {
     isLoading.value = false,
       if(value!=null && value is UserProfile){
         userProfile.value = value,
-        // LoggedUserDTO loggedUserDTO = LoggedUserDTO();
-        // getStorage.write(PrefKey.sele, value)
+        _setUpdatedProfileToLocalStorage(value),
       }
     });
+  }
+
+  _setUpdatedProfileToLocalStorage(UserProfile up){
+    LoggedUserDTO loggedUserDTO = LoggedUserDTO();
+    loggedUserDTO.username = selectedUserDTO?.username;
+    loggedUserDTO.id = up.userId;
+    loggedUserDTO.phone = up.phone;
+    loggedUserDTO.firstName = up.firstName;
+    loggedUserDTO.lastName = up.lastName;
+    loggedUserDTO.loggedUserProfile = up;
+    getStorage.write(PrefKey.keySelectedUserDTO, loggedUserDTO.toJson());
+    getStorage.write(PrefKey.keySelectedUserProfileDTO, up.toJson());
+
   }
 
   _getRemoteAddress(){
@@ -102,6 +116,16 @@ class PersonalProfileController extends IProfileController {
     if(getStorage.read(MasterDataTypeConstant.TYPE_RELATION_KEY)!=null) {
       var list = jsonDecode(getStorage.read(MasterDataTypeConstant.TYPE_RELATION_KEY));
       relationList = List<MasterDataDTO>.from(list.map((model) => MasterDataDTO.fromJson(model)));
+      try{
+        for(MasterDataDTO o in relationList){
+          if(o.value == (userProfile.value.relationWithHouseholdHead ?? MasterDataTypeConstant.TYPE_RELATION_SELF_VALUE)){
+            o.isSelected = true;
+            relation.value = o;
+            return;
+          }
+        }}catch(e){
+        debugPrint("e:$e");
+      }
     }
   }
 
@@ -109,7 +133,16 @@ class PersonalProfileController extends IProfileController {
     if(getStorage.read(MasterDataTypeConstant.TYPE_OCCUPATION_KEY)!=null) {
       var list = jsonDecode(getStorage.read(MasterDataTypeConstant.TYPE_OCCUPATION_KEY));
       occupationList = List<MasterDataDTO>.from(list.map((model) => MasterDataDTO.fromJson(model)));
-      occupation.value = occupationList?.where((element) => element.value == (userProfile.value.primaryOccupation ?? Utils.DEFAULT_OCCUPATION_VALUE)).single  ?? MasterDataDTO();
+      try{
+        for(MasterDataDTO o in occupationList){
+          if(o.value == userProfile.value.primaryOccupation){
+            o.isSelected = true;
+            occupation.value = o;
+            return;
+          }
+        }}catch(e){
+        debugPrint("e:$e");
+      }
     }
   }
 
@@ -117,7 +150,17 @@ class PersonalProfileController extends IProfileController {
     if(getStorage.read(MasterDataTypeConstant.TYPE_BLOOD_GROUP_KEY)!=null) {
       var list = jsonDecode(getStorage.read(MasterDataTypeConstant.TYPE_BLOOD_GROUP_KEY));
       bloodGroupList = List<MasterDataDTO>.from(list.map((model) => MasterDataDTO.fromJson(model)));
-      bloodGroup.value = bloodGroupList?.where((element) => element.value == userProfile.value.bloodGroup).single  ?? MasterDataDTO();
+      try{
+      for(MasterDataDTO bg in bloodGroupList){
+        if(bg.value == userProfile.value.bloodGroup){
+          bg.isSelected = true;
+          bloodGroup.value = bg;
+          return;
+        }
+      }
+      }catch(e){
+        debugPrint("e:$e");
+      }
     }
   }
 

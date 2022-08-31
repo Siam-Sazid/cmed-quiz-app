@@ -476,11 +476,12 @@ class FamilyMember {
     profile.firstNameBn = firstNameBn;
     profile.lastNameBn = lastNameBn;
     profile.nationalId = nidNumber;
+    profile.email = email;
     profile.primaryOccupation = primaryOccupation;
     profile.secondaryOccupation = secondaryOccupation;
     profile.gender = gender;
-    profile.hypertensive = hypertensive;
     profile.genderDTO = genderObj;
+    profile.hypertensive = hypertensive;
     profile.hasCancer = hasCancer;
     profile.hasCardiovascularDisease = hasCardiovascularDisease;
     profile.hasCopd = hasCopd;

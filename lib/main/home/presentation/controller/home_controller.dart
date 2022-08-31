@@ -77,8 +77,10 @@ class HomeController extends ManageFamilyMemberController {
     isLoading.value = true;
     adsRepository?.receiveData(AllUrl.getAvailableDoctorListUrl()).then((value) {
       isLoading.value = false;
-      doctorInfoList.value = value;
-      debugPrint("value:$value");
+      if(value!=null) {
+        doctorInfoList.value = value;
+        debugPrint("value:$value");
+      }
     });
   }
 
