@@ -190,6 +190,7 @@ class Languages extends Translations {
           'message_no_prescription': 'No prescription yet, call susastho telemedicine for wellness suggestions.',
           'message_no_lab_report': 'No lab report yet, call susastho telemedicine to   do lab tests for healthy living.',
           'message_no_measurement': 'No measurement yet, please measure your health vitals to know health risks.',
+          'message_no_notification': 'No notification yet please have a look to get health related notification. ',
 
         },
         'bn_BD': {
@@ -377,6 +378,7 @@ class Languages extends Translations {
           'message_no_prescription': 'No prescription yet, call susastho telemedicine for wellness suggestions.',
           'message_no_lab_report': 'No lab report yet, call susastho telemedicine to   do lab tests for healthy living.',
           'message_no_measurement': 'No measurement yet, please measure your health vitals to know health risks.',
+          'message_no_notification': 'No notification yet please have a look to get health related notification. ',
         },
       };
 }
