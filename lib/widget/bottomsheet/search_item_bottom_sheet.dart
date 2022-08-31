@@ -5,9 +5,12 @@ import 'package:flutter/material.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:get/get.dart';
 import 'package:get/get_core/src/get_main.dart';
+import 'package:permission_handler/permission_handler.dart';
+import 'package:url_launcher/url_launcher.dart';
 
 import '../../base/base_stateless_widget.dart';
 import '../../utils/color_util.dart';
+import '../dialog/cmed_dialog.dart';
 
 class SearchItemListBottomSheet extends BaseStatelessWidget {
   FacilityDTO? item;
@@ -187,7 +190,9 @@ class SearchItemListBottomSheet extends BaseStatelessWidget {
                   children: [
                     Expanded(
                       child: CMEDWhiteElevatedButton('Call For Service',
-                              () => {}, ),
+                              () => {
+                                requestCallPermission()
+                              }, ),
                     ),
                   ],
                 ),
@@ -198,5 +203,18 @@ class SearchItemListBottomSheet extends BaseStatelessWidget {
             ],
           )),
     );
+  }
+
+  Future<void> requestCallPermission() async {
+    var tel = item?.phone;
+    final status = await Permission.phone.request();
+    if (GetPlatform.isIOS || status == PermissionStatus.granted) {
+    launch("tel://"+tel!);
+      // CMEDDialogs.showDoubleButtonDialog('label_dialog_call_doctor'.tr,
+      //     centerImageUrl: 'assets/images/img_customer_service.svg',
+      //     onPositiveButtonClick: () => {
+      //       launch("tel://"+tel!)
+      //     });
+    }
   }
 }
