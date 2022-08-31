@@ -17,526 +17,564 @@ class PersonalProfilePage extends GetView<PersonalProfileController> {
 
   PersonalProfilePage({Key? key}) : super(key: key);
 
-   @override
-   Widget build(BuildContext context) {
-     return Scaffold(
-       body: SafeArea(
-         child: Column(
-           children: [
-             CMEDHeaderWithBackWithOutUserName(
-               'label_user_profile'.tr,
-             ),
-             const SizedBox(
-               height: 8,
-             ),
-             Expanded(
-               child: SingleChildScrollView(
-                 child: Column(
-                   children: [
-                     const SizedBox(
-                       height: 4,
-                     ),
-                     Padding(
-                       padding: const EdgeInsets.symmetric(horizontal: 8.0, vertical: 0.0),
-                       child: Card(
-                         shadowColor: CMEDColor.primaryColor,
-                         elevation: 2,
-                         child: Padding(
-                           padding: const EdgeInsets.all(16.0),
-                           child: Obx(() => Column(
-                             crossAxisAlignment: CrossAxisAlignment.start,
-                             mainAxisAlignment: MainAxisAlignment.start,
-                             children: <Widget>[
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      body: SafeArea(
+        child: Column(
+          children: [
+            CMEDHeaderWithBackWithOutUserName(
+              'label_user_profile'.tr,
+            ),
+            const SizedBox(
+              height: 8,
+            ),
+            Expanded(
+              child: SingleChildScrollView(
+                child: Column(
+                  children: [
+                    const SizedBox(
+                      height: 4,
+                    ),
+                    Padding(
+                      padding: const EdgeInsets.symmetric(horizontal: 8.0, vertical: 0.0),
+                      child: Card(
+                        shadowColor: CMEDColor.primaryColor,
+                        elevation: 2,
+                        child: Padding(
+                          padding: const EdgeInsets.all(16.0),
+                          child: Obx(() =>
+                              Column(
+                                crossAxisAlignment: CrossAxisAlignment.start,
+                                mainAxisAlignment: MainAxisAlignment.start,
+                                children: <Widget>[
 
-                               Row(
-                                 crossAxisAlignment: CrossAxisAlignment.center,
-                                 mainAxisAlignment: MainAxisAlignment.start,
-                                 children: [
-                                   const SizedBox(
-                                     width: 2,
-                                   ),
-                                   Expanded(
-                                       flex: 7,
-                                       child: Text('label_change_your_profile_picture'.tr,
-                                           style: const TextStyle(
-                                               color: CMEDColor.blackColor,
-                                               fontSize: 14,
-                                               fontWeight: FontWeight.bold))),
-                                   const SizedBox(
-                                     width: 8,
-                                   ),
-                                   Expanded(
-                                     flex: 1,
-                                     child: CachedNetworkImage(
-                                       imageUrl: controller.userProfile.value.getProfilePhotoUrl(),
-                                       imageBuilder: (context, imageProvider) => Container(
-                                         width: 80.0,
-                                         height: 80.0,
-                                         decoration: BoxDecoration(
-                                           shape: BoxShape.circle,
-                                           color: Colors.grey.shade100,
-                                           image: DecorationImage(
-                                               image: imageProvider, fit: BoxFit.cover),
-                                         ),
-                                       ),
-                                       placeholder: (context, url) => SvgPicture.asset("assets/images/default_user.svg"),
-                                       errorWidget: (context, url, error) => SvgPicture.asset("assets/images/default_user.svg"),
-                                     ),
-                                   ),
-                                 ],
-                               ),
+                                  Row(
+                                    crossAxisAlignment: CrossAxisAlignment.center,
+                                    mainAxisAlignment: MainAxisAlignment.start,
+                                    children: [
+                                      const SizedBox(
+                                        width: 2,
+                                      ),
+                                      Expanded(
+                                          flex: 7,
+                                          child: Text('label_change_your_profile_picture'.tr,
+                                              style: const TextStyle(
+                                                  color: CMEDColor.blackColor,
+                                                  fontSize: 14,
+                                                  fontWeight: FontWeight.bold))),
+                                      const SizedBox(
+                                        width: 8,
+                                      ),
+                                      Expanded(
+                                        flex: 1,
+                                        child: CachedNetworkImage(
+                                          imageUrl: controller.userProfile.value.getProfilePhotoUrl(),
+                                          imageBuilder: (context, imageProvider) =>
+                                              Container(
+                                                width: 80.0,
+                                                height: 80.0,
+                                                decoration: BoxDecoration(
+                                                  shape: BoxShape.circle,
+                                                  color: Colors.grey.shade100,
+                                                  image: DecorationImage(
+                                                      image: imageProvider, fit: BoxFit.cover),
+                                                ),
+                                              ),
+                                          placeholder: (context, url) => SvgPicture.asset("assets/images/default_user.svg"),
+                                          errorWidget: (context, url, error) => SvgPicture.asset("assets/images/default_user.svg"),
+                                        ),
+                                      ),
+                                    ],
+                                  ),
 
-                               const SizedBox(
-                                 height: 8,
-                               ),
-                               InkWell(
-                                 onTap:  () => {
-                                   CMEDInputDialogs.showSingleInputDialog(
-                                       'Edit Your First Name',
-                                       inputLabelText :  'label_first_name_for_edit'.tr,
-                                       textEditingController: controller.firstNameController,
-                                       onSaved: (value) {
-                                         controller.firstNameController = value!;
-                                       },
-                                       onValidator: (value) {
-                                         return controller.validateFirstName(value);
-                                       },
-                                       onClickButton: ()=>{
-                                         controller.updateProfile()
-                                       }
+                                  const SizedBox(
+                                    height: 8,
+                                  ),
+                                  InkWell(
+                                    onTap: () =>
+                                    {
+                                      controller.initTextEditorController(),
+                                      CMEDInputDialogs.showSingleInputDialog(
+                                          'Edit Your First Name',
+                                          inputLabelText: 'label_first_name_for_edit'.tr,
+                                          textEditingController: controller.firstNameController,
+                                          onSaved: (value) {
+                                            controller.firstName = value!;
+                                          },
+                                          onValidator: (value) {
+                                            return controller.validateFirstName(value);
+                                          },
+                                          onClickButton: () =>
+                                          {
+                                            controller.updateProfile()
+                                          }
 
-                                   ),
-                                 },
-                                 child: Column(
-                                   mainAxisAlignment: MainAxisAlignment.start,
-                                   crossAxisAlignment: CrossAxisAlignment.start,
-                                   children: [
-                                     Padding(
-                                       padding: const EdgeInsets.symmetric(horizontal: 2.0),
-                                       child: Text(
-                                         'label_first_name_for_edit'.tr,
-                                         style: CMEDTextUtils.inputTextLabelStyleForProfileTitle,
-                                       ),
-                                     ),
+                                      ),
+                                    },
+                                    child: Column(
+                                      mainAxisAlignment: MainAxisAlignment.start,
+                                      crossAxisAlignment: CrossAxisAlignment.start,
+                                      children: [
+                                        Padding(
+                                          padding: const EdgeInsets.symmetric(horizontal: 2.0),
+                                          child: Text(
+                                            'label_first_name_for_edit'.tr,
+                                            style: CMEDTextUtils.inputTextLabelStyleForProfileTitle,
+                                          ),
+                                        ),
 
-                                     const SizedBox(
-                                       height: 4,
-                                     ),
-                                     Padding(
-                                       padding: const EdgeInsets.symmetric(horizontal: 2.0),
-                                       child: Text(
-                                         controller.userProfile.value.firstName??'',
-                                         style: CMEDTextUtils.inputTextLabelStyleForProfileValue,
-                                       ),
-                                     ),
-                                   ],
-                                 ),
-                               ),
+                                        const SizedBox(
+                                          height: 4,
+                                        ),
+                                        Padding(
+                                          padding: const EdgeInsets.symmetric(horizontal: 2.0),
+                                          child: Text(
+                                            controller.userProfile.value.firstName ?? '',
+                                            style: CMEDTextUtils.inputTextLabelStyleForProfileValue,
+                                          ),
+                                        ),
+                                      ],
+                                    ),
+                                  ),
 
-                              const SizedBox(
-                                 height: 8,
-                               ),
+                                  const SizedBox(
+                                    height: 8,
+                                  ),
 
-                               InkWell(
-                                 onTap:  () => {
-                                   CMEDInputDialogs.showSingleInputDialog(
-                                     'Edit Your Last Name',
-                                     inputLabelText :  'label_last_name'.tr,
-                                     textEditingController:  controller.lastNameController,
-                                       formKey: controller.formKey,
-                                       onSaved: (value) {
-                                         controller.lastName = value!;
-                                       },
-                                       onValidator: (value) {
-                                         return controller.validateLastName(value);
-                                       },
-                                     onClickButton: ()=>{
-                                       controller.updateProfile()
-                                     }
-                                   ),
-                                 },
-                                 child: Column(
-                                   mainAxisAlignment: MainAxisAlignment.start,
-                                   crossAxisAlignment: CrossAxisAlignment.start,
-                                   children:  [
-                                     Padding(
-                                       padding: const EdgeInsets.symmetric(horizontal: 2.0),
-                                       child: Text(
-                                         'label_last_name'.tr,
-                                         style: CMEDTextUtils.inputTextLabelStyleForProfileTitle,
-                                       ),
-                                     ),
-                                     const SizedBox(
-                                       height: 4,
-                                     ),
-                                     Padding(
-                                       padding: const EdgeInsets.symmetric(horizontal: 2.0),
-                                       child: Text(
-                                         controller.userProfile.value.getLastName(),
-                                         style: CMEDTextUtils.inputTextLabelStyleForProfileValue,
-                                       ),
-                                     ),
-                                   ],
-                                 ),
-                               ),
+                                  InkWell(
+                                    onTap: () =>
+                                    {
+                                      controller.initTextEditorController(),
+                                      CMEDInputDialogs.showSingleInputDialog(
+                                          'Edit Your Last Name',
+                                          inputLabelText: 'label_last_name'.tr,
+                                          textEditingController: controller.lastNameController,
+                                          formKey: controller.formKey,
+                                          onSaved: (value) {
+                                            controller.lastName = value!;
+                                          },
+                                          onValidator: (value) {
+                                            return controller.validateLastName(value);
+                                          },
+                                          onClickButton: () =>
+                                          {
+                                            controller.updateProfile()
+                                          }
+                                      ),
+                                    },
+                                    child: Column(
+                                      mainAxisAlignment: MainAxisAlignment.start,
+                                      crossAxisAlignment: CrossAxisAlignment.start,
+                                      children: [
+                                        Padding(
+                                          padding: const EdgeInsets.symmetric(horizontal: 2.0),
+                                          child: Text(
+                                            'label_last_name'.tr,
+                                            style: CMEDTextUtils.inputTextLabelStyleForProfileTitle,
+                                          ),
+                                        ),
+                                        const SizedBox(
+                                          height: 4,
+                                        ),
+                                        Padding(
+                                          padding: const EdgeInsets.symmetric(horizontal: 2.0),
+                                          child: Text(
+                                            controller.userProfile.value.getLastName(),
+                                            style: CMEDTextUtils.inputTextLabelStyleForProfileValue,
+                                          ),
+                                        ),
+                                      ],
+                                    ),
+                                  ),
 
-                               const SizedBox(
-                                 height: 8,
-                               ),
-                               InkWell(
-                                 onTap:  () => {
-                                   CMEDInputDialogs.showSingleInputDialog(
-                                       'Edit Your Email',
-                                       keyboardType:  TextInputType.emailAddress,
-                                       inputLabelText :  'label_email_id'.tr,
-                                       textEditingController: controller.emailController,
-                                       onSaved: (value) {
-                                         controller.emailController = value!;
-                                       },
-                                       onValidator: (value) {
-                                         return controller.validateEmail(value);
-                                       },
-                                       onClickButton: ()=>{
-                                         controller.updateProfile()
-                                       }
+                                  const SizedBox(
+                                    height: 8,
+                                  ),
+                                  InkWell(
+                                    onTap: () =>
+                                    {
+                                      controller.initTextEditorController(),
+                                      CMEDInputDialogs.showSingleInputDialog(
+                                          'Edit Your Email',
+                                          keyboardType: TextInputType.emailAddress,
+                                          inputLabelText: 'label_email_id'.tr,
+                                          textEditingController: controller.emailController,
+                                          onSaved: (value) {
+                                            controller.email = value!;
+                                          },
+                                          onValidator: (value) {
+                                            return controller.validateEmail(value);
+                                          },
+                                          onClickButton: () =>
+                                          {
+                                            controller.updateProfile()
+                                          }
 
-                                   ),
-                                 },
-                                 child: Column(
-                                   mainAxisAlignment: MainAxisAlignment.start,
-                                   crossAxisAlignment: CrossAxisAlignment.start,
-                                   children: [
-                                     Padding(
-                                       padding: const EdgeInsets.symmetric(horizontal: 2.0),
-                                       child: Text(
-                                         'label_email_id'.tr,
-                                         style: CMEDTextUtils.inputTextLabelStyleForProfileTitle,
-                                       ),
-                                     ),
+                                      ),
+                                    },
+                                    child: Column(
+                                      mainAxisAlignment: MainAxisAlignment.start,
+                                      crossAxisAlignment: CrossAxisAlignment.start,
+                                      children: [
+                                        Padding(
+                                          padding: const EdgeInsets.symmetric(horizontal: 2.0),
+                                          child: Text(
+                                            'label_email_id'.tr,
+                                            style: CMEDTextUtils.inputTextLabelStyleForProfileTitle,
+                                          ),
+                                        ),
 
-                                     const SizedBox(
-                                       height: 4,
-                                     ),
-                                     Padding(
-                                       padding: const EdgeInsets.symmetric(horizontal: 2.0),
-                                       child: Text(
-                                         controller.userProfile.value.email?.trim()??'N/A',
-                                         style: CMEDTextUtils.inputTextLabelStyleForProfileValue,
-                                       ),
-                                     ),
-                                   ],
-                                 ),
-                               ),
+                                        const SizedBox(
+                                          height: 4,
+                                        ),
+                                        Padding(
+                                          padding: const EdgeInsets.symmetric(horizontal: 2.0),
+                                          child: Text(
+                                            controller.userProfile.value.email?.trim() ?? 'N/A',
+                                            style: CMEDTextUtils.inputTextLabelStyleForProfileValue,
+                                          ),
+                                        ),
+                                      ],
+                                    ),
+                                  ),
 
-                               const SizedBox(
-                                 height: 8,
-                               ),
-                               InkWell(
-                                 onTap:  () => {
-                                   CMEDInputDialogs.showSingleInputDialog(
-                                       'Edit Your NID',
-                                       inputLabelText :  'label_nid'.tr,
-                                       keyboardType:  TextInputType.number,
-                                       inputFormatters: [
-                                         FilteringTextInputFormatter.digitsOnly
-                                       ],
-                                       textEditingController: controller.nationalIdController,
-                                       formKey: controller.formKey,
-                                       onSaved: (value) {
-                                         controller.nationalId = value!;
-                                       },
-                                       onValidator: (value) {
-                                         return controller.validateNationalId(value);
-                                       },
-                                       onClickButton: ()=>{
-                                         controller.updateProfile()
-                                       }
+                                  const SizedBox(
+                                    height: 8,
+                                  ),
+                                  InkWell(
+                                    onTap: () =>
+                                    {
+                                      controller.initTextEditorController(),
+                                      CMEDInputDialogs.showSingleInputDialog(
+                                          'Edit Your NID',
+                                          inputLabelText: 'label_nid'.tr,
+                                          keyboardType: TextInputType.number,
+                                          inputFormatters: [
+                                            FilteringTextInputFormatter.digitsOnly
+                                          ],
+                                          textEditingController: controller.nationalIdController,
+                                          formKey: controller.formKey,
+                                          onSaved: (value) {
+                                            controller.nationalId = value!;
+                                          },
+                                          onValidator: (value) {
+                                            return controller.validateNationalId(value);
+                                          },
+                                          onClickButton: () =>
+                                          {
+                                            controller.updateProfile()
+                                          }
 
-                                   ),
-                                 },
-                                 child: Column(
-                                   mainAxisAlignment: MainAxisAlignment.start,
-                                   crossAxisAlignment: CrossAxisAlignment.start,
-                                   children: [
-                                     Padding(
-                                       padding: const EdgeInsets.symmetric(horizontal: 2.0),
-                                       child: Text(
-                                         'label_nid'.tr,
-                                         style: CMEDTextUtils.inputTextLabelStyleForProfileTitle,
-                                       ),
-                                     ),
-                                     const SizedBox(
-                                       height: 4,
-                                     ),
-                                     Padding(
-                                       padding: const EdgeInsets.symmetric(horizontal: 2.0),
-                                       child: Text(
-                                         controller.userProfile.value.getNationalId(),
-                                         style: CMEDTextUtils.inputTextLabelStyleForProfileValue,
-                                       ),
-                                     ),
-                                   ],
-                                 ),
-                               ),
+                                      ),
+                                    },
+                                    child: Column(
+                                      mainAxisAlignment: MainAxisAlignment.start,
+                                      crossAxisAlignment: CrossAxisAlignment.start,
+                                      children: [
+                                        Padding(
+                                          padding: const EdgeInsets.symmetric(horizontal: 2.0),
+                                          child: Text(
+                                            'label_nid'.tr,
+                                            style: CMEDTextUtils.inputTextLabelStyleForProfileTitle,
+                                          ),
+                                        ),
+                                        const SizedBox(
+                                          height: 4,
+                                        ),
+                                        Padding(
+                                          padding: const EdgeInsets.symmetric(horizontal: 2.0),
+                                          child: Text(
+                                            controller.userProfile.value.getNationalId(),
+                                            style: CMEDTextUtils.inputTextLabelStyleForProfileValue,
+                                          ),
+                                        ),
+                                      ],
+                                    ),
+                                  ),
 
-                               const SizedBox(
-                                 height: 8,
-                               ),
-                               InkWell(
-                                 onTap:  () => {
-                                   CMEDDropdownDialog.showDropdownListDialog('Edit Gender',controller.genderList,controller.genderObject.value,onItemSelected: (data){
-                                     MasterDataDTO masterData = data;
-                                     controller.genderObject.value = masterData;
-                                     controller.gender.value = masterData.labelEn??'';
-                                     controller.userProfile.value.gender = masterData.value;
-                                     controller.userProfile.value.genderDTO = masterData;
-                                     controller.updateProfile();
-                                   }),
-                                 },
-                                 child: Column(
-                                   mainAxisAlignment: MainAxisAlignment.start,
-                                   crossAxisAlignment: CrossAxisAlignment.start,
-                                   children: [
-                                     Padding(
-                                       padding: const EdgeInsets.symmetric(horizontal: 2.0),
-                                       child: Text(
-                                         'label_gender'.tr,
-                                         style: CMEDTextUtils.inputTextLabelStyleForProfileTitle,
-                                       ),
-                                     ),
-                                     const SizedBox(
-                                       height: 4,
-                                     ),
-                                     Padding(
-                                       padding: const EdgeInsets.symmetric(horizontal: 2.0),
-                                       child: Text(
-                                         controller.gender.value,
-                                         style: CMEDTextUtils.inputTextLabelStyleForProfileValue,
-                                       ),
-                                     ),
-                                   ],
-                                 ),
-                               ),
+                                  const SizedBox(
+                                    height: 8,
+                                  ),
+                                  InkWell(
+                                    onTap: () =>
+                                    {
+                                      CMEDDropdownDialog.showDropdownListDialog('Edit Gender', controller.genderList, controller.genderObject.value, onItemSelected: (data) {
+                                        MasterDataDTO masterData = data;
+                                        controller.genderObject.value = masterData;
+                                        controller.gender.value = masterData.labelEn ?? '';
+                                        controller.userProfile.value.gender = masterData.value;
+                                        controller.userProfile.value.genderDTO = masterData;
+                                        controller.updateProfile();
+                                      }),
+                                    },
+                                    child: Column(
+                                      mainAxisAlignment: MainAxisAlignment.start,
+                                      crossAxisAlignment: CrossAxisAlignment.start,
+                                      children: [
+                                        Padding(
+                                          padding: const EdgeInsets.symmetric(horizontal: 2.0),
+                                          child: Text(
+                                            'label_gender'.tr,
+                                            style: CMEDTextUtils.inputTextLabelStyleForProfileTitle,
+                                          ),
+                                        ),
+                                        const SizedBox(
+                                          height: 4,
+                                        ),
+                                        Padding(
+                                          padding: const EdgeInsets.symmetric(horizontal: 2.0),
+                                          child: Text(
+                                            controller.gender.value,
+                                            style: CMEDTextUtils.inputTextLabelStyleForProfileValue,
+                                          ),
+                                        ),
+                                      ],
+                                    ),
+                                  ),
 
-                               const SizedBox(
-                                 height: 8,
-                               ),
-                               InkWell(
-                                 onTap:  () => {},
-                                 child: Column(
-                                   mainAxisAlignment: MainAxisAlignment.start,
-                                   crossAxisAlignment: CrossAxisAlignment.start,
-                                   children: [
-                                     Padding(
-                                       padding: const EdgeInsets.symmetric(horizontal: 2.0),
-                                       child: Text(
-                                         'label_date_of_birth'.tr,
-                                         style: CMEDTextUtils.inputTextLabelStyleForProfileTitle,
-                                       ),
-                                     ),
+                                  const SizedBox(
+                                    height: 8,
+                                  ),
+                                  InkWell(
+                                    onTap: () => {},
+                                    child: Column(
+                                      mainAxisAlignment: MainAxisAlignment.start,
+                                      crossAxisAlignment: CrossAxisAlignment.start,
+                                      children: [
+                                        Padding(
+                                          padding: const EdgeInsets.symmetric(horizontal: 2.0),
+                                          child: Text(
+                                            'label_date_of_birth'.tr,
+                                            style: CMEDTextUtils.inputTextLabelStyleForProfileTitle,
+                                          ),
+                                        ),
 
-                                     const SizedBox(
-                                       height: 4,
-                                     ),
-                                     Padding(
-                                       padding: const EdgeInsets.symmetric(horizontal: 2.0),
-                                       child: Text(
-                                         CustomDateUtils.format(controller.userProfile.value.birthday),
-                                         style: CMEDTextUtils.inputTextLabelStyleForProfileValue,
-                                       ),
-                                     ),
-                                   ],
-                                 ),
-                               ),
+                                        const SizedBox(
+                                          height: 4,
+                                        ),
+                                        Padding(
+                                          padding: const EdgeInsets.symmetric(horizontal: 2.0),
+                                          child: Text(
+                                            CustomDateUtils.format(controller.userProfile.value.birthday),
+                                            style: CMEDTextUtils.inputTextLabelStyleForProfileValue,
+                                          ),
+                                        ),
+                                      ],
+                                    ),
+                                  ),
 
-                               //new field
-                               const SizedBox(
-                                 height: 8,
-                               ),
-                               InkWell(
-                                 onTap:  () => {
-                                   CMEDDropdownDialog.showDropdownListDialog('Edit Blood Group',controller.bloodGroupList,controller.bloodGroup.value,onItemSelected: (data){
-                                     MasterDataDTO masterData = data;
-                                     controller.bloodGroup.value = masterData;
-                                     controller.userProfile.value.bloodGroup = masterData.value;
-                                     controller.userProfile.value.bloodGroupDTO = masterData;
-                                     controller.updateProfile();
-                                   }),
-                                 },
-                                 child: Column(
-                                   mainAxisAlignment: MainAxisAlignment.start,
-                                   crossAxisAlignment: CrossAxisAlignment.start,
-                                   children: [
-                                     Padding(
-                                       padding: const EdgeInsets.symmetric(horizontal: 2.0),
-                                       child: Text(
-                                         'label_blood_group'.tr,
-                                         style: CMEDTextUtils.inputTextLabelStyleForProfileTitle,
-                                       ),
-                                     ),
+                                  //new field
+                                  const SizedBox(
+                                    height: 8,
+                                  ),
+                                  InkWell(
+                                    onTap: () =>
+                                    {
+                                      CMEDDropdownDialog.showDropdownListDialog('Edit Blood Group', controller.bloodGroupList, controller.bloodGroup.value, onItemSelected: (data) {
+                                        MasterDataDTO masterData = data;
+                                        controller.bloodGroup.value = masterData;
+                                        controller.userProfile.value.bloodGroup = masterData.value;
+                                        controller.userProfile.value.bloodGroupDTO = masterData;
+                                        controller.updateProfile();
+                                      }),
+                                    },
+                                    child: Column(
+                                      mainAxisAlignment: MainAxisAlignment.start,
+                                      crossAxisAlignment: CrossAxisAlignment.start,
+                                      children: [
+                                        Padding(
+                                          padding: const EdgeInsets.symmetric(horizontal: 2.0),
+                                          child: Text(
+                                            'label_blood_group'.tr,
+                                            style: CMEDTextUtils.inputTextLabelStyleForProfileTitle,
+                                          ),
+                                        ),
 
-                                     const SizedBox(
-                                       height: 4,
-                                     ),
-                                     Padding(
-                                       padding: const EdgeInsets.symmetric(horizontal: 2.0),
-                                       child: Text(
-                                         controller.bloodGroup.value.labelEn ??'N/A',
-                                         style: CMEDTextUtils.inputTextLabelStyleForProfileValue,
-                                       ),
-                                     ),
-                                   ],
-                                 ),
-                               ),
+                                        const SizedBox(
+                                          height: 4,
+                                        ),
+                                        Padding(
+                                          padding: const EdgeInsets.symmetric(horizontal: 2.0),
+                                          child: Text(
+                                            controller.bloodGroup.value.labelEn ?? 'N/A',
+                                            style: CMEDTextUtils.inputTextLabelStyleForProfileValue,
+                                          ),
+                                        ),
+                                      ],
+                                    ),
+                                  ),
 
-                               const SizedBox(
-                                 height: 8,
-                               ),
-                               InkWell(
-                                 onTap:  () => {
-                                   CMEDInputDialogs.showHeightInputDialog(
-                                       textEditingController: controller.heightFtController,
-                                       onSaved: (value) {
-                                         controller.heightFtController = value!;
-                                       },
-                                       onValidator: (value) {
-                                         return null;
-                                       },
-                                       onClickButton: ()=>{
-                                       }
+                                  const SizedBox(
+                                    height: 8,
+                                  ),
+                                  InkWell(
+                                    onTap: () =>
+                                    {
+                                      controller.initTextEditorController(),
+                                      CMEDInputDialogs.showHeightInputDialog(
+                                          heightFtController: controller.heightFtController,
+                                          onFeetSaved: (value) {
+                                            controller.heightFt = value!;
+                                          },
+                                          onFeetValidator: (value) {
+                                            return controller.validateHeightInFeet(value);
+                                          },
+                                          heightInchController: controller.heightInchController,
+                                          onInchSaved: (value) {
+                                            controller.heightInch = value!;
+                                          },
+                                          onInchValidator: (value) {
+                                            return controller.validateHeightInInch(value);
+                                          },
 
-                                   ),
-                                 },
-                                 child: Column(
-                                   mainAxisAlignment: MainAxisAlignment.start,
-                                   crossAxisAlignment: CrossAxisAlignment.start,
-                                   children: [
-                                     Padding(
-                                       padding: const EdgeInsets.symmetric(horizontal: 2.0),
-                                       child: Text(
-                                         'label_height'.tr,
-                                         style: CMEDTextUtils.inputTextLabelStyleForProfileTitle,
-                                       ),
-                                     ),
-                                     const SizedBox(
-                                       height: 4,
-                                     ),
-                                     Padding(
-                                       padding: const EdgeInsets.symmetric(horizontal: 2.0),
-                                       child: Text(
-                                         controller.height.value,
-                                         style: CMEDTextUtils.inputTextLabelStyleForProfileValue,
-                                       ),
-                                     ),
-                                   ],
-                                 ),
-                               ),
+                                          heightInCmController: controller.heightCentimeterController,
+                                          onCentimeterSaved: (value) {
+                                            controller.heightCentimeter = value!;
+                                          },
+                                          onCentimeterValidator: (value) {
+                                            return controller.validateHeightInCentimeter(value);
+                                          },
+                                          onClickButton: (data) {
+                                            controller.userProfile.value.height = data;
+                                           controller.convertCentimeterToFeetInch();
+                                           controller.updateProfile();
+                                          }
 
-                               const SizedBox(
-                                 height: 8,
-                               ),
-                               InkWell(
-                                 onTap:  () => {},
-                                 child: Column(
-                                   mainAxisAlignment: MainAxisAlignment.start,
-                                   crossAxisAlignment: CrossAxisAlignment.start,
-                                   children: [
-                                     Padding(
-                                       padding: const EdgeInsets.symmetric(horizontal: 2.0),
-                                       child: Text(
-                                         'label_address'.tr,
-                                         style: CMEDTextUtils.inputTextLabelStyleForProfileTitle,
-                                       ),
-                                     ),
-                                     const SizedBox(
-                                       height: 4,
-                                     ),
-                                     Obx(() => Padding(
-                                       padding: const EdgeInsets.symmetric(horizontal: 2.0),
-                                       child: Text(
-                                         controller.showAbleAddress.value,
-                                         style: CMEDTextUtils.inputTextLabelStyleForProfileValue,
-                                       ),
-                                     )),
-                                   ],
-                                 ),
-                               ),
+                                      ),
+                                    },
+                                    child: Column(
+                                      mainAxisAlignment: MainAxisAlignment.start,
+                                      crossAxisAlignment: CrossAxisAlignment.start,
+                                      children: [
+                                        Padding(
+                                          padding: const EdgeInsets.symmetric(horizontal: 2.0),
+                                          child: Text(
+                                            'label_height'.tr,
+                                            style: CMEDTextUtils.inputTextLabelStyleForProfileTitle,
+                                          ),
+                                        ),
+                                        const SizedBox(
+                                          height: 4,
+                                        ),
+                                        Padding(
+                                          padding: const EdgeInsets.symmetric(horizontal: 2.0),
+                                          child: Text(
+                                            controller.height.value,
+                                            style: CMEDTextUtils.inputTextLabelStyleForProfileValue,
+                                          ),
+                                        ),
+                                      ],
+                                    ),
+                                  ),
 
-                               const SizedBox(
-                                 height: 8,
-                               ),
-                               InkWell(
-                                 onTap:  () => {
-                                   CMEDDropdownDialog.showDropdownListDialog('Edit Occupation',controller.occupationList,controller.occupation.value,onItemSelected: (data){
-                                     MasterDataDTO masterData = data;
-                                     controller.occupation.value = masterData;
-                                     controller.userProfile.value.primaryOccupation = masterData.value;
-                                     controller.updateProfile();
-                                   }),
-                                 },
-                                 child: Column(
-                                   mainAxisAlignment: MainAxisAlignment.start,
-                                   crossAxisAlignment: CrossAxisAlignment.start,
-                                   children: [
-                                     Padding(
-                                       padding: const EdgeInsets.symmetric(horizontal: 2.0),
-                                       child: Text(
-                                         'label_occupation'.tr,
-                                         style: CMEDTextUtils.inputTextLabelStyleForProfileTitle,
-                                       ),
-                                     ),
+                                  const SizedBox(
+                                    height: 8,
+                                  ),
+                                  InkWell(
+                                    onTap: () => {},
+                                    child: Column(
+                                      mainAxisAlignment: MainAxisAlignment.start,
+                                      crossAxisAlignment: CrossAxisAlignment.start,
+                                      children: [
+                                        Padding(
+                                          padding: const EdgeInsets.symmetric(horizontal: 2.0),
+                                          child: Text(
+                                            'label_address'.tr,
+                                            style: CMEDTextUtils.inputTextLabelStyleForProfileTitle,
+                                          ),
+                                        ),
+                                        const SizedBox(
+                                          height: 4,
+                                        ),
+                                        Obx(() =>
+                                            Padding(
+                                              padding: const EdgeInsets.symmetric(horizontal: 2.0),
+                                              child: Text(
+                                                controller.showAbleAddress.value,
+                                                style: CMEDTextUtils.inputTextLabelStyleForProfileValue,
+                                              ),
+                                            )),
+                                      ],
+                                    ),
+                                  ),
 
-                                     const SizedBox(
-                                       height: 4,
-                                     ),
-                                     Padding(
-                                       padding: const EdgeInsets.symmetric(horizontal: 2.0),
-                                       child: Text(
-                                         controller.occupation.value.labelEn?? "N/A",
-                                         style: CMEDTextUtils.inputTextLabelStyleForProfileValue,
-                                       ),
-                                     ),
-                                   ],
-                                 ),
-                               ),
+                                  const SizedBox(
+                                    height: 8,
+                                  ),
+                                  InkWell(
+                                    onTap: () =>
+                                    {
+                                      CMEDDropdownDialog.showDropdownListDialog('Edit Occupation', controller.occupationList, controller.occupation.value, onItemSelected: (data) {
+                                        MasterDataDTO masterData = data;
+                                        controller.occupation.value = masterData;
+                                        controller.userProfile.value.primaryOccupation = masterData.value;
+                                        controller.updateProfile();
+                                      }),
+                                    },
+                                    child: Column(
+                                      mainAxisAlignment: MainAxisAlignment.start,
+                                      crossAxisAlignment: CrossAxisAlignment.start,
+                                      children: [
+                                        Padding(
+                                          padding: const EdgeInsets.symmetric(horizontal: 2.0),
+                                          child: Text(
+                                            'label_occupation'.tr,
+                                            style: CMEDTextUtils.inputTextLabelStyleForProfileTitle,
+                                          ),
+                                        ),
 
-                               const SizedBox(
-                                 height: 8,
-                               ),
-                               Padding(
-                                 padding: const EdgeInsets.symmetric(horizontal: 2.0),
-                                 child: Text(
-                                   'label_organization'.tr,
-                                   style: CMEDTextUtils.inputTextLabelStyleForProfileTitle,
-                                 ),
-                               ),
-                               const SizedBox(
-                                 height: 4,
-                               ),
-                               Padding(
-                                 padding: const EdgeInsets.symmetric(horizontal: 2.0),
-                                 child: Text(
-                                   controller.userProfile.value.organizationName??'N/A',
-                                   style: CMEDTextUtils.inputTextLabelStyleForProfileValue,
-                                 ),
+                                        const SizedBox(
+                                          height: 4,
+                                        ),
+                                        Padding(
+                                          padding: const EdgeInsets.symmetric(horizontal: 2.0),
+                                          child: Text(
+                                            controller.occupation.value.labelEn ?? "N/A",
+                                            style: CMEDTextUtils.inputTextLabelStyleForProfileValue,
+                                          ),
+                                        ),
+                                      ],
+                                    ),
+                                  ),
 
-                               ),
-                               const SizedBox(
-                                 height: 6,
-                               ),
-                             ],
-                           )),
-                         ),
-                       ),
-                     ),
+                                  const SizedBox(
+                                    height: 8,
+                                  ),
+                                  Padding(
+                                    padding: const EdgeInsets.symmetric(horizontal: 2.0),
+                                    child: Text(
+                                      'label_organization'.tr,
+                                      style: CMEDTextUtils.inputTextLabelStyleForProfileTitle,
+                                    ),
+                                  ),
+                                  const SizedBox(
+                                    height: 4,
+                                  ),
+                                  Padding(
+                                    padding: const EdgeInsets.symmetric(horizontal: 2.0),
+                                    child: Text(
+                                      controller.userProfile.value.organizationName ?? 'N/A',
+                                      style: CMEDTextUtils.inputTextLabelStyleForProfileValue,
+                                    ),
 
-                   ],
-                 ),
-               ),
-             ),
-           ],
-         ),
-       ),
-     );
-   }
+                                  ),
+                                  const SizedBox(
+                                    height: 6,
+                                  ),
+                                ],
+                              )),
+                        ),
+                      ),
+                    ),
+
+                  ],
+                ),
+              ),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
 }

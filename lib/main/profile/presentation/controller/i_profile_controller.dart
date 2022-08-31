@@ -45,7 +45,12 @@ abstract class IProfileController extends IBaseController {
       height.value = "N/A";
     }
     else {
-      height.value = "${Utils.getFeetFromCentimeter(userProfile.value.height)} ft. ${Utils.getInchFromCentimeter(userProfile.value.height).toStringAsFixed(2)} in.";
+      convertCentimeterToFeetInch();
     }
+  }
+
+  void convertCentimeterToFeetInch(){
+    height.value = "${Utils.getFeetFromCentimeter(userProfile.value.height)} ft. ${Utils.getInchFromCentimeter(userProfile.value.height).toStringAsFixed(2)} in.";
+
   }
 }

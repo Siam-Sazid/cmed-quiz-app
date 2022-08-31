@@ -103,7 +103,9 @@ class CMEDDropdownDialog{
             crossAxisAlignment: CrossAxisAlignment.start,
             mainAxisAlignment: MainAxisAlignment.start,
             children: [
-
+              const SizedBox(
+                height: 8.0,
+              ),
               Visibility(
                   visible: labelText != null,
                   child: Text(

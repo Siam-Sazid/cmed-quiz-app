@@ -24,12 +24,8 @@ class CMEDInputDialogs {
         radius: 4,
         backgroundColor: Colors.grey.shade100,
         title: titleText,
-        titlePadding:
-            const EdgeInsets.symmetric(horizontal: 16.0, vertical: 8.0),
-        titleStyle: const TextStyle(
-            color: CMEDColor.primaryColor,
-            fontSize: 14,
-            fontWeight: FontWeight.w700),
+        titlePadding: const EdgeInsets.symmetric(horizontal: 16.0, vertical: 8.0),
+        titleStyle: const TextStyle(color: CMEDColor.primaryColor, fontSize: 14, fontWeight: FontWeight.w700),
         content: Container(
           color: CMEDColor.whiteColor,
           child: Padding(
@@ -62,8 +58,7 @@ class CMEDInputDialogs {
                   height: 16.0,
                 ),
                 Padding(
-                  padding: const EdgeInsets.symmetric(
-                      vertical: 0.0, horizontal: 2.0),
+                  padding: const EdgeInsets.symmetric(vertical: 0.0, horizontal: 2.0),
                   child: Row(
                     children: [
                       Expanded(
@@ -91,6 +86,9 @@ class CMEDInputDialogs {
                     ],
                   ),
                 ),
+                const SizedBox(
+                  height: 12.0,
+                ),
               ],
             ),
           ),
@@ -99,29 +97,34 @@ class CMEDInputDialogs {
 
   static void showHeightInputDialog({
     GlobalKey<FormState>? formKey,
+    Function? onFeetSaved,
+    Function? onFeetValidator,
+    Function? onInchSaved,
+    Function? onInchValidator,
+    Function? onCentimeterSaved,
+    Function? onCentimeterValidator,
     Function? onClickButton,
-    TextInputType? keyboardType,
-    TextEditingController? textEditingController,
-    Function? onSaved,
-    Function? onValidator,
-    List<TextInputFormatter>? inputFormatters,
+    TextEditingController? heightInCmController,
+    TextEditingController? heightFtController,
+    TextEditingController? heightInchController,
   }) {
     Get.defaultDialog(
       radius: 4,
       backgroundColor: Colors.grey.shade100,
       title: "Edit Your Height",
       titlePadding: const EdgeInsets.symmetric(horizontal: 16.0, vertical: 8.0),
-      titleStyle: const TextStyle(
-          color: CMEDColor.primaryColor,
-          fontSize: 14,
-          fontWeight: FontWeight.w700),
+      titleStyle: const TextStyle(color: CMEDColor.primaryColor, fontSize: 14, fontWeight: FontWeight.w700),
       content: HeightInputDialogView(
         formKey: formKey,
-        keyboardType: keyboardType,
-        inputFormatters: inputFormatters,
-        textEditingController: textEditingController,
-        onSaved: onSaved,
-        onValidator: onValidator,
+        onFeetSaved: onFeetSaved,
+        onFeetValidator: onFeetValidator,
+        heightFtController:heightFtController,
+        onInchSaved: onInchSaved,
+        onInchValidator: onInchValidator,
+        heightInchController:heightInchController,
+        onCentimeterSaved: onCentimeterSaved,
+        onCentimeterValidator: onCentimeterValidator,
+        heightInCmController: heightInCmController,
         onClickButton: onClickButton,
       ),
     );
