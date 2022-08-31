@@ -6,22 +6,27 @@ import 'package:get/get.dart';
 import '../../utils/color_util.dart';
 
 import '../../utils/text_utils.dart';
+import 'height_input_dialog_view.dart';
 
 class CMEDInputDialogs {
-  static void showSingleInputDialog(String titleText,
-      {Function? onClickButton, String? inputLabelText,
-        TextEditingController? textEditingController,
-        Function? onSaved, Function? onValidator,
-        GlobalKey<FormState>? formKey,
-        TextInputType? keyboardType,
-        List<TextInputFormatter>? inputFormatters,
-      }) {
+  static void showSingleInputDialog(
+    String titleText, {
+    Function? onClickButton,
+    String? inputLabelText,
+    TextEditingController? textEditingController,
+    Function? onSaved,
+    Function? onValidator,
+    GlobalKey<FormState>? formKey,
+    TextInputType? keyboardType,
+    List<TextInputFormatter>? inputFormatters,
+  }) {
     Get.defaultDialog(
-      radius: 4,
-        backgroundColor:Colors.grey.shade100,
+        radius: 4,
+        backgroundColor: Colors.grey.shade100,
         title: titleText,
-        titlePadding: const EdgeInsets.symmetric(horizontal: 16.0, vertical: 8.0),
-        titleStyle:  const TextStyle(
+        titlePadding:
+            const EdgeInsets.symmetric(horizontal: 16.0, vertical: 8.0),
+        titleStyle: const TextStyle(
             color: CMEDColor.primaryColor,
             fontSize: 14,
             fontWeight: FontWeight.w700),
@@ -43,9 +48,16 @@ class CMEDInputDialogs {
                       style: CMEDTextUtils.inputTextLabelStyle,
                     )),
                 Form(
-                  key: formKey,
+                    key: formKey,
                     autovalidateMode: AutovalidateMode.onUserInteraction,
-                    child: CMEDTextField(inputLabelText??'',textEditingController:textEditingController,onValidator: onValidator,onSaved: onSaved,keyboardType: keyboardType,inputFormatters: inputFormatters,)),
+                    child: CMEDTextField(
+                      inputLabelText ?? '',
+                      textEditingController: textEditingController,
+                      onValidator: onValidator,
+                      onSaved: onSaved,
+                      keyboardType: keyboardType,
+                      inputFormatters: inputFormatters,
+                    )),
                 const SizedBox(
                   height: 16.0,
                 ),
@@ -58,7 +70,10 @@ class CMEDInputDialogs {
                         child: CMEDWhiteElevatedButton(
                           'label_save'.tr,
                           () => {
-                            if (onClickButton != null){onClickButton(),},
+                            if (onClickButton != null)
+                              {
+                                onClickButton(),
+                              },
                             Get.back()
                           },
                         ),
@@ -69,22 +84,46 @@ class CMEDInputDialogs {
                       Expanded(
                         child: CMEDWhiteElevatedButton(
                           'label_cancel'.tr,
-                              () => {
-                            Get.back()
-                          },
-                          buttonTextColor:CMEDColor.colorRed,
+                          () => {Get.back()},
+                          buttonTextColor: CMEDColor.colorRed,
                         ),
                       ),
                     ],
                   ),
                 ),
-
-
               ],
             ),
           ),
         ));
   }
 
-  static void showSingleButtonDialog() {}
+  static void showHeightInputDialog({
+    GlobalKey<FormState>? formKey,
+    Function? onClickButton,
+    TextInputType? keyboardType,
+    TextEditingController? textEditingController,
+    Function? onSaved,
+    Function? onValidator,
+    List<TextInputFormatter>? inputFormatters,
+  }) {
+    Get.defaultDialog(
+      radius: 4,
+      backgroundColor: Colors.grey.shade100,
+      title: "Edit Your Height",
+      titlePadding: const EdgeInsets.symmetric(horizontal: 16.0, vertical: 8.0),
+      titleStyle: const TextStyle(
+          color: CMEDColor.primaryColor,
+          fontSize: 14,
+          fontWeight: FontWeight.w700),
+      content: HeightInputDialogView(
+        formKey: formKey,
+        keyboardType: keyboardType,
+        inputFormatters: inputFormatters,
+        textEditingController: textEditingController,
+        onSaved: onSaved,
+        onValidator: onValidator,
+        onClickButton: onClickButton,
+      ),
+    );
+  }
 }

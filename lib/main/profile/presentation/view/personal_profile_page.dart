@@ -394,20 +394,18 @@ class PersonalProfilePage extends GetView<PersonalProfileController> {
                                ),
                                InkWell(
                                  onTap:  () => {
-                                   // CMEDInputDialogs.showSingleInputDialog(
-                                   //     'Edit Your Height',
-                                   //     inputLabelText :  'label_height'.tr,
-                                   //     textEditingController: controller.heightFtController,
-                                   //     onSaved: (value) {
-                                   //       controller.heightFtController = value!;
-                                   //     },
-                                   //     onValidator: (value) {
-                                   //       return controller.validateEmail(value);
-                                   //     },
-                                   //     onClickButton: ()=>{
-                                   //     }
-                                   //
-                                   // ),
+                                   CMEDInputDialogs.showHeightInputDialog(
+                                       textEditingController: controller.heightFtController,
+                                       onSaved: (value) {
+                                         controller.heightFtController = value!;
+                                       },
+                                       onValidator: (value) {
+                                         return null;
+                                       },
+                                       onClickButton: ()=>{
+                                       }
+
+                                   ),
                                  },
                                  child: Column(
                                    mainAxisAlignment: MainAxisAlignment.start,
