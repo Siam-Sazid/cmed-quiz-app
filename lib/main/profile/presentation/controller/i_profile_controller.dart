@@ -10,12 +10,16 @@ import '../../../../enum/gender_enum.dart';
 
 abstract class IProfileController extends IBaseController {
   var userProfile = UserProfile().obs;
+
   List<MasterDataDTO> genderList = [];
+
   var gender = "".obs;
   var genderObject = MasterDataDTO().obs;
-  var relation = MasterDataDTO().obs;
 
+  var relation = MasterDataDTO().obs;
   var height = "".obs;
+
+  var birthDate = 0.obs;
 
   final IProfileRepository? repository;
 
@@ -26,6 +30,7 @@ abstract class IProfileController extends IBaseController {
 
   initUserProfile(UserProfile? profile) {
     userProfile.value = profile ?? UserProfile();
+    birthDate.value = userProfile.value.birthday??0;
     try{
       for (GenderEnum g in GenderEnum.values){
 

@@ -111,7 +111,7 @@ class CMEDInputDialogs {
     Get.defaultDialog(
       radius: 4,
       backgroundColor: Colors.grey.shade100,
-      title: "Edit Your Height",
+      title: 'label_edit_height'.tr,
       titlePadding: const EdgeInsets.symmetric(horizontal: 16.0, vertical: 8.0),
       titleStyle: const TextStyle(color: CMEDColor.primaryColor, fontSize: 14, fontWeight: FontWeight.w700),
       content: HeightInputDialogView(

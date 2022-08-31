@@ -173,6 +173,14 @@ class Languages extends Translations {
           'label_register':'Register',
           'error_systolic_is_equal_or_less_than_diastolic': 'Systolic cannot be equal or less than diastolic',
           'error_diastolic_is_equal_or_greater_than_systolic': 'Diastolic cannot be equal or greater than systolic',
+          'label_edit_first_name': 'Edit Your First Name',
+          'label_edit_last_name': 'Edit Your Last Name',
+          'label_edit_email': 'Edit Your Email',
+          'label_edit_nid': 'Edit Your NID',
+          'label_edit_gender': 'Edit Gender',
+          'label_edit_blood_group': 'Edit Blood Group',
+          'label_edit_occupation': 'Edit Occupation',
+          'label_edit_height': 'Edit Your Height',
 
         },
         'bn_BD': {
@@ -342,7 +350,15 @@ class Languages extends Translations {
           'error_systolic_is_equal_or_less_than_diastolic': 'Systolic cannot be equal or less than diastolic',
           'error_diastolic_is_equal_or_greater_than_systolic': 'Diastolic cannot be equal or greater than systolic',
           'error_massage_user_not_found': 'User not found',
-          'label_register':'Register'
+          'label_register':'Register',
+          'label_edit_first_name': 'Edit Your First Name',
+          'label_edit_last_name': 'Edit Your Last Name',
+          'label_edit_email': 'Edit Your Email',
+          'label_edit_nid': 'Edit Your NID',
+          'label_edit_gender': 'Edit Gender',
+          'label_edit_blood_group': 'Edit Blood Group',
+          'label_edit_occupation': 'Edit Occupation',
+          'label_edit_height': 'Edit Your Height',
         },
       };
 }

@@ -96,7 +96,7 @@ class PersonalProfilePage extends GetView<PersonalProfileController> {
                                     {
                                       controller.initTextEditorController(),
                                       CMEDInputDialogs.showSingleInputDialog(
-                                          'Edit Your First Name',
+                                          'label_edit_first_name'.tr,
                                           inputLabelText: 'label_first_name_for_edit'.tr,
                                           textEditingController: controller.firstNameController,
                                           onSaved: (value) {
@@ -147,7 +147,7 @@ class PersonalProfilePage extends GetView<PersonalProfileController> {
                                     {
                                       controller.initTextEditorController(),
                                       CMEDInputDialogs.showSingleInputDialog(
-                                          'Edit Your Last Name',
+                                          'label_edit_first_name'.tr,
                                           inputLabelText: 'label_last_name'.tr,
                                           textEditingController: controller.lastNameController,
                                           formKey: controller.formKey,
@@ -196,7 +196,7 @@ class PersonalProfilePage extends GetView<PersonalProfileController> {
                                     {
                                       controller.initTextEditorController(),
                                       CMEDInputDialogs.showSingleInputDialog(
-                                          'Edit Your Email',
+                                          'label_edit_email'.tr,
                                           keyboardType: TextInputType.emailAddress,
                                           inputLabelText: 'label_email_id'.tr,
                                           textEditingController: controller.emailController,
@@ -247,7 +247,7 @@ class PersonalProfilePage extends GetView<PersonalProfileController> {
                                     {
                                       controller.initTextEditorController(),
                                       CMEDInputDialogs.showSingleInputDialog(
-                                          'Edit Your NID',
+                                          'label_edit_nid'.tr,
                                           inputLabelText: 'label_nid'.tr,
                                           keyboardType: TextInputType.number,
                                           inputFormatters: [
@@ -299,7 +299,7 @@ class PersonalProfilePage extends GetView<PersonalProfileController> {
                                   InkWell(
                                     onTap: () =>
                                     {
-                                      CMEDDropdownDialog.showDropdownListDialog('Edit Gender', controller.genderList, controller.genderObject.value, onItemSelected: (data) {
+                                      CMEDDropdownDialog.showDropdownListDialog('label_edit_gender'.tr, controller.genderList, controller.genderObject.value, onItemSelected: (data) {
                                         MasterDataDTO masterData = data;
                                         controller.genderObject.value = masterData;
                                         controller.gender.value = masterData.labelEn ?? '';
@@ -337,7 +337,14 @@ class PersonalProfilePage extends GetView<PersonalProfileController> {
                                     height: 8,
                                   ),
                                   InkWell(
-                                    onTap: () => {},
+                                    onTap: () => {
+                                      CustomDateUtils.openDatePicker(context,(data){
+                                        DateTime dt = data;
+                                        controller.userProfile.value.birthday = dt.millisecondsSinceEpoch;
+                                        controller.birthDate.value = dt.millisecondsSinceEpoch;
+                                        controller.updateProfile();
+                                      },initialDateTime: controller.userProfile.value.birthday != null ? DateTime.fromMillisecondsSinceEpoch(controller.userProfile.value.birthday??0):DateTime.now()),
+                                    },
                                     child: Column(
                                       mainAxisAlignment: MainAxisAlignment.start,
                                       crossAxisAlignment: CrossAxisAlignment.start,
@@ -356,7 +363,7 @@ class PersonalProfilePage extends GetView<PersonalProfileController> {
                                         Padding(
                                           padding: const EdgeInsets.symmetric(horizontal: 2.0),
                                           child: Text(
-                                            CustomDateUtils.format(controller.userProfile.value.birthday),
+                                            CustomDateUtils.format(controller.birthDate.value),
                                             style: CMEDTextUtils.inputTextLabelStyleForProfileValue,
                                           ),
                                         ),
@@ -371,7 +378,7 @@ class PersonalProfilePage extends GetView<PersonalProfileController> {
                                   InkWell(
                                     onTap: () =>
                                     {
-                                      CMEDDropdownDialog.showDropdownListDialog('Edit Blood Group', controller.bloodGroupList, controller.bloodGroup.value, onItemSelected: (data) {
+                                      CMEDDropdownDialog.showDropdownListDialog('label_edit_blood_group'.tr, controller.bloodGroupList, controller.bloodGroup.value, onItemSelected: (data) {
                                         MasterDataDTO masterData = data;
                                         controller.bloodGroup.value = masterData;
                                         controller.userProfile.value.bloodGroup = masterData.value;
@@ -505,7 +512,7 @@ class PersonalProfilePage extends GetView<PersonalProfileController> {
                                   InkWell(
                                     onTap: () =>
                                     {
-                                      CMEDDropdownDialog.showDropdownListDialog('Edit Occupation', controller.occupationList, controller.occupation.value, onItemSelected: (data) {
+                                      CMEDDropdownDialog.showDropdownListDialog('label_edit_occupation'.tr, controller.occupationList, controller.occupation.value, onItemSelected: (data) {
                                         MasterDataDTO masterData = data;
                                         controller.occupation.value = masterData;
                                         controller.userProfile.value.primaryOccupation = masterData.value;
