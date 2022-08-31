@@ -281,11 +281,22 @@ class MeasurementDTO extends BaseDTO {
                   ? 0
                   : 2) ??
           "";
+    }  else if (measurementTypeCodeId == MeasurementType.SpO2.value) {
+      value = inputs!["SPO2"]?.toStringAsFixed(
+              inputs!["SPO2"]?.truncateToDouble() == inputs!["SPO2"] ? 0 : 2) ??
+          "";
+    } else if (measurementTypeCodeId == MeasurementType.PULSE_RATE.value) {
+      value = inputs!["PULSE_RATE"]?.toStringAsFixed(
+              inputs!["PULSE_RATE"]?.truncateToDouble() == inputs!["PULSE_RATE"] ? 0 : 2) ??
+          "";
+    } else if (measurementTypeCodeId == MeasurementType.TEMP.value) {
+      value = "${inputs!["TEMP"]?.toStringAsFixed(inputs!["TEMP"]?.truncateToDouble() == inputs!["TEMP"] ? 0 : 2) ?? ""}°";
+    } else if (measurementTypeCodeId == MeasurementType.GLU.value) {
+      value = inputs!["SUGAR"]?.toStringAsFixed(
+              inputs!["SUGAR"]?.truncateToDouble() == inputs!["SUGAR"] ? 0 : 2) ??
+          "";
     } else if (measurementTypeCodeId == MeasurementType.BMI.value ||
-        measurementTypeCodeId == MeasurementType.TEMP.value ||
-        measurementTypeCodeId == MeasurementType.SpO2.value ||
-        measurementTypeCodeId == MeasurementType.PULSE_RATE.value ||
-        measurementTypeCodeId == MeasurementType.GLU.value) {
+        measurementTypeCodeId == MeasurementType.TEMP.value) {
       value = result?.value?.toStringAsFixed(
               result?.value?.truncateToDouble() == result?.value ? 0 : 2) ??
           "";
@@ -302,8 +313,7 @@ class MeasurementDTO extends BaseDTO {
                   : 2) ??
           "";
     } else if (measurementTypeCodeId == MeasurementType.BMI.value) {
-      value = result?.value?.toStringAsFixed(
-              result?.value?.truncateToDouble() == result?.value ? 0 : 2) ??
+      value = result?.value?.toStringAsFixed(result?.value?.truncateToDouble() == result?.value ? 0 : 2) ??
           "";
     }
     return value;
@@ -464,4 +474,51 @@ enum MeasurementType {
   const MeasurementType(this.value);
 
   final int value;
+}
+
+enum BPAttribute {
+  SYSTOLIC,
+  DIASTOLIC;
+}
+
+enum PulseAttribute {
+  PULSE_RATE;
+}
+
+enum SPO2Attribute {
+  SPO2;
+}
+
+enum TemperatureAttribute {
+  TEMP;
+}
+
+enum BmiAttribute {
+  HEIGHT,
+  WEIGHT;
+}
+
+enum BmiUnit{
+  CENTIMETER,
+  FEET_INCH,
+  KG,
+  LB;
+}
+
+enum TemperatureUnit{
+  FAHRENHEIT,
+  CELSIUS;
+}
+enum BloodGlucoseAttribute {
+  SUGAR;
+}
+
+enum GlucoseTag {
+  RANDOM(9),
+  FASTING(10),
+  OGTT(11);
+
+  const GlucoseTag(this.tagId);
+
+  final int tagId;
 }

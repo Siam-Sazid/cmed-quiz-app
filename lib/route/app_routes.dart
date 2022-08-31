@@ -10,6 +10,9 @@ import 'package:cmed_user_app_flutter/main/healthrecord/presentation/view/lab_re
 import 'package:cmed_user_app_flutter/main/healthrecord/presentation/view/lab_report_list.dart';
 import 'package:cmed_user_app_flutter/main/healthrecord/presentation/view/my_health.dart';
 import 'package:cmed_user_app_flutter/main/healthrecord/presentation/view/screening_report_details.dart';
+import 'package:cmed_user_app_flutter/main/healthscreening/binding/blood_glucose_input_binding.dart';
+import 'package:cmed_user_app_flutter/main/healthscreening/binding/bmi_input_binding.dart';
+import 'package:cmed_user_app_flutter/main/healthscreening/binding/temp_input_binding.dart';
 import 'package:cmed_user_app_flutter/main/healthscreening/presentation/view/oxygen_saturation_input_page.dart';
 import 'package:cmed_user_app_flutter/main/notification/bindings/notification_details_binding.dart';
 import 'package:cmed_user_app_flutter/main/notification/presentation/view/notification_details.dart';
@@ -47,6 +50,9 @@ import '../main/healthrecord/presentation/view/my_health_details.dart';
 import '../main/healthrecord/presentation/view/prescription_details.dart';
 import '../main/healthrecord/presentation/view/prescription_list.dart';
 import '../main/healthrecord/presentation/view/screening_report_list.dart';
+import '../main/healthscreening/binding/blood_glucose_select_time_period_binding.dart';
+import '../main/healthscreening/binding/bp_input_binding.dart';
+import '../main/healthscreening/binding/oxygen_saturation_input_binding.dart';
 import '../main/healthscreening/presentation/view/blood_glucose_input_page.dart';
 import '../main/healthscreening/presentation/view/blood_glucose_select_time_period_page.dart';
 import '../main/healthscreening/presentation/view/bmi_input_page.dart';
@@ -118,17 +124,19 @@ class AppRoutes {
     list.add(GetPage(
         name: MeasurementSelectedOptionsPage.PATH,
         page: () => MeasurementSelectedOptionsPage()));
-    list.add(GetPage(name: BpInputPage.PATH, page: () => BpInputPage()));
+    list.add(GetPage(name: BpInputPage.PATH, binding: BpInputBinding(), page: () => BpInputPage()));
     list.add(GetPage(
         name: BloodGlucoseSelectTimePeriodPage.PATH,
+        binding: BloodGlucoseSelectTimePeriodBinding(),
         page: () => BloodGlucoseSelectTimePeriodPage()));
     list.add(GetPage(
-        name: BloodGlucoseInputPage.PATH, page: () => BloodGlucoseInputPage()));
+        name: BloodGlucoseInputPage.PATH, binding: BloodGlucoseInputBinding(), page: () => BloodGlucoseInputPage()));
     list.add(GetPage(
         name: OxygenSaturationInputPage.PATH,
+        binding: OxygenSaturationInputBinding(),
         page: () => OxygenSaturationInputPage()));
-    list.add(GetPage(name: TempInputPage.PATH, page: () => TempInputPage()));
-    list.add(GetPage(name: BmiInputPage.PATH, page: () => BmiInputPage()));
+    list.add(GetPage(name: TempInputPage.PATH, binding: TempInputBinding(), page: () => TempInputPage()));
+    list.add(GetPage(name: BmiInputPage.PATH, binding: BmiInputBinding(), page: () => BmiInputPage()));
     list.add(GetPage(
         name: MeasurementResultPage.PATH, page: () => MeasurementResultPage()));
     list.add(GetPage(name: SearchHomePage.PATH, page: () => SearchHomePage()));
