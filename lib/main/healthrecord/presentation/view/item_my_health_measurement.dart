@@ -1,5 +1,6 @@
 import 'package:cmed_user_app_flutter/main/healthrecord/domain/dto/measurement_dto.dart';
 import 'package:cmed_user_app_flutter/utils/color_util.dart';
+import 'package:cmed_user_app_flutter/utils/date_utils.dart';
 import 'package:cmed_user_app_flutter/utils/text_utils.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/svg.dart';
@@ -28,14 +29,13 @@ class ItemMyHealthMeasurement extends StatelessWidget {
                 children: [
                   Padding(
                     padding: const EdgeInsets.all(8),
-                    child: SvgPicture.asset(
-                        width: 48, "assets/images/measurement/bp.svg"),
+                    child: SvgPicture.asset(width: 38, height: 38, item.getAssetPath()),
                   ),
-                  const Padding(
-                    padding: EdgeInsets.symmetric(vertical: 8),
+                  Padding(
+                    padding: const EdgeInsets.symmetric(vertical: 8),
                     child: Text(
-                      "Blood Pressure",
-                      style: TextStyle(
+                      item.measurementTypeName ?? '',
+                      style: const TextStyle(
                         fontSize: 18.0,
                         color: CMEDColor.primaryColor,
                         fontWeight: FontWeight.w500,
@@ -50,28 +50,38 @@ class ItemMyHealthMeasurement extends StatelessWidget {
               Row(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  const Padding(
-                    padding: EdgeInsets.symmetric(vertical: 8, horizontal: 12),
-                    child: Text('Very High Risk', style: TextStyle(
-                      fontSize: 16.0,
-                      color: CMEDColor.colorRed,
-                      fontWeight: FontWeight.w500,
-                    )),
+                  Padding(
+                    padding:
+                        const EdgeInsets.symmetric(vertical: 8, horizontal: 12),
+                    child: Text(item.result?.status ?? '',
+                        style: TextStyle(
+                          fontSize: 16.0,
+                          color: Color(item.getColorCode()),
+                          fontWeight: FontWeight.w500,
+                        )),
                   ),
                   const Spacer(),
                   Padding(
-                    padding: const EdgeInsets.symmetric(vertical: 8, horizontal: 12),
+                    padding:
+                        const EdgeInsets.symmetric(vertical: 8, horizontal: 12),
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.end,
                       children: [
-                        const Text("BP 140/100", style: TextStyle(
-                          fontSize: 16.0,
-                          color: CMEDColor.colorRed,
-                          fontWeight: FontWeight.w500,
-                        ),),
+                        Text(
+                          "${item.measurementTypeCode} ${item.getMeasurementValueString()}",
+                          style: TextStyle(
+                            fontSize: 16.0,
+                            color: Color(item.getColorCode()),
+                            fontWeight: FontWeight.w500,
+                          ),
+                        ),
                         Padding(
                             padding: const EdgeInsets.symmetric(vertical: 4),
-                            child: Text('15 Apr 2022, 12:15 PM', style: CMEDTextUtils.labelTextStyle,))
+                            child: Text(
+                              CustomDateUtils.format(item.measuredAt,
+                                  format: CustomDateUtils.DD_MMM_YYYY_HH_MM_A),
+                              style: CMEDTextUtils.labelTextStyle,
+                            ))
                       ],
                     ),
                   )

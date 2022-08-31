@@ -16,6 +16,7 @@ class MyHealthController extends IBaseController {
       {required this.myHealthRepository,
       required this.screeningReportRepository});
 
+
   @override
   void onInit() {
     super.onInit();
