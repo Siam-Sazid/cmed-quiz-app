@@ -355,7 +355,7 @@ class PersonalProfilePage extends GetView<PersonalProfileController> {
                                ),
                                InkWell(
                                  onTap:  () => {
-                                   CMEDDropdownDialog.showSingleDropdownDialog('Edit Blood Group',controller.bloodGroupList,controller.bloodGroup.value,onItemSelected: (data){
+                                   CMEDDropdownDialog.showDropdownListDialog('Edit Blood Group',controller.bloodGroupList,controller.bloodGroup.value,onItemSelected: (data){
                                      MasterDataDTO masterData = data;
                                      controller.bloodGroup.value = masterData;
                                      controller.userProfile.value.bloodGroup = masterData.value;

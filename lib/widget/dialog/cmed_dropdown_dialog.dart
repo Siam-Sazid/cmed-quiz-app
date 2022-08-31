@@ -1,9 +1,9 @@
 import 'package:cmed_user_app_flutter/widget/cmed_dropdown_view.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-
 import '../../main/masterdata/domain/dto/master_data_dto.dart';
-import '../../main/masterdata/view/master_data_item.dart';
+import '../../main/masterdata/view/item_master_data.dart';
+import '../../main/masterdata/view/master_data_list.dart';
 import '../../utils/color_util.dart';
 import '../../utils/text_utils.dart';
 import '../cmed_white_elevated_button.dart';
@@ -90,7 +90,7 @@ class CMEDDropdownDialog{
         radius: 4,
         backgroundColor: Colors.grey.shade100,
         title: titleText,
-        titlePadding: const EdgeInsets.symmetric(horizontal: 16.0, vertical: 8.0),
+        titlePadding: const EdgeInsets.symmetric(horizontal: 8.0, vertical: 8.0),
         titleStyle:  const TextStyle(
             color: CMEDColor.primaryColor,
             fontSize: 14,
@@ -103,9 +103,7 @@ class CMEDDropdownDialog{
             crossAxisAlignment: CrossAxisAlignment.start,
             mainAxisAlignment: MainAxisAlignment.start,
             children: [
-              const SizedBox(
-                height: 8.0,
-              ),
+
               Visibility(
                   visible: labelText != null,
                   child: Text(
@@ -114,14 +112,9 @@ class CMEDDropdownDialog{
                   )),
 
               Expanded(
-                child: ListView.builder(
-                  shrinkWrap: false,
-                  scrollDirection:Axis.vertical ,
-                  itemCount: items.length,
-                  itemBuilder: (BuildContext context, int index) {
-                    return ItemMasterData(items[index]);
-                  },
-                ),
+                child: MasterDataList(items,onItemSelected: (data){
+                  selectedItem = data;
+                },),
               ),
 
               const SizedBox(
