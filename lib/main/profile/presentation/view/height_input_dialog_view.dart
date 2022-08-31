@@ -103,14 +103,14 @@ class _HeightInputDialogViewState extends State<HeightInputDialogView> {
                     Visibility(
                       visible: !isFeetInchInput,
                       child: Text(
-                        'Input Height (cm)',
+                        'label_input_height_cm'.tr,
                         style: CMEDTextUtils.inputTextLabelStyle,
                       ),
                     ),
                     Visibility(
                       visible: !isFeetInchInput,
                       child: CMEDTextField(
-                        'cm',
+                        'hint_input_height_cm'.tr,
                         textEditingController: widget.heightInCmController,
                         onValidator: widget.onCentimeterValidator,
                         onSaved: widget.onCentimeterSaved,
@@ -198,14 +198,14 @@ class _HeightInputDialogViewState extends State<HeightInputDialogView> {
                           {
                             if (isFeetInchInput){
                                 if ((GetUtils.isNullOrBlank(widget.heightFtController?.value.text) ?? false) || (GetUtils.isNullOrBlank(widget.heightInchController?.value.text) ?? false)) {
-                                  CMEDToastUtils.showErrorToast('Please input data.'),}
+                                  CMEDToastUtils.showErrorToast('message_input_data'.tr),}
                                 else {
                                   widget.onClickButton!(((double.parse(widget.heightFtController?.value.text.trim()??"0.0") * 12.0) + double.parse(widget.heightInchController?.value.text.trim() ?? "0.0")) * 2.54,),
                                   Get.back()
                                 }
                               } else {
                                 if (GetUtils.isNullOrBlank(widget.heightInCmController?.value.text) ?? false){
-                                    CMEDToastUtils.showErrorToast('Please input data.'),}
+                                    CMEDToastUtils.showErrorToast('message_input_data'.tr),}
                                 else {
                                   widget.onClickButton!(double.parse(widget.heightInCmController?.value.text ?? '0.0')),
                                   Get.back()}

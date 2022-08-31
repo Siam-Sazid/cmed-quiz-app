@@ -72,7 +72,7 @@ class PersonalProfileController extends IProfileController {
     nationalIdController = TextEditingController(text: userProfile.value.nationalId);
     heightFtController = TextEditingController(text: Utils.getFeetFromCentimeter(userProfile.value.height).toString());
     heightInchController = TextEditingController(text: Utils.getInchFromCentimeter(userProfile.value.height).toStringAsFixed(1));
-    heightCentimeterController = TextEditingController(text:userProfile.value.height?.toString() ??'');
+    heightCentimeterController = TextEditingController(text: userProfile.value.height?.toString() ?? '');
   }
 
   updateProfile() {
@@ -91,7 +91,9 @@ class PersonalProfileController extends IProfileController {
               {
                 userProfile.value = value,
                 _setUpdatedProfileToLocalStorage(value),
-              }
+              }else {
+              CMEDToastUtils.showErrorToast('message_profile_update_fail'.tr)
+            }
           });
     }
   }
@@ -118,6 +120,7 @@ class PersonalProfileController extends IProfileController {
               else
                 {showAbleAddress.value = remoteAddress.value.addressDetails?.getShowAbleAddress() ?? ''}
             }
+          else {CMEDToastUtils.showErrorToast('message_address_fail'.tr)}
         });
   }
 
@@ -205,16 +208,11 @@ class PersonalProfileController extends IProfileController {
     return null;
   }
 
-
-
   String? validateHeightInFeet(String value) {
     if (!GetUtils.isNumericOnly(value)) {
       return 'error_message_invalid_range'.tr;
     }
-    if (GetUtils.isGreaterThan(
-        double.parse(value), MeasurementConstant.HEIGHT_FEET_MAX) ||
-        GetUtils.isLowerThan(
-            double.parse(value), MeasurementConstant.HEIGHT_FEET_MIN)) {
+    if (GetUtils.isGreaterThan(double.parse(value), MeasurementConstant.HEIGHT_FEET_MAX) || GetUtils.isLowerThan(double.parse(value), MeasurementConstant.HEIGHT_FEET_MIN)) {
       return 'error_message_invalid_range'.tr;
     }
     return null;
@@ -224,10 +222,7 @@ class PersonalProfileController extends IProfileController {
     if (!GetUtils.isNum(value)) {
       return 'error_message_invalid_range'.tr;
     }
-    if (GetUtils.isGreaterThan(
-        double.parse(value), MeasurementConstant.HEIGHT_INCH_MAX) ||
-        GetUtils.isLowerThan(
-            double.parse(value), MeasurementConstant.HEIGHT_INCH_MIN)) {
+    if (GetUtils.isGreaterThan(double.parse(value), MeasurementConstant.HEIGHT_INCH_MAX) || GetUtils.isLowerThan(double.parse(value), MeasurementConstant.HEIGHT_INCH_MIN)) {
       return 'error_message_invalid_range'.tr;
     }
     return null;
@@ -237,10 +232,7 @@ class PersonalProfileController extends IProfileController {
     if (!GetUtils.isNum(value)) {
       return 'error_message_invalid_range'.tr;
     }
-    if (GetUtils.isGreaterThan(
-        double.parse(value), MeasurementConstant.HEIGHT_CENTIMETER_MAX) ||
-        GetUtils.isLowerThan(
-            double.parse(value), MeasurementConstant.HEIGHT_CENTIMETER_MIN)) {
+    if (GetUtils.isGreaterThan(double.parse(value), MeasurementConstant.HEIGHT_CENTIMETER_MAX) || GetUtils.isLowerThan(double.parse(value), MeasurementConstant.HEIGHT_CENTIMETER_MIN)) {
       return 'error_message_invalid_range'.tr;
     }
     return null;
