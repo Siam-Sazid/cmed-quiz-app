@@ -186,8 +186,9 @@ class FamilyMemebrOtpVerificationCodePage
                                 ),
                               ),
                               onEnd: () {
-                                controller.isSendOtpVisible.value == true;
+
                                 print("Timer finished");
+                                controller.isSendOtpVisible.value == true;
                               },
                               timeTextStyle: const TextStyle(
                                   fontWeight: FontWeight.bold,
@@ -265,12 +266,17 @@ class FamilyMemebrOtpVerificationCodePage
                         Obx(() {
                           return Visibility(
                             visible: controller.isSendOtpVisible.value,
-                            child: Text('label_send_the_code_again'.tr,
-                                style: const TextStyle(
-                                  fontSize: 14,
-                                  color: CMEDColor.primaryColor,
-                                  fontWeight: FontWeight.bold,
-                                )),
+                            child: InkWell(
+                              onTap: () {
+                                controller.reSendOTP();
+                              },
+                              child: Text('label_send_the_code_again'.tr,
+                                  style: const TextStyle(
+                                    fontSize: 14,
+                                    color: CMEDColor.primaryColor,
+                                    fontWeight: FontWeight.bold,
+                                  )),
+                            ),
                           );
 
                         },
