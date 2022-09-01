@@ -3,6 +3,7 @@ import 'package:get/get.dart';
 
 import '../../../../api/all_url.dart';
 import '../../../../base/base_controller.dart';
+import '../../../../utils/utils.dart';
 import '../../../healthrecord/data/screening_report_repository.dart';
 import '../../../healthrecord/domain/dto/measurement_dto.dart';
 import '../../measurementconstants.dart';
@@ -126,36 +127,41 @@ class BmiInputController extends IBaseController {
   }
 
   toggleHeightUnit() {
-    if(heightUnit.value == BmiUnit.FEET_INCH.name) {
+    if (heightUnit.value == BmiUnit.FEET_INCH.name) {
       var value = getHeightInCentimeter();
       heightUnit.value = BmiUnit.CENTIMETER.name;
-      heightInCentimeterEditTextController.text = value.toStringAsFixed(value.truncateToDouble() == value ? 0 : 2);
+      heightInCentimeterEditTextController.text =
+          value.toStringAsFixed(value.truncateToDouble() == value ? 0 : 2);
     } else {
       heightUnit.value = BmiUnit.FEET_INCH.name;
+      var feet = Utils.getFeetFromCentimeter(
+          double.parse(heightInCentimeterEditTextController.value.text));
+      heightInFeetEditTextController.text =
+          feet.toStringAsFixed(feet.truncateToDouble() == feet ? 0 : 0);
 
-      var feet = double.parse(heightInCentimeterEditTextController.value.text) / 30.48;
-      heightInFeetEditTextController.text = feet.toStringAsFixed(feet.truncateToDouble() == feet ? 0 : 0);
-
-
-      var inch = ((double.parse(heightInCentimeterEditTextController.value.text) * 0.393701) % 12);
-      heightInInchEditTextController.text = inch.toStringAsFixed(inch.truncateToDouble() == inch ? 0 : 2);
+      var inch = Utils.getInchFromCentimeter(
+          double.parse(heightInCentimeterEditTextController.value.text));
+      heightInInchEditTextController.text =
+          inch.toStringAsFixed(inch.truncateToDouble() == inch ? 0 : 2);
     }
   }
 
   toggleWeightUnit() {
-    if(weightUnit.value == BmiUnit.KG.name) {
+    if (weightUnit.value == BmiUnit.KG.name) {
       weightUnit.value = BmiUnit.LB.name;
       var value = double.parse(weightEditTextController.value.text) * 2.205;
-      weightEditTextController.text = value.toStringAsFixed(value.truncateToDouble() == value ? 0 : 2);
+      weightEditTextController.text =
+          value.toStringAsFixed(value.truncateToDouble() == value ? 0 : 2);
     } else {
       var value = getWeightInKg();
       weightUnit.value = BmiUnit.KG.name;
-      weightEditTextController.text = value.toStringAsFixed(value.truncateToDouble() == value ? 0 : 2);
+      weightEditTextController.text =
+          value.toStringAsFixed(value.truncateToDouble() == value ? 0 : 2);
     }
   }
 
   num getHeightInCentimeter() {
-    if(heightUnit.value == BmiUnit.CENTIMETER.name) {
+    if (heightUnit.value == BmiUnit.CENTIMETER.name) {
       return double.parse(heightInCentimeterEditTextController.value.text);
     } else {
       return ((double.parse(heightInFeetEditTextController.value.text) * 12.0) + double.parse(heightInInchEditTextController.value.text)) * 2.54;
@@ -163,10 +169,10 @@ class BmiInputController extends IBaseController {
   }
 
   num getWeightInKg() {
-    if(weightUnit.value == BmiUnit.KG.name) {
+    if (weightUnit.value == BmiUnit.KG.name) {
       return double.parse(weightEditTextController.value.text);
     } else {
-      return double.parse(weightEditTextController.value.text) / 2.205;
+      return Utils.getKgFromLb(double.parse(weightEditTextController.value.text));
     }
   }
 }
