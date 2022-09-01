@@ -195,6 +195,8 @@ class Languages extends Translations {
           'message_no_lab_report': 'No lab report yet, call susastho telemedicine to   do lab tests for healthy living.',
           'message_no_measurement': 'No measurement yet, please measure your health vitals to know health risks.',
           'message_no_notification': 'No notification yet please have a look to get health related notification. ',
+          'title_forgot_password':'Forgot Password',
+
 
         },
         'bn_BD': {
@@ -289,6 +291,7 @@ class Languages extends Translations {
           'label_faq':'FAQ',
           'label_input_your_phone_number_or_emil_id':'Input your Phone Number or Email ID',
           'label_forgot_password':'Forgot Password?',
+          'title_forgot_password':'Forgot Password',
           'label_phone_num_email_id':'Phone Number/ Email ID',
           'label_get_otp':'Get OTP',
           'label_enter_your_verification_code':'Enter your verification code',

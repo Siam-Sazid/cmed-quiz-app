@@ -1,4 +1,7 @@
 import 'package:cmed_user_app_flutter/main/auth/forgot-password/bindings/changed_password_binding.dart';
+import 'package:cmed_user_app_flutter/main/auth/forgot-password/bindings/forgot_password_binding.dart';
+import 'package:cmed_user_app_flutter/main/auth/forgot-password/bindings/reset_password_binding.dart';
+import 'package:cmed_user_app_flutter/main/auth/forgot-password/presentation/view/reset_password_page.dart';
 import 'package:cmed_user_app_flutter/main/faq/bindings/faq_list_binding.dart';
 import 'package:cmed_user_app_flutter/main/healthrecord/bindings/lab_report_details_binding.dart';
 import 'package:cmed_user_app_flutter/main/healthrecord/bindings/my_health_binding.dart';
@@ -94,7 +97,8 @@ class AppRoutes {
       transition: Transition.leftToRight,
       transitionDuration: const Duration(milliseconds: 100),
     ));
-    list.add(GetPage(name: ForgotPasswordPage.PATH, page: () => ForgotPasswordPage()));
+    list.add(GetPage(name: ForgotPasswordPage.PATH,binding: ForgotPasswordBinding(), page: () => ForgotPasswordPage()));
+    list.add(GetPage(name: ResetPasswordPage.PATH,binding: ResetPasswordBinding(), page: () => ResetPasswordPage()));
     list.add(GetPage(name: VerificationCodePage.PATH, binding: VerificationCodeBinding(), page: () => VerificationCodePage()));
     list.add(GetPage(name: ChangedPasswordPage.PATH,binding: ChangedPasswordBinding(), page: () => ChangedPasswordPage()));
     list.add(GetPage(name: HomePage.PATH, binding: HomeBinding(), page: () => HomePage()));
