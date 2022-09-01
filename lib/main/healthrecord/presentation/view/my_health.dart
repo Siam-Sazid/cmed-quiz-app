@@ -187,16 +187,16 @@ class MyHealth extends GetView<MyHealthController> {
                                         return ItemMyHealthMeasurement(
                                           controller.measurementList[index],
                                           onClickAction: () => {
-                                            Get.toNamed(MyHealthDetails.PATH,
-                                                arguments: [
-                                                  {
-                                                    "screeningReportId":
-                                                        controller
-                                                            .measurementList[
-                                                                index]
-                                                            .id
-                                                  }
-                                                ])
+                                            // Get.toNamed(MyHealthDetails.PATH,
+                                            //     arguments: [
+                                            //       {
+                                            //         "screeningReportId":
+                                            //             controller
+                                            //                 .measurementList[
+                                            //                     index]
+                                            //                 .id
+                                            //       }
+                                            //     ])
                                           },
                                         );
                                       },
