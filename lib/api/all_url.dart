@@ -173,8 +173,8 @@ class AllUrl {
   /// Feedback Url starts here
 
   //TODO send feedback in @Body param
-  static String sendFeedbackUrl(dynamic feedback) {
-    return "/api/v6/feedbacks";
+  static String sendFeedbackUrl() {
+    return "api/v6/feedbacks";
   }
 
   /// Feedback Url ends here

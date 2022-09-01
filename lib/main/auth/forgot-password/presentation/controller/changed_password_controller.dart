@@ -82,4 +82,12 @@ class ChangedPasswordController extends IBaseController {
     return null;
   }
 
+  @override
+  void onClose() {
+    super.onClose();
+    currentPasswordController.dispose();
+    newPasswordController.dispose();
+    confirmNewPasswordController.dispose();
+  }
+
 }
