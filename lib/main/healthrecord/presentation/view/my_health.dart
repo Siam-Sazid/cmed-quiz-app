@@ -120,12 +120,12 @@ class MyHealth extends GetView<MyHealthController> {
                                           "assets/images/healthrecord/ic_weight.svg"),
                                       Padding(
                                           padding: const EdgeInsets.all(4),
-                                          child: Text(
+                                          child: Obx(() => Text(
                                             controller.bmi.value.getValue3() ??
                                                 '--',
                                             style:
-                                                CMEDTextUtils.header1TextStyle,
-                                          )),
+                                            CMEDTextUtils.header1TextStyle,
+                                          ))),
                                       SvgPicture.asset(
                                           width: 24,
                                           height: 24,

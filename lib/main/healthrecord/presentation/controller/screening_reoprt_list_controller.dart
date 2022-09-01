@@ -4,6 +4,7 @@ import '../../../../api/all_url.dart';
 import '../../../../api/api_constant.dart';
 import '../../../../base/base_controller.dart';
 import '../../../../base/base_repositroy.dart';
+import '../../domain/dto/measurement_dto.dart';
 
 class ScreeningReportListController extends IBaseController {
   var screeningReportList = [].obs;
@@ -22,7 +23,16 @@ class ScreeningReportListController extends IBaseController {
     isLoading.value = true;
     repository.receiveData(AllUrl.getMeasurementsUrl(selectedUserDTO?.loggedUserProfile?.userId??0, ApiConstant.DEFAULT_PAGE_NUMBER, ApiConstant.PAGE_SIZE)).then((value) {
       isLoading.value = false;
-      screeningReportList.value = value;
+      var m = (value as List<MeasurementDTO>)
+          .where((element) =>
+      element.measurementTypeCode == MeasurementType.BMI.name ||
+          element.measurementTypeCode == MeasurementType.TEMP.name ||
+          element.measurementTypeCode == MeasurementType.BP.name ||
+          element.measurementTypeCode == MeasurementType.SpO2.name ||
+          element.measurementTypeCode == MeasurementType.BLOOD_SUGAR.name ||
+          element.measurementTypeCode == MeasurementType.PULSE_RATE.name)
+          .toList();
+      screeningReportList.value = m;
       debugPrint("value:$value");
     });
   }
