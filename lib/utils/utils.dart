@@ -27,4 +27,20 @@ static double getInchFromCentimeter(double? centimeter){
     );
     await launch(launchUri.toString());
   }
+  static double getKgFromLb(double? lb){
+    if(lb == null)return  0;
+    return lb / 2.205;
+  }
+}
+
+extension IterableExtension<T> on Iterable<T> {
+  Iterable<T> distinctBy(Object Function(T e) getCompareValue) {
+    var result = <T>[];
+    for (var element in this) {
+      if (!result.any((x) => getCompareValue(x) == getCompareValue(element))) {
+        result.add(element);
+      }
+    }
+    return result;
+  }
 }

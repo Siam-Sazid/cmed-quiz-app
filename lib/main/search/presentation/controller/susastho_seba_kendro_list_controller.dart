@@ -1,29 +1,54 @@
+import 'package:cmed_user_app_flutter/main/telemedicine/domain/dto/facility_dto.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:get/get.dart';
 
 import '../../../../api/all_url.dart';
+import '../../../../api/api_constant.dart';
 import '../../../../base/base_controller.dart';
-import '../../../../base/base_repositroy.dart';
+import '../../../telemedicine/data/telemedicine_repository.dart';
 
 class SearchListController extends IBaseController {
-  var searchList = [].obs;
-  final IBaseRepository repository;
+
+  dynamic argumentData = Get.arguments;
+  var searchList = <FacilityDTO>[].obs;
+  final TelemedicineRepository repository;
+  var facilityCode = "".obs;
+  var title = "".obs;
+  var imagePath = "assets/images/search/medicine.svg".obs;
 
   SearchListController({required this.repository});
-
   @override
   void onInit() {
     super.onInit();
+    facilityCode.value = argumentData[0];
+    imagePath.value = argumentData[1] ;
+    if(facilityCode.value=='BLOOD_BANK'){
+      title.value = "Blood Bank";
+    }
+    else if(facilityCode.value=='HOSPITAL'){
+      title.value = "Hospital";
+    }
+    else if(facilityCode.value=='AMBULANCE'){
+      title.value = "Ambulanc";
+    }
+    else if(facilityCode.value=='HEALTHY_LIFESTYLE'){
+      title.value = "Healthy Life Style";
+    }
+    else if(facilityCode.value=='SUSASTHO_SEBA_KENDRO'){
+      title.value = "Susastho Seba Kendro";
+    }
     getSearchResult();
   }
 
   getSearchResult() {
     if (isLoading.isTrue) return;
     isLoading.value = true;
-    repository.receiveData(AllUrl.getSearchResultListUrl()).then((value) {
+    repository.receiveData(AllUrl.getFacilitiesUrl(facilityCode.value, ApiConstant.DEFAULT_PAGE_NUMBER, ApiConstant.SMALL_PAGE_SIZE)).then((value) {
       isLoading.value = false;
-      searchList.value = value;
-      debugPrint(value);
+      if(value !=null) {
+        searchList.value = value;
+        debugPrint("value:$value");
+      }
     });
   }
 }
