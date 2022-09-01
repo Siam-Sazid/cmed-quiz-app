@@ -1,6 +1,8 @@
+import 'package:cmed_user_app_flutter/main/healthrecord/presentation/view/screening_report_details.dart';
 import 'package:cmed_user_app_flutter/main/healthscreening/presentation/controller/bp_input_controller.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
+
 import '../../../../utils/color_util.dart';
 import '../../../../utils/text_utils.dart';
 import '../../../../widget/cmed_header_with_back.dart';
@@ -14,75 +16,124 @@ class BpInputPage extends GetView<BpInputController> {
   Widget build(BuildContext context) {
     return Scaffold(
       body: SafeArea(
-        child: Column(
-          children: [
-            CMEDHeaderWithBack(
-              "Blood Pressure",
-              onClickAction: () => {
-                debugPrint("Family member  from  Blood Pressure"),
-              },
-            ),
-            const SizedBox(
-              height: 12,
-            ),
-            Padding(
-              padding: const EdgeInsets.all(12.0),
-              child: Card(
-                shadowColor: CMEDColor.primaryColor,
-                elevation: 2,
-                child: Padding(
-                  padding: const EdgeInsets.all(16.0),
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    mainAxisAlignment: MainAxisAlignment.start,
-                    children: <Widget>[
-                      const SizedBox(
-                        height: 4,
+        child: SingleChildScrollView(
+          child: Form(
+            key: controller.screeningReportFormKey,
+            autovalidateMode: AutovalidateMode.onUserInteraction,
+            child: Column(
+              children: [
+                CMEDHeaderWithBack(
+                  "Blood Pressure",
+                  onClickAction: () => {
+                    debugPrint("Blood Pressure"),
+                  },
+                ),
+                const SizedBox(
+                  height: 12,
+                ),
+                Padding(
+                  padding: const EdgeInsets.all(12.0),
+                  child: Card(
+                    shadowColor: CMEDColor.primaryColor,
+                    elevation: 2,
+                    child: Padding(
+                      padding: const EdgeInsets.all(16.0),
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        mainAxisAlignment: MainAxisAlignment.start,
+                        children: <Widget>[
+                          const SizedBox(
+                            height: 4,
+                          ),
+                          Padding(
+                            padding:
+                                const EdgeInsets.symmetric(horizontal: 2.0),
+                            child: Text(
+                              'input_label_systolic_bp'.tr,
+                              style: CMEDTextUtils.inputTextLabelStyle,
+                            ),
+                          ),
+                          CMEDTextField('input_hint_systolic_bp'.tr,
+                              keyboardType: TextInputType.number,
+                              textEditingController:
+                                  controller.systolicController,
+                              onSaved: (value) {}, onValidator: (value) {
+                            return controller.validateSystolic(value!);
+                          }),
+                          const SizedBox(
+                            height: 4,
+                          ),
+                          Text('input_label_diastolic_bp'.tr,
+                              style: CMEDTextUtils.inputTextLabelStyle),
+                          CMEDTextField(
+                            'input_hint_systolic_bp'.tr,
+                            keyboardType: TextInputType.number,
+                            textEditingController:
+                                controller.diastolicController,
+                            onSaved: (value) {},
+                            onValidator: (value) {
+                              return controller.validateDiastolic(value!);
+                            },
+                          ),
+                          const SizedBox(
+                            height: 4,
+                          ),
+                          Text(
+                            'input_label_pulse_rate'.tr,
+                            style: CMEDTextUtils.inputTextLabelStyle,
+                          ),
+                          CMEDTextField('input_hint_bpm'.tr,
+                              keyboardType: TextInputType.number,
+                              textEditingController:
+                                  controller.pulseController,
+                              onSaved: (value) {}, onValidator: (value) {
+                            return controller.validatePulse(value!);
+                          }),
+                        ],
                       ),
-                      Padding(
-                        padding: const EdgeInsets.symmetric(horizontal: 2.0),
-                        child: Text(
-                          'input_label_systolic_bp'.tr,
-                          style: CMEDTextUtils.inputTextLabelStyle,
-                        ),
+                    ),
+                  ),
+                ),
+                Padding(
+                  padding: const EdgeInsets.symmetric(
+                      vertical: 8.0, horizontal: 12.0),
+                  child: Stack(
+                    children: [
+                      Row(
+                        children: [
+                          Expanded(
+                            child: CMEDWhiteElevatedButton(
+                              'label_enter'.tr,
+                              () => {
+                                controller.sendBpAndPulseMeasurement(),
+                              },
+                            ),
+                          ),
+                        ],
                       ),
-                      CMEDTextField('input_hint_systolic_bp'.tr),
-                      const SizedBox(
-                        height: 4,
-                      ),
-                      Text('input_label_diastolic_bp'.tr,
-                          style: CMEDTextUtils.inputTextLabelStyle),
-                      CMEDTextField('input_hint_systolic_bp'.tr),
-                      const SizedBox(
-                        height: 4,
-                      ),
-                      Text(
-                        'input_label_pulse_rate'.tr,
-                        style: CMEDTextUtils.inputTextLabelStyle,
-                      ),
-                      CMEDTextField('input_hint_bpm'.tr),
+                      Obx(() {
+                        if (controller.isSuccess.value) {
+                          Future.delayed(Duration.zero, () async {
+                            Get.toNamed(ScreeningReportDetails.PATH,
+                                arguments: [
+                                  {
+                                    "screeningReport":
+                                        controller.screeningReport.value
+                                  }
+                                ]);
+                          });
+                        }
+                        return Visibility(
+                            visible: controller.isLoading.value,
+                            child: const Center(
+                                child: CircularProgressIndicator()));
+                      }),
                     ],
                   ),
                 ),
-              ),
+              ],
             ),
-            Padding(
-              padding:
-                  const EdgeInsets.symmetric(vertical: 8.0, horizontal: 12.0),
-              child: Row(
-                children: [
-                  Expanded(
-                    child: CMEDWhiteElevatedButton(
-                      'label_enter'.tr,
-                      () => {
-                        Get.back(),
-                      },
-                    ),
-                  ),
-                ],
-              ),
-            ),
-          ],
+          ),
         ),
       ),
     );

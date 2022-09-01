@@ -3,6 +3,7 @@ import 'package:cmed_user_app_flutter/main/familymember/managefamilymember/prese
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import '../../../../../widget/cmed_header_with_back.dart';
+import '../../../../../widget/no_data_available.dart';
 
 class ManageFamilyMemberPage extends GetView<ManageFamilyMemberController> {
   static String PATH = '/manage_family_member_page';
@@ -21,20 +22,35 @@ class ManageFamilyMemberPage extends GetView<ManageFamilyMemberController> {
             ),
 
             Obx(
-                  () => Expanded(
+                  () => Visibility(
+                    visible: controller.familyMemberList.isNotEmpty,
+                    child: Expanded(
                 child: Padding(
-                  padding: const EdgeInsets.all(8.0),
-                  child: ListView.builder(
-                    itemCount: controller.familyMemberList.length,
-                    itemBuilder: (BuildContext context, int index) {
-                      return ItemManageFamilyMember(
-                        controller.familyMemberList[index],
-                      );
-                    },
-                  ),
+                    padding: const EdgeInsets.all(8.0),
+                    child: ListView.builder(
+                      itemCount: controller.familyMemberList.length,
+                      itemBuilder: (BuildContext context, int index) {
+                        return ItemManageFamilyMember(
+                          controller.familyMemberList[index],
+                        );
+                      },
+                    ),
                 ),
               ),
+                  ),
             ),
+            Visibility(
+                visible:
+               controller.familyMemberList.isEmpty,
+                child: const SizedBox(
+                  height: 8.0,
+                )),
+            Visibility(
+                visible:
+                controller.familyMemberList.isEmpty,
+                child: NoDataView(
+                  message: 'message_no_family_member'.tr,
+                )),
           ],
         ),
       ),

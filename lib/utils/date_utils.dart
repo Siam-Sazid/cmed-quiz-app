@@ -1,4 +1,7 @@
 import 'package:age_calculator/age_calculator.dart';
+import 'package:date_format/date_format.dart';
+import 'package:flutter/material.dart';
+import 'package:flutter_cupertino_date_picker_fork/flutter_cupertino_date_picker_fork.dart';
 import 'package:intl/intl.dart';
 
 class CustomDateUtils {
@@ -21,5 +24,32 @@ class CustomDateUtils {
     if(timeInMilliseconds == null) return 'N/A';
     DateTime dateTime = DateTime.fromMillisecondsSinceEpoch(timeInMilliseconds);
     return "${AgeCalculator.age(dateTime).years}";
+  }
+
+ static openDatePicker(BuildContext context,Function onConfirm,{DateTime ? maxDateTime,DateTime ? minDateTime,DateTime ? initialDateTime,Function? onDateChange,}) {
+    return DatePicker.showDatePicker(context,
+        pickerTheme: DateTimePickerTheme.Default,
+        onMonthChangeStartWithFirstDate: true,
+        onClose: () => {
+          debugPrint("onClose"),
+        },
+        onCancel: () => {
+          debugPrint("onCancel"),
+        },
+        onConfirm: (DateTime dateTime, List<int> selectedIndex) => {
+          onConfirm(dateTime),
+          debugPrint("onConfirm$dateTime selectedIndex:$selectedIndex"),
+        },
+        onChange: (DateTime dateTime, List<int> selectedIndex) => {
+          debugPrint("onChange$dateTime selectedIndex:$selectedIndex"),
+        },
+        minDateTime: minDateTime ?? DateTime(1952),
+        maxDateTime: maxDateTime ??  DateTime.now(),
+        initialDateTime: initialDateTime ?? DateTime.now(),
+        pickerMode: DateTimePickerMode.date);
+  }
+    static String getFormattedDate(DateTime dateTime){
+    return formatDate(dateTime, [dd, ' ', M, ' ', yyyy]);
+
   }
 }

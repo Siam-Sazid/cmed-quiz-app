@@ -59,6 +59,7 @@ class CMEDTextField extends BaseStatelessWidget {
             },
             decoration: InputDecoration(
               hintText: hintText,
+              errorMaxLines: 2,
               border: InputBorder.none,
               hintStyle: const TextStyle(color: CMEDColor.textFieldHintColor, fontSize: 14),
               prefixIcon: prefixIcon,

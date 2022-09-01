@@ -1,14 +1,18 @@
+import 'package:cmed_user_app_flutter/main/healthscreening/presentation/controller/blood_glucose_select_time_period_controller.dart';
 import 'package:cmed_user_app_flutter/main/masterdata/domain/dto/master_data_dto.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
+
 import '../../../../utils/color_util.dart';
 import '../../../../utils/text_utils.dart';
 import '../../../../widget/cmed_dropdown_view.dart';
 import '../../../../widget/cmed_header_with_back.dart';
 import '../../../../widget/cmed_white_elevated_button.dart';
-import '../controller/bp_input_controller.dart';
+import '../../measurementconstants.dart';
+import 'blood_glucose_input_page.dart';
 
-class BloodGlucoseSelectTimePeriodPage extends GetView<BpInputController> {
+class BloodGlucoseSelectTimePeriodPage
+    extends GetView<BloodGlucoseSelectTimePeriodController> {
   static String PATH = '/blood_glucose_select_time_period_page';
 
   @override
@@ -32,7 +36,7 @@ class BloodGlucoseSelectTimePeriodPage extends GetView<BpInputController> {
                 shadowColor: CMEDColor.primaryColor,
                 elevation: 2,
                 child: Padding(
-                  padding: const EdgeInsets.symmetric(vertical:16.0),
+                  padding: const EdgeInsets.symmetric(vertical: 16.0),
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     mainAxisAlignment: MainAxisAlignment.start,
@@ -52,10 +56,17 @@ class BloodGlucoseSelectTimePeriodPage extends GetView<BpInputController> {
                       ),
                       Row(
                         children: [
-                          Expanded(child: CMEDDropdownWidget ([MasterDataDTO(labelEn: 'Fasting'),MasterDataDTO(labelEn: 'Random'),MasterDataDTO(labelEn: 'OGTT')],dropdownTitle: 'label_select_time_period'.tr,)),
+                          Expanded(
+                              child: CMEDDropdownWidget([
+                            MasterDataDTO(labelEn: 'Random', id: 9),
+                            MasterDataDTO(labelEn: 'Fasting', id: 10),
+                            MasterDataDTO(labelEn: 'OGTT', id: 11)
+                          ], dropdownTitle: 'label_select_time_period'.tr,
+                                  onItemSelected: (data) {
+                            controller.selectedItem.value = data;
+                          })),
                         ],
                       ),
-
                       const SizedBox(
                         height: 4,
                       ),
@@ -73,7 +84,11 @@ class BloodGlucoseSelectTimePeriodPage extends GetView<BpInputController> {
                     child: CMEDWhiteElevatedButton(
                       'label_next'.tr,
                       () => {
-                        Get.back(),
+                        Get.toNamed(BloodGlucoseInputPage.PATH, arguments: [
+                          {
+                            MeasurementConstant.GLUCOSE_TIME_PERIOD: controller.selectedItem.value
+                          }
+                        ]),
                       },
                     ),
                   ),

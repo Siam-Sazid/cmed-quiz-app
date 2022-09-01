@@ -74,6 +74,7 @@ class UserProfile {
   int? primaryOccupation;
   String? prosperitySchoolCenterNumber;
   MasterDataDTO? relationWithHouseholdHeadObj;
+  int? relationWithHouseholdHead;
   int? religion;
   bool? schoolGoingChildren;
   int? secondaryOccupation;
@@ -85,6 +86,7 @@ class UserProfile {
 
   UserProfile(
       {this.additionalNote,
+        this.relationWithHouseholdHead,
       this.birthCertificateNumber,
       this.birthPlace,
       this.birthday,
@@ -249,6 +251,7 @@ class UserProfile {
     presentAddressId = json['present_address_id'];
     primaryOccupation = json['primary_occupation'];
     prosperitySchoolCenterNumber = json['prosperity_school_center_number'];
+    relationWithHouseholdHead = json['relation_with_household_head'];
     relationWithHouseholdHeadObj =
         json['relation_with_household_head_obj'] != null
             ?  MasterDataDTO.fromJson(
@@ -295,6 +298,7 @@ class UserProfile {
       data['disabilities'] = disabilities!.map((v) => v.toJson()).toList();
     }
     data['disable'] = disable;
+    data['relation_with_household_head'] = relationWithHouseholdHead;
     data['does_go_to_prosperity_school'] = doesGoToProsperitySchool;
     data['edd_date'] = eddDate;
     data['education_institute'] = educationInstitute;

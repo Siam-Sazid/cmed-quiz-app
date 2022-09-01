@@ -1,3 +1,4 @@
+import 'package:cmed_user_app_flutter/main/auth/forgot-password/presentation/view/changed_password_page.dart';
 import 'package:cmed_user_app_flutter/utils/url_utils.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
@@ -52,7 +53,7 @@ class Settings extends GetView<SettingsController> {
                     onClickAction: () => {
                       debugPrint("ItemMyPrescription click"),
                       Get.toNamed(
-                        ForgotPasswordPage.PATH,
+                        ChangedPasswordPage.PATH,
                       )
                     },
                   ),
@@ -64,17 +65,7 @@ class Settings extends GetView<SettingsController> {
                       UrlUtils.launchURL(UrlUtils.CMED_PRIVACY_POLICY_URL),
                     },
                   ),
-                  // ItemHealthRecordHome(
-                  //   'label_notification_settings'.tr,
-                  //   "assets/images/settings/ic_notifications.svg",
-                  //   subTitle: 'label_change_your_notification_settings'.tr,
-                  //   onClickAction: () => {
-                  //     debugPrint("ItemMyPrescription click"),
-                  //     Get.toNamed(
-                  //       PrescriptionList.PATH,
-                  //     )
-                  //   },
-                  // ),
+
                   ItemHealthRecordHome(
                     'label_delete_account'.tr,
                     "assets/images/settings/ic_delete_account.svg",

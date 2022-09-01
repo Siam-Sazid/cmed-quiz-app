@@ -8,8 +8,8 @@ class CMEDTextUtils {
       fontWeight: FontWeight.w700);
   static var inputTextLabelStyle = const TextStyle(
       color: CMEDColor.textFieldTextColor,
-      fontSize: 14,
-      fontWeight: FontWeight.w700,
+      fontSize: 12,
+      fontWeight: FontWeight.w600,
   );
   static var measurementResultValueStyle = const TextStyle(color: CMEDColor.primaryColor, fontSize: 18, fontWeight: FontWeight.w500);
   static var inputTextLabelStyleForProfileTitle = const TextStyle(
@@ -29,6 +29,12 @@ class CMEDTextUtils {
       color: CMEDColor.textFieldTextColor,
       fontSize: 14,
       fontWeight: FontWeight.w700);
+
+  static var listItemTextStyle = const TextStyle(
+      color: CMEDColor.textFieldTextColor,
+      fontSize: 12,
+      fontWeight: FontWeight.w600);
+
   static var itemSubtitleTextStyle = const TextStyle(
       color: CMEDColor.textFieldTextColor,
       fontSize: 12,

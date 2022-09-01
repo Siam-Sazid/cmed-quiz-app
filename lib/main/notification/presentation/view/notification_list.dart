@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import '../../../../widget/cmed_header_with_back.dart';
+import '../../../../widget/no_data_available.dart';
 import '../../domain/dto/notification_dto.dart';
 import '../controller/notification_list_controller.dart';
 import 'item_notification.dart';
@@ -25,33 +26,46 @@ class NotificationList extends GetView<NotificationListController> {
               height: 8,
             ),
             Obx(
-              () => Expanded(
-                child: Stack(
-                  children: [
-                    ListView.builder(
-                      itemCount: controller.notificationList.length,
-                      itemBuilder: (BuildContext context, int index) {
-                        return ItemNotification(
-                          controller.notificationList[index],
-                          onClickAction: () => {
-                            Get.toNamed(NotificationDetails.PATH, arguments: [
-                              {
-                                NOTIFICATION_ID:
-                                controller.notificationList[index].id
-                              }
-                            ])
-                          },
-                        );
-                      },
-                    ),
-                    Visibility(
-                        visible: controller.isLoading.value,
-                        child:
-                        const Center(child: CircularProgressIndicator())),
-                  ],
+              () => Visibility(
+                visible: controller.isLoading.value ||  controller.notificationList.isNotEmpty,
+                child: Expanded(
+                  child: Stack(
+                    children: [
+                      ListView.builder(
+                        itemCount: controller.notificationList.length,
+                        itemBuilder: (BuildContext context, int index) {
+                          return ItemNotification(
+                            controller.notificationList[index],
+                            onClickAction: () => {
+                              Get.toNamed(NotificationDetails.PATH, arguments: [
+                                {
+                                  NOTIFICATION_ID:
+                                  controller.notificationList[index].id
+                                }
+                              ])
+                            },
+                          );
+                        },
+                      ),
+                      Visibility(
+                          visible: controller.isLoading.value,
+                          child:
+                          const Center(child: CircularProgressIndicator())),
+                    ],
+                  ),
                 ),
               ),
             ),
+            Obx(() => Visibility(
+                visible: !controller.isLoading.value  && controller.notificationList.isEmpty,
+                child: const SizedBox(
+                  height: 8.0,
+                ))),
+            Obx(() => Visibility(
+                visible: !controller.isLoading.value && controller.notificationList.isEmpty,
+                child: NoDataView(
+                  message: 'message_no_notification'.tr,
+                ))),
           ],
         ),
       ),

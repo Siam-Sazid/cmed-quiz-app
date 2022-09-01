@@ -7,7 +7,6 @@ import '../domain/dto/measurement_dto.dart';
 import 'i_screening_report_base_repository.dart';
 
 class ScreeningReportRepository implements IScreeningReportBaseRepository {
-
   final IScreeningReportRemoteDataProvider provider;
 
   ScreeningReportRepository(this.provider);
@@ -15,7 +14,8 @@ class ScreeningReportRepository implements IScreeningReportBaseRepository {
   @override
   Future<List<MeasurementDTO>?> receiveData(String param) async {
     try {
-      Response<GetMeasurementResponseDTO?>? response = await provider.receiveData(param);
+      Response<GetMeasurementResponseDTO?>? response =
+          await provider.receiveData(param);
       if (response == null) return null;
       if (response.status.hasError) {
         return null;
@@ -26,16 +26,22 @@ class ScreeningReportRepository implements IScreeningReportBaseRepository {
       debugPrint("$e");
       return null;
     }
-
   }
 
   @override
-  Future<MeasurementDTO> sendData(String param, dynamic data) async {
-    final response = await provider.receiveData(param);
-    if (response.status.hasError) {
-      return Future.error(response.statusText!);
-    } else {
-      return response.body;
+  Future<MeasurementDTO?> sendData(String param, dynamic data) async {
+    try {
+      Response<MeasurementDTO?>? response =
+          await provider.sendData(param, data);
+      if (response == null) return null;
+      if (response.status.hasError) {
+        return null;
+      } else {
+        return response.body;
+      }
+    } catch (e) {
+      debugPrint("$e");
+      return null;
     }
   }
 }

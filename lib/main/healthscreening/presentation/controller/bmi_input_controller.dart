@@ -1,12 +1,172 @@
-
+import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
+import '../../../../api/all_url.dart';
 import '../../../../base/base_controller.dart';
-import '../../../../base/base_repositroy.dart';
+import '../../../healthrecord/data/screening_report_repository.dart';
+import '../../../healthrecord/domain/dto/measurement_dto.dart';
+import '../../measurementconstants.dart';
 
 class BmiInputController extends IBaseController {
-  var isLoggedIn = false.obs;
-  final IBaseRepository repository;
+  final ScreeningReportRepository repository;
 
   BmiInputController({required this.repository});
+
+  final GlobalKey<FormState> screeningReportFormKey = GlobalKey<FormState>();
+
+  late TextEditingController heightInFeetEditTextController;
+  late TextEditingController heightInInchEditTextController;
+  late TextEditingController heightInCentimeterEditTextController;
+  late TextEditingController weightEditTextController;
+
+  var heightInCentimeter = ''.obs;
+  var weight = ''.obs;
+  var weightUnit = BmiUnit.KG.name.obs;
+  var heightUnit = BmiUnit.FEET_INCH.name.obs;
+
+  var screeningReport = MeasurementDTO().obs;
+
+  @override
+  void onInit() {
+    super.onInit();
+    heightInFeetEditTextController = TextEditingController();
+    heightInInchEditTextController = TextEditingController();
+    heightInCentimeterEditTextController = TextEditingController();
+    weightEditTextController = TextEditingController();
+  }
+
+  String? validateHeightInFeet(String value) {
+    if (!GetUtils.isNumericOnly(value)) {
+      return 'error_message_invalid_range'.tr;
+    }
+    if (GetUtils.isGreaterThan(
+            double.parse(value), MeasurementConstant.HEIGHT_FEET_MAX) ||
+        GetUtils.isLowerThan(
+            double.parse(value), MeasurementConstant.HEIGHT_FEET_MIN)) {
+      return 'error_message_invalid_range'.tr;
+    }
+    return null;
+  }
+
+  String? validateHeightInInch(String value) {
+    if (!GetUtils.isNum(value)) {
+      return 'error_message_invalid_range'.tr;
+    }
+    if (GetUtils.isGreaterThan(
+            double.parse(value), MeasurementConstant.HEIGHT_INCH_MAX) ||
+        GetUtils.isLowerThan(
+            double.parse(value), MeasurementConstant.HEIGHT_INCH_MIN)) {
+      return 'error_message_invalid_range'.tr;
+    }
+    return null;
+  }
+
+  String? validateHeightInCentimeter(String value) {
+    if (!GetUtils.isNum(value)) {
+      return 'error_message_invalid_range'.tr;
+    }
+    if (GetUtils.isGreaterThan(
+            double.parse(value), MeasurementConstant.HEIGHT_CENTIMETER_MAX) ||
+        GetUtils.isLowerThan(
+            double.parse(value), MeasurementConstant.HEIGHT_CENTIMETER_MIN)) {
+      return 'error_message_invalid_range'.tr;
+    }
+    return null;
+  }
+
+  String? validateWeight(String value) {
+    if (!GetUtils.isNum(value)) {
+      return 'error_message_invalid_range'.tr;
+    }
+    if (GetUtils.isGreaterThan(
+            double.parse(value), MeasurementConstant.WEIGHT_MAX) ||
+        GetUtils.isLowerThan(
+            double.parse(value), MeasurementConstant.WEIGHT_MIN)) {
+      return 'error_message_invalid_range'.tr;
+    }
+    return null;
+  }
+
+  void sendMeasurement() {
+    if (isLoading.isTrue) return;
+    final isValid = screeningReportFormKey.currentState!.validate();
+    if (!isValid) return;
+    screeningReportFormKey.currentState!.save();
+
+    isLoading.value = true;
+
+    var measurement = MeasurementDTO(
+        userId: selectedUserDTO?.loggedUserProfile?.userId,
+        measurementTypeCodeId: MeasurementType.BMI.value,
+        measuredAt: DateTime.now().millisecondsSinceEpoch,
+        inputs: {
+          BmiAttribute.HEIGHT.name: getHeightInCentimeter(),
+          BmiAttribute.WEIGHT.name: getWeightInKg(),
+        });
+
+    repository
+        .sendData(AllUrl.addMeasurementUrl(), (measurement).toJson())
+        .then((value) {
+      debugPrint(value?.toJson().toString());
+      isLoading.value = false;
+      if (value != null) {
+        screeningReport.value = value;
+        isSuccess.value = true;
+      }
+    });
+  }
+
+  @override
+  void onClose() {
+    super.onClose();
+    heightInFeetEditTextController.dispose();
+    heightInInchEditTextController.dispose();
+    heightInCentimeterEditTextController.dispose();
+    weightEditTextController.dispose();
+  }
+
+  toggleHeightUnit() {
+    if(heightUnit.value == BmiUnit.FEET_INCH.name) {
+      var value = getHeightInCentimeter();
+      heightUnit.value = BmiUnit.CENTIMETER.name;
+      heightInCentimeterEditTextController.text = value.toStringAsFixed(value.truncateToDouble() == value ? 0 : 2);
+    } else {
+      heightUnit.value = BmiUnit.FEET_INCH.name;
+
+      var feet = double.parse(heightInCentimeterEditTextController.value.text) / 30.48;
+      heightInFeetEditTextController.text = feet.toStringAsFixed(feet.truncateToDouble() == feet ? 0 : 0);
+
+
+      var inch = ((double.parse(heightInCentimeterEditTextController.value.text) * 0.393701) % 12);
+      heightInInchEditTextController.text = inch.toStringAsFixed(inch.truncateToDouble() == inch ? 0 : 2);
+    }
+  }
+
+  toggleWeightUnit() {
+    if(weightUnit.value == BmiUnit.KG.name) {
+      weightUnit.value = BmiUnit.LB.name;
+      var value = double.parse(weightEditTextController.value.text) * 2.205;
+      weightEditTextController.text = value.toStringAsFixed(value.truncateToDouble() == value ? 0 : 2);
+    } else {
+      var value = getWeightInKg();
+      weightUnit.value = BmiUnit.KG.name;
+      weightEditTextController.text = value.toStringAsFixed(value.truncateToDouble() == value ? 0 : 2);
+    }
+  }
+
+  num getHeightInCentimeter() {
+    if(heightUnit.value == BmiUnit.CENTIMETER.name) {
+      return double.parse(heightInCentimeterEditTextController.value.text);
+    } else {
+      return ((double.parse(heightInFeetEditTextController.value.text) * 12.0) + double.parse(heightInInchEditTextController.value.text)) * 2.54;
+    }
+  }
+
+  num getWeightInKg() {
+    if(weightUnit.value == BmiUnit.KG.name) {
+      return double.parse(weightEditTextController.value.text);
+    } else {
+      return double.parse(weightEditTextController.value.text) / 2.205;
+    }
+  }
 }
