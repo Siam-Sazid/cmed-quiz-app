@@ -2,6 +2,7 @@ import 'package:cmed_user_app_flutter/main/healthrecord/domain/dto/doctor_dto.da
 import 'package:cmed_user_app_flutter/main/healthrecord/presentation/view/prescription_details.dart';
 import 'package:cmed_user_app_flutter/widget/bottomsheet/doctor_list_bottom_sheet.dart';
 import 'package:cmed_user_app_flutter/widget/cmed_white_elevated_icon_button.dart';
+import 'package:cmed_user_app_flutter/widget/no_data_available.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
@@ -31,8 +32,7 @@ class PrescriptionList extends GetView<PrescriptionListController> {
               height: 8,
             ),
             Padding(
-              padding:
-                  const EdgeInsets.symmetric(horizontal: 12.0, vertical: 8),
+              padding: const EdgeInsets.symmetric(horizontal: 12.0, vertical: 8),
               child: CMEDFromToDatePicker(
                 onClickFromDate: () => {
                   debugPrint("onClickFromDate click"),
@@ -43,8 +43,7 @@ class PrescriptionList extends GetView<PrescriptionListController> {
               ),
             ),
             Padding(
-              padding:
-                  const EdgeInsets.symmetric(horizontal: 12.0, vertical: 2),
+              padding: const EdgeInsets.symmetric(horizontal: 12.0, vertical: 2),
               child: CMEDFilteringAndSortOption(
                 SizedBox(
                   width: MediaQuery.of(context).size.width,
@@ -66,40 +65,48 @@ class PrescriptionList extends GetView<PrescriptionListController> {
               ),
             ),
             Obx(
-              () => Expanded(
-                child: Stack(
-                  children: [
-                    ListView.builder(
-                      itemCount: controller.prescriptionList.length,
-                      itemBuilder: (BuildContext context, int index) {
-                        return ItemPrescription(
-                          controller.prescriptionList[index],
-                          onClickAction: () => {
-                            Get.toNamed(PrescriptionDetails.PATH, arguments: [
-                              {
-                                PRESCRIPTION: controller.prescriptionList[index]
-                              }
-                            ])
-                          },
-                        );
-                      },
-                    ),
-                    Visibility(
-                        visible: controller.isLoading.value,
-                        child:
-                            const Center(child: CircularProgressIndicator())),
-                  ],
+              () => Visibility(
+                visible: controller.isLoading.value || controller.prescriptionList.isNotEmpty,
+                child: Expanded(
+                  child: Stack(
+                    children: [
+                      ListView.builder(
+                        itemCount: controller.prescriptionList.length,
+                        itemBuilder: (BuildContext context, int index) {
+                          return ItemPrescription(
+                            controller.prescriptionList[index],
+                            onClickAction: () => {
+                              Get.toNamed(PrescriptionDetails.PATH, arguments: [
+                                {PRESCRIPTION: controller.prescriptionList[index]}
+                              ])
+                            },
+                          );
+                        },
+                      ),
+                      Visibility(visible: controller.isLoading.value, child: const Center(child: CircularProgressIndicator())),
+
+                    ],
+                  ),
                 ),
               ),
             ),
+
+           Obx(() =>  Visibility(
+                visible:  !controller.isLoading.value && controller.prescriptionList.isEmpty,
+                child: const SizedBox(
+                  height: 8.0,
+                ))),
+        Obx(() => Visibility(
+                visible: !controller.isLoading.value && controller.prescriptionList.isEmpty,
+                child: NoDataView(
+                  message: 'message_no_prescription'.tr,
+                ))),
             Padding(
-              padding:
-                  const EdgeInsets.symmetric(vertical: 8.0, horizontal: 12.0),
+              padding: const EdgeInsets.symmetric(vertical: 8.0, horizontal: 12.0),
               child: Row(
                 children: [
                   Expanded(
-                    child: CMEDWhiteIconElevatedButton('label_upload'.tr,
-                        () => {}, Icons.file_upload_outlined),
+                    child: CMEDWhiteIconElevatedButton('label_upload'.tr, () => {}, Icons.file_upload_outlined),
                   ),
                 ],
               ),

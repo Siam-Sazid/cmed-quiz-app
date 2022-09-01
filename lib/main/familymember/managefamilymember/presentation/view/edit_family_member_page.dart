@@ -1,13 +1,15 @@
 import 'package:cached_network_image/cached_network_image.dart';
-import 'package:cmed_user_app_flutter/utils/utils.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:get/get.dart';
 import '../../../../../utils/color_util.dart';
+import '../../../../../utils/utils.dart';
 import '../../../../../widget/cmed_dropdown_view.dart';
 import '../../../../../widget/cmed_header_with_back.dart';
 import '../../../../../widget/cmed_text_field.dart';
 import '../../../../../widget/cmed_white_elevated_button.dart';
+import '../../../../home/bindings/home_binding.dart';
+import '../../../../home/presentation/view/home_page.dart';
 import '../../../../masterdata/domain/dto/master_data_dto.dart';
 import '../controller/edit_family_member_controller.dart';
 
@@ -194,8 +196,7 @@ class EditFamilyMemberPage extends GetView<EditFamilyMemberController> {
                                 padding: const EdgeInsets.symmetric(
                                     vertical: 0.0, horizontal: 12),
                                 child: CMEDTextField("",
-                                    textEditingController:
-                                        controller.ageController),
+                                    textEditingController: controller.ageController),
                               ),
                               const SizedBox(
                                 height: 8.0,
@@ -223,7 +224,9 @@ class EditFamilyMemberPage extends GetView<EditFamilyMemberController> {
                                 dropdownTitle: "Gender",
                                 onItemSelected: (item) {
                                   MasterDataDTO data = item;
+                                  controller.gender= data.value;
                                   debugPrint(
+
                                       "item: ${data.labelEn} value: ${data.value}");
                                 },
                               ),
@@ -252,6 +255,7 @@ class EditFamilyMemberPage extends GetView<EditFamilyMemberController> {
                                 dropdownTitle: "Sister",
                                 onItemSelected: (item) {
                                   MasterDataDTO data = item;
+                                  controller.relation = item.value;
                                   debugPrint(
                                       "item: ${data.labelEn} value: ${data.value}");
                                 },
@@ -274,15 +278,32 @@ class EditFamilyMemberPage extends GetView<EditFamilyMemberController> {
                 Padding(
                   padding: const EdgeInsets.symmetric(
                       vertical: 8.0, horizontal: 12.0),
-                  child: Row(
-                    children: [
-                      Expanded(
-                        child: CMEDWhiteElevatedButton(
-                          'label_update'.tr,
-                          () => {},
+                  child: Stack(
+                    children:[ Row(
+                      children: [
+                        Expanded(
+                          child: CMEDWhiteElevatedButton(
+                            'label_update'.tr,
+                            () => {
+                              controller.updateMember()
+                            },
+                          ),
                         ),
-                      ),
-                    ],
+                      ],
+                    ),
+                      Obx(() {
+                        if (controller.isSuccess.value) {
+                          Future.delayed(Duration.zero, () async {
+                            Get.off(HomePage(),
+                                binding: HomeBinding());
+                          });
+                        }
+                        return Visibility(
+                            visible: controller.isLoading.value,
+                            child: const Center(
+                                child: CircularProgressIndicator()));
+                      }),
+          ],
                   ),
                 ),
               ],

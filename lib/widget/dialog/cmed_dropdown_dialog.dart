@@ -2,7 +2,6 @@ import 'package:cmed_user_app_flutter/widget/cmed_dropdown_view.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import '../../main/masterdata/domain/dto/master_data_dto.dart';
-import '../../main/masterdata/view/item_master_data.dart';
 import '../../main/masterdata/view/master_data_list.dart';
 import '../../utils/color_util.dart';
 import '../../utils/text_utils.dart';
@@ -103,7 +102,9 @@ class CMEDDropdownDialog{
             crossAxisAlignment: CrossAxisAlignment.start,
             mainAxisAlignment: MainAxisAlignment.start,
             children: [
-
+              const SizedBox(
+                height: 8.0,
+              ),
               Visibility(
                   visible: labelText != null,
                   child: Text(

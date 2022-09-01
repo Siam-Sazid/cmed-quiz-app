@@ -1,32 +1,21 @@
+import 'package:get/get.dart';
+
 import '../../../../base/base_repositroy.dart';
 import '../../../../data/data_provider.dart';
-import '../../login/domain/dto/user_dto.dart';
 
 class ChangedPasswordRepository implements IBaseRepository {
-
   final IDataProvider provider;
 
   ChangedPasswordRepository(this.provider);
 
   @override
-  Future<List<LoggedUserDTO>?> receiveData(String param) async {
-    final response = await provider.receiveData(param);
-    if (response == null) return null;
-    print("response:$response");
-    if (response.status.hasError) {
-      return null;
-    } else {
-      return response.body;
-    }
+  Future<void> receiveData(String param) async {
+    return;
   }
 
   @override
-  Future<LoggedUserDTO> sendData(String param, dynamic data) async {
-    final response = await provider.receiveData(param);
-    if (response.status.hasError) {
-      return Future.error(response.statusText!);
-    } else {
-      return response.body;
-    }
+  Future<bool> sendData(String param, dynamic data) async {
+    final Response<dynamic> response = await provider.sendData(param, data);
+    return response.isOk;
   }
 }

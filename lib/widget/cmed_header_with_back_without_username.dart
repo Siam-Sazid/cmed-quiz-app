@@ -45,15 +45,6 @@ class CMEDHeaderWithBackWithOutUserName extends StatelessWidget {
               ),
             ],
           ),
-          // InkWell(
-          //   splashColor: CMEDColor.accentBackgroundColor,
-          //   onTap: () {
-          //     if (onClickAction != null) {
-          //       onClickAction!();
-          //     }
-          //   },
-          //   child:
-          // ),
           const SizedBox(
             height: 4,
           ),
