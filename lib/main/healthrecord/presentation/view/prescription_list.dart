@@ -31,37 +31,43 @@ class PrescriptionList extends GetView<PrescriptionListController> {
             const SizedBox(
               height: 8,
             ),
-            Padding(
-              padding: const EdgeInsets.symmetric(horizontal: 12.0, vertical: 8),
-              child: CMEDFromToDatePicker(
-                onClickFromDate: () => {
-                  debugPrint("onClickFromDate click"),
-                },
-                onClickToDate: () => {
-                  debugPrint("onClickToDate click"),
-                },
+            Visibility(
+              visible: false,
+              child: Padding(
+                padding: const EdgeInsets.symmetric(horizontal: 12.0, vertical: 8),
+                child: CMEDFromToDatePicker(
+                  onClickFromDate: () => {
+                    debugPrint("onClickFromDate click"),
+                  },
+                  onClickToDate: () => {
+                    debugPrint("onClickToDate click"),
+                  },
+                ),
               ),
             ),
-            Padding(
-              padding: const EdgeInsets.symmetric(horizontal: 12.0, vertical: 2),
-              child: CMEDFilteringAndSortOption(
-                SizedBox(
-                  width: MediaQuery.of(context).size.width,
-                  height: 420,
-                  child: DoctorListBottomSheet(
-                    doctorList: [
-                      DoctorDTO(0, 'Dr. Alamgir', 'CMED', 1234, 0, 'uuid'),
-                      DoctorDTO(1, 'Dr. Mahfuj', 'CMED', 1235, 0, 'uuid'),
-                      DoctorDTO(2, 'Dr. Yeasser', 'CMED', 1236, 0, 'uuid'),
-                    ],
+            Visibility(
+              visible: false,
+              child: Padding(
+                padding: const EdgeInsets.symmetric(horizontal: 12.0, vertical: 2),
+                child: CMEDFilteringAndSortOption(
+                  SizedBox(
+                    width: MediaQuery.of(context).size.width,
+                    height: 420,
+                    child: DoctorListBottomSheet(
+                      doctorList: [
+                        DoctorDTO(0, 'Dr. Alamgir', 'CMED', 1234, 0, 'uuid'),
+                        DoctorDTO(1, 'Dr. Mahfuj', 'CMED', 1235, 0, 'uuid'),
+                        DoctorDTO(2, 'Dr. Yeasser', 'CMED', 1236, 0, 'uuid'),
+                      ],
+                    ),
                   ),
+                  onClickSortButton: () => {
+                    debugPrint("onClickSortButton click"),
+                  },
+                  onClickFilterButton: () => {
+                    debugPrint("onClickFilterButton click"),
+                  },
                 ),
-                onClickSortButton: () => {
-                  debugPrint("onClickSortButton click"),
-                },
-                onClickFilterButton: () => {
-                  debugPrint("onClickFilterButton click"),
-                },
               ),
             ),
             Obx(
@@ -101,14 +107,17 @@ class PrescriptionList extends GetView<PrescriptionListController> {
                 child: NoDataView(
                   message: 'message_no_prescription'.tr,
                 ))),
-            Padding(
-              padding: const EdgeInsets.symmetric(vertical: 8.0, horizontal: 12.0),
-              child: Row(
-                children: [
-                  Expanded(
-                    child: CMEDWhiteIconElevatedButton('label_upload'.tr, () => {}, Icons.file_upload_outlined),
-                  ),
-                ],
+            Visibility(
+              visible: false,
+              child: Padding(
+                padding: const EdgeInsets.symmetric(vertical: 8.0, horizontal: 12.0),
+                child: Row(
+                  children: [
+                    Expanded(
+                      child: CMEDWhiteIconElevatedButton('label_upload'.tr, () => {}, Icons.file_upload_outlined),
+                    ),
+                  ],
+                ),
               ),
             ),
           ],

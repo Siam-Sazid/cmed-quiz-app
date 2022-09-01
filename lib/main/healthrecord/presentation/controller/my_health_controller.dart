@@ -26,27 +26,47 @@ class MyHealthController extends IBaseController {
       {required this.myHealthRepository,
       required this.screeningReportRepository});
 
-
   @override
   void onInit() {
     super.onInit();
-    height.value = "${Utils.getFeetFromCentimeter(selectedUserDTO?.loggedUserProfile?.height)}' ${Utils.getInchFromCentimeter(selectedUserDTO?.loggedUserProfile?.height).toStringAsFixed(2)}''".replaceAll(".00", "");
+    height.value =
+        "${Utils.getFeetFromCentimeter(selectedUserDTO?.loggedUserProfile?.height)}' ${Utils.getInchFromCentimeter(selectedUserDTO?.loggedUserProfile?.height).toStringAsFixed(2)}''"
+            .replaceAll(".00", "");
     getScreeningReports();
   }
 
   getScreeningReports() {
     if (isLoading.isTrue) return;
     isLoading.value = true;
-    screeningReportRepository.receiveData(AllUrl.getMeasurementsUrl(selectedUserDTO?.loggedUserProfile?.userId??0, ApiConstant.DEFAULT_PAGE_NUMBER, ApiConstant.LAST_FIVE_MEASUREMENT)).then((value) {
+    screeningReportRepository
+        .receiveData(AllUrl.getLastMeasurementsUrl(
+            selectedUserDTO?.loggedUserProfile?.userId ?? 0,
+            ApiConstant.DEFAULT_PAGE_NUMBER,
+            ApiConstant.LAST_MEASUREMENT))
+        .then((value) {
       isLoading.value = false;
 
-      var m = (value as List<MeasurementDTO>).distinctBy((e) => e.measurementTypeCode!).toList();
+      var m = (value as List<MeasurementDTO>)
+          .where((element) =>
+              element.measurementTypeCode == MeasurementType.BMI.name ||
+              element.measurementTypeCode == MeasurementType.TEMP.name ||
+              element.measurementTypeCode == MeasurementType.BP.name ||
+              element.measurementTypeCode == MeasurementType.SpO2.name ||
+              element.measurementTypeCode == MeasurementType.BLOOD_SUGAR.name ||
+              element.measurementTypeCode == MeasurementType.PULSE_RATE.name)
+          .toList();
+
       measurementList.value = m;
-      bmi.value = m.firstWhere((element) => element.measurementTypeCode == MeasurementType.BMI.name);
-      temperature.value = m.firstWhere((element) => element.measurementTypeCode == MeasurementType.TEMP.name);
-      bp.value = m.firstWhere((element) => element.measurementTypeCode == MeasurementType.BP.name);
-      glucose.value = m.firstWhere((element) => element.measurementTypeCode == MeasurementType.BLOOD_SUGAR.name);
-      pulse.value = m.firstWhere((element) => element.measurementTypeCode == MeasurementType.PULSE_RATE.name);
+      bmi.value = m.firstWhere(
+          (element) => element.measurementTypeCode == MeasurementType.BMI.name);
+      temperature.value = m.firstWhere((element) =>
+          element.measurementTypeCode == MeasurementType.TEMP.name);
+      bp.value = m.firstWhere(
+          (element) => element.measurementTypeCode == MeasurementType.BP.name);
+      glucose.value = m.firstWhere((element) =>
+          element.measurementTypeCode == MeasurementType.BLOOD_SUGAR.name);
+      pulse.value = m.firstWhere((element) =>
+          element.measurementTypeCode == MeasurementType.PULSE_RATE.name);
       debugPrint(value.toString());
     });
   }

@@ -28,33 +28,39 @@ class ScreeningReportList extends GetView<ScreeningReportListController> {
             const SizedBox(
               height: 8,
             ),
-            Padding(
-              padding: const EdgeInsets.symmetric(horizontal: 12.0, vertical: 8),
-              child: CMEDFromToDatePicker(
-                onClickFromDate: () => {
-                  debugPrint("onClickFromDate click"),
-                },
-                onClickToDate: () => {
-                  debugPrint("onClickToDate click"),
-                },
+            Visibility(
+              visible: false,
+              child: Padding(
+                padding: const EdgeInsets.symmetric(horizontal: 12.0, vertical: 8),
+                child: CMEDFromToDatePicker(
+                  onClickFromDate: () => {
+                    debugPrint("onClickFromDate click"),
+                  },
+                  onClickToDate: () => {
+                    debugPrint("onClickToDate click"),
+                  },
+                ),
               ),
             ),
-            Padding(
-              padding: const EdgeInsets.symmetric(horizontal: 12.0, vertical: 2),
-              child: CMEDFilteringAndSortOption(
-                SizedBox(
-                  width: MediaQuery.of(context).size.width,
-                  height: 240,
-                  child: const Card(
-                    child: Text('Screening Report filtering'),
+            Visibility(
+              visible: false,
+              child: Padding(
+                padding: const EdgeInsets.symmetric(horizontal: 12.0, vertical: 2),
+                child: CMEDFilteringAndSortOption(
+                  SizedBox(
+                    width: MediaQuery.of(context).size.width,
+                    height: 240,
+                    child: const Card(
+                      child: Text('Screening Report filtering'),
+                    ),
                   ),
+                  onClickSortButton: () => {
+                    debugPrint("onClickSortButton click"),
+                  },
+                  onClickFilterButton: () => {
+                    debugPrint("onClickFilterButton click"),
+                  },
                 ),
-                onClickSortButton: () => {
-                  debugPrint("onClickSortButton click"),
-                },
-                onClickFilterButton: () => {
-                  debugPrint("onClickFilterButton click"),
-                },
               ),
             ),
             Obx(
@@ -92,13 +98,16 @@ class ScreeningReportList extends GetView<ScreeningReportListController> {
                 child: NoDataView(
                   message: 'message_no_measurement'.tr,
                 ))),
-            Row(
-              children: [
-                Expanded(
-                    child: Padding(
-                        padding: const EdgeInsets.symmetric(vertical: 12.0, horizontal: 12.0), child: CMEDWhiteIconElevatedButton('label_download'.tr, () => {}, Icons.calendar_today_outlined))),
-                Expanded(child: Padding(padding: const EdgeInsets.symmetric(vertical: 4.0, horizontal: 12.0), child: CMEDWhiteIconElevatedButton('label_share'.tr, () => {}, Icons.share))),
-              ],
+            Visibility(
+              visible: false,
+              child: Row(
+                children: [
+                  Expanded(
+                      child: Padding(
+                          padding: const EdgeInsets.symmetric(vertical: 12.0, horizontal: 12.0), child: CMEDWhiteIconElevatedButton('label_download'.tr, () => {}, Icons.calendar_today_outlined))),
+                  Expanded(child: Padding(padding: const EdgeInsets.symmetric(vertical: 4.0, horizontal: 12.0), child: CMEDWhiteIconElevatedButton('label_share'.tr, () => {}, Icons.share))),
+                ],
+              ),
             ),
           ],
         ),

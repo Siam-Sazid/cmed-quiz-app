@@ -229,21 +229,24 @@ class ScreeningReportDetails extends GetView<ScreeningReportDetailsController> {
                   ),
                 ),
               ),
-              Row(
-                children: [
-                  Expanded(
-                      child: Padding(
-                          padding: const EdgeInsets.symmetric(
-                              vertical: 12.0, horizontal: 12.0),
-                          child: CMEDWhiteIconElevatedButton('label_download'.tr,
-                              () => {}, Icons.calendar_today_outlined))),
-                  Expanded(
-                      child: Padding(
-                          padding: const EdgeInsets.symmetric(
-                              vertical: 4.0, horizontal: 12.0),
-                          child: CMEDWhiteIconElevatedButton(
-                              'label_share'.tr, () => {}, Icons.share))),
-                ],
+              Visibility(
+                visible: false,
+                child: Row(
+                  children: [
+                    Expanded(
+                        child: Padding(
+                            padding: const EdgeInsets.symmetric(
+                                vertical: 12.0, horizontal: 12.0),
+                            child: CMEDWhiteIconElevatedButton('label_download'.tr,
+                                () => {}, Icons.calendar_today_outlined))),
+                    Expanded(
+                        child: Padding(
+                            padding: const EdgeInsets.symmetric(
+                                vertical: 4.0, horizontal: 12.0),
+                            child: CMEDWhiteIconElevatedButton(
+                                'label_share'.tr, () => {}, Icons.share))),
+                  ],
+                ),
               ),
             ],
           ),
