@@ -8,6 +8,10 @@ class AllUrl {
     return "oauth/token?grant_type=password&client_id=$clientId&client_secret=$clientSecret&lang=${language ?? 'en'}&username=$userName&password=$password";
   }
 
+  static changePassword(String currentPassword,String newPassword){
+    return "api/v6/change-password?current_password=$currentPassword&new_password=$newPassword";
+  }
+
   static String getProfileUrl(){
     return "api/v6/profiles/me";
   }
