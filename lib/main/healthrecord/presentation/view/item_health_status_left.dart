@@ -16,9 +16,9 @@ class ItemHealthStatusLeft extends StatelessWidget {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          const Text(
-            '23.6',
-            style: TextStyle(
+          Text(
+            item.getMeasurementValueString().isNotEmpty ? item.getMeasurementValueString() : '--',
+            style: const TextStyle(
               fontSize: 18.0,
               color: CMEDColor.primaryColor,
               fontWeight: FontWeight.bold,
@@ -36,9 +36,9 @@ class ItemHealthStatusLeft extends StatelessWidget {
                 padding: const EdgeInsets.all(4),
                 width: 46,
                 height: 46,
-                child: const Text(
-                  'BMI',
-                  style: TextStyle(
+                child: Text(
+                  item.getShortName().isNotEmpty ? item.getShortName() : '--',
+                  style: const TextStyle(
                     fontSize: 18.0,
                     color: CMEDColor.primaryColor,
                     fontWeight: FontWeight.bold,
@@ -46,15 +46,15 @@ class ItemHealthStatusLeft extends StatelessWidget {
                 ),
               ),
               Container(
-                  decoration: const BoxDecoration(
+                  decoration: BoxDecoration(
                       borderRadius:
-                          BorderRadius.horizontal(right: Radius.circular(4)),
-                      color: CMEDColor.colorGreen),
+                          const BorderRadius.horizontal(right: Radius.circular(4)),
+                      color: Color(item.getColorCode())),
                   alignment: Alignment.center,
                   padding: const EdgeInsets.all(12),
                   width: 46,
                   height: 46,
-                  child: SvgPicture.asset("assets/images/healthrecord/ic_check.svg"))
+                  child: SvgPicture.asset(item.getStatusAssetPath()))
             ],
           ),
         ],

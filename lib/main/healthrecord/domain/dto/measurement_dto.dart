@@ -1,5 +1,6 @@
 import 'package:cmed_user_app_flutter/main/masterdata/domain/dto/master_data_dto.dart';
 import 'package:flutter/material.dart';
+import 'package:permission_handler/permission_handler.dart';
 
 import '../../../../base/base_dto.dart';
 import '../../../../common/dto/location_dto.dart';
@@ -171,7 +172,7 @@ class MeasurementDTO extends BaseDTO {
   static List<MeasurementDTO> listFromJson(list) =>
       List<MeasurementDTO>.from(list.map((x) => MeasurementDTO.fromJson(x)));
 
-  String getMeasurementValueString() {
+  String getMeasurementValueWithUnitString() {
     String value = "";
     if (measurementTypeCodeId == MeasurementType.BP.value) {
       value = '${inputs!["SYSTOLIC"]}/${inputs!["DIASTOLIC"]} mmHg'
@@ -180,7 +181,7 @@ class MeasurementDTO extends BaseDTO {
       value = result?.value?.toStringAsFixed(
               result?.value?.truncateToDouble() == result?.value ? 0 : 2) ??
           "";
-    } else if (measurementTypeCodeId == MeasurementType.GLU.value) {
+    } else if (measurementTypeCodeId == MeasurementType.BLOOD_SUGAR.value) {
       value = '${inputs!["SUGAR"]} mmol/L';
     } else if (measurementTypeCodeId == MeasurementType.TEMP.value) {
       value = '${inputs!["TEMP"]}\u2109';
@@ -204,6 +205,39 @@ class MeasurementDTO extends BaseDTO {
     } else if (measurementTypeCodeId == MeasurementType.WAVE_COUNT.value) {}
     return value;
   }
+  String getMeasurementValueString() {
+    String value = "";
+    if (measurementTypeCodeId == MeasurementType.BP.value) {
+      value = '${inputs!["SYSTOLIC"]}/${inputs!["DIASTOLIC"]}'
+          .replaceAll(".0", "");
+    } else if (measurementTypeCodeId == MeasurementType.BMI.value) {
+      value = result?.value?.toStringAsFixed(
+              result?.value?.truncateToDouble() == result?.value ? 0 : 2) ??
+          "";
+    } else if (measurementTypeCodeId == MeasurementType.BLOOD_SUGAR.value) {
+      value = '${inputs!["SUGAR"]}';
+    } else if (measurementTypeCodeId == MeasurementType.TEMP.value) {
+      value = '${inputs!["TEMP"]}';
+    } else if (measurementTypeCodeId == MeasurementType.PULSE_RATE.value) {
+      value = '${inputs!["PULSE_RATE"]}';
+    } else if (measurementTypeCodeId ==
+        MeasurementType.RESPIRATION_RATE.value) {
+      value = '${inputs!["RESPIRATION_RATE"]}'.replaceAll(".0", "");
+    } else if (measurementTypeCodeId == MeasurementType.ECG.value) {
+    } else if (measurementTypeCodeId == MeasurementType.SpO2.value) {
+      value = '${inputs!["SPO2"]}';
+    } else if (measurementTypeCodeId == MeasurementType.MUAC.value) {
+      value = '${result?.value ?? ""}';
+    } else if (measurementTypeCodeId == MeasurementType.HFA.value) {
+      value = '${result?.value ?? ""}';
+    } else if (measurementTypeCodeId == MeasurementType.WFA.value) {
+      value = '${result?.value ?? ""}';
+    } else if (measurementTypeCodeId ==
+            MeasurementType.CORONA_COVID19_V2.value ||
+        measurementTypeCodeId == MeasurementType.COVID19.value) {
+    } else if (measurementTypeCodeId == MeasurementType.WAVE_COUNT.value) {}
+    return value;
+  }
 
   String getMeasurementUnitString() {
     String unit = "";
@@ -211,7 +245,7 @@ class MeasurementDTO extends BaseDTO {
       unit = 'mmHg';
     } else if (measurementTypeCodeId == MeasurementType.BMI.value) {
       unit = 'Ratio';
-    } else if (measurementTypeCodeId == MeasurementType.GLU.value) {
+    } else if (measurementTypeCodeId == MeasurementType.BLOOD_SUGAR.value) {
       unit = 'mmol/L';
     } else if (measurementTypeCodeId == MeasurementType.TEMP.value) {
       unit = 'Fahrenheit';
@@ -242,8 +276,32 @@ class MeasurementDTO extends BaseDTO {
     } else if (measurementTypeCodeId == MeasurementType.TEMP.value ||
         measurementTypeCodeId == MeasurementType.SpO2.value ||
         measurementTypeCodeId == MeasurementType.PULSE_RATE.value ||
-        measurementTypeCodeId == MeasurementType.GLU.value) {
+        measurementTypeCodeId == MeasurementType.BLOOD_SUGAR.value) {
       value = measurementTypeName;
+    }
+    return value;
+  }
+
+  String getShortName() {
+    String value = '';
+    if (measurementTypeCodeId == MeasurementType.BP.value) {
+      value = "BP";
+    } else if (measurementTypeCodeId == MeasurementType.BMI.value) {
+      value = "BMI";
+    } else if (measurementTypeCodeId == MeasurementType.BLOOD_SUGAR.value) {
+      value = "GLU";
+    } else if (measurementTypeCodeId == MeasurementType.ECG.value) {
+      value = "ECG";
+    } else if (measurementTypeCodeId == MeasurementType.TEMP.value) {
+      value = "TEM";
+    } else if (measurementTypeCodeId == MeasurementType.PULSE_RATE.value) {
+      value = "PUL";
+    } else if (measurementTypeCodeId == MeasurementType.COVID19.value || measurementTypeCodeId == MeasurementType.CORONA_COVID19_V2.value) {
+      value = "COV";
+    } else if (measurementTypeCodeId == MeasurementType.SpO2.value) {
+      value = "SpO2";
+    } else if (measurementTypeCodeId == MeasurementType.RESPIRATION_RATE.value) {
+      value = "RSP";
     }
     return value;
   }
@@ -291,7 +349,7 @@ class MeasurementDTO extends BaseDTO {
           "";
     } else if (measurementTypeCodeId == MeasurementType.TEMP.value) {
       value = "${inputs!["TEMP"]?.toStringAsFixed(inputs!["TEMP"]?.truncateToDouble() == inputs!["TEMP"] ? 0 : 2) ?? ""}°";
-    } else if (measurementTypeCodeId == MeasurementType.GLU.value) {
+    } else if (measurementTypeCodeId == MeasurementType.BLOOD_SUGAR.value) {
       value = inputs!["SUGAR"]?.toStringAsFixed(
               inputs!["SUGAR"]?.truncateToDouble() == inputs!["SUGAR"] ? 0 : 2) ??
           "";
@@ -353,23 +411,31 @@ class MeasurementDTO extends BaseDTO {
     if (measurementTypeCodeId == MeasurementType.BMI.value) {
       value = "Kilogram";
     } else {
-      value = getMeasurementValueString();
+      value = getMeasurementValueWithUnitString();
     }
     return value;
   }
 
   int getColorCode() {
-    return int.parse(result?.colorCode?.replaceAll('#', '0xff') ??
-        Colors.black54.toString());
+    return int.parse(result?.colorCode?.replaceAll('#', '0xff') ?? Colors.black54.value.toString());
   }
 
+  String getStatusAssetPath() {
+    var path = "";
+    if (result?.status?.toUpperCase() == "NORMAL") {
+      path = "assets/images/healthrecord/ic_check.svg";
+    } else {
+      path = "assets/images/healthrecord/ic_exclamatory.svg";
+    }
+    return path;
+  }
   String getAssetPath() {
     var path = "";
     if (measurementTypeCodeId == MeasurementType.BP.value) {
       path = "assets/images/screening/ic_bp.svg";
     } else if (measurementTypeCodeId == MeasurementType.BMI.value) {
       path = "assets/images/screening/ic_bmi.svg";
-    } else if (measurementTypeCodeId == MeasurementType.GLU.value) {
+    } else if (measurementTypeCodeId == MeasurementType.BLOOD_SUGAR.value) {
       path = "assets/images/screening/ic_glu.svg";
     } else if (measurementTypeCodeId == MeasurementType.TEMP.value) {
       path = "assets/images/screening/ic_temp.svg";
@@ -459,7 +525,7 @@ enum MeasurementType {
   BP(1),
   TEMP(2),
   BMI(3),
-  GLU(4),
+  BLOOD_SUGAR(4),
   PULSE_RATE(5),
   RESPIRATION_RATE(6),
   WAVE_COUNT(9),

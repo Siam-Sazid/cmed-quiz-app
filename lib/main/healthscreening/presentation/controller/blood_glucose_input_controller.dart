@@ -52,7 +52,7 @@ class BloodGlucoseInputController extends IBaseController {
 
     var measurement = MeasurementDTO(
         userId: selectedUserDTO?.loggedUserProfile?.userId,
-        measurementTypeCodeId: MeasurementType.GLU.value,
+        measurementTypeCodeId: MeasurementType.BLOOD_SUGAR.value,
         tag: getMeasurementTag(),
         measuredAt: DateTime.now().millisecondsSinceEpoch,
         inputs: {

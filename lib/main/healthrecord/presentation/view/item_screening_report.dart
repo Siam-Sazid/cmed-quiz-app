@@ -76,7 +76,7 @@ class ItemScreeningReport extends StatelessWidget {
                 padding: const EdgeInsets.all(12),
                 child: Row(
                   children: [
-                    Text(item.getMeasurementValueString()),
+                    Text(item.getMeasurementValueWithUnitString()),
                   ],
                 ),
               )
