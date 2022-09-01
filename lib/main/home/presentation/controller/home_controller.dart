@@ -1,6 +1,6 @@
 import 'dart:convert';
 import 'package:cmed_user_app_flutter/api/api_constant.dart';
-import 'package:cmed_user_app_flutter/enum/facility_enum.dart';
+import 'package:cmed_user_app_flutter/enum/referral_enum.dart';
 import 'package:cmed_user_app_flutter/main/auth/login/domain/dto/user_dto.dart';
 import 'package:cmed_user_app_flutter/main/notification/data/i_notification_base_repository.dart';
 import 'package:cmed_user_app_flutter/main/notification/domain/dto/unseen_notification_count_dto.dart';
@@ -77,8 +77,10 @@ class HomeController extends ManageFamilyMemberController {
     isLoading.value = true;
     adsRepository?.receiveData(AllUrl.getAvailableDoctorListUrl()).then((value) {
       isLoading.value = false;
-      doctorInfoList.value = value;
-      debugPrint("value:$value");
+      if(value!=null) {
+        doctorInfoList.value = value;
+        debugPrint("value:$value");
+      }
     });
   }
 

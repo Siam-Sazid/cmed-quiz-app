@@ -14,8 +14,8 @@ import '../presentation/controller/forgot_password_controller.dart';
 class ChangedPasswordBinding extends BaseBinding {
   @override
   void dependencies() {
-    Get.lazyPut<IDataProvider>(() => ChangedPasswordDataProvider());
-    Get.lazyPut<IBaseRepository>(() => ChangedPasswordRepository(Get.find()));
-    Get.lazyPut<ChangedPasswordController>(() => ChangedPasswordController(repository: Get.find()));
+    Get.put(ChangedPasswordDataProvider());
+    Get.put(ChangedPasswordRepository(Get.find<ChangedPasswordDataProvider>()));
+    Get.lazyPut<ChangedPasswordController>(() => ChangedPasswordController(repository: Get.find<ChangedPasswordRepository>()));
   }
 }

@@ -6,12 +6,15 @@ class ChangedPasswordDataProvider extends IRemoteDataProvider {
   @override
   void onInit() {
     super.onInit();
-    initDecoder((data) =>  List<LoggedUserDTO>.from(data.map((x) => LoggedUserDTO.fromJson(x))));
+    initDecoder((data) =>  data);
   }
 
   @override
-  Future<Response<List<LoggedUserDTO>?>> receiveData(String path) => get<List<LoggedUserDTO>?>(path);
+  Future<Response<void>> receiveData(String path) => get(path);
 
   @override
-  Future<Response<LoggedUserDTO>> sendData( String path,data) => post(path, data);
+  Future<Response<dynamic>> sendData(String path,data) async {
+    initDecoder((data) => data);
+   return await postDataWithAuthorization<dynamic>(path, data);
+  }
 }

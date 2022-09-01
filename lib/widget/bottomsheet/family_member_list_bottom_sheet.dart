@@ -130,6 +130,8 @@ class FamilyMemberListBottomSheet extends BaseStatelessWidget {
                       familyMemberList == null || familyMemberList!.isEmpty,
                   child: NoDataView(
                     message: 'message_no_family_member'.tr,
+                    imagePath: "assets/images/common/no_data_found_1.svg",
+                    imageHeight: 120,
                   )),
               const SizedBox(
                 height: 4,

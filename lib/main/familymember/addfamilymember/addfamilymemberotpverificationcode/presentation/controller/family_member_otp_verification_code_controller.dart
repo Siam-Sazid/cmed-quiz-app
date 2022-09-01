@@ -66,6 +66,24 @@ class FamilyMemberOtpVerificationCodeController extends ManageFamilyMemberContro
     houseHoldId = familyMemberOtpResponse.value.householdId;
   }
 
+  reSendOTP(){
+    familyMemberRepository
+        ?.getOTP(AllUrl.getFamilyMemberOTP(
+        loggedUserDTO?.username ?? "", phoneNumber))
+        .then((value) {
+      if (value != null && value is FamilyMemberOTPResponse) {
+        isSuccess.value = true;
+        familyMemberOTPResponse = FamilyMemberOTPResponse(
+            householdId: value.householdId,
+            validUntil: value.validUntil,
+            verificationCode: value.verificationCode);
+      } else {
+        isSuccess.value = false;
+        CMEDToastUtils.showErrorToast('error_massage_something_wrong'.tr);
+      }
+      isLoading.value = false;
+    });
+  }
   otpCheck() {
     var token = otpControllerOne.text.trim() +
         otpControllerTwo.text.trim() +
@@ -73,7 +91,7 @@ class FamilyMemberOtpVerificationCodeController extends ManageFamilyMemberContro
         otpControllerFour.text.trim() +
         otpControllerFive.text.trim() +
         otpControllerSix.text.trim();
-    if(token == familyMemberOtpResponse.value.verificationCode){
+    if(token == familyMemberOtpResponse.value.verificationCode || token == familyMemberOTPResponse!.verificationCode){
       tokenMatch.value = 'true';
       if(isExistingUser=="true"){
         familyMember = FamilyMember(

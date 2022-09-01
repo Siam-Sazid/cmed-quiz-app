@@ -1,33 +1,29 @@
+import 'package:cmed_user_app_flutter/base/base_repositroy.dart';
+import 'package:cmed_user_app_flutter/data/data_provider.dart';
+import 'package:cmed_user_app_flutter/main/contact/domain/dto/feedback_dto.dart';
 import 'package:flutter/material.dart';
+import 'package:get/get.dart';
 
-import 'i_contact_cmed_base_repository.dart';
-import 'i_contact_cmed_remote_data_provider.dart';
 
-class ContactCMEDRepository implements IContactCMEDBaseRepository {
-  final IContactCMEDRemoteDataProvider provider;
+class ContactCMEDRepository implements IBaseRepository {
+  final IDataProvider provider;
 
   ContactCMEDRepository(this.provider);
 
   @override
-  Future receiveData(String param) async {
-    final response = await provider.receiveData(param);
-    if (response == null) return null;
-    debugPrint("response:$response");
-    return response;
-    // if (response.status.hasError) {
-    //   return null;
-    // } else {
-    //   return response.body;
-    // }
+  Future <void> receiveData(String param) async {
+    return;
   }
 
   @override
-  Future sendData(String param, dynamic data) async {
-    final response = await provider.receiveData(param);
-    if (response.status.hasError) {
-      return Future.error(response.statusText!);
-    } else {
-      return response.body;
+  Future <FeedbackDTO?>sendData(String param, dynamic data) async {
+    try{
+    final Response<FeedbackDTO?>? response = await provider.sendData(param, data);
+    if(response == null || response.status.hasError) return null;
+    return response.body;
+    }catch (e){
+      debugPrint("e:$e");
+      return null;
     }
   }
 }

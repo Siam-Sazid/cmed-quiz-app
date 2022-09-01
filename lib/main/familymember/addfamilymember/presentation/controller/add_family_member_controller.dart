@@ -91,6 +91,7 @@ class AddFamilyMemberController extends ManageFamilyMemberController {
             verificationCode: value.verificationCode);
       } else {
         isSuccess.value = false;
+        CMEDToastUtils.showErrorToast('error_massage_something_wrong'.tr);
       }
       isLoading.value = false;
     });

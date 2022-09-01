@@ -1,7 +1,7 @@
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:cmed_user_app_flutter/main/auth/login/bindings/login_binding.dart';
 import 'package:cmed_user_app_flutter/main/auth/login/presentation/view/login_page.dart';
-import 'package:cmed_user_app_flutter/main/contact/presentation/view/contact_cmed_details.dart';
+import 'package:cmed_user_app_flutter/main/contact/presentation/view/contact_cmed_page.dart';
 import 'package:cmed_user_app_flutter/main/faq/presentation/view/faq_list.dart';
 import 'package:cmed_user_app_flutter/main/profile/presentation/view/personal_profile_page.dart';
 import 'package:cmed_user_app_flutter/main/settings/presentation/view/settings.dart';
@@ -152,7 +152,7 @@ class CMEDRightDrawer extends BaseStatelessWidget {
                 "assets/images/drawer/ic_contact_cmed.svg",
                 onClickAction: () => {
                   Get.toNamed(
-                    ContactCMED.PATH,
+                    ContactCMEDPage.PATH,
                   )
                 },
               ),

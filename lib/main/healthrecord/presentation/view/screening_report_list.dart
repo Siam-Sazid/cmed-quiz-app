@@ -5,6 +5,7 @@ import '../../../../widget/cmed_filtering_and_sort_options.dart';
 import '../../../../widget/cmed_from_to_date_picker.dart';
 import '../../../../widget/cmed_header_with_back.dart';
 import '../../../../widget/cmed_white_elevated_icon_button.dart';
+import '../../../../widget/no_data_available.dart';
 import '../controller/screening_reoprt_list_controller.dart';
 import 'item_screening_report.dart';
 import 'screening_report_details.dart';
@@ -28,8 +29,7 @@ class ScreeningReportList extends GetView<ScreeningReportListController> {
               height: 8,
             ),
             Padding(
-              padding:
-                  const EdgeInsets.symmetric(horizontal: 12.0, vertical: 8),
+              padding: const EdgeInsets.symmetric(horizontal: 12.0, vertical: 8),
               child: CMEDFromToDatePicker(
                 onClickFromDate: () => {
                   debugPrint("onClickFromDate click"),
@@ -40,8 +40,7 @@ class ScreeningReportList extends GetView<ScreeningReportListController> {
               ),
             ),
             Padding(
-              padding:
-                  const EdgeInsets.symmetric(horizontal: 12.0, vertical: 2),
+              padding: const EdgeInsets.symmetric(horizontal: 12.0, vertical: 2),
               child: CMEDFilteringAndSortOption(
                 SizedBox(
                   width: MediaQuery.of(context).size.width,
@@ -59,48 +58,46 @@ class ScreeningReportList extends GetView<ScreeningReportListController> {
               ),
             ),
             Obx(
-              () => Expanded(
-                child: Stack(
-                  children: [
-                    ListView.builder(
-                      itemCount: controller.screeningReportList.length,
-                      itemBuilder: (BuildContext context, int index) {
-                        return ItemScreeningReport(
-                          controller.screeningReportList[index],
-                          onClickAction: () => {
-                            Get.toNamed(ScreeningReportDetails.PATH,
-                                arguments: [
-                                  {
-                                    "screeningReport":
-                                        controller.screeningReportList[index]
-                                  }
-                                ])
-                          },
-                        );
-                      },
-                    ),
-                    Visibility(
-                        visible: controller.isLoading.value,
-                        child:
-                            const Center(child: CircularProgressIndicator())),
-                  ],
+              () => Visibility(
+                visible: controller.isLoading.value || controller.screeningReportList.isNotEmpty,
+                child: Expanded(
+                  child: Stack(
+                    children: [
+                      ListView.builder(
+                        itemCount: controller.screeningReportList.length,
+                        itemBuilder: (BuildContext context, int index) {
+                          return ItemScreeningReport(
+                            controller.screeningReportList[index],
+                            onClickAction: () => {
+                              Get.toNamed(ScreeningReportDetails.PATH, arguments: [
+                                {"screeningReport": controller.screeningReportList[index]}
+                              ])
+                            },
+                          );
+                        },
+                      ),
+                      Visibility(visible: controller.isLoading.value, child: const Center(child: CircularProgressIndicator())),
+                    ],
+                  ),
                 ),
               ),
             ),
+            Obx(() => Visibility(
+                visible: !controller.isLoading.value && controller.screeningReportList.isEmpty,
+                child: const SizedBox(
+                  height: 8.0,
+                ))),
+            Obx(() => Visibility(
+                visible: !controller.isLoading.value && controller.screeningReportList.isEmpty,
+                child: NoDataView(
+                  message: 'message_no_measurement'.tr,
+                ))),
             Row(
               children: [
                 Expanded(
                     child: Padding(
-                        padding: const EdgeInsets.symmetric(
-                            vertical: 12.0, horizontal: 12.0),
-                        child: CMEDWhiteIconElevatedButton('label_download'.tr,
-                            () => {}, Icons.calendar_today_outlined))),
-                Expanded(
-                    child: Padding(
-                        padding: const EdgeInsets.symmetric(
-                            vertical: 4.0, horizontal: 12.0),
-                        child: CMEDWhiteIconElevatedButton(
-                            'label_share'.tr, () => {}, Icons.share))),
+                        padding: const EdgeInsets.symmetric(vertical: 12.0, horizontal: 12.0), child: CMEDWhiteIconElevatedButton('label_download'.tr, () => {}, Icons.calendar_today_outlined))),
+                Expanded(child: Padding(padding: const EdgeInsets.symmetric(vertical: 4.0, horizontal: 12.0), child: CMEDWhiteIconElevatedButton('label_share'.tr, () => {}, Icons.share))),
               ],
             ),
           ],

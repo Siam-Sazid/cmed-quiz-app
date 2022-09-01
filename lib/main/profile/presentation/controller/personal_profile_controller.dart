@@ -7,21 +7,25 @@ import 'package:cmed_user_app_flutter/main/auth/login/domain/dto/user_dto.dart';
 import 'package:cmed_user_app_flutter/main/auth/login/domain/dto/user_profile_dto.dart';
 import 'package:cmed_user_app_flutter/main/profile/presentation/controller/i_profile_controller.dart';
 import 'package:cmed_user_app_flutter/prefkey/pref_key.dart';
+import 'package:cmed_user_app_flutter/utils/toast_utils.dart';
 import 'package:cmed_user_app_flutter/utils/utils.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
+import '../../../healthscreening/measurementconstants.dart';
 import '../../../masterdata/domain/dto/master_data_dto.dart';
 import '../../../masterdata/utils/master_data_constant.dart';
 
 class PersonalProfileController extends IProfileController {
+  List<MasterDataDTO> relationList = [];
+  List<MasterDataDTO> bloodGroupList = [];
+  List<MasterDataDTO> occupationList = [];
 
-  List<MasterDataDTO>? relationList = [];
-  List<MasterDataDTO>? bloodGroupList = [];
-  List<MasterDataDTO>? occupationList = [];
+  var bloodGroup = MasterDataDTO().obs;
 
-  var bloodGroup = MasterDataDTO().obs ;
-  var occupation = MasterDataDTO().obs ;
-  var remoteAddress = Address().obs ;
+  var occupation = MasterDataDTO().obs;
+
+  var remoteAddress = Address().obs;
+
   var showAbleAddress = "N/A".obs;
 
   final GlobalKey<FormState> formKey = GlobalKey<FormState>();
@@ -38,6 +42,9 @@ class PersonalProfileController extends IProfileController {
   late TextEditingController nationalIdController;
   var nationalId = '';
 
+  late TextEditingController heightCentimeterController;
+  var heightCentimeter = '';
+
   late TextEditingController heightInchController;
   var heightInch = '';
 
@@ -46,7 +53,7 @@ class PersonalProfileController extends IProfileController {
 
   IAddressRepository? addressRepository;
 
-  PersonalProfileController({this.addressRepository,repository}) : super(repository);
+  PersonalProfileController({this.addressRepository, repository}) : super(repository);
 
   @override
   void onInit() {
@@ -55,38 +62,43 @@ class PersonalProfileController extends IProfileController {
     _generateRelationList();
     _generateOccupationList();
     _getRemoteAddress();
-    _initTextEditorController();
-
+    initTextEditorController();
   }
 
-  _initTextEditorController(){
-    firstNameController = TextEditingController(text:userProfile.value.firstName);
-    lastNameController = TextEditingController(text:userProfile.value.lastName);
-    emailController = TextEditingController(text:userProfile.value.email);
-    nationalIdController = TextEditingController(text:userProfile.value.nationalId);
-    heightFtController = TextEditingController(text:Utils.getFeetFromCentimeter(userProfile.value.height).toString());
-    heightInchController = TextEditingController(text:Utils.getInchFromCentimeter(userProfile.value.height).toStringAsFixed(1));
+  initTextEditorController() {
+    firstNameController = TextEditingController(text: userProfile.value.firstName);
+    lastNameController = TextEditingController(text: userProfile.value.lastName);
+    emailController = TextEditingController(text: userProfile.value.email);
+    nationalIdController = TextEditingController(text: userProfile.value.nationalId);
+    heightFtController = TextEditingController(text: Utils.getFeetFromCentimeter(userProfile.value.height).toString());
+    heightInchController = TextEditingController(text: Utils.getInchFromCentimeter(userProfile.value.height).toStringAsFixed(1));
+    heightCentimeterController = TextEditingController(text: userProfile.value.height?.toString() ?? '');
   }
 
-  updateProfile(){
+  updateProfile() {
     if (isLoading.isTrue) return;
-    // final isValid = formKey.currentState?.validate();
-    // if (!isValid) return;
-    userProfile.value.firstName = firstNameController.text.trim().isNotEmpty? firstNameController.text.trim():userProfile.value.firstName;
-    userProfile.value.lastName =  lastNameController.text.trim().isNotEmpty?lastNameController.text.trim():userProfile.value.lastName;
-    userProfile.value.email = emailController.text.trim().isNotEmpty?emailController.text.trim():userProfile.value.email;
-    userProfile.value.nationalId = nationalIdController.text.trim().isNotEmpty? nationalIdController.text.trim():userProfile.value.nationalId;
-    isLoading.value = true;
-    repository?.updateProfile(AllUrl.getUpdateProfileUrl(userProfile.value.userId),  userProfile.value).then((value) => {
-    isLoading.value = false,
-      if(value!=null && value is UserProfile){
-        userProfile.value = value,
-        _setUpdatedProfileToLocalStorage(value),
-      }
-    });
+    if (validateAll() != null) {
+      CMEDToastUtils.showErrorToast(validateAll() ?? '');
+    } else {
+      userProfile.value.firstName = firstNameController.text.trim().isNotEmpty ? firstNameController.text.trim() : userProfile.value.firstName;
+      userProfile.value.lastName = lastNameController.text.trim().isNotEmpty ? lastNameController.text.trim() : userProfile.value.lastName;
+      userProfile.value.email = emailController.text.trim().isNotEmpty ? emailController.text.trim() : userProfile.value.email;
+      userProfile.value.nationalId = nationalIdController.text.trim().isNotEmpty ? nationalIdController.text.trim() : userProfile.value.nationalId;
+      isLoading.value = true;
+      repository?.updateProfile(AllUrl.getUpdateProfileUrl(userProfile.value.userId), userProfile.value).then((value) => {
+            isLoading.value = false,
+            if (value != null && value is UserProfile)
+              {
+                userProfile.value = value,
+                _setUpdatedProfileToLocalStorage(value),
+              }else {
+              CMEDToastUtils.showErrorToast('message_profile_update_fail'.tr)
+            }
+          });
+    }
   }
 
-  _setUpdatedProfileToLocalStorage(UserProfile up){
+  _setUpdatedProfileToLocalStorage(UserProfile up) {
     LoggedUserDTO loggedUserDTO = LoggedUserDTO();
     loggedUserDTO.username = selectedUserDTO?.username;
     loggedUserDTO.id = up.userId;
@@ -96,81 +108,141 @@ class PersonalProfileController extends IProfileController {
     loggedUserDTO.loggedUserProfile = up;
     getStorage.write(PrefKey.keySelectedUserDTO, loggedUserDTO.toJson());
     getStorage.write(PrefKey.keySelectedUserProfileDTO, up.toJson());
-
   }
 
-  _getRemoteAddress(){
-    addressRepository?.receiveData(AllUrl.getAddressUrl(userProfile.value.presentAddressId ?? (loggedUserDTO?.loggedUserProfile?.presentAddressId??0) )).then((value) => {
-      if(value !=null && value is Address){
-        remoteAddress.value = value,
-        if(remoteAddress.value.address?.isNotEmpty??false){
-          showAbleAddress.value = "${remoteAddress.value.address}, ${remoteAddress.value.addressDetails?.getShowAbleAddress() ??''}"
-        }else {
-          showAbleAddress.value =  remoteAddress.value.addressDetails?.getShowAbleAddress()??''
-        }
-      }
-    });
+  _getRemoteAddress() {
+    addressRepository?.receiveData(AllUrl.getAddressUrl(userProfile.value.presentAddressId ?? (loggedUserDTO?.loggedUserProfile?.presentAddressId ?? 0))).then((value) => {
+          if (value != null && value is Address)
+            {
+              remoteAddress.value = value,
+              if (remoteAddress.value.address?.isNotEmpty ?? false)
+                {showAbleAddress.value = "${remoteAddress.value.address}, ${remoteAddress.value.addressDetails?.getShowAbleAddress() ?? ''}"}
+              else
+                {showAbleAddress.value = remoteAddress.value.addressDetails?.getShowAbleAddress() ?? ''}
+            }
+          else {CMEDToastUtils.showErrorToast('message_address_fail'.tr)}
+        });
   }
 
-  void _generateRelationList(){
-    if(getStorage.read(MasterDataTypeConstant.TYPE_RELATION_KEY)!=null) {
+  void _generateRelationList() {
+    if (getStorage.read(MasterDataTypeConstant.TYPE_RELATION_KEY) != null) {
       var list = jsonDecode(getStorage.read(MasterDataTypeConstant.TYPE_RELATION_KEY));
       relationList = List<MasterDataDTO>.from(list.map((model) => MasterDataDTO.fromJson(model)));
-    }
-  }
-
-  void _generateOccupationList(){
-    if(getStorage.read(MasterDataTypeConstant.TYPE_OCCUPATION_KEY)!=null) {
-      var list = jsonDecode(getStorage.read(MasterDataTypeConstant.TYPE_OCCUPATION_KEY));
-      occupationList = List<MasterDataDTO>.from(list.map((model) => MasterDataDTO.fromJson(model)));
-      try{
-        occupation.value = occupationList?.firstWhere((element) => element.value == (userProfile.value.primaryOccupation ?? Utils.DEFAULT_OCCUPATION_VALUE))  ?? MasterDataDTO();
-      }catch(e){
+      try {
+        for (MasterDataDTO o in relationList) {
+          if (o.value == (userProfile.value.relationWithHouseholdHead ?? MasterDataTypeConstant.TYPE_RELATION_SELF_VALUE)) {
+            o.isSelected = true;
+            relation.value = o;
+            return;
+          }
+        }
+      } catch (e) {
         debugPrint("e:$e");
       }
     }
   }
 
-  void _generateBloodGroupList(){
-    if(getStorage.read(MasterDataTypeConstant.TYPE_BLOOD_GROUP_KEY)!=null) {
+  void _generateOccupationList() {
+    if (getStorage.read(MasterDataTypeConstant.TYPE_OCCUPATION_KEY) != null) {
+      var list = jsonDecode(getStorage.read(MasterDataTypeConstant.TYPE_OCCUPATION_KEY));
+      occupationList = List<MasterDataDTO>.from(list.map((model) => MasterDataDTO.fromJson(model)));
+      try {
+        for (MasterDataDTO o in occupationList) {
+          if (o.value == userProfile.value.primaryOccupation) {
+            o.isSelected = true;
+            occupation.value = o;
+            return;
+          }
+        }
+      } catch (e) {
+        debugPrint("e:$e");
+      }
+    }
+  }
+
+  void _generateBloodGroupList() {
+    if (getStorage.read(MasterDataTypeConstant.TYPE_BLOOD_GROUP_KEY) != null) {
       var list = jsonDecode(getStorage.read(MasterDataTypeConstant.TYPE_BLOOD_GROUP_KEY));
       bloodGroupList = List<MasterDataDTO>.from(list.map((model) => MasterDataDTO.fromJson(model)));
-      try{
-        bloodGroup.value = bloodGroupList?.firstWhere((element) => element.value == userProfile.value.bloodGroup)  ?? MasterDataDTO();
-      }catch(e){
+      try {
+        for (MasterDataDTO bg in bloodGroupList) {
+          if (bg.value == userProfile.value.bloodGroup) {
+            bg.isSelected = true;
+            bloodGroup.value = bg;
+            return;
+          }
+        }
+      } catch (e) {
         debugPrint("e:$e");
       }
     }
   }
 
   String? validateFirstName(String? value) {
-
-    if (GetUtils.isNullOrBlank(value??'')??false) {
+    if (GetUtils.isNullOrBlank(value ?? '') ?? false) {
       return 'error_massage_for_first_name'.tr;
     }
     return null;
   }
 
   String? validateLastName(String? value) {
-
-    if (GetUtils.isNullOrBlank(value??'')??false) {
+    if (GetUtils.isNullOrBlank(value ?? '') ?? false) {
       return 'error_massage_for_last_name'.tr;
     }
     return null;
   }
 
   String? validateNationalId(String? value) {
-    if(value == null || value.trim().isEmpty)return null;
-    if (!GetUtils.isLengthBetween(value,10,17)) {
+    if (value == null || value.trim().isEmpty) return null;
+    if (!GetUtils.isLengthBetween(value, 10, 17)) {
       return 'error_message_invalid_nid'.tr;
     }
     return null;
   }
 
   String? validateEmail(String? value) {
-    if(value == null || value.trim().isEmpty)return null;
+    if (value == null || value.trim().isEmpty) return null;
     if (!GetUtils.isEmail(value)) {
       return 'error_message_invalid_email'.tr;
+    }
+    return null;
+  }
+
+  String? validateHeightInFeet(String value) {
+    if (!GetUtils.isNumericOnly(value)) {
+      return 'error_message_invalid_range'.tr;
+    }
+    if (GetUtils.isGreaterThan(double.parse(value), MeasurementConstant.HEIGHT_FEET_MAX) || GetUtils.isLowerThan(double.parse(value), MeasurementConstant.HEIGHT_FEET_MIN)) {
+      return 'error_message_invalid_range'.tr;
+    }
+    return null;
+  }
+
+  String? validateHeightInInch(String value) {
+    if (!GetUtils.isNum(value)) {
+      return 'error_message_invalid_range'.tr;
+    }
+    if (GetUtils.isGreaterThan(double.parse(value), MeasurementConstant.HEIGHT_INCH_MAX) || GetUtils.isLowerThan(double.parse(value), MeasurementConstant.HEIGHT_INCH_MIN)) {
+      return 'error_message_invalid_range'.tr;
+    }
+    return null;
+  }
+
+  String? validateHeightInCentimeter(String value) {
+    if (!GetUtils.isNum(value)) {
+      return 'error_message_invalid_range'.tr;
+    }
+    if (GetUtils.isGreaterThan(double.parse(value), MeasurementConstant.HEIGHT_CENTIMETER_MAX) || GetUtils.isLowerThan(double.parse(value), MeasurementConstant.HEIGHT_CENTIMETER_MIN)) {
+      return 'error_message_invalid_range'.tr;
+    }
+    return null;
+  }
+
+  String? validateAll() {
+    if (validateEmail(emailController.text) != null) {
+      return validateEmail(emailController.text);
+    } else if (validateNationalId(nationalIdController.text) != null) {
+      return validateNationalId(nationalIdController.text);
     }
     return null;
   }
@@ -182,6 +254,9 @@ class PersonalProfileController extends IProfileController {
     lastNameController.dispose();
     emailController.dispose();
     nationalIdController.dispose();
+    heightFtController.dispose();
+    heightCentimeterController.dispose();
+    heightInchController.dispose();
     heightFtController.dispose();
   }
 }

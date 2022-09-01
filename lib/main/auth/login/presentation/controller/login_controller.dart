@@ -7,10 +7,12 @@ import 'package:cmed_user_app_flutter/main/auth/login/data/login_repository.dart
 import 'package:cmed_user_app_flutter/main/auth/login/domain/dto/login_response_dto.dart';
 import 'package:cmed_user_app_flutter/main/masterdata/data/master_data_repository.dart';
 import 'package:cmed_user_app_flutter/main/masterdata/domain/dto/master_data_dto.dart';
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:jwt_decode/jwt_decode.dart';
 import '../../../../../prefkey/pref_key.dart';
+import '../../../../../utils/toast_utils.dart';
 import '../../../../masterdata/utils/master_data_constant.dart';
 import '../../domain/dto/user_dto.dart';
 
@@ -31,8 +33,8 @@ class LoginController extends IBaseController {
   @override
   void onInit() {
     super.onInit();
-    nameController = TextEditingController(text: '01798620003');
-    passwordController = TextEditingController(text: '01798620003');
+    nameController = TextEditingController(text: kDebugMode ? '01798620003' : '');
+    passwordController = TextEditingController(text: kDebugMode ? '01798620003' : '');
   }
 
   String? validatePhoneNumber(String value) {
@@ -60,7 +62,9 @@ class LoginController extends IBaseController {
       if (value != null) {
         _getMasterData(value);
       } else {
+        CMEDToastUtils.showErrorToast('message_login_fail'.tr);
         isSuccess.value = false;
+        isLoading.value = false;
       }
     });
   }
@@ -68,14 +72,14 @@ class LoginController extends IBaseController {
   void _getMasterData(LoginResponseDTO responseDTO) {
     masterDataRepository?.receiveData(AllUrl.getMasterDataUrl()).then((value) {
       if (value != null) {
-        if(value.isNotEmpty){
+        if (value.isNotEmpty) {
           List<MasterDataDTO>? bloodGroupList = value.where((element) => element.type == MasterDataTypeConstant.TYPE_BLOOD_GROUP).toList();
           getStorage.write(MasterDataTypeConstant.TYPE_BLOOD_GROUP_KEY, jsonEncode(bloodGroupList));
-          try{
+          try {
             responseDTO.loggedUserProfile?.bloodGroupDTO = bloodGroupList.where((element) => element.value == responseDTO.loggedUserProfile?.bloodGroup).single;
-            GenderEnum genderEnum =  GenderEnum.values.where((element) => element.value == responseDTO.loggedUserProfile?.gender).single;
-            responseDTO.loggedUserProfile?.genderDTO = MasterDataDTO(labelEn:genderEnum.genderFull,value: genderEnum.value, labelBn: genderEnum.genderFullBn );
-          }catch (e){
+            GenderEnum genderEnum = GenderEnum.values.where((element) => element.value == responseDTO.loggedUserProfile?.gender).single;
+            responseDTO.loggedUserProfile?.genderDTO = MasterDataDTO(labelEn: genderEnum.genderFull, value: genderEnum.value, labelBn: genderEnum.genderFullBn);
+          } catch (e) {
             debugPrint("$e");
           }
           List<MasterDataDTO>? relationList = value.where((element) => element.type == MasterDataTypeConstant.TYPE_RELATION).toList();
@@ -87,6 +91,7 @@ class LoginController extends IBaseController {
         _setPreferenceData(responseDTO);
         isSuccess.value = true;
       } else {
+        CMEDToastUtils.showErrorToast('message_login_fail'.tr);
         isSuccess.value = false;
       }
       isLoading.value = false;
@@ -102,11 +107,9 @@ class LoginController extends IBaseController {
     getStorage.write(PrefKey.keyLoggedUserDTO, loggedUserDTO.toJson());
     getStorage.write(PrefKey.keySelectedUserDTO, loggedUserDTO.toJson());
     if (responseDTO.loggedUserProfile != null) {
-      getStorage.write(PrefKey.keySelectedUserProfileDTO,
-          responseDTO.loggedUserProfile?.toJson());
+      getStorage.write(PrefKey.keySelectedUserProfileDTO, responseDTO.loggedUserProfile?.toJson());
     }
   }
-
 
   @override
   void onClose() {

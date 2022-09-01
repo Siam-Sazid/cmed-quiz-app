@@ -1,4 +1,6 @@
 import 'package:cmed_user_app_flutter/main/familymember/domain/dto/family_member_dto.dart';
+import 'package:cmed_user_app_flutter/main/telemedicine/domain/dto/facility_dto.dart';
+import 'package:cmed_user_app_flutter/widget/bottomsheet/search_item_bottom_sheet.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import '../../main/masterdata/domain/dto/master_data_dto.dart';
@@ -58,6 +60,23 @@ class CMEDBottomSheetNavigator {
   }
   static void openFamilyMemberListBottomSheet({Function? addNewMemberAction,Function? manageFamilyMemberAction,List<FamilyMember>? items, Function? onItemSelect}) {
     Get.bottomSheet( FamilyMemberListBottomSheet(familyMemberList: items,manageFamilyMemberAction: manageFamilyMemberAction,addNewMemberAction: addNewMemberAction,onItemSelect: onItemSelect),
+      // barrierColor: CMEDColor.colorTransparent,
+      isDismissible: true,
+      elevation: 4,
+      shape: RoundedRectangleBorder(
+          borderRadius: BorderRadius.circular(0),
+          side: const BorderSide(
+              width: 0,
+              color: Colors.transparent
+          )
+      ),
+      enableDrag: true,
+
+    );
+  }
+
+  static void openSearchBottomSheet(FacilityDTO items) {
+    Get.bottomSheet(SearchItemListBottomSheet(item: items),
       // barrierColor: CMEDColor.colorTransparent,
       isDismissible: true,
       elevation: 4,

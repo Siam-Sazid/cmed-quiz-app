@@ -1,3 +1,4 @@
+import 'package:cmed_user_app_flutter/enum/facility_enum.dart';
 import 'package:cmed_user_app_flutter/main/search/presentation/controller/search_home_controller.dart';
 import 'package:cmed_user_app_flutter/main/search/presentation/view/item_search_card.dart';
 import 'package:cmed_user_app_flutter/main/search/presentation/view/susastho_seba_kendro_list_page.dart';
@@ -20,7 +21,7 @@ class SearchHomePage
             CMEDHeaderWithBack(
               "Search",
               onClickAction: () => {
-                debugPrint("Family member  from  Health Screening"),
+
               },
             ),
             const SizedBox(
@@ -39,7 +40,7 @@ class SearchHomePage
                     subTitle: 'Kendro',
                     onClickAction: () => {
                       // debugPrint("ItemHealthRecordHome click"),
-                      Get.toNamed(SearchList.PATH),
+                      Get.toNamed(SearchList.PATH,arguments: [FacilityEnum.SUSASTHO_SEBA_KENDRO.name,"assets/images/search/medicine.svg"]),
                     },
                   ),
                   ItemSearchCard(
@@ -47,7 +48,8 @@ class SearchHomePage
                     "assets/images/search/hospital.svg",
                     onClickAction: () => {
                       // debugPrint("ItemHealthRecordHome click"),
-                      Get.toNamed(SearchList.PATH),
+                      Get.toNamed(SearchList.PATH,arguments: [FacilityEnum.HOSPITAL.name,"assets/images/search/hospital.svg"]),
+
                     },
                   ),
                   ItemSearchCard(
@@ -55,7 +57,8 @@ class SearchHomePage
                     "assets/images/search/blood_bank.svg",
                     onClickAction: () => {
                       // debugPrint("ItemHealthRecordHome click"),
-                      Get.toNamed(SearchList.PATH),
+                      Get.toNamed(SearchList.PATH,arguments: [FacilityEnum.BLOOD_BANK.name,"assets/images/search/blood_bank.svg"]),
+
                     },
                   ),
                   ItemSearchCard(
@@ -64,7 +67,8 @@ class SearchHomePage
                     subTitle: 'Lifestyle',
                     onClickAction: () => {
                       // debugPrint("ItemHealthRecordHome click"),
-                      Get.toNamed(SearchList.PATH),
+                      Get.toNamed(SearchList.PATH,arguments: [FacilityEnum.HEALTHY_LIFESTYLE.name,"assets/images/search/life_style.svg"]),
+
                     },
                   ),
                   ItemSearchCard(
@@ -72,7 +76,8 @@ class SearchHomePage
                       "assets/images/search/ambulance.svg",
                       onClickAction: () => {
                         // debugPrint("ItemHealthRecordHome click"),
-                        Get.toNamed(SearchList.PATH),
+                        Get.toNamed(SearchList.PATH,arguments: [FacilityEnum.AMBULANCE.name,"assets/images/search/ambulance.svg"]),
+
                       }),
                 ],
               ),

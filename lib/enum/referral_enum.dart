@@ -1,0 +1,1 @@
+enum ReferralEnum { TELEMEDICINE, WAITING, OTHER }

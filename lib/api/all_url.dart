@@ -8,6 +8,10 @@ class AllUrl {
     return "oauth/token?grant_type=password&client_id=$clientId&client_secret=$clientSecret&lang=${language ?? 'en'}&username=$userName&password=$password";
   }
 
+  static changePassword(String currentPassword,String newPassword){
+    return "api/v6/change-password?current_password=$currentPassword&new_password=$newPassword";
+  }
+
   static String getProfileUrl(){
     return "api/v6/profiles/me";
   }
@@ -125,8 +129,8 @@ class AllUrl {
     return "api/v6/measurements?userId=$userId&page=$page&size=$size";
   }
 
-  //TODO send measurement in @Body param
-  static String addMeasurementUrl(dynamic measurement) {
+
+  static String addMeasurementUrl() {
     return "api/v6/measurements";
   }
 
@@ -158,7 +162,7 @@ class AllUrl {
   }
 
   //TODO send familyMember in @Body param
-  static String updateFamilyMemberUrl(int id, dynamic familyMember) {
+  static String updateFamilyMemberUrl(int id) {
     return "api/v6/members/$id";
   }
 
@@ -169,8 +173,8 @@ class AllUrl {
   /// Feedback Url starts here
 
   //TODO send feedback in @Body param
-  static String sendFeedbackUrl(dynamic feedback) {
-    return "/api/v6/feedbacks";
+  static String sendFeedbackUrl() {
+    return "api/v6/feedbacks";
   }
 
   /// Feedback Url ends here

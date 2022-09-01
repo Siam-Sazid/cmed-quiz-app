@@ -1,18 +1,13 @@
-import 'dart:io';
 
-import 'package:get/get_connect/connect.dart';
+import 'package:cmed_user_app_flutter/data/api_data_provider.dart';
+import 'package:cmed_user_app_flutter/main/contact/domain/dto/feedback_dto.dart';
+import 'package:get/get.dart';
 
-import '../../../../env/environment.dart';
-import 'i_contact_cmed_remote_data_provider.dart';
-
-class ContactCMEDDataProvider extends GetConnect
-    implements IContactCMEDRemoteDataProvider {
+class ContactCMEDDataProvider extends IRemoteDataProvider {
   @override
   void onInit() {
     super.onInit();
-    // httpClient.defaultDecoder = (list) => List<ContactCMEDDTO>.from(list.map((x) => ContactCMEDDTO.fromJson(x)));
-    httpClient.timeout = const Duration(seconds: 20);
-    httpClient.baseUrl = Environment.environment?.baseUrl;
+   initDecoder((data) => data);
   }
 
   @override
@@ -21,12 +16,11 @@ class ContactCMEDDataProvider extends GetConnect
   }
 
   @override
-  Future sendData(String param,data) {
-    throw UnimplementedError();
+  Future <Response<FeedbackDTO?>?>sendData(String path,body) async {
+    initDecoder((data) => FeedbackDTO.fromJson(data));
+    Response<FeedbackDTO?>? response = await postDataWithAuthorization<FeedbackDTO>(path, body);
+    return response;
+
   }
 
-  @override
-  Future<Response<File?>> receiveContactCMEDFile(String path) {
-    return get<File?>(path);
-  }
 }
