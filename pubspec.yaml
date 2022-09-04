@@ -17,14 +17,18 @@ dependencies:
   flutter:
     sdk: flutter
   flutter_cupertino_date_picker_fork: ^1.0.6
+  flutter_native_image: 0.0.6+1
   fluttertoast: ^8.0.9
   flutter_svg: ^1.1.1+1
   get: ^4.6.5
   get_storage: ^2.0.3
   group_radio_button: ^1.2.0
+  image_picker: ^0.8.0+3
   json_serializable: ^6.2.0
   jwt_decode: ^0.3.1
   logger: ^1.1.0
+  mime: ^1.0.1
+  mime_type: ^1.0.0
   package_info_plus: ^1.4.2
   permission_handler:
   url_launcher: ^6.1.5
@@ -32,10 +36,6 @@ dependencies:
   file: ^6.1.4
   syncfusion_flutter_pdfviewer: ^20.2.44-beta
   flutter_html: ^3.0.0-alpha.3
-
-
-
-
 
 dev_dependencies:
   flutter_test:
