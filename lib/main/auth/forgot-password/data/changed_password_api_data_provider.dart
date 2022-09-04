@@ -15,6 +15,6 @@ class ChangedPasswordDataProvider extends IRemoteDataProvider {
   @override
   Future<Response<dynamic>> sendData(String path,data) async {
     initDecoder((data) => data);
-   return postDataWithAuthorization<dynamic>(path, data);
+   return await postDataWithAuthorization<dynamic>(path, data);
   }
 }

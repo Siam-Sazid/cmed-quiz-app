@@ -31,36 +31,42 @@ class LabReportList extends GetView<LabReportListController> {
             const SizedBox(
               height: 8,
             ),
-            Padding(
-              padding: const EdgeInsets.symmetric(horizontal: 12.0, vertical: 8),
-              child: CMEDFromToDatePicker(
-                onClickFromDate: () => {
-                  debugPrint("onClickFromDate click"),
-                },
-                onClickToDate: () => {
-                  debugPrint("onClickToDate click"),
-                },
+            Visibility(
+              visible: false,
+              child: Padding(
+                padding: const EdgeInsets.symmetric(horizontal: 12.0, vertical: 8),
+                child: CMEDFromToDatePicker(
+                  onClickFromDate: () => {
+                    debugPrint("onClickFromDate click"),
+                  },
+                  onClickToDate: () => {
+                    debugPrint("onClickToDate click"),
+                  },
+                ),
               ),
             ),
-            Padding(
-              padding: const EdgeInsets.symmetric(horizontal: 12.0, vertical: 2),
-              child: CMEDFilteringAndSortOption(
-                SizedBox(
-                  width: MediaQuery.of(context).size.width,
-                  height: 420,
-                  child: LabTestListBottomSheet(
-                    labTestList: [
-                      LabTestDTO(0, 'CBC', 1234, 'uuid'),
-                      LabTestDTO(1, 'Urine RME', 1235, 'uuid'),
-                    ],
+            Visibility(
+              visible: false,
+              child: Padding(
+                padding: const EdgeInsets.symmetric(horizontal: 12.0, vertical: 2),
+                child: CMEDFilteringAndSortOption(
+                  SizedBox(
+                    width: MediaQuery.of(context).size.width,
+                    height: 420,
+                    child: LabTestListBottomSheet(
+                      labTestList: [
+                        LabTestDTO(0, 'CBC', 1234, 'uuid'),
+                        LabTestDTO(1, 'Urine RME', 1235, 'uuid'),
+                      ],
+                    ),
                   ),
+                  onClickSortButton: () => {
+                    debugPrint("onClickSortButton click"),
+                  },
+                  onClickFilterButton: () => {
+                    debugPrint("onClickFilterButton click"),
+                  },
                 ),
-                onClickSortButton: () => {
-                  debugPrint("onClickSortButton click"),
-                },
-                onClickFilterButton: () => {
-                  debugPrint("onClickFilterButton click"),
-                },
               ),
             ),
             Obx(
@@ -98,14 +104,17 @@ class LabReportList extends GetView<LabReportListController> {
                 child: NoDataView(
                   message: 'message_no_lab_report'.tr,
                 ))),
-            Padding(
-              padding: const EdgeInsets.symmetric(vertical: 8.0, horizontal: 12.0),
-              child: Row(
-                children: [
-                  Expanded(
-                    child: CMEDWhiteIconElevatedButton('label_upload'.tr, () => {}, Icons.file_upload_outlined),
-                  ),
-                ],
+            Visibility(
+              visible: false,
+              child: Padding(
+                padding: const EdgeInsets.symmetric(vertical: 8.0, horizontal: 12.0),
+                child: Row(
+                  children: [
+                    Expanded(
+                      child: CMEDWhiteIconElevatedButton('label_upload'.tr, () => {}, Icons.file_upload_outlined),
+                    ),
+                  ],
+                ),
               ),
             ),
           ],

@@ -1,9 +1,10 @@
-import 'package:cmed_user_app_flutter/main/healthrecord/domain/dto/measurement_dto.dart';
 import 'package:cmed_user_app_flutter/utils/color_util.dart';
+import 'package:cmed_user_app_flutter/utils/date_utils.dart';
 import 'package:cmed_user_app_flutter/utils/text_utils.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:get/get.dart';
+
 import '../../../../widget/cmed_header_with_back.dart';
 import '../controller/my_health_controller.dart';
 import 'item_health_status_left.dart';
@@ -42,11 +43,11 @@ class MyHealth extends GetView<MyHealthController> {
                           child: Column(
                             crossAxisAlignment: CrossAxisAlignment.center,
                             children: [
-                              const Padding(
-                                padding: EdgeInsets.all(8),
+                              Padding(
+                                padding: const EdgeInsets.all(8),
                                 child: Text(
-                                  'Hello, Eram Noor',
-                                  style: TextStyle(
+                                  'Hello, ${controller.selectedUserDTO?.firstName ?? ''}',
+                                  style: const TextStyle(
                                     fontSize: 18.0,
                                     color: CMEDColor.primaryColor,
                                     fontWeight: FontWeight.bold,
@@ -59,31 +60,37 @@ class MyHealth extends GetView<MyHealthController> {
                               Row(
                                 crossAxisAlignment: CrossAxisAlignment.center,
                                 children: [
-                                  Column(
-                                    children: [
-                                      ItemHealthStatusLeft(
-                                          MeasurementDTO( )),
-                                      const SizedBox(
-                                        height: 36,
-                                      ),
-                                      ItemHealthStatusLeft(
-                                          MeasurementDTO(),)
-                                    ],
+                                  Obx(
+                                    () => Column(
+                                      children: [
+                                        ItemHealthStatusLeft(
+                                            controller.bmi.value),
+                                        const SizedBox(
+                                          height: 36,
+                                        ),
+                                        ItemHealthStatusLeft(
+                                            controller.temperature.value)
+                                      ],
+                                    ),
                                   ),
                                   const Spacer(),
                                   SvgPicture.asset(
                                       "assets/images/healthrecord/img_human_body.svg"),
                                   const Spacer(),
-                                  Column(
-                                    children: [
-                                      ItemHealthStatusRight(
-                                          MeasurementDTO(),),
-                                      const SizedBox(
-                                        height: 36,
-                                      ),
-                                      ItemHealthStatusRight(
-                                          MeasurementDTO(),)
-                                    ],
+                                  Obx(
+                                    () => Column(
+                                      children: [
+                                        ItemHealthStatusRight(
+                                          controller.bp.value,
+                                        ),
+                                        const SizedBox(
+                                          height: 36,
+                                        ),
+                                        ItemHealthStatusRight(
+                                          controller.glucose.value,
+                                        )
+                                      ],
+                                    ),
                                   ),
                                 ],
                               ),
@@ -92,86 +99,116 @@ class MyHealth extends GetView<MyHealthController> {
                               ),
                               Padding(
                                 padding: const EdgeInsets.all(8),
-                                child: Row(
-                                  children: [
-                                    SvgPicture.asset(
-                                        width: 24,
-                                        height: 24,
-                                        "assets/images/healthrecord/ic_calendar_fill.svg"),
-                                    Padding(
-                                        padding: const EdgeInsets.all(4),
-                                        child: Text(
-                                          '28Y',
-                                          style: CMEDTextUtils.header1TextStyle,
-                                        )),
-                                    const Spacer(),
-                                    SvgPicture.asset(
-                                        width: 24,
-                                        height: 24,
-                                        "assets/images/healthrecord/ic_weight.svg"),
-                                    Padding(
-                                        padding: const EdgeInsets.all(4),
-                                        child: Text(
-                                          '74.1',
-                                          style: CMEDTextUtils.header1TextStyle,
-                                        )),
-                                    const Spacer(),
-                                    SvgPicture.asset(
-                                        width: 24,
-                                        height: 24,
-                                        "assets/images/healthrecord/ic_height_scale_fill.svg"),
-                                    Padding(
-                                        padding: const EdgeInsets.all(4),
-                                        child: Text(
-                                          '5\'10\'\'',
-                                          style: CMEDTextUtils.header1TextStyle,
-                                        )),
-                                    const Spacer(),
-                                    SvgPicture.asset(
-                                        width: 24,
-                                        height: 24,
-                                        "assets/images/healthrecord/ic_blood_group.svg"),
-                                    Padding(
-                                        padding: const EdgeInsets.all(4),
-                                        child: Text(
-                                          'A+',
-                                          style: CMEDTextUtils.header1TextStyle,
-                                        )),
-                                    const Spacer(),
-                                    SvgPicture.asset(
-                                        width: 24,
-                                        height: 24,
-                                        "assets/images/healthrecord/ic_pulse_fill.svg"),
-                                    Padding(
-                                        padding: const EdgeInsets.all(4),
-                                        child: Text(
-                                          '83',
-                                          style: CMEDTextUtils.header1TextStyle,
-                                        )),
-                                  ],
+                                child: SingleChildScrollView(
+                                  scrollDirection: Axis.horizontal,
+                                  child: Row(
+                                    children: [
+                                      SvgPicture.asset(
+                                          width: 24,
+                                          height: 24,
+                                          "assets/images/healthrecord/ic_calendar_fill.svg"),
+                                      Padding(
+                                          padding: const EdgeInsets.all(4),
+                                          child: Text(
+                                            '${CustomDateUtils.getYearFromLong(controller.selectedUserDTO?.loggedUserProfile?.birthday)}Y',
+                                            style:
+                                                CMEDTextUtils.header1TextStyle,
+                                          )),
+                                      SvgPicture.asset(
+                                          width: 24,
+                                          height: 24,
+                                          "assets/images/healthrecord/ic_weight.svg"),
+                                      Padding(
+                                          padding: const EdgeInsets.all(4),
+                                          child: Obx(() => Text(
+                                            controller.bmi.value.getValue3() ??
+                                                '--',
+                                            style:
+                                            CMEDTextUtils.header1TextStyle,
+                                          ))),
+                                      SvgPicture.asset(
+                                          width: 24,
+                                          height: 24,
+                                          "assets/images/healthrecord/ic_height_scale_fill.svg"),
+                                      Padding(
+                                          padding: const EdgeInsets.all(4),
+                                          child: Text(
+                                            controller.height.value,
+                                            style:
+                                                CMEDTextUtils.header1TextStyle,
+                                          )),
+                                      SvgPicture.asset(
+                                          width: 24,
+                                          height: 24,
+                                          "assets/images/healthrecord/ic_blood_group.svg"),
+                                      Padding(
+                                          padding: const EdgeInsets.all(4),
+                                          child: Text(
+                                            (controller
+                                                        .selectedUserDTO
+                                                        ?.loggedUserProfile
+                                                        ?.bloodGroupDTO
+                                                        ?.labelEn ??
+                                                    "N/A")
+                                                .replaceAll("Unknown", "N/A"),
+                                            style:
+                                                CMEDTextUtils.header1TextStyle,
+                                          )),
+                                      SvgPicture.asset(
+                                          width: 24,
+                                          height: 24,
+                                          "assets/images/healthrecord/ic_pulse_fill.svg"),
+                                      Padding(
+                                          padding: const EdgeInsets.all(4),
+                                          child: Obx(() => Text(
+                                                controller.pulse.value
+                                                        .getValue1() ??
+                                                    '--',
+                                                style: CMEDTextUtils
+                                                    .header1TextStyle,
+                                              ))),
+                                    ],
+                                  ),
                                 ),
                               ),
                               const SizedBox(
                                 height: 24,
                               ),
-                              Obx(() => ListView.builder(
-                                shrinkWrap: true,
-                                primary: false,
-                                itemCount: controller.measurementList.length,
-                                itemBuilder: (BuildContext context, int index) {
-                                  return ItemMyHealthMeasurement(
-                                    controller.measurementList[index],
-                                    onClickAction: () => {
-                                      Get.toNamed(MyHealthDetails.PATH, arguments: [
-                                        {
-                                          "screeningReportId":
-                                          controller.measurementList[index].id
-                                        }
-                                      ])
-                                    },
-                                  );
-                                },
-                              )),
+                              Obx(
+                                () => Stack(
+                                  children: [
+                                    ListView.builder(
+                                      shrinkWrap: true,
+                                      primary: false,
+                                      itemCount:
+                                          controller.measurementList.length,
+                                      itemBuilder:
+                                          (BuildContext context, int index) {
+                                        return ItemMyHealthMeasurement(
+                                          controller.measurementList[index],
+                                          onClickAction: () => {
+                                            // Get.toNamed(MyHealthDetails.PATH,
+                                            //     arguments: [
+                                            //       {
+                                            //         "screeningReportId":
+                                            //             controller
+                                            //                 .measurementList[
+                                            //                     index]
+                                            //                 .id
+                                            //       }
+                                            //     ])
+                                          },
+                                        );
+                                      },
+                                    ),
+                                    Visibility(
+                                        visible: controller.isLoading.value,
+                                        child: const Center(
+                                            child:
+                                                CircularProgressIndicator())),
+                                  ],
+                                ),
+                              ),
                             ],
                           ),
                         ),

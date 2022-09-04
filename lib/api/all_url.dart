@@ -139,6 +139,9 @@ class AllUrl {
     return "api/v6/measurements?userId=$userId&page=$page&size=$size";
   }
 
+  static String getLastMeasurementsUrl(int userId, int page, int size) {
+    return "api/v6/last/measurements?page=$page&size=$size&user_Id=$userId";
+  }
 
   static String addMeasurementUrl() {
     return "api/v6/measurements";
@@ -183,8 +186,8 @@ class AllUrl {
   /// Feedback Url starts here
 
   //TODO send feedback in @Body param
-  static String sendFeedbackUrl(dynamic feedback) {
-    return "/api/v6/feedbacks";
+  static String sendFeedbackUrl() {
+    return "api/v6/feedbacks";
   }
 
   /// Feedback Url ends here

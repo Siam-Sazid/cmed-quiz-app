@@ -1,4 +1,5 @@
 import 'package:cmed_user_app_flutter/main/telemedicine/domain/dto/facility_dto.dart';
+import 'package:cmed_user_app_flutter/utils/utils.dart';
 import 'package:cmed_user_app_flutter/widget/cmed_white_elevated_button.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
@@ -30,9 +31,7 @@ class SearchItemListBottomSheet extends BaseStatelessWidget {
   Widget build(BuildContext context) {
     return Container(
       width: MediaQuery.of(context).size.width,
-      height: item == null
-          ? (MediaQuery.of(context).size.height / 2.8)
-          : (MediaQuery.of(context).size.height / 2),
+      height: item == null ? (MediaQuery.of(context).size.height / 3) : (MediaQuery.of(context).size.height / 2.4),
       color: CMEDColor.backgroundColor,
       child: Padding(
           padding: const EdgeInsets.all(0.0),
@@ -40,26 +39,43 @@ class SearchItemListBottomSheet extends BaseStatelessWidget {
             mainAxisAlignment: MainAxisAlignment.start,
             crossAxisAlignment: CrossAxisAlignment.center,
             children: [
-              const SizedBox(
-                height: 12,
+              Padding(
+                padding: const EdgeInsets.fromLTRB(24, 16,16,0),
+                child: Row(
+                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                  children: [
+                    Expanded(
+                      child: Text(
+                        textAlign: TextAlign.center,
+                        item?.nameEn ?? "",
+                        style: const TextStyle(
+                            color: CMEDColor.primaryColor,
+                            fontSize: 16,
+                            fontWeight: FontWeight.bold),
+                      ),
+                    ),
+                    InkWell(
+                      child: const Icon(
+                        Icons.cancel,
+                        color: CMEDColor.colorGray,
+                      ),
+                      onTap: () {
+                        Get.back();
+                      },
+                    ),
+                  ],
+                ),
               ),
-              Text(
-                item?.nameEn ?? "",
-                textAlign: TextAlign.center,
-                style: const TextStyle(
-                    color: CMEDColor.primaryColor,
-                    fontSize: 18,
-                    fontWeight: FontWeight.bold),
-              ),
-
               Padding(
                 padding: const EdgeInsets.symmetric(horizontal: 8.0,vertical: 12.0),
                 child: Card(
                   child: Column(
                     children: [
-
+                     const SizedBox(
+                        height: 12,
+                      ),
                       Padding(
-                        padding: const EdgeInsets.symmetric(horizontal: 8.0,vertical: 12.0),
+                        padding: const EdgeInsets.symmetric(horizontal: 16.0,vertical: 4.0),
                         child: Row(
                           mainAxisAlignment: MainAxisAlignment.start,
                           crossAxisAlignment: CrossAxisAlignment.start,
@@ -77,7 +93,7 @@ class SearchItemListBottomSheet extends BaseStatelessWidget {
                         ),
                       ),
                       Padding(
-                        padding: const EdgeInsets.symmetric(horizontal: 8.0,vertical: 0),
+                        padding: const EdgeInsets.symmetric(horizontal: 16,vertical: 0),
                         child: Row(
                           mainAxisAlignment: MainAxisAlignment.start,
                           crossAxisAlignment: CrossAxisAlignment.start,
@@ -94,11 +110,11 @@ class SearchItemListBottomSheet extends BaseStatelessWidget {
                         ),
                       ),
                       const SizedBox(
-                        height: 12,
+                        height: 2,
                       ),
 
                       Padding(
-                        padding: const EdgeInsets.symmetric(horizontal: 8.0,vertical: 12.0),
+                        padding: const EdgeInsets.symmetric(horizontal: 16.0,vertical: 4.0),
                         child: Row(
                           mainAxisAlignment: MainAxisAlignment.start,
                           crossAxisAlignment: CrossAxisAlignment.start,
@@ -117,7 +133,7 @@ class SearchItemListBottomSheet extends BaseStatelessWidget {
 
                       ),
                       Padding(
-                        padding: const EdgeInsets.symmetric(horizontal: 8.0,vertical: 0),
+                        padding: const EdgeInsets.symmetric(horizontal: 16.0,vertical: 0),
                         child: Row(
                           mainAxisAlignment: MainAxisAlignment.start,
                           crossAxisAlignment: CrossAxisAlignment.start,
@@ -134,11 +150,11 @@ class SearchItemListBottomSheet extends BaseStatelessWidget {
                         ),
                       ),
                       const SizedBox(
-                        height: 12,
+                        height: 2,
                       ),
 
                       Padding(
-                        padding: const EdgeInsets.symmetric(horizontal: 8.0,vertical: 12.0),
+                        padding: const EdgeInsets.symmetric(horizontal: 16.0,vertical: 4.0),
                         child: Row(
                           mainAxisAlignment: MainAxisAlignment.start,
                           crossAxisAlignment: CrossAxisAlignment.start,
@@ -157,7 +173,7 @@ class SearchItemListBottomSheet extends BaseStatelessWidget {
 
                       ),
                       Padding(
-                        padding: const EdgeInsets.symmetric(horizontal: 8.0,vertical: 0),
+                        padding: const EdgeInsets.symmetric(horizontal: 16.0,vertical: 0),
                         child: Row(
                           mainAxisAlignment: MainAxisAlignment.start,
                           crossAxisAlignment: CrossAxisAlignment.start,
@@ -185,20 +201,17 @@ class SearchItemListBottomSheet extends BaseStatelessWidget {
 
               Padding(
                 padding:
-                const EdgeInsets.symmetric(vertical: 8.0, horizontal: 12.0),
+                const EdgeInsets.symmetric(vertical: 12.0, horizontal: 12.0),
                 child: Row(
                   children: [
                     Expanded(
-                      child: CMEDWhiteElevatedButton('Call For Service',
-                              () => {
-                                requestCallPermission()
-                              }, ),
+                      child: CMEDWhiteElevatedButton('Call For Service', () => {requestCallPermission()}, ),
                     ),
                   ],
                 ),
               ),
               const SizedBox(
-                height: 12,
+                height: 16,
               ),
             ],
           )),
@@ -209,12 +222,7 @@ class SearchItemListBottomSheet extends BaseStatelessWidget {
     var tel = item?.phone;
     final status = await Permission.phone.request();
     if (GetPlatform.isIOS || status == PermissionStatus.granted) {
-    launch("tel://"+tel!);
-      // CMEDDialogs.showDoubleButtonDialog('label_dialog_call_doctor'.tr,
-      //     centerImageUrl: 'assets/images/img_customer_service.svg',
-      //     onPositiveButtonClick: () => {
-      //       launch("tel://"+tel!)
-      //     });
+      Utils.makePhoneCall(tel??'');
     }
   }
 }

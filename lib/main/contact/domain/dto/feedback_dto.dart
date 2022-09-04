@@ -1,4 +1,4 @@
-class Feedback {
+class FeedbackDTO {
   int? id;
   String? uuid;
   int? createdAt;
@@ -11,7 +11,7 @@ class Feedback {
   int? feedbackFrom;
   int? respondedBy;
 
-  Feedback(
+  FeedbackDTO(
       {this.id,
         this.uuid,
         this.createdAt,
@@ -24,7 +24,7 @@ class Feedback {
         this.feedbackFrom,
         this.respondedBy});
 
-  Feedback.fromJson(Map<String, dynamic> json) {
+  FeedbackDTO.fromJson(Map<String, dynamic> json) {
     id = json['id'];
     uuid = json['uuid'];
     createdAt = json['created_at'];
@@ -54,6 +54,6 @@ class Feedback {
     return data;
   }
 
-  static List<Feedback> listFromJson(list) =>
-      List<Feedback>.from(list.map((x) => Feedback.fromJson(x)));
+  static List<FeedbackDTO> listFromJson(list) =>
+      List<FeedbackDTO>.from(list.map((x) => FeedbackDTO.fromJson(x)));
 }

@@ -72,12 +72,15 @@ class ItemCmedVideoAds extends StatelessWidget {
               ),
               Row(
                 children: [
-                  Padding(
-                    padding:
-                        const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
-                    child: Text(
-                      item.title ?? '',
-                      style: CMEDTextUtils.itemTitleTextStyle,
+                  Expanded(
+                    child: Padding(
+                      padding:
+                          const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
+                      child: Text(
+                        item.title ?? '',
+                        style: CMEDTextUtils.itemTitleTextStyle,
+                        maxLines: 2,
+                      ),
                     ),
                   )
                 ],

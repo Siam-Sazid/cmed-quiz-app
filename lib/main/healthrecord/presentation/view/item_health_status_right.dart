@@ -17,9 +17,9 @@ class ItemHealthStatusRight extends StatelessWidget {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          const Text(
-            '23.6',
-            style: TextStyle(
+          Text(
+            item.getMeasurementValueString().isNotEmpty ? item.getMeasurementValueString() : '--',
+            style: const TextStyle(
               fontSize: 18.0,
               color: CMEDColor.primaryColor,
               fontWeight: FontWeight.bold,
@@ -29,16 +29,16 @@ class ItemHealthStatusRight extends StatelessWidget {
           Row(
             children: [
               Container(
-                  decoration: const BoxDecoration(
+                  decoration: BoxDecoration(
                       borderRadius:
-                          BorderRadius.horizontal(left: Radius.circular(4)),
-                      color: CMEDColor.colorGreen),
+                          const BorderRadius.horizontal(left: Radius.circular(4)),
+                      color: Color(item.getColorCode())),
                   alignment: Alignment.center,
                   padding: const EdgeInsets.all(12),
                   width: 46,
                   height: 46,
                   child: SvgPicture.asset(
-                      "assets/images/healthrecord/ic_check.svg")),
+                      item.getStatusAssetPath())),
               Container(
                 decoration: const BoxDecoration(
                     borderRadius:
@@ -48,9 +48,9 @@ class ItemHealthStatusRight extends StatelessWidget {
                 padding: const EdgeInsets.all(4),
                 width: 46,
                 height: 46,
-                child: const Text(
-                  'BMI',
-                  style: TextStyle(
+                child: Text(
+                  item.getShortName().isNotEmpty ? item.getShortName() : '--',
+                  style: const TextStyle(
                     fontSize: 18.0,
                     color: CMEDColor.primaryColor,
                     fontWeight: FontWeight.bold,
