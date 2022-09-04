@@ -36,22 +36,23 @@ class ResetPasswordController extends IBaseController {
     token =argumentData['token'];
   }
 
-  ResetPassword(){
+  resetPassword(){
     if(!isLoading.value) {
       final isValid = formKey.currentState?.validate() ?? false;
       if (!isValid) return;
       formKey.currentState?.save();
       isLoading.value = true;
-      repository.sendData(AllUrl.resetPassword(confirmNewPasswordController.value.text,token,phoneNumber.value.text),null).then((value) {
-        if(value != null && value is String){
-          isSuccess.value = true;
-          CMEDToastUtils.showErrorToast('message_password_change_success'.tr);
-          Get.toNamed(SignUpPage.PATH);
+
+      repository.sendData(AllUrl.resetPassword(confirmNewPasswordController.value.text,token,phoneNumber.value.text), null).then((value) => {
+        if(value != null && value is bool && value == true ){
+          isSuccess.value = value,
+          CMEDToastUtils.showErrorToast('message_password_change_success'.tr),
+          Get.back(),
         } else {
-            isSuccess.value = false;
-            CMEDToastUtils.showErrorToast('message_password_change_fail'.tr);
-          }
-        isLoading.value = false;
+          isSuccess.value = false,
+          CMEDToastUtils.showErrorToast('message_password_change_fail'.tr),
+        },
+        isLoading.value = false,
       });
     }
   }

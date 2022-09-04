@@ -108,7 +108,7 @@ class ResetPasswordPage extends GetView<ResetPasswordController> {
                         Expanded(
                           child: CMEDWhiteElevatedButton(
                             'label_save'.tr,
-                            () => {controller.ResetPassword()},
+                            () => {controller.resetPassword()},
                           ),
                         ),
                       ],

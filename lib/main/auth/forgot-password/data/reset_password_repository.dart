@@ -10,23 +10,24 @@ class ResetPasswordRepository implements IBaseRepository {
   ResetPasswordRepository(this.provider);
 
   @override
-  Future<void> receiveData(String param) async {
-    return;
-  }
-
-  @override
-  Future<String?> sendData(String param, dynamic data) async {
+  Future<String?> receiveData(String param) async {
     try{
-      final Response<dynamic> response = await provider.sendData(param, null);
-      if(response == null)return null;
+      final  response = await provider.receiveData(param);
+      if(response==null)return null;
       if (response.status.hasError) {
         return null;
       }else {
-        return response.body;
+        return response;
       }
     }catch (e){
       debugPrint("$e");
       return null;
     }
+  }
+
+  @override
+  Future<bool> sendData(String param, dynamic data) async {
+    final Response<dynamic> response = await provider.sendData(param, data);
+    return response.isOk;
   }
 }
