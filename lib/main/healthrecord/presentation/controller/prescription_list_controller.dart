@@ -10,6 +10,9 @@ class PrescriptionListController extends IBaseController {
   var prescriptionList = [].obs;
   final IBaseRepository repository;
 
+  DateTime? fromDate;
+  DateTime? toDate;
+
   PrescriptionListController({required this.repository});
 
   @override
@@ -18,14 +21,15 @@ class PrescriptionListController extends IBaseController {
     getPrescriptions();
   }
 
-  getPrescriptions() {
+  getPrescriptions({fromDate, toDate}) {
     if (isLoading.isTrue) return;
     isLoading.value = true;
-    repository.receiveData(AllUrl.getPrescriptionListUrl(selectedUserDTO?.loggedUserProfile?.userId ?? 0, ApiConstant.DEFAULT_PAGE_NUMBER, ApiConstant.PAGE_SIZE))
+    repository.receiveData(AllUrl.getPrescriptionListUrl(selectedUserDTO?.loggedUserProfile?.userId ?? 0, ApiConstant.DEFAULT_PAGE_NUMBER, ApiConstant.PAGE_SIZE, fromDate: fromDate, toDate: toDate))
         .then((value) {
       debugPrint("value:$value");
       isLoading.value = false;
       if (value != null) {
+        prescriptionList.value.clear();
         prescriptionList.value = value;
       }
     });
