@@ -11,6 +11,7 @@ import '../../../../utils/text_utils.dart';
 import '../../../../widget/cmed_header_with_back_without_username.dart';
 import '../../../../widget/dialog/cmed_dropdown_dialog.dart';
 import '../../../../widget/dialog/cmed_input_dialog.dart';
+import '../../../../widget/dialog/cmed_input_dialog_for_profile_pciture.dart';
 
 class PersonalProfilePage extends GetView<PersonalProfileController> {
   static String PATH = '/personal_profile_page';
@@ -66,23 +67,44 @@ class PersonalProfilePage extends GetView<PersonalProfileController> {
                                       const SizedBox(
                                         width: 8,
                                       ),
-                                      Expanded(
-                                        flex: 1,
-                                        child: CachedNetworkImage(
-                                          imageUrl: controller.userProfile.value.getProfilePhotoUrl(),
-                                          imageBuilder: (context, imageProvider) =>
-                                              Container(
-                                                width: 80.0,
-                                                height: 80.0,
-                                                decoration: BoxDecoration(
-                                                  shape: BoxShape.circle,
-                                                  color: Colors.grey.shade100,
-                                                  image: DecorationImage(
-                                                      image: imageProvider, fit: BoxFit.cover),
+                                      InkWell(
+                                        onTap: () =>{
+                                          controller.initTextEditorController(),
+                                          CMEDInputDialogsForProfileImage.showSingleInputDialog(
+                                              'label_edit_profile_picture'.tr,
+                                              inputLabelText: 'label_first_name_for_edit'.tr,
+                                              textEditingController: controller.firstNameController,
+                                              onSaved: (value) {
+                                                controller.firstName = value!;
+                                              },
+                                              onValidator: (value) {
+                                                return controller.validateFirstName(value);
+                                              },
+                                              onClickButton: () =>
+                                              {
+                                                controller.updateProfile()
+                                              }
+
+                                          ),
+                                        },
+                                        child: Expanded(
+                                          flex: 1,
+                                          child: CachedNetworkImage(
+                                            imageUrl: controller.userProfile.value.getProfilePhotoUrl(),
+                                            imageBuilder: (context, imageProvider) =>
+                                                Container(
+                                                  width: 80.0,
+                                                  height: 80.0,
+                                                  decoration: BoxDecoration(
+                                                    shape: BoxShape.circle,
+                                                    color: Colors.grey.shade100,
+                                                    image: DecorationImage(
+                                                        image: imageProvider, fit: BoxFit.cover),
+                                                  ),
                                                 ),
-                                              ),
-                                          placeholder: (context, url) => SvgPicture.asset("assets/images/default_user.svg"),
-                                          errorWidget: (context, url, error) => SvgPicture.asset("assets/images/default_user.svg"),
+                                            placeholder: (context, url) => SvgPicture.asset("assets/images/default_user.svg"),
+                                            errorWidget: (context, url, error) => SvgPicture.asset("assets/images/default_user.svg"),
+                                          ),
                                         ),
                                       ),
                                     ],
