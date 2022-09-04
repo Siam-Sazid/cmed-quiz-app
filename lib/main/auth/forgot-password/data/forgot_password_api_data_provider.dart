@@ -1,18 +1,30 @@
+import 'package:flutter/cupertino.dart';
 import 'package:get/get_connect/connect.dart';
 
 import '../../../../data/api_data_provider.dart';
-import '../../login/domain/dto/user_dto.dart';
+import '../../signup/data/sign_up_repository.dart';
+import '../domain/dto/forgot_password_dto.dart';
 
 class ForgotPasswordDataProvider extends IRemoteDataProvider {
   @override
   void onInit() {
     super.onInit();
-    initDecoder((data) =>  List<LoggedUserDTO>.from(data.map((x) => LoggedUserDTO.fromJson(x))));
+    initDecoder((data) => data);
   }
 
   @override
-  Future<Response<List<LoggedUserDTO>?>> receiveData(String path) => get<List<LoggedUserDTO>?>(path);
+  Future<Response<dynamic>?> receiveData(String path) async {
+    initDecoder((data) =>  ForgotPasswordOTPResponse.fromJson(data));
+    final Response<dynamic>? response = await getData<dynamic>(path);
+    if (response != null && response.isOk) {
+      debugPrint("response:$response");
+    }
+    return response;
+  }
+
+
 
   @override
-  Future<Response<LoggedUserDTO>> sendData( String path,data) => post(path, data);
+  Future<Response<ResponseBody>> sendData( String path,data) =>
+      post(path, data);
 }
