@@ -72,13 +72,10 @@ class PersonalProfilePage extends GetView<PersonalProfileController> {
                                           controller.initTextEditorController(),
                                           CMEDInputDialogsForProfileImage.showSingleInputDialog(
                                               'label_edit_profile_picture'.tr,
-                                              inputLabelText: 'label_first_name_for_edit'.tr,
-                                              textEditingController: controller.firstNameController,
                                               onSaved: (value) {
-                                                controller.firstName = value!;
+
                                               },
                                               onValidator: (value) {
-                                                return controller.validateFirstName(value);
                                               },
                                               onClickButton: () =>
                                               {

@@ -1,10 +1,13 @@
 import 'package:cmed_user_app_flutter/main/profile/presentation/view/height_input_dialog_view.dart';
+import 'package:cmed_user_app_flutter/utils/file_utils.dart';
 import 'package:cmed_user_app_flutter/widget/cmed_text_field.dart';
 import 'package:cmed_user_app_flutter/widget/cmed_white_elevated_button.dart';
+import 'package:file/file.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:get/get.dart';
+import 'package:image_picker/image_picker.dart';
 import '../../utils/color_util.dart';
 
 import '../../utils/text_utils.dart';
@@ -36,18 +39,13 @@ class CMEDInputDialogsForProfileImage {
             color: CMEDColor.whiteColor,
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
-              mainAxisAlignment: MainAxisAlignment.start,
+              mainAxisAlignment: MainAxisAlignment.center,
               children: [
                 Padding(
                   padding: const EdgeInsets.all(8.0),
                   child: InkWell(
                     onTap: (){
-                      WidgetsFlutterBinding.ensureInitialized();
-
-
-                      // final cameras = await availableCameras();
-
-                      // final firstCamera = cameras.first;
+                      FileUtils.takePhoto(ImageSource.camera);
                     },
                     child: Row(
                       crossAxisAlignment: CrossAxisAlignment.center,
@@ -81,7 +79,7 @@ class CMEDInputDialogsForProfileImage {
                   padding: const EdgeInsets.all(8.0),
                   child: InkWell(
                     onTap: (){
-
+                      FileUtils.takePhoto(ImageSource.gallery);
                     },
                     child: Row(
                       crossAxisAlignment: CrossAxisAlignment.center,
@@ -113,6 +111,17 @@ class CMEDInputDialogsForProfileImage {
               ],
             ),
           ),
+            const SizedBox(
+              height: 20,
+            ),
+
+            Align(
+              alignment: Alignment.center,
+              child: SvgPicture.asset(
+                width: 100,
+                height : 100,
+                  "assets/images/default_user.svg")
+            ),
            const SizedBox(
               height: 20,
             ),
@@ -176,4 +185,5 @@ class CMEDInputDialogsForProfileImage {
       ),
     );
   }
+  
 }

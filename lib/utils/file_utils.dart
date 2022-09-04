@@ -13,7 +13,7 @@ static const int TERGET_IMAGE_HEIGHT = 600;
 static const int TERGET_IMAGE_WIDTH = 600;
 
 
-  static ImagePicker _picker = ImagePicker();
+static ImagePicker _picker = ImagePicker();
 
   static Future<File?> takePhoto(ImageSource source) async {
     if (source == ImageSource.camera || source == ImageSource.gallery) {
