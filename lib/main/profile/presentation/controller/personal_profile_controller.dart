@@ -1,4 +1,5 @@
 import 'dart:convert';
+import 'dart:io';
 
 import 'package:cmed_user_app_flutter/api/all_url.dart';
 import 'package:cmed_user_app_flutter/main/address/data/i_address_repository.dart';
@@ -7,10 +8,14 @@ import 'package:cmed_user_app_flutter/main/auth/login/domain/dto/user_dto.dart';
 import 'package:cmed_user_app_flutter/main/auth/login/domain/dto/user_profile_dto.dart';
 import 'package:cmed_user_app_flutter/main/profile/presentation/controller/i_profile_controller.dart';
 import 'package:cmed_user_app_flutter/prefkey/pref_key.dart';
+import 'package:cmed_user_app_flutter/utils/file_utils.dart';
 import 'package:cmed_user_app_flutter/utils/toast_utils.dart';
 import 'package:cmed_user_app_flutter/utils/utils.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
+import '../../../fileloader/data/image_upload_download_repository.dart';
+import '../../../fileloader/domain/image_upload_request_dto.dart';
+import '../../../fileloader/domain/image_upload_response_dto.dart';
 import '../../../healthscreening/measurementconstants.dart';
 import '../../../masterdata/domain/dto/master_data_dto.dart';
 import '../../../masterdata/utils/master_data_constant.dart';
@@ -19,6 +24,8 @@ class PersonalProfileController extends IProfileController {
   List<MasterDataDTO> relationList = [];
   List<MasterDataDTO> bloodGroupList = [];
   List<MasterDataDTO> occupationList = [];
+
+  var isUploading = false.obs;
 
   var bloodGroup = MasterDataDTO().obs;
 
@@ -52,8 +59,9 @@ class PersonalProfileController extends IProfileController {
   var heightFt = '';
 
   IAddressRepository? addressRepository;
+  ImageUploadDownloadRepository? uploadDownloadRepository;
 
-  PersonalProfileController({this.addressRepository, repository}) : super(repository);
+  PersonalProfileController({this.addressRepository, repository,this.uploadDownloadRepository}) : super(repository);
 
   @override
   void onInit() {
@@ -63,6 +71,31 @@ class PersonalProfileController extends IProfileController {
     _generateOccupationList();
     _getRemoteAddress();
     initTextEditorController();
+  }
+
+  uploadProfilePicture(File f){
+    if(isUploading.value) return;
+    ImageUploadRequestDTO dto = ImageUploadRequestDTO();
+    dto.file = f;
+    dto.namespace = FileUtils.getFileNameFromFile(f);
+    isUploading.value = true;
+    uploadDownloadRepository?.sendData(AllUrl.getImageUploadUrl(), dto.getFormData()).then((value)  {
+      isUploading.value = false;
+      if(value!=null){
+        try{
+          ImageUploadResponseDTO response = ImageUploadResponseDTO.fromJson(value);
+          userProfile.value.photo = response.imageUrl;
+          updateProfile();
+          debugPrint("value:${response.imageUrl}");
+        }catch (e){
+          debugPrint("e:$e");
+          CMEDToastUtils.showErrorToast('Profile picture upload fail. Please check your internet connection and try again.');
+        }
+      }else{
+        CMEDToastUtils.showErrorToast('Profile picture upload fail. Please check your internet connection and try again.');
+      }
+
+    });
   }
 
   initTextEditorController() {

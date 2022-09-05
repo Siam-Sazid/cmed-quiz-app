@@ -4,6 +4,8 @@ import 'package:cmed_user_app_flutter/main/profile/data/profile_repository.dart'
 import 'package:get/get.dart';
 import '../../../base/base_binding.dart';
 import '../../address/data/address_data_provider.dart';
+import '../../fileloader/data/image_upload_download_data_provider.dart';
+import '../../fileloader/data/image_upload_download_repository.dart';
 import '../presentation/controller/personal_profile_controller.dart';
 
 class PersonalProfileBinding extends BaseBinding {
@@ -15,6 +17,10 @@ class PersonalProfileBinding extends BaseBinding {
     Get.put(AddressDataProvider());
     Get.put(AddressRepository(Get.find<AddressDataProvider>()));
 
-    Get.lazyPut<PersonalProfileController>(() => PersonalProfileController(repository: Get.find<ProfileRepository>(),addressRepository:  Get.find<AddressRepository>()));
+    Get.put(ImageUploadDownloadDataProvider());
+    Get.put(ImageUploadDownloadRepository(Get.find<ImageUploadDownloadDataProvider>()));
+
+
+    Get.lazyPut<PersonalProfileController>(() => PersonalProfileController(repository: Get.find<ProfileRepository>(),addressRepository:  Get.find<AddressRepository>(),uploadDownloadRepository:  Get.find<ImageUploadDownloadRepository>()));
   }
 }

@@ -1,3 +1,5 @@
+import 'dart:io';
+
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:cmed_user_app_flutter/main/masterdata/domain/dto/master_data_dto.dart';
 import 'package:cmed_user_app_flutter/main/profile/presentation/controller/personal_profile_controller.dart';
@@ -10,8 +12,8 @@ import '../../../../utils/color_util.dart';
 import '../../../../utils/text_utils.dart';
 import '../../../../widget/cmed_header_with_back_without_username.dart';
 import '../../../../widget/dialog/cmed_dropdown_dialog.dart';
+import '../../../../widget/dialog/cmed_file_upload_download_dialog.dart';
 import '../../../../widget/dialog/cmed_input_dialog.dart';
-import '../../../../widget/dialog/cmed_input_dialog_for_profile_pciture.dart';
 
 class PersonalProfilePage extends GetView<PersonalProfileController> {
   static String PATH = '/personal_profile_page';
@@ -44,78 +46,65 @@ class PersonalProfilePage extends GetView<PersonalProfileController> {
                         elevation: 2,
                         child: Padding(
                           padding: const EdgeInsets.all(16.0),
-                          child: Obx(() =>
-                              Column(
+                          child: Obx(() => Column(
                                 crossAxisAlignment: CrossAxisAlignment.start,
                                 mainAxisAlignment: MainAxisAlignment.start,
                                 children: <Widget>[
-
-                                  Row(
-                                    crossAxisAlignment: CrossAxisAlignment.center,
-                                    mainAxisAlignment: MainAxisAlignment.start,
-                                    children: [
-                                      const SizedBox(
-                                        width: 2,
-                                      ),
-                                      Expanded(
-                                          flex: 7,
-                                          child: Text('label_change_your_profile_picture'.tr,
-                                              style: const TextStyle(
-                                                  color: CMEDColor.blackColor,
-                                                  fontSize: 14,
-                                                  fontWeight: FontWeight.bold))),
-                                      const SizedBox(
-                                        width: 8,
-                                      ),
-                                      InkWell(
-                                        onTap: () =>{
-                                          controller.initTextEditorController(),
-                                          CMEDInputDialogsForProfileImage.showSingleInputDialog(
-                                              'label_edit_profile_picture'.tr,
-                                              onSaved: (value) {
-
-                                              },
-                                              onValidator: (value) {
-                                              },
-                                              onClickButton: () =>
-                                              {
-                                                controller.updateProfile()
-                                              }
-
+                                  InkWell(
+                                      child: Row(
+                                        crossAxisAlignment: CrossAxisAlignment.center,
+                                        mainAxisAlignment: MainAxisAlignment.start,
+                                        children: [
+                                          const SizedBox(
+                                            width: 2,
                                           ),
-                                        },
-                                        child: Expanded(
-                                          flex: 1,
-                                          child: CachedNetworkImage(
-                                            imageUrl: controller.userProfile.value.getProfilePhotoUrl(),
-                                            imageBuilder: (context, imageProvider) =>
-                                                Container(
-                                                  width: 80.0,
-                                                  height: 80.0,
-                                                  decoration: BoxDecoration(
-                                                    shape: BoxShape.circle,
-                                                    color: Colors.grey.shade100,
-                                                    image: DecorationImage(
-                                                        image: imageProvider, fit: BoxFit.cover),
-                                                  ),
+                                          Expanded(
+                                              flex: 7,
+                                              child: Text('label_change_your_profile_picture'.tr, style: const TextStyle(color: CMEDColor.blackColor, fontSize: 14, fontWeight: FontWeight.bold))),
+                                          const SizedBox(
+                                            width: 8,
+                                          ),
+                                          Expanded(
+                                            flex: 1,
+                                            child: CachedNetworkImage(
+                                              imageUrl: controller.userProfile.value.getProfilePhotoUrl(),
+                                              imageBuilder: (context, imageProvider) => Container(
+                                                width: 80.0,
+                                                height: 80.0,
+                                                decoration: BoxDecoration(
+                                                  shape: BoxShape.circle,
+                                                  color: Colors.grey.shade100,
+                                                  image: DecorationImage(image: imageProvider, fit: BoxFit.cover),
                                                 ),
-                                            placeholder: (context, url) => SvgPicture.asset("assets/images/default_user.svg"),
-                                            errorWidget: (context, url, error) => SvgPicture.asset("assets/images/default_user.svg"),
+                                              ),
+                                              placeholder: (context, url) => SvgPicture.asset("assets/images/default_user.svg"),
+                                              errorWidget: (context, url, error) => SvgPicture.asset("assets/images/default_user.svg"),
+                                            ),
                                           ),
-                                        ),
+                                        ],
                                       ),
-                                    ],
-                                  ),
+                                      // onTap: () {
+
+                                      onTap: () => {
+                                            CMEDFileUploadDownloadDialogs.showProfilePictureUploadDialog('label_edit_profile_picture'.tr, onClickButton: (File data) {
+                                              controller.uploadProfilePicture(data);
+                                            }),
+                                          }),
+
+                                  //       FileUtils.takePhoto(ImageSource.gallery, (data) {
+                                  //         controller.uploadProfilePicture(data);
+                                  //         debugPrint("data:$data");
+                                  //         });
+                                  //     }
+                                  // ),
 
                                   const SizedBox(
                                     height: 8,
                                   ),
                                   InkWell(
-                                    onTap: () =>
-                                    {
+                                    onTap: () => {
                                       controller.initTextEditorController(),
-                                      CMEDInputDialogs.showSingleInputDialog(
-                                          'label_edit_first_name'.tr,
+                                      CMEDInputDialogs.showSingleInputDialog('label_edit_first_name'.tr,
                                           inputLabelText: 'label_first_name_for_edit'.tr,
                                           textEditingController: controller.firstNameController,
                                           onSaved: (value) {
@@ -124,12 +113,7 @@ class PersonalProfilePage extends GetView<PersonalProfileController> {
                                           onValidator: (value) {
                                             return controller.validateFirstName(value);
                                           },
-                                          onClickButton: () =>
-                                          {
-                                            controller.updateProfile()
-                                          }
-
-                                      ),
+                                          onClickButton: () => {controller.updateProfile()}),
                                     },
                                     child: Column(
                                       mainAxisAlignment: MainAxisAlignment.start,
@@ -142,7 +126,6 @@ class PersonalProfilePage extends GetView<PersonalProfileController> {
                                             style: CMEDTextUtils.inputTextLabelStyleForProfileTitle,
                                           ),
                                         ),
-
                                         const SizedBox(
                                           height: 4,
                                         ),
@@ -162,11 +145,9 @@ class PersonalProfilePage extends GetView<PersonalProfileController> {
                                   ),
 
                                   InkWell(
-                                    onTap: () =>
-                                    {
+                                    onTap: () => {
                                       controller.initTextEditorController(),
-                                      CMEDInputDialogs.showSingleInputDialog(
-                                          'label_edit_first_name'.tr,
+                                      CMEDInputDialogs.showSingleInputDialog('label_edit_first_name'.tr,
                                           inputLabelText: 'label_last_name'.tr,
                                           textEditingController: controller.lastNameController,
                                           formKey: controller.formKey,
@@ -176,11 +157,7 @@ class PersonalProfilePage extends GetView<PersonalProfileController> {
                                           onValidator: (value) {
                                             return controller.validateLastName(value);
                                           },
-                                          onClickButton: () =>
-                                          {
-                                            controller.updateProfile()
-                                          }
-                                      ),
+                                          onClickButton: () => {controller.updateProfile()}),
                                     },
                                     child: Column(
                                       mainAxisAlignment: MainAxisAlignment.start,
@@ -211,11 +188,9 @@ class PersonalProfilePage extends GetView<PersonalProfileController> {
                                     height: 8,
                                   ),
                                   InkWell(
-                                    onTap: () =>
-                                    {
+                                    onTap: () => {
                                       controller.initTextEditorController(),
-                                      CMEDInputDialogs.showSingleInputDialog(
-                                          'label_edit_email'.tr,
+                                      CMEDInputDialogs.showSingleInputDialog('label_edit_email'.tr,
                                           keyboardType: TextInputType.emailAddress,
                                           inputLabelText: 'label_email_id'.tr,
                                           textEditingController: controller.emailController,
@@ -225,12 +200,7 @@ class PersonalProfilePage extends GetView<PersonalProfileController> {
                                           onValidator: (value) {
                                             return controller.validateEmail(value);
                                           },
-                                          onClickButton: () =>
-                                          {
-                                            controller.updateProfile()
-                                          }
-
-                                      ),
+                                          onClickButton: () => {controller.updateProfile()}),
                                     },
                                     child: Column(
                                       mainAxisAlignment: MainAxisAlignment.start,
@@ -243,7 +213,6 @@ class PersonalProfilePage extends GetView<PersonalProfileController> {
                                             style: CMEDTextUtils.inputTextLabelStyleForProfileTitle,
                                           ),
                                         ),
-
                                         const SizedBox(
                                           height: 4,
                                         ),
@@ -262,16 +231,12 @@ class PersonalProfilePage extends GetView<PersonalProfileController> {
                                     height: 8,
                                   ),
                                   InkWell(
-                                    onTap: () =>
-                                    {
+                                    onTap: () => {
                                       controller.initTextEditorController(),
-                                      CMEDInputDialogs.showSingleInputDialog(
-                                          'label_edit_nid'.tr,
+                                      CMEDInputDialogs.showSingleInputDialog('label_edit_nid'.tr,
                                           inputLabelText: 'label_nid'.tr,
                                           keyboardType: TextInputType.number,
-                                          inputFormatters: [
-                                            FilteringTextInputFormatter.digitsOnly
-                                          ],
+                                          inputFormatters: [FilteringTextInputFormatter.digitsOnly],
                                           textEditingController: controller.nationalIdController,
                                           formKey: controller.formKey,
                                           onSaved: (value) {
@@ -280,12 +245,7 @@ class PersonalProfilePage extends GetView<PersonalProfileController> {
                                           onValidator: (value) {
                                             return controller.validateNationalId(value);
                                           },
-                                          onClickButton: () =>
-                                          {
-                                            controller.updateProfile()
-                                          }
-
-                                      ),
+                                          onClickButton: () => {controller.updateProfile()}),
                                     },
                                     child: Column(
                                       mainAxisAlignment: MainAxisAlignment.start,
@@ -316,8 +276,7 @@ class PersonalProfilePage extends GetView<PersonalProfileController> {
                                     height: 8,
                                   ),
                                   InkWell(
-                                    onTap: () =>
-                                    {
+                                    onTap: () => {
                                       CMEDDropdownDialog.showDropdownListDialog('label_edit_gender'.tr, controller.genderList, controller.genderObject.value, onItemSelected: (data) {
                                         MasterDataDTO masterData = data;
                                         controller.genderObject.value = masterData;
@@ -357,12 +316,14 @@ class PersonalProfilePage extends GetView<PersonalProfileController> {
                                   ),
                                   InkWell(
                                     onTap: () => {
-                                      CustomDateUtils.openDatePicker(context,(data){
+                                      CustomDateUtils.openDatePicker(context, (data) {
                                         DateTime dt = data;
                                         controller.userProfile.value.birthday = dt.millisecondsSinceEpoch;
                                         controller.birthDate.value = dt.millisecondsSinceEpoch;
                                         controller.updateProfile();
-                                      },initialDateTime: controller.userProfile.value.birthday != null ? DateTime.fromMillisecondsSinceEpoch(controller.userProfile.value.birthday??0):DateTime.now()),
+                                      },
+                                          initialDateTime:
+                                              controller.userProfile.value.birthday != null ? DateTime.fromMillisecondsSinceEpoch(controller.userProfile.value.birthday ?? 0) : DateTime.now()),
                                     },
                                     child: Column(
                                       mainAxisAlignment: MainAxisAlignment.start,
@@ -375,7 +336,6 @@ class PersonalProfilePage extends GetView<PersonalProfileController> {
                                             style: CMEDTextUtils.inputTextLabelStyleForProfileTitle,
                                           ),
                                         ),
-
                                         const SizedBox(
                                           height: 4,
                                         ),
@@ -395,8 +355,7 @@ class PersonalProfilePage extends GetView<PersonalProfileController> {
                                     height: 8,
                                   ),
                                   InkWell(
-                                    onTap: () =>
-                                    {
+                                    onTap: () => {
                                       CMEDDropdownDialog.showDropdownListDialog('label_edit_blood_group'.tr, controller.bloodGroupList, controller.bloodGroup.value, onItemSelected: (data) {
                                         MasterDataDTO masterData = data;
                                         controller.bloodGroup.value = masterData;
@@ -416,7 +375,6 @@ class PersonalProfilePage extends GetView<PersonalProfileController> {
                                             style: CMEDTextUtils.inputTextLabelStyleForProfileTitle,
                                           ),
                                         ),
-
                                         const SizedBox(
                                           height: 4,
                                         ),
@@ -435,8 +393,7 @@ class PersonalProfilePage extends GetView<PersonalProfileController> {
                                     height: 8,
                                   ),
                                   InkWell(
-                                    onTap: () =>
-                                    {
+                                    onTap: () => {
                                       controller.initTextEditorController(),
                                       CMEDInputDialogs.showHeightInputDialog(
                                           heightFtController: controller.heightFtController,
@@ -453,7 +410,6 @@ class PersonalProfilePage extends GetView<PersonalProfileController> {
                                           onInchValidator: (value) {
                                             return controller.validateHeightInInch(value);
                                           },
-
                                           heightInCmController: controller.heightCentimeterController,
                                           onCentimeterSaved: (value) {
                                             controller.heightCentimeter = value!;
@@ -463,11 +419,9 @@ class PersonalProfilePage extends GetView<PersonalProfileController> {
                                           },
                                           onClickButton: (data) {
                                             controller.userProfile.value.height = data;
-                                           controller.convertCentimeterToFeetInch();
-                                           controller.updateProfile();
-                                          }
-
-                                      ),
+                                            controller.convertCentimeterToFeetInch();
+                                            controller.updateProfile();
+                                          }),
                                     },
                                     child: Column(
                                       mainAxisAlignment: MainAxisAlignment.start,
@@ -513,8 +467,7 @@ class PersonalProfilePage extends GetView<PersonalProfileController> {
                                         const SizedBox(
                                           height: 4,
                                         ),
-                                        Obx(() =>
-                                            Padding(
+                                        Obx(() => Padding(
                                               padding: const EdgeInsets.symmetric(horizontal: 2.0),
                                               child: Text(
                                                 controller.showAbleAddress.value,
@@ -529,8 +482,7 @@ class PersonalProfilePage extends GetView<PersonalProfileController> {
                                     height: 8,
                                   ),
                                   InkWell(
-                                    onTap: () =>
-                                    {
+                                    onTap: () => {
                                       CMEDDropdownDialog.showDropdownListDialog('label_edit_occupation'.tr, controller.occupationList, controller.occupation.value, onItemSelected: (data) {
                                         MasterDataDTO masterData = data;
                                         controller.occupation.value = masterData;
@@ -549,7 +501,6 @@ class PersonalProfilePage extends GetView<PersonalProfileController> {
                                             style: CMEDTextUtils.inputTextLabelStyleForProfileTitle,
                                           ),
                                         ),
-
                                         const SizedBox(
                                           height: 4,
                                         ),
@@ -583,7 +534,6 @@ class PersonalProfilePage extends GetView<PersonalProfileController> {
                                       controller.userProfile.value.organizationName ?? 'N/A',
                                       style: CMEDTextUtils.inputTextLabelStyleForProfileValue,
                                     ),
-
                                   ),
                                   const SizedBox(
                                     height: 6,
@@ -593,7 +543,6 @@ class PersonalProfilePage extends GetView<PersonalProfileController> {
                         ),
                       ),
                     ),
-
                   ],
                 ),
               ),
