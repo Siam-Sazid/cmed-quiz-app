@@ -108,8 +108,8 @@ class AllUrl {
 
   /// Prescription Url starts here
 
-  static String getPrescriptionListUrl(int userId, int page, int size) {
-    return "api/v1/prescription/patient/$userId?page=$page&size=$size";
+  static String getPrescriptionListUrl(int userId, int page, int size, {fromDate, toDate}) {
+    return "api/v1/prescription/patient/$userId?page=$page&size=$size&from_date=$fromDate&to_date=$toDate";
   }
 
   static String getPrescriptionFileUrl(prescriptionId, token) {
