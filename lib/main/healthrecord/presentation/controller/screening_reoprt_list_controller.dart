@@ -21,13 +21,13 @@ class ScreeningReportListController extends IBaseController {
   @override
   void onInit() {
     super.onInit();
-    getScreeningReports();
+    getScreeningReports(fromDate: fromDate.millisecondsSinceEpoch, toDate: toDate.millisecondsSinceEpoch);
   }
 
   getScreeningReports({fromDate, toDate}) {
     if (isLoading.isTrue) return;
     isLoading.value = true;
-    repository.receiveData(AllUrl.getMeasurementsUrl(selectedUserDTO?.loggedUserProfile?.userId??0, ApiConstant.DEFAULT_PAGE_NUMBER, ApiConstant.PAGE_SIZE, fromDate: fromDate, toDate: toDate)).then((value) {
+    repository.receiveData(AllUrl.getLastMeasurementsUrl(selectedUserDTO?.loggedUserProfile?.userId??0, ApiConstant.DEFAULT_PAGE_NUMBER, ApiConstant.PAGE_SIZE, fromDate: fromDate, toDate: toDate)).then((value) {
       isLoading.value = false;
       var m = (value as List<MeasurementDTO>)
           .where((element) =>
