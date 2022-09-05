@@ -4,13 +4,15 @@ import '../../../../api/all_url.dart';
 import '../../../../api/api_constant.dart';
 import '../../../../base/base_controller.dart';
 import '../../../../base/base_repositroy.dart';
+import '../../../fileloader/data/image_upload_download_repository.dart';
 import '../../domain/dto/measurement_dto.dart';
 
 class ScreeningReportListController extends IBaseController {
   var screeningReportList = [].obs;
   final IBaseRepository repository;
+  ImageUploadDownloadRepository? uploadDownloadRepository;
 
-  ScreeningReportListController({required this.repository});
+  ScreeningReportListController({required this.repository,this.uploadDownloadRepository});
 
   @override
   void onInit() {
