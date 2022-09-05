@@ -36,10 +36,10 @@ class LabReportList extends GetView<LabReportListController> {
               child: Padding(
                 padding: const EdgeInsets.symmetric(horizontal: 12.0, vertical: 8),
                 child: CMEDFromToDatePicker(
-                  onClickFromDate: () => {
+                  onSelectFromDate: () => {
                     debugPrint("onClickFromDate click"),
                   },
-                  onClickToDate: () => {
+                  onSelectToDate: () => {
                     debugPrint("onClickToDate click"),
                   },
                 ),

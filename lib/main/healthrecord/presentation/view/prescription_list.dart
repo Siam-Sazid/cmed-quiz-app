@@ -31,24 +31,33 @@ class PrescriptionList extends GetView<PrescriptionListController> {
             const SizedBox(
               height: 8,
             ),
-            Visibility(
-              visible: false,
-              child: Padding(
-                padding: const EdgeInsets.symmetric(horizontal: 12.0, vertical: 8),
-                child: CMEDFromToDatePicker(
-                  onClickFromDate: () => {
-                    debugPrint("onClickFromDate click"),
-                  },
-                  onClickToDate: () => {
-                    debugPrint("onClickToDate click"),
-                  },
-                ),
+            Padding(
+              padding:
+                  const EdgeInsets.symmetric(horizontal: 12.0, vertical: 8),
+              child: CMEDFromToDatePicker(
+                onSelectFromDate: (data) {
+                  DateTime date = data;
+                  debugPrint("data: ${(date)}");
+                  controller.fromDate = data;
+                  if (controller.toDate != null) {
+                    controller.getPrescriptions(fromDate: date.millisecondsSinceEpoch, toDate: controller.toDate?.millisecondsSinceEpoch);
+                  }
+                },
+                onSelectToDate: (data) {
+                  DateTime date = data;
+                  debugPrint("data: ${(date)}");
+                  controller.toDate = data;
+                  if (controller.fromDate != null) {
+                    controller.getPrescriptions(fromDate: controller.fromDate?.millisecondsSinceEpoch, toDate: date.millisecondsSinceEpoch);
+                  }
+                },
               ),
             ),
             Visibility(
               visible: false,
               child: Padding(
-                padding: const EdgeInsets.symmetric(horizontal: 12.0, vertical: 2),
+                padding:
+                    const EdgeInsets.symmetric(horizontal: 12.0, vertical: 2),
                 child: CMEDFilteringAndSortOption(
                   SizedBox(
                     width: MediaQuery.of(context).size.width,
@@ -72,7 +81,8 @@ class PrescriptionList extends GetView<PrescriptionListController> {
             ),
             Obx(
               () => Visibility(
-                visible: controller.isLoading.value || controller.prescriptionList.isNotEmpty,
+                visible: controller.isLoading.value ||
+                    controller.prescriptionList.isNotEmpty,
                 child: Expanded(
                   child: Stack(
                     children: [
@@ -83,38 +93,46 @@ class PrescriptionList extends GetView<PrescriptionListController> {
                             controller.prescriptionList[index],
                             onClickAction: () => {
                               Get.toNamed(PrescriptionDetails.PATH, arguments: [
-                                {PRESCRIPTION: controller.prescriptionList[index]}
+                                {
+                                  PRESCRIPTION:
+                                      controller.prescriptionList[index]
+                                }
                               ])
                             },
                           );
                         },
                       ),
-                      Visibility(visible: controller.isLoading.value, child: const Center(child: CircularProgressIndicator())),
-
+                      Visibility(
+                          visible: controller.isLoading.value,
+                          child:
+                              const Center(child: CircularProgressIndicator())),
                     ],
                   ),
                 ),
               ),
             ),
-
-           Obx(() =>  Visibility(
-                visible:  !controller.isLoading.value && controller.prescriptionList.isEmpty,
+            Obx(() => Visibility(
+                visible: !controller.isLoading.value &&
+                    controller.prescriptionList.isEmpty,
                 child: const SizedBox(
                   height: 8.0,
                 ))),
-        Obx(() => Visibility(
-                visible: !controller.isLoading.value && controller.prescriptionList.isEmpty,
+            Obx(() => Visibility(
+                visible: !controller.isLoading.value &&
+                    controller.prescriptionList.isEmpty,
                 child: NoDataView(
                   message: 'message_no_prescription'.tr,
                 ))),
             Visibility(
               visible: true,
               child: Padding(
-                padding: const EdgeInsets.symmetric(vertical: 8.0, horizontal: 12.0),
+                padding:
+                    const EdgeInsets.symmetric(vertical: 8.0, horizontal: 12.0),
                 child: Row(
                   children: [
                     Expanded(
-                      child: CMEDWhiteIconElevatedButton('label_upload'.tr, () => {}, Icons.file_upload_outlined),
+                      child: CMEDWhiteIconElevatedButton('label_upload'.tr,
+                          () => {}, Icons.file_upload_outlined),
                     ),
                   ],
                 ),
