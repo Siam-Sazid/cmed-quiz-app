@@ -33,24 +33,35 @@ class LabReportList extends GetView<LabReportListController> {
             const SizedBox(
               height: 8,
             ),
-            Visibility(
-              visible: false,
-              child: Padding(
-                padding: const EdgeInsets.symmetric(horizontal: 12.0, vertical: 8),
-                child: CMEDFromToDatePicker(
-                  onClickFromDate: () => {
-                    debugPrint("onClickFromDate click"),
-                  },
-                  onClickToDate: () => {
-                    debugPrint("onClickToDate click"),
-                  },
-                ),
+            Padding(
+              padding:
+                  const EdgeInsets.symmetric(horizontal: 12.0, vertical: 8),
+              child: CMEDFromToDatePicker(
+                selectFromDate: controller.fromDate,
+                selectToDate: controller.toDate,
+                onSelectFromDate: (data) {
+                  DateTime date = data;
+                  debugPrint("data: ${(date)}");
+                  controller.fromDate = data;
+                  controller.getLabReports(
+                      fromDate: date.millisecondsSinceEpoch,
+                      toDate: controller.toDate.millisecondsSinceEpoch);
+                },
+                onSelectToDate: (data) {
+                  DateTime date = data;
+                  debugPrint("data: ${(date)}");
+                  controller.toDate = data;
+                  controller.getLabReports(
+                      fromDate: controller.fromDate.millisecondsSinceEpoch,
+                      toDate: date.millisecondsSinceEpoch);
+                },
               ),
             ),
             Visibility(
               visible: false,
               child: Padding(
-                padding: const EdgeInsets.symmetric(horizontal: 12.0, vertical: 2),
+                padding:
+                    const EdgeInsets.symmetric(horizontal: 12.0, vertical: 2),
                 child: CMEDFilteringAndSortOption(
                   SizedBox(
                     width: MediaQuery.of(context).size.width,
@@ -73,7 +84,8 @@ class LabReportList extends GetView<LabReportListController> {
             ),
             Obx(
               () => Visibility(
-                visible: controller.isLoading.value || controller.labReportList.isNotEmpty,
+                visible: controller.isLoading.value ||
+                    controller.labReportList.isNotEmpty,
                 child: Expanded(
                   child: Stack(
                     children: [
@@ -90,19 +102,24 @@ class LabReportList extends GetView<LabReportListController> {
                           );
                         },
                       ),
-                      Visibility(visible: controller.isLoading.value, child: const Center(child: CircularProgressIndicator())),
+                      Visibility(
+                          visible: controller.isLoading.value,
+                          child:
+                              const Center(child: CircularProgressIndicator())),
                     ],
                   ),
                 ),
               ),
             ),
             Obx(() => Visibility(
-                visible: !controller.isLoading.value  && controller.labReportList.isEmpty,
+                visible: !controller.isLoading.value &&
+                    controller.labReportList.isEmpty,
                 child: const SizedBox(
                   height: 8.0,
                 ))),
             Obx(() => Visibility(
-                visible: !controller.isLoading.value && controller.labReportList.isEmpty,
+                visible: !controller.isLoading.value &&
+                    controller.labReportList.isEmpty,
                 child: NoDataView(
                   message: 'message_no_lab_report'.tr,
                 ))),

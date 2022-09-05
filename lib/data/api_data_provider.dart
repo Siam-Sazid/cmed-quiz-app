@@ -1,5 +1,6 @@
 import 'package:cmed_user_app_flutter/data/data_provider.dart';
 import 'package:cmed_user_app_flutter/main/auth/login/domain/dto/user_dto.dart';
+import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:get_storage/get_storage.dart';
 import '../env/environment.dart';
@@ -40,8 +41,12 @@ abstract class IRemoteDataProvider extends GetConnect implements IDataProvider {
     return post<T>(url, data,headers: { 'Content-type': contentType ?? 'application/json',});
   }
 
-  postMultipartData<T>(url, data,) {
-    return post<T>(url, data,headers: _getBearerToken());
+  postMultipartData<T>(url, data,{Function? progress}) {
+    return post<T>(url, data,headers: _getBearerToken(),uploadProgress: (percent){
+      if(progress!=null){
+        progress(percent);
+      }
+    });
   }
 
   Map<String, String> _getBearerToken() {

@@ -108,8 +108,8 @@ class AllUrl {
 
   /// Prescription Url starts here
 
-  static String getPrescriptionListUrl(int userId, int page, int size) {
-    return "api/v1/prescription/patient/$userId?page=$page&size=$size";
+  static String getPrescriptionListUrl(int userId, int page, int size, {fromDate, toDate}) {
+    return "api/v1/prescription/patient/$userId?page=$page&size=$size&from_date=$fromDate&to_date=$toDate";
   }
 
   static String getPrescriptionFileUrl(prescriptionId, token) {
@@ -121,8 +121,8 @@ class AllUrl {
 
   /// Lab Report Url starts here
 
-  static String getLabReportListUrl(int userId, int page, int size) {
-    return "api/v1/lab/report/upload?user_id=$userId&page=$page&size=$size";
+  static String getLabReportListUrl(int userId, int page, int size, {fromDate, toDate}) {
+    return "api/v1/lab/report/upload?user_id=$userId&page=$page&size=$size&from_date=$fromDate&to_date=$toDate";
   }
 
   static String getLabReportInBase64Url(int id) {
@@ -139,12 +139,12 @@ class AllUrl {
 
   /// Measurement Url starts here
 
-  static String getMeasurementsUrl(int userId, int page, int size) {
-    return "api/v6/measurements?userId=$userId&page=$page&size=$size";
+  static String getMeasurementsUrl(int userId, int page, int size, {fromDate, toDate}) {
+    return "api/v6/measurements?userId=$userId&page=$page&size=$size&from_date=$fromDate&to_date=$toDate";
   }
 
-  static String getLastMeasurementsUrl(int userId, int page, int size) {
-    return "api/v6/last/measurements?page=$page&size=$size&user_Id=$userId";
+  static String getLastMeasurementsUrl(int userId, int page, int size, {fromDate, toDate}) {
+    return "api/v6/last/measurements?page=$page&size=$size&user_Id=$userId&from_date=$fromDate&to_date=$toDate";
   }
 
   static String addMeasurementUrl() {

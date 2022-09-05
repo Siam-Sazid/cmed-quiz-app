@@ -50,17 +50,18 @@ class ItemMyHealthMeasurement extends StatelessWidget {
               Row(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  Padding(
-                    padding:
-                        const EdgeInsets.symmetric(vertical: 8, horizontal: 12),
-                    child: Text(item.result?.status ?? '',
-                        style: TextStyle(
-                          fontSize: 16.0,
-                          color: Color(item.getColorCode()),
-                          fontWeight: FontWeight.w500,
-                        )),
+                  Expanded(
+                    child: Padding(
+                      padding:
+                          const EdgeInsets.symmetric(vertical: 8, horizontal: 12),
+                      child: Text(item.result?.status ?? '',
+                          style: TextStyle(
+                            fontSize: 16.0,
+                            color: Color(item.getColorCode()),
+                            fontWeight: FontWeight.w500,
+                          )),
+                    ),
                   ),
-                  const Spacer(),
                   Padding(
                     padding:
                         const EdgeInsets.symmetric(vertical: 8, horizontal: 12),
@@ -68,7 +69,7 @@ class ItemMyHealthMeasurement extends StatelessWidget {
                       crossAxisAlignment: CrossAxisAlignment.end,
                       children: [
                         Text(
-                          "${item.getShortName()} ${item.getMeasurementValueWithUnitString()}",
+                          "${item.getShortName()} ${item.getMeasurementValueString()}",
                           style: TextStyle(
                             fontSize: 16.0,
                             color: Color(item.getColorCode()),

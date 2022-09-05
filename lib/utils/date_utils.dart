@@ -52,4 +52,8 @@ class CustomDateUtils {
     return formatDate(dateTime, [dd, ' ', M, ' ', yyyy]);
 
   }
+
+  static DateTime getThisMonthsFirstDate() {
+    return DateTime.now().subtract(Duration(days: DateTime.now().day - 1));
+  }
 }
