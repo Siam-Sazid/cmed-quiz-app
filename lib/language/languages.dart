@@ -205,7 +205,13 @@ class Languages extends Translations {
           'message_feedback_success': 'Thanks for feedback us. We will review your feedback and get back to you soon.',
           'message_feedback_fail': 'Feedback save fail. Please check your internet connection and try again later.',
           'label_upload_from_gallery':'Upload from gallery',
-          'label_take_photo' :'Take photo'
+          'label_take_photo' :'Take photo',
+  'label_test_name' :'Test Name',
+  'label_enter_report_name' :'Enter Report Name',
+  'label_lab_hospital_name' :'Lab/Hospital Name',
+  'label_enter_lab_hospital_name' :'Enter Lab/Hospital Name',
+          'label_date_of_test_completion' :'Date of Test Completion',
+          'label_enter_date' :'Enter Date'
 
         },
         'bn_BD': {
@@ -407,7 +413,13 @@ class Languages extends Translations {
           'message_feedback_success': 'Thanks for feedback us. We will review your feedback and get back to you soon.',
           'message_feedback_fail': 'Feedback save fail. Please check your internet connection and try again later.',
           'label_upload_from_gallery':'Upload from gallery',
-          'label_take_photo' :'Take photo'
+          'label_take_photo' :'Take photo',
+          'label_test_name' :'Test Name',
+          'label_enter_report_name' :'Enter Report Name',
+          'label_lab_hospital_name' :'Lab/Hospital Name',
+          'label_enter_lab_hospital_name' :'Enter Lab/Hospital Name',
+          'label_date_of_test_completion' :'Date of Test Completion',
+          'label_enter_date' :'Enter Date'
 
         },
       };

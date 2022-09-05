@@ -3,10 +3,12 @@ import 'package:cmed_user_app_flutter/main/healthrecord/presentation/view/lab_re
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
+import '../../../../widget/bottomsheet/bottom_sheet_navigator.dart';
 import '../../../../widget/bottomsheet/lab_test_list_bottom_sheet.dart';
 import '../../../../widget/cmed_filtering_and_sort_options.dart';
 import '../../../../widget/cmed_from_to_date_picker.dart';
 import '../../../../widget/cmed_header_with_back.dart';
+import '../../../../widget/cmed_white_elevated_button.dart';
 import '../../../../widget/cmed_white_elevated_icon_button.dart';
 import '../../../../widget/no_data_available.dart';
 import '../../domain/dto/lab_report_dto.dart';
@@ -121,24 +123,29 @@ class LabReportList extends GetView<LabReportListController> {
                 child: NoDataView(
                   message: 'message_no_lab_report'.tr,
                 ))),
-            Visibility(
-              visible: false,
-              child: Padding(
-                padding:
-                    const EdgeInsets.symmetric(vertical: 8.0, horizontal: 12.0),
-                child: Row(
-                  children: [
-                    Expanded(
-                      child: CMEDWhiteIconElevatedButton('label_upload'.tr,
-                          () => {}, Icons.file_upload_outlined),
-                    ),
-                  ],
-                ),
-              ),
-            ),
+               Padding(
+                 padding: const EdgeInsets.symmetric(vertical: 8.0, horizontal: 12.0),
+                 child: Row(
+                   children: [
+                     Expanded(
+                       child: CMEDWhiteIconElevatedButton('label_upload'.tr,
+                               () => {
+                             debugPrint("onClickFilterButton click"),
+                             showPictureUpload((onItemSelect){
+                               controller.labReportDTO;
+                             })
+                           }, Icons.file_upload_outlined),
+                     ),
+                   ],
+                 ),
+               ),
           ],
         ),
       ),
     );
+  }
+
+  void showPictureUpload(Function onItemSelect) {
+    CMEDBottomSheetNavigator.openLabReportSheet(controller.labReportDTO);
   }
 }

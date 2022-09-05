@@ -208,6 +208,7 @@ class SignUpPage extends GetView<SignUpController> {
                         Padding(
                           padding: const EdgeInsets.fromLTRB(12.0, 0.0, 12.0, 0.0),
                           child: CMEDBirthDatePicker(
+                            hint: 'label_date_of_birth'.tr,
                             onClickFromDate: () => {
                               debugPrint("onClickFromDate click"),
                             },
