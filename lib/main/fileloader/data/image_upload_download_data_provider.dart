@@ -29,4 +29,11 @@ class ImageUploadDownloadDataProvider extends IRemoteDataProvider {
   return response;
   }
 
+  Future<Response<dynamic>?> uploadWithProgress(String path, body,{Function? progress}) async {
+    initDecoder((data) =>  data);
+    final Response<dynamic>? response = await postMultipartData(path,body,progress: progress );
+    debugPrint("response: $response");
+    return response;
+  }
+
 }

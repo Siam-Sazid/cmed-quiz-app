@@ -60,6 +60,7 @@ class PersonalProfileController extends IProfileController {
 
   IAddressRepository? addressRepository;
   ImageUploadDownloadRepository? uploadDownloadRepository;
+  var uploadingPercent = 0.0.obs;
 
   PersonalProfileController({this.addressRepository, repository,this.uploadDownloadRepository}) : super(repository);
 
@@ -79,7 +80,10 @@ class PersonalProfileController extends IProfileController {
     dto.file = f;
     dto.namespace = FileUtils.getFileNameFromFile(f);
     isUploading.value = true;
-    uploadDownloadRepository?.sendData(AllUrl.getImageUploadUrl(), dto.getFormData()).then((value)  {
+    uploadDownloadRepository?.uploadWithProgress(AllUrl.getImageUploadUrl(), dto.getFormData(),progress: (percent){
+      uploadingPercent.value = percent;
+      debugPrint("percent:$percent");
+    }).then((value)  {
       isUploading.value = false;
       if(value!=null){
         try{

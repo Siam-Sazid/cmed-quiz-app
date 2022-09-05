@@ -1,7 +1,6 @@
 import 'dart:io';
 
 import 'package:flutter_native_image/flutter_native_image.dart';
-import 'package:get/get.dart';
 import 'package:http_parser/http_parser.dart';
 import 'package:image_picker/image_picker.dart';
 import 'package:mime/mime.dart';
@@ -34,7 +33,6 @@ static ImagePicker _picker = ImagePicker();
   static Future<File> _compressFile(File file) async {
     try {
       ImageProperties properties = await FlutterNativeImage.getImageProperties(file.path);
-      MultipartFile d = MultipartFile(File(""), filename: "", contentType: "");
       File compressedFile = await FlutterNativeImage.compressImage(file.path,
           quality: DEFAULT_IMAGE_QUALITY_PERCENT, targetWidth: TERGET_IMAGE_WIDTH, targetHeight: (((properties.height ?? 720) * TERGET_IMAGE_HEIGHT) / (properties.width ?? 1280)).round());
       return compressedFile;
