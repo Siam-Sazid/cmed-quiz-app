@@ -1,0 +1,76 @@
+import 'dart:convert';
+
+import 'package:flutter/cupertino.dart';
+import 'package:get/get.dart';
+import 'package:jwt_decode/jwt_decode.dart';
+
+import '../../../../../api/all_url.dart';
+import '../../../../../base/base_controller.dart';
+import '../../../../../base/base_repositroy.dart';
+import '../../../../../prefkey/pref_key.dart';
+import '../../../../../utils/toast_utils.dart';
+import '../../../login/domain/dto/login_response_dto.dart';
+import '../../../login/domain/dto/user_dto.dart';
+import '../../../signup/domain/sign_up_dto.dart';
+
+class VerificationCodeForgotController extends IBaseController {
+  var isLoggedIn = false.obs;
+  var isSendOtpVisible = false.obs;
+  final IBaseRepository repository;
+
+  final GlobalKey<FormState> otpVerificationFormKey = GlobalKey<FormState>();
+
+  late TextEditingController otpControllerOne;
+
+  late TextEditingController otpControllerTwo;
+
+  late TextEditingController otpControllerThree;
+
+  late TextEditingController otpControllerFour;
+
+  late TextEditingController otpControllerFive;
+
+  late TextEditingController otpControllerSix;
+
+  dynamic argumentData = Get.arguments;
+  var phoneNumber;
+  var token;
+
+  VerificationCodeForgotController({required this.repository});
+
+  @override
+  void onInit() {
+    super.onInit();
+    otpControllerOne = TextEditingController();
+    otpControllerTwo = TextEditingController();
+    otpControllerThree = TextEditingController();
+    otpControllerFour = TextEditingController();
+    otpControllerFive = TextEditingController();
+    otpControllerSix = TextEditingController();
+    phoneNumber =argumentData['phoneNumber'];
+
+  }
+
+  registerUser() {
+     token = otpControllerOne.text.trim() +
+        otpControllerTwo.text.trim() +
+        otpControllerThree.text.trim() +
+        otpControllerFour.text.trim() +
+        otpControllerFive.text.trim() +
+        otpControllerSix.text.trim();
+    if (isLoading.isTrue) return;
+    otpVerificationFormKey.currentState!.save();
+    isLoading.value = true;
+    // repository.sendData(AllUrl.getSignUpUrl(token), dataToSend).then((value) {
+    //   if (value != null && value is LoginResponseDTO) {
+    //     _setPreferenceData(value);
+    //     isSuccess.value = true;
+    //   } else {
+    //     isSuccess.value = false;
+    //     CMEDToastUtils.showErrorToast('error_massage_something_wrong'.tr);
+    //   }
+    //   isLoading.value = false;
+    // });
+  }
+
+}
