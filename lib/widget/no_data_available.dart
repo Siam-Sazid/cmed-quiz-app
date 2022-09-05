@@ -32,7 +32,7 @@ class NoDataView extends BaseStatelessWidget {
                   padding: const EdgeInsets.symmetric(vertical: 8.0,horizontal: 8.0),
                   child: Text(message ?? 'message_no_data'.tr,style: CMEDTextUtils.labelTextStyle,textAlign: TextAlign.center,),
                 ),
-                SvgPicture.asset(imagePath??"assets/images/common/no_data_found_1.svg",height: imageHeight?? 200,),
+                SvgPicture.asset(imagePath??"assets/images/common/no_data_found.svg",height: imageHeight?? 200,),
                 const SizedBox(height: 12,)
               ],
             ),
