@@ -122,7 +122,7 @@ class _CMEDFromToDatePickerState extends State<CMEDFromToDatePicker> {
                     child: InkWell(
                       splashColor: CMEDColor.accentBackgroundColor,
                       onTap: () {
-                        datePicker(false, maxDate: DateTime.now());
+                        datePicker(false, maxDate: DateTime.now(), minDate: widget.selectFromDate);
                       },
                       child: Padding(
                         padding: const EdgeInsets.symmetric(
@@ -162,10 +162,11 @@ class _CMEDFromToDatePickerState extends State<CMEDFromToDatePicker> {
     return false;
   }
 
-  datePicker(bool isFrom, {maxDate}) {
+  datePicker(bool isFrom, {maxDate, minDate}) {
     return DatePicker.showDatePicker(context,
         pickerTheme: DateTimePickerTheme.Default,
         maxDateTime: maxDate,
+        minDateTime: minDate,
         onMonthChangeStartWithFirstDate: true,
         onClose: () => {
               debugPrint("onClose"),

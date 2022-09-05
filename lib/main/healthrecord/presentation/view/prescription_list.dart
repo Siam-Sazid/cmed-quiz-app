@@ -35,21 +35,23 @@ class PrescriptionList extends GetView<PrescriptionListController> {
               padding:
                   const EdgeInsets.symmetric(horizontal: 12.0, vertical: 8),
               child: CMEDFromToDatePicker(
+                selectFromDate: controller.fromDate,
+                selectToDate: controller.toDate,
                 onSelectFromDate: (data) {
                   DateTime date = data;
                   debugPrint("data: ${(date)}");
                   controller.fromDate = data;
-                  if (controller.toDate != null) {
-                    controller.getPrescriptions(fromDate: date.millisecondsSinceEpoch, toDate: controller.toDate?.millisecondsSinceEpoch);
-                  }
+                  controller.getPrescriptions(
+                      fromDate: date.millisecondsSinceEpoch,
+                      toDate: controller.toDate.millisecondsSinceEpoch);
                 },
                 onSelectToDate: (data) {
                   DateTime date = data;
                   debugPrint("data: ${(date)}");
                   controller.toDate = data;
-                  if (controller.fromDate != null) {
-                    controller.getPrescriptions(fromDate: controller.fromDate?.millisecondsSinceEpoch, toDate: date.millisecondsSinceEpoch);
-                  }
+                  controller.getPrescriptions(
+                      fromDate: controller.fromDate.millisecondsSinceEpoch,
+                      toDate: date.millisecondsSinceEpoch);
                 },
               ),
             ),
