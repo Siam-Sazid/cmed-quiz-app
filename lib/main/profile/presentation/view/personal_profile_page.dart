@@ -100,7 +100,7 @@ class PersonalProfilePage extends GetView<PersonalProfileController> {
                                         const SizedBox(width: 4,),
                                         Expanded(
                                           child: LinearPercentIndicator(
-                                            lineHeight: 10.0,
+                                            lineHeight: 6.0,
                                             leading:  Text("Uploading",style: CMEDTextUtils.labelTextStyle,),
                                             trailing:  Text("${controller.uploadingPercent.value.toInt().toString()}%",style: CMEDTextUtils.labelTextStyle,),
                                             percent:(controller.uploadingPercent.value.toPrecision(2)/100).toPrecision(1),

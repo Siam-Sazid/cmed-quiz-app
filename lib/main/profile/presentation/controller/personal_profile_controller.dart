@@ -114,6 +114,7 @@ class PersonalProfileController extends IProfileController {
 
   updateProfile() {
     if (isLoading.isTrue) return;
+    uploadingPercent.value = 0.0;
     if (validateAll() != null) {
       CMEDToastUtils.showErrorToast(validateAll() ?? '');
     } else {
