@@ -5,15 +5,17 @@ import '../../../../api/all_url.dart';
 import '../../../../api/api_constant.dart';
 import '../../../../base/base_controller.dart';
 import '../../../../base/base_repositroy.dart';
+import '../../../fileloader/data/image_upload_download_repository.dart';
 
 class PrescriptionListController extends IBaseController {
   var prescriptionList = [].obs;
   final IBaseRepository repository;
+  ImageUploadDownloadRepository? uploadDownloadRepository;
 
   DateTime? fromDate;
   DateTime? toDate;
 
-  PrescriptionListController({required this.repository});
+  PrescriptionListController({required this.repository,this.uploadDownloadRepository});
 
   @override
   void onInit() {

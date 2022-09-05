@@ -11,6 +11,9 @@ class AllUrl {
   static changePassword(String currentPassword,String newPassword){
     return "api/v6/change-password?current_password=$currentPassword&new_password=$newPassword";
   }
+  static resetPassword(String password, String token ,String username){
+    return "api/v6/reset-password?password=$password&token=$token&username=$username";
+  }
 
   static String getProfileUrl(){
     return "api/v6/profiles/me";
@@ -26,6 +29,13 @@ class AllUrl {
   static String getOTP(String identity){
     return "api/v6/register/verify?identity=$identity";
   }
+
+  static String getForgotPasswordOTP(String identity){
+    return "api/v6/reset-password?username=$identity";
+  }
+
+
+
   static String getFamilyMemberOTP(String userName,String identity){
     return "api/v6/members/$userName/get-add-family-member-otp?phone=$identity";
   }
@@ -52,6 +62,10 @@ class AllUrl {
 
   static String getSearchResultListUrl() {
     return "search";
+  }
+
+  static String getImageUploadUrl() {
+    return "api/v6/images";
   }
 
   /// Notification Url starts here

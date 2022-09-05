@@ -124,7 +124,7 @@ class PrescriptionList extends GetView<PrescriptionListController> {
                   message: 'message_no_prescription'.tr,
                 ))),
             Visibility(
-              visible: false,
+              visible: true,
               child: Padding(
                 padding:
                     const EdgeInsets.symmetric(vertical: 8.0, horizontal: 12.0),

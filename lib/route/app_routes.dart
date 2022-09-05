@@ -25,9 +25,12 @@ import 'package:get/get.dart';
 import 'package:get_storage/get_storage.dart';
 import 'package:jwt_decode/jwt_decode.dart';
 
+import '../main/auth/forgot-password/bindings/forgot_password_binding.dart';
+import '../main/auth/forgot-password/bindings/reset_password_binding.dart';
 import '../main/auth/forgot-password/bindings/verification_code_binding.dart';
 import '../main/auth/forgot-password/presentation/view/changed_password_page.dart';
 import '../main/auth/forgot-password/presentation/view/forgot_password_page.dart';
+import '../main/auth/forgot-password/presentation/view/reset_password_page.dart';
 import '../main/auth/forgot-password/presentation/view/verification_code_page.dart';
 import '../main/auth/login/presentation/view/login_page.dart';
 import '../main/auth/signup/bindings/sign_up_binding.dart';
@@ -94,7 +97,8 @@ class AppRoutes {
       transition: Transition.leftToRight,
       transitionDuration: const Duration(milliseconds: 100),
     ));
-    list.add(GetPage(name: ForgotPasswordPage.PATH, page: () => ForgotPasswordPage()));
+    list.add(GetPage(name: ForgotPasswordPage.PATH,binding: ForgotPasswordBinding(), page: () => ForgotPasswordPage()));
+    list.add(GetPage(name: ResetPasswordPage.PATH,binding: ResetPasswordBinding(), page: () => ResetPasswordPage()));
     list.add(GetPage(name: VerificationCodePage.PATH, binding: VerificationCodeBinding(), page: () => VerificationCodePage()));
     list.add(GetPage(name: ChangedPasswordPage.PATH,binding: ChangedPasswordBinding(), page: () => ChangedPasswordPage()));
     list.add(GetPage(name: HomePage.PATH, binding: HomeBinding(), page: () => HomePage()));

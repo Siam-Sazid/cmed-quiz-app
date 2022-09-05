@@ -24,6 +24,12 @@
 	<string>$(FLUTTER_BUILD_NUMBER)</string>
 	<key>LSRequiresIPhoneOS</key>
 	<true/>
+	<key>NSCameraUsageDescription</key>
+    <string>Please grant camera access to capture your picture using camera. We don't share this data to any third party.</string>
+    <key>NSPhotoLibraryUsageDescription</key>
+    <string>Please grant photo gallery access to select your picture from gallery. We don't share this data  to any third party.</string>
+    <key>NSMicrophoneUsageDescription</key>
+    <string>Please grant microphone access. We don't share this data to any third party.</string>
 	<key>UILaunchStoryboardName</key>
 	<string>LaunchScreen</string>
 	<key>UIMainStoryboardFile</key>
