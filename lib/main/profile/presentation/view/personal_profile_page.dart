@@ -8,6 +8,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:get/get.dart';
+import 'package:percent_indicator/linear_percent_indicator.dart';
 import '../../../../utils/color_util.dart';
 import '../../../../utils/text_utils.dart';
 import '../../../../widget/cmed_header_with_back_without_username.dart';
@@ -86,17 +87,32 @@ class PersonalProfilePage extends GetView<PersonalProfileController> {
                                       // onTap: () {
 
                                       onTap: () => {
-                                            CMEDFileUploadDownloadDialogs.showProfilePictureUploadDialog('label_edit_profile_picture'.tr, onClickButton: (File data) {
-                                              controller.uploadProfilePicture(data);
-                                            }),
+                                        if(!controller.isUploading.value){
+                                          CMEDFileUploadDownloadDialogs.showProfilePictureUploadDialog('label_edit_profile_picture'.tr, onClickButton: (File data) {
+                                            controller.uploadProfilePicture(data);
                                           }),
+                                        } }),
 
-                                  //       FileUtils.takePhoto(ImageSource.gallery, (data) {
-                                  //         controller.uploadProfilePicture(data);
-                                  //         debugPrint("data:$data");
-                                  //         });
-                                  //     }
-                                  // ),
+                                Obx(() =>  Visibility(
+                                  visible: controller.isUploading.value,
+                                  child: Row(
+                                      children: [
+                                        const SizedBox(width: 4,),
+                                        Expanded(
+                                          child: LinearPercentIndicator(
+                                            lineHeight: 6.0,
+                                            leading:  Text("Uploading",style: CMEDTextUtils.labelTextStyle,),
+                                            trailing:  Text("${controller.uploadingPercent.value.toInt().toString()}%",style: CMEDTextUtils.labelTextStyle,),
+                                            percent:(controller.uploadingPercent.value.toPrecision(2)/100).toPrecision(1),
+                                            barRadius: const Radius.circular(8.0),
+                                            backgroundColor: CMEDColor.selectedItemColor,
+                                            progressColor: CMEDColor.primaryColor,
+                                          ),
+                                        ),
+                                        const SizedBox(width: 4,),
+                                      ],
+                                  ),
+                                ) ),
 
                                   const SizedBox(
                                     height: 8,
