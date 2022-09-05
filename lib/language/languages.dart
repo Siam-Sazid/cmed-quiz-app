@@ -181,6 +181,7 @@ class Languages extends Translations {
           'error_systolic_is_equal_or_less_than_diastolic': 'Systolic cannot be equal or less than diastolic',
           'error_diastolic_is_equal_or_greater_than_systolic': 'Diastolic cannot be equal or greater than systolic',
           'label_edit_first_name': 'Edit Your First Name',
+          'label_edit_profile_picture': 'Edit Your Profile Picture',
           'label_edit_last_name': 'Edit Your Last Name',
           'label_edit_email': 'Edit Your Email',
           'label_edit_nid': 'Edit Your NID',
@@ -203,6 +204,8 @@ class Languages extends Translations {
 
           'message_feedback_success': 'Thanks for feedback us. We will review your feedback and get back to you soon.',
           'message_feedback_fail': 'Feedback save fail. Please check your internet connection and try again later.',
+          'label_upload_from_gallery':'Upload from gallery',
+          'label_take_photo' :'Take photo'
 
         },
         'bn_BD': {
@@ -382,6 +385,7 @@ class Languages extends Translations {
           'error_massage_user_not_found': 'User not found',
           'label_register':'Register',
           'label_edit_first_name': 'Edit Your First Name',
+          'label_edit_profile_picture': 'Edit Your Profile Picture',
           'label_edit_last_name': 'Edit Your Last Name',
           'label_edit_email': 'Edit Your Email',
           'label_edit_nid': 'Edit Your NID',
@@ -402,6 +406,8 @@ class Languages extends Translations {
           'message_no_notification': 'No notification yet please have a look to get health related notification.',
           'message_feedback_success': 'Thanks for feedback us. We will review your feedback and get back to you soon.',
           'message_feedback_fail': 'Feedback save fail. Please check your internet connection and try again later.',
+          'label_upload_from_gallery':'Upload from gallery',
+          'label_take_photo' :'Take photo'
 
         },
       };

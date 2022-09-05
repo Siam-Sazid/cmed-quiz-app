@@ -14,7 +14,7 @@ class FileUtils {
   static const int TERGET_IMAGE_HEIGHT = 600;
   static const int TERGET_IMAGE_WIDTH = 600;
 
-  static ImagePicker _picker = ImagePicker();
+static ImagePicker _picker = ImagePicker();
 
   static void takePhoto(ImageSource source,Function onImageSelect) async {
       final pickedFile = await _picker.pickImage(source: source, imageQuality: DEFAULT_IMAGE_QUALITY_PERCENT, maxWidth: DEFAULT_IMAGE_HEIGHT, maxHeight: DEFAULT_IMAGE_WIDTH);
