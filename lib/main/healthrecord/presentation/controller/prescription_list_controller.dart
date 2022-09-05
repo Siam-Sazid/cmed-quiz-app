@@ -1,3 +1,4 @@
+import 'package:cmed_user_app_flutter/utils/date_utils.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
@@ -10,8 +11,8 @@ class PrescriptionListController extends IBaseController {
   var prescriptionList = [].obs;
   final IBaseRepository repository;
 
-  DateTime? fromDate;
-  DateTime? toDate;
+  DateTime fromDate = CustomDateUtils.getThisMonthsFirstDate();
+  DateTime toDate = DateTime.now();
 
   PrescriptionListController({required this.repository});
 
@@ -29,7 +30,7 @@ class PrescriptionListController extends IBaseController {
       debugPrint("value:$value");
       isLoading.value = false;
       if (value != null) {
-        prescriptionList.value.clear();
+        prescriptionList.clear();
         prescriptionList.value = value;
       }
     });
