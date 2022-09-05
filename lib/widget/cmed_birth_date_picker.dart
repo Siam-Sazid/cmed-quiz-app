@@ -7,7 +7,7 @@ import '../utils/color_util.dart';
 
 class CMEDBirthDatePicker extends StatefulWidget {
   String? fromTitle;
-  String? toTitle;
+  String? hint;
   String? selectFromDateTitle;
   String? selectToDateTitle;
   Function? onClickFromDate;
@@ -16,8 +16,7 @@ class CMEDBirthDatePicker extends StatefulWidget {
 
   CMEDBirthDatePicker(
       {Key? key,
-      this.fromTitle,
-      this.toTitle,
+      this.fromTitle,this.hint,
       this.selectFromDateTitle,
       this.selectToDateTitle,
       this.onClickFromDate,
@@ -55,7 +54,7 @@ class _CMEDBirthDatePickerState extends State<CMEDBirthDatePicker> {
                     padding: const EdgeInsets.only(left: 2),
                     child: Text(
                         widget.selectFromDateTitle ??
-                            'label_date_of_birth'.tr,
+                            widget.hint!,
                         style: const TextStyle(
                             color: CMEDColor.datePickerTextColor,
                             fontSize: 12,

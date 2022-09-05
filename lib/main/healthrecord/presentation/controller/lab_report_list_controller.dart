@@ -1,3 +1,4 @@
+import 'package:cmed_user_app_flutter/main/healthrecord/domain/dto/lab_report_dto.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
@@ -9,6 +10,7 @@ import '../../../../base/base_repositroy.dart';
 class LabReportListController extends IBaseController {
   var labReportList = [].obs;
   final IBaseRepository repository;
+  LabReportDTO? labReportDTO;
 
   LabReportListController({required this.repository});
 

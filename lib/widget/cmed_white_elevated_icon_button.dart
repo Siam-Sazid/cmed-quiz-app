@@ -38,7 +38,9 @@ class _CMEDWhiteIconElevatedButtonState
         widget.iconData,
         color:CMEDColor.primaryColor,
       ),
-      onPressed: () {},
+      onPressed: () {
+        widget.onClickAction();
+      },
       label:  Text(
        widget.buttonText,
         style: const TextStyle(fontSize: 14, color: CMEDColor.primaryColor,fontWeight: FontWeight.bold),

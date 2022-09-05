@@ -1,5 +1,7 @@
 import 'package:cmed_user_app_flutter/main/familymember/domain/dto/family_member_dto.dart';
+import 'package:cmed_user_app_flutter/main/healthrecord/domain/dto/lab_report_dto.dart';
 import 'package:cmed_user_app_flutter/main/telemedicine/domain/dto/facility_dto.dart';
+import 'package:cmed_user_app_flutter/widget/bottomsheet/lab_report_upload_bottom_sheet.dart';
 import 'package:cmed_user_app_flutter/widget/bottomsheet/search_item_bottom_sheet.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
@@ -78,6 +80,25 @@ class CMEDBottomSheetNavigator {
   static void openSearchBottomSheet(FacilityDTO items) {
     Get.bottomSheet(SearchItemListBottomSheet(item: items),
       // barrierColor: CMEDColor.colorTransparent,
+      isDismissible: true,
+      elevation: 4,
+      shape: RoundedRectangleBorder(
+          borderRadius: BorderRadius.circular(0),
+          side: const BorderSide(
+              width: 0,
+              color: Colors.transparent
+          )
+      ),
+      enableDrag: true,
+
+    );
+  }
+
+  static void openLabReportSheet(LabReportDTO? labReportDTO) {
+    Get.bottomSheet(LabReportUploadBottomSheet(
+        labReportDTO: labReportDTO),
+      // barrierColor: CMEDColor.colorTransparent,
+      // isScrollControlled: true,
       isDismissible: true,
       elevation: 4,
       shape: RoundedRectangleBorder(
