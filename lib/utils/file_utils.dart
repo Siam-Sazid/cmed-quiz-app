@@ -16,21 +16,22 @@ class FileUtils {
 
   static ImagePicker _picker = ImagePicker();
 
-  static Future<File?> takePhoto(ImageSource source) async {
+  static void takePhoto(ImageSource source,Function onImageSelect) async {
       final pickedFile = await _picker.pickImage(source: source, imageQuality: DEFAULT_IMAGE_QUALITY_PERCENT, maxWidth: DEFAULT_IMAGE_HEIGHT, maxHeight: DEFAULT_IMAGE_WIDTH);
       if (pickedFile != null) {
         File imageFile = File(pickedFile.path);
         int sizeInBytes = imageFile.lengthSync();
         double sizeInKb = sizeInBytes / (1024 * 1);
-        if (sizeInKb > 5096) {
-          return await _compressFile(imageFile);
+        if (sizeInKb > 1026) {
+        File  compressedFile =  await _compressFile(imageFile);
+        onImageSelect(compressedFile);
+        }else {
+          onImageSelect(imageFile);
         }
-        return imageFile;
       }
-      return null;
   }
 
-  static Future<File?> _compressFile(File file) async {
+  static Future<File> _compressFile(File file) async {
     try {
       ImageProperties properties = await FlutterNativeImage.getImageProperties(file.path);
       MultipartFile d = MultipartFile(File(""), filename: "", contentType: "");
@@ -43,11 +44,11 @@ class FileUtils {
     }
   }
 
-  static String? getFileNameFromFile(File f) {
-    return f.path.split("/").last;
+  static String? getFileNameFromFile(File? f) {
+    return f?.path.split("/").last;
   }
 
-  static Future<MediaType?> getMediaTypeFromFile(File f) async {
+  static MediaType? getMediaTypeFromFile(File f) {
     String? mime = lookupMimeType(f.path);
     String? fileType;
     String? mimeType;

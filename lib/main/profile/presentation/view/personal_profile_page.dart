@@ -1,11 +1,15 @@
+import 'dart:io';
+
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:cmed_user_app_flutter/main/masterdata/domain/dto/master_data_dto.dart';
 import 'package:cmed_user_app_flutter/main/profile/presentation/controller/personal_profile_controller.dart';
 import 'package:cmed_user_app_flutter/utils/date_utils.dart';
+import 'package:cmed_user_app_flutter/utils/file_utils.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:get/get.dart';
+import 'package:image_picker/image_picker.dart';
 import '../../../../utils/color_util.dart';
 import '../../../../utils/text_utils.dart';
 import '../../../../widget/cmed_header_with_back_without_username.dart';
@@ -48,44 +52,51 @@ class PersonalProfilePage extends GetView<PersonalProfileController> {
                                 crossAxisAlignment: CrossAxisAlignment.start,
                                 mainAxisAlignment: MainAxisAlignment.start,
                                 children: <Widget>[
-
-                                  Row(
-                                    crossAxisAlignment: CrossAxisAlignment.center,
-                                    mainAxisAlignment: MainAxisAlignment.start,
-                                    children: [
-                                      const SizedBox(
-                                        width: 2,
+                                  InkWell(
+                                      child: Row(
+                                        crossAxisAlignment: CrossAxisAlignment.center,
+                                        mainAxisAlignment: MainAxisAlignment.start,
+                                        children: [
+                                          const SizedBox(
+                                            width: 2,
+                                          ),
+                                          Expanded(
+                                              flex: 7,
+                                              child: Text('label_change_your_profile_picture'.tr,
+                                                  style: const TextStyle(
+                                                      color: CMEDColor.blackColor,
+                                                      fontSize: 14,
+                                                      fontWeight: FontWeight.bold))),
+                                          const SizedBox(
+                                            width: 8,
+                                          ),
+                                          Expanded(
+                                            flex: 1,
+                                            child: CachedNetworkImage(
+                                              imageUrl: controller.userProfile.value.getProfilePhotoUrl(),
+                                              imageBuilder: (context, imageProvider) =>
+                                                  Container(
+                                                    width: 80.0,
+                                                    height: 80.0,
+                                                    decoration: BoxDecoration(
+                                                      shape: BoxShape.circle,
+                                                      color: Colors.grey.shade100,
+                                                      image: DecorationImage(
+                                                          image: imageProvider, fit: BoxFit.cover),
+                                                    ),
+                                                  ),
+                                              placeholder: (context, url) => SvgPicture.asset("assets/images/default_user.svg"),
+                                              errorWidget: (context, url, error) => SvgPicture.asset("assets/images/default_user.svg"),
+                                            ),
+                                          ),
+                                        ],
                                       ),
-                                      Expanded(
-                                          flex: 7,
-                                          child: Text('label_change_your_profile_picture'.tr,
-                                              style: const TextStyle(
-                                                  color: CMEDColor.blackColor,
-                                                  fontSize: 14,
-                                                  fontWeight: FontWeight.bold))),
-                                      const SizedBox(
-                                        width: 8,
-                                      ),
-                                      Expanded(
-                                        flex: 1,
-                                        child: CachedNetworkImage(
-                                          imageUrl: controller.userProfile.value.getProfilePhotoUrl(),
-                                          imageBuilder: (context, imageProvider) =>
-                                              Container(
-                                                width: 80.0,
-                                                height: 80.0,
-                                                decoration: BoxDecoration(
-                                                  shape: BoxShape.circle,
-                                                  color: Colors.grey.shade100,
-                                                  image: DecorationImage(
-                                                      image: imageProvider, fit: BoxFit.cover),
-                                                ),
-                                              ),
-                                          placeholder: (context, url) => SvgPicture.asset("assets/images/default_user.svg"),
-                                          errorWidget: (context, url, error) => SvgPicture.asset("assets/images/default_user.svg"),
-                                        ),
-                                      ),
-                                    ],
+                                      onTap: () {
+                                        FileUtils.takePhoto(ImageSource.gallery, (data) {
+                                          controller.uploadProfilePicture(data);
+                                          debugPrint("data:$data");
+                                          });
+                                      }
                                   ),
 
                                   const SizedBox(
@@ -337,13 +348,15 @@ class PersonalProfilePage extends GetView<PersonalProfileController> {
                                     height: 8,
                                   ),
                                   InkWell(
-                                    onTap: () => {
-                                      CustomDateUtils.openDatePicker(context,(data){
+                                    onTap: () =>
+                                    {
+                                      CustomDateUtils.openDatePicker(context, (data) {
                                         DateTime dt = data;
                                         controller.userProfile.value.birthday = dt.millisecondsSinceEpoch;
                                         controller.birthDate.value = dt.millisecondsSinceEpoch;
                                         controller.updateProfile();
-                                      },initialDateTime: controller.userProfile.value.birthday != null ? DateTime.fromMillisecondsSinceEpoch(controller.userProfile.value.birthday??0):DateTime.now()),
+                                      }, initialDateTime: controller.userProfile.value.birthday != null ? DateTime.fromMillisecondsSinceEpoch(controller.userProfile.value.birthday ?? 0) : DateTime
+                                          .now()),
                                     },
                                     child: Column(
                                       mainAxisAlignment: MainAxisAlignment.start,
@@ -444,8 +457,8 @@ class PersonalProfilePage extends GetView<PersonalProfileController> {
                                           },
                                           onClickButton: (data) {
                                             controller.userProfile.value.height = data;
-                                           controller.convertCentimeterToFeetInch();
-                                           controller.updateProfile();
+                                            controller.convertCentimeterToFeetInch();
+                                            controller.updateProfile();
                                           }
 
                                       ),

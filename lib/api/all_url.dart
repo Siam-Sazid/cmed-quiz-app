@@ -64,6 +64,10 @@ class AllUrl {
     return "search";
   }
 
+  static String getImageUploadUrl() {
+    return "api/v6/images";
+  }
+
   /// Notification Url starts here
 
   static String getNotificationListUrl(int userId, int page, int size) {
