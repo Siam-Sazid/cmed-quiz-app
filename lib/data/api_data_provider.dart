@@ -41,8 +41,16 @@ abstract class IRemoteDataProvider extends GetConnect implements IDataProvider {
   }
 
   postMultipartData<T>(url, data,) {
-    return post<T>(url, data,headers: _getAuthorization(contentType: 'multipart/form-data'),contentType: 'multipart/form-data');
+    return post<T>(url, data,headers: _getBearerToken());
   }
+
+  Map<String, String> _getBearerToken() {
+    return {
+      "Authorization":
+      "Bearer ${getStorage.read(PrefKey.keyAccessToken) ?? ''}",
+    };
+  }
+
 
 
   postDataWithAuthorization<T>(url, data) {

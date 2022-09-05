@@ -15,6 +15,7 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import '../../../fileloader/data/image_upload_download_repository.dart';
 import '../../../fileloader/domain/image_upload_request_dto.dart';
+import '../../../fileloader/domain/image_upload_response_dto.dart';
 import '../../../healthscreening/measurementconstants.dart';
 import '../../../masterdata/domain/dto/master_data_dto.dart';
 import '../../../masterdata/utils/master_data_constant.dart';
@@ -23,6 +24,8 @@ class PersonalProfileController extends IProfileController {
   List<MasterDataDTO> relationList = [];
   List<MasterDataDTO> bloodGroupList = [];
   List<MasterDataDTO> occupationList = [];
+
+  var isUploading = false.obs;
 
   var bloodGroup = MasterDataDTO().obs;
 
@@ -71,11 +74,27 @@ class PersonalProfileController extends IProfileController {
   }
 
   uploadProfilePicture(File f){
+    if(isUploading.value) return;
     ImageUploadRequestDTO dto = ImageUploadRequestDTO();
     dto.file = f;
     dto.namespace = FileUtils.getFileNameFromFile(f);
-    uploadDownloadRepository?.sendData(AllUrl.getImageUploadUrl(), dto.getFormData()).then((value) => {
-       debugPrint("value:$value"),
+    isUploading.value = true;
+    uploadDownloadRepository?.sendData(AllUrl.getImageUploadUrl(), dto.getFormData()).then((value)  {
+      isUploading.value = false;
+      if(value!=null){
+        try{
+          ImageUploadResponseDTO response = ImageUploadResponseDTO.fromJson(value);
+          userProfile.value.photo = response.imageUrl;
+          updateProfile();
+          debugPrint("value:${response.imageUrl}");
+        }catch (e){
+          debugPrint("e:$e");
+          CMEDToastUtils.showErrorToast('Profile picture upload fail. Please check your internet connection and try again.');
+        }
+      }else{
+        CMEDToastUtils.showErrorToast('Profile picture upload fail. Please check your internet connection and try again.');
+      }
+
     });
   }
 
