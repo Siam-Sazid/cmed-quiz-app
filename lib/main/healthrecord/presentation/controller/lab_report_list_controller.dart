@@ -22,7 +22,7 @@ class LabReportListController extends IBaseController {
   @override
   void onInit() {
     super.onInit();
-    getLabReports();
+    getLabReports(fromDate: fromDate.millisecondsSinceEpoch, toDate: toDate.millisecondsSinceEpoch);
   }
 
   getLabReports({fromDate, toDate}) {

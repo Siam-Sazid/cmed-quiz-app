@@ -28,18 +28,27 @@ class ScreeningReportList extends GetView<ScreeningReportListController> {
             const SizedBox(
               height: 8,
             ),
-            Visibility(
-              visible: false,
-              child: Padding(
-                padding: const EdgeInsets.symmetric(horizontal: 12.0, vertical: 8),
-                child: CMEDFromToDatePicker(
-                  onSelectFromDate: () => {
-                    debugPrint("onClickFromDate click"),
-                  },
-                  onSelectToDate: () => {
-                    debugPrint("onClickToDate click"),
-                  },
-                ),
+            Padding(
+              padding: const EdgeInsets.symmetric(horizontal: 12.0, vertical: 8),
+              child: CMEDFromToDatePicker(
+                selectFromDate: controller.fromDate,
+                selectToDate: controller.toDate,
+                onSelectFromDate: (data) {
+                  DateTime date = data;
+                  debugPrint("data: ${(date)}");
+                  controller.fromDate = data;
+                  controller.getScreeningReports(
+                      fromDate: date.millisecondsSinceEpoch,
+                      toDate: controller.toDate.millisecondsSinceEpoch);
+                },
+                onSelectToDate: (data) {
+                  DateTime date = data;
+                  debugPrint("data: ${(date)}");
+                  controller.toDate = data;
+                  controller.getScreeningReports(
+                      fromDate: controller.fromDate.millisecondsSinceEpoch,
+                      toDate: date.millisecondsSinceEpoch);
+                },
               ),
             ),
             Visibility(

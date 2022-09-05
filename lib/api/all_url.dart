@@ -139,12 +139,12 @@ class AllUrl {
 
   /// Measurement Url starts here
 
-  static String getMeasurementsUrl(int userId, int page, int size) {
-    return "api/v6/measurements?userId=$userId&page=$page&size=$size";
+  static String getMeasurementsUrl(int userId, int page, int size, {fromDate, toDate}) {
+    return "api/v6/measurements?userId=$userId&page=$page&size=$size&from_date=$fromDate&to_date=$toDate";
   }
 
-  static String getLastMeasurementsUrl(int userId, int page, int size) {
-    return "api/v6/last/measurements?page=$page&size=$size&user_Id=$userId";
+  static String getLastMeasurementsUrl(int userId, int page, int size, {fromDate, toDate}) {
+    return "api/v6/last/measurements?page=$page&size=$size&user_Id=$userId&from_date=$fromDate&to_date=$toDate";
   }
 
   static String addMeasurementUrl() {
