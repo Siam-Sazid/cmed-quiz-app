@@ -13,17 +13,7 @@ class CMEDDropdownWidget extends StatefulWidget {
   bool? isShowBorder = false;
   double? width;
 
-  CMEDDropdownWidget(
-      this.items,
-      {Key? key,
-        this.dropdownTitle,
-        this.onItemSelected,
-        this.color,
-        this.borderColor,
-        this.isShowBorder,
-        this.width
-      })
-      : super(key: key);
+  CMEDDropdownWidget(this.items, {Key? key, this.dropdownTitle, this.onItemSelected, this.color, this.borderColor, this.isShowBorder, this.width}) : super(key: key);
 
   @override
   State<CMEDDropdownWidget> createState() => _CMEDDropdownWidgetState();
@@ -37,43 +27,43 @@ class _CMEDDropdownWidgetState extends State<CMEDDropdownWidget> {
     widget.color ??= CMEDColor.accentBackgroundColor;
     if (widget.borderColor == null) widget.color = CMEDColor.accentBackgroundColor;
     return Padding(
-      padding: const EdgeInsets.symmetric(vertical: 0.0,horizontal: 12),
+      padding: const EdgeInsets.symmetric(vertical: 0.0, horizontal: 12),
       child: Center(
         child: DropdownButtonHideUnderline(
           child: DropdownButton2(
             hint: Text(
-              widget.dropdownTitle ??"",
+              widget.dropdownTitle ?? "",
               style: const TextStyle(fontSize: 14, color: Colors.black),
             ),
             items: widget.items
                 .map((item) => DropdownMenuItem<MasterDataDTO>(
-              value: item,
-              child: Text(
-                item.labelEn??'',
-                style: const TextStyle(
-                  fontSize: 14,
-                ),
-              ),
-            ))
+                      value: item,
+                      child: Text(
+                        item.labelEn ?? '',
+                        style: const TextStyle(
+                          fontSize: 14,
+                        ),
+                      ),
+                    ))
                 .toList(),
             value: selectedValue,
             onChanged: (value) {
               setState(() {
                 selectedValue = value as MasterDataDTO;
-                if(widget.onItemSelected!=null) {
+                if (widget.onItemSelected != null) {
                   widget.onItemSelected!(selectedValue);
                 }
               });
             },
             // buttonHeight: 50,
-            buttonWidth:widget.width ?? MediaQuery.of(context).size.width,
+            buttonWidth: widget.width ?? MediaQuery.of(context).size.width,
             // itemHeight: 40,
-            buttonElevation: widget.isShowBorder??false?2:0,
+            buttonElevation: widget.isShowBorder ?? false ? 2 : 0,
             dropdownElevation: 8,
             offset: const Offset(0, 0),
             buttonPadding: const EdgeInsets.only(left: 14, right: 14),
             buttonDecoration: BoxDecoration(
-              borderRadius: BorderRadius.circular(widget.isShowBorder??false ? 1 : 0),
+              borderRadius: BorderRadius.circular(widget.isShowBorder ?? false ? 1 : 0),
               border: Border.all(
                 color: widget.borderColor ?? CMEDColor.accentBackgroundColor,
               ),

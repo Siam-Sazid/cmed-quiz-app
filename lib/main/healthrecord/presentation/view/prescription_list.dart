@@ -1,14 +1,19 @@
 import 'package:cmed_user_app_flutter/main/healthrecord/domain/dto/doctor_dto.dart';
 import 'package:cmed_user_app_flutter/main/healthrecord/presentation/view/prescription_details.dart';
+import 'package:cmed_user_app_flutter/widget/bottomsheet/bottom_sheet_navigator.dart';
 import 'package:cmed_user_app_flutter/widget/bottomsheet/doctor_list_bottom_sheet.dart';
 import 'package:cmed_user_app_flutter/widget/cmed_white_elevated_icon_button.dart';
 import 'package:cmed_user_app_flutter/widget/no_data_available.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
+import 'package:percent_indicator/linear_percent_indicator.dart';
 
+import '../../../../utils/color_util.dart';
+import '../../../../utils/text_utils.dart';
 import '../../../../widget/cmed_filtering_and_sort_options.dart';
 import '../../../../widget/cmed_from_to_date_picker.dart';
 import '../../../../widget/cmed_header_with_back.dart';
+import '../../../fileloader/domain/lab_report_prescriptionn_upload_request_dto.dart';
 import '../../domain/dto/prescription_dto.dart';
 import '../controller/prescription_list_controller.dart';
 import 'item_prescription.dart';
@@ -125,6 +130,26 @@ class PrescriptionList extends GetView<PrescriptionListController> {
                 child: NoDataView(
                   message: 'message_no_prescription'.tr,
                 ))),
+            Obx(() =>  Visibility(
+              visible: controller.isUploading.value,
+              child: Row(
+                children: [
+                  const SizedBox(width: 4,),
+                  Expanded(
+                    child: LinearPercentIndicator(
+                      lineHeight: 5.0,
+                      leading:  Text('label_uploading'.tr,style: CMEDTextUtils.labelTextStyle,),
+                      trailing:  Text("${controller.uploadingPercent.value.toInt().toString()}%",style: CMEDTextUtils.labelTextStyle,),
+                      percent:(controller.uploadingPercent.value.toPrecision(2)/100).toPrecision(1),
+                      barRadius: const Radius.circular(8.0),
+                      backgroundColor: CMEDColor.selectedItemColor,
+                      progressColor: CMEDColor.primaryColor,
+                    ),
+                  ),
+                  const SizedBox(width: 4,),
+                ],
+              ),
+            ) ),
             Visibility(
               visible: true,
               child: Padding(
@@ -134,7 +159,11 @@ class PrescriptionList extends GetView<PrescriptionListController> {
                   children: [
                     Expanded(
                       child: CMEDWhiteIconElevatedButton('label_upload'.tr,
-                          () => {}, Icons.file_upload_outlined),
+                          (){
+                        CMEDBottomSheetNavigator.openPrescriptionUploadSheet((LabReportPrescriptionUploadRequestDTO data){
+                          controller.uploadFile(data);
+                        });
+                          }, Icons.file_upload_outlined),
                     ),
                   ],
                 ),

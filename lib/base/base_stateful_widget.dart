@@ -8,10 +8,13 @@ abstract class BaseStatefulWidget extends StatefulWidget {
   BaseStatefulWidget({Key? key}) : super(key: key);
 
   LoggedUserDTO? getLoggedUserDTO(){
-    return pref.read(PrefKey.keyLoggedUserDTO);
+    return LoggedUserDTO.fromJson(pref.read(PrefKey.keyLoggedUserDTO));
   }
   LoggedUserDTO? getSelectedDTO(){
-    return pref.read(PrefKey.keySelectedUserDTO) ?? getLoggedUserDTO();
+    if (pref.read(PrefKey.keySelectedUserDTO) != null) {
+      return LoggedUserDTO.fromJson(pref.read(PrefKey.keySelectedUserDTO));
+    }else {
+     return getLoggedUserDTO();
+    }
   }
-  
 }
