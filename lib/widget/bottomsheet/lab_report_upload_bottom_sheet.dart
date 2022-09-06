@@ -95,7 +95,7 @@ class _LabReportUploadBottomSheet extends State<LabReportUploadBottomSheet> {
                               style: const TextStyle(
                                   color: CMEDColor.blackColor,
                                   fontSize: 14,
-                                  fontWeight: FontWeight.bold
+                                  fontWeight: FontWeight.w600
                               ),
                             ),
                           ],
@@ -125,7 +125,7 @@ class _LabReportUploadBottomSheet extends State<LabReportUploadBottomSheet> {
                               style: const TextStyle(
                                 color: CMEDColor.blackColor,
                                 fontSize: 14,
-                                fontWeight: FontWeight.bold
+                                fontWeight: FontWeight.w600
 
                               ),
                             ),
@@ -162,7 +162,7 @@ class _LabReportUploadBottomSheet extends State<LabReportUploadBottomSheet> {
                               style: const TextStyle(
                                 color: CMEDColor.blackColor,
                                 fontSize: 14,
-                                fontWeight: FontWeight.bold
+                                fontWeight: FontWeight.w600
 
                               ),
                             ),

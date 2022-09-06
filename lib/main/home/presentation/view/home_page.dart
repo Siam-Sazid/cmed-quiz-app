@@ -163,6 +163,17 @@ class HomePage extends GetView<HomeController> {
                                       onClickAction: () => {
                                             Get.toNamed(SearchHomePage.PATH),
                                           }),
+
+                                  ItemServiceCard('Family',
+                                      "assets/images/familymember/ic_family.svg",
+                                      subTitle: 'Member',
+                                      onClickAction: () => {
+                                        showFamilyMemberList((item) {
+                                          FamilyMember fm = item;
+                                          controller.setSelectedUserDTO(fm.toLoggedUserDTO());
+                                          Get.back();
+                                        }),
+                                      }),
                                 ],
                               ),
                             ),
