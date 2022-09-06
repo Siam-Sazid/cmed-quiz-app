@@ -145,6 +145,6 @@ class LabReportList extends GetView<LabReportListController> {
   }
 
   void showPictureUpload(Function onItemSelect) {
-    CMEDBottomSheetNavigator.openLabReportSheet(controller.labReportDTO);
+    CMEDBottomSheetNavigator.openLabReportSheet();
   }
 }

@@ -6,22 +6,17 @@ import 'package:get/get.dart';
 import '../utils/color_util.dart';
 
 class CMEDBirthDatePicker extends StatefulWidget {
-  String? fromTitle;
+  String? title;
   String? hint;
-  String? selectFromDateTitle;
-  String? selectToDateTitle;
-  Function? onClickFromDate;
-  Function? onClickToDate;
+  Function? onDateSelect;
   var selectedDate = DateTime.now().obs;
 
-  CMEDBirthDatePicker(
-      {Key? key,
-      this.fromTitle,this.hint,
-      this.selectFromDateTitle,
-      this.selectToDateTitle,
-      this.onClickFromDate,
-      this.onClickToDate})
-      : super(key: key);
+  CMEDBirthDatePicker({
+    Key? key,
+    this.title,
+    this.hint,
+    this.onDateSelect,
+  }) : super(key: key);
 
   @override
   State<CMEDBirthDatePicker> createState() => _CMEDBirthDatePickerState();
@@ -39,10 +34,6 @@ class _CMEDBirthDatePickerState extends State<CMEDBirthDatePicker> {
           InkWell(
             splashColor: CMEDColor.accentBackgroundColor,
             onTap: () {
-              if (widget.onClickFromDate != null) {
-                widget.onClickFromDate!();
-              }
-
               datePicker(true);
             },
             child: Padding(
@@ -52,13 +43,7 @@ class _CMEDBirthDatePickerState extends State<CMEDBirthDatePicker> {
                 children: [
                   Padding(
                     padding: const EdgeInsets.only(left: 2),
-                    child: Text(
-                        widget.selectFromDateTitle ??
-                            widget.hint!,
-                        style: const TextStyle(
-                            color: CMEDColor.datePickerTextColor,
-                            fontSize: 12,
-                            fontWeight: FontWeight.normal)),
+                    child: Text(widget.title ?? widget.hint!, style: const TextStyle(color: CMEDColor.datePickerTextColor, fontSize: 12, fontWeight: FontWeight.normal)),
                   ),
                   const Padding(
                     padding: EdgeInsets.only(right: 2),
@@ -78,8 +63,7 @@ class _CMEDBirthDatePickerState extends State<CMEDBirthDatePicker> {
   }
 
   bool disableDate(DateTime day) {
-    if ((day.isAfter(DateTime.now().subtract(const Duration(days: 1))) &&
-        day.isBefore(DateTime.now().add(const Duration(days: 5))))) {
+    if ((day.isAfter(DateTime.now().subtract(const Duration(days: 1))) && day.isBefore(DateTime.now().add(const Duration(days: 5))))) {
       return true;
     }
     return false;
@@ -97,10 +81,9 @@ class _CMEDBirthDatePickerState extends State<CMEDBirthDatePicker> {
             },
         onConfirm: (DateTime dateTime, List<int> selectedIndex) => {
               setState(() {
-                if(isFrom) {
-                  widget.selectFromDateTitle = _getFormattedDate(dateTime);
-                } else {
-                  widget.selectToDateTitle = _getFormattedDate(dateTime);
+                widget.title = _getFormattedDate(dateTime);
+                if (widget.onDateSelect != null) {
+                  widget.onDateSelect!(dateTime);
                 }
               }),
               debugPrint("onConfirm$dateTime selectedIndex:$selectedIndex"),
@@ -111,8 +94,8 @@ class _CMEDBirthDatePickerState extends State<CMEDBirthDatePicker> {
             },
         pickerMode: DateTimePickerMode.date);
   }
-  String _getFormattedDate(DateTime dateTime){
-    return formatDate(dateTime, [dd, ' ', M, ' ', yyyy]);
 
+  String _getFormattedDate(DateTime dateTime) {
+    return formatDate(dateTime, [dd, ' ', M, ' ', yyyy]);
   }
 }

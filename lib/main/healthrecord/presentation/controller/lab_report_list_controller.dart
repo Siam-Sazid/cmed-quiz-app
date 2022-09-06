@@ -34,7 +34,6 @@ class LabReportListController extends IBaseController {
       isLoading.value = false;
       labReportList.clear();
       labReportList.value = value;
-      debugPrint(value);
     });
   }
 

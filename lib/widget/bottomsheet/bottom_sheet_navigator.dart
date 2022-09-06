@@ -94,9 +94,8 @@ class CMEDBottomSheetNavigator {
     );
   }
 
-  static void openLabReportSheet(LabReportDTO? labReportDTO) {
-    Get.bottomSheet(LabReportUploadBottomSheet(
-        labReportDTO: labReportDTO),
+  static void openLabReportSheet() {
+    Get.bottomSheet(LabReportUploadBottomSheet(),
       // barrierColor: CMEDColor.colorTransparent,
       // isScrollControlled: true,
       isDismissible: true,
