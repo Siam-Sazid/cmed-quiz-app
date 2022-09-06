@@ -29,7 +29,7 @@ class SignUpController extends IBaseController {
   late TextEditingController genderController;
   late TextEditingController bloodGroupController;
   late TextEditingController diabeticController;
-  late TextEditingController hypertesiveController;
+  late TextEditingController hypertensiveController;
   late TextEditingController yearController;
   late TextEditingController monthController;
   late TextEditingController dayController;
@@ -39,6 +39,8 @@ class SignUpController extends IBaseController {
 
   List<MasterDataDTO> genderList = [];
   var gender = MasterDataDTO().obs;
+
+  var isTermConditionAccepted = false.obs;
 
   SignUpDTO? signUpDTO;
   var userId = '';
@@ -165,7 +167,7 @@ class SignUpController extends IBaseController {
 
   String? validatePhoneNumber(String value) {
     if (!GetUtils.isPhoneNumber(value)) {
-      return '';
+      return 'error_message_invalid_phone'.tr;
     }
     return null;
   }

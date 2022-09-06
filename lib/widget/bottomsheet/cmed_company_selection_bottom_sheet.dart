@@ -91,7 +91,7 @@ class CMEDCompanySelectionBottomSheets extends StatelessWidget {
               const SizedBox(
                 height: 4,
               ),
-              CMEDCheckbox(false,label: 'label_do_not_ask_'.tr,onClick: (data){
+              CMEDCheckbox(false,label: 'label_do_not_ask_'.tr,onChecked: (data){
                 if(data is bool){
                   getStorage.write(PrefKey.keyIsDoNotAskAgain,data);
                   if(data){

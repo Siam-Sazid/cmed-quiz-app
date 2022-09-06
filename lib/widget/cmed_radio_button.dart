@@ -37,7 +37,6 @@ class _CMEDRadioButtonState extends State<CMEDRadioButton> {
       horizontalAlignment: MainAxisAlignment.spaceEvenly,
       onChanged: (value) => setState(() {
         _selectedValue = value!;
-
         widget.onSelectedItem(value);
         if (kDebugMode) {
           print("selectedValue: ${value.labelEn} value: ${value.value}");

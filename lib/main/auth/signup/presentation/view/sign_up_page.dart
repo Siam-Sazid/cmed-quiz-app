@@ -9,6 +9,7 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
 import '../../../../../utils/color_util.dart';
+import '../../../../../utils/url_utils.dart';
 import '../../../../../widget/cmed_checkbox.dart';
 import '../../../../../widget/cmed_header_with_back_without_username.dart';
 import '../../../../../widget/cmed_text_field.dart';
@@ -38,9 +39,7 @@ class SignUpPage extends GetView<SignUpController> {
                 children: [
                   CMEDHeaderWithBackWithOutUserName(
                     'title_sign_up'.tr,
-                    onClickAction: () => {
-                      debugPrint("Family member  from  Blood Pressure"),
-                    },
+                    onClickAction: () => {},
                   ),
                   Expanded(
                     child: SingleChildScrollView(
@@ -54,64 +53,47 @@ class SignUpPage extends GetView<SignUpController> {
                             const SizedBox(
                               height: 16.0,
                             ),
-                            Padding(
+                            Container(
+                              color: CMEDColor.accentBackgroundColor,
+                              margin: const EdgeInsets.symmetric(horizontal: 12.0),
                               padding: const EdgeInsets.fromLTRB(12.0, 0.0, 12.0, 0.0),
-                              child: Container(
-                                color: CMEDColor.accentBackgroundColor,
-                                height: 48,
-                                child: Row(
-                                  crossAxisAlignment: CrossAxisAlignment.center,
-                                  mainAxisAlignment: MainAxisAlignment.start,
-                                  children: [
-                                    Expanded(
-                                      flex: 1,
-                                      child: Image.asset(
-                                        // width: 48.0,
-                                        "assets/images/bd.png",
-                                      ),
-                                    ),
-                                    Expanded(
-                                      flex: 7,
-                                      child: SizedBox(
-                                        child: Column(
-                                          crossAxisAlignment: CrossAxisAlignment.start,
-                                          children: [
-                                            TextFormField(
-                                              textAlign: TextAlign.start,
-                                              controller: controller.phoneNumController,
-                                              textAlignVertical: TextAlignVertical.center,
-                                              keyboardType: TextInputType.number,
-                                              maxLength: 11,
-                                              style: const TextStyle(color: CMEDColor.textFieldTextColor, fontSize: 14),
-                                              obscureText: false,
-                                              decoration: const InputDecoration(
-                                                  hintText: "Contact Number",
-                                                  border: InputBorder.none,
-                                                  counterText: "",
-                                                  prefixIcon: Icon(
-                                                    Icons.arrow_drop_down_outlined,
-                                                    color: CMEDColor.primaryColor,
-                                                  ),
-                                                  hintStyle: TextStyle(color: CMEDColor.textFieldHintColor, fontSize: 14),
-                                                  fillColor: CMEDColor.accentBackgroundColor,
-                                                  filled: true),
-                                              onSaved: (value) {
-                                                controller.userId = value!;
-                                              },
-                                              // validator: (value) {
-                                              //   return controller
-                                              //       .validatePhoneNumber(value!);
-                                              // },
-                                            ),
-                                          ],
+                              child: Row(
+                                crossAxisAlignment: CrossAxisAlignment.center,
+                                mainAxisAlignment: MainAxisAlignment.start,
+                                children: [
+                                  const SizedBox(
+                                    width: 8.0,
+                                  ),
+                                  Image.asset(
+                                    "assets/images/bd.png",
+                                  ),
+                                  Expanded(
+                                    child: Column(
+                                      crossAxisAlignment: CrossAxisAlignment.start,
+                                      mainAxisAlignment: MainAxisAlignment.center,
+                                      children: [
+                                        CMEDTextField(
+                                          verticalMargin: 0,
+                                          headingMargin: 0,
+                                          prefixIcon: const Icon(
+                                            Icons.arrow_drop_down_outlined,
+                                            color: CMEDColor.primaryColor,
+                                          ),
+                                          textEditingController: controller.phoneNumController,
+                                          'label_hint_contact_number'.tr,
+                                          onSaved: (value) {
+                                            controller.userId = value!;
+                                          },
+                                          onValidator: (value) {
+                                            return controller.validatePhoneNumber(value);
+                                          },
                                         ),
-                                      ),
+                                      ],
                                     ),
-                                  ],
-                                ),
+                                  ),
+                                ],
                               ),
                             ),
-
                             const SizedBox(
                               height: 10.0,
                             ),
@@ -154,7 +136,7 @@ class SignUpPage extends GetView<SignUpController> {
                                 },
                                 onValidator: (value) {
                                   if (controller.passwordController.text != controller.confirmPasswordController.text) {
-                                    return "Password not match";
+                                    return "Password does not match";
                                   }
                                   return controller.validatePassword(value!);
                                 },
@@ -211,7 +193,6 @@ class SignUpPage extends GetView<SignUpController> {
                             const SizedBox(
                               height: 16.0,
                             ),
-
                             Obx(() => Padding(
                                   padding: const EdgeInsets.symmetric(horizontal: 12.0),
                                   child: CMEDDropdownItemView(controller.gender.value.labelEn ?? 'label_gender'.tr, () {
@@ -223,7 +204,6 @@ class SignUpPage extends GetView<SignUpController> {
                             const SizedBox(
                               height: 16.0,
                             ),
-
                             Obx(() => Padding(
                                   padding: const EdgeInsets.symmetric(horizontal: 12.0),
                                   child: CMEDDropdownItemView(controller.bloodGroup.value.labelEn ?? 'label_blood_group'.tr, () {
@@ -232,7 +212,6 @@ class SignUpPage extends GetView<SignUpController> {
                                     });
                                   }),
                                 )),
-
                             const SizedBox(
                               height: 12.0,
                             ),
@@ -247,7 +226,7 @@ class SignUpPage extends GetView<SignUpController> {
                                   children: [
                                     const Expanded(
                                       flex: 8,
-                                      child:  Padding(
+                                      child: Padding(
                                         padding: EdgeInsets.all(12.0),
                                         child: Text("Do you have diabetes?*",
                                             style: TextStyle(
@@ -257,7 +236,6 @@ class SignUpPage extends GetView<SignUpController> {
                                             )),
                                       ),
                                     ),
-
                                     Expanded(
                                       flex: 7,
                                       child: Padding(
@@ -290,9 +268,9 @@ class SignUpPage extends GetView<SignUpController> {
                                 ),
                                 child: Row(
                                   children: [
-                                  const Expanded(
-                                      flex:8,
-                                      child:  Padding(
+                                    const Expanded(
+                                      flex: 8,
+                                      child: Padding(
                                         padding: EdgeInsets.all(12.0),
                                         child: Text("Are you hypertensive?",
                                             style: TextStyle(
@@ -302,7 +280,6 @@ class SignUpPage extends GetView<SignUpController> {
                                             )),
                                       ),
                                     ),
-
                                     Expanded(
                                       flex: 7,
                                       child: Padding(
@@ -329,86 +306,61 @@ class SignUpPage extends GetView<SignUpController> {
                                 label: 'label_agree_to_term_condition'.tr,
                                 textColor: CMEDColor.primaryColor,
                                 textSize: 16,
+                                onChecked: (checked) {
+                                  controller.isTermConditionAccepted.value = checked;
+                                },
                               ),
                             ),
                             const SizedBox(
                               height: 16.0,
                             ),
-                            // Row(
-                            //   children: [
-                            //     Column(
-                            //       children: [
-                            //         const Text(
-                            //           "By proceeding, you acknowledge that you have read and agree to the",
-                            //           style: TextStyle(
-                            //               color: CMEDColor.blackColor, fontSize: 14.0),
-                            //           maxLines: 2,
-                            //         ),
-                            //         const Text(
-                            //           " Terms and Conditions",
-                            //           style: TextStyle(
-                            //             color: CMEDColor.primaryColor,
-                            //             fontSize: 14.0,
-                            //             fontWeight: FontWeight.bold,
-                            //           ),
-                            //         ),
-                            //       ],
-                            //     ),
-                            //   ],
-                            // ),
-
-                            Padding(
-                              padding: const EdgeInsets.fromLTRB(20.0, 0.0, 32.0, 0.0),
-                              child: RichText(
-                                text: const TextSpan(
-                                  text: 'By proceeding, you acknowledge that you have read and agree to the ',
-                                  style: TextStyle(
-                                    color: CMEDColor.blackColor,
-                                    fontSize: 16.0,
-                                  ),
-                                  /*defining default style is optional */
-                                  children: <TextSpan>[
-                                    TextSpan(text: 'Terms and Conditions', style: TextStyle(fontWeight: FontWeight.bold, color: CMEDColor.primaryColor, fontSize: 16.0)),
-                                    // TextSpan(
-                                    //     text: ' colorful',
-                                    //     style: TextStyle(color: Colors.lightGreenAccent)),
-                                    // TextSpan(
-                                    //     text: ' large',
-                                    //     style: TextStyle(color: Colors.cyanAccent, fontSize: 40)),
-                                  ],
-                                ),
-                              ),
-                            ),
-
-                            const SizedBox(
-                              height: 24.0,
-                            ),
-
-                            Center(
+                            InkWell(
+                              onTap: (){
+                                UrlUtils.launchURL(UrlUtils.TERM_CONDITION_AND_POLICY_URL);
+                              },
                               child: Padding(
-                                padding: const EdgeInsets.fromLTRB(20.0, 0.0, 48.0, 0.0),
+                                padding: const EdgeInsets.fromLTRB(20.0, 0.0, 32.0, 0.0),
                                 child: RichText(
                                   text: const TextSpan(
-                                    text: 'Use of CMED service is subject to the ',
+                                    text: 'By proceeding, you acknowledge that you have read and agree to the ',
                                     style: TextStyle(
                                       color: CMEDColor.blackColor,
                                       fontSize: 16.0,
                                     ),
                                     /*defining default style is optional */
                                     children: <TextSpan>[
-                                      TextSpan(text: 'Privacy policy', style: TextStyle(fontWeight: FontWeight.bold, color: CMEDColor.primaryColor, fontSize: 16.0)),
-                                      // TextSpan(
-                                      //     text: ' colorful',
-                                      //     style: TextStyle(color: Colors.lightGreenAccent)),
-                                      // TextSpan(
-                                      //     text: ' large',
-                                      //     style: TextStyle(color: Colors.cyanAccent, fontSize: 40)),
+                                      TextSpan(text: 'Terms and Conditions', style: TextStyle(fontWeight: FontWeight.bold, color: CMEDColor.primaryColor, fontSize: 16.0)),
                                     ],
                                   ),
                                 ),
                               ),
                             ),
-
+                            const SizedBox(
+                              height: 24.0,
+                            ),
+                            InkWell(
+                              onTap: (){
+                                UrlUtils.launchURL(UrlUtils.TERM_CONDITION_AND_POLICY_URL);
+                              },
+                              child: Center(
+                                child: Padding(
+                                  padding: const EdgeInsets.fromLTRB(20.0, 0.0, 48.0, 0.0),
+                                  child: RichText(
+                                    text: const TextSpan(
+                                      text: 'Use of CMED service is subject to the ',
+                                      style: TextStyle(
+                                        color: CMEDColor.blackColor,
+                                        fontSize: 16.0,
+                                      ),
+                                      /*defining default style is optional */
+                                      children: <TextSpan>[
+                                        TextSpan(text: 'Privacy policy', style: TextStyle(fontWeight: FontWeight.bold, color: CMEDColor.primaryColor, fontSize: 16.0)),
+                                      ],
+                                    ),
+                                  ),
+                                ),
+                              ),
+                            ),
                             const SizedBox(
                               height: 32.0,
                             ),
@@ -416,20 +368,19 @@ class SignUpPage extends GetView<SignUpController> {
                               padding: const EdgeInsets.symmetric(vertical: 8.0, horizontal: 12.0),
                               child: Stack(
                                 children: [
-                                  Row(
-                                    children: [
-                                      Expanded(
-                                        child: CMEDWhiteElevatedButton(
-                                          'title_sign_up'.tr,
-                                          () => {
-                                            controller.getOtp(),
-
-                                            //
-                                          },
-                                        ),
-                                      ),
-                                    ],
-                                  ),
+                                  Obx(() => Row(
+                                        children: [
+                                          Expanded(
+                                            child: CMEDWhiteElevatedButton(
+                                              'title_sign_up'.tr,
+                                              () => {
+                                                controller.getOtp(),
+                                              },
+                                              isEnable: controller.isTermConditionAccepted.value,
+                                            ),
+                                          ),
+                                        ],
+                                      )),
                                   Obx(() {
                                     if (controller.isSuccess.value) {
                                       Future.delayed(Duration.zero, () async {
