@@ -1,4 +1,6 @@
 
+import 'package:cmed_user_app_flutter/enum/file_upload_enum.dart';
+
 class AllUrl {
   static String clientId = "client_id";
   static String clientSecret = "client_secret";
@@ -130,8 +132,12 @@ class AllUrl {
   }
 
   //TODO send multipart as @Part file
-  static String uploadLabReportUrl(dynamic multipart, int userId, String fileType, String? name, String? doctorName, String? facilityName, int prescriptionDate, int? reportDate, String? reportName, String? labName) {
-    return "/api/v1/lab/report/upload?user_id=$userId&file_type=$fileType&name=$name&doctor_name=$doctorName&facility_name=$facilityName&prescription_date=$prescriptionDate&report_date=$reportDate&report_name=$reportName&lab_name=$labName";
+  // static String uploadLabReportUrl(dynamic multipart, int userId, String fileType, String? name, String? doctorName, String? facilityName, int prescriptionDate, int? reportDate, String? reportName, String? labName) {
+  //   return "/api/v1/lab/report/upload?user_id=$userId&file_type=$fileType&name=$name&doctor_name=$doctorName&facility_name=$facilityName&prescription_date=$prescriptionDate&report_date=$reportDate&report_name=$reportName&lab_name=$labName";
+  // }
+
+  static String uploadLabReportUrl(int? userId,{String? name,int? reportDate, String? reportName,String? labName}) {
+    return "api/v1/lab/report/upload?user_id=$userId&name=$name&file_type=${FileUploadEnum.LAB_REPORT.name}&report_date=$reportDate&report_name=$reportName&lab_name=$labName";
   }
 
   /// Lab Report Url ends here

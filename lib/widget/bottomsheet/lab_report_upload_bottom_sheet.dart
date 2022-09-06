@@ -1,5 +1,7 @@
 import 'dart:io';
 
+import 'package:cmed_user_app_flutter/base/base_stateful_widget.dart';
+import 'package:cmed_user_app_flutter/utils/toast_utils.dart';
 import 'package:cmed_user_app_flutter/widget/cmed_text_field.dart';
 
 import 'package:flutter/cupertino.dart';
@@ -9,18 +11,20 @@ import 'package:get/get.dart';
 import 'package:get/get_core/src/get_main.dart';
 import 'package:image_picker/image_picker.dart';
 
+import '../../enum/file_upload_enum.dart';
+import '../../main/fileloader/domain/lab_report_prescriptionn_upload_request_dto.dart';
 import '../../main/healthrecord/domain/dto/lab_report_dto.dart';
 import '../../utils/color_util.dart';
 import '../../utils/file_utils.dart';
 import '../cmed_birth_date_picker.dart';
 import '../cmed_white_elevated_button.dart';
 
-class LabReportUploadBottomSheet extends StatefulWidget {
-  Function? onItemSelect;
+class LabReportUploadBottomSheet extends BaseStatefulWidget {
+  Function? onUploadClick;
 
   LabReportUploadBottomSheet({
     Key? key,
-    this.onItemSelect,
+    this.onUploadClick,
   }) : super(key: key);
 
   @override
@@ -51,11 +55,11 @@ class _LabReportUploadBottomSheet extends State<LabReportUploadBottomSheet> {
             child: Row(
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
               children: [
-                const Expanded(
+                 Expanded(
                   child: Text(
                     textAlign: TextAlign.center,
-                    'Description',
-                    style: TextStyle(color: CMEDColor.primaryColor, fontSize: 16, fontWeight: FontWeight.bold),
+                    'label_description'.tr,
+                    style: const TextStyle(color: CMEDColor.primaryColor, fontSize: 16, fontWeight: FontWeight.bold),
                   ),
                 ),
                 InkWell(
@@ -159,6 +163,7 @@ class _LabReportUploadBottomSheet extends State<LabReportUploadBottomSheet> {
                           padding: const EdgeInsets.symmetric(horizontal: 16.0, vertical: 0.0),
                           child: CMEDBirthDatePicker(
                             hint: 'label_enter_date'.tr,
+                            isShowCurrentDate: true,
                             onDateSelect: (DateTime date) {
                               selectedDate = date;
                               debugPrint("onDateSelect:$date");
@@ -239,18 +244,25 @@ class _LabReportUploadBottomSheet extends State<LabReportUploadBottomSheet> {
           // Spacer(),
 
           Visibility(
-            visible: selectedFile != null,
+            visible: true,
             child: Padding(
               padding: const EdgeInsets.symmetric(vertical: 12.0, horizontal: 12.0),
               child: Row(
                 children: [
                   Expanded(
                     child: CMEDWhiteElevatedButton(
-                      'Upload',
+                      'label_upload'.tr,
                       () {
                         final isValid = formKey.currentState!.validate();
                         if (!isValid) return;
                         formKey.currentState!.save();
+                        if(selectedFile==null){
+                          CMEDToastUtils.showErrorToast('label_select_file'.tr);
+                          return;
+                        }
+                        if(widget.onUploadClick!=null){
+                          widget.onUploadClick!(getFormData());
+                        }
                         Get.back();
                       },
                     ),
@@ -267,10 +279,24 @@ class _LabReportUploadBottomSheet extends State<LabReportUploadBottomSheet> {
     );
   }
 
+
+
+  LabReportPrescriptionUploadRequestDTO? getFormData() {
+    if (selectedFile == null) return null;
+    return LabReportPrescriptionUploadRequestDTO(
+        file: selectedFile,
+        name:  FileUtils.getFileNameFromFile(selectedFile),
+        reportName: testNameController.value.text,
+        labName: labNameController.value.text,
+        reportDate: selectedDate?.millisecondsSinceEpoch??DateTime.now().millisecondsSinceEpoch,
+        fileType: FileUploadEnum.LAB_REPORT.name);
+  }
+
+
   String? validateField(String? value) {
-    if(value == null) return 'error_message_invalid_data'.tr;
+    if(value == null) return 'error_message_empty_field'.tr;
     if (value.trim().isEmpty) {
-      return 'error_message_invalid_data'.tr;
+      return 'error_message_empty_field'.tr;
     }
     return null;
   }

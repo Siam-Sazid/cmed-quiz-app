@@ -8,6 +8,7 @@ import '../utils/color_util.dart';
 class CMEDBirthDatePicker extends StatefulWidget {
   String? title;
   String? hint;
+  bool? isShowCurrentDate = false;
   Function? onDateSelect;
   var selectedDate = DateTime.now().obs;
 
@@ -15,8 +16,13 @@ class CMEDBirthDatePicker extends StatefulWidget {
     Key? key,
     this.title,
     this.hint,
+    this.isShowCurrentDate,
     this.onDateSelect,
-  }) : super(key: key);
+  }){
+    if((isShowCurrentDate??false) && title==null) {
+      title = _getFormattedDate(DateTime.now());
+    }
+  }
 
   @override
   State<CMEDBirthDatePicker> createState() => _CMEDBirthDatePickerState();
@@ -37,13 +43,13 @@ class _CMEDBirthDatePickerState extends State<CMEDBirthDatePicker> {
               datePicker(true);
             },
             child: Padding(
-              padding: const EdgeInsets.symmetric(vertical: 14.0, horizontal: 8.0),
+              padding: const EdgeInsets.symmetric(vertical: 12.0, horizontal: 8.0),
               child: Row(
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 children: [
                   Padding(
                     padding: const EdgeInsets.only(left: 2),
-                    child: Text(widget.title ?? widget.hint!, style: const TextStyle(color: CMEDColor.datePickerTextColor, fontSize: 12, fontWeight: FontWeight.normal)),
+                    child: Text(widget.title ?? widget.hint!, style: const TextStyle(color: CMEDColor.datePickerTextColor, fontSize: 14, fontWeight: FontWeight.normal)),
                   ),
                   const Padding(
                     padding: EdgeInsets.only(right: 2),
@@ -92,10 +98,14 @@ class _CMEDBirthDatePickerState extends State<CMEDBirthDatePicker> {
         onChange: (DateTime dateTime, List<int> selectedIndex) => {
               debugPrint("onChange$dateTime selectedIndex:$selectedIndex"),
             },
+
+        maxDateTime: DateTime.now(),
         pickerMode: DateTimePickerMode.date);
   }
 
-  String _getFormattedDate(DateTime dateTime) {
-    return formatDate(dateTime, [dd, ' ', M, ' ', yyyy]);
-  }
+
+}
+
+String _getFormattedDate(DateTime dateTime) {
+  return formatDate(dateTime, [dd, ' ', M, ' ', yyyy]);
 }

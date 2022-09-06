@@ -1,5 +1,6 @@
 import 'package:cmed_user_app_flutter/main/healthrecord/domain/dto/doctor_dto.dart';
 import 'package:cmed_user_app_flutter/main/healthrecord/presentation/view/prescription_details.dart';
+import 'package:cmed_user_app_flutter/widget/bottomsheet/bottom_sheet_navigator.dart';
 import 'package:cmed_user_app_flutter/widget/bottomsheet/doctor_list_bottom_sheet.dart';
 import 'package:cmed_user_app_flutter/widget/cmed_white_elevated_icon_button.dart';
 import 'package:cmed_user_app_flutter/widget/no_data_available.dart';
@@ -134,7 +135,11 @@ class PrescriptionList extends GetView<PrescriptionListController> {
                   children: [
                     Expanded(
                       child: CMEDWhiteIconElevatedButton('label_upload'.tr,
-                          () => {}, Icons.file_upload_outlined),
+                          (){
+                        CMEDBottomSheetNavigator.openPrescriptionUploadSheet((FormData formData){
+                          debugPrint("formData:${formData.fields.toString()}");
+                        });
+                          }, Icons.file_upload_outlined),
                     ),
                   ],
                 ),
