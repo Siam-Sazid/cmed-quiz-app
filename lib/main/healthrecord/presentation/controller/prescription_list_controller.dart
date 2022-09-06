@@ -1,3 +1,4 @@
+import 'package:cmed_user_app_flutter/main/healthrecord/domain/dto/prescription_dto.dart';
 import 'package:cmed_user_app_flutter/utils/date_utils.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
@@ -6,10 +7,15 @@ import '../../../../api/all_url.dart';
 import '../../../../api/api_constant.dart';
 import '../../../../base/base_controller.dart';
 import '../../../../base/base_repositroy.dart';
+import '../../../../utils/toast_utils.dart';
 import '../../../fileloader/data/image_upload_download_repository.dart';
+import '../../../fileloader/domain/lab_report_prescriptionn_upload_request_dto.dart';
+import '../../domain/dto/lab_report_dto.dart';
 
 class PrescriptionListController extends IBaseController {
-  var prescriptionList = [].obs;
+  var prescriptionList = <PrescriptionDTO>[].obs;
+  var isUploading = false.obs;
+  var uploadingPercent = 0.0.obs;
   final IBaseRepository repository;
   ImageUploadDownloadRepository? uploadDownloadRepository;
 
@@ -35,6 +41,35 @@ class PrescriptionListController extends IBaseController {
         prescriptionList.clear();
         prescriptionList.value = value;
       }
+    });
+  }
+
+  void uploadFile(LabReportPrescriptionUploadRequestDTO data) {
+    if (isUploading.value) return;
+    isUploading.value = true;
+    uploadingPercent.value = 0.0;
+    uploadDownloadRepository?.uploadWithProgress(
+        AllUrl.uploadPrescriptionUrl(selectedUserDTO?.loggedUserProfile?.userId, name: data.getName(), prescriptionDate: data.prescriptionDate, doctorName: data.doctorName),
+        data.getFormData(), progress: (percent) {
+      uploadingPercent.value = percent;
+      debugPrint("percent:$percent");
+    }).then((value) {
+      debugPrint("value: $value");
+      if (value != null) {
+        try {
+          LabReportDTO response = LabReportDTO.fromJson(value);
+          List<PrescriptionDTO> list = [];
+          list.add(PrescriptionDTO(id: response.id,createdAt: response.prescriptionDate,doctorName: response.doctorName));
+          list.addAll(prescriptionList);
+          prescriptionList.value = list;
+        } catch (e) {
+          CMEDToastUtils.showErrorToast('message_upload_fail'.tr);
+          debugPrint("e:$e");
+        }
+      }else {
+        CMEDToastUtils.showErrorToast('message_upload_fail'.tr);
+      }
+      isUploading.value = false;
     });
   }
 }

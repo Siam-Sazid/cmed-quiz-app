@@ -123,7 +123,7 @@ class LabReportList extends GetView<LabReportListController> {
                   Expanded(
                     child: LinearPercentIndicator(
                       lineHeight: 5.0,
-                      leading:  Text("Uploading",style: CMEDTextUtils.labelTextStyle,),
+                      leading:  Text('label_uploading'.tr,style: CMEDTextUtils.labelTextStyle,),
                       trailing:  Text("${controller.uploadingPercent.value.toInt().toString()}%",style: CMEDTextUtils.labelTextStyle,),
                       percent:(controller.uploadingPercent.value.toPrecision(2)/100).toPrecision(1),
                       barRadius: const Radius.circular(8.0),

@@ -140,6 +140,10 @@ class AllUrl {
     return "api/v1/lab/report/upload?user_id=$userId&name=$name&file_type=${FileUploadEnum.LAB_REPORT.name}&report_date=$reportDate&report_name=$reportName&lab_name=$labName";
   }
 
+  static String uploadPrescriptionUrl(int? userId,{String? name,int? prescriptionDate, String? doctorName}) {
+    return "api/v1/lab/report/upload?user_id=$userId&name=$name&file_type=${FileUploadEnum.PRESCRIPTION.name}&prescription_date=$prescriptionDate&doctor_name=$doctorName";
+  }
+
   /// Lab Report Url ends here
 
 
