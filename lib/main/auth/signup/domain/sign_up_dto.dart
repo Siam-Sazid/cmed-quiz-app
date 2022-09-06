@@ -7,7 +7,7 @@ class SignUpDTO {
   String? firstName;
   int? gender;
   double? height;
-  bool? hypertesive;
+  bool? hypertensive;
   String? lastName;
   int? nidNumber;
   String? password;
@@ -26,7 +26,7 @@ class SignUpDTO {
         this.firstName,
         this.gender,
         this.height,
-        this.hypertesive,
+        this.hypertensive,
         this.lastName,
         this.nidNumber,
         this.password,
@@ -40,14 +40,14 @@ class SignUpDTO {
     birthday = json['birthday'];
     bloodGroup = json['blood_group'];
     createdBy = json['created_by'] != null
-        ? new CreatedBy.fromJson(json['created_by'])
+        ? CreatedBy.fromJson(json['created_by'])
         : null;
     diabetic = json['diabetic'];
     email = json['email'];
     firstName = json['first_name'];
     gender = json['gender'];
     height = json['height'];
-    hypertesive = json['hypertesive'];
+    hypertensive = json['hypertesive'];
     lastName = json['last_name'];
     nidNumber = json['nid_number'];
     password = json['password'];
@@ -59,26 +59,26 @@ class SignUpDTO {
   }
 
   Map<String, dynamic> toJson() {
-    final Map<String, dynamic> data = new Map<String, dynamic>();
-    data['birthday'] = this.birthday;
-    data['blood_group'] = this.bloodGroup;
-    if (this.createdBy != null) {
-      data['created_by'] = this.createdBy!.toJson();
+    final Map<String, dynamic> data = <String, dynamic>{};
+    data['birthday'] = birthday;
+    data['blood_group'] = bloodGroup;
+    if (createdBy != null) {
+      data['created_by'] = createdBy!.toJson();
     }
-    data['diabetic'] = this.diabetic;
-    data['email'] = this.email;
-    data['first_name'] = this.firstName;
-    data['gender'] = this.gender;
-    data['height'] = this.height;
-    data['hypertesive'] = this.hypertesive;
-    data['last_name'] = this.lastName;
-    data['nid_number'] = this.nidNumber;
-    data['password'] = this.password;
-    data['phone'] = this.phone;
-    data['role'] = this.role;
-    data['username'] = this.username;
-    data['uuid'] = this.uuid;
-    data['weight'] = this.weight;
+    data['diabetic'] = diabetic;
+    data['email'] = email;
+    data['first_name'] = firstName;
+    data['gender'] = gender;
+    data['height'] = height;
+    data['hypertesive'] = hypertensive;
+    data['last_name'] = lastName;
+    data['nid_number'] = nidNumber;
+    data['password'] = password;
+    data['phone'] = phone;
+    data['role'] = role;
+    data['username'] = username;
+    data['uuid'] = uuid;
+    data['weight'] = weight;
     return data;
   }
 }
@@ -153,7 +153,7 @@ class CreatedBy {
   }
 
   Map<String, dynamic> toJson() {
-    final Map<String, dynamic> data =  Map<String, dynamic>();
+    final Map<String, dynamic> data =  <String, dynamic>{};
     data['accountNonExpired'] = accountNonExpired;
     data['accountNonLocked'] = accountNonLocked;
     data['admin'] = admin;
@@ -222,7 +222,7 @@ class Roles {
   }
 
   Map<String, dynamic> toJson() {
-    final Map<String, dynamic> data = new Map<String, dynamic>();
+    final Map<String, dynamic> data = <String, dynamic>{};
     data['admin'] = admin;
     data['created'] = created;
     data['deleted'] = deleted;
@@ -274,7 +274,7 @@ class Privileges {
   }
 
   Map<String, dynamic> toJson() {
-    final Map<String, dynamic> data = new Map<String, dynamic>();
+    final Map<String, dynamic> data = <String, dynamic>{};
     data['accessUrls'] = accessUrls;
     data['created'] = created;
     data['deleted'] = deleted;
