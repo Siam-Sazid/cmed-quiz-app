@@ -163,13 +163,13 @@ class CMEDRightDrawer extends BaseStatelessWidget {
                   UrlUtils.launchURL(UrlUtils.CMED_WEB_SITE_URL),
                 },
               ),
-              DrawerMenuItem(
-                '',
-                "assets/images/drawer/ic_language.svg",
-                isLanguageItem: true,
-                isEnglishLanguage: false,
-                onClickAction: () => {},
-              ),
+              // DrawerMenuItem(
+              //   '',
+              //   "assets/images/drawer/ic_language.svg",
+              //   isLanguageItem: true,
+              //   isEnglishLanguage: false,
+              //   onClickAction: () => {},
+              // ),
               DrawerMenuItem(
                 'label_settings'.tr,
                 "assets/images/drawer/ic_settings.svg",
@@ -197,10 +197,13 @@ class CMEDRightDrawer extends BaseStatelessWidget {
     );
   }
 
-  logout(GetStorage? getStorage) {
-    getStorage?.write(PrefKey.keyIsLoggedIn, false);
-    getStorage?.write(PrefKey.keyAccessToken, '');
-    getStorage?.write(PrefKey.keyRefreshToken, '');
+  logout(GetStorage? getStorage) async{
+    // getStorage?.write(PrefKey.keyIsLoggedIn, false);
+    // getStorage?.write(PrefKey.keyAccessToken, '');
+    // getStorage?.write(PrefKey.keyRefreshToken, '');
+    // getStorage?.remove(PrefKey.keyLoggedUserDTO);
+    // getStorage?.remove(PrefKey.keySelectedUserDTO);
+   await getStorage?.erase();
     // getStorage.write(PrefKey.keyLoggedUserDTO, null);
     // getStorage.write(PrefKey.keySelectedUserDTO, null);
     Future.delayed(Duration.zero, () async {

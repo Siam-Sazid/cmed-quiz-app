@@ -44,27 +44,30 @@ class LoginPage extends GetView<LoginController> {
 
                   Stack(
                     children: [
-                      Padding(
-                        padding: const EdgeInsets.only(right: 12.0),
-                        child: Align(
-                          alignment: Alignment.topRight,
-                          child: Column(
-                            children: [
-                              SvgPicture.asset(
-                                "assets/images/language.svg",
-                              ),
-                              const SizedBox(
-                                height: 8,
-                              ),
-                              const Text("English",
-                                  style: TextStyle(
-                                      color: CMEDColor.blackColor,
-                                      fontSize: 14,
-                                      fontWeight: FontWeight.bold)),
-                              const SizedBox(
-                                height: 8,
-                              ),
-                            ],
+                      Visibility(
+                        visible: false,
+                        child: Padding(
+                          padding: const EdgeInsets.only(right: 12.0),
+                          child: Align(
+                            alignment: Alignment.topRight,
+                            child: Column(
+                              children: [
+                                SvgPicture.asset(
+                                  "assets/images/language.svg",
+                                ),
+                                const SizedBox(
+                                  height: 8,
+                                ),
+                                const Text("English",
+                                    style: TextStyle(
+                                        color: CMEDColor.blackColor,
+                                        fontSize: 14,
+                                        fontWeight: FontWeight.bold)),
+                                const SizedBox(
+                                  height: 8,
+                                ),
+                              ],
+                            ),
                           ),
                         ),
                       ),

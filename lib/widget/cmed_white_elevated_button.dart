@@ -26,6 +26,7 @@ class _CMEDWhiteElevatedButtonState extends State<CMEDWhiteElevatedButton> {
    return ElevatedButton(
      style: ElevatedButton.styleFrom(
          primary: widget.buttonBgColor ?? CMEDColor.whiteColor,
+         elevation: 4,
          shadowColor: CMEDColor.primaryColor,
          fixedSize:  Size(widget.width ?? 220, widget.height ?? 48),
          shape: RoundedRectangleBorder(
