@@ -5,14 +5,17 @@ import 'package:cmed_user_app_flutter/main/masterdata/domain/dto/master_data_dto
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import '../../../../../utils/color_util.dart';
+import '../../../../../widget/cmed_dropdown_item_view.dart';
 import '../../../../../widget/cmed_dropdown_view.dart';
 import '../../../../../widget/cmed_header_with_back.dart';
 import '../../../../../widget/cmed_radio_button.dart';
 import '../../../../../widget/cmed_text_field_for_number.dart';
 import '../../../../../widget/cmed_white_elevated_button.dart';
 import '../../../../../widget/dialog/cmed_dialog.dart';
+import '../../../../../widget/dialog/cmed_dropdown_dialog.dart';
 import '../../../../auth/forgot-password/bindings/verification_code_binding.dart';
 import '../../../../auth/forgot-password/presentation/view/verification_code_page.dart';
+import '../../../../masterdata/utils/master_data_constant.dart';
 
 
 class AddFamilyMemberPage extends GetView<AddFamilyMemberController> {
@@ -64,12 +67,21 @@ class AddFamilyMemberPage extends GetView<AddFamilyMemberController> {
                               const SizedBox(
                                 height: 4.0,
                               ),
-                              CMEDDropdownWidget ( [MasterDataDTO(labelEn:'Sister',value: 1),MasterDataDTO(labelEn:'Brother',value: 1),
-                                MasterDataDTO(labelEn:'Daughter',value: 1),MasterDataDTO(labelEn:'Father',value: 1),MasterDataDTO(labelEn:'Mother',value: 1),MasterDataDTO(labelEn:'Son',value: 1),
-                              ],dropdownTitle: "Sister",onItemSelected: (item){
-                                MasterDataDTO data = item;
-                                debugPrint("item: ${data.labelEn} value: ${data.value}");
-                              },),
+
+                              Obx(() => Padding(
+                                padding: const EdgeInsets.symmetric(horizontal: 12.0),
+                                child: CMEDDropdownItemView(controller.relationDTO.value.labelEn ?? 'label_select'.tr, () {
+                                  CMEDDropdownDialog.showDropdownListDialog('label_blood_group'.tr, controller.getRelationWithoutSelf()!, controller.relationDTO.value, onItemSelected: (MasterDataDTO data) {
+                                    controller.relationDTO.value = data;
+                                  });
+                                }),
+                              )),
+                              // CMEDDropdownWidget ( [MasterDataDTO(labelEn:'Sister',value: 1),MasterDataDTO(labelEn:'Brother',value: 1),
+                              //   MasterDataDTO(labelEn:'Daughter',value: 1),MasterDataDTO(labelEn:'Father',value: 1),MasterDataDTO(labelEn:'Mother',value: 1),MasterDataDTO(labelEn:'Son',value: 1),
+                              // ],dropdownTitle: "Sister",onItemSelected: (item){
+                              //   MasterDataDTO data = item;
+                              //   debugPrint("item: ${data.labelEn} value: ${data.value}");
+                              // },),
 
                               const SizedBox(
                                 height: 24.0,

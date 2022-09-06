@@ -27,8 +27,10 @@ class _CMEDRadioButtonState extends State<CMEDRadioButton> {
       _selectedValue ??= widget.radioItems[0];
     }
 
-    if (widget.selectedItemPosition != null) {
+   else if (widget.selectedItemPosition != null) {
       _selectedValue ??= widget.radioItems[widget.selectedItemPosition!];
+    } else {
+      _selectedValue??=MasterDataDTO(labelEn: '',value: -1);
     }
 
     return RadioGroup<MasterDataDTO>.builder(
