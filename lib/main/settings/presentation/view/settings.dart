@@ -3,11 +3,13 @@ import 'package:cmed_user_app_flutter/utils/url_utils.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
+import '../../../../prefkey/pref_key.dart';
 import '../../../../widget/bottomsheet/bottom_sheet_navigator.dart';
 import '../../../../widget/cmed_header_with_back.dart';
 import '../../../auth/forgot-password/presentation/view/forgot_password_page.dart';
 import '../../../healthrecord/presentation/view/item_health_record_home.dart';
 import '../../../masterdata/domain/dto/master_data_dto.dart';
+import '../../../telemedicine/domain/dto/company_dto.dart';
 import '../controller/settings_controller.dart';
 import 'delete_account.dart';
 
@@ -32,19 +34,20 @@ class Settings extends GetView<SettingsController> {
             Expanded(
               child: ListView(
                 children: [
-                  ItemHealthRecordHome(
-                    'label_change_company'.tr,
-                    "assets/images/settings/ic_change_company.svg",
-                    subTitle: 'label_change_company_for_telemedicine'.tr,
-                    onClickAction: () => {
-                      debugPrint("ItemMyPrescription click"),
-                      CMEDBottomSheetNavigator
-                          .openCompanySelectionBottomSheet(
-                              () => {}, [
-                        MasterDataDTO(labelEn: 'CMED Health Limited'),
-                        MasterDataDTO(labelEn: 'CMED Events'),
-                      ])
-                    },
+                  Visibility(
+                    visible: controller.companyDropdownList.isNotEmpty,
+                    child: ItemHealthRecordHome(
+                      'label_change_company'.tr,
+                      "assets/images/settings/ic_change_company.svg",
+                      subTitle: 'label_change_company_for_telemedicine'.tr,
+                      onClickAction: () => {
+                        debugPrint("ItemMyPrescription click"),
+                        CMEDBottomSheetNavigator.openCompanySelectionBottomSheet(
+                      (MasterDataDTO? data) {
+                        controller.getStorage.write(PrefKey.keySavedCompanyDTO,CompanyDTO(companyName: data?.labelEn,companyUserId: data?.value).toJson());
+                      }, controller.companyDropdownList)
+                      },
+                    ),
                   ),
                   ItemHealthRecordHome(
                     'label_change_password'.tr,

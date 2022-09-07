@@ -3,8 +3,11 @@ import 'package:cmed_user_app_flutter/widget/cmed_primary_elevated_button.dart';
 import 'package:cmed_user_app_flutter/widget/dialog/cmed_dialog.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
+import 'package:get_storage/get_storage.dart';
 
 import '../../../../widget/cmed_header_with_back.dart';
+import '../../../auth/login/bindings/login_binding.dart';
+import '../../../auth/login/presentation/view/login_page.dart';
 import '../controller/settings_controller.dart';
 
 class DeleteAccount extends GetView<SettingsController> {
@@ -109,7 +112,9 @@ class DeleteAccount extends GetView<SettingsController> {
                                 () => {
                                       CMEDDialogs.showDoubleButtonDialog(
                                           'label_delete_proceed'.tr,
-                                          onPositiveButtonClick: () => {})
+                                          onPositiveButtonClick: () {
+                                            delete(controller.getStorage);
+                                          })
                                     }))
                       ],
                     ),
@@ -121,5 +126,12 @@ class DeleteAccount extends GetView<SettingsController> {
         ),
       ),
     );
+  }
+
+  delete(GetStorage? getStorage) async{
+    await getStorage?.erase();
+    Future.delayed(Duration.zero, () async {
+      Get.off(LoginPage(), binding: LoginBinding());
+    });
   }
 }
