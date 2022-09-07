@@ -2,6 +2,7 @@ import 'package:cmed_user_app_flutter/main/familymember/addfamilymember/addfamil
 import 'package:cmed_user_app_flutter/main/familymember/addfamilymember/addfamilymemberotpverificationcode/presentation/view/family_member_otp_verification_code_page.dart';
 import 'package:cmed_user_app_flutter/main/familymember/addfamilymember/presentation/controller/add_family_member_controller.dart';
 import 'package:cmed_user_app_flutter/main/masterdata/domain/dto/master_data_dto.dart';
+import 'package:cmed_user_app_flutter/utils/toast_utils.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import '../../../../../utils/color_util.dart';
@@ -16,7 +17,6 @@ import '../../../../../widget/dialog/cmed_dropdown_dialog.dart';
 import '../../../../auth/forgot-password/bindings/verification_code_binding.dart';
 import '../../../../auth/forgot-password/presentation/view/verification_code_page.dart';
 import '../../../../masterdata/utils/master_data_constant.dart';
-
 
 class AddFamilyMemberPage extends GetView<AddFamilyMemberController> {
   static String PATH = '/add_family_member_page';
@@ -39,6 +39,7 @@ class AddFamilyMemberPage extends GetView<AddFamilyMemberController> {
             Expanded(
               child: Form(
                 key: controller.addFamilyMemberFormKey,
+                autovalidateMode: AutovalidateMode.onUserInteraction,
                 child: Column(
                   children: [
                     Padding(
@@ -56,86 +57,86 @@ class AddFamilyMemberPage extends GetView<AddFamilyMemberController> {
                                 height: 6.0,
                               ),
                               Padding(
-                                padding: const EdgeInsets.symmetric(vertical: 0.0,horizontal: 12),
-                                child: Text('label_relationship'.tr,
+                                padding: const EdgeInsets.symmetric(vertical: 0.0, horizontal: 12),
+                                child: Text(
+                                  'label_relationship'.tr,
                                   style: const TextStyle(
                                     fontSize: 14.0,
                                     color: CMEDColor.blackColor,
                                     fontWeight: FontWeight.bold,
-                                  ),),
+                                  ),
+                                ),
                               ),
                               const SizedBox(
                                 height: 4.0,
                               ),
 
                               Obx(() => Padding(
-                                padding: const EdgeInsets.symmetric(horizontal: 12.0),
-                                child: CMEDDropdownItemView(controller.relationDTO.value.labelEn ?? 'label_select'.tr, () {
-                                  CMEDDropdownDialog.showDropdownListDialog('label_blood_group'.tr, controller.getRelationWithoutSelf()!, controller.relationDTO.value, onItemSelected: (MasterDataDTO data) {
-                                    controller.relationDTO.value = data;
-                                  });
-                                }),
-                              )),
-                              // CMEDDropdownWidget ( [MasterDataDTO(labelEn:'Sister',value: 1),MasterDataDTO(labelEn:'Brother',value: 1),
-                              //   MasterDataDTO(labelEn:'Daughter',value: 1),MasterDataDTO(labelEn:'Father',value: 1),MasterDataDTO(labelEn:'Mother',value: 1),MasterDataDTO(labelEn:'Son',value: 1),
-                              // ],dropdownTitle: "Sister",onItemSelected: (item){
-                              //   MasterDataDTO data = item;
-                              //   debugPrint("item: ${data.labelEn} value: ${data.value}");
-                              // },),
+                                    padding: const EdgeInsets.symmetric(horizontal: 12.0),
+                                    child: CMEDDropdownItemView(controller.relationDTO.value.labelEn ?? 'label_select'.tr, () {
+                                      CMEDDropdownDialog.showDropdownListDialog('label_relationship'.tr, controller.getRelationWithoutSelf()!, controller.relationDTO.value,
+                                          onItemSelected: (MasterDataDTO data) {
+                                        controller.relationDTO.value = data;
+                                      });
+                                    }),
+                                  )),
 
                               const SizedBox(
                                 height: 24.0,
                               ),
                               Padding(
-                                padding: const EdgeInsets.symmetric(vertical: 0.0,horizontal: 12),
-                                child: Text('label_has_cmed_account'.tr,
-                                  style:const TextStyle(
+                                padding: const EdgeInsets.symmetric(vertical: 0.0, horizontal: 12),
+                                child: Text(
+                                  'label_has_cmed_account'.tr,
+                                  style: const TextStyle(
                                     fontSize: 14.0,
                                     color: CMEDColor.blackColor,
                                     fontWeight: FontWeight.bold,
-                                  ),),
+                                  ),
+                                ),
                               ),
                               const SizedBox(
                                 height: 4.0,
                               ),
                               Padding(
-                                padding: const EdgeInsets.symmetric(vertical: 0.0,horizontal: 12),
+                                padding: const EdgeInsets.symmetric(vertical: 0.0, horizontal: 12),
                                 child: Container(
                                   color: CMEDColor.accentBackgroundColor,
                                   height: 48,
-                                  child: CMEDRadioButton((data) {
-                                    MasterDataDTO radioItem = data;
-                                    debugPrint("data:$data");
-                                    controller.hasCMEDAccount.value = radioItem.value ?? 0;
-                                    controller.isSelectOption.value = true;
-                                  },
-                                    [
-                                      MasterDataDTO(labelEn: "Yes", value: 0),
-                                      MasterDataDTO(labelEn: "No", value: 1)
-                                    ],
-                                    isHorizontal: true,),
+                                  child: CMEDRadioButton(
+                                    (data) {
+                                      MasterDataDTO radioItem = data;
+                                      debugPrint("data:$data");
+                                      controller.hasCMEDAccount.value = radioItem.value ?? 0;
+                                      controller.isSelectOption.value = true;
+                                    },
+                                    [MasterDataDTO(labelEn: "Yes", value: 1), MasterDataDTO(labelEn: "No", value: 0)],
+                                    isHorizontal: true,
+                                  ),
                                 ),
                               ),
                               const SizedBox(
                                 height: 24.0,
                               ),
-                              Obx(() =>  Visibility(
-                                visible: controller.isSelectOption.value,
-                                child: Padding(
-                                  padding:  const EdgeInsets.symmetric(vertical: 0.0,horizontal: 12),
-                                  child:  CMEDTextFieldForNumber('label_phone_num'.tr,
-                                    textEditingController: controller.phoneNumController,
-                                    onValidator: (value) {
-                                      return controller.validatePhoneNumber(value!);
-                                    },
-                                  ),
-                                ),
-                              )),
+                              Obx(() => Visibility(
+                                    visible: controller.isSelectOption.value,
+                                    child: Padding(
+                                      padding: const EdgeInsets.symmetric(vertical: 0.0, horizontal: 12),
+                                      child: CMEDTextFieldForNumber(
+                                        'label_phone_num'.tr,
+                                        textEditingController: controller.phoneNumController,
+                                        onSaved: (value) {
+                                          controller.phoneNumber = value!;
+                                        },
+                                        onValidator: (value) {
+                                          return controller.validatePhoneNumber(value!);
+                                        },
+                                      ),
+                                    ),
+                                  )),
                               const SizedBox(
                                 height: 6.0,
                               ),
-
-
                             ],
                           ),
                         ),
@@ -143,86 +144,73 @@ class AddFamilyMemberPage extends GetView<AddFamilyMemberController> {
                     ),
                     const Spacer(),
                     Padding(
-                      padding:
-                      const EdgeInsets.symmetric(vertical: 8.0, horizontal: 12.0),
+                      padding: const EdgeInsets.symmetric(vertical: 8.0, horizontal: 12.0),
                       child: Stack(
                         children: [
-                        Stack(
-                          children:[ Row(
-                            children: [
-                              Expanded(
-                                child: CMEDWhiteElevatedButton(
-                                  'label_next'.tr,
-                                      () => {
-                                        if(controller.hasCMEDAccount.value == 1){
-                                          CMEDDialogs.showDoubleButtonDialog(
-                                              'register ${controller
-                                                  .phoneNumController
-                                                  .text} as a new user',
-                                              centerImageUrl: 'assets/images/family_member.svg',
-                                              onPositiveButtonClick: () =>
-                                              {
-                                                controller.getFamilyMemberOTP()
-                                              })
-                                        }else if (controller.hasCMEDAccount.value == 0){
-                                          controller.getUser(),
+                          Obx(() => Visibility(
+                                visible: controller.isSelectOption.value,
+                                child: Row(
+                                  children: [
+                                    Expanded(
+                                      child: CMEDWhiteElevatedButton(
+                                        'label_next'.tr,
+                                        () {
+                                          if(!controller.isFormValid() || controller.isLoading.isTrue) return;
 
-                                        }
-                                  },
+                                          if(controller.relationDTO.value.value == null){
+                                            CMEDToastUtils.showErrorToast('Please select relationship.');
+                                            return;
+                                          }
+                                          if (controller.hasCMEDAccount.value == 0){
+                                              CMEDDialogs.showDoubleButtonDialog('register ${controller.phoneNumController.text} as a new user', centerImageUrl: 'assets/images/family_member.svg', onPositiveButtonClick: () => {controller.getFamilyMemberOTP()});
+                                            }
+                                          else if (controller.hasCMEDAccount.value == 1){
+                                              controller.getUser();
+                                            }
+                                        },
+                                      ),
+                                    ),
+                                  ],
                                 ),
-                              ),
-
-                            ],
-                          ),
-                            Obx(() {
-                              if (controller.isUserFound.value && controller.hasCMEDAccount.value == 0) {
-                                Future.delayed(Duration.zero, () async {
-                                  CMEDDialogs.showDoubleButtonDialog(
-                                      '${controller
-                                          .userName
-                                          .toString()} will be added as a family member.',
-                                      centerImageUrl: 'assets/images/family_member.svg',
-                                      onPositiveButtonClick: () =>
-                                      {
-                                        controller.getFamilyMemberOTP()
-                                      });
-                                });
-                              }
-                              return Visibility(
-                                  visible: controller.isLoadingForUser.value,
-                                  child: const Center(
-                                      child: CircularProgressIndicator()));
-                            }),
-                ],
-                        ),
+                              )),
+                          Obx(() {
+                            if (controller.isUserFound.value && controller.hasCMEDAccount.value == 1) {
+                              Future.delayed(Duration.zero, () async {
+                                CMEDDialogs.showDoubleButtonDialog('${controller.memberName.toString()} will be added as a family member.',
+                                    centerImageUrl: 'assets/images/family_member.svg', onPositiveButtonClick: () => {controller.getFamilyMemberOTP()});
+                              });
+                            }
+                            return Visibility(visible: controller.isLoadingForUser.value, child: const Center(child: CircularProgressIndicator()));
+                          }),
                           Obx(() {
                             if (controller.isSuccess.value) {
                               Future.delayed(Duration.zero, () async {
-                                Get.off(FamilyMemebrOtpVerificationCodePage(),
-                                    binding: FamilyMemberOtpVerificationCodeBinding(),arguments: {
-                                  "isExistingUser":controller.isExistingUser,
-                                      "familyMemberOtpResponse": controller.familyMemberOTPResponse,
-                                      "userDto": controller.userDTO,
-                                      "phoneNumber":controller.phoneNumController,
-                                    });
+                                Get.off(FamilyMemebrOtpVerificationCodePage(), binding: FamilyMemberOtpVerificationCodeBinding(), arguments: {
+                                  KEY_IS_EXISTING_USER: controller.isExistingUser,
+                                  KEY_RELATION_DTO: controller.relationDTO.value,
+                                  KEY_FAMILY_MEMBER_OTP_RESPONSE: controller.familyMemberOTPResponse,
+                                  KEY_USER_DTO: controller.userDTO,
+                                  KEY_PHONE_NUMBER: controller.phoneNumController,
+                                });
                               });
                             }
-                            return Visibility(
-                                visible: controller.isLoading.value,
-                                child: const Center(
-                                    child: CircularProgressIndicator()));
+                            return Visibility(visible: controller.isLoading.value, child: const Center(child: CircularProgressIndicator()));
                           }),
-                ],
+                        ],
                       ),
                     ),
                   ],
                 ),
               ),
             ),
-            
           ],
         ),
       ),
     );
   }
 }
+const String KEY_IS_EXISTING_USER = 'isExistingUser';
+const String KEY_FAMILY_MEMBER_OTP_RESPONSE = 'family_member_otp_response';
+const String KEY_RELATION_DTO = 'relation_dto';
+const String KEY_USER_DTO = 'user_dto';
+const String KEY_PHONE_NUMBER = 'phone_number';

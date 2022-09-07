@@ -15,8 +15,7 @@ import '../../../../../../widget/cmed_text_field_for_otp.dart';
 import '../../../../../../widget/cmed_white_elevated_button.dart';
 import '../../../registerfamilymember/presentation/view/register_family_member_page.dart';
 
-class FamilyMemebrOtpVerificationCodePage
-    extends GetView<FamilyMemberOtpVerificationCodeController> {
+class FamilyMemebrOtpVerificationCodePage extends GetView<FamilyMemberOtpVerificationCodeController> {
   static String PATH = '/family_member_otp_verification_code_page';
 
   @override
@@ -40,7 +39,6 @@ class FamilyMemebrOtpVerificationCodePage
                   debugPrint("Family member  from  Blood Pressure"),
                 },
               ),
-
               Expanded(
                 child: Form(
                   key: controller.otpVerificationFormKey,
@@ -65,7 +63,7 @@ class FamilyMemebrOtpVerificationCodePage
                               color: CMEDColor.blackColor,
                               fontWeight: FontWeight.bold,
                             )),
-                        Text('to ' + controller.phoneNumber.text,
+                        Text('to  ${controller.phoneNumber.text}',
                             style: const TextStyle(
                               fontSize: 14,
                               color: CMEDColor.blackColor,
@@ -106,8 +104,7 @@ class FamilyMemebrOtpVerificationCodePage
                                 flex: 1,
                                 child: CMEDTextFieldForOtp(
                                   "",
-                                  textEditingController:
-                                      controller.otpControllerThree,
+                                  textEditingController: controller.otpControllerThree,
                                 ),
                               ),
                               const SizedBox(
@@ -142,16 +139,12 @@ class FamilyMemebrOtpVerificationCodePage
                                     maxLength: 1,
                                     textAlign: TextAlign.center,
                                     textInputAction: TextInputAction.done,
-                                    style: const TextStyle(
-                                        color: CMEDColor.textFieldTextColor,
-                                        fontSize: 14),
+                                    style: const TextStyle(color: CMEDColor.textFieldTextColor, fontSize: 14),
                                     obscureText: false,
                                     decoration: const InputDecoration(
                                         counterText: "",
                                         border: InputBorder.none,
-                                        hintStyle: TextStyle(
-                                            color: CMEDColor.textFieldHintColor,
-                                            fontSize: 14),
+                                        hintStyle: TextStyle(color: CMEDColor.textFieldHintColor, fontSize: 14),
                                         fillColor: CMEDColor.accentBackgroundColor,
                                         filled: true)),
                               ),
@@ -185,18 +178,10 @@ class FamilyMemebrOtpVerificationCodePage
                                 ),
                               ),
                               onEnd: () {
-
-                                print("Timer finished");
                                 controller.isSendOtpVisible.value == true;
                               },
-                              timeTextStyle: const TextStyle(
-                                  fontWeight: FontWeight.bold,
-                                  fontSize: 14,
-                                  color: CMEDColor.colorRed),
-                              colonsTextStyle: const TextStyle(
-                                  fontWeight: FontWeight.bold,
-                                  fontSize: 14,
-                                  color: CMEDColor.colorRed),
+                              timeTextStyle: const TextStyle(fontWeight: FontWeight.bold, fontSize: 14, color: CMEDColor.colorRed),
+                              colonsTextStyle: const TextStyle(fontWeight: FontWeight.bold, fontSize: 14, color: CMEDColor.colorRed),
                             ),
                           ],
                         ),
@@ -204,8 +189,7 @@ class FamilyMemebrOtpVerificationCodePage
                           height: 24.0,
                         ),
                         Padding(
-                          padding: const EdgeInsets.symmetric(
-                              vertical: 8.0, horizontal: 12.0),
+                          padding: const EdgeInsets.symmetric(vertical: 8.0, horizontal: 12.0),
                           child: Stack(
                             children: [
                               Row(
@@ -223,38 +207,29 @@ class FamilyMemebrOtpVerificationCodePage
                               ),
                               Obx(() {
                                 if (controller.tokenMatch.value == 'true') {
-                                  if(controller.isExistingUser =='true'){
+                                  if (controller.isExistingUser == 'true') {
                                     Future.delayed(Duration.zero, () async {
-                                      Get.off(HomePage(),
-                                          binding: HomeBinding(),);
-
+                                      Get.off(
+                                        HomePage(),
+                                        binding: HomeBinding(),
+                                      );
                                     });
-                                  }
-                                  else{
+                                  } else {
                                     Future.delayed(Duration.zero, () async {
-                                      Get.off(RegisterFamilyMemberPage(),
-                                          binding: RegisterFamilyMemberBinding(),arguments: {
-                                            "phoneNumber":controller.phoneNumber,
-                                            "houseHoldId": controller.houseHoldId,
-                                          });
-
+                                      Get.off(RegisterFamilyMemberPage(), binding: RegisterFamilyMemberBinding(), arguments: {
+                                        "phoneNumber": controller.phoneNumber,
+                                        "houseHoldId": controller.houseHoldId,
+                                      });
                                     });
                                   }
                                 } else if (controller.tokenMatch.value == 'false') {
                                   Future.delayed(Duration.zero, () async {
-                                    ScaffoldMessenger.of(context)
-                                        .showSnackBar(const SnackBar(
-                                      content: Text('otp not matched',
-                                          textAlign: TextAlign.center,
-                                          style:
-                                              TextStyle(color: CMEDColor.colorRed)),
+                                    ScaffoldMessenger.of(context).showSnackBar(const SnackBar(
+                                      content: Text('otp not matched', textAlign: TextAlign.center, style: TextStyle(color: CMEDColor.colorRed)),
                                     ));
                                   });
                                 }
-                                return Visibility(
-                                    visible: controller.isLoading.value,
-                                    child: const Center(
-                                        child: CircularProgressIndicator()));
+                                return Visibility(visible: controller.isLoading.value, child: const Center(child: CircularProgressIndicator()));
                               }),
                             ],
                           ),
@@ -262,23 +237,23 @@ class FamilyMemebrOtpVerificationCodePage
                         const SizedBox(
                           height: 16.0,
                         ),
-                        Obx(() {
-                          return Visibility(
-                            visible: controller.isSendOtpVisible.value,
-                            child: InkWell(
-                              onTap: () {
-                                controller.reSendOTP();
-                              },
-                              child: Text('label_send_the_code_again'.tr,
-                                  style: const TextStyle(
-                                    fontSize: 14,
-                                    color: CMEDColor.primaryColor,
-                                    fontWeight: FontWeight.bold,
-                                  )),
-                            ),
-                          );
-
-                        },
+                        Obx(
+                          () {
+                            return Visibility(
+                              visible: controller.isSendOtpVisible.value,
+                              child: InkWell(
+                                onTap: () {
+                                  controller.reSendOTP();
+                                },
+                                child: Text('label_send_the_code_again'.tr,
+                                    style: const TextStyle(
+                                      fontSize: 14,
+                                      color: CMEDColor.primaryColor,
+                                      fontWeight: FontWeight.bold,
+                                    )),
+                              ),
+                            );
+                          },
                         ),
                       ],
                     ),
