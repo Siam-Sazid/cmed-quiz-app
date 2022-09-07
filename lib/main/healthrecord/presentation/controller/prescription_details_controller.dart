@@ -1,14 +1,15 @@
 import 'dart:io';
+import 'dart:isolate';
+import 'dart:ui';
 
-import 'package:android_path_provider/android_path_provider.dart';
 import 'package:cmed_user_app_flutter/api/all_url.dart';
 import 'package:cmed_user_app_flutter/env/environment.dart';
 import 'package:cmed_user_app_flutter/main/healthrecord/data/i_prescription_base_repository.dart';
-import 'package:device_info_plus/device_info_plus.dart';
+import 'package:cmed_user_app_flutter/utils/color_util.dart';
+import 'package:cmed_user_app_flutter/utils/file_utils.dart';
 import 'package:flutter_downloader/flutter_downloader.dart';
+import 'package:fluttertoast/fluttertoast.dart';
 import 'package:get/get.dart';
-import 'package:path_provider/path_provider.dart';
-import 'package:permission_handler/permission_handler.dart';
 
 import '../../../../base/base_controller.dart';
 import '../../../../prefkey/pref_key.dart';
@@ -17,8 +18,10 @@ import '../../domain/dto/prescription_dto.dart';
 class PrescriptionDetailsController extends IBaseController {
   dynamic argumentData = Get.arguments;
   var prescriptionLink = "".obs;
+  var prescription = PrescriptionDTO().obs;
 
   late String _localPath;
+  final ReceivePort _port = ReceivePort();
 
   final IPrescriptionBaseRepository repository;
 
@@ -26,8 +29,10 @@ class PrescriptionDetailsController extends IBaseController {
 
   @override
   void onInit() {
-    prescriptionLink.value = getPrescriptionLink(
-        (argumentData[0][PRESCRIPTION] as PrescriptionDTO).id);
+    prescription.value = (argumentData[0][PRESCRIPTION] as PrescriptionDTO);
+    prescriptionLink.value = getPrescriptionLink(prescription.value.id);
+    _bindBackgroundIsolate();
+    FlutterDownloader.registerCallback(downloadCallback, step: 1);
     _prepare();
     super.onInit();
   }
@@ -37,26 +42,14 @@ class PrescriptionDetailsController extends IBaseController {
   }
 
   Future<void> _prepare() async {
-    final hasGranted = await _checkPermission();
+    final hasGranted = await FileUtils.checkPermission();
     if (hasGranted) {
       await _prepareSaveDir();
     }
   }
 
-  Future<void> downloadFile() async {
-    final taskId = await FlutterDownloader.enqueue(
-      url: prescriptionLink.value,
-      savedDir: _localPath,
-      saveInPublicStorage: true,
-      showNotification: true,
-      // show download progress in status bar (for Android)
-      openFileFromNotification:
-          true, // click on notification to open downloaded file (for Android)
-    );
-  }
-
   Future<void> _prepareSaveDir() async {
-    _localPath = (await _findLocalPath())!;
+    _localPath = (await FileUtils.findLocalPath())!;
     final savedDir = Directory(_localPath);
     final hasExisted = savedDir.existsSync();
     if (!hasExisted) {
@@ -64,42 +57,75 @@ class PrescriptionDetailsController extends IBaseController {
     }
   }
 
-  Future<String?> _findLocalPath() async {
-    String? externalStorageDirPath;
-    if (Platform.isAndroid) {
-      try {
-        externalStorageDirPath = await AndroidPathProvider.downloadsPath;
-      } catch (e) {
-        final directory = await getExternalStorageDirectory();
-        externalStorageDirPath = directory?.path;
-      }
-    } else if (Platform.isIOS) {
-      externalStorageDirPath =
-          (await getApplicationDocumentsDirectory()).absolute.path;
-    }
-    return externalStorageDirPath;
+  Future<void> downloadFile() async {
+    Fluttertoast.showToast(msg: 'msg_download_started'.tr);
+    await FlutterDownloader.enqueue(
+      url: prescriptionLink.value,
+      savedDir: _localPath,
+      saveInPublicStorage: true,
+      fileName: _getFileName(),
+      showNotification: true,
+      // show download progress in status bar (for Android)
+      openFileFromNotification:
+          true, // click on notification to open downloaded file (for Android)
+    );
   }
 
-  Future<bool> _checkPermission() async {
-    if (Platform.isIOS) {
-      return true;
-    }
+  String _getFileName() {
+    return "${prescription.value.patientName}_${prescription.value.patientId}.pdf";
+  }
 
-    final deviceInfo = DeviceInfoPlugin();
-    final androidInfo = await deviceInfo.androidInfo;
-    if (Platform.isAndroid && androidInfo.version.sdkInt! <= 28) {
-      final status = await Permission.storage.status;
-      if (status != PermissionStatus.granted) {
-        final result = await Permission.storage.request();
-        if (result == PermissionStatus.granted) {
-          return true;
-        }
-      } else {
-        return true;
-      }
-    } else {
-      return true;
+  @pragma('vm:entry-point')
+  static void downloadCallback(
+    String id,
+    DownloadTaskStatus status,
+    int progress,
+  ) {
+    print(
+      'Callback on background isolate: '
+      'task ($id) is in status ($status) and process ($progress)',
+    );
+
+    IsolateNameServer.lookupPortByName('downloader_send_port')
+        ?.send([id, status, progress]);
+  }
+
+  @override
+  void dispose() {
+    _unbindBackgroundIsolate();
+    super.dispose();
+  }
+
+  void _bindBackgroundIsolate() {
+    final isSuccess = IsolateNameServer.registerPortWithName(
+      _port.sendPort,
+      'downloader_send_port',
+    );
+    if (!isSuccess) {
+      _unbindBackgroundIsolate();
+      _bindBackgroundIsolate();
+      return;
     }
-    return false;
+    _port.listen((dynamic data) {
+      final taskId = (data as List<dynamic>)[0] as String;
+      final status = data[1] as DownloadTaskStatus;
+      final progress = data[2] as int;
+
+      print(
+        'Callback on UI isolate: '
+        'task ($taskId) is in status ($status) and process ($progress)',
+      );
+      if (status.value == DownloadTaskStatus.complete.value &&
+          progress == 100) {
+        Fluttertoast.showToast(
+            msg: 'msg_download_complete'.tr,
+            backgroundColor: CMEDColor.colorGreen,
+            toastLength: Toast.LENGTH_LONG);
+      }
+    });
+  }
+
+  void _unbindBackgroundIsolate() {
+    IsolateNameServer.removePortNameMapping('downloader_send_port');
   }
 }
