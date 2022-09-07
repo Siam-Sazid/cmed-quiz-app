@@ -16,6 +16,8 @@ import '../../../../../utils/color_util.dart';
 import '../../../../../widget/cmed_header_with_back_without_username.dart';
 import '../../../../../widget/cmed_text_field_for_otp.dart';
 import '../../../../../widget/cmed_white_elevated_button.dart';
+import '../../../../../widget/otp/otp_field.dart';
+import '../../../../../widget/otp/style.dart';
 
 class VerificationCodeForgotPage extends GetView<VerificationCodeForgotController> {
   static String PATH = '/verification_code_forgot_page';
@@ -78,90 +80,30 @@ class VerificationCodeForgotPage extends GetView<VerificationCodeForgotControlle
                         const SizedBox(
                           height: 24.0,
                         ),
-                        Padding(
-                          padding: const EdgeInsets.symmetric(horizontal: 32.0),
-                          child: Row(
-                            children: [
-                              Expanded(
-                                flex: 1,
-                                child: CMEDTextFieldForOtp(
-                                  "",
-                                  textEditingController:
-                                      controller.otpControllerOne,
-                                ),
-                              ),
-                              const SizedBox(
-                                width: 8,
-                              ),
-                              Expanded(
-                                flex: 1,
-                                child: CMEDTextFieldForOtp(
-                                  "",
-                                  textEditingController:
-                                      controller.otpControllerTwo,
-                                ),
-                              ),
-                              const SizedBox(
-                                width: 8,
-                              ),
-                              Expanded(
-                                flex: 1,
-                                child: CMEDTextFieldForOtp(
-                                  "",
-                                  textEditingController:
-                                      controller.otpControllerThree,
-                                ),
-                              ),
-                              const SizedBox(
-                                width: 8,
-                              ),
-                              Expanded(
-                                flex: 1,
-                                child: CMEDTextFieldForOtp(
-                                  "",
-                                  textEditingController:
-                                      controller.otpControllerFour,
-                                ),
-                              ),
-                              const SizedBox(
-                                width: 8,
-                              ),
-                              Expanded(
-                                flex: 1,
-                                child: CMEDTextFieldForOtp(
-                                  "",
-                                  textEditingController:
-                                      controller.otpControllerFive,
-                                ),
-                              ),
-                              const SizedBox(
-                                width: 8,
-                              ),
-                              Expanded(
-                                flex: 1,
-                                child: TextFormField(
-                                    controller: controller.otpControllerSix,
-                                    textAlignVertical: TextAlignVertical.center,
-                                    keyboardType: TextInputType.number,
-                                    maxLength: 1,
-                                    textAlign: TextAlign.center,
-                                    textInputAction: TextInputAction.done,
-                                    style: const TextStyle(
-                                        color: CMEDColor.textFieldTextColor,
-                                        fontSize: 14),
-                                    obscureText: false,
-                                    decoration: const InputDecoration(
-                                        counterText: "",
-                                        border: InputBorder.none,
-                                        hintStyle: TextStyle(
-                                            color: CMEDColor.textFieldHintColor,
-                                            fontSize: 14),
-                                        fillColor:
-                                            CMEDColor.accentBackgroundColor,
-                                        filled: true)),
-                              ),
-                            ],
-                          ),
+                        Row(
+                          children: [
+                            OTPTextField(
+                              // controller: controller.otpController,
+                                length: 6,
+                                width: MediaQuery.of(context).size.width,
+                                textFieldAlignment: MainAxisAlignment.spaceEvenly,
+                                fieldWidth: 45,
+                                fieldStyle: FieldStyle.box,
+                                outlineBorderRadius: 4,
+                                style: const TextStyle(color: CMEDColor.textFieldTextColor,fontSize: 14),
+                                onChanged: (pin) {
+                                  print("Changed: $pin");
+                                  controller.otp = pin;
+                                  if(controller.otp.length == 6){
+                                    controller.isButtonVisible.value = true;
+                                  }else{
+                                    controller.isButtonVisible.value = false;
+                                  }
+                                },
+                                onCompleted: (pin) {
+                                  print("Completed: $pin");
+                                }),
+                          ],
                         ),
                         const SizedBox(
                           height: 16.0,
@@ -209,54 +151,56 @@ class VerificationCodeForgotPage extends GetView<VerificationCodeForgotControlle
                         const SizedBox(
                           height: 24.0,
                         ),
-                        Padding(
-                          padding: const EdgeInsets.symmetric(
-                              vertical: 8.0, horizontal: 12.0),
-                          child: Stack(
-                            children: [
-                              Row(
-                                children: [
-                                  Expanded(
-                                    child: CMEDWhiteElevatedButton(
-                                      'label_verify'.tr,
-                                      () => {
-                                        controller.registerUser(),
-                                        // Get.toNamed(ChangedPasswordPage.PATH),
-                                      Get.off(ResetPasswordPage(),
-                                      binding: ResetPasswordBinding(),arguments: {
-                                      "phoneNumber":controller.phoneNumber,
-                                      "token": controller.token,
-                                      }),
-                                      },
+                        Visibility(
+                          visible: controller.isButtonVisible.value,
+                          child: Padding(
+                            padding: const EdgeInsets.symmetric(
+                                vertical: 8.0, horizontal: 12.0),
+                            child: Stack(
+                              children: [
+                                Row(
+                                  children: [
+                                    Expanded(
+                                      child: CMEDWhiteElevatedButton(
+                                        'label_verify'.tr,
+                                            () => {
+                                          controller.registerUser(),
+                                          // Get.toNamed(ChangedPasswordPage.PATH),
+                                          Get.off(ResetPasswordPage(),
+                                              binding: ResetPasswordBinding(),arguments: {
+                                                "phoneNumber":controller.phoneNumber,
+                                                "token": controller.otp,
+                                              }),
+                                        },
+                                      ),
                                     ),
-                                  ),
-                                ],
-                              ),
-                              Obx(() {
-                                return Visibility(
-                                    visible: controller.isLoading.value,
-                                    child: const Center(
-                                        child: CircularProgressIndicator()));
-                              }),
-                            ],
+                                  ],
+                                ),
+                                Obx(() {
+                                  return Visibility(
+                                      visible: controller.isLoading.value,
+                                      child: const Center(
+                                          child: CircularProgressIndicator()));
+                                }),
+                              ],
+                            ),
                           ),
                         ),
                         const SizedBox(
                           height: 16.0,
                         ),
-                        Obx(
-                          () {
-                            return Visibility(
-                              visible: controller.isSendOtpVisible.value,
-                              child: Text('label_send_the_code_again'.tr,
-                                  style: const TextStyle(
-                                    fontSize: 14,
-                                    color: CMEDColor.primaryColor,
-                                    fontWeight: FontWeight.bold,
-                                  )),
-                            );
-                          },
+
+                        Visibility(
+                          visible: controller.isSendOtpVisible.value,
+                          child: Text('label_send_the_code_again'.tr,
+                              style: const TextStyle(
+                                fontSize: 14,
+                                color: CMEDColor.primaryColor,
+                                fontWeight: FontWeight.bold,
+                              )),
                         ),
+
+
                       ],
                     ),
                   ),

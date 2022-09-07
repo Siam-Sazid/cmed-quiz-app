@@ -332,6 +332,8 @@ class Languages extends Translations {
           'label_upazila_thana': 'Select Upazila/Thana',
           'label_union_ward': 'Union/ward',
           'label_details': 'Details',
+          'error_message_otp_dose_not_match': 'OTP does not match.',
+          'label_didnt_get_code': 'Didn’t get the code?'
         },
         'bn_BD': {
           'greeting': 'হ্যালো',
@@ -656,7 +658,9 @@ class Languages extends Translations {
           'label_lab_hospital_name': 'Lab/Hospital Name',
           'label_enter_lab_hospital_name': 'Enter Lab/Hospital Name',
           'label_date_of_test_completion': 'Date of Test Completion',
-          'label_enter_date': 'Enter Date'
+          'label_enter_date': 'Enter Date',
+          'error_message_otp_dose_not_match': 'OTP does not match.',
+          'label_didnt_get_code': 'Didn’t get the code?'
         },
       };
 }
