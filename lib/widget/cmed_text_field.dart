@@ -14,6 +14,7 @@ class CMEDTextField extends BaseStatelessWidget {
   Function? onValidator;
   TextInputType? keyboardType;
   List<TextInputFormatter>? inputFormatters;
+  bool? isReadOnly  = false;
 
   CMEDTextField(this.hintText,
       {Key? key,
@@ -26,6 +27,7 @@ class CMEDTextField extends BaseStatelessWidget {
       this.inputFormatters,
       this.verticalMargin,
       this.headingMargin,
+      this.isReadOnly,
       })
       : super(key: key);
 
@@ -44,6 +46,7 @@ class CMEDTextField extends BaseStatelessWidget {
             height:headingMargin ?? 2,
           ),
           TextFormField(
+            readOnly: isReadOnly ?? false,
             keyboardType: keyboardType??TextInputType.text,
             inputFormatters: inputFormatters,
             textAlignVertical: TextAlignVertical.center,

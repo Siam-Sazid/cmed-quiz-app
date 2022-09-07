@@ -35,10 +35,9 @@ class CMEDTextFieldReadOnly extends BaseStatelessWidget {
             height: 2,
           ),
           TextFormField(
-readOnly: true,
+            readOnly: true,
             textAlignVertical: TextAlignVertical.center,
-            style: const TextStyle(
-                color: CMEDColor.textFieldTextColor, fontSize: 14),
+            style: const TextStyle(color: CMEDColor.textFieldTextColor, fontSize: 14),
             obscureText: false,
             controller: textEditingController,
             onSaved: (value) {
@@ -46,18 +45,17 @@ readOnly: true,
                 onSaved!(value!);
               }
             },
-            validator: (value){
-              if(onValidator!=null){
+            validator: (value) {
+              if (onValidator != null) {
                 return onValidator!(value);
-              }else {
+              } else {
                 return null;
               }
-            } ,
+            },
             decoration: InputDecoration(
               hintText: hintText,
               border: InputBorder.none,
-              hintStyle: const TextStyle(
-                  color: CMEDColor.textFieldHintColor, fontSize: 14),
+              hintStyle: const TextStyle(color: CMEDColor.textFieldHintColor, fontSize: 14),
               prefixIcon: prefixIcon,
               suffixIcon: suffixIcon,
               fillColor: CMEDColor.accentBackgroundColor,
