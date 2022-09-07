@@ -54,7 +54,7 @@ class FamilyMemberOtpVerificationCodeController extends ManageFamilyMemberContro
     otpControllerFour = TextEditingController();
     otpControllerFive = TextEditingController();
     otpControllerSix = TextEditingController();
-    phoneNumber =argumentData[KEY_PHONE_NUMBER];
+    phoneNumber = argumentData[KEY_PHONE_NUMBER];
     familyMemberOtpResponse.value = argumentData[KEY_FAMILY_MEMBER_OTP_RESPONSE];
     isExistingUser = argumentData[KEY_IS_EXISTING_USER];
     userDto.value = argumentData[KEY_USER_DTO];

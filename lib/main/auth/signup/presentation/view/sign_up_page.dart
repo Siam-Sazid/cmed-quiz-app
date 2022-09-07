@@ -15,6 +15,7 @@ import '../../../../../widget/cmed_header_with_back_without_username.dart';
 import '../../../../../widget/cmed_text_field.dart';
 import '../../../../../widget/cmed_white_elevated_button.dart';
 import '../../../../../widget/dialog/cmed_dropdown_dialog.dart';
+import '../../../../familymember/addfamilymember/presentation/view/add_family_member_page.dart';
 import '../../../forgot-password/presentation/view/verification_code_page.dart';
 
 class SignUpPage extends GetView<SignUpController> {
@@ -276,7 +277,7 @@ class SignUpPage extends GetView<SignUpController> {
                                             style: TextStyle(
                                               fontSize: 14,
                                               color: CMEDColor.blackColor,
-                                              fontWeight: FontWeight.bold,
+                                              fontWeight: FontWeight.w600,
                                             )),
                                       ),
                                     ),
@@ -385,8 +386,8 @@ class SignUpPage extends GetView<SignUpController> {
                                     if (controller.isSuccess.value) {
                                       Future.delayed(Duration.zero, () async {
                                         Get.off(VerificationCodePage(), binding: VerificationCodeBinding(), arguments: {
-                                          "signUpDTO": controller.signUpDTO,
-                                          "phoneNumber": controller.phoneNumController,
+                                          KEY_SIGNUP_DTO: controller.signUpDTO,
+                                          KEY_PHONE_NUMBER: controller.phoneNumController,
                                         });
                                       });
                                     }

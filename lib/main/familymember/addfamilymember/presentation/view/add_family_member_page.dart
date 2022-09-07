@@ -1,22 +1,21 @@
-import 'package:cmed_user_app_flutter/main/familymember/addfamilymember/addfamilymemberotpverificationcode/bindings/family_member_otp_verification_code_binding.dart';
-import 'package:cmed_user_app_flutter/main/familymember/addfamilymember/addfamilymemberotpverificationcode/presentation/view/family_member_otp_verification_code_page.dart';
 import 'package:cmed_user_app_flutter/main/familymember/addfamilymember/presentation/controller/add_family_member_controller.dart';
 import 'package:cmed_user_app_flutter/main/masterdata/domain/dto/master_data_dto.dart';
 import 'package:cmed_user_app_flutter/utils/toast_utils.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
+
 import '../../../../../utils/color_util.dart';
 import '../../../../../widget/cmed_dropdown_item_view.dart';
-import '../../../../../widget/cmed_dropdown_view.dart';
 import '../../../../../widget/cmed_header_with_back.dart';
 import '../../../../../widget/cmed_radio_button.dart';
 import '../../../../../widget/cmed_text_field_for_number.dart';
 import '../../../../../widget/cmed_white_elevated_button.dart';
 import '../../../../../widget/dialog/cmed_dialog.dart';
 import '../../../../../widget/dialog/cmed_dropdown_dialog.dart';
-import '../../../../auth/forgot-password/bindings/verification_code_binding.dart';
-import '../../../../auth/forgot-password/presentation/view/verification_code_page.dart';
-import '../../../../masterdata/utils/master_data_constant.dart';
+import '../../otp/bindings/family_member_otp_verification_code_binding.dart';
+import '../../otp/presentation/view/family_member_otp_verification_code_page.dart';
+import '../../registerfamilymember/bindings/register_family_member_binding.dart';
+import '../../registerfamilymember/presentation/view/register_family_member_page.dart';
 
 class AddFamilyMemberPage extends GetView<AddFamilyMemberController> {
   static String PATH = '/add_family_member_page';
@@ -190,7 +189,7 @@ class AddFamilyMemberPage extends GetView<AddFamilyMemberController> {
                                   KEY_RELATION_DTO: controller.relationDTO.value,
                                   KEY_FAMILY_MEMBER_OTP_RESPONSE: controller.familyMemberOTPResponse,
                                   KEY_USER_DTO: controller.userDTO,
-                                  KEY_PHONE_NUMBER: controller.phoneNumController,
+                                  KEY_PHONE_NUMBER: controller.phoneNumController.text,
                                 });
                               });
                             }
@@ -213,4 +212,6 @@ const String KEY_IS_EXISTING_USER = 'isExistingUser';
 const String KEY_FAMILY_MEMBER_OTP_RESPONSE = 'family_member_otp_response';
 const String KEY_RELATION_DTO = 'relation_dto';
 const String KEY_USER_DTO = 'user_dto';
+const String KEY_SIGNUP_DTO = 'signup_dto';
 const String KEY_PHONE_NUMBER = 'phone_number';
+const String KEY_HOUSEHOLD_ID = 'household_id';
