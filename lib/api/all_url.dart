@@ -147,6 +147,10 @@ class AllUrl {
     return "api/v6/last/measurements?page=$page&size=$size&user_Id=$userId&from_date=$fromDate&to_date=$toDate";
   }
 
+  static String getMyHealthMeasurementsUrl(int userId, int page, int size) {
+    return "api/v6/last/measurements?page=$page&size=$size&user_Id=$userId";
+  }
+
   static String addMeasurementUrl() {
     return "api/v6/measurements";
   }
