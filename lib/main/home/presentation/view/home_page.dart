@@ -37,6 +37,7 @@ class HomePage extends GetView<HomeController> {
               return CMEDHeaderWithoutBack(
                 controller.currentSelectedUser.value,
                 onClickAction: () => {
+                  controller.getFamilyMember(),
                   showFamilyMemberList((item) {
                     FamilyMember fm = item;
                     controller.setSelectedUserDTO(fm.toLoggedUserDTO());

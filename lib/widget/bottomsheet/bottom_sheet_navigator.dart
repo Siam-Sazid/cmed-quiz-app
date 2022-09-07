@@ -2,6 +2,7 @@ import 'package:cmed_user_app_flutter/main/familymember/domain/dto/family_member
 import 'package:cmed_user_app_flutter/main/healthrecord/domain/dto/lab_report_dto.dart';
 import 'package:cmed_user_app_flutter/main/telemedicine/domain/dto/facility_dto.dart';
 import 'package:cmed_user_app_flutter/widget/bottomsheet/lab_report_upload_bottom_sheet.dart';
+import 'package:cmed_user_app_flutter/widget/bottomsheet/prescription_upload_bottom_sheet.dart';
 import 'package:cmed_user_app_flutter/widget/bottomsheet/search_item_bottom_sheet.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
@@ -94,8 +95,26 @@ class CMEDBottomSheetNavigator {
     );
   }
 
-  static void openLabReportSheet() {
-    Get.bottomSheet(LabReportUploadBottomSheet(),
+  static void openLabReportUploadSheet(Function onUploadClick) {
+    Get.bottomSheet(LabReportUploadBottomSheet(onUploadClick: onUploadClick,),
+      // barrierColor: CMEDColor.colorTransparent,
+      // isScrollControlled: true,
+      isDismissible: true,
+      elevation: 4,
+      shape: RoundedRectangleBorder(
+          borderRadius: BorderRadius.circular(0),
+          side: const BorderSide(
+              width: 0,
+              color: Colors.transparent
+          )
+      ),
+      enableDrag: true,
+
+    );
+  }
+
+  static void openPrescriptionUploadSheet(Function onUploadClick) {
+    Get.bottomSheet(PrescriptionUploadBottomSheet(onUploadClick:onUploadClick),
       // barrierColor: CMEDColor.colorTransparent,
       // isScrollControlled: true,
       isDismissible: true,

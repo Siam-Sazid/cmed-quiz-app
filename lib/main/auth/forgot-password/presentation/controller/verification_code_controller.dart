@@ -1,5 +1,6 @@
 import 'dart:convert';
 
+import 'package:cmed_user_app_flutter/main/familymember/addfamilymember/presentation/view/add_family_member_page.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:get/get.dart';
 import 'package:jwt_decode/jwt_decode.dart';
@@ -48,8 +49,8 @@ class VerificationCodeController extends IBaseController {
     otpControllerFour = TextEditingController();
     otpControllerFive = TextEditingController();
     otpControllerSix = TextEditingController();
-    phoneNumber =argumentData['phoneNumber'];
-    signUpDto.value = argumentData['signUpDTO'];
+    phoneNumber =argumentData[KEY_PHONE_NUMBER];
+    signUpDto.value = argumentData[KEY_SIGNUP_DTO];
     debugPrint(signUpDto.value.toString());
   }
 

@@ -8,6 +8,7 @@ class CMEDColor {
   static const selectedItemColor = Color(0xFFE8F6FE);
   static const colorTransparent = Colors.transparent;
   static const colorGray = Colors.grey;
+  static const disableColor =  Color(0xFFE0E0E0);
   static const cardShadowColor = Color(0xFF006FC7);
   static const cardBorderColor = Color(0xFF9ACDEB);
   static const datePickerBgColor = Color(0xFFE8F6FE);

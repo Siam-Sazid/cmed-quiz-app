@@ -1,14 +1,15 @@
+import 'package:cmed_user_app_flutter/base/base_stateful_widget.dart';
 import 'package:flutter/material.dart';
 
 import '../utils/color_util.dart';
 
-class CMEDCheckbox extends StatefulWidget {
+class CMEDCheckbox extends BaseStatefulWidget {
   String? label;
   bool isSelected;
   Color? textColor;
   double? textSize;
-  Function? onClick;
-   CMEDCheckbox(this.isSelected,{Key? key,this.label,this.textColor,this.textSize,this.onClick}) : super(key: key);
+  Function? onChecked;
+   CMEDCheckbox(this.isSelected,{Key? key,this.label,this.textColor,this.textSize,this.onChecked}) : super(key: key);
 
   @override
   State<CMEDCheckbox> createState() => _CMEDCheckboxState();
@@ -25,8 +26,8 @@ class _CMEDCheckboxState extends State<CMEDCheckbox> {
           onChanged: (bool? value) {
             setState(() {
               widget.isSelected = value ?? false;
-              if(widget.onClick!=null){
-                widget.onClick!(widget.isSelected);
+              if(widget.onChecked!=null){
+                widget.onChecked!(widget.isSelected);
               }
             });
           },
@@ -36,8 +37,8 @@ class _CMEDCheckboxState extends State<CMEDCheckbox> {
           onTap: (){
             setState(() {
               widget.isSelected = !widget.isSelected;
-              if(widget.onClick!=null){
-                widget.onClick!(widget.isSelected);
+              if(widget.onChecked!=null){
+                widget.onChecked!(widget.isSelected);
               }
             });
           },
