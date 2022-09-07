@@ -15,6 +15,7 @@ import '../../../../widget/cmed_header_with_back_without_username.dart';
 import '../../../../widget/dialog/cmed_dropdown_dialog.dart';
 import '../../../../widget/dialog/cmed_file_upload_download_dialog.dart';
 import '../../../../widget/dialog/cmed_input_dialog.dart';
+import '../../../address/presentation/view/address_details_page.dart';
 
 class PersonalProfilePage extends GetView<PersonalProfileController> {
   static String PATH = '/personal_profile_page';
@@ -468,7 +469,12 @@ class PersonalProfilePage extends GetView<PersonalProfileController> {
                                     height: 8,
                                   ),
                                   InkWell(
-                                    onTap: () => {},
+                                    onTap: () => {
+                                      Get.toNamed(AddressDetailsPage.PATH,
+                                      arguments: {
+                                        "address": controller.address,
+                                      })
+                                    },
                                     child: Column(
                                       mainAxisAlignment: MainAxisAlignment.start,
                                       crossAxisAlignment: CrossAxisAlignment.start,

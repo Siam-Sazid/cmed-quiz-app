@@ -89,6 +89,8 @@ class Languages extends Translations {
           'label_select_company': 'Please Select a Company',
           'label_select_file': 'Please select file.',
           'message_multiple_company': 'You are under multiple companies, please select one.',
+          'message_multiple_company':
+              'You are under multiple companies, please select one.',
           'label_do_not_ask_': 'Do not ask me again',
           'label_done': 'Done',
           'label_agree_to_term_condition': 'I agree to the term & conditions *',
@@ -148,6 +150,71 @@ class Languages extends Translations {
           'label_age': 'Age',
           'label_email_id': 'Email ID',
           'label_nid': 'NID',
+          'label_family_member_selection_message':
+              '(Click on the member from below list to provide health services)',
+          'label_manage_family_member': 'Manage Family Members',
+          'label_add_new_member': 'Add New Member',
+          'label_notifications': 'Notifications',
+          'label_notification': 'Notification',
+          'contact_cmed': 'Contact CMED',
+          'label_title': 'Title',
+          'label_mandatory_title': 'Title*',
+          'title_contact_number_email': 'Contact number/ Email*',
+          'hint_contact_number_email': 'Contact number/ Email',
+          'label_write_your_queries': 'Write your queries',
+          'hint_write_your_queries': 'Write your queries*',
+          'label_send': 'Send',
+          'label_call_us': 'Call Us',
+          'desc_cmed_address':
+              'House# 460, 4Th Floor, Road#31, New DOHS, Mohakhali, Dhaka-1206.',
+          'label_faq': 'FAQ',
+          'label_input_your_phone_number_or_emil_id':
+              'Input your Phone Number or Email ID',
+          'label_forgot_password': 'Forgot Password?',
+          'label_phone_num_email_id': 'Phone Number/ Email ID',
+          'label_get_otp': 'Get OTP',
+          'label_enter_your_verification_code': 'Enter your verification code',
+          'label_we_sent_a_verification_code': 'We sent a verification code',
+          'label_send_the_code_again': 'Send the code again',
+          'label_verify': 'Verify',
+          'label_current_password': 'Current Password',
+          'message_password_change_fail':
+              'Password change fail. Please check your internet connection,current password and then try again later.',
+          'message_password_change_success': 'Password change successful.',
+          'label_change_password': 'Change Password',
+          'label_new_password': 'New Password',
+          'label_settings': 'Settings',
+          'label_change_company': 'Change Company',
+          'label_change_company_for_telemedicine':
+              'Change company for telemedicine',
+          'label_change_your_current_password_with_new_one':
+              'Change your current password with new one',
+          'label_privacy_policy': 'Privacy Policy',
+          'label_agree_to_the_terms_and_conditions':
+              'Agree to the terms & Conditions',
+          'label_notification_settings': 'Notification Settings',
+          'label_change_your_notification_settings':
+              'Change your notification settings',
+          'label_delete_account': 'Delete Account',
+          'label_delete_your_account_permanently':
+              'Delete your account permanently',
+          'label_delete': 'Delete',
+          'label_delete_proceed':
+              'Will you proceed. All your health data will be deleted',
+          'label_view_and_edit_profile': 'View and edit profile',
+          'label_menu': 'MENU',
+          'label_english': 'English',
+          'label_bangla': 'Bangla',
+          'label_logout': 'Logout',
+          'about_cmed': 'About CMED',
+          'label_user_profile': 'User Profile',
+          'label_personal': 'Personal',
+          'label_medical': 'Medical',
+          'label_life_style': 'LifeStyle',
+          'label_relationship': 'Relationship',
+          'label_age': 'Age',
+          'label_email_id': 'Email ID',
+          'label_nid': 'NID',
           'label_phone_num': 'Phone number',
           'label_update': 'Update',
           'label_has_cmed_account': 'Has CMED Account',
@@ -173,23 +240,32 @@ class Languages extends Translations {
           'error_message_invalid_email': 'Please enter valid email.',
           'error_message_invalid_nid': 'Please enter valid NID.',
           'error_message_invalid_phone': 'Please enter valid mobile number.',
-          'error_message_invalid_password': 'Password must be greater than 6 characters.',
-          'error_message_password_confirm_password_does_not_match': 'Confirm password does not match.',
+          'error_message_invalid_password':
+              'Password must be greater than 6 characters.',
+          'error_message_password_confirm_password_does_not_match':
+              'Confirm password does not match.',
           'label_new_user': 'New User?',
           'label_search_by_test_name': 'Search by Test Name',
           'message_no_data': 'No data available.',
-          'message_no_family_member': 'No family member available. Add your family member now.',
+          'message_no_family_member':
+              'No family member available. Add your family member now.',
           'label_doctor_in_our_platform': 'Doctors In Our Platform',
           'error_massage_for_first_name': 'First name is empty.',
           'error_massage_for_last_name': 'Last name is empty.',
           'error_message_invalid_range': 'Please enter valid range',
           'error_massage_for_Year': 'Year is empty',
           'label_verification': 'Verification',
-          'error_massage_something_wrong': 'Something went wrong, please try again later.',
+          'error_massage_something_wrong':
+              'Something went wrong, please try again later.',
           'error_massage_user_not_found': 'User not found',
           'label_register': 'Register',
           'error_systolic_is_equal_or_less_than_diastolic': 'Systolic cannot be equal or less than diastolic',
           'error_diastolic_is_equal_or_greater_than_systolic': 'Diastolic cannot be equal or greater than systolic',
+          'label_register': 'Register',
+          'error_systolic_is_equal_or_less_than_diastolic':
+              'Systolic cannot be equal or less than diastolic',
+          'error_diastolic_is_equal_or_greater_than_systolic':
+              'Diastolic cannot be equal or greater than systolic',
           'label_edit_first_name': 'Edit Your First Name',
           'label_edit_profile_picture': 'Edit Your Profile Picture',
           'label_edit_last_name': 'Edit Your Last Name',
@@ -222,7 +298,40 @@ class Languages extends Translations {
           'label_lab_hospital_name': 'Lab/Hospital Name',
           'label_enter_lab_hospital_name': 'Enter Lab/Hospital Name',
           'label_date_of_test_completion': 'Date of Test Completion',
-          'label_enter_date': 'Enter Date'
+          'label_enter_date': 'Enter Date',
+          'message_login_fail':'Login fail. Please check your internet connection and login credential.',
+          'message_address_fail':
+              'Address fetch fail. Please check your internet connection and try again later.',
+          'message_profile_update_fail':
+              'Profile update fail. Please check your internet connection and try again later.',
+          'message_no_prescription':
+              'No prescription yet, call susastho telemedicine for wellness suggestions.',
+          'message_no_lab_report':
+              'No lab report yet, call susastho telemedicine to   do lab tests for healthy living.',
+          'message_no_measurement':
+              'No measurement yet, please measure your health vitals to know health risks.',
+          'message_no_facility':
+              'No facility found, please check your internet connection and try again later.',
+          'message_no_notification':
+              'No notification yet please have a look to get health related notification. ',
+          'title_forgot_password': 'Forgot Password',
+          'message_feedback_success':
+              'Thanks for feedback us. We will review your feedback and get back to you soon.',
+          'message_feedback_fail':
+              'Feedback save fail. Please check your internet connection and try again later.',
+          'label_upload_from_gallery': 'Upload from gallery',
+          'label_take_photo': 'Take photo',
+          'label_test_name': 'Test Name',
+          'label_enter_report_name': 'Enter Report Name',
+          'label_lab_hospital_name': 'Lab/Hospital Name',
+          'label_enter_lab_hospital_name': 'Enter Lab/Hospital Name',
+          'label_date_of_test_completion': 'Date of Test Completion',
+          'label_enter_date': 'Enter Date',
+          'label_division': 'Division',
+          'label_district': 'District',
+          'label_upazila_thana': 'Select Upazila/Thana',
+          'label_union_ward': 'Union/ward',
+          'label_details': 'Details',
         },
         'bn_BD': {
           'greeting': 'হ্যালো',
@@ -305,6 +414,8 @@ class Languages extends Translations {
           'label_select_company': 'Please Select a Company',
           'label_select_file': 'Please select file.',
           'message_multiple_company': 'You are under multiple companies, please select one.',
+          'message_multiple_company':
+              'You are under multiple companies, please select one.',
           'label_do_not_ask_': 'Do not ask me again',
           'label_done': 'Done',
           'label_agree_to_term_condition': 'I agree to the term & conditions *',
@@ -366,6 +477,72 @@ class Languages extends Translations {
           'label_age': 'Age',
           'label_email_id': 'Email ID',
           'label_nid': 'NID',
+          'label_family_member_selection_message':
+              '(Click on the member from below list to provide health services)',
+          'label_manage_family_member': 'Manage Family Members',
+          'label_add_new_member': 'Add New Member',
+          'label_notifications': 'Notifications',
+          'label_notification': 'Notification',
+          'contact_cmed': 'Contact CMED',
+          'label_title': 'Title',
+          'label_mandatory_title': 'Title*',
+          'title_contact_number_email': 'Contact number/ Email*',
+          'hint_contact_number_email': 'Contact number/ Email',
+          'label_write_your_queries': 'Write your queries',
+          'hint_write_your_queries': 'Write your queries*',
+          'label_send': 'Send',
+          'label_call_us': 'Call Us',
+          'desc_cmed_address':
+              'House# 460, 4Th Floor, Road#31, New DOHS, Mohakhali, Dhaka-1206.',
+          'label_faq': 'FAQ',
+          'label_input_your_phone_number_or_emil_id':
+              'Input your Phone Number or Email ID',
+          'label_forgot_password': 'Forgot Password?',
+          'title_forgot_password': 'Forgot Password',
+          'label_phone_num_email_id': 'Phone Number/ Email ID',
+          'label_get_otp': 'Get OTP',
+          'label_enter_your_verification_code': 'Enter your verification code',
+          'label_we_sent_a_verification_code': 'We sent a verification code',
+          'label_send_the_code_again': 'Send the code again',
+          'label_verify': 'Verify',
+          'label_current_password': 'Current Password',
+          'label_change_password': 'Change Password',
+          'label_new_password': 'New Password',
+          'message_password_change_fail':
+              'Password change fail. Please check your internet connection,current password and then try again later.',
+          'message_password_change_success': 'Password change successful.',
+          'label_settings': 'Settings',
+          'label_change_company': 'Change Company',
+          'label_change_company_for_telemedicine':
+              'Change company for telemedicine',
+          'label_change_your_current_password_with_new_one':
+              'Change your current password with new one',
+          'label_privacy_policy': 'Privacy Policy',
+          'label_agree_to_the_terms_and_conditions':
+              'Agree to the terms & Conditions',
+          'label_notification_settings': 'Notification Settings',
+          'label_change_your_notification_settings':
+              'Change your notification settings',
+          'label_delete_account': 'Delete Account',
+          'label_delete_your_account_permanently':
+              'Delete your account permanently',
+          'label_delete': 'Delete',
+          'label_delete_proceed':
+              'Will you proceed. All your health data will be deleted',
+          'label_view_and_edit_profile': 'View and edit profile',
+          'label_menu': 'MENU',
+          'label_english': 'English',
+          'label_bangla': 'Bangla',
+          'label_logout': 'Logout',
+          'about_cmed': 'About CMED',
+          'label_user_profile': 'User Profile',
+          'label_personal': 'Personal',
+          'label_medical': 'Medical',
+          'label_life_style': 'LifeStyle',
+          'label_relationship': 'Relationship',
+          'label_age': 'Age',
+          'label_email_id': 'Email ID',
+          'label_nid': 'NID',
           'label_first_name_for_edit': 'First Name',
           'label_phone_num': 'Phone number',
           'label_update': 'Update',
@@ -392,21 +569,27 @@ class Languages extends Translations {
           'error_message_invalid_email': 'Please enter valid email.',
           'error_message_invalid_nid': 'Please enter valid NID.',
           'error_message_invalid_phone': 'Please enter valid mobile number.',
-          'error_message_invalid_password': 'Password must be greater than 6 characters.',
-          'error_message_password_confirm_password_does_not_match': 'Confirm password does not match.',
+          'error_message_invalid_password':
+              'Password must be greater than 6 characters.',
+          'error_message_password_confirm_password_does_not_match':
+              'Confirm password does not match.',
           'label_new_user': 'New User?',
           'label_search_by_test_name': 'Search by Test Name',
           'message_no_data': 'No data available.',
-          'message_no_family_member': 'No family member available. Add your family member now.',
+          'message_no_family_member':
+              'No family member available. Add your family member now.',
           'label_doctor_in_our_platform': 'Doctors In Our Platform',
           'error_massage_for_first_name': 'First Name Is empty',
           'error_massage_for_last_name': 'Last Name Is empty',
           'error_massage_otp_not_matched': 'otp not matched',
           'label_verification': 'Verification',
-          'error_massage_something_wrong': 'Something went wrong, please try again later.',
+          'error_massage_something_wrong':
+              'Something went wrong, please try again later.',
           'error_message_invalid_range': 'Please enter valid range',
-          'error_systolic_is_equal_or_less_than_diastolic': 'Systolic cannot be equal or less than diastolic',
-          'error_diastolic_is_equal_or_greater_than_systolic': 'Diastolic cannot be equal or greater than systolic',
+          'error_systolic_is_equal_or_less_than_diastolic':
+              'Systolic cannot be equal or less than diastolic',
+          'error_diastolic_is_equal_or_greater_than_systolic':
+              'Diastolic cannot be equal or greater than systolic',
           'error_massage_user_not_found': 'User not found',
           'label_register': 'Register',
           'label_edit_first_name': 'Edit Your First Name',
@@ -422,6 +605,39 @@ class Languages extends Translations {
           'label_input_height_cm': 'Input Height (cm)',
           'hint_input_height_cm': 'cm',
           'message_input_data': 'Please input data.',
+          'message_login_fail':
+              'Login fail. Please check your internet connection and login credential.',
+          'message_address_fail':
+              'Address fetch fail. Please check your internet connection and try again later.',
+          'message_profile_update_fail':
+              'Profile update fail. Please check your internet connection and try again later.',
+          'message_no_prescription':
+              'No prescription yet, call susastho telemedicine for wellness suggestions.',
+          'message_no_lab_report':
+              'No lab report yet, call susastho telemedicine to   do lab tests for healthy living.',
+          'message_no_measurement':
+              'No measurement yet, please measure your health vitals to know health risks.',
+          'message_no_facility':
+              'No facility found, please check your internet connection and try again later.',
+          'message_no_notification':
+              'No notification yet please have a look to get health related notification.',
+          'message_feedback_success':
+              'Thanks for feedback us. We will review your feedback and get back to you soon.',
+          'message_feedback_fail':
+              'Feedback save fail. Please check your internet connection and try again later.',
+          'label_upload_from_gallery': 'Upload from gallery',
+          'label_take_photo': 'Take photo',
+          'label_test_name': 'Test Name',
+          'label_enter_report_name': 'Enter Report Name',
+          'label_lab_hospital_name': 'Lab/Hospital Name',
+          'label_enter_lab_hospital_name': 'Enter Lab/Hospital Name',
+          'label_date_of_test_completion': 'Date of Test Completion',
+          'label_enter_date': 'Enter Date',
+          'label_division': 'Division',
+          'label_district': 'District',
+          'label_upazila_thana': 'Select Upazila/Thana',
+          'label_union_ward': 'Union/ward',
+          'label_details': 'Details',
           'message_login_fail': 'Login fail. Please check your internet connection and login credential.',
           'message_address_fail': 'Address fetch fail. Please check your internet connection and try again later.',
           'message_upload_fail': 'Upload fail. Please check your internet connection and try again.',

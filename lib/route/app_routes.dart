@@ -1,3 +1,4 @@
+import 'package:cmed_user_app_flutter/main/address/bindings/address_details_binding.dart';
 import 'package:cmed_user_app_flutter/main/auth/forgot-password/bindings/changed_password_binding.dart';
 import 'package:cmed_user_app_flutter/main/contact/presentation/view/contact_cmed_page.dart';
 import 'package:cmed_user_app_flutter/main/faq/bindings/faq_list_binding.dart';
@@ -25,6 +26,7 @@ import 'package:get/get.dart';
 import 'package:get_storage/get_storage.dart';
 import 'package:jwt_decode/jwt_decode.dart';
 
+import '../main/address/presentation/view/address_details_page.dart';
 import '../main/auth/forgot-password/bindings/forgot_password_binding.dart';
 import '../main/auth/forgot-password/bindings/reset_password_binding.dart';
 import '../main/auth/forgot-password/bindings/verification_code_binding.dart';
@@ -147,6 +149,7 @@ class AppRoutes {
     list.add(GetPage(name: PersonalProfilePage.PATH, binding: PersonalProfileBinding(), page: () => PersonalProfilePage()));
 
     list.add(GetPage(name: DeleteAccount.PATH, binding: SettingsBinding(), page: () => DeleteAccount()));
+    list.add(GetPage(name: AddressDetailsPage.PATH, binding: AddressDetailsBinding(), page: () => AddressDetailsPage()));
 
     return list;
   }
