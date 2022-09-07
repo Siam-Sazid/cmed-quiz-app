@@ -47,8 +47,8 @@ class SignUpController extends IBaseController {
   var password = '';
   var firstName = '';
   var lastName = '';
-  int diabetic = 1;
-  int hypertensive = 1;
+  int diabetic = 0;
+  int hypertensive = 0;
 
   var isPasswordHidden = true.obs;
   var isConfirmPasswordHidden = true.obs;

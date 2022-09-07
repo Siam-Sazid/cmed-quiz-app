@@ -46,16 +46,14 @@ class RegisterFamilyMemberController extends ManageFamilyMemberController {
   DateTime? birthDate;
   var isTermConditionAccepted = false.obs;
 
-
   var phoneNumber;
   var houseHoldId;
   var userId = '';
   var password = '';
   var firstName = '';
   var lastName = '';
-  var diabetic;
-  var hypertensive;
-  var birthdate;
+  var diabetic = 0;
+  var hypertensive = 0;
 
   var isPasswordHidden = true.obs;
   var isConfirmPasswordHidden = true.obs;
