@@ -1,9 +1,13 @@
 import 'dart:io';
 
+import 'package:android_path_provider/android_path_provider.dart';
+import 'package:device_info_plus/device_info_plus.dart';
 import 'package:flutter_native_image/flutter_native_image.dart';
 import 'package:http_parser/http_parser.dart';
 import 'package:image_picker/image_picker.dart';
 import 'package:mime/mime.dart';
+import 'package:path_provider/path_provider.dart';
+import 'package:permission_handler/permission_handler.dart';
 
 class FileUtils {
   static const int DEFAULT_IMAGE_QUALITY_PERCENT = 80;
@@ -13,31 +17,41 @@ class FileUtils {
   static const int TERGET_IMAGE_HEIGHT = 600;
   static const int TERGET_IMAGE_WIDTH = 600;
 
-static ImagePicker _picker = ImagePicker();
+  static ImagePicker _picker = ImagePicker();
 
-  static void takePhoto(ImageSource source,Function onImageSelect) async {
-      final pickedFile = await _picker.pickImage(source: source, imageQuality: DEFAULT_IMAGE_QUALITY_PERCENT, maxWidth: DEFAULT_IMAGE_HEIGHT, maxHeight: DEFAULT_IMAGE_WIDTH);
-      if (pickedFile != null) {
-        File imageFile = File(pickedFile.path);
-        int sizeInBytes = imageFile.lengthSync();
-        double sizeInKb = sizeInBytes / (1024 * 1);
-        if (sizeInKb > 1026) {
-        File  compressedFile =  await _compressFile(imageFile);
+  static void takePhoto(ImageSource source, Function onImageSelect) async {
+    final pickedFile = await _picker.pickImage(
+        source: source,
+        imageQuality: DEFAULT_IMAGE_QUALITY_PERCENT,
+        maxWidth: DEFAULT_IMAGE_HEIGHT,
+        maxHeight: DEFAULT_IMAGE_WIDTH);
+    if (pickedFile != null) {
+      File imageFile = File(pickedFile.path);
+      int sizeInBytes = imageFile.lengthSync();
+      double sizeInKb = sizeInBytes / (1024 * 1);
+      if (sizeInKb > 1026) {
+        File compressedFile = await _compressFile(imageFile);
         onImageSelect(compressedFile);
-        }else {
-          onImageSelect(imageFile);
-        }
+      } else {
+        onImageSelect(imageFile);
       }
+    }
   }
 
   static Future<File> _compressFile(File file) async {
     try {
-      ImageProperties properties = await FlutterNativeImage.getImageProperties(file.path);
+      ImageProperties properties =
+          await FlutterNativeImage.getImageProperties(file.path);
       File compressedFile = await FlutterNativeImage.compressImage(file.path,
-          quality: DEFAULT_IMAGE_QUALITY_PERCENT, targetWidth: TERGET_IMAGE_WIDTH, targetHeight: (((properties.height ?? 720) * TERGET_IMAGE_HEIGHT) / (properties.width ?? 1280)).round());
+          quality: DEFAULT_IMAGE_QUALITY_PERCENT,
+          targetWidth: TERGET_IMAGE_WIDTH,
+          targetHeight: (((properties.height ?? 720) * TERGET_IMAGE_HEIGHT) /
+                  (properties.width ?? 1280))
+              .round());
       return compressedFile;
     } catch (e) {
-      File compressedFile = await FlutterNativeImage.compressImage(file.path, quality: DEFAULT_IMAGE_QUALITY_PERCENT);
+      File compressedFile = await FlutterNativeImage.compressImage(file.path,
+          quality: DEFAULT_IMAGE_QUALITY_PERCENT);
       return compressedFile;
     }
   }
@@ -63,5 +77,44 @@ static ImagePicker _picker = ImagePicker();
     } catch (e) {
       return null;
     }
+  }
+
+  static Future<String?> findLocalPath() async {
+    String? externalStorageDirPath;
+    if (Platform.isAndroid) {
+      try {
+        externalStorageDirPath = await AndroidPathProvider.downloadsPath;
+      } catch (e) {
+        final directory = await getExternalStorageDirectory();
+        externalStorageDirPath = directory?.path;
+      }
+    } else if (Platform.isIOS) {
+      externalStorageDirPath =
+          (await getApplicationDocumentsDirectory()).absolute.path;
+    }
+    return externalStorageDirPath;
+  }
+
+  static Future<bool> checkPermission() async {
+    if (Platform.isIOS) {
+      return true;
+    }
+
+    final deviceInfo = DeviceInfoPlugin();
+    final androidInfo = await deviceInfo.androidInfo;
+    if (Platform.isAndroid && androidInfo.version.sdkInt! <= 28) {
+      final status = await Permission.storage.status;
+      if (status != PermissionStatus.granted) {
+        final result = await Permission.storage.request();
+        if (result == PermissionStatus.granted) {
+          return true;
+        }
+      } else {
+        return true;
+      }
+    } else {
+      return true;
+    }
+    return false;
   }
 }

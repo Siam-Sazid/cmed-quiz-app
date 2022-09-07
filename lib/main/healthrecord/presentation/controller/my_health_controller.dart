@@ -39,7 +39,7 @@ class MyHealthController extends IBaseController {
     if (isLoading.isTrue) return;
     isLoading.value = true;
     screeningReportRepository
-        .receiveData(AllUrl.getLastMeasurementsUrl(
+        .receiveData(AllUrl.getMyHealthMeasurementsUrl(
             selectedUserDTO?.loggedUserProfile?.userId ?? 0,
             ApiConstant.DEFAULT_PAGE_NUMBER,
             ApiConstant.LAST_MEASUREMENT))

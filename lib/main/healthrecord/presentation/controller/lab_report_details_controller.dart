@@ -1,14 +1,18 @@
 import 'dart:convert';
+import 'dart:io' as io;
 
 import 'package:cmed_user_app_flutter/main/healthrecord/domain/dto/get_lab_report_base_64_response_dto.dart';
 import 'package:cmed_user_app_flutter/utils/date_utils.dart';
 import 'package:file/file.dart';
 import 'package:file/local.dart';
 import 'package:flutter/material.dart';
+import 'package:fluttertoast/fluttertoast.dart';
 import 'package:get/get.dart';
 
 import '../../../../api/all_url.dart';
 import '../../../../base/base_controller.dart';
+import '../../../../utils/color_util.dart';
+import '../../../../utils/file_utils.dart';
 import '../../data/i_lab_report_base_repository.dart';
 import '../../domain/dto/lab_report_dto.dart';
 
@@ -47,13 +51,9 @@ class LabReportDetailsController extends IBaseController {
         (base64.normalize((value as GetLabReportBase64ResponseDTO).content!)));
     const FileSystem fs = LocalFileSystem();
     final Directory tmp = await fs.systemTempDirectory.createTemp('example_');
-    var fileName =
-        "${loggedUserDTO?.firstName}_${labReport.value.labName}_${labReport.value.reportName}_${CustomDateUtils.format(labReport.value.createdAt, format: CustomDateUtils.YYYYMMDD_HHMMSS)}."
-            .replaceAll('null', '')
-            .replaceAll("__", "_");
     var fileExtension =
         labReport.value.fileLink?.replaceAll(RegExp('.*\\.'), '');
-    final File outputFile = tmp.childFile("$fileName$fileExtension");
+    final File outputFile = tmp.childFile("${_getFileName()}$fileExtension");
     await outputFile.writeAsBytes(contentBytes);
     imageUri.value = outputFile.path;
     isLoading.value = false;
@@ -66,7 +66,29 @@ class LabReportDetailsController extends IBaseController {
         fileExtension?.toLowerCase() == "wbmp") {
       isPreviewAvailable.value = true;
     }
+    debugPrint(outputFile.path);
+  }
 
-      debugPrint(outputFile.path);
+  Future<void> downloadFile() async {
+    Fluttertoast.showToast(msg: 'msg_download_started'.tr);
+    final String? path = await FileUtils.findLocalPath();
+    var fileExtension = labReport.value.fileLink?.replaceAll(RegExp('.*\\.'), '');
+    var file = io.File("$path/${_getFileName()}$fileExtension");
+    try {
+      var bytes = await io.File(imageUri.value).readAsBytes();
+      await file.writeAsBytes(bytes);
+      Fluttertoast.showToast(
+          msg: 'msg_download_complete'.tr,
+          backgroundColor: CMEDColor.colorGreen,
+          toastLength: Toast.LENGTH_LONG);
+    } catch (e) {
+      debugPrint("$e");
+    }
+  }
+
+  String _getFileName() {
+    return "${loggedUserDTO?.firstName}_${labReport.value.labName}_${labReport.value.reportName}_${CustomDateUtils.format(labReport.value.createdAt, format: CustomDateUtils.YYYYMMDD_HHMMSS)}."
+        .replaceAll('null', '')
+        .replaceAll("__", "_");
   }
 }

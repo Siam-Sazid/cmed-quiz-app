@@ -1,6 +1,7 @@
 import 'package:cmed_user_app_flutter/core/app_component.dart';
 import 'package:cmed_user_app_flutter/core/cmed_app.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_downloader/flutter_downloader.dart';
 
 enum EnvType { DEVELOPMENT, STAGING, PRODUCTION }
 
@@ -31,6 +32,13 @@ class Environment {
   _init() async {
     WidgetsFlutterBinding.ensureInitialized();
     await application.onCreate();
+    WidgetsFlutterBinding.ensureInitialized();
+
+    // Plugin must be initialized before using
+    await FlutterDownloader.initialize(
+        debug: true, // optional: set to false to disable printing logs to console (default: true)
+        ignoreSsl: true // option: set to false to disable working with http links (default: false)
+    );
     runApp(AppComponent(cmedApp: application));
   }
 }
