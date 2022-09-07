@@ -7,6 +7,8 @@ class CMEDTextField extends BaseStatelessWidget {
   String hintText;
   Icon? prefixIcon;
   Icon? suffixIcon;
+  double? verticalMargin = 5;
+  double? headingMargin = 2;
   TextEditingController? textEditingController;
   Function? onSaved;
   Function? onValidator;
@@ -21,7 +23,10 @@ class CMEDTextField extends BaseStatelessWidget {
       this.onSaved,
       this.onValidator,
       this.keyboardType,
-      this.inputFormatters})
+      this.inputFormatters,
+      this.verticalMargin,
+      this.headingMargin,
+      })
       : super(key: key);
 
   @override
@@ -31,12 +36,12 @@ class CMEDTextField extends BaseStatelessWidget {
 
   Widget _entryField(BuildContext context) {
     return Container(
-      margin: const EdgeInsets.symmetric(vertical: 5),
+      margin:  EdgeInsets.symmetric(vertical: verticalMargin ?? 5),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: <Widget>[
-          const SizedBox(
-            height: 2,
+           SizedBox(
+            height:headingMargin ?? 2,
           ),
           TextFormField(
             keyboardType: keyboardType??TextInputType.text,

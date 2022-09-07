@@ -10,42 +10,38 @@ import '../../../../../../api/all_url.dart';
 import '../../../../../../base/base_controller.dart';
 import '../../../../../../base/base_repositroy.dart';
 import '../../../../../../utils/toast_utils.dart';
+import '../../../../../masterdata/domain/dto/master_data_dto.dart';
 import '../../../../domain/dto/family_member_dto.dart';
 import '../../../../managefamilymember/presentation/controller/manage_family_member_controller.dart';
+import '../../../presentation/view/add_family_member_page.dart';
 
 class FamilyMemberOtpVerificationCodeController extends ManageFamilyMemberController {
-  var isLoggedIn = false.obs;
+
   var isUserAdd = false.obs;
   var isSendOtpVisible = false.obs;
   var tokenMatch = ''.obs;
-  // final IBaseRepository repository;
 
   final GlobalKey<FormState> otpVerificationFormKey = GlobalKey<FormState>();
-
   late TextEditingController otpControllerOne;
-
   late TextEditingController otpControllerTwo;
-
   late TextEditingController otpControllerThree;
-
   late TextEditingController otpControllerFour;
-
   late TextEditingController otpControllerFive;
-
   late TextEditingController otpControllerSix;
-  // late TextEditingController phoneNumber;
+
 
   dynamic argumentData = Get.arguments;
   var familyMemberOtpResponse = FamilyMemberOTPResponse().obs;
   var userDto = UserDTO().obs;
+  MasterDataDTO? relationObject;
+
   var phoneNumber;
   var houseHoldId;
   var isExistingUser = '';
   FamilyMember? familyMember;
 
   FamilyMemberOTPResponse? familyMemberOTPResponse;
-  FamilyMemberOtpVerificationCodeController({required familyMemberRepository})
-      : super(familyMemberRepository: familyMemberRepository);
+  FamilyMemberOtpVerificationCodeController({required familyMemberRepository}) : super(familyMemberRepository: familyMemberRepository);
 
 
 
@@ -58,19 +54,17 @@ class FamilyMemberOtpVerificationCodeController extends ManageFamilyMemberContro
     otpControllerFour = TextEditingController();
     otpControllerFive = TextEditingController();
     otpControllerSix = TextEditingController();
-    phoneNumber =argumentData['phoneNumber'];
-    familyMemberOtpResponse.value = argumentData['familyMemberOtpResponse'];
-    isExistingUser = argumentData['isExistingUser'];
-    userDto.value = argumentData['userDto'];
+    phoneNumber = argumentData[KEY_PHONE_NUMBER];
+    familyMemberOtpResponse.value = argumentData[KEY_FAMILY_MEMBER_OTP_RESPONSE];
+    isExistingUser = argumentData[KEY_IS_EXISTING_USER];
+    userDto.value = argumentData[KEY_USER_DTO];
+    relationObject = argumentData[KEY_RELATION_DTO];
     debugPrint(familyMemberOtpResponse.value.toString());
     houseHoldId = familyMemberOtpResponse.value.householdId;
   }
 
   reSendOTP(){
-    familyMemberRepository
-        ?.getOTP(AllUrl.getFamilyMemberOTP(
-        loggedUserDTO?.username ?? "", phoneNumber))
-        .then((value) {
+    familyMemberRepository?.getOTP(AllUrl.getFamilyMemberOTP(loggedUserDTO?.username ?? "", phoneNumber)).then((value) {
       if (value != null && value is FamilyMemberOTPResponse) {
         isSuccess.value = true;
         familyMemberOTPResponse = FamilyMemberOTPResponse(
@@ -85,15 +79,10 @@ class FamilyMemberOtpVerificationCodeController extends ManageFamilyMemberContro
     });
   }
   otpCheck() {
-    var token = otpControllerOne.text.trim() +
-        otpControllerTwo.text.trim() +
-        otpControllerThree.text.trim() +
-        otpControllerFour.text.trim() +
-        otpControllerFive.text.trim() +
-        otpControllerSix.text.trim();
-    if(token == familyMemberOtpResponse.value.verificationCode || token == familyMemberOTPResponse!.verificationCode){
+    var token = otpControllerOne.text.trim() + otpControllerTwo.text.trim() + otpControllerThree.text.trim() + otpControllerFour.text.trim() + otpControllerFive.text.trim() + otpControllerSix.text.trim();
+    if(token == familyMemberOtpResponse.value.verificationCode || (familyMemberOTPResponse!= null && token == familyMemberOTPResponse?.verificationCode)){
       tokenMatch.value = 'true';
-      if(isExistingUser=="true"){
+      if(isExistingUser == "true"){
         familyMember = FamilyMember(
           id: userDto.value.id,
           // userId: userDto.value.id,
@@ -108,7 +97,7 @@ class FamilyMemberOtpVerificationCodeController extends ManageFamilyMemberContro
             bloodGroup: userDto.value.bloodGroup,
             username:userDto.value.phone,
             hasHealthCard: false,
-            relationWithHouseholdHead: 1,
+            relationWithHouseholdHead: relationObject?.value,
             householdId: houseHoldId,
             educationalQualification: 17, // (required) others = 17
             primaryOccupation: 65
@@ -134,9 +123,6 @@ class FamilyMemberOtpVerificationCodeController extends ManageFamilyMemberContro
     if (isLoading.isTrue) return;
     otpVerificationFormKey.currentState!.save();
     isLoading.value = true;
-
-
-
   }
 
 

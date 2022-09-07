@@ -7,18 +7,21 @@ import '../../utils/color_util.dart';
 import '../../utils/text_utils.dart';
 import '../cmed_white_elevated_button.dart';
 
-class CMEDDropdownDialog{
-  static void showSingleDropdownDialog(String titleText,List<MasterDataDTO> items,MasterDataDTO currentItem, {Function? onItemSelected, String? labelText,}) {
+class CMEDDropdownDialog {
+  static void showSingleDropdownDialog(
+    String titleText,
+    List<MasterDataDTO> items,
+    MasterDataDTO currentItem, {
+    Function? onItemSelected,
+    String? labelText,
+  }) {
     MasterDataDTO? selectedItem = currentItem;
     Get.defaultDialog(
         radius: 4,
         backgroundColor: Colors.grey.shade100,
         title: titleText,
         titlePadding: const EdgeInsets.symmetric(horizontal: 16.0, vertical: 8.0),
-        titleStyle:  const TextStyle(
-            color: CMEDColor.primaryColor,
-            fontSize: 14,
-            fontWeight: FontWeight.w700),
+        titleStyle: const TextStyle(color: CMEDColor.primaryColor, fontSize: 14, fontWeight: FontWeight.w700),
         content: Container(
           color: CMEDColor.whiteColor,
           child: Padding(
@@ -36,26 +39,24 @@ class CMEDDropdownDialog{
                       labelText ?? '',
                       style: CMEDTextUtils.inputTextLabelStyle,
                     )),
-
-                CMEDDropdownWidget (items,dropdownTitle: selectedItem.labelEn,onItemSelected: (data){
-                  selectedItem = data;
-                },),
-
+                CMEDDropdownWidget(
+                  items,
+                  dropdownTitle: selectedItem.labelEn,
+                  onItemSelected: (data) {
+                    selectedItem = data;
+                  },
+                ),
                 const SizedBox(
                   height: 16.0,
                 ),
                 Padding(
-                  padding: const EdgeInsets.symmetric(
-                      vertical: 0.0, horizontal: 2.0),
+                  padding: const EdgeInsets.symmetric(vertical: 0.0, horizontal: 2.0),
                   child: Row(
                     children: [
                       Expanded(
                         child: CMEDWhiteElevatedButton(
                           'label_save'.tr,
-                              () => {
-                                if(onItemSelected!=null)onItemSelected(selectedItem),
-                            Get.back()
-                          },
+                          () => {if (onItemSelected != null) onItemSelected(selectedItem), Get.back()},
                         ),
                       ),
                       const SizedBox(
@@ -64,16 +65,13 @@ class CMEDDropdownDialog{
                       Expanded(
                         child: CMEDWhiteElevatedButton(
                           'label_cancel'.tr,
-                              () => {
-                            Get.back()
-                          },
-                          buttonTextColor:CMEDColor.colorRed,
+                          () => {Get.back()},
+                          buttonTextColor: CMEDColor.colorRed,
                         ),
                       ),
                     ],
                   ),
                 ),
-
                 const SizedBox(
                   height: 12.0,
                 ),
@@ -83,19 +81,22 @@ class CMEDDropdownDialog{
         ));
   }
 
-  static void showDropdownListDialog(String titleText,List<MasterDataDTO> items,MasterDataDTO currentItem, {Function? onItemSelected, String? labelText,}) {
+  static void showDropdownListDialog(
+    String titleText,
+    List<MasterDataDTO> items,
+    MasterDataDTO currentItem, {
+    Function? onItemSelected,
+    String? labelText,
+  }) {
     MasterDataDTO? selectedItem = currentItem;
     Get.defaultDialog(
         radius: 4,
         backgroundColor: Colors.grey.shade100,
         title: titleText,
         titlePadding: const EdgeInsets.symmetric(horizontal: 8.0, vertical: 8.0),
-        titleStyle:  const TextStyle(
-            color: CMEDColor.primaryColor,
-            fontSize: 14,
-            fontWeight: FontWeight.w700),
+        titleStyle: const TextStyle(color: CMEDColor.primaryColor, fontSize: 14, fontWeight: FontWeight.w700),
         content: Container(
-          height: items.length<5?200:300,
+          height: items.length < 5 ? 200 : 300,
           width: Get.width,
           color: CMEDColor.whiteColor,
           child: Column(
@@ -111,19 +112,19 @@ class CMEDDropdownDialog{
                     labelText ?? '',
                     style: CMEDTextUtils.inputTextLabelStyle,
                   )),
-
               Expanded(
-                child: MasterDataList(items,onItemSelected: (data){
-                  selectedItem = data;
-                },),
+                child: MasterDataList(
+                  items,
+                  onItemSelected: (data) {
+                    selectedItem = data;
+                  },
+                ),
               ),
-
               const SizedBox(
                 height: 16.0,
               ),
               Padding(
-                padding: const EdgeInsets.symmetric(
-                    vertical: 0.0, horizontal: 4.0),
+                padding: const EdgeInsets.symmetric(vertical: 0.0, horizontal: 4.0),
                 child: Row(
                   children: [
                     const SizedBox(
@@ -132,10 +133,7 @@ class CMEDDropdownDialog{
                     Expanded(
                       child: CMEDWhiteElevatedButton(
                         'label_save'.tr,
-                            () => {
-                          if(onItemSelected!=null)onItemSelected(selectedItem),
-                          Get.back()
-                        },
+                        () => {if (onItemSelected != null) onItemSelected(selectedItem), Get.back()},
                       ),
                     ),
                     const SizedBox(
@@ -144,10 +142,11 @@ class CMEDDropdownDialog{
                     Expanded(
                       child: CMEDWhiteElevatedButton(
                         'label_cancel'.tr,
-                            () => {
+                        () => {
+                          selectedItem = null,
                           Get.back()
                         },
-                        buttonTextColor:CMEDColor.colorRed,
+                        buttonTextColor: CMEDColor.colorRed,
                       ),
                     ),
                     const SizedBox(
@@ -156,7 +155,6 @@ class CMEDDropdownDialog{
                   ],
                 ),
               ),
-
               const SizedBox(
                 height: 16.0,
               ),
@@ -164,5 +162,4 @@ class CMEDDropdownDialog{
           ),
         ));
   }
-
 }

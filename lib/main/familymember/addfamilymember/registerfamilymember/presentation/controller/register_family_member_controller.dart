@@ -7,9 +7,12 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
 import '../../../../../../api/all_url.dart';
+import '../../../../../../enum/gender_enum.dart';
 import '../../../../../../utils/toast_utils.dart';
+import '../../../../../masterdata/domain/dto/master_data_dto.dart';
 import '../../../../domain/dto/family_member_dto.dart';
 import '../../../../managefamilymember/presentation/controller/manage_family_member_controller.dart';
+import '../../../presentation/view/add_family_member_page.dart';
 
 class RegisterFamilyMemberController extends ManageFamilyMemberController {
 
@@ -31,8 +34,18 @@ class RegisterFamilyMemberController extends ManageFamilyMemberController {
   late TextEditingController yearController;
   late TextEditingController monthController;
   late TextEditingController dayController;
+
   FamilyMember? familyMember;
   var familyMemberOtpResponse = FamilyMemberOTPResponse().obs;
+
+  var bloodGroup = MasterDataDTO().obs;
+  List<MasterDataDTO> genderList = [];
+  var gender = MasterDataDTO().obs;
+  MasterDataDTO? relationObject;
+
+  DateTime? birthDate;
+  var isTermConditionAccepted = false.obs;
+
 
   var phoneNumber;
   var houseHoldId;
@@ -41,27 +54,24 @@ class RegisterFamilyMemberController extends ManageFamilyMemberController {
   var firstName = '';
   var lastName = '';
   var diabetic;
-
-  var gender;
-
-  var bloodGroup;
-
-  var hypertesive;
-
+  var hypertensive;
   var birthdate;
+
   var isPasswordHidden = true.obs;
   var isConfirmPasswordHidden = true.obs;
+
   dynamic argumentData = Get.arguments;
 
-  RegisterFamilyMemberController({required familyMemberRepository})
-      : super(familyMemberRepository: familyMemberRepository);
+  RegisterFamilyMemberController({required familyMemberRepository}) : super(familyMemberRepository: familyMemberRepository);
 
   @override
   void onInit() {
     super.onInit();
-    phoneNumber = argumentData['phoneNumber'];
-    houseHoldId = argumentData['houseHoldId'];
-    phoneNumController = TextEditingController();
+    phoneNumber = argumentData[KEY_PHONE_NUMBER];
+    houseHoldId = argumentData[KEY_HOUSEHOLD_ID];
+    relationObject = argumentData[KEY_RELATION_DTO];
+    _generateGenderList();
+    phoneNumController = TextEditingController(text: phoneNumber);
     passwordController = TextEditingController();
     confirmPasswordController = TextEditingController();
     firstNameController = TextEditingController();
@@ -73,32 +83,59 @@ class RegisterFamilyMemberController extends ManageFamilyMemberController {
     dayController = TextEditingController();
   }
 
+  _generateGenderList() {
+    try {
+      for (GenderEnum g in GenderEnum.values) {
+        genderList.add(MasterDataDTO(value: g.value, labelEn: g.genderFull, isSelected: false));
+      }
+    } catch (e) {
+      debugPrint("e:$e");
+    }
+  }
+
+
   registerFamilyMember() {
     familyMember = FamilyMember(
-        phone: phoneNumber.text.toString(),
+        phone: phoneNumController.text.toString(),
         firstNameEn: firstNameController.text.trim(),
         firstNameBn: firstNameController.text.trim(),
         lastNameEn: lastNameController.text.trim(),
         lastNameBn: lastNameController.text.trim(),
-        birthday: 157838713600,
-        gender: gender,
-        bloodGroup: bloodGroup,
+        birthday: birthDate?.millisecondsSinceEpoch,
+        gender: gender.value.value,
+        bloodGroup: bloodGroup.value.value,
         //username: phoneNumController.text.trim(),
         hasHealthCard: false,
-        relationWithHouseholdHead: 1,
+        relationWithHouseholdHead: relationObject?.value,
         householdId: houseHoldId,
         educationalQualification: 17, // (required) others = 17
         primaryOccupation: 65 // (required) others skilled = 65
 
         );
     familyMember?.diabetic = (diabetic == 1 ? true : false);
-    familyMember?.hypertensive = (hypertesive == 1 ? true : false);
+    familyMember?.hypertensive = (hypertensive == 1 ? true : false);
     var dataToSend = jsonEncode(familyMember);
 
     if (isLoading.isTrue) return;
     final isValid = registerFamilyMemberFormKey.currentState!.validate();
     if (!isValid) return;
     registerFamilyMemberFormKey.currentState!.save();
+
+    if (birthDate == null) {
+      CMEDToastUtils.showErrorToast('Please select birth day.');
+      return;
+    }
+
+    if (gender.value.value == null) {
+      CMEDToastUtils.showErrorToast('Please select gender.');
+      return;
+    }
+
+    if (bloodGroup.value.value == null) {
+      CMEDToastUtils.showErrorToast('Please select blood group.');
+      return;
+    }
+
     isLoading.value = true;
     familyMemberRepository?.addFamilyMember(AllUrl.addFamilyMemberUrl(),dataToSend).then((value) {
       if (value != null && value is FamilyMember) {
@@ -118,21 +155,21 @@ class RegisterFamilyMemberController extends ManageFamilyMemberController {
     return null;
   }
 
-  String? firstNameIsEmpty(String value) {
+  String? firstNameIsEmpty(String? value) {
     if (value == null || value.isEmpty) {
       return 'error_massage_for_first_name'.tr;
     }
     return null;
   }
 
-  String? lastNameIsEmpty(String value) {
+  String? lastNameIsEmpty(String? value) {
     if (value == null || value.isEmpty) {
       return 'error_massage_for_last_name'.tr;
     }
     return null;
   }
 
-  String? yearIsEmpty(String value) {
+  String? yearIsEmpty(String? value) {
     if (value == null || value.isEmpty) {
       return 'error_massage_for_Year'.tr;
     }

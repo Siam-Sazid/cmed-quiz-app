@@ -15,6 +15,7 @@ import '../../../domain/dto/family_member_dto.dart';
 class ManageFamilyMemberController extends IBaseController {
   var familyMemberList = <FamilyMember>[].obs;
   List<MasterDataDTO>? relationList = [];
+  var relationDTO = MasterDataDTO().obs;
   List<MasterDataDTO>? bloodGroupList = [];
   final IFamilyMemberBaseRepository? familyMemberRepository;
   ManageFamilyMemberController({required this.familyMemberRepository});
@@ -74,6 +75,9 @@ class ManageFamilyMemberController extends IBaseController {
       relationList = List<MasterDataDTO>.from(list.map((model) => MasterDataDTO.fromJson(model)));
     }
   }
+   List<MasterDataDTO>? getRelationWithoutSelf() {
+    return relationList?.where((element) => (element.value!=MasterDataTypeConstant.TYPE_RELATION_SELF_VALUE)).toList();
+   }
 
   void generateBloodGroupList(){
     if(getStorage.read(MasterDataTypeConstant.TYPE_BLOOD_GROUP_KEY)!=null) {

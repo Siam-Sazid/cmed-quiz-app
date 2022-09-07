@@ -2,7 +2,6 @@ import 'package:cmed_user_app_flutter/main/familymember/addfamilymember/dto/user
 import 'package:cmed_user_app_flutter/main/familymember/managefamilymember/presentation/controller/manage_family_member_controller.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:get/get.dart';
-
 import '../../../../../api/all_url.dart';
 import '../../../../../utils/toast_utils.dart';
 import '../../../../auth/signup/domain/sign_up_dto.dart';
@@ -13,12 +12,12 @@ class AddFamilyMemberController extends ManageFamilyMemberController {
   var isExistingUser = '';
 
   late TextEditingController phoneNumController;
+   String phoneNumber = '';
 
   final GlobalKey<FormState> addFamilyMemberFormKey = GlobalKey<FormState>();
-  String userName = '';
+  String memberName = '';
 
-  AddFamilyMemberController({required familyMemberRepository})
-      : super(familyMemberRepository: familyMemberRepository);
+  AddFamilyMemberController({required familyMemberRepository}) : super(familyMemberRepository: familyMemberRepository);
 
   var hasCMEDAccount = 0.obs;
   var isSelectOption = false.obs;
@@ -36,31 +35,13 @@ class AddFamilyMemberController extends ManageFamilyMemberController {
   getUser() {
     if (isLoadingForUser.isTrue) return;
     isLoadingForUser.value = true;
-    if (hasCMEDAccount.value == 0) {
-      familyMemberRepository
-          ?.getUser(AllUrl.getUserByUsernameUrl(phoneNumController.text.trim()))
-          .then((value) {
+    if (hasCMEDAccount.value == 1) {
+      familyMemberRepository?.getUser(AllUrl.getUserByUsernameUrl(phoneNumController.text.trim())).then((value) {
         if (value != null && value is UserDTO) {
           isUserFound.value = true;
           isExistingUser = 'true';
-          userName = value.firstName!;
-          userDTO = UserDTO(
-            username: value.username,
-            phone: value.phone,
-            email: value.email,
-            birthday: value.birthday,
-            hypertesive: value.hypertesive,
-            diabetic: value.diabetic,
-            id: value.id,
-            uuid: value.uuid,
-            firstName: value.firstName,
-            lastName: value.lastName,
-            nidNumber: value.nidNumber,
-            gender: value.gender,
-            bloodGroup: value.bloodGroup,
-            height: value.height,
-            weight: value.weight,
-          );
+          memberName = value.firstName ?? phoneNumController.value.text;
+          userDTO = value;
         } else {
           isUserFound.value = false;
           CMEDToastUtils.showErrorToast('error_massage_user_not_found'.tr);
@@ -75,26 +56,24 @@ class AddFamilyMemberController extends ManageFamilyMemberController {
       userDTO = UserDTO();
     }
     if (isLoading.isTrue) return;
-    final isValid = addFamilyMemberFormKey.currentState!.validate();
+    final isValid = isFormValid();
     if (!isValid) return;
     addFamilyMemberFormKey.currentState!.save();
     isLoading.value = true;
-    familyMemberRepository
-        ?.getOTP(AllUrl.getFamilyMemberOTP(
-            loggedUserDTO?.username ?? "", phoneNumController.text.trim()))
-        .then((value) {
+    familyMemberRepository?.getOTP(AllUrl.getFamilyMemberOTP(loggedUserDTO?.username ?? "", phoneNumController.text.trim())).then((value) {
       if (value != null && value is FamilyMemberOTPResponse) {
         isSuccess.value = true;
-        familyMemberOTPResponse = FamilyMemberOTPResponse(
-            householdId: value.householdId,
-            validUntil: value.validUntil,
-            verificationCode: value.verificationCode);
+        familyMemberOTPResponse = FamilyMemberOTPResponse(householdId: value.householdId, validUntil: value.validUntil, verificationCode: value.verificationCode);
       } else {
         isSuccess.value = false;
         CMEDToastUtils.showErrorToast('error_massage_something_wrong'.tr);
       }
       isLoading.value = false;
     });
+  }
+
+  bool isFormValid(){
+    return addFamilyMemberFormKey.currentState!.validate();
   }
 
   String? validatePhoneNumber(String value) {

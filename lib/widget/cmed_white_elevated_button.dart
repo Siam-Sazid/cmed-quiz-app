@@ -7,10 +7,11 @@ class CMEDWhiteElevatedButton extends StatefulWidget {
   String buttonText;
   double? width;
   double? height;
+  bool? isEnable = true;
   Function onClickAction;
   Color? buttonBgColor;
   Color? buttonTextColor;
-  CMEDWhiteElevatedButton(this.buttonText, this.onClickAction,{Key? key,this.width,this.height,this.buttonBgColor,this.buttonTextColor}) :super(key: key);
+  CMEDWhiteElevatedButton(this.buttonText, this.onClickAction,{Key? key,this.width,this.height,this.buttonBgColor,this.buttonTextColor,this.isEnable}) :super(key: key);
 
   @override
   State<CMEDWhiteElevatedButton> createState() => _CMEDWhiteElevatedButtonState();
@@ -25,19 +26,21 @@ class _CMEDWhiteElevatedButtonState extends State<CMEDWhiteElevatedButton> {
   Widget _widget(BuildContext context) {
    return ElevatedButton(
      style: ElevatedButton.styleFrom(
-         primary: widget.buttonBgColor ?? CMEDColor.whiteColor,
+         primary: (widget.isEnable ?? true)?(widget.buttonBgColor ?? CMEDColor.whiteColor):CMEDColor.disableColor,
          elevation: 4,
-         shadowColor: CMEDColor.primaryColor,
+         shadowColor: (widget.isEnable ?? true)?CMEDColor.primaryColor:CMEDColor.disableColor,
          fixedSize:  Size(widget.width ?? 220, widget.height ?? 48),
          shape: RoundedRectangleBorder(
            borderRadius: BorderRadius.circular(30.0),
          ),
          padding: const EdgeInsets.symmetric(vertical: 10)
      ),
-     onPressed: () {
-       widget.onClickAction();
+     onPressed: () =>{
+       if(widget.isEnable ?? true) {
+         widget.onClickAction()
+       }else null
      },
-     child: Text(widget.buttonText, style:  TextStyle(fontSize: 14,color: widget.buttonTextColor ?? CMEDColor.primaryColor,fontWeight: FontWeight.bold),),
+     child: Text(widget.buttonText, style:  TextStyle(fontSize: 14,color: (widget.isEnable ?? true)?(widget.buttonTextColor ?? CMEDColor.primaryColor):CMEDColor.colorGray,fontWeight:  (widget.isEnable ?? true)?FontWeight.bold:FontWeight.normal),),
    );
   }
 }
