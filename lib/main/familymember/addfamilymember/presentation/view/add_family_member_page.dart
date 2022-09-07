@@ -14,8 +14,7 @@ import '../../../../../widget/dialog/cmed_dialog.dart';
 import '../../../../../widget/dialog/cmed_dropdown_dialog.dart';
 import '../../otp/bindings/family_member_otp_verification_code_binding.dart';
 import '../../otp/presentation/view/family_member_otp_verification_code_page.dart';
-import '../../registerfamilymember/bindings/register_family_member_binding.dart';
-import '../../registerfamilymember/presentation/view/register_family_member_page.dart';
+
 
 class AddFamilyMemberPage extends GetView<AddFamilyMemberController> {
   static String PATH = '/add_family_member_page';
