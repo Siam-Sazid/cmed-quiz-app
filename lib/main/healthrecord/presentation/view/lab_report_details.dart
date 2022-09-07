@@ -85,54 +85,48 @@ class LabReportDetails extends GetView<LabReportDetailsController> {
                 ],
               ),
             ),
-            Padding(
-              padding: const EdgeInsets.all(8),
-              child: Row(
-                children: [
-                  Expanded(
-                    child: Card(
-                      child: Center(
-                        child: Obx(
-                          () => (Stack(
-                            children: [
-                              Visibility(
-                                visible: !controller.isLoading.value &&
-                                    !controller.isPreviewAvailable.value,
-                                child: Padding(
-                                  padding: const EdgeInsets.all(32),
-                                  child: Row(
-                                    mainAxisAlignment: MainAxisAlignment.center,
-                                    children: const [
-                                      Icon(
-                                        Icons.warning_amber,
-                                        color: CMEDColor.colorYellow,
-                                      ),
-                                      Padding(
-                                          padding: EdgeInsets.symmetric(
-                                              horizontal: 8),
-                                          child: Text("Preview unavailable!"))
-                                    ],
-                                  ),
+            Expanded(
+              child: Card(
+                margin: const EdgeInsets.symmetric(horizontal: 12),
+                child: Center(
+                  child: Obx(
+                    () => (Stack(
+                      children: [
+                        Visibility(
+                          visible: !controller.isLoading.value &&
+                              !controller.isPreviewAvailable.value,
+                          child: Padding(
+                            padding: const EdgeInsets.all(32),
+                            child: Row(
+                              mainAxisAlignment: MainAxisAlignment.center,
+                              children: const [
+                                Icon(
+                                  Icons.warning_amber,
+                                  color: CMEDColor.colorYellow,
                                 ),
-                              ),
-                              Visibility(
-                                visible: !controller.isLoading.value &&
-                                    controller.isPreviewAvailable.value,
-                                child: Image.file(
-                                  File(controller.imageUri.value),
-                                ),
-                              ),
-                              Visibility(
-                                  visible: controller.isLoading.value,
-                                  child: const Center(
-                                      child: CircularProgressIndicator()))
-                            ],
-                          )),
+                                Padding(
+                                    padding: EdgeInsets.symmetric(
+                                        horizontal: 8),
+                                    child: Text("Preview unavailable!"))
+                              ],
+                            ),
+                          ),
                         ),
-                      ),
-                    ),
-                  )
-                ],
+                        Visibility(
+                          visible: !controller.isLoading.value &&
+                              controller.isPreviewAvailable.value,
+                          child: Image.file(
+                            File(controller.imageUri.value),
+                          ),
+                        ),
+                        Visibility(
+                            visible: controller.isLoading.value,
+                            child: const Center(
+                                child: CircularProgressIndicator()))
+                      ],
+                    )),
+                  ),
+                ),
               ),
             ),
             const Spacer(),
@@ -143,7 +137,9 @@ class LabReportDetails extends GetView<LabReportDetailsController> {
                         padding: const EdgeInsets.symmetric(
                             vertical: 12.0, horizontal: 12.0),
                         child: CMEDWhiteIconElevatedButton('label_download'.tr,
-                            () => {}, Icons.calendar_today_outlined))),
+                            () => {
+                          controller.downloadFile()
+                            }, Icons.calendar_today_outlined))),
                 Expanded(
                     child: Padding(
                         padding: const EdgeInsets.symmetric(
