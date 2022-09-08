@@ -1,10 +1,22 @@
+import 'dart:io';
+import 'dart:isolate';
+import 'dart:ui';
+
+import 'package:cmed_user_app_flutter/utils/utils.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_downloader/flutter_downloader.dart';
+import 'package:fluttertoast/fluttertoast.dart';
 import 'package:get/get.dart';
+
 import '../../../../api/all_url.dart';
 import '../../../../api/api_constant.dart';
 import '../../../../base/base_controller.dart';
 import '../../../../base/base_repositroy.dart';
+import '../../../../env/environment.dart';
+import '../../../../prefkey/pref_key.dart';
+import '../../../../utils/color_util.dart';
 import '../../../../utils/date_utils.dart';
+import '../../../../utils/file_utils.dart';
 import '../../../fileloader/data/image_upload_download_repository.dart';
 import '../../domain/dto/measurement_dto.dart';
 
@@ -13,34 +25,157 @@ class ScreeningReportListController extends IBaseController {
   final IBaseRepository repository;
   ImageUploadDownloadRepository? uploadDownloadRepository;
 
+  late String _localPath;
+  final ReceivePort _port = ReceivePort();
+
   DateTime fromDate = CustomDateUtils.getThisMonthsFirstDate();
   DateTime toDate = DateTime.now();
 
-  ScreeningReportListController({required this.repository,this.uploadDownloadRepository});
+  ScreeningReportListController(
+      {required this.repository, this.uploadDownloadRepository});
 
   @override
   void onInit() {
     super.onInit();
-    getScreeningReports(fromDate: fromDate.millisecondsSinceEpoch, toDate: toDate.millisecondsSinceEpoch);
+    getScreeningReports(
+        fromDate: fromDate.millisecondsSinceEpoch,
+        toDate: toDate.millisecondsSinceEpoch);
+    _bindBackgroundIsolate();
+    FlutterDownloader.registerCallback(downloadCallback, step: 1);
+    _prepare();
   }
 
   getScreeningReports({fromDate, toDate}) {
     if (isLoading.isTrue) return;
     isLoading.value = true;
-    repository.receiveData(AllUrl.getLastMeasurementsUrl(selectedUserDTO?.loggedUserProfile?.userId??0, ApiConstant.DEFAULT_PAGE_NUMBER, ApiConstant.PAGE_SIZE, fromDate: fromDate, toDate: toDate)).then((value) {
+    repository
+        .receiveData(AllUrl.getMeasurementsUrl(
+            selectedUserDTO?.loggedUserProfile?.userId ?? 0,
+            ApiConstant.DEFAULT_PAGE_NUMBER,
+            ApiConstant.PAGE_SIZE,
+            fromDate: fromDate,
+            toDate: toDate))
+        .then((value) {
       isLoading.value = false;
-      var m = (value as List<MeasurementDTO>)
-          .where((element) =>
-      element.measurementTypeCode == MeasurementType.BMI.name ||
-          element.measurementTypeCode == MeasurementType.TEMP.name ||
-          element.measurementTypeCode == MeasurementType.BP.name ||
-          element.measurementTypeCode == MeasurementType.SpO2.name ||
-          element.measurementTypeCode == MeasurementType.BLOOD_SUGAR.name ||
-          element.measurementTypeCode == MeasurementType.PULSE_RATE.name)
+      var m = (value as List<MeasurementDTO>).where((element) =>
+              element.measurementTypeCode?.toUpperCase() == MeasurementType.BMI.name.toUpperCase() ||
+              element.measurementTypeCode?.toUpperCase() == MeasurementType.TEMP.name.toUpperCase() ||
+              element.measurementTypeCode?.toUpperCase() == MeasurementType.BP.name.toUpperCase() ||
+              element.measurementTypeCode?.toUpperCase() == MeasurementType.SpO2.name.toUpperCase() ||
+              element.measurementTypeCode?.toUpperCase() == MeasurementType.BLOOD_SUGAR.name.toUpperCase() ||
+              element.measurementTypeCode?.toUpperCase() == MeasurementType.PULSE_RATE.name.toUpperCase())
           .toList();
       screeningReportList.clear();
       screeningReportList.value = m;
       debugPrint("value:$value");
     });
+  }
+
+  String getScreeningReportDownloadLink() {
+    return "${Environment.environment?.baseUrl}${AllUrl.getMeasurementReportFileUrl(
+        selectedUserDTO?.loggedUserProfile?.userId,
+        getStorage.read(PrefKey.keyAccessToken),
+        fromDate.millisecondsSinceEpoch,
+        toDate.millisecondsSinceEpoch,
+        getMeasurementTypeCodes())}";
+  }
+
+  Future<void> _prepare() async {
+    final hasGranted = await FileUtils.checkPermission();
+    if (hasGranted) {
+      await _prepareSaveDir();
+    }
+  }
+
+  Future<void> _prepareSaveDir() async {
+    _localPath = (await FileUtils.findLocalPath())!;
+    final savedDir = Directory(_localPath);
+    final hasExisted = savedDir.existsSync();
+    if (!hasExisted) {
+      await savedDir.create();
+    }
+  }
+
+  Future<void> downloadFile() async {
+    if(screeningReportList.isEmpty) {
+      Fluttertoast.showToast(msg: 'msg_nothing_to_download'.tr, backgroundColor: CMEDColor.colorRed);
+      return;
+    }
+    Fluttertoast.showToast(msg: 'msg_download_started'.tr);
+    await FlutterDownloader.enqueue(
+      url: getScreeningReportDownloadLink(),
+      savedDir: _localPath,
+      saveInPublicStorage: true,
+      fileName: _getFileName(),
+      showNotification: true,
+      // show download progress in status bar (for Android)
+      openFileFromNotification:
+          true, // click on notification to open downloaded file (for Android)
+    );
+  }
+
+  String _getFileName() {
+    return "${'label_screening_report'.tr}:${selectedUserDTO?.firstName}:${CustomDateUtils.format(fromDate.millisecondsSinceEpoch)}-${CustomDateUtils.format(toDate.millisecondsSinceEpoch)}.pdf";
+  }
+
+  @pragma('vm:entry-point')
+  static void downloadCallback(
+    String id,
+    DownloadTaskStatus status,
+    int progress,
+  ) {
+    print(
+      'Callback on background isolate: '
+      'task ($id) is in status ($status) and process ($progress)',
+    );
+
+    IsolateNameServer.lookupPortByName('downloader_send_port')
+        ?.send([id, status, progress]);
+  }
+
+  @override
+  void dispose() {
+    _unbindBackgroundIsolate();
+    super.dispose();
+  }
+
+  void _bindBackgroundIsolate() {
+    final isSuccess = IsolateNameServer.registerPortWithName(
+      _port.sendPort,
+      'downloader_send_port',
+    );
+    if (!isSuccess) {
+      _unbindBackgroundIsolate();
+      _bindBackgroundIsolate();
+      return;
+    }
+    _port.listen((dynamic data) {
+      final taskId = (data as List<dynamic>)[0] as String;
+      final status = data[1] as DownloadTaskStatus;
+      final progress = data[2] as int;
+
+      print(
+        'Callback on UI isolate: '
+        'task ($taskId) is in status ($status) and process ($progress)',
+      );
+      if (status.value == DownloadTaskStatus.complete.value &&
+          progress == 100) {
+        Fluttertoast.showToast(
+            msg: 'msg_download_complete'.tr,
+            backgroundColor: CMEDColor.colorGreen,
+            toastLength: Toast.LENGTH_LONG);
+      }
+    });
+  }
+
+  void _unbindBackgroundIsolate() {
+    IsolateNameServer.removePortNameMapping('downloader_send_port');
+  }
+
+  String getMeasurementTypeCodes() {
+    var measurements = screeningReportList.distinctBy((e)=>e.measurementTypeCode).toList();
+    var typesList = measurements.map((e) => e.measurementTypeCode).toList().toString().replaceAll("[", "").replaceAll("]", "").replaceAll(" ", "");
+    debugPrint(typesList);
+    return typesList;
   }
 }
