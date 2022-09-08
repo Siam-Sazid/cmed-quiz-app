@@ -42,7 +42,7 @@ class VerificationCodePage extends GetView<VerificationCodeController> {
               ),
               Expanded(
                 child: Form(
-                  key: controller.otpVerificationFormKey,
+                  // key: controller.otpVerificationFormKey,
                   child: SingleChildScrollView(
                     child: Column(
                       children: [

@@ -14,16 +14,27 @@ class VerificationCodeForgotPasswordRepository implements IBaseRepository {
   VerificationCodeForgotPasswordRepository(this.provider);
 
   @override
-  Future receiveData(String param) {
-    // TODO: implement receiveData
-    throw UnimplementedError();
-  }
+  Future<bool?> receiveData(String param) async {
+    try{
+      final Response<dynamic> response = await provider.receiveData(param);
+      if(response==null)return null ;
+      if (response.status.hasError) {
+        return null;
+      }else {
+        return response.isOk;
+      }
+    }catch (e){
+      debugPrint("$e");
+      return null;
+    }
+
+      }
+
 
   @override
   Future sendData(String param, data) {
     // TODO: implement sendData
     throw UnimplementedError();
   }
-  
   
 }

@@ -29,18 +29,17 @@ class VerificationCodeForgotController extends IBaseController {
 
   registerUser() {
     if (isLoading.isTrue) return;
-    otpVerificationFormKey.currentState!.save();
     isLoading.value = true;
-    repository.receiveData(AllUrl.getOTPVerify(otp,phoneNumber)).then((value) {
-      if (value != null && value is String) {
-
-        isSuccess.value = true;
+    repository.receiveData(AllUrl.getOTPVerify(phoneNumber.value.text,otp)).then((value) {
+      if (value != null && value is bool && value == true) {
+        isSuccess.value = value;
       } else {
         isSuccess.value = false;
         CMEDToastUtils.showErrorToast('error_message_otp_dose_not_match'.tr);
       }
       isLoading.value = false;
     });
+
   }
 
 }

@@ -166,17 +166,21 @@ class VerificationCodeForgotPage extends GetView<VerificationCodeForgotControlle
                                             () => {
                                           controller.registerUser(),
                                           // Get.toNamed(ChangedPasswordPage.PATH),
-                                          Get.off(ResetPasswordPage(),
-                                              binding: ResetPasswordBinding(),arguments: {
-                                                "phoneNumber":controller.phoneNumber,
-                                                "token": controller.otp,
-                                              }),
                                         },
                                       ),
                                     ),
                                   ],
                                 ),
                                 Obx(() {
+                                  if(controller.isSuccess.value){
+                                    Future.delayed(Duration.zero, () async {
+                                      Get.off(ResetPasswordPage(),
+                                          binding: ResetPasswordBinding(),arguments: {
+                                            "phoneNumber":controller.phoneNumber,
+                                            "token": controller.otp,
+                                          });
+                                    });
+                                  }
                                   return Visibility(
                                       visible: controller.isLoading.value,
                                       child: const Center(
@@ -190,15 +194,17 @@ class VerificationCodeForgotPage extends GetView<VerificationCodeForgotControlle
                           height: 16.0,
                         ),
 
-                        Visibility(
-                          visible: controller.isSendOtpVisible.value,
-                          child: Text('label_send_the_code_again'.tr,
-                              style: const TextStyle(
-                                fontSize: 14,
-                                color: CMEDColor.primaryColor,
-                                fontWeight: FontWeight.bold,
-                              )),
-                        ),
+                       Obx(() =>
+                           Visibility(
+                             visible: controller.isSendOtpVisible.value,
+                             child: Text('label_send_the_code_again'.tr,
+                                 style: const TextStyle(
+                                   fontSize: 14,
+                                   color: CMEDColor.primaryColor,
+                                   fontWeight: FontWeight.bold,
+                                 )),
+                           ),
+                       ),
 
 
                       ],
