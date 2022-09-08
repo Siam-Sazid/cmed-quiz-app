@@ -159,7 +159,7 @@ class SignUpController extends IBaseController {
         isSuccess.value = true;
       } else {
         isSuccess.value = false;
-        CMEDToastUtils.showErrorToast('error_massage_something_wrong'.tr);
+        CMEDToastUtils.showErrorToast('error_message_user_already_registered_with_this_phone_number'.tr);
       }
       isLoading.value = false;
     });

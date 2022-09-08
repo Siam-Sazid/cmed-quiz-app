@@ -333,6 +333,7 @@ class Languages extends Translations {
           'label_union_ward': 'Union/ward',
           'label_details': 'Details',
           'error_message_otp_dose_not_match': 'OTP does not match.',
+          'error_message_user_already_registered_with_this_phone_number': 'User already registered with this phone number',
           'label_didnt_get_code': 'Didn’t get the code?'
         },
         'bn_BD': {
@@ -660,6 +661,7 @@ class Languages extends Translations {
           'label_date_of_test_completion': 'Date of Test Completion',
           'label_enter_date': 'Enter Date',
           'error_message_otp_dose_not_match': 'OTP does not match.',
+          'error_message_user_already_registered_with_this_phone_number': 'User already registered with this phone number',
           'label_didnt_get_code': 'Didn’t get the code?'
         },
       };

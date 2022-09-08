@@ -45,18 +45,28 @@ class VerificationCodeController extends IBaseController {
     var dataToSend = jsonEncode(signUpDto.value);
 
     if (isLoading.isTrue) return;
-    otpVerificationFormKey.currentState!.save();
+    // otpVerificationFormKey.currentState!.save();
     isLoading.value = true;
-    repository.sendData(AllUrl.getSignUpUrl(otp), dataToSend).then((value) {
-      if (value != null && value is LoginResponseDTO) {
-        _setPreferenceData(value);
-        isSuccess.value = true;
+
+    repository.receiveData(AllUrl.getOTPVerify(phoneNumber.value.text,otp)).then((value) {
+      if (value != null && value is bool && value == true) {
+        repository.sendData(AllUrl.getSignUpUrl(otp), dataToSend).then((value) {
+          if (value != null && value is LoginResponseDTO) {
+            _setPreferenceData(value);
+            isSuccess.value = true;
+          } else {
+            isSuccess.value = false;
+            CMEDToastUtils.showErrorToast('error_massage_something_wrong'.tr);
+          }
+          isLoading.value = false;
+        });
       } else {
         isSuccess.value = false;
-        CMEDToastUtils.showErrorToast('error_massage_something_wrong'.tr);
+        CMEDToastUtils.showErrorToast('error_message_otp_dose_not_match'.tr);
       }
       isLoading.value = false;
     });
+
   }
 
   void _setPreferenceData(LoginResponseDTO responseDTO) {
