@@ -1,3 +1,4 @@
+import 'package:age_calculator/age_calculator.dart';
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:cmed_user_app_flutter/main/familymember/domain/dto/family_member_dto.dart';
 import 'package:cmed_user_app_flutter/utils/utils.dart';
@@ -71,7 +72,7 @@ class ItemFamilyMember extends StatelessWidget {
                 Text(familyMember.relationWithHouseholdHeadObj?.labelEn ??'Self',
                     style: CMEDTextUtils.listItemSubTitleTextStyle),
                 Text(
-                  "Age: ${familyMember.ageInText ?? ''}",
+                  "Age: ${familyMember.ageInText ?? AgeCalculator.age(DateTime.fromMillisecondsSinceEpoch(familyMember.birthday ?? 0)).years}",
                   style: CMEDTextUtils.listItemSubTitleTextStyle,
                 ),
               ],

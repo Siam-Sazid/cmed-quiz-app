@@ -17,21 +17,13 @@ class FamilyMemberListBottomSheet extends BaseStatelessWidget {
   Function? onItemSelect;
   Function? manageFamilyMemberAction;
 
-  FamilyMemberListBottomSheet(
-      {Key? key,
-      this.onItemSelect,
-      this.familyMemberList,
-      this.addNewMemberAction,
-      this.manageFamilyMemberAction})
-      : super(key: key);
+  FamilyMemberListBottomSheet({Key? key, this.onItemSelect, this.familyMemberList, this.addNewMemberAction, this.manageFamilyMemberAction}) : super(key: key);
 
   @override
   Widget build(BuildContext context) {
     return Container(
       width: MediaQuery.of(context).size.width,
-      height: familyMemberList == null
-          ? (MediaQuery.of(context).size.height / 2.8)
-          : (MediaQuery.of(context).size.height / 2),
+      height: familyMemberList == null ? (MediaQuery.of(context).size.height / 2.8) : (MediaQuery.of(context).size.height / 2),
       color: CMEDColor.whiteColor,
       child: Padding(
           padding: const EdgeInsets.all(0.0),
@@ -53,27 +45,20 @@ class FamilyMemberListBottomSheet extends BaseStatelessWidget {
                       Expanded(
                         flex: 5,
                         child: Padding(
-                          padding: const EdgeInsets.symmetric(
-                              vertical: 2.0, horizontal: 12),
+                          padding: const EdgeInsets.symmetric(vertical: 2.0, horizontal: 12),
                           child: Column(
                             crossAxisAlignment: CrossAxisAlignment.start,
                             children: [
                               Text(
                                 'label_select_family_member'.tr,
-                                style: const TextStyle(
-                                    color: CMEDColor.blackColor,
-                                    fontSize: 14,
-                                    fontWeight: FontWeight.bold),
+                                style: const TextStyle(color: CMEDColor.blackColor, fontSize: 14, fontWeight: FontWeight.bold),
                               ),
                               const SizedBox(
                                 height: 2.0,
                               ),
                               Text(
                                 'label_family_member_selection_message'.tr,
-                                style: const TextStyle(
-                                    color: CMEDColor.blackColor,
-                                    fontSize: 10,
-                                    fontWeight: FontWeight.normal),
+                                style: const TextStyle(color: CMEDColor.blackColor, fontSize: 10, fontWeight: FontWeight.normal),
                                 maxLines: 2,
                               ),
                             ],
@@ -101,38 +86,40 @@ class FamilyMemberListBottomSheet extends BaseStatelessWidget {
                 ),
               ),
               Visibility(
-                visible:
-                    familyMemberList != null && familyMemberList!.isNotEmpty,
+                visible: familyMemberList != null && familyMemberList!.isNotEmpty,
                 child: Expanded(
                   child: Scrollbar(
                     child: ListView.builder(
                       itemCount: familyMemberList?.length ?? 0,
                       itemBuilder: (BuildContext context, int index) {
-                        return ItemFamilyMember(familyMemberList![index],
-                            onClickAction: (data)  {
-                                  if (onItemSelect != null) {
-                                    onItemSelect!(data);
-                                  }
-                                });
+                        return ItemFamilyMember(familyMemberList![index], onClickAction: (data) {
+                          if (onItemSelect != null) {
+                            onItemSelect!(data);
+                          }
+                        });
                       },
                     ),
                   ),
                 ),
               ),
-              Visibility(
-                  visible:
-                      familyMemberList == null || familyMemberList!.isEmpty,
-                  child: const SizedBox(
-                    height: 8.0,
-                  )),
-              Visibility(
-                  visible:
-                      familyMemberList == null || familyMemberList!.isEmpty,
-                  child: NoDataView(
-                    message: 'message_no_family_member'.tr,
-                    imagePath: "assets/images/common/no_data_found_1.svg",
-                    imageHeight: 120,
-                  )),
+               Visibility(
+                   visible: familyMemberList == null || familyMemberList!.isEmpty,
+                  child: Expanded(
+                child: Scrollbar(
+                  child: ListView(
+                    children:  [
+                       const SizedBox(
+                        height: 8.0,
+                      ),
+                      NoDataView(
+                        message: 'message_no_family_member'.tr,
+                        imagePath: "assets/images/common/no_data_found.svg",
+                        imageHeight: 120,
+                      ),
+                    ],
+                  ),
+                ),
+              )),
               const SizedBox(
                 height: 4,
               ),
@@ -172,10 +159,7 @@ class FamilyMemberListBottomSheet extends BaseStatelessWidget {
                     ),
                     Text(
                       'label_manage_family_member'.tr,
-                      style: const TextStyle(
-                          color: CMEDColor.blackColor,
-                          fontSize: 12,
-                          fontWeight: FontWeight.bold),
+                      style: const TextStyle(color: CMEDColor.blackColor, fontSize: 12, fontWeight: FontWeight.bold),
                     ),
                   ],
                 ),
@@ -219,10 +203,7 @@ class FamilyMemberListBottomSheet extends BaseStatelessWidget {
                     ),
                     Text(
                       'label_add_new_member'.tr,
-                      style: const TextStyle(
-                          color: CMEDColor.blackColor,
-                          fontSize: 12,
-                          fontWeight: FontWeight.bold),
+                      style: const TextStyle(color: CMEDColor.blackColor, fontSize: 12, fontWeight: FontWeight.bold),
                     ),
                   ],
                 ),

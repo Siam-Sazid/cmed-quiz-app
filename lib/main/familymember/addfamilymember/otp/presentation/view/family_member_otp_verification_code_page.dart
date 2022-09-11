@@ -7,10 +7,7 @@ import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:get/get.dart';
-import 'package:get/get_state_manager/src/simple/get_view.dart';
-
 import '../../../../../../utils/color_util.dart';
-import '../../../../../../widget/cmed_text_field_for_otp.dart';
 import '../../../../../../widget/cmed_white_elevated_button.dart';
 import '../../../../../../widget/otp/otp_field.dart';
 import '../../../../../../widget/otp/style.dart';

@@ -3,4 +3,6 @@ class ApiConstant{
   static const int  SMALL_PAGE_SIZE =  10;
   static const int  DEFAULT_PAGE_NUMBER =  0;
   static const int  LAST_MEASUREMENT =  10;
+
+  static const int RESPONSE_CODE_ALREADY_EXIST =  409;
 }

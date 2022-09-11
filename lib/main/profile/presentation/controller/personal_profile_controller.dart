@@ -151,6 +151,7 @@ class PersonalProfileController extends IProfileController {
   }
 
   _getRemoteAddress() {
+    if(userProfile.value.presentAddressId == null)return;
     addressRepository?.receiveData(AllUrl.getAddressUrl(userProfile.value.presentAddressId ?? (loggedUserDTO?.loggedUserProfile?.presentAddressId ?? 0))).then((value) => {
           if (value != null && value is Address)
             {
