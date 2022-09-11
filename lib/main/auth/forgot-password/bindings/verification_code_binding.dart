@@ -1,3 +1,4 @@
+import 'package:cmed_user_app_flutter/main/auth/signup/data/sign_up_repository.dart';
 import 'package:get/get.dart';
 import 'package:get/get_core/src/get_main.dart';
 
@@ -17,6 +18,7 @@ class VerificationCodeBinding extends BaseBinding {
 
     Get.put(VerificationCodeDataProvider());
     Get.put(VerificationCodeRepository(Get.find<VerificationCodeDataProvider>()));
-    Get.put(VerificationCodeController(repository: Get.find<VerificationCodeRepository>()));
+    Get.put(VerificationCodeController(repository: Get.find<VerificationCodeRepository>(),
+        signUpRepository: Get.find<SignUpRepository>()));
   }
 }
