@@ -23,12 +23,14 @@ class ManageFamilyMemberController extends IBaseController {
   @override
   void onInit() {
     super.onInit();
+    familyMemberList.clear();
     generateRelationList();
     generateBloodGroupList();
     getFamilyMember();
   }
 
   getFamilyMember() {
+    familyMemberList.clear();
     if(getStorage.read(PrefKey.keyFamilyMemberList)!=null) {
       var fmList = jsonDecode(getStorage.read(PrefKey.keyFamilyMemberList));
       familyMemberList.value =  List<FamilyMember>.from(fmList.map((model) => FamilyMember.fromJson(model)));
@@ -64,6 +66,7 @@ class ManageFamilyMemberController extends IBaseController {
 
         }
         getStorage.write(PrefKey.keyFamilyMemberList, jsonEncode(value));
+        familyMemberList.clear();
         familyMemberList.value = value;
       }
     });

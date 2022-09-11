@@ -29,7 +29,8 @@ class ScreeningReportList extends GetView<ScreeningReportListController> {
               height: 8,
             ),
             Padding(
-              padding: const EdgeInsets.symmetric(horizontal: 12.0, vertical: 8),
+              padding:
+                  const EdgeInsets.symmetric(horizontal: 12.0, vertical: 8),
               child: CMEDFromToDatePicker(
                 selectFromDate: controller.fromDate,
                 selectToDate: controller.toDate,
@@ -54,7 +55,8 @@ class ScreeningReportList extends GetView<ScreeningReportListController> {
             Visibility(
               visible: false,
               child: Padding(
-                padding: const EdgeInsets.symmetric(horizontal: 12.0, vertical: 2),
+                padding:
+                    const EdgeInsets.symmetric(horizontal: 12.0, vertical: 2),
                 child: CMEDFilteringAndSortOption(
                   SizedBox(
                     width: MediaQuery.of(context).size.width,
@@ -74,7 +76,8 @@ class ScreeningReportList extends GetView<ScreeningReportListController> {
             ),
             Obx(
               () => Visibility(
-                visible: controller.isLoading.value || controller.screeningReportList.isNotEmpty,
+                visible: controller.isLoading.value ||
+                    controller.screeningReportList.isNotEmpty,
                 child: Expanded(
                   child: Stack(
                     children: [
@@ -84,39 +87,55 @@ class ScreeningReportList extends GetView<ScreeningReportListController> {
                           return ItemScreeningReport(
                             controller.screeningReportList[index],
                             onClickAction: () => {
-                              Get.toNamed(ScreeningReportDetails.PATH, arguments: [
-                                {"screeningReport": controller.screeningReportList[index]}
-                              ])
+                              Get.toNamed(ScreeningReportDetails.PATH,
+                                  arguments: [
+                                    {
+                                      "screeningReport":
+                                          controller.screeningReportList[index]
+                                    }
+                                  ])
                             },
                           );
                         },
                       ),
-                      Visibility(visible: controller.isLoading.value, child: const Center(child: CircularProgressIndicator())),
+                      Visibility(
+                          visible: controller.isLoading.value,
+                          child:
+                              const Center(child: CircularProgressIndicator())),
                     ],
                   ),
                 ),
               ),
             ),
             Obx(() => Visibility(
-                visible: !controller.isLoading.value && controller.screeningReportList.isEmpty,
+                visible: !controller.isLoading.value &&
+                    controller.screeningReportList.isEmpty,
                 child: const SizedBox(
                   height: 8.0,
                 ))),
             Obx(() => Visibility(
-                visible: !controller.isLoading.value && controller.screeningReportList.isEmpty,
+                visible: !controller.isLoading.value &&
+                    controller.screeningReportList.isEmpty,
                 child: NoDataView(
                   message: 'message_no_measurement'.tr,
                 ))),
-            Visibility(
-              visible: false,
-              child: Row(
-                children: [
-                  Expanded(
-                      child: Padding(
-                          padding: const EdgeInsets.symmetric(vertical: 12.0, horizontal: 12.0), child: CMEDWhiteIconElevatedButton('label_download'.tr, () => {}, Icons.calendar_today_outlined))),
-                  Expanded(child: Padding(padding: const EdgeInsets.symmetric(vertical: 4.0, horizontal: 12.0), child: CMEDWhiteIconElevatedButton('label_share'.tr, () => {}, Icons.share))),
-                ],
-              ),
+            Row(
+              children: [
+                Expanded(
+                    child: Padding(
+                        padding: const EdgeInsets.symmetric(
+                            vertical: 12.0, horizontal: 12.0),
+                        child: CMEDWhiteIconElevatedButton('label_download'.tr,
+                            () => {
+                          controller.downloadFile()
+                            }, Icons.calendar_today_outlined))),
+                Expanded(
+                    child: Padding(
+                        padding: const EdgeInsets.symmetric(
+                            vertical: 4.0, horizontal: 12.0),
+                        child: CMEDWhiteIconElevatedButton(
+                            'label_share'.tr, () => {}, Icons.share))),
+              ],
             ),
           ],
         ),

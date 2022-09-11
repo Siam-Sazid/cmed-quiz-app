@@ -7,6 +7,7 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
 import '../../../../../../api/all_url.dart';
+import '../../../../../../api/api_constant.dart';
 import '../../../../../../enum/gender_enum.dart';
 import '../../../../../../utils/toast_utils.dart';
 import '../../../../../masterdata/domain/dto/master_data_dto.dart';
@@ -138,8 +139,11 @@ class RegisterFamilyMemberController extends ManageFamilyMemberController {
     familyMemberRepository?.addFamilyMember(AllUrl.addFamilyMemberUrl(),dataToSend).then((value) {
       if (value != null && value is FamilyMember) {
         isSuccess.value = true;
-      } else {
+        getFamilyMember();
+      } else if(value!=null && value is int && value == ApiConstant.RESPONSE_CODE_ALREADY_EXIST){
         isSuccess.value = false;
+        CMEDToastUtils.showErrorToast('error_message_user_already_registered_with_this_phone_number'.tr);
+      }else {
         CMEDToastUtils.showErrorToast('error_massage_something_wrong'.tr);
       }
       isLoading.value = false;

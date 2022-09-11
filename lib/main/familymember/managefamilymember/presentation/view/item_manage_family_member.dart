@@ -1,10 +1,10 @@
+import 'package:age_calculator/age_calculator.dart';
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:cmed_user_app_flutter/main/familymember/domain/dto/family_member_dto.dart';
 import 'package:cmed_user_app_flutter/utils/utils.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:get/get.dart';
-import 'package:get/get_core/src/get_main.dart';
 import '../../../../../utils/color_util.dart';
 import '../../../../../utils/text_utils.dart';
 import 'edit_family_member_page.dart';
@@ -81,7 +81,7 @@ class ItemManageFamilyMember extends StatelessWidget {
                       height: 4,
                     ),
                     Text(
-                      "Age: ${familyMember.ageInText ?? ''}",
+                      "Age: ${familyMember.ageInText ?? AgeCalculator.age(DateTime.fromMillisecondsSinceEpoch(familyMember.birthday ?? 0)).years}",
                       style: CMEDTextUtils.listItemSubTitleTextStyle,
                     ),
 

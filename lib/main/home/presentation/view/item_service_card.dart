@@ -46,13 +46,18 @@ class _ItemServiceCardState extends State<ItemServiceCard> {
               const SizedBox(
                 height: 4,
               ),
-              Text(widget.label ?? "",
-                overflow: TextOverflow.ellipsis,
-                  style:
-                      const TextStyle(fontSize: 12, color: CMEDColor.blackColor),maxLines: 1,),
-              Text(widget.subTitle ?? "",
-                  style:
-                  const TextStyle(fontSize: 12, color: CMEDColor.blackColor),maxLines: 1,),
+              Center(
+                child: Text(widget.label ?? "",
+                  overflow: TextOverflow.ellipsis,
+                    style:
+                        const TextStyle(fontSize: 11, color: CMEDColor.blackColor),maxLines: 2,),
+              ),
+              Visibility(
+                visible: widget.subTitle!=null ,
+                child: Text(widget.subTitle ?? "",
+                    style:
+                    const TextStyle(fontSize: 11, color: CMEDColor.blackColor),maxLines: 1,),
+              ),
 
             ],
           ),

@@ -1,4 +1,5 @@
 import 'package:cmed_user_app_flutter/main/masterdata/domain/dto/master_data_dto.dart';
+import 'package:cmed_user_app_flutter/utils/utils.dart';
 import 'package:flutter/material.dart';
 import '../../../../base/base_dto.dart';
 import '../../../../common/dto/location_dto.dart';
@@ -337,12 +338,7 @@ class MeasurementDTO extends BaseDTO {
                   : 2) ??
           "";
     } else if (measurementTypeCodeId == MeasurementType.BMI.value) {
-      value = inputs![BmiAttribute.HEIGHT.name]?.toStringAsFixed(
-              inputs![BmiAttribute.HEIGHT.name]?.truncateToDouble() ==
-                      inputs![BmiAttribute.HEIGHT.name]
-                  ? 0
-                  : 2) ??
-          "";
+      value ="${Utils.getFeetFromCentimeter(inputs![BmiAttribute.HEIGHT.name]?.truncateToDouble())}' ${Utils.getInchFromCentimeter(inputs![BmiAttribute.HEIGHT.name]).toStringAsFixed(1)}''".replaceAll(".00", "");
     } else if (measurementTypeCodeId == MeasurementType.SpO2.value) {
       value = inputs![SPO2Attribute.SPO2.name]?.toStringAsFixed(
               inputs![SPO2Attribute.SPO2.name]?.truncateToDouble() ==

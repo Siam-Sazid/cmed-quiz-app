@@ -169,6 +169,7 @@ class HomePage extends GetView<HomeController> {
                                       "assets/images/familymember/ic_family.svg",
                                       subTitle: 'Member',
                                       onClickAction: () => {
+                                        controller.getFamilyMember(),
                                         showFamilyMemberList((item) {
                                           FamilyMember fm = item;
                                           controller.setSelectedUserDTO(fm.toLoggedUserDTO());
