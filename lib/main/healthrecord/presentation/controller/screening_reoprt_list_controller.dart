@@ -31,8 +31,7 @@ class ScreeningReportListController extends IBaseController {
   DateTime fromDate = CustomDateUtils.getThisMonthsFirstDate();
   DateTime toDate = DateTime.now();
 
-  ScreeningReportListController(
-      {required this.repository, this.uploadDownloadRepository});
+  ScreeningReportListController({required this.repository, this.uploadDownloadRepository});
 
   @override
   void onInit() {

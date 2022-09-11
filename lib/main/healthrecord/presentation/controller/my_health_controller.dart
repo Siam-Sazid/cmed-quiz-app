@@ -29,9 +29,7 @@ class MyHealthController extends IBaseController {
   @override
   void onInit() {
     super.onInit();
-    height.value =
-        "${Utils.getFeetFromCentimeter(selectedUserDTO?.loggedUserProfile?.height)}' ${Utils.getInchFromCentimeter(selectedUserDTO?.loggedUserProfile?.height).toStringAsFixed(2)}''"
-            .replaceAll(".00", "");
+    height.value = "${Utils.getFeetFromCentimeter(selectedUserDTO?.loggedUserProfile?.height)}' ${Utils.getInchFromCentimeter(selectedUserDTO?.loggedUserProfile?.height).toStringAsFixed(2)}''".replaceAll(".00", "");
     getScreeningReports();
   }
 
