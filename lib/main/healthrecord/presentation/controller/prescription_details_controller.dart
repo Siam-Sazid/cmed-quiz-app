@@ -104,7 +104,7 @@ class PrescriptionDetailsController extends IBaseController {
   }
 
   String _getFileName() {
-    return "${prescription.value.patientName}_${prescription.value.patientId}_${prescription.value.id}.pdf";
+    return "${prescription.value.patientName}_${prescription.value.patientId}_${prescription.value.id}${prescription.value.createdAt}.pdf";
   }
 
   @pragma('vm:entry-point')
