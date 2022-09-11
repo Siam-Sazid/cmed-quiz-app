@@ -7,6 +7,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_downloader/flutter_downloader.dart';
 import 'package:fluttertoast/fluttertoast.dart';
 import 'package:get/get.dart';
+import 'package:share_plus/share_plus.dart';
 
 import '../../../../api/all_url.dart';
 import '../../../../base/base_controller.dart';
@@ -21,8 +22,8 @@ class ScreeningReportDetailsController extends IBaseController {
   dynamic argumentData = Get.arguments;
 
   var screeningReport = MeasurementDTO().obs;
-  
-  var isShare = false.obs;
+
+  var isDownload = false.obs;
 
   late String _localPath;
   final ReceivePort _port = ReceivePort();
@@ -41,14 +42,8 @@ class ScreeningReportDetailsController extends IBaseController {
     _prepare();
   }
 
-
   String getScreeningReportDownloadLink() {
-    return "${Environment.environment?.baseUrl}${AllUrl.getMeasurementReportFileUrl(
-        selectedUserDTO?.loggedUserProfile?.userId,
-        getStorage.read(PrefKey.keyAccessToken),
-        screeningReport.value.measuredAt,
-        screeningReport.value.measuredAt,
-        screeningReport.value.measurementTypeCode?.toUpperCase())}";
+    return "${Environment.environment?.baseUrl}${AllUrl.getMeasurementReportFileUrl(selectedUserDTO?.loggedUserProfile?.userId, getStorage.read(PrefKey.keyAccessToken), screeningReport.value.measuredAt, screeningReport.value.measuredAt, screeningReport.value.measurementTypeCode?.toUpperCase())}";
   }
 
   Future<void> _prepare() async {
@@ -67,49 +62,58 @@ class ScreeningReportDetailsController extends IBaseController {
     }
   }
 
-  Future<void> downloadFile() async {
+  Future<void> _downloadFile() async {
     await FlutterDownloader.enqueue(
       url: getScreeningReportDownloadLink(),
       savedDir: _localPath,
-      saveInPublicStorage: true,
+      saveInPublicStorage: isDownload.value,
       fileName: _getFileName(),
-      showNotification: true,
+      showNotification: isDownload.value,
       // show download progress in status bar (for Android)
-      openFileFromNotification:
-      true, // click on notification to open downloaded file (for Android)
+      openFileFromNotification: isDownload.value,
+      // click on notification to open downloaded file (for Android)
     );
   }
 
   Future<void> download() async {
-    if(screeningReport.value.id == null) {
-      Fluttertoast.showToast(msg: 'msg_nothing_to_download'.tr, backgroundColor: CMEDColor.colorRed);
+    if (screeningReport.value.id == null) {
+      Fluttertoast.showToast(
+          msg: 'msg_nothing_to_download'.tr,
+          backgroundColor: CMEDColor.colorRed);
       return;
     }
-    downloadFile();
+    Fluttertoast.showToast(msg: 'msg_download_started'.tr);
+    isDownload.value = true;
+    _downloadFile();
   }
 
   Future<void> shareFile() async {
-    if(screeningReport.value.id == null) {
-      Fluttertoast.showToast(msg: 'msg_nothing_to_download'.tr, backgroundColor: CMEDColor.colorRed);
+    if (screeningReport.value.id == null) {
+      Fluttertoast.showToast(
+          msg: 'msg_nothing_to_share'.tr, backgroundColor: CMEDColor.colorRed);
       return;
     }
-    isShare.value = true;
-    downloadFile();
+    isDownload.value = false;
+    _downloadFile();
   }
 
   String _getFileName() {
-    return "${'label_screening_report'.tr}:${selectedUserDTO?.firstName}:${CustomDateUtils.format(screeningReport.value.measuredAt)}.pdf";
+    if (isDownload.value) {
+      return "${'label_screening_report'.tr}:${selectedUserDTO?.firstName}:${CustomDateUtils.format(screeningReport.value.measuredAt)}.pdf";
+    } else {
+      return "${screeningReport.value.userFullName}_${screeningReport.value.id}_${screeningReport.value.measuredAt}.pdf";
+    }
   }
 
   @pragma('vm:entry-point')
   static void downloadCallback(
-      String id,
-      DownloadTaskStatus status,
-      int progress,
-      ) {
+    String id,
+    DownloadTaskStatus status,
+    int progress,
+  ) {
     print(
       'Callback on background isolate: '
-          'task ($id) is in status ($status) and process ($progress)',
+      'task ($id) is in status ($status) and process ($progress)',
     );
 
     IsolateNameServer.lookupPortByName('downloader_send_port')
@@ -139,16 +143,20 @@ class ScreeningReportDetailsController extends IBaseController {
 
       print(
         'Callback on UI isolate: '
-            'task ($taskId) is in status ($status) and process ($progress)',
+        'task ($taskId) is in status ($status) and process ($progress)',
       );
-      if (status.value == DownloadTaskStatus.complete.value && progress == 100) {
-        if(isShare.value) {
-          // Share.shareFiles(['$_localPath/${_getFileName()}'], text: 'Share ${selectedUserDTO?.firstName}\'s measurement');
-        } else {
+      if (status.value == DownloadTaskStatus.complete.value &&
+          progress == 100) {
+        if (isDownload.value) {
           Fluttertoast.showToast(
               msg: 'msg_download_complete'.tr,
               backgroundColor: CMEDColor.colorGreen,
               toastLength: Toast.LENGTH_LONG);
+          isDownload.value = false;
+        } else {
+          Share.shareFiles(
+            ['$_localPath/${_getFileName()}'],
+          );
         }
       }
     });

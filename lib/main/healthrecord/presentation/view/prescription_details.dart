@@ -1,5 +1,8 @@
+import 'dart:io';
+
 import 'package:cmed_user_app_flutter/widget/cmed_white_elevated_icon_button.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_pdfview/flutter_pdfview.dart';
 import 'package:get/get.dart';
 
 import '../../../../widget/cmed_header_with_back.dart';
@@ -23,8 +26,37 @@ class PrescriptionDetails extends GetView<PrescriptionDetailsController> {
             const SizedBox(
               height: 8,
             ),
-            // Obx(() => Expanded(
-            //     child: SfPdfViewer.network(controller.prescriptionLink.value,))),
+            Expanded(
+              child: Obx(() =>
+                  Stack(
+                    alignment: Alignment.center,
+                    children: [ Visibility(
+                        visible: controller.filePath.value.isNotEmpty,
+                        child: PDFView(
+                      filePath: File(controller.filePath.value).path,
+                      enableSwipe: true,
+                      swipeHorizontal: true,
+                      autoSpacing: false,
+                      pageFling: false,
+                      onRender: (_pages) {
+                      },
+                      onError: (error) {
+                        print(error.toString());
+                      },
+                      onPageError: (page, error) {
+                        print('$page: ${error.toString()}');
+                      },
+                      onViewCreated: (PDFViewController pdfViewController) {
+
+                      },
+                    )),
+                      Visibility(
+                          visible: controller.isLoading.value,
+                          child: const CircularProgressIndicator())
+                    ]
+                  ),
+              ),
+            ),
             Row(
               children: [
                 Expanded(
@@ -33,14 +65,16 @@ class PrescriptionDetails extends GetView<PrescriptionDetailsController> {
                             vertical: 12.0, horizontal: 12.0),
                         child: CMEDWhiteIconElevatedButton('label_download'.tr,
                             () {
-                          controller.downloadFile();
+                          controller.download();
                             }, Icons.calendar_today_outlined))),
                 Expanded(
                     child: Padding(
                         padding: const EdgeInsets.symmetric(
                             vertical: 4.0, horizontal: 12.0),
                         child: CMEDWhiteIconElevatedButton(
-                            'label_share'.tr, () => {}, Icons.share))),
+                            'label_share'.tr, () => {
+                              controller.shareFile()
+                        }, Icons.share))),
               ],
             ),
           ],
