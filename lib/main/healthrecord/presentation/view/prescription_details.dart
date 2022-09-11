@@ -1,7 +1,6 @@
 import 'package:cmed_user_app_flutter/widget/cmed_white_elevated_icon_button.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-import 'package:syncfusion_flutter_pdfviewer/pdfviewer.dart';
 
 import '../../../../widget/cmed_header_with_back.dart';
 import '../controller/prescription_details_controller.dart';
@@ -24,8 +23,8 @@ class PrescriptionDetails extends GetView<PrescriptionDetailsController> {
             const SizedBox(
               height: 8,
             ),
-            Obx(() => Expanded(
-                child: SfPdfViewer.network(controller.prescriptionLink.value,))),
+            // Obx(() => Expanded(
+            //     child: SfPdfViewer.network(controller.prescriptionLink.value,))),
             Row(
               children: [
                 Expanded(

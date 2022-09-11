@@ -36,12 +36,12 @@ dependencies:
   url_launcher: ^6.1.5
   marquee: ^2.2.3
   file: ^6.1.4
-  syncfusion_flutter_pdfviewer: ^20.2.44-beta
   flutter_html: ^3.0.0-alpha.3
   path_provider: ^2.0.11
   android_path_provider: ^0.3.0
   device_info_plus: ^4.1.2
   flutter_downloader: ^1.8.3
+  flutter_pdfview: ^1.2.1
 
 dev_dependencies:
   flutter_test:

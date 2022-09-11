@@ -21,6 +21,8 @@ class ScreeningReportDetailsController extends IBaseController {
   dynamic argumentData = Get.arguments;
 
   var screeningReport = MeasurementDTO().obs;
+  
+  var isShare = false.obs;
 
   late String _localPath;
   final ReceivePort _port = ReceivePort();
@@ -66,11 +68,6 @@ class ScreeningReportDetailsController extends IBaseController {
   }
 
   Future<void> downloadFile() async {
-    if(screeningReport.value.id == null) {
-      Fluttertoast.showToast(msg: 'msg_nothing_to_download'.tr, backgroundColor: CMEDColor.colorRed);
-      return;
-    }
-    Fluttertoast.showToast(msg: 'msg_download_started'.tr);
     await FlutterDownloader.enqueue(
       url: getScreeningReportDownloadLink(),
       savedDir: _localPath,
@@ -81,6 +78,23 @@ class ScreeningReportDetailsController extends IBaseController {
       openFileFromNotification:
       true, // click on notification to open downloaded file (for Android)
     );
+  }
+
+  Future<void> download() async {
+    if(screeningReport.value.id == null) {
+      Fluttertoast.showToast(msg: 'msg_nothing_to_download'.tr, backgroundColor: CMEDColor.colorRed);
+      return;
+    }
+    downloadFile();
+  }
+
+  Future<void> shareFile() async {
+    if(screeningReport.value.id == null) {
+      Fluttertoast.showToast(msg: 'msg_nothing_to_download'.tr, backgroundColor: CMEDColor.colorRed);
+      return;
+    }
+    isShare.value = true;
+    downloadFile();
   }
 
   String _getFileName() {
@@ -127,12 +141,15 @@ class ScreeningReportDetailsController extends IBaseController {
         'Callback on UI isolate: '
             'task ($taskId) is in status ($status) and process ($progress)',
       );
-      if (status.value == DownloadTaskStatus.complete.value &&
-          progress == 100) {
-        Fluttertoast.showToast(
-            msg: 'msg_download_complete'.tr,
-            backgroundColor: CMEDColor.colorGreen,
-            toastLength: Toast.LENGTH_LONG);
+      if (status.value == DownloadTaskStatus.complete.value && progress == 100) {
+        if(isShare.value) {
+          // Share.shareFiles(['$_localPath/${_getFileName()}'], text: 'Share ${selectedUserDTO?.firstName}\'s measurement');
+        } else {
+          Fluttertoast.showToast(
+              msg: 'msg_download_complete'.tr,
+              backgroundColor: CMEDColor.colorGreen,
+              toastLength: Toast.LENGTH_LONG);
+        }
       }
     });
   }
