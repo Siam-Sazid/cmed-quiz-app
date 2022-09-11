@@ -1,5 +1,6 @@
 import 'package:cmed_user_app_flutter/main/auth/forgot-password/presentation/controller/verification_code_controller.dart';
 import 'package:cmed_user_app_flutter/main/auth/signup/domain/sign_up_dto.dart';
+import 'package:flutter/cupertino.dart';
 import 'package:get/get_connect/connect.dart';
 import '../../../../api/all_url.dart';
 import '../../../../data/api_data_provider.dart';
@@ -17,14 +18,11 @@ class VerificationCodeDataProvider extends IRemoteDataProvider {
   }
 
   @override
-  Future<Response<LoginResponseDTO>?> receiveData(String path) async  {
-    initDecoder((data) =>  LoginResponseDTO.fromJson(data));
-    final Response<LoginResponseDTO>? response = await postData<LoginResponseDTO>(path, SignUpDTO);
-    if(response != null && response.isOk && response.body?.accessToken!=null){
-      getStorage.write(PrefKey.keyAccessToken,response.body?.accessToken);
-      initDecoder((data) =>  UserProfile.fromJson(data));
-      final Response<UserProfile>? profileResponse = await getDataWithAuthorization<UserProfile>(AllUrl.getProfileUrl());
-      response.body?.loggedUserProfile = profileResponse?.body;
+  Future<Response<dynamic>?> receiveData(String path) async {
+    initDecoder((data) => data);
+    final Response<dynamic>? response = await getData<dynamic>(path);
+    if (response != null && response.isOk) {
+      debugPrint("response:$response");
     }
     return response;
   }

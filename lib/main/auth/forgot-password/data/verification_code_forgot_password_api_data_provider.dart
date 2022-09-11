@@ -1,12 +1,8 @@
-import 'package:cmed_user_app_flutter/main/auth/forgot-password/presentation/controller/verification_code_controller.dart';
-import 'package:cmed_user_app_flutter/main/auth/signup/domain/sign_up_dto.dart';
+
+import 'package:flutter/cupertino.dart';
 import 'package:get/get_connect/connect.dart';
-import '../../../../api/all_url.dart';
 import '../../../../data/api_data_provider.dart';
-import '../../../../prefkey/pref_key.dart';
-import '../../login/domain/dto/login_response_dto.dart';
-import '../../login/domain/dto/user_dto.dart';
-import '../../login/domain/dto/user_profile_dto.dart';
+
 
 class VerificationCodeForgotPasswordDataProvider extends IRemoteDataProvider {
   @override
@@ -16,16 +12,21 @@ class VerificationCodeForgotPasswordDataProvider extends IRemoteDataProvider {
 
   }
 
+
   @override
-  Future receiveData(String path) {
-    // TODO: implement receiveData
-    throw UnimplementedError();
+  Future<Response<dynamic>?> receiveData(String path) async {
+    initDecoder((data) => data);
+    final Response<dynamic>? response = await getData<dynamic>(path);
+    if (response != null && response.isOk) {
+      debugPrint("response:$response");
+    }
+    return response;
   }
 
   @override
-  Future sendData(String param, data) {
-    // TODO: implement sendData
-    throw UnimplementedError();
+  Future<Response<dynamic>> sendData(String path,data) async {
+    initDecoder((data) => data);
+    return postData<dynamic>(path, data);
   }
 
     
