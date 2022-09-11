@@ -76,7 +76,7 @@ class PrescriptionDetailsController extends IBaseController {
   }
 
   Future<void> _downloadFile() async {
-    Fluttertoast.showToast(msg: 'msg_download_started'.tr);
+    isLoading.value = true;
     await FlutterDownloader.enqueue(
       url: prescriptionLink.value,
       savedDir: _localPath,
