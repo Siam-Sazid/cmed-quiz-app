@@ -63,6 +63,7 @@ class ScreeningReportDetailsController extends IBaseController {
   }
 
   Future<void> _downloadFile() async {
+    isLoading.value = true;
     await FlutterDownloader.enqueue(
       url: getScreeningReportDownloadLink(),
       savedDir: _localPath,
@@ -147,6 +148,7 @@ class ScreeningReportDetailsController extends IBaseController {
       );
       if (status.value == DownloadTaskStatus.complete.value &&
           progress == 100) {
+        isLoading.value = false;
         if (isDownload.value) {
           Fluttertoast.showToast(
               msg: 'msg_download_complete'.tr,
