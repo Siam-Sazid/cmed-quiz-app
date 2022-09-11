@@ -19,16 +19,10 @@ class FamilyMemberOtpVerificationCodeController extends ManageFamilyMemberContro
 
   var isUserAdd = false.obs;
   var isSendOtpVisible = false.obs;
+  var isButtonVisible = false.obs;
   var tokenMatch = ''.obs;
 
   final GlobalKey<FormState> otpVerificationFormKey = GlobalKey<FormState>();
-  late TextEditingController otpControllerOne;
-  late TextEditingController otpControllerTwo;
-  late TextEditingController otpControllerThree;
-  late TextEditingController otpControllerFour;
-  late TextEditingController otpControllerFive;
-  late TextEditingController otpControllerSix;
-
 
   dynamic argumentData = Get.arguments;
   var familyMemberOtpResponse = FamilyMemberOTPResponse().obs;
@@ -39,6 +33,7 @@ class FamilyMemberOtpVerificationCodeController extends ManageFamilyMemberContro
   var houseHoldId;
   var isExistingUser = '';
   FamilyMember? familyMember;
+  var otp;
 
   FamilyMemberOTPResponse? familyMemberOTPResponse;
   FamilyMemberOtpVerificationCodeController({required familyMemberRepository}) : super(familyMemberRepository: familyMemberRepository);
@@ -48,12 +43,6 @@ class FamilyMemberOtpVerificationCodeController extends ManageFamilyMemberContro
   @override
   void onInit() {
     super.onInit();
-    otpControllerOne = TextEditingController();
-    otpControllerTwo = TextEditingController();
-    otpControllerThree = TextEditingController();
-    otpControllerFour = TextEditingController();
-    otpControllerFive = TextEditingController();
-    otpControllerSix = TextEditingController();
     phoneNumber = argumentData[KEY_PHONE_NUMBER];
     familyMemberOtpResponse.value = argumentData[KEY_FAMILY_MEMBER_OTP_RESPONSE];
     isExistingUser = argumentData[KEY_IS_EXISTING_USER];
@@ -79,8 +68,8 @@ class FamilyMemberOtpVerificationCodeController extends ManageFamilyMemberContro
     });
   }
   otpCheck() {
-    var token = otpControllerOne.text.trim() + otpControllerTwo.text.trim() + otpControllerThree.text.trim() + otpControllerFour.text.trim() + otpControllerFive.text.trim() + otpControllerSix.text.trim();
-    if(token == familyMemberOtpResponse.value.verificationCode || (familyMemberOTPResponse!= null && token == familyMemberOTPResponse?.verificationCode)){
+    // var token = otpControllerOne.text.trim() + otpControllerTwo.text.trim() + otpControllerThree.text.trim() + otpControllerFour.text.trim() + otpControllerFive.text.trim() + otpControllerSix.text.trim();
+    if(otp == familyMemberOtpResponse.value.verificationCode || (familyMemberOTPResponse!= null && otp == familyMemberOTPResponse?.verificationCode)){
       tokenMatch.value = 'true';
       if(isExistingUser == "true"){
         familyMember = FamilyMember(

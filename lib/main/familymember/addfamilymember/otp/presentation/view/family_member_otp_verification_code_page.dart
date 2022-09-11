@@ -12,6 +12,8 @@ import 'package:get/get_state_manager/src/simple/get_view.dart';
 import '../../../../../../utils/color_util.dart';
 import '../../../../../../widget/cmed_text_field_for_otp.dart';
 import '../../../../../../widget/cmed_white_elevated_button.dart';
+import '../../../../../../widget/otp/otp_field.dart';
+import '../../../../../../widget/otp/style.dart';
 import '../../../presentation/view/add_family_member_page.dart';
 import '../../../registerfamilymember/presentation/view/register_family_member_page.dart';
 import '../controller/family_member_otp_verification_code_controller.dart';
@@ -77,80 +79,30 @@ class FamilyMemebrOtpVerificationCodePage extends GetView<FamilyMemberOtpVerific
                         const SizedBox(
                           height: 24.0,
                         ),
-                        Padding(
-                          padding: const EdgeInsets.symmetric(horizontal: 32.0),
-                          child: Row(
-                            children: [
-                              Expanded(
-                                flex: 1,
-                                child: CMEDTextFieldForOtp(
-                                  "",
-                                  textEditingController: controller.otpControllerOne,
-                                ),
-                              ),
-                              const SizedBox(
-                                width: 8,
-                              ),
-                              Expanded(
-                                flex: 1,
-                                child: CMEDTextFieldForOtp(
-                                  "",
-                                  textEditingController: controller.otpControllerTwo,
-                                ),
-                              ),
-                              const SizedBox(
-                                width: 8,
-                              ),
-                              Expanded(
-                                flex: 1,
-                                child: CMEDTextFieldForOtp(
-                                  "",
-                                  textEditingController: controller.otpControllerThree,
-                                ),
-                              ),
-                              const SizedBox(
-                                width: 8,
-                              ),
-                              Expanded(
-                                flex: 1,
-                                child: CMEDTextFieldForOtp(
-                                  "",
-                                  textEditingController: controller.otpControllerFour,
-                                ),
-                              ),
-                              const SizedBox(
-                                width: 8,
-                              ),
-                              Expanded(
-                                flex: 1,
-                                child: CMEDTextFieldForOtp(
-                                  "",
-                                  textEditingController: controller.otpControllerFive,
-                                ),
-                              ),
-                              const SizedBox(
-                                width: 8,
-                              ),
-                              Expanded(
-                                flex: 1,
-                                child: TextFormField(
-                                    controller: controller.otpControllerSix,
-                                    textAlignVertical: TextAlignVertical.center,
-                                    keyboardType: TextInputType.number,
-                                    maxLength: 1,
-                                    textAlign: TextAlign.center,
-                                    textInputAction: TextInputAction.done,
-                                    style: const TextStyle(color: CMEDColor.textFieldTextColor, fontSize: 14),
-                                    obscureText: false,
-                                    decoration: const InputDecoration(
-                                        counterText: "",
-                                        border: InputBorder.none,
-                                        hintStyle: TextStyle(color: CMEDColor.textFieldHintColor, fontSize: 14),
-                                        fillColor: CMEDColor.accentBackgroundColor,
-                                        filled: true)),
-                              ),
-                            ],
-                          ),
+                        Row(
+                          children: [
+                            OTPTextField(
+                              // controller: controller.otpController,
+                                length: 6,
+                                width: MediaQuery.of(context).size.width,
+                                textFieldAlignment: MainAxisAlignment.spaceEvenly,
+                                fieldWidth: 45,
+                                fieldStyle: FieldStyle.box,
+                                outlineBorderRadius: 4,
+                                style: const TextStyle(color: CMEDColor.textFieldTextColor,fontSize: 14),
+                                onChanged: (pin) {
+                                  print("Changed: $pin");
+                                  controller.otp = pin;
+                                  if(controller.otp.length == 6){
+                                    controller.isButtonVisible.value = true;
+                                  }else{
+                                    controller.isButtonVisible.value = false;
+                                  }
+                                },
+                                onCompleted: (pin) {
+                                  print("Completed: $pin");
+                                }),
+                          ],
                         ),
                         const SizedBox(
                           height: 16.0,
@@ -161,8 +113,8 @@ class FamilyMemebrOtpVerificationCodePage extends GetView<FamilyMemberOtpVerific
                           crossAxisAlignment: CrossAxisAlignment.center,
                           //Center Row contents vertically,
                           children: [
-                            const Text("Didn’t get the code?",
-                                style: TextStyle(
+                             Text('label_didnt_get_code'.tr,
+                                style: const TextStyle(
                                   fontSize: 14,
                                   color: CMEDColor.blackColor,
                                   fontWeight: FontWeight.bold,
@@ -189,51 +141,54 @@ class FamilyMemebrOtpVerificationCodePage extends GetView<FamilyMemberOtpVerific
                         const SizedBox(
                           height: 24.0,
                         ),
-                        Padding(
-                          padding: const EdgeInsets.symmetric(vertical: 8.0, horizontal: 12.0),
-                          child: Stack(
-                            children: [
-                              Row(
-                                children: [
-                                  Expanded(
-                                    child: CMEDWhiteElevatedButton(
-                                      'label_register'.tr,
-                                      () => {
-                                        controller.otpCheck()
-                                        // Get.toNamed(ChangedPasswordPage.PATH),
-                                      },
+                        Visibility(
+                          visible: controller.isButtonVisible.value,
+                          child: Padding(
+                            padding: const EdgeInsets.symmetric(vertical: 8.0, horizontal: 12.0),
+                            child: Stack(
+                              children: [
+                                Row(
+                                  children: [
+                                    Expanded(
+                                      child: CMEDWhiteElevatedButton(
+                                        'label_register'.tr,
+                                        () => {
+                                          controller.otpCheck()
+                                          // Get.toNamed(ChangedPasswordPage.PATH),
+                                        },
+                                      ),
                                     ),
-                                  ),
-                                ],
-                              ),
-                              Obx(() {
-                                if (controller.tokenMatch.value == 'true') {
-                                  if (controller.isExistingUser == 'true') {
-                                    Future.delayed(Duration.zero, () async {
-                                      Get.off(
-                                        HomePage(),
-                                        binding: HomeBinding(),
-                                      );
-                                    });
-                                  } else {
-                                    Future.delayed(Duration.zero, () async {
-                                      Get.off(RegisterFamilyMemberPage(), binding: RegisterFamilyMemberBinding(), arguments: {
-                                        KEY_PHONE_NUMBER: controller.phoneNumber,
-                                        KEY_HOUSEHOLD_ID: controller.houseHoldId,
-                                        KEY_RELATION_DTO: controller.relationObject,
+                                  ],
+                                ),
+                                Obx(() {
+                                  if (controller.tokenMatch.value == 'true') {
+                                    if (controller.isExistingUser == 'true') {
+                                      Future.delayed(Duration.zero, () async {
+                                        Get.off(
+                                          HomePage(),
+                                          binding: HomeBinding(),
+                                        );
                                       });
+                                    } else {
+                                      Future.delayed(Duration.zero, () async {
+                                        Get.off(RegisterFamilyMemberPage(), binding: RegisterFamilyMemberBinding(), arguments: {
+                                          KEY_PHONE_NUMBER: controller.phoneNumber,
+                                          KEY_HOUSEHOLD_ID: controller.houseHoldId,
+                                          KEY_RELATION_DTO: controller.relationObject,
+                                        });
+                                      });
+                                    }
+                                  } else if (controller.tokenMatch.value == 'false') {
+                                    Future.delayed(Duration.zero, () async {
+                                      ScaffoldMessenger.of(context).showSnackBar( SnackBar(
+                                        content: Text('error_message_otp_dose_not_match'.tr, textAlign: TextAlign.center, style: TextStyle(color: CMEDColor.colorRed)),
+                                      ));
                                     });
                                   }
-                                } else if (controller.tokenMatch.value == 'false') {
-                                  Future.delayed(Duration.zero, () async {
-                                    ScaffoldMessenger.of(context).showSnackBar(const SnackBar(
-                                      content: Text('OTP does not match.', textAlign: TextAlign.center, style: TextStyle(color: CMEDColor.colorRed)),
-                                    ));
-                                  });
-                                }
-                                return Visibility(visible: controller.isLoading.value, child: const Center(child: CircularProgressIndicator()));
-                              }),
-                            ],
+                                  return Visibility(visible: controller.isLoading.value, child: const Center(child: CircularProgressIndicator()));
+                                }),
+                              ],
+                            ),
                           ),
                         ),
                         const SizedBox(

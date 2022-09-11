@@ -32,6 +32,10 @@ class AllUrl {
     return "api/v6/register/verify?identity=$identity";
   }
 
+  static String getOTPVerify(String userName,String identity,){
+    return "api/v6/validate-token?username=$userName&token=$identity";
+  }
+
   static String getForgotPasswordOTP(String identity){
     return "api/v6/reset-password?username=$identity";
   }

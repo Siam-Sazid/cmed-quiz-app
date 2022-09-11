@@ -14,14 +14,14 @@ class VerificationCodeRepository implements IBaseRepository {
   VerificationCodeRepository(this.provider);
 
   @override
-  Future<LoginResponseDTO?> receiveData(String param)  async {
+  Future<bool?> receiveData(String param) async {
     try{
-      final  response = await provider.receiveData(param);
-      if(response==null)return null;
-      if (response.status.hasError) {
+      final Response<dynamic> response = await provider.receiveData(param);
+      if(response==null)return null ;
+      if (response.status.hasError || response.statusCode == 204) {
         return null;
       }else {
-        return response.body;
+        return response.isOk;
       }
     }catch (e){
       debugPrint("$e");
