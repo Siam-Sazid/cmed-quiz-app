@@ -130,8 +130,8 @@ class VerificationCodePage extends GetView<VerificationCodeController> {
                               ),
 
                               onEnd: () {
-                                print("Timer finished");
-                                controller.isSendOtpVisible.value == true;
+                                  Duration.zero;
+                                  controller.isSendOtpVisible.value = true;
                               },
                               timeTextStyle: const TextStyle(
                                   fontWeight: FontWeight.bold,
@@ -189,12 +189,18 @@ class VerificationCodePage extends GetView<VerificationCodeController> {
                               () {
                             return Visibility(
                               visible: controller.isSendOtpVisible.value,
-                              child: Text('label_send_the_code_again'.tr,
-                                  style: const TextStyle(
-                                    fontSize: 14,
-                                    color: CMEDColor.primaryColor,
-                                    fontWeight: FontWeight.bold,
-                                  )),
+                              child: InkWell(
+                                onTap:(){
+                                  controller.sendOTPagain();
+
+                              },
+                                child: Text('label_send_the_code_again'.tr,
+                                    style: const TextStyle(
+                                      fontSize: 14,
+                                      color: CMEDColor.primaryColor,
+                                      fontWeight: FontWeight.bold,
+                                    )),
+                              ),
                             );
                           },
                         ),

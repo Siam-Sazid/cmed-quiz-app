@@ -133,8 +133,8 @@ class VerificationCodeForgotPage extends GetView<VerificationCodeForgotControlle
                               ),
 
                               onEnd: () {
-                                print("Timer finished");
-                                controller.isSendOtpVisible.value == true;
+                                Duration.zero;
+                                controller.isSendOtpVisible.value = true;
 
                               },
                               timeTextStyle: const TextStyle(

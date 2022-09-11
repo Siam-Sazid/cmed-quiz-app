@@ -16,7 +16,7 @@ class SignUpRepository implements IBaseRepository{
     if(response == null )return null;
     debugPrint("response:$response");
     if (response.status.hasError) {
-       return null;
+       return response.statusText;
     }else {
       return response.body;
     }

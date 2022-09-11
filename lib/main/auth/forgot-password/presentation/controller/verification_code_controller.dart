@@ -41,6 +41,10 @@ class VerificationCodeController extends IBaseController {
     debugPrint(signUpDto.value.toString());
   }
 
+  sendOTPagain(){
+
+  }
+
   registerUser() {
     var dataToSend = jsonEncode(signUpDto.value);
 

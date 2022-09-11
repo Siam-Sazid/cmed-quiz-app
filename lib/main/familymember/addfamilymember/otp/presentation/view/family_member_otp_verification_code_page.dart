@@ -131,7 +131,8 @@ class FamilyMemebrOtpVerificationCodePage extends GetView<FamilyMemberOtpVerific
                                 ),
                               ),
                               onEnd: () {
-                                controller.isSendOtpVisible.value == true;
+                                Duration.zero;
+                                controller.isSendOtpVisible.value = true;
                               },
                               timeTextStyle: const TextStyle(fontWeight: FontWeight.bold, fontSize: 14, color: CMEDColor.colorRed),
                               colonsTextStyle: const TextStyle(fontWeight: FontWeight.bold, fontSize: 14, color: CMEDColor.colorRed),
