@@ -197,12 +197,17 @@ class VerificationCodeForgotPage extends GetView<VerificationCodeForgotControlle
                        Obx(() =>
                            Visibility(
                              visible: controller.isSendOtpVisible.value,
-                             child: Text('label_send_the_code_again'.tr,
-                                 style: const TextStyle(
-                                   fontSize: 14,
-                                   color: CMEDColor.primaryColor,
-                                   fontWeight: FontWeight.bold,
-                                 )),
+                             child: InkWell(
+                               onTap: (){
+                                 controller.getOtp();
+                               },
+                               child: Text('label_send_the_code_again'.tr,
+                                   style: const TextStyle(
+                                     fontSize: 14,
+                                     color: CMEDColor.primaryColor,
+                                     fontWeight: FontWeight.bold,
+                                   )),
+                             ),
                            ),
                        ),
 
