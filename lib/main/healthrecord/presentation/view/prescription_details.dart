@@ -27,34 +27,28 @@ class PrescriptionDetails extends GetView<PrescriptionDetailsController> {
               height: 8,
             ),
             Expanded(
-              child: Obx(() =>
-                  Stack(
-                    alignment: Alignment.center,
-                    children: [ Visibility(
-                        visible: controller.filePath.value.isNotEmpty,
-                        child: PDFView(
-                      filePath: File(controller.filePath.value).path,
-                      enableSwipe: true,
-                      swipeHorizontal: true,
-                      autoSpacing: false,
-                      pageFling: false,
-                      onRender: (_pages) {
-                      },
-                      onError: (error) {
-                        print(error.toString());
-                      },
-                      onPageError: (page, error) {
-                        print('$page: ${error.toString()}');
-                      },
-                      onViewCreated: (PDFViewController pdfViewController) {
-
-                      },
-                    )),
-                      Visibility(
-                          visible: controller.isLoading.value,
-                          child: const CircularProgressIndicator())
-                    ]
-                  ),
+              child: Obx(
+                () => Stack(alignment: Alignment.center, children: [
+                  Visibility(
+                      visible: controller.filePath.value.isNotEmpty,
+                      child: PDFView(
+                        filePath: File(controller.filePath.value).path,
+                        enableSwipe: true,
+                        autoSpacing: false,
+                        pageFling: false,
+                        onRender: (_pages) {},
+                        onError: (error) {
+                          print(error.toString());
+                        },
+                        onPageError: (page, error) {
+                          print('$page: ${error.toString()}');
+                        },
+                        onViewCreated: (PDFViewController pdfViewController) {},
+                      )),
+                  Visibility(
+                      visible: controller.isLoading.value,
+                      child: const CircularProgressIndicator())
+                ]),
               ),
             ),
             Row(
@@ -66,15 +60,13 @@ class PrescriptionDetails extends GetView<PrescriptionDetailsController> {
                         child: CMEDWhiteIconElevatedButton('label_download'.tr,
                             () {
                           controller.download();
-                            }, Icons.calendar_today_outlined))),
+                        }, Icons.calendar_today_outlined))),
                 Expanded(
                     child: Padding(
                         padding: const EdgeInsets.symmetric(
                             vertical: 4.0, horizontal: 12.0),
-                        child: CMEDWhiteIconElevatedButton(
-                            'label_share'.tr, () => {
-                              controller.shareFile()
-                        }, Icons.share))),
+                        child: CMEDWhiteIconElevatedButton('label_share'.tr,
+                            () => {controller.shareFile()}, Icons.share))),
               ],
             ),
           ],
