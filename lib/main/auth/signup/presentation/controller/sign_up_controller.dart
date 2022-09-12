@@ -157,13 +157,13 @@ class SignUpController extends IBaseController {
     isLoading.value = true;
 
     repository.receiveData(AllUrl.getOTP(phoneNumController.text.trim())).then((value) {
-      if (value != null && value != Utils.CONFLICT && value is String) {
+      if (value != null  && value is dynamic && value != Utils.CONFLICT_CODE) {
         isSuccess.value = true;
-      } else {
+      }
+      else {
         isSuccess.value = false;
-        if(value == Utils.CONFLICT) {
+        if(value == Utils.CONFLICT_CODE) {
           CMEDToastUtils.showErrorToast('error_message_user_already_registered_with_this_phone_number'.tr);
-
         }
         else{
           CMEDToastUtils.showErrorToast('error_massage_something_wrong'.tr);
