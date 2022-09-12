@@ -145,7 +145,9 @@ class LabReportDetails extends GetView<LabReportDetailsController> {
                         padding: const EdgeInsets.symmetric(
                             vertical: 4.0, horizontal: 12.0),
                         child: CMEDWhiteIconElevatedButton(
-                            'label_share'.tr, () => {}, Icons.share))),
+                            'label_share'.tr, () => {
+                              controller.share()
+                        }, Icons.share))),
               ],
             ),
           ],

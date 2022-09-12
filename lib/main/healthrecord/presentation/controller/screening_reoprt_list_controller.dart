@@ -7,6 +7,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_downloader/flutter_downloader.dart';
 import 'package:fluttertoast/fluttertoast.dart';
 import 'package:get/get.dart';
+import 'package:share_plus/share_plus.dart';
 
 import '../../../../api/all_url.dart';
 import '../../../../api/api_constant.dart';
@@ -24,14 +25,15 @@ class ScreeningReportListController extends IBaseController {
   var screeningReportList = [].obs;
   final IBaseRepository repository;
   ImageUploadDownloadRepository? uploadDownloadRepository;
-
+  var isDownload = false.obs;
   late String _localPath;
   final ReceivePort _port = ReceivePort();
 
   DateTime fromDate = CustomDateUtils.getThisMonthsFirstDate();
   DateTime toDate = DateTime.now();
 
-  ScreeningReportListController({required this.repository, this.uploadDownloadRepository});
+  ScreeningReportListController(
+      {required this.repository, this.uploadDownloadRepository});
 
   @override
   void onInit() {
@@ -56,13 +58,20 @@ class ScreeningReportListController extends IBaseController {
             toDate: toDate))
         .then((value) {
       isLoading.value = false;
-      var m = (value as List<MeasurementDTO>).where((element) =>
-              element.measurementTypeCode?.toUpperCase() == MeasurementType.BMI.name.toUpperCase() ||
-              element.measurementTypeCode?.toUpperCase() == MeasurementType.TEMP.name.toUpperCase() ||
-              element.measurementTypeCode?.toUpperCase() == MeasurementType.BP.name.toUpperCase() ||
-              element.measurementTypeCode?.toUpperCase() == MeasurementType.SpO2.name.toUpperCase() ||
-              element.measurementTypeCode?.toUpperCase() == MeasurementType.BLOOD_SUGAR.name.toUpperCase() ||
-              element.measurementTypeCode?.toUpperCase() == MeasurementType.PULSE_RATE.name.toUpperCase())
+      var m = (value as List<MeasurementDTO>)
+          .where((element) =>
+              element.measurementTypeCode?.toUpperCase() ==
+                  MeasurementType.BMI.name.toUpperCase() ||
+              element.measurementTypeCode?.toUpperCase() ==
+                  MeasurementType.TEMP.name.toUpperCase() ||
+              element.measurementTypeCode?.toUpperCase() ==
+                  MeasurementType.BP.name.toUpperCase() ||
+              element.measurementTypeCode?.toUpperCase() ==
+                  MeasurementType.SpO2.name.toUpperCase() ||
+              element.measurementTypeCode?.toUpperCase() ==
+                  MeasurementType.BLOOD_SUGAR.name.toUpperCase() ||
+              element.measurementTypeCode?.toUpperCase() ==
+                  MeasurementType.PULSE_RATE.name.toUpperCase())
           .toList();
       screeningReportList.clear();
       screeningReportList.value = m;
@@ -71,12 +80,7 @@ class ScreeningReportListController extends IBaseController {
   }
 
   String getScreeningReportDownloadLink() {
-    return "${Environment.environment?.baseUrl}${AllUrl.getMeasurementReportFileUrl(
-        selectedUserDTO?.loggedUserProfile?.userId,
-        getStorage.read(PrefKey.keyAccessToken),
-        fromDate.millisecondsSinceEpoch,
-        toDate.millisecondsSinceEpoch,
-        getMeasurementTypeCodes())}";
+    return "${Environment.environment?.baseUrl}${AllUrl.getMeasurementReportFileUrl(selectedUserDTO?.loggedUserProfile?.userId, getStorage.read(PrefKey.keyAccessToken), fromDate.millisecondsSinceEpoch, toDate.millisecondsSinceEpoch, getMeasurementTypeCodes())}";
   }
 
   Future<void> _prepare() async {
@@ -95,26 +99,49 @@ class ScreeningReportListController extends IBaseController {
     }
   }
 
-  Future<void> downloadFile() async {
-    if(screeningReportList.isEmpty) {
-      Fluttertoast.showToast(msg: 'msg_nothing_to_download'.tr, backgroundColor: CMEDColor.colorRed);
-      return;
-    }
-    Fluttertoast.showToast(msg: 'msg_download_started'.tr);
+  Future<void> _downloadFile() async {
+    isLoading.value = true;
     await FlutterDownloader.enqueue(
       url: getScreeningReportDownloadLink(),
       savedDir: _localPath,
-      saveInPublicStorage: true,
+      saveInPublicStorage: isDownload.value,
       fileName: _getFileName(),
-      showNotification: true,
+      showNotification: isDownload.value,
       // show download progress in status bar (for Android)
-      openFileFromNotification:
-          true, // click on notification to open downloaded file (for Android)
+      openFileFromNotification: isDownload.value,
+      // click on notification to open downloaded file (for Android)
     );
   }
 
+  Future<void> download() async {
+    if (screeningReportList.isEmpty) {
+      Fluttertoast.showToast(
+          msg: 'msg_nothing_to_download'.tr,
+          backgroundColor: CMEDColor.colorRed);
+      return;
+    }
+    Fluttertoast.showToast(msg: 'msg_download_started'.tr);
+    isDownload.value = true;
+    _downloadFile();
+  }
+
+  Future<void> shareFile() async {
+    if (screeningReportList.isEmpty) {
+      Fluttertoast.showToast(
+          msg: 'msg_nothing_to_download'.tr,
+          backgroundColor: CMEDColor.colorRed);
+      return;
+    }
+    isDownload.value = false;
+    _downloadFile();
+  }
+
   String _getFileName() {
-    return "${'label_screening_report'.tr}:${selectedUserDTO?.firstName}:${CustomDateUtils.format(fromDate.millisecondsSinceEpoch)}-${CustomDateUtils.format(toDate.millisecondsSinceEpoch)}.pdf";
+    if(isDownload.value) {
+      return "${'label_screening_report'.tr}:${selectedUserDTO?.firstName}:${CustomDateUtils.format(fromDate.millisecondsSinceEpoch)}-${CustomDateUtils.format(toDate.millisecondsSinceEpoch)}.pdf";
+    } else {
+      return "${selectedUserDTO?.id}_${fromDate.millisecondsSinceEpoch}_${toDate.millisecondsSinceEpoch}.pdf";
+    }
   }
 
   @pragma('vm:entry-point')
@@ -157,12 +184,19 @@ class ScreeningReportListController extends IBaseController {
         'Callback on UI isolate: '
         'task ($taskId) is in status ($status) and process ($progress)',
       );
-      if (status.value == DownloadTaskStatus.complete.value &&
-          progress == 100) {
-        Fluttertoast.showToast(
-            msg: 'msg_download_complete'.tr,
-            backgroundColor: CMEDColor.colorGreen,
-            toastLength: Toast.LENGTH_LONG);
+      if (status.value == DownloadTaskStatus.complete.value && progress == 100) {
+        isLoading.value = false;
+        if (isDownload.value) {
+          Fluttertoast.showToast(
+              msg: 'msg_download_complete'.tr,
+              backgroundColor: CMEDColor.colorGreen,
+              toastLength: Toast.LENGTH_LONG);
+          isDownload.value = false;
+        } else {
+          Share.shareFiles(
+            ['$_localPath/${_getFileName()}'],
+          );
+        }
       }
     });
   }
@@ -172,8 +206,15 @@ class ScreeningReportListController extends IBaseController {
   }
 
   String getMeasurementTypeCodes() {
-    var measurements = screeningReportList.distinctBy((e)=>e.measurementTypeCode).toList();
-    var typesList = measurements.map((e) => e.measurementTypeCode).toList().toString().replaceAll("[", "").replaceAll("]", "").replaceAll(" ", "");
+    var measurements =
+        screeningReportList.distinctBy((e) => e.measurementTypeCode).toList();
+    var typesList = measurements
+        .map((e) => e.measurementTypeCode)
+        .toList()
+        .toString()
+        .replaceAll("[", "")
+        .replaceAll("]", "")
+        .replaceAll(" ", "");
     debugPrint(typesList);
     return typesList;
   }

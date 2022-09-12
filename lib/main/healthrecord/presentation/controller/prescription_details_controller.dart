@@ -10,6 +10,7 @@ import 'package:cmed_user_app_flutter/utils/file_utils.dart';
 import 'package:flutter_downloader/flutter_downloader.dart';
 import 'package:fluttertoast/fluttertoast.dart';
 import 'package:get/get.dart';
+import 'package:share_plus/share_plus.dart';
 
 import '../../../../base/base_controller.dart';
 import '../../../../prefkey/pref_key.dart';
@@ -19,6 +20,8 @@ class PrescriptionDetailsController extends IBaseController {
   dynamic argumentData = Get.arguments;
   var prescriptionLink = "".obs;
   var prescription = PrescriptionDTO().obs;
+  var filePath = "".obs;
+  var isDownload = false.obs;
 
   late String _localPath;
   final ReceivePort _port = ReceivePort();
@@ -55,24 +58,53 @@ class PrescriptionDetailsController extends IBaseController {
     if (!hasExisted) {
       await savedDir.create();
     }
+    getFile();
   }
 
-  Future<void> downloadFile() async {
-    Fluttertoast.showToast(msg: 'msg_download_started'.tr);
+  Future<void> getFile() async {
+    isLoading.value = true;
     await FlutterDownloader.enqueue(
       url: prescriptionLink.value,
       savedDir: _localPath,
-      saveInPublicStorage: true,
+      saveInPublicStorage: false,
       fileName: _getFileName(),
-      showNotification: true,
+      showNotification: false,
       // show download progress in status bar (for Android)
       openFileFromNotification:
-          true, // click on notification to open downloaded file (for Android)
+          false, // click on notification to open downloaded file (for Android)
     );
   }
 
+  Future<void> _downloadFile() async {
+    isLoading.value = true;
+    await FlutterDownloader.enqueue(
+      url: prescriptionLink.value,
+      savedDir: _localPath,
+      saveInPublicStorage: isDownload.value,
+      fileName: _getFileName(),
+      showNotification: isDownload.value,
+      // show download progress in status bar (for Android)
+      openFileFromNotification:
+      isDownload.value, // click on notification to open downloaded file (for Android)
+    );
+  }
+
+  Future<void> download() async {
+    Fluttertoast.showToast(msg: 'msg_download_started'.tr);
+    isDownload.value = true;
+    _downloadFile();
+  }
+
+
+  Future<void> shareFile() async {
+    if(filePath.value.isEmpty) {
+      Fluttertoast.showToast(msg: 'nothing_to_share'.tr);
+    }
+    Share.shareFiles([filePath.value], text: "Share prescription:");
+  }
+
   String _getFileName() {
-    return "${prescription.value.patientName}_${prescription.value.patientId}.pdf";
+    return "${prescription.value.patientName}_${prescription.value.patientId}_${prescription.value.id}${prescription.value.createdAt}.pdf";
   }
 
   @pragma('vm:entry-point')
@@ -115,12 +147,16 @@ class PrescriptionDetailsController extends IBaseController {
         'Callback on UI isolate: '
         'task ($taskId) is in status ($status) and process ($progress)',
       );
-      if (status.value == DownloadTaskStatus.complete.value &&
-          progress == 100) {
-        Fluttertoast.showToast(
-            msg: 'msg_download_complete'.tr,
-            backgroundColor: CMEDColor.colorGreen,
-            toastLength: Toast.LENGTH_LONG);
+      if (status.value == DownloadTaskStatus.complete.value && progress == 100) {
+        filePath.value = "$_localPath/${_getFileName()}";
+        isLoading.value = false;
+        if(isDownload.value) {
+          Fluttertoast.showToast(
+              msg: 'msg_download_complete'.tr,
+              backgroundColor: CMEDColor.colorGreen,
+              toastLength: Toast.LENGTH_LONG);
+          isDownload.value = false;
+        }
       }
     });
   }
