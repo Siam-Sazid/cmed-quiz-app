@@ -27,7 +27,7 @@ class PrescriptionListController extends IBaseController {
   @override
   void onInit() {
     super.onInit();
-    getPrescriptions();
+    getPrescriptions(fromDate: fromDate.millisecondsSinceEpoch, toDate: toDate.millisecondsSinceEpoch);
   }
 
   getPrescriptions({fromDate, toDate}) {

@@ -88,8 +88,7 @@ class PrescriptionList extends GetView<PrescriptionListController> {
             ),
             Obx(
               () => Visibility(
-                visible: controller.isLoading.value ||
-                    controller.prescriptionList.isNotEmpty,
+                visible: controller.isLoading.value || controller.prescriptionList.isNotEmpty,
                 child: Expanded(
                   child: Stack(
                     children: [
