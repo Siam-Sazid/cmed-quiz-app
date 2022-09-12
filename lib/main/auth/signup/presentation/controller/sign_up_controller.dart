@@ -1,11 +1,7 @@
-import 'dart:ffi';
-
 import 'package:cmed_user_app_flutter/api/api_constant.dart';
 import 'package:cmed_user_app_flutter/main/auth/signup/domain/sign_up_dto.dart';
-import 'package:cmed_user_app_flutter/utils/utils.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-
 import '../../../../../api/all_url.dart';
 import '../../../../../base/base_controller.dart';
 import '../../../../../base/base_repositroy.dart';
@@ -13,7 +9,6 @@ import '../../../../../enum/blood_group_enum.dart';
 import '../../../../../enum/gender_enum.dart';
 import '../../../../../utils/toast_utils.dart';
 import '../../../../masterdata/domain/dto/master_data_dto.dart';
-import '../view/sign_up_page.dart';
 
 class SignUpController extends IBaseController {
   final IBaseRepository repository;
