@@ -8,6 +8,7 @@ import 'package:file/local.dart';
 import 'package:flutter/material.dart';
 import 'package:fluttertoast/fluttertoast.dart';
 import 'package:get/get.dart';
+import 'package:share_plus/share_plus.dart';
 
 import '../../../../api/all_url.dart';
 import '../../../../base/base_controller.dart';
@@ -72,7 +73,8 @@ class LabReportDetailsController extends IBaseController {
   Future<void> downloadFile() async {
     Fluttertoast.showToast(msg: 'msg_download_started'.tr);
     final String? path = await FileUtils.findLocalPath();
-    var fileExtension = labReport.value.fileLink?.replaceAll(RegExp('.*\\.'), '');
+    var fileExtension =
+        labReport.value.fileLink?.replaceAll(RegExp('.*\\.'), '');
     var file = io.File("$path/${_getFileName()}$fileExtension");
     try {
       var bytes = await io.File(imageUri.value).readAsBytes();
@@ -84,6 +86,12 @@ class LabReportDetailsController extends IBaseController {
     } catch (e) {
       debugPrint("$e");
     }
+  }
+
+  void share() {
+    Share.shareFiles(
+      [(imageUri.value)],
+    );
   }
 
   String _getFileName() {
