@@ -5,8 +5,9 @@ import 'package:cmed_user_app_flutter/main/healthrecord/domain/dto/patient_famil
 import 'package:cmed_user_app_flutter/main/healthrecord/domain/dto/patient_personal_dto.dart';
 
 import 'medication_dto.dart';
+import 'prescription_and _lab_report_base_dto.dart';
 
-class PrescriptionDTO extends BaseDTO {
+class PrescriptionDTO extends PrescriptionAndLabReportBaseDto {
   int? patientId;
   String? patientUUID;
   String? patientName;
@@ -383,6 +384,11 @@ class PrescriptionDTO extends BaseDTO {
 
   static List<PrescriptionDTO> listFromJson(list) =>
       List<PrescriptionDTO>.from(list.map((x) => PrescriptionDTO.fromJson(x)));
+
+  @override
+  int getItemType() {
+    return PrescriptionAndLabReportBaseDto.VIEW_TYPE_PRESCRIPTION;
+  }
 }
 
 const String PRESCRIPTION = "PRESCRIPTION";

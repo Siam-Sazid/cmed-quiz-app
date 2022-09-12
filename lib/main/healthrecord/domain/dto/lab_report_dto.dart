@@ -1,6 +1,6 @@
-import '../../../../base/base_dto.dart';
+import 'prescription_and _lab_report_base_dto.dart';
 
-class LabReportDTO extends BaseDTO {
+class LabReportDTO extends PrescriptionAndLabReportBaseDto {
   String? name;
   int? referralId;
   int? id;
@@ -82,6 +82,11 @@ class LabReportDTO extends BaseDTO {
 
   static List<LabReportDTO> listFromJson(list) =>
       List<LabReportDTO>.from(list.map((x) => LabReportDTO.fromJson(x)));
+
+  @override
+  int getItemType() {
+    return PrescriptionAndLabReportBaseDto.VIEW_TYPE_LAB_REPORT;
+  }
 }
 
 const String LAB_REPORT = "LAB_REPORT";
