@@ -1,6 +1,7 @@
 import 'dart:ffi';
 
 import 'package:cmed_user_app_flutter/main/auth/signup/domain/sign_up_dto.dart';
+import 'package:cmed_user_app_flutter/utils/utils.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
@@ -11,6 +12,7 @@ import '../../../../../enum/blood_group_enum.dart';
 import '../../../../../enum/gender_enum.dart';
 import '../../../../../utils/toast_utils.dart';
 import '../../../../masterdata/domain/dto/master_data_dto.dart';
+import '../view/sign_up_page.dart';
 
 class SignUpController extends IBaseController {
   final IBaseRepository repository;
@@ -155,11 +157,17 @@ class SignUpController extends IBaseController {
     isLoading.value = true;
 
     repository.receiveData(AllUrl.getOTP(phoneNumController.text.trim())).then((value) {
-      if (value != null && value is String) {
+      if (value != null  && value is dynamic && value != Utils.CONFLICT_CODE) {
         isSuccess.value = true;
-      } else {
+      }
+      else {
         isSuccess.value = false;
-        CMEDToastUtils.showErrorToast('error_message_user_already_registered_with_this_phone_number'.tr);
+        if(value == Utils.CONFLICT_CODE) {
+          CMEDToastUtils.showErrorToast('error_message_user_already_registered_with_this_phone_number'.tr);
+        }
+        else{
+          CMEDToastUtils.showErrorToast('error_massage_something_wrong'.tr);
+        }
       }
       isLoading.value = false;
     });

@@ -10,6 +10,7 @@ class Utils{
   static const String CMED_PHONE_NUMBER = "+8801742925686";
   static const String CMED_LATITUDE = "23.778878";
   static const String CMED_LONGITUDE = "90.394345";
+  static const int CONFLICT_CODE =409;
 
 static double getInchFromCentimeter(double? centimeter){
   if(centimeter == null)return  0;

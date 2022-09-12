@@ -133,8 +133,8 @@ class VerificationCodeForgotPage extends GetView<VerificationCodeForgotControlle
                               ),
 
                               onEnd: () {
-                                print("Timer finished");
-                                controller.isSendOtpVisible.value == true;
+                                Duration.zero;
+                                controller.isSendOtpVisible.value = true;
 
                               },
                               timeTextStyle: const TextStyle(
@@ -164,7 +164,7 @@ class VerificationCodeForgotPage extends GetView<VerificationCodeForgotControlle
                                       child: CMEDWhiteElevatedButton(
                                         'label_verify'.tr,
                                             () => {
-                                          controller.registerUser(),
+                                          controller.otpVerify(),
                                           // Get.toNamed(ChangedPasswordPage.PATH),
                                         },
                                       ),
@@ -197,12 +197,17 @@ class VerificationCodeForgotPage extends GetView<VerificationCodeForgotControlle
                        Obx(() =>
                            Visibility(
                              visible: controller.isSendOtpVisible.value,
-                             child: Text('label_send_the_code_again'.tr,
-                                 style: const TextStyle(
-                                   fontSize: 14,
-                                   color: CMEDColor.primaryColor,
-                                   fontWeight: FontWeight.bold,
-                                 )),
+                             child: InkWell(
+                               onTap: (){
+                                 controller.getOtp();
+                               },
+                               child: Text('label_send_the_code_again'.tr,
+                                   style: const TextStyle(
+                                     fontSize: 14,
+                                     color: CMEDColor.primaryColor,
+                                     fontWeight: FontWeight.bold,
+                                   )),
+                             ),
                            ),
                        ),
 

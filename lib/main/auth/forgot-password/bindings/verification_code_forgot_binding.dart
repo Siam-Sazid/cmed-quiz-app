@@ -1,3 +1,4 @@
+import 'package:cmed_user_app_flutter/main/auth/forgot-password/data/forgot_password_repository.dart';
 import 'package:cmed_user_app_flutter/main/auth/forgot-password/presentation/controller/verification_code_forgot_controller.dart';
 import 'package:get/get.dart';
 import 'package:get/get_core/src/get_main.dart';
@@ -12,6 +13,8 @@ class VerificationCodeForgotBinding extends BaseBinding {
 
     Get.put(VerificationCodeForgotPasswordDataProvider());
     Get.put(VerificationCodeForgotPasswordRepository(Get.find<VerificationCodeForgotPasswordDataProvider>()));
-    Get.put(VerificationCodeForgotController(repository: Get.find<VerificationCodeForgotPasswordRepository>()));
+    Get.put(VerificationCodeForgotController(repository: Get.find<VerificationCodeForgotPasswordRepository>(),
+        forgotPasswordRepository: Get.find<ForgotPasswordRepository>()
+    ));
   }
 }
