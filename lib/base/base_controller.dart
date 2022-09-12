@@ -28,7 +28,7 @@ abstract class IBaseController extends GetxController {
         currentSelectedUser.value = LoggedUserDTO.fromJson(value);
       });
     } else {
-      selectedUserDTO.value = loggedUserDTO!;
+      selectedUserDTO.value = loggedUserDTO??LoggedUserDTO();
     }
   }
 }

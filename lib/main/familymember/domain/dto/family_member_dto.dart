@@ -465,6 +465,7 @@ class FamilyMember {
 
     UserProfile profile = UserProfile();
     profile.presentAddressId = addressId;
+    profile.photo = photo;
     profile.birthday = birthday;
     profile.bloodGroup = bloodGroup;
     profile.bloodGroupDTO = bloodGroupObj;

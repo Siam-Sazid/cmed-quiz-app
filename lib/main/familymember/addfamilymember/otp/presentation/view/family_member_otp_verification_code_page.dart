@@ -98,6 +98,7 @@ class FamilyMemebrOtpVerificationCodePage extends GetView<FamilyMemberOtpVerific
                                 },
                                 onCompleted: (pin) {
                                   print("Completed: $pin");
+                                  controller.isButtonVisible.value = true;
                                 }),
                           ],
                         ),
@@ -139,7 +140,7 @@ class FamilyMemebrOtpVerificationCodePage extends GetView<FamilyMemberOtpVerific
                         const SizedBox(
                           height: 24.0,
                         ),
-                        Visibility(
+                      Obx(() =>  Visibility(
                           visible: controller.isButtonVisible.value,
                           child: Padding(
                             padding: const EdgeInsets.symmetric(vertical: 8.0, horizontal: 12.0),
@@ -188,7 +189,7 @@ class FamilyMemebrOtpVerificationCodePage extends GetView<FamilyMemberOtpVerific
                               ],
                             ),
                           ),
-                        ),
+                      ) ),
                         const SizedBox(
                           height: 16.0,
                         ),
