@@ -24,6 +24,7 @@ class PersonalProfilePage extends GetView<PersonalProfileController> {
 
   @override
   Widget build(BuildContext context) {
+    controller.initData();
     return Scaffold(
       body: SafeArea(
         child: Column(
@@ -66,7 +67,7 @@ class PersonalProfilePage extends GetView<PersonalProfileController> {
                                           const SizedBox(
                                             width: 8,
                                           ),
-                                          Expanded(
+                                        Obx(() =>  Expanded(
                                             flex: 1,
                                             child: CachedNetworkImage(
                                               imageUrl: controller.userProfile.value.getProfilePhotoUrl(),
@@ -82,6 +83,7 @@ class PersonalProfilePage extends GetView<PersonalProfileController> {
                                               placeholder: (context, url) => SvgPicture.asset("assets/images/default_user.svg"),
                                               errorWidget: (context, url, error) => SvgPicture.asset("assets/images/default_user.svg"),
                                             ),
+                                        )
                                           ),
                                         ],
                                       ),
@@ -118,7 +120,7 @@ class PersonalProfilePage extends GetView<PersonalProfileController> {
                                   const SizedBox(
                                     height: 8,
                                   ),
-                                  InkWell(
+                                 Obx(() => InkWell(
                                     onTap: () => {
                                       controller.initTextEditorController(),
                                       CMEDInputDialogs.showSingleInputDialog('label_edit_first_name'.tr,
@@ -155,7 +157,7 @@ class PersonalProfilePage extends GetView<PersonalProfileController> {
                                         ),
                                       ],
                                     ),
-                                  ),
+                                 ) ),
 
                                   const SizedBox(
                                     height: 8,
@@ -472,7 +474,7 @@ class PersonalProfilePage extends GetView<PersonalProfileController> {
                                     onTap: () => {
                                       Get.toNamed(AddressDetailsPage.PATH,
                                       arguments: {
-                                        "address": controller.address,
+                                        KEY_ADDRESS: controller.address,
                                       })
                                     },
                                     child: Column(
@@ -575,3 +577,5 @@ class PersonalProfilePage extends GetView<PersonalProfileController> {
     );
   }
 }
+
+const String KEY_ADDRESS = 'address_dto';

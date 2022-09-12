@@ -64,43 +64,33 @@ class PersonalProfileController extends IProfileController {
 
   Address? address;
 
-  PersonalProfileController({this.addressRepository, repository,this.uploadDownloadRepository}) : super(repository);
+  PersonalProfileController({this.addressRepository, repository, this.uploadDownloadRepository}) : super(repository);
 
-  @override
-  void onInit() {
-    super.onInit();
-    _generateBloodGroupList();
-    _generateRelationList();
-    _generateOccupationList();
-    _getRemoteAddress();
-    initTextEditorController();
-  }
 
-  uploadProfilePicture(File f){
-    if(isUploading.value) return;
+  uploadProfilePicture(File f) {
+    if (isUploading.value) return;
     ImageUploadRequestDTO dto = ImageUploadRequestDTO();
     dto.file = f;
     dto.namespace = FileUtils.getFileNameFromFile(f);
     isUploading.value = true;
-    uploadDownloadRepository?.uploadWithProgress(AllUrl.getImageUploadUrl(), dto.getFormData(),progress: (percent){
+    uploadDownloadRepository?.uploadWithProgress(AllUrl.getImageUploadUrl(), dto.getFormData(), progress: (percent) {
       uploadingPercent.value = percent;
       debugPrint("percent:$percent");
-    }).then((value)  {
+    }).then((value) {
       isUploading.value = false;
-      if(value!=null){
-        try{
+      if (value != null) {
+        try {
           ImageUploadResponseDTO response = ImageUploadResponseDTO.fromJson(value);
           userProfile.value.photo = response.imageUrl;
           updateProfile();
           debugPrint("value:${response.imageUrl}");
-        }catch (e){
+        } catch (e) {
           debugPrint("e:$e");
           CMEDToastUtils.showErrorToast('Profile picture upload fail. Please check your internet connection and try again.');
         }
-      }else{
+      } else {
         CMEDToastUtils.showErrorToast('Profile picture upload fail. Please check your internet connection and try again.');
       }
-
     });
   }
 
@@ -122,7 +112,7 @@ class PersonalProfileController extends IProfileController {
     } else {
       userProfile.value.firstName = firstNameController.text.trim().isNotEmpty ? firstNameController.text.trim() : userProfile.value.firstName;
       userProfile.value.lastName = lastNameController.text.trim().isNotEmpty ? lastNameController.text.trim() : userProfile.value.lastName;
-      userProfile.value.email = emailController.text.trim().isNotEmpty ? emailController.text.trim() :null;
+      userProfile.value.email = emailController.text.trim().isNotEmpty ? emailController.text.trim() : null;
       userProfile.value.nationalId = nationalIdController.text.trim().isNotEmpty ? nationalIdController.text.trim() : null;
       isLoading.value = true;
       repository?.updateProfile(AllUrl.getUpdateProfileUrl(userProfile.value.userId), userProfile.value).then((value) => {
@@ -131,9 +121,9 @@ class PersonalProfileController extends IProfileController {
               {
                 userProfile.value = value,
                 _setUpdatedProfileToLocalStorage(value),
-              }else {
-              CMEDToastUtils.showErrorToast('message_profile_update_fail'.tr)
-            }
+              }
+            else
+              {CMEDToastUtils.showErrorToast('message_profile_update_fail'.tr)}
           });
     }
   }
@@ -150,24 +140,30 @@ class PersonalProfileController extends IProfileController {
     getStorage.write(PrefKey.keySelectedUserProfileDTO, up.toJson());
   }
 
+  initData(){
+    initUserProfile(LoggedUserDTO.fromJson(getStorage.read(PrefKey.keySelectedUserDTO)).loggedUserProfile);
+    initTextEditorController();
+    _getRemoteAddress();
+    _generateBloodGroupList();
+    _generateRelationList();
+    _generateOccupationList();
+  }
+
   _getRemoteAddress() {
-    if(userProfile.value.presentAddressId == null)return;
+
+    if (userProfile.value.presentAddressId == null) return;
     addressRepository?.receiveData(AllUrl.getAddressUrl(userProfile.value.presentAddressId ?? (loggedUserDTO?.loggedUserProfile?.presentAddressId ?? 0))).then((value) => {
           if (value != null && value is Address)
             {
               remoteAddress.value = value,
-              address = Address(
-                  addressDetails: remoteAddress.value.addressDetails
-              ),
+              address = Address(addressDetails: remoteAddress.value.addressDetails),
               if (remoteAddress.value.address?.isNotEmpty ?? false)
-                {showAbleAddress.value = "${remoteAddress.value.address}, ${remoteAddress.value.addressDetails?.getShowAbleAddress() ?? ''}"
-
-                }
-
+                {showAbleAddress.value = "${remoteAddress.value.address}, ${remoteAddress.value.addressDetails?.getShowAbleAddress() ?? ''}"}
               else
                 {showAbleAddress.value = remoteAddress.value.addressDetails?.getShowAbleAddress() ?? ''}
             }
-          else {CMEDToastUtils.showErrorToast('message_address_fail'.tr)}
+          else
+            {CMEDToastUtils.showErrorToast('message_address_fail'.tr)}
         });
   }
 

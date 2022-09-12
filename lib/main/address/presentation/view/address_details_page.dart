@@ -58,7 +58,7 @@ class AddressDetailsPage extends GetView<AddressDetailsController> {
                         Padding(
                           padding: const EdgeInsets.symmetric(horizontal: 20.0,vertical: 4),
                           child: ReadOnlyTextField(
-                           controller.address.value.addressDetails!.division!.nameEn.toString(),
+                           controller.address.value.addressDetails?.division?.nameEn??'label_select'.tr,
                             onSaved: (value) {
 
                             },
@@ -80,7 +80,7 @@ class AddressDetailsPage extends GetView<AddressDetailsController> {
                         Padding(
                           padding: const EdgeInsets.symmetric(horizontal: 20.0,vertical: 4),
                           child: ReadOnlyTextField(
-                            controller.address.value.addressDetails!.district!.nameEn.toString(),
+                            controller.address.value.addressDetails?.district?.nameEn ?? 'label_select'.tr,
                             onSaved: (value) {
 
                             },
@@ -102,7 +102,7 @@ class AddressDetailsPage extends GetView<AddressDetailsController> {
                         Padding(
                           padding: const EdgeInsets.symmetric(horizontal: 20.0,vertical: 4),
                           child: ReadOnlyTextField(
-                            controller.address.value.addressDetails!.upazila!.nameEn.toString(),
+                            controller.address.value.addressDetails?.upazila?.nameEn ??'label_select'.tr,
                             onSaved: (value) {
 
                             },
@@ -124,7 +124,7 @@ class AddressDetailsPage extends GetView<AddressDetailsController> {
                         Padding(
                           padding: const EdgeInsets.symmetric(horizontal: 20.0,vertical: 4),
                           child: ReadOnlyTextField(
-                            controller.address.value.addressDetails!.union!.nameEn.toString(),
+                            controller.address.value.addressDetails?.union?.nameEn ??'label_select'.tr,
                             onSaved: (value) {
 
                             },
@@ -147,7 +147,7 @@ class AddressDetailsPage extends GetView<AddressDetailsController> {
                         Padding(
                           padding: const EdgeInsets.symmetric(horizontal: 20,vertical: 4),
                           child: ReadOnlyTextField(
-                            controller.address.value.addressDetails!.getShowAbleAddress().toString(),
+                            controller.address.value.addressDetails?.getShowAbleAddress()??'label_select'.tr,
                             onSaved: (value) {
 
                             },
