@@ -5,4 +5,5 @@ class ApiConstant{
   static const int  LAST_MEASUREMENT =  10;
 
   static const int RESPONSE_CODE_ALREADY_EXIST =  409;
+  static const int RESPONSE_CODE_OK =  200;
 }

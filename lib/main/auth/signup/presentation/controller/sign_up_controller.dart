@@ -1,5 +1,6 @@
 import 'dart:ffi';
 
+import 'package:cmed_user_app_flutter/api/api_constant.dart';
 import 'package:cmed_user_app_flutter/main/auth/signup/domain/sign_up_dto.dart';
 import 'package:cmed_user_app_flutter/utils/utils.dart';
 import 'package:flutter/material.dart';
@@ -157,12 +158,15 @@ class SignUpController extends IBaseController {
     isLoading.value = true;
 
     repository.receiveData(AllUrl.getOTP(phoneNumController.text.trim())).then((value) {
-      if (value != null  && value is dynamic && value != Utils.CONFLICT_CODE) {
-        isSuccess.value = true;
+      if(value == null){
+        CMEDToastUtils.showErrorToast('error_massage_something_wrong'.tr);
+        return;
       }
-      else {
+      if (value is int && value == ApiConstant.RESPONSE_CODE_OK) {
+        isSuccess.value = true;
+      } else {
         isSuccess.value = false;
-        if(value == Utils.CONFLICT_CODE) {
+        if(value is int && value == ApiConstant.RESPONSE_CODE_ALREADY_EXIST) {
           CMEDToastUtils.showErrorToast('error_message_user_already_registered_with_this_phone_number'.tr);
         }
         else{

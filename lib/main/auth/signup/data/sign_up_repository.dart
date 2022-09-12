@@ -15,11 +15,7 @@ class SignUpRepository implements IBaseRepository{
     final response = await provider.receiveData(param);
     if(response == null )return null;
     debugPrint("response:$response");
-    if (response.status.hasError) {
-       return response.statusCode;
-    }else {
-      return response.body;
-    }
+    return response.statusCode;
   }
 
   @override
