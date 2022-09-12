@@ -31,7 +31,7 @@ class VerificationCodeForgotController extends IBaseController {
   }
 
   getOtp() {
-    repository.receiveData(AllUrl.getForgotPasswordOTP(phoneNumber.value.text)).then((value) {
+    forgotPasswordRepository.receiveData(AllUrl.getForgotPasswordOTP(phoneNumber.value.text)).then((value) {
       if(value != null && value is ForgotPasswordOTPResponse){
         isSuccess.value = true;
       }else {
@@ -43,7 +43,7 @@ class VerificationCodeForgotController extends IBaseController {
     });
   }
 
-  registerUser() {
+  otpVerify() {
     if (isLoading.isTrue) return;
     isLoading.value = true;
     repository.receiveData(AllUrl.getOTPVerify(phoneNumber.value.text,otp)).then((value) {

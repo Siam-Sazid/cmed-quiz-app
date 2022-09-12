@@ -164,7 +164,7 @@ class VerificationCodeForgotPage extends GetView<VerificationCodeForgotControlle
                                       child: CMEDWhiteElevatedButton(
                                         'label_verify'.tr,
                                             () => {
-                                          controller.registerUser(),
+                                          controller.otpVerify(),
                                           // Get.toNamed(ChangedPasswordPage.PATH),
                                         },
                                       ),
