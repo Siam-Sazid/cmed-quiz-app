@@ -43,7 +43,7 @@ class ScreeningReportDetailsController extends IBaseController {
   }
 
   String getScreeningReportDownloadLink() {
-    return "${Environment.environment?.baseUrl}${AllUrl.getMeasurementReportFileUrl(selectedUserDTO?.loggedUserProfile?.userId, getStorage.read(PrefKey.keyAccessToken), screeningReport.value.measuredAt, screeningReport.value.measuredAt, screeningReport.value.measurementTypeCode?.toUpperCase())}";
+    return "${Environment.environment?.baseUrl}${AllUrl.getMeasurementReportFileUrl(selectedUserDTO.value.loggedUserProfile?.userId, getStorage.read(PrefKey.keyAccessToken), screeningReport.value.measuredAt, screeningReport.value.measuredAt, screeningReport.value.measurementTypeCode?.toUpperCase())}";
   }
 
   Future<void> _prepare() async {
@@ -100,7 +100,7 @@ class ScreeningReportDetailsController extends IBaseController {
 
   String _getFileName() {
     if (isDownload.value) {
-      return "${'label_screening_report'.tr}:${selectedUserDTO?.firstName}:${CustomDateUtils.format(screeningReport.value.measuredAt)}.pdf";
+      return "${'label_screening_report'.tr}:${selectedUserDTO.value.firstName}:${CustomDateUtils.format(screeningReport.value.measuredAt)}.pdf";
     } else {
       return "${screeningReport.value.userFullName}_${screeningReport.value.id}_${screeningReport.value.measuredAt}.pdf";
     }

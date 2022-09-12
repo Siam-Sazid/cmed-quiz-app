@@ -29,7 +29,7 @@ class HomePage extends GetView<HomeController> {
   Widget build(BuildContext context) {
     return Scaffold(
       key: scaffoldKey,
-      endDrawer: CMEDRightDrawer(controller),
+      endDrawer: CMEDRightDrawer(),
       body: SafeArea(
         child: Column(
           children: [
@@ -78,7 +78,7 @@ class HomePage extends GetView<HomeController> {
                                   "Blood Group",
                                   "assets/images/home/ic_blood_group.svg",
                                   "assets/images/home/blood_circle.svg",
-                                  subTitle: controller.currentSelectedUser.value.loggedUserProfile?.bloodGroupDTO?.labelEn ?? 'N/A',),
+                                  subTitle: controller.getBloodGroupFromValue()),
 
                                 Visibility(
                                   visible: (controller.currentSelectedUser.value.loggedUserProfile?.pregnant ?? false),

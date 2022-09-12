@@ -16,6 +16,7 @@ import 'package:get/get.dart';
 import 'package:url_launcher/url_launcher.dart';
 import '../../../../api/all_url.dart';
 import '../../../../base/base_repositroy.dart';
+import '../../../../enum/blood_group_enum.dart';
 import '../../../familymember/managefamilymember/presentation/controller/manage_family_member_controller.dart';
 import '../../../telemedicine/domain/dto/post_refer_request_dto.dart';
 import '../../../telemedicine/domain/dto/refer_dto.dart';
@@ -24,7 +25,6 @@ class HomeController extends ManageFamilyMemberController {
   var doctorInfoList = [].obs;
   var notificationCount = 0.obs;
   final INotificationBaseRepository? notificationBaseRepository;
-  var currentSelectedUser = LoggedUserDTO().obs;
 
   var facilityDTO = FacilityDTO().obs;
   var companyList = <CompanyDTO>[].obs;
@@ -50,7 +50,7 @@ class HomeController extends ManageFamilyMemberController {
   @override
   void onInit() {
     super.onInit();
-    currentSelectedUser.value = selectedUserDTO!;
+    currentSelectedUser.value = selectedUserDTO.value;
     getAvailableDoctorList();
     _getFacilities();
     _getCompanies();
@@ -139,7 +139,7 @@ class HomeController extends ManageFamilyMemberController {
     ReferDTO dto = ReferDTO();
     dto.createdById = companyUserId;
     dto.facilityId = facilityDTO.value.id;
-    dto.userId = selectedUserDTO?.id;
+    dto.userId = selectedUserDTO.value.id;
     dto.referTo = ReferralEnum.TELEMEDICINE.name;
     dto.disease = ReferralEnum.OTHER.name;
     dto.reason = ReferralEnum.OTHER.name;
@@ -167,5 +167,15 @@ class HomeController extends ManageFamilyMemberController {
       path: phoneNumber,
     );
     await launch(launchUri.toString());
+  }
+
+  String getBloodGroupFromValue(){
+    if(currentSelectedUser.value.loggedUserProfile?.bloodGroup == null)return "N/A";
+    for (BloodGroupEnum b in BloodGroupEnum.values){
+      if(b.value == currentSelectedUser.value.loggedUserProfile?.bloodGroup){
+        return b.nameEn;
+      }
+    }
+    return "N/A";
   }
 }

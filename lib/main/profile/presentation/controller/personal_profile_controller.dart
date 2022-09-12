@@ -122,8 +122,8 @@ class PersonalProfileController extends IProfileController {
     } else {
       userProfile.value.firstName = firstNameController.text.trim().isNotEmpty ? firstNameController.text.trim() : userProfile.value.firstName;
       userProfile.value.lastName = lastNameController.text.trim().isNotEmpty ? lastNameController.text.trim() : userProfile.value.lastName;
-      userProfile.value.email = emailController.text.trim().isNotEmpty ? emailController.text.trim() : userProfile.value.email;
-      userProfile.value.nationalId = nationalIdController.text.trim().isNotEmpty ? nationalIdController.text.trim() : userProfile.value.nationalId;
+      userProfile.value.email = emailController.text.trim().isNotEmpty ? emailController.text.trim() :null;
+      userProfile.value.nationalId = nationalIdController.text.trim().isNotEmpty ? nationalIdController.text.trim() : null;
       isLoading.value = true;
       repository?.updateProfile(AllUrl.getUpdateProfileUrl(userProfile.value.userId), userProfile.value).then((value) => {
             isLoading.value = false,
@@ -140,7 +140,7 @@ class PersonalProfileController extends IProfileController {
 
   _setUpdatedProfileToLocalStorage(UserProfile up) {
     LoggedUserDTO loggedUserDTO = LoggedUserDTO();
-    loggedUserDTO.username = selectedUserDTO?.username;
+    loggedUserDTO.username = selectedUserDTO.value.username;
     loggedUserDTO.id = up.userId;
     loggedUserDTO.phone = up.phone;
     loggedUserDTO.firstName = up.firstName;

@@ -26,7 +26,7 @@ class ContactCMEDController extends IBaseController {
   void onInit() {
     super.onInit();
     titleController = TextEditingController(text: '');
-    contactEmailController = TextEditingController(text: selectedUserDTO?.loggedUserProfile?.email??'');
+    contactEmailController = TextEditingController(text: selectedUserDTO.value.loggedUserProfile?.email??'');
     queryController = TextEditingController(text: '');
   }
 
@@ -35,7 +35,7 @@ class ContactCMEDController extends IBaseController {
     final isValid = formKey.currentState?.validate() ?? false;
     if (!isValid) return;
     formKey.currentState?.save();
-    feedbackDTO.feedbackFrom = selectedUserDTO?.loggedUserProfile?.userId??0;
+    feedbackDTO.feedbackFrom = selectedUserDTO.value.loggedUserProfile?.userId??0;
     feedbackDTO.title = titleController.value.text;
     feedbackDTO.email = contactEmailController.value.text;
     feedbackDTO.message = queryController.value.text;

@@ -37,7 +37,7 @@ class NotificationDetailsController extends IBaseController {
     isLoading.value = true;
     repository
         .receiveNotification(AllUrl.getNotificationUrl(
-            notificationId, selectedUserDTO?.loggedUserProfile?.userId ?? -1))
+            notificationId, selectedUserDTO.value.loggedUserProfile?.userId ?? -1))
         .then((value) {
       isLoading.value = false;
       notification.value = value;
@@ -49,11 +49,11 @@ class NotificationDetailsController extends IBaseController {
 
   updateNotificationCounter() {
     if (notification.value.id == null ||
-        selectedUserDTO?.loggedUserProfile?.userId == null) return;
+        selectedUserDTO.value.loggedUserProfile?.userId == null) return;
     repository
         .updateNotificationCounter(AllUrl.updateNotificationCounter(
             notification.value.id ?? -1,
-            selectedUserDTO?.loggedUserProfile?.userId ?? -1,
+            selectedUserDTO.value.loggedUserProfile?.userId ?? -1,
             DateTime.now().millisecondsSinceEpoch))
         .then((value) {
       debugPrint(value);
@@ -62,11 +62,11 @@ class NotificationDetailsController extends IBaseController {
 
   Future<bool> updateReadDuration(duration) async {
     if (notification.value.id == null ||
-        selectedUserDTO?.loggedUserProfile?.userId == null) return true;
+        selectedUserDTO.value.loggedUserProfile?.userId == null) return true;
     await repository
         .updateReadDurationRemote(AllUrl.updateReadDuration(
             notification.value.id ?? -1,
-            selectedUserDTO?.loggedUserProfile?.userId ?? -1,
+            selectedUserDTO.value.loggedUserProfile?.userId ?? -1,
             duration))
         .then((value) {
       debugPrint(value);

@@ -12,14 +12,18 @@ abstract class BaseStatelessWidget extends StatelessWidget {
     if (pref.read(PrefKey.keyLoggedUserDTO) != null) {
       return LoggedUserDTO.fromJson(pref.read(PrefKey.keyLoggedUserDTO));
     }
-   return LoggedUserDTO();
+    return LoggedUserDTO();
   }
 
   LoggedUserDTO? getSelectedDTO() {
+    LoggedUserDTO? loggedUserDTO;
     if (pref.read(PrefKey.keySelectedUserDTO) != null) {
-      LoggedUserDTO loggedUserDTO = LoggedUserDTO.fromJson(pref.read(PrefKey.keySelectedUserDTO));
-      return loggedUserDTO;
+      loggedUserDTO = LoggedUserDTO.fromJson(pref.read(PrefKey.keySelectedUserDTO));
+      pref.listenKey(PrefKey.keySelectedUserDTO, (value) {
+        loggedUserDTO = LoggedUserDTO.fromJson(value);
+      });
     }
-    return getLoggedUserDTO();
+
+    return loggedUserDTO ?? getSelectedDTO();
   }
 }

@@ -212,7 +212,7 @@ class PersonalProfilePage extends GetView<PersonalProfileController> {
                                           inputLabelText: 'label_email_id'.tr,
                                           textEditingController: controller.emailController,
                                           onSaved: (value) {
-                                            controller.email = value!;
+                                            controller.email = value;
                                           },
                                           onValidator: (value) {
                                             return controller.validateEmail(value);

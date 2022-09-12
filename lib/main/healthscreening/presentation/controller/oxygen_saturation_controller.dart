@@ -46,7 +46,7 @@ class OxygenSaturationController extends IBaseController {
     isLoading.value = true;
 
     var measurement = MeasurementDTO(
-        userId: selectedUserDTO?.loggedUserProfile?.userId,
+        userId: selectedUserDTO.value.loggedUserProfile?.userId,
         measurementTypeCodeId: MeasurementType.SpO2.value,
         measuredAt: DateTime.now().millisecondsSinceEpoch,
         inputs: {

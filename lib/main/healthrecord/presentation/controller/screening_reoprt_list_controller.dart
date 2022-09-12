@@ -51,7 +51,7 @@ class ScreeningReportListController extends IBaseController {
     isLoading.value = true;
     repository
         .receiveData(AllUrl.getMeasurementsUrl(
-            selectedUserDTO?.loggedUserProfile?.userId ?? 0,
+            selectedUserDTO.value.loggedUserProfile?.userId ?? 0,
             ApiConstant.DEFAULT_PAGE_NUMBER,
             ApiConstant.PAGE_SIZE,
             fromDate: fromDate,
@@ -80,7 +80,7 @@ class ScreeningReportListController extends IBaseController {
   }
 
   String getScreeningReportDownloadLink() {
-    return "${Environment.environment?.baseUrl}${AllUrl.getMeasurementReportFileUrl(selectedUserDTO?.loggedUserProfile?.userId, getStorage.read(PrefKey.keyAccessToken), fromDate.millisecondsSinceEpoch, toDate.millisecondsSinceEpoch, getMeasurementTypeCodes())}";
+    return "${Environment.environment?.baseUrl}${AllUrl.getMeasurementReportFileUrl(selectedUserDTO.value.loggedUserProfile?.userId, getStorage.read(PrefKey.keyAccessToken), fromDate.millisecondsSinceEpoch, toDate.millisecondsSinceEpoch, getMeasurementTypeCodes())}";
   }
 
   Future<void> _prepare() async {
@@ -138,9 +138,9 @@ class ScreeningReportListController extends IBaseController {
 
   String _getFileName() {
     if(isDownload.value) {
-      return "${'label_screening_report'.tr}:${selectedUserDTO?.firstName}:${CustomDateUtils.format(fromDate.millisecondsSinceEpoch)}-${CustomDateUtils.format(toDate.millisecondsSinceEpoch)}.pdf";
+      return "${'label_screening_report'.tr}:${selectedUserDTO.value.firstName}:${CustomDateUtils.format(fromDate.millisecondsSinceEpoch)}-${CustomDateUtils.format(toDate.millisecondsSinceEpoch)}.pdf";
     } else {
-      return "${selectedUserDTO?.id}_${fromDate.millisecondsSinceEpoch}_${toDate.millisecondsSinceEpoch}.pdf";
+      return "${selectedUserDTO.value.id}_${fromDate.millisecondsSinceEpoch}_${toDate.millisecondsSinceEpoch}.pdf";
     }
   }
 
