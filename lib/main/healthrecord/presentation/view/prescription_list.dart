@@ -101,7 +101,7 @@ class PrescriptionList extends GetView<PrescriptionListController> {
                           return ItemPrescription(
                             controller.prescriptionList[index],
                             onClickAction: () => {
-                              controller.prescriptionList[index].getItemType() == PrescriptionAndLabReportBaseDto.VIEW_TYPE_PRESCRIPTION ? Get.toNamed(PrescriptionDetails.PATH, arguments: [{PRESCRIPTION: controller.prescriptionList[index] as PrescriptionDTO}]) : Get.toNamed(LabReportDetails.PATH, arguments: [{LAB_REPORT: controller.prescriptionList[index] as PrescriptionAndLabReportBaseDto}
+                              controller.prescriptionList[index].getItemType() == PrescriptionAndLabReportBaseDto.VIEW_TYPE_PRESCRIPTION ? Get.toNamed(PrescriptionDetails.PATH, arguments: [{PRESCRIPTION: controller.prescriptionList[index] as PrescriptionDTO}]) : Get.toNamed(LabReportDetails.PATH, arguments: [{LAB_REPORT: controller.prescriptionList[index]}
                               ])
                             },
                           );

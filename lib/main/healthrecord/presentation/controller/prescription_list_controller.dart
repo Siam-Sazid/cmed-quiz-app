@@ -37,18 +37,7 @@ class PrescriptionListController extends IBaseController {
   getPrescriptions({fromDate, toDate}) {
     if (isLoading.isTrue) return;
     isLoading.value = true;
-    // repository.receiveData(AllUrl.getPrescriptionListUrl(selectedUserDTO?.loggedUserProfile?.userId ?? 0, ApiConstant.DEFAULT_PAGE_NUMBER, ApiConstant.PAGE_SIZE, fromDate: fromDate, toDate: toDate))
-    //     .then((value) {
-    //   debugPrint("value:$value");
-    //   isLoading.value = false;
-    //   if (value != null) {
-    //     prescriptionList.clear();
-    //     prescriptionList.value = value;
-    //   }
-    // });
-
     repository.receivePrescriptionAndLabReports(AllUrl.getPrescriptionListUrl(selectedUserDTO?.loggedUserProfile?.userId ?? 0, ApiConstant.DEFAULT_PAGE_NUMBER, ApiConstant.PAGE_SIZE, fromDate: fromDate, toDate: toDate), AllUrl.getLabReportListUrl(selectedUserDTO?.loggedUserProfile?.userId ?? 0, ApiConstant.DEFAULT_PAGE_NUMBER, ApiConstant.PAGE_SIZE, PRESCRIPTION, fromDate: fromDate, toDate: toDate)).then((value){
-      debugPrint("value:$value");
       debugPrint("value:$value");
       isLoading.value = false;
       if (value != null) {
@@ -77,7 +66,9 @@ class PrescriptionListController extends IBaseController {
       if (value != null) {
         try {
           LabReportDTO response = LabReportDTO.fromJson(value);
-          prescriptionList.addAll([response]);
+          var tempList = <PrescriptionAndLabReportBaseDto>[response] + prescriptionList.value;
+          prescriptionList.clear();
+          prescriptionList.addAll(tempList);
         } catch (e) {
           CMEDToastUtils.showErrorToast('message_upload_fail'.tr);
           debugPrint("e:$e");
