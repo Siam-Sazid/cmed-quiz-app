@@ -14,8 +14,7 @@ class ScreeningReportRepository implements IScreeningReportBaseRepository {
   @override
   Future<List<MeasurementDTO>?> receiveData(String param) async {
     try {
-      Response<GetMeasurementResponseDTO?>? response =
-          await provider.receiveData(param);
+      Response<GetMeasurementResponseDTO?>? response = await provider.receiveData(param);
       if (response == null) return null;
       if (response.status.hasError) {
         return null;
