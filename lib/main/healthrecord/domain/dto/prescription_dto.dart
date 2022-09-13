@@ -43,7 +43,6 @@ class PrescriptionDTO extends PrescriptionAndLabReportBaseDto {
 
   // Null? customMedicines;
   // Null? customMedicalAdvices;
-  String? drugHistoryList;
   List<MedicationDTO>? medications;
   List<ComplaintDTO>? complaints;
 
@@ -91,7 +90,7 @@ class PrescriptionDTO extends PrescriptionAndLabReportBaseDto {
   PatientPersonalHistoryDTO? patientPersonalHistory;
   PatientAllergicHistoryDTO? patientAllergicHistory;
   PatientFamilyHistoryDTO? patientFamilyHistory;
-  int? createdBy;
+  int? createdById;
   int? id;
   String? uuid;
   @override
@@ -131,7 +130,6 @@ class PrescriptionDTO extends PrescriptionAndLabReportBaseDto {
       this.lungDescription,
       this.nextVisit,
       this.nextVisitDate,
-      this.drugHistoryList,
       this.medications,
       this.complaints,
       this.temperature,
@@ -173,7 +171,7 @@ class PrescriptionDTO extends PrescriptionAndLabReportBaseDto {
       this.patientPersonalHistory,
       this.patientAllergicHistory,
       this.patientFamilyHistory,
-      this.createdBy,
+      this.createdById,
       this.id,
       this.uuid,
       this.createdAt,
@@ -214,7 +212,6 @@ class PrescriptionDTO extends PrescriptionAndLabReportBaseDto {
     nextVisitDate = json['nextVisitDate'];
     // customMedicines = json['customMedicines'];
     // customMedicalAdvices = json['customMedicalAdvices'];
-    drugHistoryList = json['drugHistoryList'];
     if (json['medications'] != null) {
       medications = <MedicationDTO>[];
       json['medications'].forEach((v) {
@@ -281,7 +278,7 @@ class PrescriptionDTO extends PrescriptionAndLabReportBaseDto {
         ? PatientFamilyHistoryDTO.fromJson(json['patientFamilyHistory'])
         : null;
 
-    createdBy = json['createdBy'];
+    createdById = json['created_by_id'];
     id = json['id'];
     uuid = json['uuid'];
     createdAt = json['created_at'];
@@ -324,7 +321,6 @@ class PrescriptionDTO extends PrescriptionAndLabReportBaseDto {
     data['nextVisitDate'] = nextVisitDate;
     // data['customMedicines'] = customMedicines;
     // data['customMedicalAdvices'] = customMedicalAdvices;
-    data['drugHistoryList'] = drugHistoryList;
     if (medications != null) {
       data['medications'] = medications!.map((v) => v.toJson()).toList();
     }
@@ -375,7 +371,7 @@ class PrescriptionDTO extends PrescriptionAndLabReportBaseDto {
     data['patientPersonalHistory'] = patientPersonalHistory;
     data['patientAllergicHistory'] = patientAllergicHistory;
     data['patientFamilyHistory'] = patientFamilyHistory;
-    data['createdBy'] = createdBy;
+    data['created_by_id'] = createdById;
     data['id'] = id;
     data['uuid'] = uuid;
     data['created_at'] = createdAt;

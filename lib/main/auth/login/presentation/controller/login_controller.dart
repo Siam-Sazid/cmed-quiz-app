@@ -33,8 +33,8 @@ class LoginController extends IBaseController {
   @override
   void onInit() {
     super.onInit();
-    nameController = TextEditingController(text: kDebugMode ? '01636096450' : '');
-    passwordController = TextEditingController(text: kDebugMode ? '01636096450' : '');
+    nameController = TextEditingController(text: kDebugMode ? '01686837727' : '');
+    passwordController = TextEditingController(text: kDebugMode ? '01686837727' : '');
   }
 
   String? validatePhoneNumber(String value) {
