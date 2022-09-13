@@ -11,6 +11,7 @@ class Utils{
   static const String CMED_LATITUDE = "23.778878";
   static const String CMED_LONGITUDE = "90.394345";
 
+
 static double getInchFromCentimeter(double? centimeter){
   if(centimeter == null)return  0;
   return (0.3937 * centimeter).remainder(12);

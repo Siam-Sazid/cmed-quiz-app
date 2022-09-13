@@ -48,7 +48,7 @@ class TempInputController extends IBaseController {
     isLoading.value = true;
 
     var measurement = MeasurementDTO(
-        userId: selectedUserDTO?.loggedUserProfile?.userId,
+        userId: selectedUserDTO.value.loggedUserProfile?.userId,
         measurementTypeCodeId: MeasurementType.TEMP.value,
         measuredAt: DateTime.now().millisecondsSinceEpoch,
         inputs: {

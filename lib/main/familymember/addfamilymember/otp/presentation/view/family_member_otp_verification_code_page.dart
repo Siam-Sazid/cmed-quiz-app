@@ -98,6 +98,7 @@ class FamilyMemebrOtpVerificationCodePage extends GetView<FamilyMemberOtpVerific
                                 },
                                 onCompleted: (pin) {
                                   print("Completed: $pin");
+                                  controller.isButtonVisible.value = true;
                                 }),
                           ],
                         ),
@@ -128,7 +129,8 @@ class FamilyMemebrOtpVerificationCodePage extends GetView<FamilyMemberOtpVerific
                                 ),
                               ),
                               onEnd: () {
-                                controller.isSendOtpVisible.value == true;
+                                Duration.zero;
+                                controller.isSendOtpVisible.value = true;
                               },
                               timeTextStyle: const TextStyle(fontWeight: FontWeight.bold, fontSize: 14, color: CMEDColor.colorRed),
                               colonsTextStyle: const TextStyle(fontWeight: FontWeight.bold, fontSize: 14, color: CMEDColor.colorRed),
@@ -138,7 +140,7 @@ class FamilyMemebrOtpVerificationCodePage extends GetView<FamilyMemberOtpVerific
                         const SizedBox(
                           height: 24.0,
                         ),
-                        Visibility(
+                      Obx(() =>  Visibility(
                           visible: controller.isButtonVisible.value,
                           child: Padding(
                             padding: const EdgeInsets.symmetric(vertical: 8.0, horizontal: 12.0),
@@ -187,7 +189,7 @@ class FamilyMemebrOtpVerificationCodePage extends GetView<FamilyMemberOtpVerific
                               ],
                             ),
                           ),
-                        ),
+                      ) ),
                         const SizedBox(
                           height: 16.0,
                         ),

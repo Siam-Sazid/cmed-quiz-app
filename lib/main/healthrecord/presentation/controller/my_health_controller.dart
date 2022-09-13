@@ -29,7 +29,7 @@ class MyHealthController extends IBaseController {
   @override
   void onInit() {
     super.onInit();
-    height.value = "${Utils.getFeetFromCentimeter(selectedUserDTO?.loggedUserProfile?.height)}' ${Utils.getInchFromCentimeter(selectedUserDTO?.loggedUserProfile?.height).toStringAsFixed(2)}''".replaceAll(".00", "");
+    height.value = "${Utils.getFeetFromCentimeter(selectedUserDTO.value.loggedUserProfile?.height)}' ${Utils.getInchFromCentimeter(selectedUserDTO.value.loggedUserProfile?.height).toStringAsFixed(2)}''".replaceAll(".00", "");
     getScreeningReports();
   }
 
@@ -38,7 +38,7 @@ class MyHealthController extends IBaseController {
     isLoading.value = true;
     screeningReportRepository
         .receiveData(AllUrl.getMyHealthMeasurementsUrl(
-            selectedUserDTO?.loggedUserProfile?.userId ?? 0,
+            selectedUserDTO.value.loggedUserProfile?.userId ?? 0,
             ApiConstant.DEFAULT_PAGE_NUMBER,
             ApiConstant.LAST_MEASUREMENT))
         .then((value) {

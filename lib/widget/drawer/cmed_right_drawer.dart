@@ -19,14 +19,13 @@ import '../../utils/url_utils.dart';
 import '../dialog/cmed_dialog.dart';
 import 'drawer_menu_item.dart';
 
-class CMEDRightDrawer extends BaseStatelessWidget {
-  HomeController controller;
+class CMEDRightDrawer extends GetView<HomeController> {
 
-  CMEDRightDrawer(this.controller,{Key? key}) : super(key: key);
+  CMEDRightDrawer( {Key? key}) : super(key: key);
 
   @override
   Widget build(BuildContext context) {
-    return SafeArea(
+    return Obx(() => SafeArea(
       child: Drawer(
         backgroundColor: const Color(0x4DFFFFFF).withOpacity(0.85),
         child: SingleChildScrollView(
@@ -35,7 +34,7 @@ class CMEDRightDrawer extends BaseStatelessWidget {
             mainAxisAlignment: MainAxisAlignment.start,
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              Container(
+              Obx(() => Container(
                   color: CMEDColor.accentBackgroundColor,
                   child: Column(
                     mainAxisAlignment: MainAxisAlignment.center,
@@ -44,20 +43,19 @@ class CMEDRightDrawer extends BaseStatelessWidget {
                       const SizedBox(
                         height: 8,
                       ),
-                       Align(
+                      Align(
                         alignment: Alignment.centerLeft,
                         child: Padding(
-                            padding: const EdgeInsets.symmetric(vertical: 8, horizontal: 24),
+                          padding: const EdgeInsets.symmetric(vertical: 8, horizontal: 24),
                           child: CachedNetworkImage(
-                            imageUrl:  getSelectedDTO()?.loggedUserProfile?.getProfilePhotoUrl() ?? '',
+                            imageUrl: controller.selectedUserDTO.value.loggedUserProfile?.getProfilePhotoUrl() ?? '',
                             imageBuilder: (context, imageProvider) => Container(
                               width: Utils.DEFAULT_PROFILE_IMAGE_SIZE,
                               height: Utils.DEFAULT_PROFILE_IMAGE_SIZE,
                               decoration: BoxDecoration(
                                 shape: BoxShape.circle,
                                 color: Colors.grey.shade100,
-                                image: DecorationImage(
-                                    image: imageProvider, fit: BoxFit.cover),
+                                image: DecorationImage(image: imageProvider, fit: BoxFit.cover),
                               ),
                             ),
                             placeholder: (context, url) => SvgPicture.asset("assets/images/default_user.svg"),
@@ -82,18 +80,12 @@ class CMEDRightDrawer extends BaseStatelessWidget {
                                 crossAxisAlignment: CrossAxisAlignment.start,
                                 children: [
                                   Text(
-                                    getSelectedDTO()?.getFullName() ?? '',
-                                    style: const TextStyle(
-                                        fontSize: 14,
-                                        color: CMEDColor.primaryColor,
-                                        fontWeight: FontWeight.bold),
+                                    controller.selectedUserDTO.value.getFullName(),
+                                    style: const TextStyle(fontSize: 14, color: CMEDColor.primaryColor, fontWeight: FontWeight.bold),
                                   ),
                                   Text(
                                     'label_view_and_edit_profile'.tr,
-                                    style: const TextStyle(
-                                        fontSize: 10,
-                                        color: CMEDColor.primaryColor,
-                                        fontWeight: FontWeight.normal),
+                                    style: const TextStyle(fontSize: 10, color: CMEDColor.primaryColor, fontWeight: FontWeight.normal),
                                   ),
                                 ],
                               ),
@@ -113,19 +105,15 @@ class CMEDRightDrawer extends BaseStatelessWidget {
                         height: 24,
                       ),
                     ],
-                  )),
+                  ))),
               const SizedBox(
                 height: 4,
               ),
               Padding(
-                padding:
-                    const EdgeInsets.symmetric(horizontal: 16.0, vertical: 8.0),
+                padding: const EdgeInsets.symmetric(horizontal: 16.0, vertical: 8.0),
                 child: Text(
                   'label_menu'.tr,
-                  style: const TextStyle(
-                      fontSize: 24,
-                      fontWeight: FontWeight.w400,
-                      color: CMEDColor.primaryColor),
+                  style: const TextStyle(fontSize: 24, fontWeight: FontWeight.w400, color: CMEDColor.primaryColor),
                 ),
               ),
               DrawerMenuItem(
@@ -183,8 +171,7 @@ class CMEDRightDrawer extends BaseStatelessWidget {
                 'label_logout'.tr,
                 "assets/images/drawer/ic_logout.svg",
                 onClickAction: () => {
-                  CMEDDialogs.showDoubleButtonDialog(
-                      'Are you sure you want to logout?',
+                  CMEDDialogs.showDoubleButtonDialog('Are you sure you want to logout?',
                       onPositiveButtonClick: () => {
                             logout(GetStorage()),
                           })
@@ -194,16 +181,17 @@ class CMEDRightDrawer extends BaseStatelessWidget {
           ),
         ),
       ),
+    )
     );
   }
 
-  logout(GetStorage? getStorage) async{
+  logout(GetStorage? getStorage) async {
     // getStorage?.write(PrefKey.keyIsLoggedIn, false);
     // getStorage?.write(PrefKey.keyAccessToken, '');
     // getStorage?.write(PrefKey.keyRefreshToken, '');
     // getStorage?.remove(PrefKey.keyLoggedUserDTO);
     // getStorage?.remove(PrefKey.keySelectedUserDTO);
-   await getStorage?.erase();
+    await getStorage?.erase();
     // getStorage.write(PrefKey.keyLoggedUserDTO, null);
     // getStorage.write(PrefKey.keySelectedUserDTO, null);
     Future.delayed(Duration.zero, () async {

@@ -5,10 +5,12 @@ import 'package:get/get_core/src/get_main.dart';
 
 import '../../../../base/base_controller.dart';
 import '../../../../base/base_repositroy.dart';
+import '../../../profile/presentation/view/personal_profile_page.dart';
+import '../../data/i_address_repository.dart';
 import '../../domain/dto/address_dto.dart';
 
 class AddressDetailsController extends IBaseController {
-  final IBaseRepository repository ;
+  final IAddressRepository repository;
 
 
   AddressDetailsController({required this.repository});
@@ -22,7 +24,7 @@ class AddressDetailsController extends IBaseController {
   @override
   void onInit() {
     super.onInit();
-    address.value= argumentData['address'];
+    address.value= argumentData[KEY_ADDRESS] ?? Address();
 
   }
 }

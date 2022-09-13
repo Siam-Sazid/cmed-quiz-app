@@ -1,9 +1,7 @@
-import 'dart:ffi';
-
+import 'package:cmed_user_app_flutter/api/api_constant.dart';
 import 'package:cmed_user_app_flutter/main/auth/signup/domain/sign_up_dto.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-
 import '../../../../../api/all_url.dart';
 import '../../../../../base/base_controller.dart';
 import '../../../../../base/base_repositroy.dart';
@@ -155,11 +153,20 @@ class SignUpController extends IBaseController {
     isLoading.value = true;
 
     repository.receiveData(AllUrl.getOTP(phoneNumController.text.trim())).then((value) {
-      if (value != null && value is String) {
+      if(value == null){
+        CMEDToastUtils.showErrorToast('error_massage_something_wrong'.tr);
+        return;
+      }
+      if (value is int && value == ApiConstant.RESPONSE_CODE_OK) {
         isSuccess.value = true;
       } else {
         isSuccess.value = false;
-        CMEDToastUtils.showErrorToast('error_message_user_already_registered_with_this_phone_number'.tr);
+        if(value is int && value == ApiConstant.RESPONSE_CODE_ALREADY_EXIST) {
+          CMEDToastUtils.showErrorToast('error_message_user_already_registered_with_this_phone_number'.tr);
+        }
+        else{
+          CMEDToastUtils.showErrorToast('error_massage_something_wrong'.tr);
+        }
       }
       isLoading.value = false;
     });

@@ -91,7 +91,7 @@ class BpInputController extends IBaseController {
     isLoading.value = true;
 
     var measurement = MeasurementDTO(
-        userId: selectedUserDTO?.loggedUserProfile?.userId,
+        userId: selectedUserDTO.value.loggedUserProfile?.userId,
         measurementTypeCodeId: MeasurementType.BP.value,
         measuredAt: DateTime.now().millisecondsSinceEpoch,
         inputs: {
@@ -103,7 +103,7 @@ class BpInputController extends IBaseController {
 
     if(pulseController.value.text.isNotEmpty) {
       var pulseMeasurement = MeasurementDTO(
-          userId: selectedUserDTO?.loggedUserProfile?.userId,
+          userId: selectedUserDTO.value.loggedUserProfile?.userId,
           measurementTypeCodeId: MeasurementType.PULSE_RATE.value,
           measuredAt: DateTime
               .now()

@@ -11,15 +11,11 @@ class SignUpRepository implements IBaseRepository{
   SignUpRepository( this.provider);
 
   @override
-  Future<String?> receiveData(String param)  async {
+  Future<dynamic> receiveData(String param)  async {
     final response = await provider.receiveData(param);
     if(response == null )return null;
     debugPrint("response:$response");
-    if (response.status.hasError) {
-       return null;
-    }else {
-      return response.body;
-    }
+    return response.statusCode;
   }
 
   @override

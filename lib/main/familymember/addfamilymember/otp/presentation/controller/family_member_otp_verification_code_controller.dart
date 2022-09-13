@@ -33,7 +33,7 @@ class FamilyMemberOtpVerificationCodeController extends ManageFamilyMemberContro
   var houseHoldId;
   var isExistingUser = '';
   FamilyMember? familyMember;
-  var otp;
+  var otp= '';
 
   FamilyMemberOTPResponse? familyMemberOTPResponse;
   FamilyMemberOtpVerificationCodeController({required familyMemberRepository}) : super(familyMemberRepository: familyMemberRepository);

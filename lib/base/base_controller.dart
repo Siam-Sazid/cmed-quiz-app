@@ -7,7 +7,9 @@ import '../prefkey/pref_key.dart';
 abstract class IBaseController extends GetxController {
   GetStorage getStorage = GetStorage();
   LoggedUserDTO? loggedUserDTO;
-  LoggedUserDTO? selectedUserDTO;
+  var selectedUserDTO = LoggedUserDTO().obs;
+  var currentSelectedUser = LoggedUserDTO().obs;
+
   var isLoading = false.obs;
   var isSuccess = false.obs;
   var isLoggedIn = false.obs;
@@ -18,11 +20,18 @@ abstract class IBaseController extends GetxController {
     if (getStorage.read(PrefKey.keyLoggedUserDTO) != null) {
       loggedUserDTO = LoggedUserDTO.fromJson(getStorage.read(PrefKey.keyLoggedUserDTO));
     }
+    initSelectedUserDTO();
+  }
 
+  initSelectedUserDTO(){
     if (getStorage.read(PrefKey.keySelectedUserDTO) != null) {
-      selectedUserDTO = LoggedUserDTO.fromJson(getStorage.read(PrefKey.keySelectedUserDTO));
-    }else {
-      selectedUserDTO = loggedUserDTO;
+      selectedUserDTO.value = LoggedUserDTO.fromJson(getStorage.read(PrefKey.keySelectedUserDTO));
+      getStorage.listenKey(PrefKey.keySelectedUserDTO, (value) {
+        selectedUserDTO.value = LoggedUserDTO.fromJson(value);
+        currentSelectedUser.value = LoggedUserDTO.fromJson(value);
+      });
+    } else {
+      selectedUserDTO.value = loggedUserDTO??LoggedUserDTO();
     }
   }
 }

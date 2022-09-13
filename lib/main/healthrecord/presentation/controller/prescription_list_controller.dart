@@ -37,7 +37,7 @@ class PrescriptionListController extends IBaseController {
   getPrescriptions({fromDate, toDate}) {
     if (isLoading.isTrue) return;
     isLoading.value = true;
-    repository.receivePrescriptionAndLabReports(AllUrl.getPrescriptionListUrl(selectedUserDTO?.loggedUserProfile?.userId ?? 0, ApiConstant.DEFAULT_PAGE_NUMBER, ApiConstant.PAGE_SIZE, fromDate: fromDate, toDate: toDate), AllUrl.getLabReportListUrl(selectedUserDTO?.loggedUserProfile?.userId ?? 0, ApiConstant.DEFAULT_PAGE_NUMBER, ApiConstant.PAGE_SIZE, PRESCRIPTION, fromDate: fromDate, toDate: toDate)).then((value){
+    repository.receivePrescriptionAndLabReports(AllUrl.getPrescriptionListUrl(selectedUserDTO.value.loggedUserProfile?.userId ?? 0, ApiConstant.DEFAULT_PAGE_NUMBER, ApiConstant.PAGE_SIZE, fromDate: fromDate, toDate: toDate), AllUrl.getLabReportListUrl(selectedUserDTO.value.loggedUserProfile?.userId ?? 0, ApiConstant.DEFAULT_PAGE_NUMBER, ApiConstant.PAGE_SIZE, PRESCRIPTION, fromDate: fromDate, toDate: toDate)).then((value){
       debugPrint("value:$value");
       isLoading.value = false;
       if (value != null) {
@@ -54,7 +54,7 @@ class PrescriptionListController extends IBaseController {
     isUploading.value = true;
     uploadingPercent.value = 0.0;
     uploadDownloadRepository?.uploadWithProgress(
-        AllUrl.uploadPrescriptionUrl(selectedUserDTO?.loggedUserProfile?.userId,
+        AllUrl.uploadPrescriptionUrl(selectedUserDTO.value.loggedUserProfile?.userId,
             name: data.getName(),
             prescriptionDate: data.prescriptionDate,
             doctorName: data.doctorName),

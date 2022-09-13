@@ -25,7 +25,7 @@ abstract class IProfileController extends IBaseController {
 
   IProfileController(this.repository) {
     super.onInit();
-    initUserProfile(selectedUserDTO?.loggedUserProfile);
+    initUserProfile(selectedUserDTO.value.loggedUserProfile);
   }
 
   initUserProfile(UserProfile? profile) {

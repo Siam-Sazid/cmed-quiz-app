@@ -62,8 +62,8 @@ class AddFamilyMemberController extends ManageFamilyMemberController {
     isLoading.value = true;
     familyMemberRepository?.getOTP(AllUrl.getFamilyMemberOTP(loggedUserDTO?.username ?? "", phoneNumController.text.trim())).then((value) {
       if (value != null && value is FamilyMemberOTPResponse) {
-        isSuccess.value = true;
         familyMemberOTPResponse = FamilyMemberOTPResponse(householdId: value.householdId, validUntil: value.validUntil, verificationCode: value.verificationCode);
+        isSuccess.value = true;
       } else {
         isSuccess.value = false;
         CMEDToastUtils.showErrorToast('error_massage_something_wrong'.tr);

@@ -65,6 +65,7 @@ class CMEDInputDialogs {
                         child: CMEDWhiteElevatedButton(
                           'label_save'.tr,
                           () => {
+
                             if (onClickButton != null)
                               {
                                 onClickButton(),

@@ -25,7 +25,7 @@ class NotificationListController extends IBaseController {
     if (isLoading.isTrue) return;
     isLoading.value = true;
     repository.receiveData(AllUrl.getNotificationListUrl(
-            selectedUserDTO?.loggedUserProfile?.userId ?? 0,
+            selectedUserDTO.value.loggedUserProfile?.userId ?? 0,
             ApiConstant.DEFAULT_PAGE_NUMBER,
             ApiConstant.PAGE_SIZE))
         .then((value) {
@@ -42,7 +42,7 @@ class NotificationListController extends IBaseController {
   }
 
   updateViewStatus(unviewedNotificationIds) {
-    repository.updateViewStatus(AllUrl.updateViewStatus(selectedUserDTO?.loggedUserProfile?.userId ?? -1), {"pushNotificationId": jsonEncode(274)}).then((value) {
+    repository.updateViewStatus(AllUrl.updateViewStatus(selectedUserDTO.value.loggedUserProfile?.userId ?? -1), {"pushNotificationId": jsonEncode(274)}).then((value) {
       debugPrint("value:$value");
     });
   }

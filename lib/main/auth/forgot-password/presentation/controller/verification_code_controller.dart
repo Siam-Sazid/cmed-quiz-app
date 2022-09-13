@@ -1,5 +1,6 @@
 import 'dart:convert';
 
+import 'package:cmed_user_app_flutter/main/auth/signup/data/sign_up_repository.dart';
 import 'package:cmed_user_app_flutter/main/familymember/addfamilymember/presentation/view/add_family_member_page.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:get/get.dart';
@@ -19,6 +20,7 @@ class VerificationCodeController extends IBaseController {
   var isSendOtpVisible = false.obs;
   var isButtonVisible = false.obs;
   final IBaseRepository repository;
+  final SignUpRepository signUpRepository;
 
   final GlobalKey<FormState> otpVerificationFormKey = GlobalKey<FormState>();
 
@@ -30,7 +32,7 @@ class VerificationCodeController extends IBaseController {
   var phoneNumber;
   var otp;
 
-  VerificationCodeController({required this.repository});
+  VerificationCodeController({required this.repository, required this.signUpRepository});
 
   @override
   void onInit() {
@@ -39,6 +41,18 @@ class VerificationCodeController extends IBaseController {
     phoneNumber =argumentData[KEY_PHONE_NUMBER];
     signUpDto.value = argumentData[KEY_SIGNUP_DTO];
     debugPrint(signUpDto.value.toString());
+  }
+
+  sendOTPagain(){
+    signUpRepository.receiveData(AllUrl.getOTP(phoneNumber.text.trim())).then((value) {
+      if (value != null  && value is String) {
+        isSuccess.value = true;
+      } else {
+        isSuccess.value = false;
+        CMEDToastUtils.showErrorToast('error_massage_something_wrong'.tr);
+      }
+      isLoading.value = false;
+    });
   }
 
   registerUser() {

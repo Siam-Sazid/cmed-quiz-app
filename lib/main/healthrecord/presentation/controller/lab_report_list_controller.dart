@@ -35,7 +35,7 @@ class LabReportListController extends IBaseController {
     if (isLoading.isTrue) return;
     isLoading.value = true;
     repository
-        .receiveData(AllUrl.getLabReportListUrl(selectedUserDTO?.loggedUserProfile?.userId ?? 0, ApiConstant.DEFAULT_PAGE_NUMBER, ApiConstant.PAGE_SIZE, LAB_REPORT, fromDate: fromDate, toDate: toDate))
+        .receiveData(AllUrl.getLabReportListUrl(selectedUserDTO.value.loggedUserProfile?.userId ?? 0, ApiConstant.DEFAULT_PAGE_NUMBER, ApiConstant.PAGE_SIZE, LAB_REPORT, fromDate: fromDate, toDate: toDate))
         .then((value) {
       isLoading.value = false;
       labReportList.clear();
@@ -48,7 +48,7 @@ class LabReportListController extends IBaseController {
     isUploading.value = true;
     uploadingPercent.value = 0.0;
     uploadDownloadRepository?.uploadWithProgress(
-        AllUrl.uploadLabReportUrl(selectedUserDTO?.loggedUserProfile?.userId, name: data.getName(), reportDate: data.reportDate, reportName: data.reportName, labName: data.labName),
+        AllUrl.uploadLabReportUrl(selectedUserDTO.value.loggedUserProfile?.userId, name: data.getName(), reportDate: data.reportDate, reportName: data.reportName, labName: data.labName),
         data.getFormData(), progress: (percent) {
         uploadingPercent.value = percent;
       debugPrint("percent:$percent");
