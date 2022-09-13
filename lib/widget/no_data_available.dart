@@ -24,17 +24,20 @@ class NoDataView extends BaseStatelessWidget {
           },
           child: Card(
             shadowColor: CMEDColor.primaryColor,
-            child: Column(
-              mainAxisAlignment: MainAxisAlignment.center,
-              crossAxisAlignment: CrossAxisAlignment.center,
-              children: [
-                SvgPicture.asset(imagePath??"assets/images/common/no_data_found.svg",height: imageHeight?? 200,),
-                Padding(
-                  padding: const EdgeInsets.symmetric(vertical: 8.0,horizontal: 8.0),
-                  child: Text(message ?? 'message_no_data'.tr,style: CMEDTextUtils.labelTextStyle,textAlign: TextAlign.center,),
-                ),
-                const SizedBox(height: 12,)
-              ],
+            child: SingleChildScrollView(
+              scrollDirection: Axis.vertical,
+              child: Column(
+                mainAxisAlignment: MainAxisAlignment.center,
+                crossAxisAlignment: CrossAxisAlignment.center,
+                children: [
+                  SvgPicture.asset(imagePath??"assets/images/common/no_data_found.svg",height: imageHeight?? 200,),
+                  Padding(
+                    padding: const EdgeInsets.symmetric(vertical: 8.0,horizontal: 8.0),
+                    child: Text(message ?? 'message_no_data'.tr,style: CMEDTextUtils.labelTextStyle,textAlign: TextAlign.center,),
+                  ),
+                  const SizedBox(height: 12,)
+                ],
+              ),
             ),
           ),
         ),

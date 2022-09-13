@@ -88,38 +88,26 @@ class FamilyMemberListBottomSheet extends BaseStatelessWidget {
               Visibility(
                 visible: familyMemberList != null && familyMemberList!.isNotEmpty,
                 child: Expanded(
-                  child: Scrollbar(
-                    child: ListView.builder(
-                      itemCount: familyMemberList?.length ?? 0,
-                      itemBuilder: (BuildContext context, int index) {
-                        return ItemFamilyMember(familyMemberList![index], onClickAction: (data) {
-                          if (onItemSelect != null) {
-                            onItemSelect!(data);
-                          }
-                        });
-                      },
-                    ),
+                  child: ListView.builder(
+                    itemCount: familyMemberList?.length ?? 0,
+                    itemBuilder: (BuildContext context, int index) {
+                      return ItemFamilyMember(familyMemberList![index], onClickAction: (data) {
+                        if (onItemSelect != null) {
+                          onItemSelect!(data);
+                        }
+                      });
+                    },
                   ),
                 ),
               ),
                Visibility(
                    visible: familyMemberList == null || familyMemberList!.isEmpty,
-                  child: Expanded(
-                child: Scrollbar(
-                  child: ListView(
-                    children:  [
-                       const SizedBox(
-                        height: 8.0,
-                      ),
-                      NoDataView(
+                  child: NoDataView(
                         message: 'message_no_family_member'.tr,
                         imagePath: "assets/images/common/no_data_found.svg",
                         imageHeight: 120,
                       ),
-                    ],
-                  ),
-                ),
-              )),
+                 ),
               const SizedBox(
                 height: 4,
               ),
