@@ -1,4 +1,7 @@
 import 'package:cmed_user_app_flutter/main/healthrecord/domain/dto/doctor_dto.dart';
+import 'package:cmed_user_app_flutter/main/healthrecord/domain/dto/lab_report_dto.dart';
+import 'package:cmed_user_app_flutter/main/healthrecord/domain/dto/prescription_and%20_lab_report_base_dto.dart';
+import 'package:cmed_user_app_flutter/main/healthrecord/presentation/view/lab_report_details.dart';
 import 'package:cmed_user_app_flutter/main/healthrecord/presentation/view/prescription_details.dart';
 import 'package:cmed_user_app_flutter/widget/bottomsheet/bottom_sheet_navigator.dart';
 import 'package:cmed_user_app_flutter/widget/bottomsheet/doctor_list_bottom_sheet.dart';
@@ -98,11 +101,7 @@ class PrescriptionList extends GetView<PrescriptionListController> {
                           return ItemPrescription(
                             controller.prescriptionList[index],
                             onClickAction: () => {
-                              Get.toNamed(PrescriptionDetails.PATH, arguments: [
-                                {
-                                  PRESCRIPTION:
-                                      controller.prescriptionList[index]
-                                }
+                              controller.prescriptionList[index].getItemType() == PrescriptionAndLabReportBaseDto.VIEW_TYPE_PRESCRIPTION ? Get.toNamed(PrescriptionDetails.PATH, arguments: [{PRESCRIPTION: controller.prescriptionList[index] as PrescriptionDTO}]) : Get.toNamed(LabReportDetails.PATH, arguments: [{LAB_REPORT: controller.prescriptionList[index] as PrescriptionAndLabReportBaseDto}
                               ])
                             },
                           );

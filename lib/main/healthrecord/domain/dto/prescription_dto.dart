@@ -94,6 +94,7 @@ class PrescriptionDTO extends PrescriptionAndLabReportBaseDto {
   int? createdBy;
   int? id;
   String? uuid;
+  @override
   int? createdAt;
   int? lastUpdated;
 

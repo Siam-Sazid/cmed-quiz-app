@@ -67,21 +67,14 @@ class PrescriptionRepository implements IPrescriptionBaseRepository {
     List<PrescriptionDTO>? prescriptionList;
     List<LabReportDTO>? labReportList;
     try {
-      Response<GetPrescriptionResponseDTO?>? prescriptionResponse =
-          await provider.receiveData(prescriptionPath);
-
+      Response<GetPrescriptionResponseDTO?>? prescriptionResponse = await provider.receiveData(prescriptionPath);
+      Response<GetLabReportResponseDTO?>? response = await labReportProvider.receiveData(labReportPath);
       if (prescriptionResponse != null &&
           prescriptionResponse.status.hasError) {
         prescriptionList?.clear();
       } else {
         prescriptionList = prescriptionResponse?.body?.data;
       }
-    } catch (e) {
-      debugPrint("$e");
-      prescriptionList?.clear();
-    }
-    try {
-      Response<GetLabReportResponseDTO?>? response = await labReportProvider.receiveData(labReportPath);
       if (response != null && response.status.hasError) {
         labReportList?.clear();
       } else {
@@ -89,8 +82,14 @@ class PrescriptionRepository implements IPrescriptionBaseRepository {
       }
     } catch (e) {
       debugPrint("$e");
+      prescriptionList?.clear();
       labReportList?.clear();
     }
-    var newList = (prescriptionList as List<PrescriptionAndLabReportBaseDto>) + (labReportList as  List<LabReportDTO>);
+    var mappedPrescriptionBaseList = prescriptionList?.map<PrescriptionAndLabReportBaseDto>((e) => e).toList() ?? <PrescriptionAndLabReportBaseDto>[];
+    var mappedLabReportBaseList = labReportList?.map<PrescriptionAndLabReportBaseDto>((e) => e).toList() ?? <PrescriptionAndLabReportBaseDto>[];
+
+    var mergedList = (mappedPrescriptionBaseList + mappedLabReportBaseList);
+
+    return mergedList.toList();
   }
 }

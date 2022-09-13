@@ -5,6 +5,7 @@ class LabReportDTO extends PrescriptionAndLabReportBaseDto {
   int? referralId;
   int? id;
   String? uuid;
+  @override
   int? createdAt;
   int? lastUpdated;
   String? facilityName;

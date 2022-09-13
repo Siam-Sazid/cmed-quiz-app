@@ -127,8 +127,8 @@ class AllUrl {
 
   /// Lab Report Url starts here
 
-  static String getLabReportListUrl(int userId, int page, int size, {fromDate, toDate}) {
-    return "api/v1/lab/report/upload?user_id=$userId&page=$page&size=$size&from_date=$fromDate&to_date=$toDate";
+  static String getLabReportListUrl(int userId, int page, int size, String type, {fromDate, toDate}) {
+    return "api/v1/lab/report/upload?user_id=$userId&file_type=$type&page=$page&size=$size&from_date=$fromDate&to_date=$toDate";
   }
 
   static String getLabReportInBase64Url(int id) {

@@ -1,4 +1,5 @@
 import 'package:cmed_user_app_flutter/main/healthrecord/data/i_prescription_base_repository.dart';
+import 'package:cmed_user_app_flutter/main/healthrecord/domain/dto/prescription_and%20_lab_report_base_dto.dart';
 import 'package:cmed_user_app_flutter/main/healthrecord/domain/dto/prescription_dto.dart';
 import 'package:cmed_user_app_flutter/utils/date_utils.dart';
 import 'package:flutter/material.dart';
@@ -13,7 +14,7 @@ import '../../../fileloader/domain/lab_report_prescriptionn_upload_request_dto.d
 import '../../domain/dto/lab_report_dto.dart';
 
 class PrescriptionListController extends IBaseController {
-  var prescriptionList = <PrescriptionDTO>[].obs;
+  var prescriptionList = <PrescriptionAndLabReportBaseDto>[].obs;
   var isUploading = false.obs;
   var uploadingPercent = 0.0.obs;
   final IPrescriptionBaseRepository repository;
@@ -36,13 +37,25 @@ class PrescriptionListController extends IBaseController {
   getPrescriptions({fromDate, toDate}) {
     if (isLoading.isTrue) return;
     isLoading.value = true;
-    repository.receiveData(AllUrl.getPrescriptionListUrl(selectedUserDTO?.loggedUserProfile?.userId ?? 0, ApiConstant.DEFAULT_PAGE_NUMBER, ApiConstant.PAGE_SIZE, fromDate: fromDate, toDate: toDate))
-        .then((value) {
+    // repository.receiveData(AllUrl.getPrescriptionListUrl(selectedUserDTO?.loggedUserProfile?.userId ?? 0, ApiConstant.DEFAULT_PAGE_NUMBER, ApiConstant.PAGE_SIZE, fromDate: fromDate, toDate: toDate))
+    //     .then((value) {
+    //   debugPrint("value:$value");
+    //   isLoading.value = false;
+    //   if (value != null) {
+    //     prescriptionList.clear();
+    //     prescriptionList.value = value;
+    //   }
+    // });
+
+    repository.receivePrescriptionAndLabReports(AllUrl.getPrescriptionListUrl(selectedUserDTO?.loggedUserProfile?.userId ?? 0, ApiConstant.DEFAULT_PAGE_NUMBER, ApiConstant.PAGE_SIZE, fromDate: fromDate, toDate: toDate), AllUrl.getLabReportListUrl(selectedUserDTO?.loggedUserProfile?.userId ?? 0, ApiConstant.DEFAULT_PAGE_NUMBER, ApiConstant.PAGE_SIZE, PRESCRIPTION, fromDate: fromDate, toDate: toDate)).then((value){
+      debugPrint("value:$value");
       debugPrint("value:$value");
       isLoading.value = false;
       if (value != null) {
         prescriptionList.clear();
-        prescriptionList.value = value;
+        var list = (value as List<PrescriptionAndLabReportBaseDto>);
+        list.sort((a, b) => DateTime.fromMillisecondsSinceEpoch(a.createdAt ?? -1).compareTo(DateTime.fromMillisecondsSinceEpoch(b.createdAt ?? -1)));
+        prescriptionList.value = list.reversed.toList();
       }
     });
   }
@@ -64,13 +77,7 @@ class PrescriptionListController extends IBaseController {
       if (value != null) {
         try {
           LabReportDTO response = LabReportDTO.fromJson(value);
-          List<PrescriptionDTO> list = [];
-          list.add(PrescriptionDTO(
-              id: response.id,
-              createdAt: response.prescriptionDate,
-              doctorName: response.doctorName));
-          list.addAll(prescriptionList);
-          prescriptionList.value = list;
+          prescriptionList.addAll([response]);
         } catch (e) {
           CMEDToastUtils.showErrorToast('message_upload_fail'.tr);
           debugPrint("e:$e");
