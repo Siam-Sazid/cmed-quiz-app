@@ -4,8 +4,8 @@ import '../../../data/api_data_provider.dart';
 
 abstract class IAddressDataProvider extends IRemoteDataProvider{
   GetStorage localStorage = GetStorage();
-  Stream getDivision(String path);
-  Stream getDistrict(String path);
-  Stream getUpazilla(String path);
-  Stream getUnion(String path);
+  Future getDivision(String path);
+  Future getDistrict(String path);
+  Future getUpazilla(String path);
+  Future getUnion(String path);
 }

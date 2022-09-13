@@ -1,5 +1,7 @@
 class ApiConstant{
   static const int  PAGE_SIZE =  50;
+  static const int  PAGE_SIZE_MEDIUM =  100;
+  static const int  PAGE_SIZE_LARGE =  500;
   static const int  SMALL_PAGE_SIZE =  10;
   static const int  DEFAULT_PAGE_NUMBER =  0;
   static const int  LAST_MEASUREMENT =  10;

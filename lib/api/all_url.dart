@@ -240,8 +240,16 @@ class AllUrl {
     return "api/v6/upazilas?page=$page&size=$size";
   }
 
+  static String getThanaUrlByDistict(int districtId,int page, int size) {
+    return "api/v6/upazilas-list/$districtId?page=$page&size=$size";
+  }
+
   static String getUnionsUrl(int page, int size) {
     return "api/v6/unions?page=$page&size=$size";
+  }
+
+  static String getUnionsByThanaUrl(int thanaId,int page, int size) {
+    return "api/v6/unions-list/$thanaId?page=$page&size=$size";
   }
 
   static String getAddressUrl(int id) {

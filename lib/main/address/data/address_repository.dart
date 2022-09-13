@@ -5,39 +5,72 @@ import 'package:cmed_user_app_flutter/main/address/domain/dto/district_dto.dart'
 import 'package:cmed_user_app_flutter/main/address/domain/dto/division_dto.dart';
 import 'package:cmed_user_app_flutter/main/address/domain/dto/union_dto.dart';
 import 'package:cmed_user_app_flutter/main/address/domain/dto/upazila_dto.dart';
+import 'package:cmed_user_app_flutter/main/address/domain/response/get_district_response_dto.dart';
+import 'package:cmed_user_app_flutter/main/address/domain/response/get_division_response_dto.dart';
+import 'package:cmed_user_app_flutter/main/address/domain/response/get_thana_response_dto.dart';
+import 'package:cmed_user_app_flutter/main/address/domain/response/get_union_response_dto.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
-class AddressRepository extends IAddressRepository{
+class AddressRepository extends IAddressRepository {
   final IAddressDataProvider provider;
 
   AddressRepository(this.provider);
 
   @override
-  Stream<List<District>?> getDistrict(String path) async*{
+  Future<List<District>?> getDistrict(String path) async {
+    try {
+      Response<GetDistrictResponseDTO?>? response = await provider.getDistrict(path);
+      if (response == null || response.status.hasError) return null;
+      return response.body?.content;
+    } catch (e) {
+      debugPrint("$e");
+      return null;
+    }
   }
 
   @override
-  Stream<List<Division>?> getDivision(String path) {
-    throw UnimplementedError();
+  Future<List<Division>?> getDivision(String path) async {
+    try {
+      Response<GetDivisionResponseDTO?>? response = await provider.getDivision(path);
+      if (response == null || response.status.hasError) return null;
+      return response.body?.content;
+    } catch (e) {
+      debugPrint("$e");
+      return null;
+    }
   }
 
   @override
-  Stream<List<Union>?> getUnion(String path) {
-    throw UnimplementedError();
+  Future<List<Union>?> getUnion(String path) async {
+    try {
+      Response<GetUnionResponseDTO?>? response = await provider.getUnion(path);
+      if (response == null || response.status.hasError) return null;
+      return response.body?.content;
+    } catch (e) {
+      debugPrint("$e");
+      return null;
+    }
   }
 
   @override
-  Stream <List<Upazila>?> getUpazilla(String path) {
-    throw UnimplementedError();
+  Future<List<Upazila>?> getUpazilla(String path) async {
+    try {
+      Response<GetThanaResponseDTO?>? response = await provider.getUpazilla(path);
+      if (response == null || response.status.hasError) return null;
+      return response.body?.content;
+    } catch (e) {
+      debugPrint("$e");
+      return null;
+    }
   }
 
   @override
   Future<Address?> receiveData(String param) async {
-    try{
+    try {
       Response<Address?>? response = await provider.receiveData(param);
       return response?.body;
-    }catch (e){
+    } catch (e) {
       debugPrint("$e");
       return null;
     }
@@ -47,5 +80,4 @@ class AddressRepository extends IAddressRepository{
   Future sendData(String param, data) {
     throw UnimplementedError();
   }
-
 }
