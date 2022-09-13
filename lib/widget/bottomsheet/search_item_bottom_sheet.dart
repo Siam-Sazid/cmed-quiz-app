@@ -31,7 +31,7 @@ class SearchItemListBottomSheet extends BaseStatelessWidget {
   Widget build(BuildContext context) {
     return Container(
       width: MediaQuery.of(context).size.width,
-      height: item == null ? (MediaQuery.of(context).size.height / 3) : (MediaQuery.of(context).size.height / 2.4),
+      height: item == null ? (MediaQuery.of(context).size.height / 4) : (MediaQuery.of(context).size.height / 2.2),
       color: CMEDColor.backgroundColor,
       child: Padding(
           padding: const EdgeInsets.all(0.0),
