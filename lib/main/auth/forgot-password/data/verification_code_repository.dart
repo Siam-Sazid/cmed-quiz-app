@@ -16,7 +16,7 @@ class VerificationCodeRepository implements IBaseRepository {
   @override
   Future<bool?> receiveData(String param) async {
     try{
-      final Response<dynamic> response = await provider.receiveData(param);
+      final Response<dynamic>? response = await provider.receiveData(param);
       if(response==null)return null ;
       if (response.status.hasError || response.statusCode == 204) {
         return null;
