@@ -267,11 +267,11 @@ class EditFamilyMemberPage extends GetView<EditFamilyMemberController> {
                                 ),
                                 Obx(() => Padding(
                                       padding: const EdgeInsets.symmetric(horizontal: 12.0),
-                                      child: CMEDDropdownItemView(controller.relationDTO.value.labelEn ?? 'label_self'.tr, () {
-                                        if(controller.relationDTO.value.labelEn==null){
-                                          CMEDToastUtils.showErrorToast('Relationship Self can not be changed.');
-                                          return;
-                                        }
+                                      child: CMEDDropdownItemView(controller.relationDTO.value.labelEn ?? 'label_relationship'.tr, () {
+                                        // if(controller.relationDTO.value.labelEn==null){
+                                        //   CMEDToastUtils.showErrorToast('Relationship Self can not be changed.');
+                                        //   return;
+                                        // }
                                         CMEDDropdownDialog.showDropdownListDialog('label_relationship'.tr, controller.relationList!, controller.relationDTO.value,
                                             onItemSelected: (MasterDataDTO data) {
                                           controller.relationDTO.value = data;

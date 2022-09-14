@@ -15,7 +15,7 @@ class UserDTO {
   int? updatedById;
   String? firstName;
   String? lastName;
-  int? nidNumber;
+  String? nidNumber;
   String? password;
   int? gender;
   String? role;
@@ -77,30 +77,30 @@ class UserDTO {
   }
 
   Map<String, dynamic> toJson() {
-    final Map<String, dynamic> data = new Map<String, dynamic>();
-    data['username'] = this.username;
-    data['phone'] = this.phone;
-    data['email'] = this.email;
-    data['birthday'] = this.birthday;
-    data['hypertesive'] = this.hypertesive;
-    data['diabetic'] = this.diabetic;
-    data['id'] = this.id;
-    data['uuid'] = this.uuid;
-    data['created_at'] = this.createdAt;
-    data['last_updated'] = this.lastUpdated;
-    data['created_by_id'] = this.createdById;
-    data['updated_by_id'] = this.updatedById;
-    data['first_name'] = this.firstName;
-    data['last_name'] = this.lastName;
-    data['nid_number'] = this.nidNumber;
-    data['password'] = this.password;
-    data['gender'] = this.gender;
-    data['role'] = this.role;
-    data['roles'] = this.roles;
-    data['blood_group'] = this.bloodGroup;
-    data['height'] = this.height;
-    data['weight'] = this.weight;
-    data['created_by'] = this.createdBy;
+    final Map<String, dynamic> data = <String, dynamic>{};
+    data['username'] = username;
+    data['phone'] = phone;
+    data['email'] = email;
+    data['birthday'] = birthday;
+    data['hypertesive'] = hypertesive;
+    data['diabetic'] = diabetic;
+    data['id'] = id;
+    data['uuid'] = uuid;
+    data['created_at'] = createdAt;
+    data['last_updated'] = lastUpdated;
+    data['created_by_id'] = createdById;
+    data['updated_by_id'] = updatedById;
+    data['first_name'] = firstName;
+    data['last_name'] = lastName;
+    data['nid_number'] = nidNumber;
+    data['password'] = password;
+    data['gender'] = gender;
+    data['role'] = role;
+    data['roles'] = roles;
+    data['blood_group'] = bloodGroup;
+    data['height'] = height;
+    data['weight'] = weight;
+    data['created_by'] = createdBy;
     return data;
   }
 }

@@ -97,7 +97,6 @@ class FamilyMemebrOtpVerificationCodePage extends GetView<FamilyMemberOtpVerific
                                   }
                                 },
                                 onCompleted: (pin) {
-                                  print("Completed: $pin");
                                   controller.isButtonVisible.value = true;
                                 }),
                           ],
@@ -107,9 +106,7 @@ class FamilyMemebrOtpVerificationCodePage extends GetView<FamilyMemberOtpVerific
                         ),
                         Row(
                           mainAxisAlignment: MainAxisAlignment.center,
-                          //Center Row contents horizontally,
                           crossAxisAlignment: CrossAxisAlignment.center,
-                          //Center Row contents vertically,
                           children: [
                              Text('label_didnt_get_code'.tr,
                                 style: const TextStyle(
@@ -172,7 +169,7 @@ class FamilyMemebrOtpVerificationCodePage extends GetView<FamilyMemberOtpVerific
                                       Future.delayed(Duration.zero, () async {
                                         Get.off(RegisterFamilyMemberPage(), binding: RegisterFamilyMemberBinding(), arguments: {
                                           KEY_PHONE_NUMBER: controller.phoneNumber,
-                                          KEY_HOUSEHOLD_ID: controller.houseHoldId,
+                                          KEY_HOUSEHOLD_ID: controller.familyMemberOtpResponse.value.householdId,
                                           KEY_RELATION_DTO: controller.relationObject,
                                         });
                                       });

@@ -1,7 +1,4 @@
 import 'dart:convert';
-import 'dart:ffi';
-
-import 'package:cmed_user_app_flutter/main/auth/signup/domain/sign_up_dto.dart';
 import 'package:cmed_user_app_flutter/main/familymember/addfamilymember/dto/family_member_otp_response.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
@@ -103,7 +100,6 @@ class RegisterFamilyMemberController extends ManageFamilyMemberController {
         birthday: birthDate?.millisecondsSinceEpoch,
         gender: gender.value.value,
         bloodGroup: bloodGroup.value.value,
-        //username: phoneNumController.text.trim(),
         hasHealthCard: false,
         relationWithHouseholdHead: relationObject?.value,
         householdId: houseHoldId,
