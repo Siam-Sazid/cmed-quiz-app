@@ -18,7 +18,7 @@ class PrescriptionDetails extends GetView<PrescriptionDetailsController> {
         child: Column(
           children: [
             CMEDHeaderWithBack(
-              "Prescription",
+              'label_prescription'.tr,
               onClickAction: () => {
                 debugPrint("Family member  from  Prescription"),
               },
@@ -35,7 +35,7 @@ class PrescriptionDetails extends GetView<PrescriptionDetailsController> {
                         filePath: File(controller.filePath.value).path,
                         enableSwipe: true,
                         autoSpacing: false,
-                        pageFling: false,
+                        pageFling: true,
                         onRender: (_pages) {},
                         onError: (error) {
                           print(error.toString());

@@ -5,8 +5,9 @@ import 'package:cmed_user_app_flutter/main/healthrecord/domain/dto/patient_famil
 import 'package:cmed_user_app_flutter/main/healthrecord/domain/dto/patient_personal_dto.dart';
 
 import 'medication_dto.dart';
+import 'prescription_and _lab_report_base_dto.dart';
 
-class PrescriptionDTO extends BaseDTO {
+class PrescriptionDTO extends PrescriptionAndLabReportBaseDto {
   int? patientId;
   String? patientUUID;
   String? patientName;
@@ -42,7 +43,6 @@ class PrescriptionDTO extends BaseDTO {
 
   // Null? customMedicines;
   // Null? customMedicalAdvices;
-  String? drugHistoryList;
   List<MedicationDTO>? medications;
   List<ComplaintDTO>? complaints;
 
@@ -90,9 +90,10 @@ class PrescriptionDTO extends BaseDTO {
   PatientPersonalHistoryDTO? patientPersonalHistory;
   PatientAllergicHistoryDTO? patientAllergicHistory;
   PatientFamilyHistoryDTO? patientFamilyHistory;
-  int? createdBy;
+  int? createdById;
   int? id;
   String? uuid;
+  @override
   int? createdAt;
   int? lastUpdated;
 
@@ -129,7 +130,6 @@ class PrescriptionDTO extends BaseDTO {
       this.lungDescription,
       this.nextVisit,
       this.nextVisitDate,
-      this.drugHistoryList,
       this.medications,
       this.complaints,
       this.temperature,
@@ -171,7 +171,7 @@ class PrescriptionDTO extends BaseDTO {
       this.patientPersonalHistory,
       this.patientAllergicHistory,
       this.patientFamilyHistory,
-      this.createdBy,
+      this.createdById,
       this.id,
       this.uuid,
       this.createdAt,
@@ -212,7 +212,6 @@ class PrescriptionDTO extends BaseDTO {
     nextVisitDate = json['nextVisitDate'];
     // customMedicines = json['customMedicines'];
     // customMedicalAdvices = json['customMedicalAdvices'];
-    drugHistoryList = json['drugHistoryList'];
     if (json['medications'] != null) {
       medications = <MedicationDTO>[];
       json['medications'].forEach((v) {
@@ -279,7 +278,7 @@ class PrescriptionDTO extends BaseDTO {
         ? PatientFamilyHistoryDTO.fromJson(json['patientFamilyHistory'])
         : null;
 
-    createdBy = json['createdBy'];
+    createdById = json['created_by_id'];
     id = json['id'];
     uuid = json['uuid'];
     createdAt = json['created_at'];
@@ -322,7 +321,6 @@ class PrescriptionDTO extends BaseDTO {
     data['nextVisitDate'] = nextVisitDate;
     // data['customMedicines'] = customMedicines;
     // data['customMedicalAdvices'] = customMedicalAdvices;
-    data['drugHistoryList'] = drugHistoryList;
     if (medications != null) {
       data['medications'] = medications!.map((v) => v.toJson()).toList();
     }
@@ -373,7 +371,7 @@ class PrescriptionDTO extends BaseDTO {
     data['patientPersonalHistory'] = patientPersonalHistory;
     data['patientAllergicHistory'] = patientAllergicHistory;
     data['patientFamilyHistory'] = patientFamilyHistory;
-    data['createdBy'] = createdBy;
+    data['created_by_id'] = createdById;
     data['id'] = id;
     data['uuid'] = uuid;
     data['created_at'] = createdAt;
@@ -383,6 +381,11 @@ class PrescriptionDTO extends BaseDTO {
 
   static List<PrescriptionDTO> listFromJson(list) =>
       List<PrescriptionDTO>.from(list.map((x) => PrescriptionDTO.fromJson(x)));
+
+  @override
+  int getItemType() {
+    return PrescriptionAndLabReportBaseDto.VIEW_TYPE_PRESCRIPTION;
+  }
 }
 
 const String PRESCRIPTION = "PRESCRIPTION";

@@ -35,7 +35,7 @@ class LabReportListController extends IBaseController {
     if (isLoading.isTrue) return;
     isLoading.value = true;
     repository
-        .receiveData(AllUrl.getLabReportListUrl(selectedUserDTO.value.loggedUserProfile?.userId ?? 0, ApiConstant.DEFAULT_PAGE_NUMBER, ApiConstant.PAGE_SIZE, fromDate: fromDate, toDate: toDate))
+        .receiveData(AllUrl.getLabReportListUrl(selectedUserDTO.value.loggedUserProfile?.userId ?? 0, ApiConstant.DEFAULT_PAGE_NUMBER, ApiConstant.PAGE_SIZE, LAB_REPORT, fromDate: fromDate, toDate: toDate))
         .then((value) {
       isLoading.value = false;
       labReportList.clear();

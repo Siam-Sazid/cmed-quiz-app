@@ -1,12 +1,12 @@
-import 'package:cmed_user_app_flutter/main/healthrecord/domain/dto/prescription_dto.dart';
+import 'package:cmed_user_app_flutter/main/healthrecord/domain/dto/prescription_and%20_lab_report_base_dto.dart';
 import 'package:cmed_user_app_flutter/utils/date_utils.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/svg.dart';
-import 'package:intl/intl.dart';
+
 import '../../../../utils/text_utils.dart';
 
 class ItemPrescription extends StatelessWidget {
-  PrescriptionDTO item;
+  PrescriptionAndLabReportBaseDto item;
   Function? onClickAction;
 
   ItemPrescription(this.item, {Key? key, this.onClickAction}) : super(key: key);
@@ -30,41 +30,42 @@ class ItemPrescription extends StatelessWidget {
                       "assets/images/healthrecord/ic_prescription_rx.svg")),
               Expanded(
                   child: Padding(
-                    padding: const EdgeInsets.symmetric(vertical: 16),
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        Padding(
-                          padding: const EdgeInsets.symmetric(
-                              vertical: 2, horizontal: 8),
-                          child: Text('Referral ID - ${item.referTo ?? "N/A"}',
-                              style: CMEDTextUtils.itemTitleTextStyle),
-                        ),
-                        Padding(
-                          padding: const EdgeInsets.symmetric(
-                              vertical: 2, horizontal: 8),
-                          child: Text(
-                            'Prescription ID - ${item.id ?? "N/A"}',
-                            style: CMEDTextUtils.itemSubtitleTextStyle,
-                          ),
-                        ),
-                        Padding(
-                          padding: const EdgeInsets.symmetric(
-                              vertical: 2, horizontal: 8),
-                          child: Text(
-                            item.doctorName ?? '',
-                            style: CMEDTextUtils.itemSubtitleTextStyle,
-                          ),
-                        ),
-                        Padding(
-                          padding: const EdgeInsets.symmetric(
-                              vertical: 2, horizontal: 8),
-                          child: Text('Prescribed: ${CustomDateUtils.format(item.createdAt)}',
-                              style: CMEDTextUtils.itemSubtitleTextStyle),
-                        ),
-                      ],
+                padding: const EdgeInsets.symmetric(vertical: 16),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Padding(
+                      padding: const EdgeInsets.symmetric(
+                          vertical: 2, horizontal: 8),
+                      child: Text('Referral ID - ${item.getReferralId(item)}',
+                          style: CMEDTextUtils.itemTitleTextStyle),
                     ),
-                  )),
+                    Padding(
+                      padding: const EdgeInsets.symmetric(
+                          vertical: 2, horizontal: 8),
+                      child: Text(
+                        'Prescription ID - ${item.getPrescriptionId(item)}',
+                        style: CMEDTextUtils.itemSubtitleTextStyle,
+                      ),
+                    ),
+                    Padding(
+                      padding: const EdgeInsets.symmetric(
+                          vertical: 2, horizontal: 8),
+                      child: Text(
+                        item.getDoctorName(item),
+                        style: CMEDTextUtils.itemSubtitleTextStyle,
+                      ),
+                    ),
+                    Padding(
+                      padding: const EdgeInsets.symmetric(
+                          vertical: 2, horizontal: 8),
+                      child: Text(
+                          item.getPrescribedDate(item),
+                          style: CMEDTextUtils.itemSubtitleTextStyle),
+                    ),
+                  ],
+                ),
+              )),
               const Padding(
                   padding: EdgeInsets.all(8), child: Icon(Icons.navigate_next))
             ],
@@ -77,7 +78,8 @@ class ItemPrescription extends StatelessWidget {
   Widget _getLeadingWidget() {
     return SizedBox(
       height: double.infinity,
-      child: SvgPicture.asset(width: 48, "assets/images/healthrecord/ic_prescription_rx.svg"),
+      child: SvgPicture.asset(
+          width: 48, "assets/images/healthrecord/ic_prescription_rx.svg"),
     );
   }
 }

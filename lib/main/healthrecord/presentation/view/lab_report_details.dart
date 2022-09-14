@@ -20,7 +20,7 @@ class LabReportDetails extends GetView<LabReportDetailsController> {
         child: Column(
           children: [
             CMEDHeaderWithBack(
-              'label_lab_report'.tr,
+              controller.title.value,
               onClickAction: () => {
                 debugPrint("Family member  from  Lab Report"),
               },

@@ -2,6 +2,8 @@ import 'dart:convert';
 import 'dart:io' as io;
 
 import 'package:cmed_user_app_flutter/main/healthrecord/domain/dto/get_lab_report_base_64_response_dto.dart';
+import 'package:cmed_user_app_flutter/main/healthrecord/domain/dto/prescription_and%20_lab_report_base_dto.dart';
+import 'package:cmed_user_app_flutter/main/healthrecord/domain/dto/prescription_dto.dart';
 import 'package:cmed_user_app_flutter/utils/date_utils.dart';
 import 'package:file/file.dart';
 import 'package:file/local.dart';
@@ -21,6 +23,7 @@ class LabReportDetailsController extends IBaseController {
   dynamic argumentData = Get.arguments;
 
   var labReport = LabReportDTO().obs;
+  var title = 'label_lab_report'.tr.obs;
   var imageUri = ''.obs;
   var isPreviewAvailable = false.obs;
 
@@ -30,7 +33,11 @@ class LabReportDetailsController extends IBaseController {
 
   @override
   void onInit() {
-    labReport.value = argumentData[0][LAB_REPORT];
+    var prescriptionLabReport =  argumentData[0][LAB_REPORT];
+    if((prescriptionLabReport as LabReportDTO).fileType == PRESCRIPTION) {
+      title.value = 'label_prescription'.tr;
+    }
+    labReport.value = prescriptionLabReport;
     getLabReportFile((labReport.value).id);
     debugPrint(labReport.value.toString());
     super.onInit();
