@@ -134,15 +134,11 @@ class BmiInputController extends IBaseController {
           value.toStringAsFixed(value.truncateToDouble() == value ? 0 : 2);
     } else {
       heightUnit.value = BmiUnit.FEET_INCH.name;
-      var feet = Utils.getFeetFromCentimeter(
-          double.parse(heightInCentimeterEditTextController.value.text));
-      heightInFeetEditTextController.text =
-          feet.toStringAsFixed(feet.truncateToDouble() == feet ? 0 : 0);
+      var feet = Utils.getFeetFromCentimeter(double.parse(heightInCentimeterEditTextController.value.text));
+      heightInFeetEditTextController.text = feet.toStringAsFixed(feet.truncateToDouble() == feet ? 0 : 0);
 
-      var inch = Utils.getInchFromCentimeter(
-          double.parse(heightInCentimeterEditTextController.value.text));
-      heightInInchEditTextController.text =
-          inch.toStringAsFixed(inch.truncateToDouble() == inch ? 0 : 2);
+      var inch = Utils.getInchFromCentimeter(double.parse(heightInCentimeterEditTextController.value.text));
+      heightInInchEditTextController.text = inch.toStringAsFixed(inch.truncateToDouble() == inch ? 0 : 2).replaceAll(".00", "");
     }
   }
 

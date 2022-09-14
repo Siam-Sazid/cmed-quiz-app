@@ -14,11 +14,11 @@ class Utils{
 
 static double getInchFromCentimeter(double? centimeter){
   if(centimeter == null)return  0;
-  return (0.3937 * centimeter).remainder(12);
+  return (centimeter/2.54).remainder(12);
 }
   static int getFeetFromCentimeter(double? centimeter){
     if(centimeter == null)return  0;
-    return (0.0328 * centimeter).toInt();
+    return (centimeter~/30.48);
   }
 
  static  Future<void> makePhoneCall(String phoneNumber) async {
