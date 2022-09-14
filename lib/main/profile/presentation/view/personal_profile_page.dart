@@ -67,97 +67,108 @@ class PersonalProfilePage extends GetView<PersonalProfileController> {
                                           const SizedBox(
                                             width: 8,
                                           ),
-                                        Obx(() =>  Expanded(
-                                            flex: 1,
-                                            child: CachedNetworkImage(
-                                              imageUrl: controller.userProfile.value.getProfilePhotoUrl(),
-                                              imageBuilder: (context, imageProvider) => Container(
-                                                width: 80.0,
-                                                height: 80.0,
-                                                decoration: BoxDecoration(
-                                                  shape: BoxShape.circle,
-                                                  color: Colors.grey.shade100,
-                                                  image: DecorationImage(image: imageProvider, fit: BoxFit.cover),
+                                          Obx(() => Expanded(
+                                                flex: 1,
+                                                child: CachedNetworkImage(
+                                                  imageUrl: controller.userProfile.value.getProfilePhotoUrl(),
+                                                  imageBuilder: (context, imageProvider) => Container(
+                                                    width: 80.0,
+                                                    height: 80.0,
+                                                    decoration: BoxDecoration(
+                                                      shape: BoxShape.circle,
+                                                      color: Colors.grey.shade100,
+                                                      image: DecorationImage(image: imageProvider, fit: BoxFit.cover),
+                                                    ),
+                                                  ),
+                                                  placeholder: (context, url) => SvgPicture.asset("assets/images/default_user.svg"),
+                                                  errorWidget: (context, url, error) => SvgPicture.asset("assets/images/default_user.svg"),
                                                 ),
-                                              ),
-                                              placeholder: (context, url) => SvgPicture.asset("assets/images/default_user.svg"),
-                                              errorWidget: (context, url, error) => SvgPicture.asset("assets/images/default_user.svg"),
-                                            ),
-                                        )
-                                          ),
+                                              )),
                                         ],
                                       ),
                                       // onTap: () {
 
                                       onTap: () => {
-                                        if(!controller.isUploading.value){
-                                          CMEDFileUploadDownloadDialogs.showProfilePictureUploadDialog('label_edit_profile_picture'.tr, onClickButton: (File data) {
-                                            controller.uploadProfilePicture(data);
+                                            if (!controller.isUploading.value)
+                                              {
+                                                CMEDFileUploadDownloadDialogs.showProfilePictureUploadDialog('label_edit_profile_picture'.tr, onClickButton: (File data) {
+                                                  controller.uploadProfilePicture(data);
+                                                }),
+                                              }
                                           }),
-                                        } }),
 
-                                Obx(() =>  Visibility(
-                                  visible: controller.isUploading.value,
-                                  child: Row(
-                                      children: [
-                                        const SizedBox(width: 4,),
-                                        Expanded(
-                                          child: LinearPercentIndicator(
-                                            lineHeight: 6.0,
-                                            leading:  Text("Uploading",style: CMEDTextUtils.labelTextStyle,),
-                                            trailing:  Text("${controller.uploadingPercent.value.toInt().toString()}%",style: CMEDTextUtils.labelTextStyle,),
-                                            percent:(controller.uploadingPercent.value.toPrecision(2)/100).toPrecision(1),
-                                            barRadius: const Radius.circular(8.0),
-                                            backgroundColor: CMEDColor.selectedItemColor,
-                                            progressColor: CMEDColor.primaryColor,
-                                          ),
+                                  Obx(() => Visibility(
+                                        visible: controller.isUploading.value,
+                                        child: Row(
+                                          children: [
+                                            const SizedBox(
+                                              width: 4,
+                                            ),
+                                            Expanded(
+                                              child: LinearPercentIndicator(
+                                                lineHeight: 6.0,
+                                                leading: Text(
+                                                  "Uploading",
+                                                  style: CMEDTextUtils.labelTextStyle,
+                                                ),
+                                                trailing: Text(
+                                                  "${controller.uploadingPercent.value.toInt().toString()}%",
+                                                  style: CMEDTextUtils.labelTextStyle,
+                                                ),
+                                                percent: (controller.uploadingPercent.value.toPrecision(2) / 100).toPrecision(1),
+                                                barRadius: const Radius.circular(8.0),
+                                                backgroundColor: CMEDColor.selectedItemColor,
+                                                progressColor: CMEDColor.primaryColor,
+                                              ),
+                                            ),
+                                            const SizedBox(
+                                              width: 4,
+                                            ),
+                                          ],
                                         ),
-                                        const SizedBox(width: 4,),
-                                      ],
-                                  ),
-                                ) ),
+                                      )),
 
                                   const SizedBox(
                                     height: 8,
                                   ),
-                                 Obx(() => InkWell(
-                                    onTap: () => {
-                                      controller.initTextEditorController(),
-                                      CMEDInputDialogs.showSingleInputDialog('label_edit_first_name'.tr,
-                                          inputLabelText: 'label_first_name_for_edit'.tr,
-                                          textEditingController: controller.firstNameController,
-                                          onSaved: (value) {
-                                            controller.firstName = value!;
-                                          },
-                                          onValidator: (value) {
-                                            return controller.validateFirstName(value);
-                                          },
-                                          onClickButton: () => {controller.updateProfile()}),
-                                    },
-                                    child: Column(
-                                      mainAxisAlignment: MainAxisAlignment.start,
-                                      crossAxisAlignment: CrossAxisAlignment.start,
-                                      children: [
-                                        Padding(
-                                          padding: const EdgeInsets.symmetric(horizontal: 2.0),
-                                          child: Text(
-                                            'label_first_name_for_edit'.tr,
-                                            style: CMEDTextUtils.inputTextLabelStyleForProfileTitle,
-                                          ),
+                                  Obx(() => InkWell(
+                                        onTap: () => {
+                                          controller.initTextEditorController(),
+                                          CMEDInputDialogs.showSingleInputDialog('label_edit_first_name'.tr,
+                                              inputLabelText: 'label_first_name_for_edit'.tr,
+                                              textEditingController: controller.firstNameController,
+                                              onSaved: (value) {
+                                                controller.firstName = value!;
+                                              },
+                                              onValidator: (value) {
+                                                return controller.validateFirstName(value);
+                                              },
+                                              onClickButton: () => {controller.updateProfile()}),
+                                        },
+                                        child: Column(
+                                          mainAxisAlignment: MainAxisAlignment.start,
+                                          crossAxisAlignment: CrossAxisAlignment.start,
+                                          children: [
+                                            Padding(
+                                              padding: const EdgeInsets.symmetric(horizontal: 2.0),
+                                              child: Text(
+                                                'label_first_name_for_edit'.tr,
+                                                style: CMEDTextUtils.inputTextLabelStyleForProfileTitle,
+                                              ),
+                                            ),
+                                            const SizedBox(
+                                              height: 4,
+                                            ),
+                                            Padding(
+                                              padding: const EdgeInsets.symmetric(horizontal: 2.0),
+                                              child: Text(
+                                                controller.userProfile.value.firstName ?? '',
+                                                style: CMEDTextUtils.inputTextLabelStyleForProfileValue,
+                                              ),
+                                            ),
+                                          ],
                                         ),
-                                        const SizedBox(
-                                          height: 4,
-                                        ),
-                                        Padding(
-                                          padding: const EdgeInsets.symmetric(horizontal: 2.0),
-                                          child: Text(
-                                            controller.userProfile.value.firstName ?? '',
-                                            style: CMEDTextUtils.inputTextLabelStyleForProfileValue,
-                                          ),
-                                        ),
-                                      ],
-                                    ),
-                                 ) ),
+                                      )),
 
                                   const SizedBox(
                                     height: 8,
@@ -472,10 +483,17 @@ class PersonalProfilePage extends GetView<PersonalProfileController> {
                                   ),
                                   InkWell(
                                     onTap: () => {
-                                      Get.toNamed(AddressDetailsPage.PATH,
-                                      arguments: {
+                                      Get.toNamed(AddressDetailsPage.PATH, arguments: {
                                         KEY_ADDRESS: controller.remoteAddress.value,
-                                      })
+                                      })?.then((result) => {
+                                            if (result != null)
+                                              {
+                                                controller.userProfile.value.presentAddressId = result[0][KEY_ADDRESS_ID],
+                                                controller.getRemoteAddress(),
+                                                if(result[0][KEY_IS_NEW_ADDRESS])
+                                                controller.updateProfile()
+                                              }
+                                          })
                                     },
                                     child: Column(
                                       mainAxisAlignment: MainAxisAlignment.start,
@@ -579,3 +597,5 @@ class PersonalProfilePage extends GetView<PersonalProfileController> {
 }
 
 const String KEY_ADDRESS = 'address_dto';
+const String KEY_ADDRESS_ID = 'address_id';
+const String KEY_IS_NEW_ADDRESS = 'is_new_address';

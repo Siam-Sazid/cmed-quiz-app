@@ -52,7 +52,10 @@ class AddressDataProvider extends IAddressDataProvider {
   @override
   Future<Response<Address?>?> sendData(String path, data) async {
     initDecoder((data) => Address.fromJson(data));
-    return await postDataWithAuthorization(path, data);
+    // var r =  await postDataWithAuthorization<dynamic>(path, data);
+    // debugPrint("r:$r");
+    // return r;
+    return await postDataWithAuthorization<Address?>(path, data);
   }
 
   @override

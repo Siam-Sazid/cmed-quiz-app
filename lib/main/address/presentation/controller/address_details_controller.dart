@@ -109,8 +109,8 @@ class AddressDetailsController extends IBaseController {
   }
 
   getUnionByThana() {
-    String url = AllUrl.getUnionsByThanaUrl(thana.value.id!, ApiConstant.DEFAULT_PAGE_NUMBER, ApiConstant.PAGE_SIZE_MEDIUM);
     if (thana.value.id == null) return;
+    String url = AllUrl.getUnionsByThanaUrl(thana.value.id!, ApiConstant.DEFAULT_PAGE_NUMBER, ApiConstant.PAGE_SIZE_MEDIUM);
     repository.getUnion(url).then((value) => {
           if (value != null && value is List<Union>)
             {
@@ -136,7 +136,10 @@ class AddressDetailsController extends IBaseController {
         .then((value) => {
               if (value != null && value is Address){
                 CMEDToastUtils.showErrorToast('Address update successful.'),
-                Get.back()
+                Get.back(result: [{
+                  KEY_ADDRESS_ID: value.id,
+                  KEY_IS_NEW_ADDRESS: false,
+                }])
               }
               else
                 {CMEDToastUtils.showErrorToast('Address update fail. Please check your internet connection and try again.')},
@@ -147,14 +150,17 @@ class AddressDetailsController extends IBaseController {
   addAddress() {
     if (isLoading.isTrue) return;
     isLoading.value = true;
-    repository
-        .update(AllUrl.getSaveAddressUrl(),
-            Address(divisionId: division.value.id, districtId: district.value.id, upazilaId: thana.value.id, unionId: union.value.id, address: detailsAddressController.value.text).toJson())
-        .then((value) => {
-              if (value != null && value is Address)
-                {CMEDToastUtils.showErrorToast('Address add successful.'), Get.back()}
-              else
-                {CMEDToastUtils.showErrorToast('Address add fail. Please check your internet connection and try again.')},
+    repository.sendData(AllUrl.getSaveAddressUrl(), Address(divisionId: division.value.id, districtId: district.value.id, upazilaId: thana.value.id, unionId: union.value.id, address: detailsAddressController.value.text).toJson()).then((value) => {
+              if (value != null && value is Address){
+                CMEDToastUtils.showErrorToast('Address add successful.'),
+                Get.back(result: [{
+                  KEY_ADDRESS_ID: value.id,
+                  KEY_IS_NEW_ADDRESS: true,
+                }])
+              }
+              else {
+                CMEDToastUtils.showErrorToast('Address add fail. Please check your internet connection and try again.')
+              },
               isLoading.value = false,
             });
   }
