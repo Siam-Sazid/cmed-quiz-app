@@ -2,6 +2,7 @@ import 'dart:convert';
 import 'package:cmed_user_app_flutter/main/familymember/addfamilymember/dto/family_member_otp_response.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
+import 'package:uuid/uuid.dart';
 
 import '../../../../../../api/all_url.dart';
 import '../../../../../../api/api_constant.dart';
@@ -13,10 +14,7 @@ import '../../../../managefamilymember/presentation/controller/manage_family_mem
 import '../../../presentation/view/add_family_member_page.dart';
 
 class RegisterFamilyMemberController extends ManageFamilyMemberController {
-
-
-  final GlobalKey<FormState> registerFamilyMemberFormKey =
-      GlobalKey<FormState>();
+  final GlobalKey<FormState> registerFamilyMemberFormKey = GlobalKey<FormState>();
   late TextEditingController phoneNumController;
 
   late TextEditingController passwordController;
@@ -89,9 +87,9 @@ class RegisterFamilyMemberController extends ManageFamilyMemberController {
     }
   }
 
-
   registerFamilyMember() {
     familyMember = FamilyMember(
+        uuid: const Uuid().v1(),
         phone: phoneNumController.text.toString(),
         firstNameEn: firstNameController.text.trim(),
         firstNameBn: firstNameController.text.trim(),
@@ -103,7 +101,8 @@ class RegisterFamilyMemberController extends ManageFamilyMemberController {
         hasHealthCard: false,
         relationWithHouseholdHead: relationObject?.value,
         householdId: houseHoldId,
-        educationalQualification: 17, // (required) others = 17
+        educationalQualification: 17,
+        // (required) others = 17
         primaryOccupation: 65 // (required) others skilled = 65
 
         );
@@ -132,14 +131,14 @@ class RegisterFamilyMemberController extends ManageFamilyMemberController {
     }
 
     isLoading.value = true;
-    familyMemberRepository?.addFamilyMember(AllUrl.addFamilyMemberUrl(),dataToSend).then((value) {
+    familyMemberRepository?.addFamilyMember(AllUrl.addFamilyMemberUrl(), dataToSend).then((value) {
       if (value != null && value is FamilyMember) {
         isSuccess.value = true;
         getFamilyMember();
-      } else if(value!=null && value is int && value == ApiConstant.RESPONSE_CODE_ALREADY_EXIST){
+      } else if (value != null && value is int && value == ApiConstant.RESPONSE_CODE_ALREADY_EXIST) {
         isSuccess.value = false;
         CMEDToastUtils.showErrorToast('error_message_user_already_registered_with_this_phone_number'.tr);
-      }else {
+      } else {
         CMEDToastUtils.showErrorToast('error_massage_something_wrong'.tr);
       }
       isLoading.value = false;

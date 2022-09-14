@@ -15,7 +15,7 @@ import '../../../domain/dto/family_member_dto.dart';
 class ManageFamilyMemberController extends IBaseController {
   var familyMemberList = <FamilyMember>[].obs;
   List<MasterDataDTO>? relationList = [];
-  var relationDTO = MasterDataDTO().obs;
+  var relationDTO = MasterDataDTO(value: MasterDataTypeConstant.TYPE_RELATION_SELF_VALUE).obs;
   List<MasterDataDTO>? bloodGroupList = [];
   final IFamilyMemberBaseRepository? familyMemberRepository;
   ManageFamilyMemberController({required this.familyMemberRepository});

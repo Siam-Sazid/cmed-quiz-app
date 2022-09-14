@@ -1,5 +1,6 @@
 import 'package:age_calculator/age_calculator.dart';
 import 'package:cached_network_image/cached_network_image.dart';
+import 'package:cmed_user_app_flutter/main/masterdata/utils/master_data_constant.dart';
 import 'package:cmed_user_app_flutter/utils/toast_utils.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
@@ -267,11 +268,11 @@ class EditFamilyMemberPage extends GetView<EditFamilyMemberController> {
                                 ),
                                 Obx(() => Padding(
                                       padding: const EdgeInsets.symmetric(horizontal: 12.0),
-                                      child: CMEDDropdownItemView(controller.relationDTO.value.labelEn ?? 'label_relationship'.tr, () {
-                                        // if(controller.relationDTO.value.labelEn==null){
-                                        //   CMEDToastUtils.showErrorToast('Relationship Self can not be changed.');
-                                        //   return;
-                                        // }
+                                      child: CMEDDropdownItemView(controller.relationDTO.value.labelEn ?? 'label_self'.tr, () {
+                                        if(controller.relationDTO.value.value == MasterDataTypeConstant.TYPE_RELATION_SELF_VALUE){
+                                          CMEDToastUtils.showErrorToast('Relationship Self can not be changed.');
+                                          return;
+                                        }
                                         CMEDDropdownDialog.showDropdownListDialog('label_relationship'.tr, controller.relationList!, controller.relationDTO.value,
                                             onItemSelected: (MasterDataDTO data) {
                                           controller.relationDTO.value = data;
