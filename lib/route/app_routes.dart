@@ -52,6 +52,7 @@ import '../main/familymember/managefamilymember/presentation/view/manage_family_
 import '../main/faq/presentation/view/faq_list.dart';
 import '../main/healthrecord/bindings/health_record_home_binding.dart';
 import '../main/healthrecord/bindings/lab_report_list_binding.dart';
+import '../main/healthrecord/bindings/my_health_details_binding.dart';
 import '../main/healthrecord/presentation/view/my_health_details.dart';
 import '../main/healthrecord/presentation/view/prescription_details.dart';
 import '../main/healthrecord/presentation/view/prescription_list.dart';
@@ -134,7 +135,7 @@ class AppRoutes {
     list.add(GetPage(name: ScreeningReportDetails.PATH, binding: ScreeningReportDetailsBinding(), page: () => ScreeningReportDetails()));
 
     list.add(GetPage(name: MyHealth.PATH, binding: MyHealthBinding(), page: () => MyHealth()));
-    list.add(GetPage(name: MyHealthDetails.PATH, binding: MyHealthBinding(), page: () => MyHealthDetails()));
+    list.add(GetPage(name: MyHealthDetails.PATH, binding: MyHealthDetailsBinding(), page: () => MyHealthDetails()));
 
     list.add(GetPage(name: NotificationList.PATH, binding: NotificationListBinding(), page: () => NotificationList()));
     list.add(GetPage(name: NotificationDetails.PATH, binding: NotificationDetailsBinding(), page: () => NotificationDetails()));
