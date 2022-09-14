@@ -1,8 +1,8 @@
 import 'package:cmed_user_app_flutter/base/base_stateful_widget.dart';
 import 'package:cmed_user_app_flutter/main/masterdata/view/item_master_data.dart';
 import 'package:flutter/material.dart';
-
 import '../domain/dto/master_data_dto.dart';
+
 class MasterDataList extends BaseStatefulWidget {
   List<MasterDataDTO> items;
   Function? onItemSelected;

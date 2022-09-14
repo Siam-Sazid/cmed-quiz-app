@@ -8,4 +8,5 @@ abstract class IAddressDataProvider extends IRemoteDataProvider{
   Future getDistrict(String path);
   Future getUpazilla(String path);
   Future getUnion(String path);
+  Future update(String path, dynamic data);
 }

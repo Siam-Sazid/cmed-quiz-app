@@ -62,8 +62,6 @@ class PersonalProfileController extends IProfileController {
   ImageUploadDownloadRepository? uploadDownloadRepository;
   var uploadingPercent = 0.0.obs;
 
-  Address? address;
-
   PersonalProfileController({this.addressRepository, repository, this.uploadDownloadRepository}) : super(repository);
 
 
@@ -156,7 +154,6 @@ class PersonalProfileController extends IProfileController {
           if (value != null && value is Address)
             {
               remoteAddress.value = value,
-              address = Address(addressDetails: remoteAddress.value.addressDetails),
               if (remoteAddress.value.address?.isNotEmpty ?? false)
                 {showAbleAddress.value = "${remoteAddress.value.address}, ${remoteAddress.value.addressDetails?.getShowAbleAddress() ?? ''}"}
               else

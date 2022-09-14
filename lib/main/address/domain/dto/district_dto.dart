@@ -11,20 +11,22 @@ class District {
   int? divisionId;
   int? bbsCode;
   int? divisionBbsCode;
+  bool? isSelected;
 
   District(
       {this.weight,
-        this.id,
-        this.uuid,
-        this.createdAt,
-        this.lastUpdated,
-        this.createdById,
-        this.updatedById,
-        this.nameEn,
-        this.nameBn,
-        this.divisionId,
-        this.bbsCode,
-        this.divisionBbsCode});
+      this.id,
+      this.isSelected,
+      this.uuid,
+      this.createdAt,
+      this.lastUpdated,
+      this.createdById,
+      this.updatedById,
+      this.nameEn,
+      this.nameBn,
+      this.divisionId,
+      this.bbsCode,
+      this.divisionBbsCode});
 
   District.fromJson(Map<String, dynamic> json) {
     weight = json['weight'];
@@ -58,6 +60,5 @@ class District {
     return data;
   }
 
-  static List<District> listFromJson(list) =>
-      List<District>.from(list.map((x) => District.fromJson(x)));
+  static List<District> listFromJson(list) => List<District>.from(list.map((x) => District.fromJson(x)));
 }

@@ -474,7 +474,7 @@ class PersonalProfilePage extends GetView<PersonalProfileController> {
                                     onTap: () => {
                                       Get.toNamed(AddressDetailsPage.PATH,
                                       arguments: {
-                                        KEY_ADDRESS: controller.address,
+                                        KEY_ADDRESS: controller.remoteAddress.value,
                                       })
                                     },
                                     child: Column(
