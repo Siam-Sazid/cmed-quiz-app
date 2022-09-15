@@ -74,7 +74,6 @@ class FamilyMember {
   int? maritalStatus;
   MasterDataDTO? maritalStatusObj;
   String? memberId;
-  int? monthlyIncome;
   String? motherMemberUUID;
   int? motherMemberId;
   String? mothersName;
@@ -175,7 +174,6 @@ class FamilyMember {
       this.maritalStatus,
       this.maritalStatusObj,
       this.memberId,
-      this.monthlyIncome,
       this.motherMemberUUID,
       this.motherMemberId,
       this.mothersName,
@@ -341,7 +339,6 @@ class FamilyMember {
     healthCardCost = json['health_card_cost'];
     hasKidneyDisease = json['has_kidney_disease'];
     doesEarn = json['does_earn'];
-    monthlyIncome = json['monthly_income'];
     hasBirthCertificate = json['has_birth_certificate'];
     lmpDate = json['lmp_date'];
     pregnancyIdentificationDate = json['pregnancy_identification_date'];
@@ -442,7 +439,6 @@ class FamilyMember {
     data['health_card_cost'] = healthCardCost;
     data['has_kidney_disease'] = hasKidneyDisease;
     data['does_earn'] = doesEarn;
-    data['monthly_income'] = monthlyIncome;
     data['has_birth_certificate'] = hasBirthCertificate;
     data['lmp_date'] = lmpDate;
     data['pregnancy_identification_date'] = pregnancyIdentificationDate;
