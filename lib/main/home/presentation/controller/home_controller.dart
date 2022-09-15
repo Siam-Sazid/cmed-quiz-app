@@ -86,8 +86,10 @@ class HomeController extends ManageFamilyMemberController {
 
   void getNotificationCount () {
     notificationBaseRepository?.receiveUnseenNotificationCount(AllUrl.getUnseenNotificationCount(currentSelectedUser.value.loggedUserProfile?.userId ?? -1)).then((value) {
-      notificationCount.value = (value as UnviewedNotificationDTO).unviewed ?? 0;
-      debugPrint(notificationCount.value.toString());
+     if(value is UnviewedNotificationDTO) {
+       notificationCount.value = (value).unviewed ?? 0;
+       debugPrint(notificationCount.value.toString());
+     }
 
     });
   }
