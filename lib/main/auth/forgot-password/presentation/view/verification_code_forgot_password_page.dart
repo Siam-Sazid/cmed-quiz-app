@@ -83,25 +83,24 @@ class VerificationCodeForgotPage extends GetView<VerificationCodeForgotControlle
                         Row(
                           children: [
                             OTPTextField(
-                              // controller: controller.otpController,
+                                // controller: controller.otpController,
                                 length: 6,
                                 width: MediaQuery.of(context).size.width,
                                 textFieldAlignment: MainAxisAlignment.spaceEvenly,
                                 fieldWidth: 45,
                                 fieldStyle: FieldStyle.box,
                                 outlineBorderRadius: 4,
-                                style: const TextStyle(color: CMEDColor.textFieldTextColor,fontSize: 14),
+                                style: const TextStyle(color: CMEDColor.textFieldTextColor, fontSize: 14),
                                 onChanged: (pin) {
-                                  print("Changed: $pin");
                                   controller.otp = pin;
-                                  if(controller.otp.length == 6){
+                                  if (controller.otp.length == 6) {
                                     controller.isButtonVisible.value = true;
-                                  }else{
+                                  } else {
                                     controller.isButtonVisible.value = false;
                                   }
                                 },
                                 onCompleted: (pin) {
-                                  print("Completed: $pin");
+                                  controller.isButtonVisible.value = true;
                                 }),
                           ],
                         ),
@@ -131,31 +130,22 @@ class VerificationCodeForgotPage extends GetView<VerificationCodeForgotControlle
                                   seconds: 00,
                                 ),
                               ),
-
                               onEnd: () {
                                 Duration.zero;
                                 controller.isSendOtpVisible.value = true;
-
                               },
-                              timeTextStyle: const TextStyle(
-                                  fontWeight: FontWeight.bold,
-                                  fontSize: 14,
-                                  color: CMEDColor.colorRed),
-                              colonsTextStyle: const TextStyle(
-                                  fontWeight: FontWeight.bold,
-                                  fontSize: 14,
-                                  color: CMEDColor.colorRed),
+                              timeTextStyle: const TextStyle(fontWeight: FontWeight.bold, fontSize: 14, color: CMEDColor.colorRed),
+                              colonsTextStyle: const TextStyle(fontWeight: FontWeight.bold, fontSize: 14, color: CMEDColor.colorRed),
                             ),
                           ],
                         ),
                         const SizedBox(
                           height: 24.0,
                         ),
-                        Visibility(
+                       Obx(() => Visibility(
                           visible: controller.isButtonVisible.value,
                           child: Padding(
-                            padding: const EdgeInsets.symmetric(
-                                vertical: 8.0, horizontal: 12.0),
+                            padding: const EdgeInsets.symmetric(vertical: 8.0, horizontal: 12.0),
                             child: Stack(
                               children: [
                                 Row(
@@ -163,7 +153,7 @@ class VerificationCodeForgotPage extends GetView<VerificationCodeForgotControlle
                                     Expanded(
                                       child: CMEDWhiteElevatedButton(
                                         'label_verify'.tr,
-                                            () => {
+                                        () => {
                                           controller.otpVerify(),
                                           // Get.toNamed(ChangedPasswordPage.PATH),
                                         },
@@ -172,46 +162,39 @@ class VerificationCodeForgotPage extends GetView<VerificationCodeForgotControlle
                                   ],
                                 ),
                                 Obx(() {
-                                  if(controller.isSuccess.value){
+                                  if (controller.isSuccess.value) {
                                     Future.delayed(Duration.zero, () async {
-                                      Get.off(ResetPasswordPage(),
-                                          binding: ResetPasswordBinding(),arguments: {
-                                            "phoneNumber":controller.phoneNumber,
-                                            "token": controller.otp,
-                                          });
+                                      Get.off(ResetPasswordPage(), binding: ResetPasswordBinding(), arguments: {
+                                        "phoneNumber": controller.phoneNumber,
+                                        "token": controller.otp,
+                                      });
                                     });
                                   }
-                                  return Visibility(
-                                      visible: controller.isLoading.value,
-                                      child: const Center(
-                                          child: CircularProgressIndicator()));
+                                  return Visibility(visible: controller.isLoading.value, child: const Center(child: CircularProgressIndicator()));
                                 }),
                               ],
                             ),
                           ),
-                        ),
+                        ),),
                         const SizedBox(
                           height: 16.0,
                         ),
-
-                       Obx(() =>
-                           Visibility(
-                             visible: controller.isSendOtpVisible.value,
-                             child: InkWell(
-                               onTap: (){
-                                 controller.getOtp();
-                               },
-                               child: Text('label_send_the_code_again'.tr,
-                                   style: const TextStyle(
-                                     fontSize: 14,
-                                     color: CMEDColor.primaryColor,
-                                     fontWeight: FontWeight.bold,
-                                   )),
-                             ),
-                           ),
-                       ),
-
-
+                        Obx(
+                          () => Visibility(
+                            visible: controller.isSendOtpVisible.value,
+                            child: InkWell(
+                              onTap: () {
+                                controller.getOtp();
+                              },
+                              child: Text('label_send_the_code_again'.tr,
+                                  style: const TextStyle(
+                                    fontSize: 14,
+                                    color: CMEDColor.primaryColor,
+                                    fontWeight: FontWeight.bold,
+                                  )),
+                            ),
+                          ),
+                        ),
                       ],
                     ),
                   ),

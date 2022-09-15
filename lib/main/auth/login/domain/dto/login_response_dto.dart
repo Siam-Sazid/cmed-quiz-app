@@ -3,12 +3,13 @@ import 'package:cmed_user_app_flutter/main/auth/login/domain/dto/user_profile_dt
 class LoginResponseDTO {
   String? accessToken;
   int? expiresIn;
+  int? reasonCode;
   String? refreshToken;
   String? tokenType;
   UserProfile? loggedUserProfile;
 
   LoginResponseDTO(
-      {this.accessToken, this.expiresIn, this.refreshToken, this.tokenType,this.loggedUserProfile});
+      {this.accessToken, this.expiresIn, this.refreshToken, this.tokenType,this.loggedUserProfile,this.reasonCode});
 
   LoginResponseDTO.fromJson(Map<String, dynamic> json) {
     accessToken = json['access_token'];

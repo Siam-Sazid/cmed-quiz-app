@@ -240,6 +240,10 @@ class AllUrl {
     return "api/v6/districts?page=$page&size=$size";
   }
 
+  static String getDistrictByDivisionUrl(int divisionId,int page, int size) {
+    return "api/v6/district-list/$divisionId?page=$page&size=$size";
+  }
+
   static String getThanaUrl(int page, int size) {
     return "api/v6/upazilas?page=$page&size=$size";
   }
@@ -260,14 +264,12 @@ class AllUrl {
     return "api/v6/addresses/$id";
   }
 
-  //TODO send address in @Body param
-  static String sendAddressUrl(dynamic address) {
-    return "/api/v6/addresses";
+  static String getSaveAddressUrl() {
+    return "api/v6/addresses";
   }
 
-  //TODO send address in @Body param
-  static String updateAddressUrl(int id, dynamic address) {
-    return "/api/v6/addresses/$id";
+  static String getUpdateAddressUrl(int id) {
+    return "api/v6/addresses/$id";
   }
 
   /// Address Url ends here

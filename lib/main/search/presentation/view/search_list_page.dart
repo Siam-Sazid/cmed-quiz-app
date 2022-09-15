@@ -1,16 +1,14 @@
 import 'package:cmed_user_app_flutter/main/search/presentation/controller/susastho_seba_kendro_list_controller.dart';
 import 'package:cmed_user_app_flutter/main/search/presentation/view/item_search.dart';
+import 'package:cmed_user_app_flutter/main/telemedicine/domain/dto/facility_dto.dart';
 import 'package:cmed_user_app_flutter/widget/cmed_header_with_back_without_username.dart';
 import 'package:cmed_user_app_flutter/widget/no_data_available.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter_svg/svg.dart';
 import 'package:get/get.dart';
-import '../../../../utils/color_util.dart';
 import '../../../../widget/bottomsheet/bottom_sheet_navigator.dart';
 
 class SearchList extends GetView<SearchListController> {
   static String PATH = '/search_list';
-  int i = 0;
 
   @override
   Widget build(BuildContext context) {
@@ -38,10 +36,9 @@ class SearchList extends GetView<SearchListController> {
                             return ItemSearch(
                               controller.searchList[index],controller.imagePath.value,
                               onClickAction: (){
-                                 i = index;
                                 showItem((onItemSelect){
                                   controller.searchList[index];
-                                });
+                                },controller.searchList[index]);
                               },
                             );
                           },
@@ -73,7 +70,7 @@ class SearchList extends GetView<SearchListController> {
     );
   }
 
-  void showItem(Function onItemSelect) {
-    CMEDBottomSheetNavigator.openSearchBottomSheet(controller.searchList[i]);
+  void showItem(Function onItemSelect,FacilityDTO facilityDTO) {
+    CMEDBottomSheetNavigator.openSearchBottomSheet(facilityDTO);
   }
 }

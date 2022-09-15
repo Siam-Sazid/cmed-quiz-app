@@ -8,4 +8,5 @@ class ApiConstant{
 
   static const int RESPONSE_CODE_ALREADY_EXIST =  409;
   static const int RESPONSE_CODE_OK =  200;
+  static const int RESPONSE_CODE_FORBIDDEN =  403;
 }

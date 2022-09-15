@@ -1,5 +1,3 @@
-import 'package:cmed_user_app_flutter/enum/blood_group_enum.dart';
-import 'package:cmed_user_app_flutter/enum/gender_enum.dart';
 import 'package:cmed_user_app_flutter/main/home/bindings/home_binding.dart';
 import 'package:cmed_user_app_flutter/main/masterdata/domain/dto/master_data_dto.dart';
 import 'package:cmed_user_app_flutter/widget/cmed_birth_date_picker.dart';
@@ -11,7 +9,6 @@ import '../../../../../../utils/color_util.dart';
 import '../../../../../../utils/url_utils.dart';
 import '../../../../../../widget/cmed_checkbox.dart';
 import '../../../../../../widget/cmed_dropdown_item_view.dart';
-import '../../../../../../widget/cmed_dropdown_view_for_gender.dart';
 import '../../../../../../widget/cmed_text_field.dart';
 import '../../../../../../widget/cmed_text_field_read_only.dart';
 import '../../../../../../widget/cmed_white_elevated_button.dart';

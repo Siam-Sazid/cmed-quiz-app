@@ -11,20 +11,22 @@ class Union {
   int? upazilaId;
   int? municipalityId;
   int? bbsCode;
+  bool? isSelected;
 
   Union(
       {this.weight,
-        this.id,
-        this.uuid,
-        this.createdAt,
-        this.lastUpdated,
-        this.createdById,
-        this.updatedById,
-        this.nameEn,
-        this.nameBn,
-        this.upazilaId,
-        this.municipalityId,
-        this.bbsCode});
+      this.id,
+      this.isSelected,
+      this.uuid,
+      this.createdAt,
+      this.lastUpdated,
+      this.createdById,
+      this.updatedById,
+      this.nameEn,
+      this.nameBn,
+      this.upazilaId,
+      this.municipalityId,
+      this.bbsCode});
 
   Union.fromJson(Map<String, dynamic> json) {
     weight = json['weight'];
@@ -57,6 +59,6 @@ class Union {
     data['bbs_code'] = bbsCode;
     return data;
   }
-  static List<Union> listFromJson(list) =>
-      List<Union>.from(list.map((x) => Union.fromJson(x)));
+
+  static List<Union> listFromJson(list) => List<Union>.from(list.map((x) => Union.fromJson(x)));
 }

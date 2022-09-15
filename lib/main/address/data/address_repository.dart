@@ -66,9 +66,9 @@ class AddressRepository extends IAddressRepository {
   }
 
   @override
-  Future<Address?> receiveData(String param) async {
+  Future<Address?> receiveData(String path) async {
     try {
-      Response<Address?>? response = await provider.receiveData(param);
+      Response<Address?>? response = await provider.receiveData(path);
       return response?.body;
     } catch (e) {
       debugPrint("$e");
@@ -77,7 +77,24 @@ class AddressRepository extends IAddressRepository {
   }
 
   @override
-  Future sendData(String param, data) {
-    throw UnimplementedError();
+  Future<Address?> sendData(String path, data) async{
+    try {
+      Response<Address?>? response = await provider.sendData(path,data);
+      return response?.body;
+    } catch (e) {
+      debugPrint("$e");
+      return null;
+    }
+  }
+
+  @override
+  Future<Address?> update(String path, data) async {
+    try {
+      Response<Address?>? response = await provider.update(path,data);
+      return response?.body;
+    } catch (e) {
+      debugPrint("$e");
+      return null;
+    }
   }
 }

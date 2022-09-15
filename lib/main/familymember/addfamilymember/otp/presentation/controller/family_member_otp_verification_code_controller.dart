@@ -5,6 +5,7 @@ import 'package:cmed_user_app_flutter/main/familymember/addfamilymember/dto/user
 import 'package:flutter/cupertino.dart';
 import 'package:flutter_cupertino_date_picker_fork/flutter_cupertino_date_picker_fork.dart';
 import 'package:get/get.dart';
+import 'package:uuid/uuid.dart';
 
 import '../../../../../../api/all_url.dart';
 import '../../../../../../base/base_controller.dart';
@@ -16,7 +17,6 @@ import '../../../../managefamilymember/presentation/controller/manage_family_mem
 import '../../../presentation/view/add_family_member_page.dart';
 
 class FamilyMemberOtpVerificationCodeController extends ManageFamilyMemberController {
-
   var isUserAdd = false.obs;
   var isSendOtpVisible = false.obs;
   var isButtonVisible = false.obs;
@@ -29,16 +29,15 @@ class FamilyMemberOtpVerificationCodeController extends ManageFamilyMemberContro
   var userDto = UserDTO().obs;
   MasterDataDTO? relationObject;
 
-  var phoneNumber;
-  var houseHoldId;
+  var phoneNumber = '';
+
   var isExistingUser = '';
   FamilyMember? familyMember;
-  var otp= '';
+  var otp = '';
 
   FamilyMemberOTPResponse? familyMemberOTPResponse;
+
   FamilyMemberOtpVerificationCodeController({required familyMemberRepository}) : super(familyMemberRepository: familyMemberRepository);
-
-
 
   @override
   void onInit() {
@@ -49,17 +48,13 @@ class FamilyMemberOtpVerificationCodeController extends ManageFamilyMemberContro
     userDto.value = argumentData[KEY_USER_DTO];
     relationObject = argumentData[KEY_RELATION_DTO];
     debugPrint(familyMemberOtpResponse.value.toString());
-    houseHoldId = familyMemberOtpResponse.value.householdId;
   }
 
-  reSendOTP(){
+  reSendOTP() {
     familyMemberRepository?.getOTP(AllUrl.getFamilyMemberOTP(loggedUserDTO?.username ?? "", phoneNumber)).then((value) {
       if (value != null && value is FamilyMemberOTPResponse) {
         isSuccess.value = true;
-        familyMemberOTPResponse = FamilyMemberOTPResponse(
-            householdId: value.householdId,
-            validUntil: value.validUntil,
-            verificationCode: value.verificationCode);
+        familyMemberOTPResponse = FamilyMemberOTPResponse(householdId: value.householdId, validUntil: value.validUntil, verificationCode: value.verificationCode);
       } else {
         isSuccess.value = false;
         CMEDToastUtils.showErrorToast('error_massage_something_wrong'.tr);
@@ -67,35 +62,37 @@ class FamilyMemberOtpVerificationCodeController extends ManageFamilyMemberContro
       isLoading.value = false;
     });
   }
+
   otpCheck() {
-    // var token = otpControllerOne.text.trim() + otpControllerTwo.text.trim() + otpControllerThree.text.trim() + otpControllerFour.text.trim() + otpControllerFive.text.trim() + otpControllerSix.text.trim();
-    if(otp == familyMemberOtpResponse.value.verificationCode || (familyMemberOTPResponse!= null && otp == familyMemberOTPResponse?.verificationCode)){
+    if (isLoading.isTrue) return;
+    otpVerificationFormKey.currentState!.save();
+    isLoading.value = true;
+    if (otp == familyMemberOtpResponse.value.verificationCode || (familyMemberOTPResponse != null && otp == familyMemberOTPResponse?.verificationCode)) {
       tokenMatch.value = 'true';
-      if(isExistingUser == "true"){
+      if (isExistingUser == "true") {
         familyMember = FamilyMember(
-          id: userDto.value.id,
-          // userId: userDto.value.id,
-          userUuid: userDto.value.uuid,
-          phone: userDto.value.phone,
-            firstNameEn: userDto.value.firstName,
-            firstNameBn:userDto.value.firstName,
-            lastNameEn: userDto.value.lastName,
-            lastNameBn: userDto.value.lastName,
+            uuid: const Uuid().v1(),
             birthday: userDto.value.birthday,
+            phone: userDto.value.phone,
+            hypertensive: userDto.value.hypertesive,
+            diabetic: userDto.value.diabetic,
+            firstNameEn: userDto.value.firstName,
+            lastNameEn: userDto.value.lastName,
+            firstNameBn: userDto.value.firstName,
+            lastNameBn: userDto.value.lastName,
+            nidNumber: userDto.value.nidNumber,
             gender: userDto.value.gender,
             bloodGroup: userDto.value.bloodGroup,
-            username:userDto.value.phone,
             hasHealthCard: false,
             relationWithHouseholdHead: relationObject?.value,
-            householdId: houseHoldId,
-            educationalQualification: 17, // (required) others = 17
-            primaryOccupation: 65
+            householdId: familyMemberOtpResponse.value.householdId,
+            educationalQualification: 17,
+            primaryOccupation: 65);
 
-        );
-        var dataToSend = jsonEncode(familyMember);
-        familyMemberRepository?.addFamilyMember(AllUrl.addFamilyMemberUrl(),dataToSend).then((value) {
+        familyMemberRepository?.addFamilyMember(AllUrl.addFamilyMemberUrl(), familyMember?.toJson()).then((value) {
           if (value != null && value is FamilyMember) {
             isUserAdd.value = true;
+            getFamilyMember();
           } else {
             isUserAdd.value = false;
             CMEDToastUtils.showErrorToast('error_massage_something_wrong'.tr);
@@ -103,16 +100,9 @@ class FamilyMemberOtpVerificationCodeController extends ManageFamilyMemberContro
           isLoading.value = false;
         });
       }
-
-
-    }
-    else {
+    } else {
+      isLoading.value = false;
       tokenMatch.value = 'false';
     }
-    if (isLoading.isTrue) return;
-    otpVerificationFormKey.currentState!.save();
-    isLoading.value = true;
   }
-
-
 }

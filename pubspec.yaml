@@ -2,7 +2,7 @@ name: cmed_user_app_flutter
 description: CMED Platform
 publish_to: 'none' # Remove this line if you wish to publish to pub.dev
 
-version: 1.0.0+1
+version: 5.0.0+1
 
 environment:
   sdk: ">=2.17.1 <3.0.0"
@@ -44,6 +44,7 @@ dependencies:
   permission_handler:
   share_plus: ^4.1.0
   url_launcher: ^6.1.5
+  uuid: 3.0.6
 
 
 dev_dependencies:

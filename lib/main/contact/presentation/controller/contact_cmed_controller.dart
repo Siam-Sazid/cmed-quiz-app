@@ -43,14 +43,14 @@ class ContactCMEDController extends IBaseController {
     repository.sendData(AllUrl.sendFeedbackUrl(), feedbackDTO.toJson()).then((value) => {
           if (value != null && value is FeedbackDTO){
             isSuccess.value = true,
-            CMEDToastUtils.showErrorToast('message_feedback_success'.tr),
+           CMEDToastUtils.showErrorToast('message_feedback_success'.tr),
             Get.back(),
           }
           else {
             isSuccess.value = false,
             CMEDToastUtils.showErrorToast('message_feedback_fail'.tr)
           },
-          isLoading.value = false
+         isLoading.value = false
         });
   }
 
@@ -62,7 +62,7 @@ class ContactCMEDController extends IBaseController {
   }
 
   String? validatePhoneEmailNumber(String value) {
-    if (GetUtils.isPhoneNumber(value) || GetUtils.isEmail(value) ) {
+    if (GetUtils.isPhoneNumber(value.trim()) || GetUtils.isEmail(value.trim()) ) {
       return null;
     }
     return 'error_message_invalid_data'.tr;

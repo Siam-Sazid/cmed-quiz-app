@@ -1,7 +1,7 @@
 import 'package:cmed_user_app_flutter/enum/facility_enum.dart';
 import 'package:cmed_user_app_flutter/main/search/presentation/controller/search_home_controller.dart';
 import 'package:cmed_user_app_flutter/main/search/presentation/view/item_search_card.dart';
-import 'package:cmed_user_app_flutter/main/search/presentation/view/susastho_seba_kendro_list_page.dart';
+import 'package:cmed_user_app_flutter/main/search/presentation/view/search_list_page.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 

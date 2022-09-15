@@ -89,6 +89,7 @@ class CMEDDropdownDialog {
     String? labelText,
   }) {
     MasterDataDTO? selectedItem = currentItem;
+    int? selectedItemId = selectedItem.value;
     Get.defaultDialog(
         radius: 4,
         backgroundColor: Colors.grey.shade100,
@@ -143,7 +144,10 @@ class CMEDDropdownDialog {
                       child: CMEDWhiteElevatedButton(
                         'label_cancel'.tr,
                         () => {
-                          selectedItem = null,
+                          selectedItem?.isSelected = false,
+                          for(MasterDataDTO m in items){
+                            m.isSelected= m.value == selectedItemId,
+                          },
                           Get.back()
                         },
                         buttonTextColor: CMEDColor.colorRed,

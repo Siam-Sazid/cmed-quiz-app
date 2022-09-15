@@ -11,20 +11,22 @@ class Upazila {
   int? districtId;
   int? cityCorporationId;
   int? bbsCode;
+  bool? isSelected;
 
   Upazila(
       {this.weight,
-        this.id,
-        this.uuid,
-        this.createdAt,
-        this.lastUpdated,
-        this.createdById,
-        this.updatedById,
-        this.nameEn,
-        this.nameBn,
-        this.districtId,
-        this.cityCorporationId,
-        this.bbsCode});
+      this.isSelected,
+      this.id,
+      this.uuid,
+      this.createdAt,
+      this.lastUpdated,
+      this.createdById,
+      this.updatedById,
+      this.nameEn,
+      this.nameBn,
+      this.districtId,
+      this.cityCorporationId,
+      this.bbsCode});
 
   Upazila.fromJson(Map<String, dynamic> json) {
     weight = json['weight'];
@@ -57,6 +59,6 @@ class Upazila {
     data['bbs_code'] = bbsCode;
     return data;
   }
-  static List<Upazila> listFromJson(list) =>
-      List<Upazila>.from(list.map((x) => Upazila.fromJson(x)));
+
+  static List<Upazila> listFromJson(list) => List<Upazila>.from(list.map((x) => Upazila.fromJson(x)));
 }

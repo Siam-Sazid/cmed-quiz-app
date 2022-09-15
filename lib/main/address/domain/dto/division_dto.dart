@@ -10,11 +10,13 @@ class Division {
   String? nameBn;
   int? bbsCode;
   int? countryId;
+  bool? isSelected;
 
   Division(
       {this.weight,
         this.id,
         this.uuid,
+        this.isSelected,
         this.createdAt,
         this.lastUpdated,
         this.createdById,

@@ -36,6 +36,9 @@ class VerificationCodeDataProvider extends IRemoteDataProvider {
         initDecoder((data) =>  UserProfile.fromJson(data));
         final Response<UserProfile>? profileResponse = await getDataWithAuthorization<UserProfile>(AllUrl.getProfileUrl());
         response.body?.loggedUserProfile = profileResponse?.body;
+        response.body?.reasonCode = response.statusCode;
+      }else if(response!=null){
+        return Response<LoginResponseDTO>(statusCode: response.statusCode);
       }
       return response;
     }

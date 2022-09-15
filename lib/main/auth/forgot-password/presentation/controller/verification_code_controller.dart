@@ -7,6 +7,7 @@ import 'package:get/get.dart';
 import 'package:jwt_decode/jwt_decode.dart';
 
 import '../../../../../api/all_url.dart';
+import '../../../../../api/api_constant.dart';
 import '../../../../../base/base_controller.dart';
 import '../../../../../base/base_repositroy.dart';
 import '../../../../../prefkey/pref_key.dart';
@@ -16,15 +17,12 @@ import '../../../login/domain/dto/user_dto.dart';
 import '../../../signup/domain/sign_up_dto.dart';
 
 class VerificationCodeController extends IBaseController {
-  var isLoggedIn = false.obs;
   var isSendOtpVisible = false.obs;
   var isButtonVisible = false.obs;
   final IBaseRepository repository;
   final SignUpRepository signUpRepository;
 
   final GlobalKey<FormState> otpVerificationFormKey = GlobalKey<FormState>();
-
-
 
   dynamic argumentData = Get.arguments;
   var signUpDto = SignUpDTO().obs;
@@ -38,14 +36,14 @@ class VerificationCodeController extends IBaseController {
   void onInit() {
     super.onInit();
 
-    phoneNumber =argumentData[KEY_PHONE_NUMBER];
+    phoneNumber = argumentData[KEY_PHONE_NUMBER];
     signUpDto.value = argumentData[KEY_SIGNUP_DTO];
     debugPrint(signUpDto.value.toString());
   }
 
-  sendOTPagain(){
+  sendOTPagain() {
     signUpRepository.receiveData(AllUrl.getOTP(phoneNumber.text.trim())).then((value) {
-      if (value != null  && value is String) {
+      if (value != null && value is String) {
         isSuccess.value = true;
       } else {
         isSuccess.value = false;
@@ -56,45 +54,50 @@ class VerificationCodeController extends IBaseController {
   }
 
   registerUser() {
-    var dataToSend = jsonEncode(signUpDto.value);
-
     if (isLoading.isTrue) return;
-    // otpVerificationFormKey.currentState!.save();
     isLoading.value = true;
+    // repository.receiveData(AllUrl.getOTPVerify(phoneNumber.value.text,otp)).then((value) {
 
-    repository.receiveData(AllUrl.getOTPVerify(phoneNumber.value.text,otp)).then((value) {
-      if (value != null && value is bool && value == true) {
-        repository.sendData(AllUrl.getSignUpUrl(otp), dataToSend).then((value) {
-          if (value != null && value is LoginResponseDTO) {
-            _setPreferenceData(value);
-            isSuccess.value = true;
-          } else {
-            isSuccess.value = false;
-            CMEDToastUtils.showErrorToast('error_massage_something_wrong'.tr);
-          }
-          isLoading.value = false;
-        });
+    // if (value != null && value is bool && value == true) {
+    repository.sendData(AllUrl.getSignUpUrl(otp), signUpDto.toJson()).then((value) {
+      if (value != null && value is LoginResponseDTO) {
+          _setPreferenceData(value);
+          isSuccess.value = true;
+          CMEDToastUtils.showErrorToast('title_sign_up_success'.tr);
+      } else if (value!=null) {
+        isSuccess.value = false;
+        CMEDToastUtils.showErrorToast('error_message_otp_dose_not_match'.tr);
       } else {
         isSuccess.value = false;
         CMEDToastUtils.showErrorToast('error_message_otp_dose_not_match'.tr);
+        // CMEDToastUtils.showErrorToast('error_massage_something_wrong'.tr);
       }
       isLoading.value = false;
     });
 
+    isLoading.value = false;
   }
+
+  // else {
+  //   isSuccess.value = false;
+  //   CMEDToastUtils.showErrorToast('error_message_otp_dose_not_match'.tr);
+  // }
+  //   isLoading.value = false;
+  // // }
+  // );
+
+  // }
 
   void _setPreferenceData(LoginResponseDTO responseDTO) {
     getStorage.write(PrefKey.keyIsLoggedIn, true);
     getStorage.write(PrefKey.keyAccessToken, responseDTO.accessToken);
     getStorage.write(PrefKey.keyRefreshToken, responseDTO.refreshToken);
-    LoggedUserDTO? loggedUserDTO =
-        LoggedUserDTO.fromJson(Jwt.parseJwt(responseDTO.accessToken ?? ''));
+    LoggedUserDTO? loggedUserDTO = LoggedUserDTO.fromJson(Jwt.parseJwt(responseDTO.accessToken ?? ''));
     loggedUserDTO.loggedUserProfile = responseDTO.loggedUserProfile;
     getStorage.write(PrefKey.keyLoggedUserDTO, loggedUserDTO.toJson());
     getStorage.write(PrefKey.keySelectedUserDTO, loggedUserDTO.toJson());
     if (responseDTO.loggedUserProfile != null) {
-      getStorage.write(PrefKey.keySelectedUserProfileDTO,
-          responseDTO.loggedUserProfile?.toJson());
+      getStorage.write(PrefKey.keySelectedUserProfileDTO, responseDTO.loggedUserProfile?.toJson());
     }
   }
 }

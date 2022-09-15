@@ -73,6 +73,7 @@ class SignUpController extends IBaseController {
   }
 
   _generateBloodGroupList() {
+    bloodGroupList.clear();
     try {
       for (BloodGroupEnum b in BloodGroupEnum.values) {
         bloodGroupList.add(MasterDataDTO(value: b.value, labelEn: b.nameEn, isSelected: false));
@@ -93,6 +94,7 @@ class SignUpController extends IBaseController {
   }
 
   _generateGenderList() {
+    genderList.clear();
     try {
       for (GenderEnum g in GenderEnum.values) {
         genderList.add(MasterDataDTO(value: g.value, labelEn: g.genderFull, isSelected: false));
