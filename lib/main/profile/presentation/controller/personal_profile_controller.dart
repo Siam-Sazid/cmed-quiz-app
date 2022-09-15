@@ -162,6 +162,7 @@ class PersonalProfileController extends IProfileController {
   }
 
   void _generateRelationList() {
+    relationList.clear();
     if (getStorage.read(MasterDataTypeConstant.TYPE_RELATION_KEY) != null) {
       var list = jsonDecode(getStorage.read(MasterDataTypeConstant.TYPE_RELATION_KEY));
       relationList = List<MasterDataDTO>.from(list.map((model) => MasterDataDTO.fromJson(model)));
@@ -180,6 +181,7 @@ class PersonalProfileController extends IProfileController {
   }
 
   void _generateOccupationList() {
+    occupationList.clear();
     if (getStorage.read(MasterDataTypeConstant.TYPE_OCCUPATION_KEY) != null) {
       var list = jsonDecode(getStorage.read(MasterDataTypeConstant.TYPE_OCCUPATION_KEY));
       occupationList = List<MasterDataDTO>.from(list.map((model) => MasterDataDTO.fromJson(model)));
@@ -198,6 +200,7 @@ class PersonalProfileController extends IProfileController {
   }
 
   void _generateBloodGroupList() {
+    bloodGroupList.clear();
     if (getStorage.read(MasterDataTypeConstant.TYPE_BLOOD_GROUP_KEY) != null) {
       var list = jsonDecode(getStorage.read(MasterDataTypeConstant.TYPE_BLOOD_GROUP_KEY));
       bloodGroupList = List<MasterDataDTO>.from(list.map((model) => MasterDataDTO.fromJson(model)));

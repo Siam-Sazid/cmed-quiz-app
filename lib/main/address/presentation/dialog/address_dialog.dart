@@ -18,6 +18,7 @@ class AddressDialogs {
     Function? onItemSelected,
   }) {
     Division? selectedItem = currentItem;
+    int? selectedItemId = selectedItem.id;
     Get.defaultDialog(
         radius: 4,
         backgroundColor: Colors.grey.shade100,
@@ -65,7 +66,13 @@ class AddressDialogs {
                     Expanded(
                       child: CMEDWhiteElevatedButton(
                         'label_cancel'.tr,
-                        () => {selectedItem = null, Get.back()},
+                        () => {
+                          selectedItem?.isSelected = false,
+                          for(Division m in items){
+                            m.isSelected = m.id == selectedItemId,
+                          },
+                          Get.back()
+                        },
                         buttonTextColor: CMEDColor.colorRed,
                       ),
                     ),
@@ -89,6 +96,7 @@ class AddressDialogs {
     Function? onItemSelected,
   }) {
     District? selectedItem = currentItem;
+    int? selectedItemId = selectedItem.id;
     Get.defaultDialog(
         radius: 4,
         backgroundColor: Colors.grey.shade100,
@@ -136,7 +144,13 @@ class AddressDialogs {
                     Expanded(
                       child: CMEDWhiteElevatedButton(
                         'label_cancel'.tr,
-                        () => {selectedItem = null, Get.back()},
+                        () => {
+                          selectedItem?.isSelected = false,
+                          for(District m in items){
+                            m.isSelected = m.id == selectedItemId,
+                          },
+                          Get.back()
+                        },
                         buttonTextColor: CMEDColor.colorRed,
                       ),
                     ),
@@ -160,6 +174,7 @@ class AddressDialogs {
     Function? onItemSelected,
   }) {
     Upazila? selectedItem = currentItem;
+    int? selectedItemId = selectedItem.id;
     Get.defaultDialog(
         radius: 4,
         backgroundColor: Colors.grey.shade100,
@@ -207,7 +222,14 @@ class AddressDialogs {
                     Expanded(
                       child: CMEDWhiteElevatedButton(
                         'label_cancel'.tr,
-                        () => {selectedItem = null, Get.back()},
+                        () => {
+                          selectedItem?.isSelected = false,
+                          for(Upazila m in items){
+                            m.isSelected = m.id == selectedItemId,
+                          },
+                          Get.back()
+
+                        },
                         buttonTextColor: CMEDColor.colorRed,
                       ),
                     ),
@@ -231,6 +253,7 @@ class AddressDialogs {
     Function? onItemSelected,
   }) {
     Union? selectedItem = currentItem;
+    int? selectedItemId = selectedItem.id;
     Get.defaultDialog(
         radius: 4,
         backgroundColor: Colors.grey.shade100,
@@ -278,7 +301,13 @@ class AddressDialogs {
                     Expanded(
                       child: CMEDWhiteElevatedButton(
                         'label_cancel'.tr,
-                        () => {selectedItem = null, Get.back()},
+                        () => {
+                          selectedItem?.isSelected = false,
+                          for(Union m in items){
+                            m.isSelected = m.id == selectedItemId,
+                          },
+                          Get.back()
+                        },
                         buttonTextColor: CMEDColor.colorRed,
                       ),
                     ),

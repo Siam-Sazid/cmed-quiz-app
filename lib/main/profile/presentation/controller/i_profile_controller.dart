@@ -29,6 +29,7 @@ abstract class IProfileController extends IBaseController {
   }
 
   initUserProfile(UserProfile? profile) {
+    genderList.clear();
     userProfile.value = profile ?? UserProfile();
     birthDate.value = userProfile.value.birthday??0;
     try{

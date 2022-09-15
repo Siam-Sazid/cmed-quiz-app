@@ -58,6 +58,7 @@ class EditFamilyMemberController extends ManageFamilyMemberController {
 
 
   void _generateRelationList() {
+    relationList?.clear();
     if (getStorage.read(MasterDataTypeConstant.TYPE_RELATION_KEY) != null) {
       var list = jsonDecode(getStorage.read(MasterDataTypeConstant.TYPE_RELATION_KEY));
       relationList = (List<MasterDataDTO>.from(list.map((model) => MasterDataDTO.fromJson(model))).where((element) => element.value != MasterDataTypeConstant.TYPE_RELATION_SELF_VALUE).toList());
@@ -77,8 +78,8 @@ class EditFamilyMemberController extends ManageFamilyMemberController {
 
   void _generateGenderList(){
     try{
+      genderList.clear();
       for (GenderEnum g in GenderEnum.values){
-
         if(g.value == familyMember.value.gender){
           genderList.add(MasterDataDTO(value: g.value,labelEn: g.genderFull,isSelected: true));
           gender.value = MasterDataDTO(value: g.value,labelEn: g.genderFull);
