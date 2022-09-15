@@ -351,7 +351,7 @@ class MeasurementDTO extends BaseDTO {
           "";
     } else if (measurementTypeCodeId == MeasurementType.TEMP.value) {
       value =
-          "${inputs![TemperatureAttribute.TEMP.name]?.toStringAsFixed(inputs![TemperatureAttribute.TEMP.name]?.truncateToDouble() == inputs![TemperatureAttribute.TEMP.name] ? 0 : 2) ?? ""}°";
+          "${inputs![TemperatureAttribute.TEMP.name]?.toStringAsFixed(inputs![TemperatureAttribute.TEMP.name]?.truncateToDouble() == inputs![TemperatureAttribute.TEMP.name] ? 0 : 2) ?? ""}";
     } else if (measurementTypeCodeId == MeasurementType.BLOOD_SUGAR.value) {
       value = inputs![BloodGlucoseAttribute.SUGAR.name]?.toStringAsFixed(
               inputs![BloodGlucoseAttribute.SUGAR.name]?.truncateToDouble() ==
@@ -382,6 +382,20 @@ class MeasurementDTO extends BaseDTO {
           "";
     }
     return value;
+  }
+
+  double getValueY1() {
+    double value = 0.0;
+    if (measurementTypeCodeId == MeasurementType.BMI.value) {
+      value = result?.value ?? 0.0;
+    } else {
+      value = double.parse(getValue1() ?? "0");
+    }
+    return value;
+  }
+
+  double getValueY2() {
+    return double.parse(getValue2() ?? "0");
   }
 
   String? getValue3() {
