@@ -57,19 +57,15 @@ class VerificationCodeController extends IBaseController {
     if (isLoading.isTrue) return;
     isLoading.value = true;
     // repository.receiveData(AllUrl.getOTPVerify(phoneNumber.value.text,otp)).then((value) {
-
     // if (value != null && value is bool && value == true) {
     repository.sendData(AllUrl.getSignUpUrl(otp), signUpDto.toJson()).then((value) {
       if (value != null && value is LoginResponseDTO) {
           _setPreferenceData(value);
           isSuccess.value = true;
-          CMEDToastUtils.showErrorToast('title_sign_up_success'.tr);
-      } else if (value!=null) {
-        isSuccess.value = false;
-        CMEDToastUtils.showErrorToast('error_message_otp_dose_not_match'.tr);
+          // CMEDToastUtils.showErrorToast('title_sign_up_success'.tr);
       } else {
         isSuccess.value = false;
-        CMEDToastUtils.showErrorToast('error_message_otp_dose_not_match'.tr);
+        // CMEDToastUtils.showErrorToast('error_message_otp_dose_not_match'.tr);
         // CMEDToastUtils.showErrorToast('error_massage_something_wrong'.tr);
       }
       isLoading.value = false;
