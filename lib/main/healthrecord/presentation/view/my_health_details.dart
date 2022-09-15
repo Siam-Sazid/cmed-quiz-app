@@ -1,4 +1,5 @@
 import 'package:cmed_user_app_flutter/utils/color_util.dart';
+import 'package:cmed_user_app_flutter/widget/no_data_available.dart';
 import 'package:fl_chart/fl_chart.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
@@ -64,7 +65,10 @@ class MyHealthDetails extends GetView<MyHealthDetailsController> {
                   Container(
                     padding: const EdgeInsets.all(16),
                     height: 400,
-                    child: Obx(() => LineChart(LineChartData(
+                    child: Obx(() =>
+                        Visibility(
+                            visible: controller.isNoDataAvailable.isFalse,
+                            child: LineChart(LineChartData(
                           gridData: FlGridData(
                             show: true,
                             getDrawingHorizontalLine: (value) {
@@ -94,10 +98,10 @@ class MyHealthDetails extends GetView<MyHealthDetailsController> {
                               gradient: controller.isBP.isTrue
                                   ? null
                                   : LinearGradient(
-                                      colors: gradientColors,
-                                      begin: Alignment.centerLeft,
-                                      end: Alignment.centerRight,
-                                    ),
+                                colors: gradientColors,
+                                begin: Alignment.centerLeft,
+                                end: Alignment.centerRight,
+                              ),
                               barWidth: 2,
                               isStrokeCapRound: true,
                               dotData: FlDotData(
@@ -106,16 +110,16 @@ class MyHealthDetails extends GetView<MyHealthDetailsController> {
                               belowBarData: controller.isBP.isTrue
                                   ? BarAreaData(show: false)
                                   : BarAreaData(
-                                      show: true,
-                                      gradient: LinearGradient(
-                                        colors: gradientColors
-                                            .map((color) =>
-                                                color.withOpacity(0.3))
-                                            .toList(),
-                                        begin: Alignment.centerLeft,
-                                        end: Alignment.centerRight,
-                                      ),
-                                    ),
+                                show: true,
+                                gradient: LinearGradient(
+                                  colors: gradientColors
+                                      .map((color) =>
+                                      color.withOpacity(0.3))
+                                      .toList(),
+                                  begin: Alignment.centerLeft,
+                                  end: Alignment.centerRight,
+                                ),
+                              ),
                               spots: controller.spotData1,
                             ),
                             LineChartBarData(
@@ -138,8 +142,11 @@ class MyHealthDetails extends GetView<MyHealthDetailsController> {
                           maxX: controller.xMaxValue.value,
                           maxY: controller.yMaxValue.value,
                           minY: 0,
-                        ))),
+                        )))),
                   ),
+                  Obx(() => Visibility(
+                      visible: controller.isNoDataAvailable.isTrue,
+                      child: NoDataView())),
                   Obx(() => Visibility(
                       visible: controller.isLoading.isTrue,
                       child: const CircularProgressIndicator()))

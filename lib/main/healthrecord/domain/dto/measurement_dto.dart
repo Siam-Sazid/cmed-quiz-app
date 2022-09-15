@@ -334,7 +334,7 @@ class MeasurementDTO extends BaseDTO {
                   : 2) ??
           "";
     } else if (measurementTypeCodeId == MeasurementType.BMI.value) {
-      value ="${Utils.getFeetFromCentimeter(inputs![BmiAttribute.HEIGHT.name]?.truncateToDouble())}' ${Utils.getInchFromCentimeter(inputs![BmiAttribute.HEIGHT.name]).toStringAsFixed(1)}''".replaceAll(".00", "");
+      value ="${Utils.getFeetFromCentimeter(inputs![BmiAttribute.HEIGHT.name])}' ${Utils.getInchFromCentimeter(inputs![BmiAttribute.HEIGHT.name]).toStringAsFixed(1)}''".replaceAll(".00", "");
     } else if (measurementTypeCodeId == MeasurementType.SpO2.value) {
       value = inputs![SPO2Attribute.SPO2.name]?.toStringAsFixed(
               inputs![SPO2Attribute.SPO2.name]?.truncateToDouble() ==

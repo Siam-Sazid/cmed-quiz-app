@@ -21,6 +21,7 @@ class MyHealthDetailsController extends IBaseController {
 
   var screeningReport = MeasurementDTO().obs;
   var isBP = false.obs;
+  var isNoDataAvailable = false.obs;
 
   var spotData1 = <FlSpot>[].obs;
   var spotData2 = <FlSpot>[].obs;
@@ -61,6 +62,15 @@ class MyHealthDetailsController extends IBaseController {
         .then((value) {
       screeningReportList.clear();
       screeningReportList.value = value;
+
+      if(screeningReportList.isEmpty) {
+        isLoading.value = false;
+        isNoDataAvailable.value = true;
+        return;
+      } else {
+        isNoDataAvailable.value = false;
+      }
+
       List<FlSpot> spots1 = [];
       List<FlSpot> spots2 = [];
 
