@@ -384,7 +384,7 @@ class MeasurementDTO extends BaseDTO {
     return value;
   }
 
-  double getValueY() {
+  double getValueY1() {
     double value = 0.0;
     if (measurementTypeCodeId == MeasurementType.BMI.value) {
       value = result?.value ?? 0.0;
@@ -392,6 +392,10 @@ class MeasurementDTO extends BaseDTO {
       value = double.parse(getValue1() ?? "0");
     }
     return value;
+  }
+
+  double getValueY2() {
+    return double.parse(getValue2() ?? "0");
   }
 
   String? getValue3() {

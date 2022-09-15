@@ -3,10 +3,10 @@ import 'dart:math';
 import 'package:fl_chart/fl_chart.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
+
 import '../../../../api/all_url.dart';
 import '../../../../api/api_constant.dart';
 import '../../../../base/base_controller.dart';
-import '../../../../utils/date_utils.dart';
 import '../../data/i_my_health_base_repository.dart';
 import '../../data/i_screening_report_base_repository.dart';
 import '../../domain/dto/measurement_dto.dart';
@@ -20,8 +20,10 @@ class MyHealthDetailsController extends IBaseController {
   var yMaxValue = 0.0.obs;
 
   var screeningReport = MeasurementDTO().obs;
+  var isBP = false.obs;
 
-  var spotData = <FlSpot>[].obs;
+  var spotData1 = <FlSpot>[].obs;
+  var spotData2 = <FlSpot>[].obs;
 
   final IScreeningReportBaseRepository screeningReportRepository;
 
@@ -29,40 +31,81 @@ class MyHealthDetailsController extends IBaseController {
 
   var screeningReportList = [].obs;
 
-  DateTime fromDate = CustomDateUtils.getThisMonthsFirstDate();
+  DateTime fromDate =
+      DateTime.now().subtract(Duration(days: DateTime.now().day + 60));
   DateTime toDate = DateTime.now();
 
   @override
   void onInit() {
     screeningReport.value = argumentData[0]['screeningReport'];
     debugPrint(screeningReport.value.toString());
+    isBP.value =
+        screeningReport.value.measurementTypeCode == MeasurementType.BP.name;
     super.onInit();
-    getScreeningReports(fromDate: fromDate.millisecondsSinceEpoch, toDate: toDate.millisecondsSinceEpoch);
+    getScreeningReports(
+        fromDate: fromDate.millisecondsSinceEpoch,
+        toDate: toDate.millisecondsSinceEpoch);
   }
 
   getScreeningReports({fromDate, toDate}) {
     if (isLoading.isTrue) return;
     isLoading.value = true;
-    screeningReportRepository.receiveData(AllUrl.getMeasurementsUrl(
-        selectedUserDTO.value.loggedUserProfile?.userId ?? 0,
-        ApiConstant.DEFAULT_PAGE_NUMBER,
-        ApiConstant.PAGE_SIZE_LARGE,
-        fromDate: fromDate,
-        toDate: toDate))
+    screeningReportRepository
+        .receiveData(AllUrl.getMeasurementsByTypeUrl(
+            selectedUserDTO.value.loggedUserProfile?.userId ?? 0,
+            ApiConstant.DEFAULT_PAGE_NUMBER,
+            ApiConstant.PAGE_SIZE_LARGE,
+            screeningReport.value.measurementTypeCode,
+            fromDate: fromDate,
+            toDate: toDate))
         .then((value) {
-      isLoading.value = false;
-      var m = (value as List<MeasurementDTO>).where((element) => element.measurementTypeCode?.toUpperCase() == screeningReport.value.measurementTypeCode?.toUpperCase()).toList();
       screeningReportList.clear();
-      screeningReportList.value = m;
-      List<FlSpot> spots = [];
-      for(var i = m.length-1 ; i >= 0; i-- ){
-        spots.add(FlSpot(i.toDouble(), m[i].getValueY()));
+      screeningReportList.value = value;
+      List<FlSpot> spots1 = [];
+      List<FlSpot> spots2 = [];
+
+      if (isBP.isTrue) {
+        for (var i = value.length - 1; i >= 0; i--) {
+          spots1.add(FlSpot(i.toDouble(), value[i].getValueY1()));
+          spots2.add(FlSpot(i.toDouble(), value[i].getValueY2()));
+        }
+      } else {
+        for (var i = value.length - 1; i >= 0; i--) {
+          spots1.add(FlSpot(i.toDouble(), value[i].getValueY1()));
+        }
       }
-      xMaxValue.value = spots.length.toDouble() - 1;
-      var maxY = spots.map((e) => e.y).toList().reduce(max);
-      yMaxValue.value = maxY + maxY/10;
-      spotData.value = spots;
-      debugPrint("value:${spotData.value}");
+
+      xMaxValue.value = spots1.length.toDouble() - 1;
+      var maxY = spots1.map((e) => e.y).toList().reduce(max);
+      yMaxValue.value = maxY + maxY / 10;
+      spotData1.value = spots1;
+      spotData2.value = spots2;
+      debugPrint("value:${spotData1.value}");
+      isLoading.value = false;
     });
+  }
+
+  double getInterval() {
+    if (screeningReport.value.measurementTypeCode == MeasurementType.BP.name) {
+      return 40.0;
+    } else if (screeningReport.value.measurementTypeCode ==
+            MeasurementType.PULSE_RATE.name ||
+        screeningReport.value.measurementTypeCode ==
+            MeasurementType.TEMP.name) {
+      return 30.0;
+    } else {
+      return 5;
+    }
+  }
+
+  double getBottomInterval() {
+    var length = spotData1.length;
+    if (length > 100) {
+      return length / 20;
+    } else if (length > 20) {
+      return length / 10;
+    } else {
+      return 1.0;
+    }
   }
 }

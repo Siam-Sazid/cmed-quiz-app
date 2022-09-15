@@ -157,6 +157,10 @@ class AllUrl {
     return "api/v6/measurements?userId=$userId&page=$page&size=$size&from_date=$fromDate&to_date=$toDate";
   }
 
+  static String getMeasurementsByTypeUrl(int userId, int page, int size, type, {fromDate, toDate}) {
+    return "api/v6/measurements?userId=$userId&page=$page&size=$size&from_date=$fromDate&to_date=$toDate&type_codes=$type";
+  }
+
   static String getLastMeasurementsUrl(int userId, int page, int size, {fromDate, toDate}) {
     return "api/v6/last/measurements?page=$page&size=$size&user_Id=$userId&from_date=$fromDate&to_date=$toDate";
   }
