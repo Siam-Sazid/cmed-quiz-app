@@ -36,8 +36,8 @@ class LoginController extends ManageFamilyMemberController {
   @override
   void onInit() {
     super.onInit();
-    nameController = TextEditingController(text: '01772379045');
-    passwordController = TextEditingController(text:'01772379045');
+    nameController = TextEditingController(text: '01783228300');
+    passwordController = TextEditingController(text:'01783228300');
   }
 
   String? validatePhoneNumber(String value) {
