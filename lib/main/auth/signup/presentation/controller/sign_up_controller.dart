@@ -217,5 +217,7 @@ class SignUpController extends IBaseController {
     confirmPasswordController.dispose();
     firstNameController.dispose();
     lastNameController.dispose();
+    isSuccess.value = false;
   }
+
 }

@@ -35,7 +35,8 @@ class VerificationCodeController extends IBaseController {
   @override
   void onInit() {
     super.onInit();
-
+    isLoading.value = false;
+    isSuccess.value = false;
     phoneNumber = argumentData[KEY_PHONE_NUMBER];
     signUpDto.value = argumentData[KEY_SIGNUP_DTO];
     debugPrint(signUpDto.value.toString());
@@ -60,12 +61,12 @@ class VerificationCodeController extends IBaseController {
     // if (value != null && value is bool && value == true) {
     repository.sendData(AllUrl.getSignUpUrl(otp), signUpDto.toJson()).then((value) {
       if (value != null && value is LoginResponseDTO) {
-          _setPreferenceData(value);
-          isSuccess.value = true;
-          // CMEDToastUtils.showErrorToast('title_sign_up_success'.tr);
+        _setPreferenceData(value);
+        isSuccess.value = true;
+        // CMEDToastUtils.showErrorToast('title_sign_up_success'.tr);
       } else {
         isSuccess.value = false;
-        // CMEDToastUtils.showErrorToast('error_message_otp_dose_not_match'.tr);
+        CMEDToastUtils.showErrorToast('error_message_otp_dose_not_match'.tr);
         // CMEDToastUtils.showErrorToast('error_massage_something_wrong'.tr);
       }
       isLoading.value = false;
@@ -95,5 +96,11 @@ class VerificationCodeController extends IBaseController {
     if (responseDTO.loggedUserProfile != null) {
       getStorage.write(PrefKey.keySelectedUserProfileDTO, responseDTO.loggedUserProfile?.toJson());
     }
+  }
+
+  @override
+  void onClose() {
+    super.onClose();
+    isSuccess.value = false;
   }
 }

@@ -124,5 +124,6 @@ class LoginController extends ManageFamilyMemberController {
     super.onClose();
     nameController.dispose();
     passwordController.dispose();
+    isSuccess.value = false;
   }
 }
