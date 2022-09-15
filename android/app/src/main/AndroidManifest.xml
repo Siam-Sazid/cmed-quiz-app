@@ -45,7 +45,7 @@
 
     <application
         android:icon="@mipmap/ic_launcher"
-        android:label="cmed_user_app_flutter"
+        android:label="CMED"
         android:name="${applicationName}">
         <activity
             android:configChanges="orientation|keyboardHidden|keyboard|screenSize|smallestScreenSize|locale|layoutDirection|fontScale|screenLayout|density|uiMode"

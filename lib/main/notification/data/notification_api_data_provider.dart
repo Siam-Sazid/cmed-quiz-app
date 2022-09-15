@@ -10,13 +10,7 @@ import '../domain/dto/notification_dto.dart';
 import '../domain/dto/unseen_notification_count_dto.dart';
 import 'i_notification_remote_data_provider.dart';
 
-class NotificationDataProvider extends IRemoteDataProvider
-    implements INotificationRemoteDataProvider {
-
-  @override
-  void onInit() {
-    super.onInit();
-  }
+class NotificationDataProvider extends IRemoteDataProvider implements INotificationRemoteDataProvider {
 
   @override
   Future<Response<GetNotificationResponseDTO?>> receiveData(String path) {

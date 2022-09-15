@@ -45,12 +45,8 @@ class NotificationRepository implements INotificationBaseRepository {
   Future<NotificationDTO?> receiveNotification(String path) async {
     try {
       Response<NotificationDTO?>? response = await provider.receiveNotification(path);
-      if (response == null) return null;
-      if (response.status.hasError) {
-        return null;
-      } else {
-        return response.body;
-      }
+      if (response == null || response.status.hasError) return null;
+      return response.body;
     } catch (e) {
       debugPrint("$e");
       return null;

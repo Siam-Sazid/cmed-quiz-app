@@ -19,7 +19,7 @@ class NotificationDetailsController extends IBaseController {
   void onClose() {
     // var clickCount = notification.value.userStatistics?.clickCount
     // if (clickCount != null && clickCount == 0L)
-    var duration = ((DateTime.now().millisecondsSinceEpoch - viewStartTime)/1000).ceil();
+    var duration = ((DateTime.now().millisecondsSinceEpoch - viewStartTime) / 1000).ceil();
     updateReadDuration(duration);
     super.onClose();
   }
@@ -29,47 +29,31 @@ class NotificationDetailsController extends IBaseController {
     super.onInit();
     var notificationId = argumentData[0][NOTIFICATION_ID];
     getNotification(notificationId);
-    print(notificationId);
+    debugPrint("notificationId:$notificationId");
   }
 
   getNotification(int notificationId) {
     if (isLoading.isTrue) return;
     isLoading.value = true;
-    repository
-        .receiveNotification(AllUrl.getNotificationUrl(
-            notificationId, selectedUserDTO.value.loggedUserProfile?.userId ?? -1))
-        .then((value) {
+    repository.receiveNotification(AllUrl.getNotificationUrl(notificationId, selectedUserDTO.value.loggedUserProfile?.userId ?? -1)).then((value) {
       isLoading.value = false;
       notification.value = value;
       viewStartTime = DateTime.now().millisecondsSinceEpoch;
       updateNotificationCounter();
-      debugPrint(value);
     });
   }
 
   updateNotificationCounter() {
-    if (notification.value.id == null ||
-        selectedUserDTO.value.loggedUserProfile?.userId == null) return;
+    if (notification.value.id == null || selectedUserDTO.value.loggedUserProfile?.userId == null) return;
     repository
-        .updateNotificationCounter(AllUrl.updateNotificationCounter(
-            notification.value.id ?? -1,
-            selectedUserDTO.value.loggedUserProfile?.userId ?? -1,
-            DateTime.now().millisecondsSinceEpoch))
+        .updateNotificationCounter(AllUrl.updateNotificationCounter(notification.value.id ?? -1, selectedUserDTO.value.loggedUserProfile?.userId ?? -1, DateTime.now().millisecondsSinceEpoch))
         .then((value) {
-      debugPrint(value);
     });
   }
 
   Future<bool> updateReadDuration(duration) async {
-    if (notification.value.id == null ||
-        selectedUserDTO.value.loggedUserProfile?.userId == null) return true;
-    await repository
-        .updateReadDurationRemote(AllUrl.updateReadDuration(
-            notification.value.id ?? -1,
-            selectedUserDTO.value.loggedUserProfile?.userId ?? -1,
-            duration))
-        .then((value) {
-      debugPrint(value);
+    if (notification.value.id == null || selectedUserDTO.value.loggedUserProfile?.userId == null) return true;
+    await repository.updateReadDurationRemote(AllUrl.updateReadDuration(notification.value.id ?? -1, selectedUserDTO.value.loggedUserProfile?.userId ?? -1, duration)).then((value) {
     });
     return true;
   }
