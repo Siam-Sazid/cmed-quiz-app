@@ -75,7 +75,7 @@ import '../main/profile/binding/personal_profile_binding.dart';
 import '../main/profile/binding/profile_tab_holder_binding.dart';
 import '../main/profile/presentation/view/profile_tab_holder.dart';
 import '../main/search/presentation/view/search_home_page.dart';
-import '../main/search/presentation/view/susastho_seba_kendro_list_page.dart';
+import '../main/search/presentation/view/search_list_page.dart';
 import '../main/settings/bindings/settings_binding.dart';
 import '../main/settings/presentation/view/delete_account.dart';
 import '../main/settings/presentation/view/settings.dart';

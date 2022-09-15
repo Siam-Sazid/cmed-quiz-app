@@ -13,12 +13,15 @@ import 'package:get/get.dart';
 import 'package:jwt_decode/jwt_decode.dart';
 import '../../../../../prefkey/pref_key.dart';
 import '../../../../../utils/toast_utils.dart';
+import '../../../../familymember/data/i_family_member_base_repository.dart';
+import '../../../../familymember/managefamilymember/presentation/controller/manage_family_member_controller.dart';
 import '../../../../masterdata/utils/master_data_constant.dart';
 import '../../domain/dto/user_dto.dart';
 
-class LoginController extends IBaseController {
+class LoginController extends ManageFamilyMemberController {
   final LoginRepository loginRepository;
   final MasterDataRepository? masterDataRepository;
+
 
   final GlobalKey<FormState> loginFormKey = GlobalKey<FormState>();
   late TextEditingController nameController;
@@ -28,13 +31,13 @@ class LoginController extends IBaseController {
   var password = '';
   var isPasswordHidden = true.obs;
 
-  LoginController({required this.loginRepository, this.masterDataRepository});
+  LoginController({required this.loginRepository, this.masterDataRepository,familyMemberRepository}): super(familyMemberRepository: familyMemberRepository);
 
   @override
   void onInit() {
     super.onInit();
-    nameController = TextEditingController(text: '');
-    passwordController = TextEditingController(text:'');
+    nameController = TextEditingController(text: '01798620003');
+    passwordController = TextEditingController(text:'01798620003');
   }
 
   String? validatePhoneNumber(String value) {
@@ -89,7 +92,6 @@ class LoginController extends IBaseController {
           getStorage.write(MasterDataTypeConstant.TYPE_OCCUPATION_KEY, jsonEncode(occupationList));
         }
         _setPreferenceData(responseDTO);
-        isSuccess.value = true;
       } else {
         CMEDToastUtils.showErrorToast('message_login_fail'.tr);
         isSuccess.value = false;
@@ -97,6 +99,8 @@ class LoginController extends IBaseController {
       isLoading.value = false;
     });
   }
+
+
 
   void _setPreferenceData(LoginResponseDTO responseDTO) {
     getStorage.write(PrefKey.keyIsLoggedIn, true);
@@ -109,6 +113,10 @@ class LoginController extends IBaseController {
     if (responseDTO.loggedUserProfile != null) {
       getStorage.write(PrefKey.keySelectedUserProfileDTO, responseDTO.loggedUserProfile?.toJson());
     }
+    getFamilyMember();
+    Future.delayed(const Duration(milliseconds: 500),() async{
+      isSuccess.value = true;
+    });
   }
 
   @override

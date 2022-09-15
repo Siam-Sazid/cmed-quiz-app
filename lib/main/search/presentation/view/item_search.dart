@@ -2,8 +2,6 @@ import 'package:cmed_user_app_flutter/main/search/domain/dto/search_dto.dart';
 import 'package:cmed_user_app_flutter/main/telemedicine/domain/dto/facility_dto.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/svg.dart';
-
-import '../../../../utils/color_util.dart';
 import '../../../../utils/text_utils.dart';
 
 class ItemSearch extends StatefulWidget {
@@ -67,21 +65,5 @@ class _ItemSearch extends State<ItemSearch> {
 
   }
 
-  Widget _getLeadingWidget() {
-    return SizedBox(
-       height: 56,
-      width: 56,
-      child: Card(
-          elevation: 2,
-          margin: EdgeInsets.zero,
-          shape: RoundedRectangleBorder(
-            borderRadius: BorderRadius.circular(8.0),
-          ),
-        color: CMEDColor.accentBackgroundColor,
-        // height: double.infinity,
-        child: SvgPicture.asset(width: 48, widget.defaultImagePath),
-      ),
-    );
-  }
 
 }

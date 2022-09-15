@@ -18,13 +18,12 @@ class ItemSearchCard extends StatefulWidget {
 class _ItemSearchCard extends State<ItemSearchCard> {
   @override
   Widget build(BuildContext context) {
-    return SizedBox(
-      width: 120,
-      height: 140,
+    return Container(
+      margin: const EdgeInsets.symmetric(vertical: 0, horizontal: 2),
       child: Card(
         elevation: 2,
         shape: RoundedRectangleBorder(
-          borderRadius: BorderRadius.circular(8.0),
+          borderRadius: BorderRadius.circular(4.0),
         ),
         shadowColor: CMEDColor.primaryColor,
         child: InkWell(
@@ -35,7 +34,7 @@ class _ItemSearchCard extends State<ItemSearchCard> {
             }
           },
           child: Padding(
-            padding: const EdgeInsets.symmetric(horizontal: 8.0,vertical: 8.0),
+            padding: const EdgeInsets.symmetric(horizontal: 0.0,vertical: 0.0),
             child: Column(
               mainAxisAlignment: MainAxisAlignment.center,
               crossAxisAlignment: CrossAxisAlignment.center,
