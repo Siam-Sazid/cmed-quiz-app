@@ -6,6 +6,7 @@ import 'package:get/get.dart';
 import 'package:percent_indicator/linear_percent_indicator.dart';
 
 import '../../../../utils/color_util.dart';
+import '../../../../utils/date_utils.dart';
 import '../../../../utils/text_utils.dart';
 import '../../../../widget/bottomsheet/bottom_sheet_navigator.dart';
 import '../../../../widget/bottomsheet/lab_test_list_bottom_sheet.dart';
@@ -52,7 +53,7 @@ class LabReportList extends GetView<LabReportListController> {
                   DateTime date = data;
                   debugPrint("data: ${(date)}");
                   controller.toDate = data;
-                  controller.getLabReports(fromDate: controller.fromDate.millisecondsSinceEpoch, toDate: date.millisecondsSinceEpoch);
+                  controller.getLabReports(fromDate: controller.fromDate.millisecondsSinceEpoch, toDate: CustomDateUtils.getLastTime(date).millisecondsSinceEpoch);
                 },
               ),
             ),
