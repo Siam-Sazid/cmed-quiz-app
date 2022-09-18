@@ -23,6 +23,7 @@ class PrescriptionDetailsController extends IBaseController {
   var prescription = PrescriptionDTO().obs;
   var filePath = "".obs;
   var isDownload = false.obs;
+  var noDataAvailable = false.obs;
 
   late String _localPath;
   final ReceivePort _port = ReceivePort();
@@ -152,6 +153,8 @@ class PrescriptionDetailsController extends IBaseController {
       if (status.value == DownloadTaskStatus.complete.value && progress == 100) {
         filePath.value = "$_localPath/${_getFileName()}";
         isLoading.value = false;
+        noDataAvailable.value = true;
+        noDataAvailable.value = false;
         if(isDownload.value) {
           Fluttertoast.showToast(
               msg: 'msg_download_complete'.tr,
@@ -161,6 +164,7 @@ class PrescriptionDetailsController extends IBaseController {
         }
       } else if(status.value == DownloadTaskStatus.failed.value) {
         isLoading.value = false;
+        noDataAvailable.value = true;
       }
     });
   }
