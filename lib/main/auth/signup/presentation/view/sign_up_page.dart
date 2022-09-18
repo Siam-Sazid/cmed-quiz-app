@@ -225,12 +225,15 @@ class SignUpPage extends GetView<SignUpController> {
                                 ),
                                 child: Row(
                                   children: [
-                                    const Expanded(
+                                    Expanded(
                                       flex: 8,
                                       child: Padding(
-                                        padding: EdgeInsets.all(12.0),
-                                        child: Text("Do you have diabetes?*",
-                                            style: TextStyle(
+                                        padding: const EdgeInsets.all(12.0),
+                                        child: Text('label_do_you_have_diabetes'.tr,
+                                            maxLines: 1,
+                                            overflow: TextOverflow.clip,
+                                            softWrap: false,
+                                            style: const TextStyle(
                                               fontSize: 14,
                                               color: CMEDColor.blackColor,
                                               fontWeight: FontWeight.w600,
@@ -269,12 +272,12 @@ class SignUpPage extends GetView<SignUpController> {
                                 ),
                                 child: Row(
                                   children: [
-                                    const Expanded(
+                                    Expanded(
                                       flex: 8,
                                       child: Padding(
-                                        padding: EdgeInsets.all(12.0),
-                                        child: Text("Are you hypertensive?",
-                                            style: TextStyle(
+                                        padding: const EdgeInsets.all(12.0),
+                                        child: Text('label_are_you_hypertensive'.tr,
+                                            style: const TextStyle(
                                               fontSize: 14,
                                               color: CMEDColor.blackColor,
                                               fontWeight: FontWeight.w600,
