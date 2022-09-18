@@ -73,7 +73,7 @@ class Languages extends Translations {
           'label_body_temperature': 'Body Temperature',
           'unit_fahrenheit': 'Fahrenheit',
           'label_my_health': 'My Health',
-          'title_sign_up': 'Sign Up',
+          'title_sign_up': ' Sign Up',
           'title_sign_up_success': 'Thanks for registering at CMED.',
           'label_hint_contact_number': 'Contact Number',
           'label_login': 'Login',
@@ -287,7 +287,7 @@ class Languages extends Translations {
           'message_upload_fail': 'Upload fail. Please check your internet connection and try again.',
           'message_profile_update_fail': 'Profile update fail. Please check your internet connection and try again later.',
           'message_no_prescription': 'No prescription yet, call susastho telemedicine for wellness suggestions.',
-          'message_no_lab_report': 'No lab report yet, call susastho telemedicine to   do lab tests for healthy living.',
+          'message_no_lab_report': 'No lab report yet, call susastho telemedicine to do lab tests for healthy living.',
           'message_no_measurement': 'No measurement yet, please measure your health vitals to know health risks.',
           'message_no_facility': 'No facility found, please check your internet connection and try again later.',
           'message_no_notification': 'No notification yet please have a look to get health related notification. ',
@@ -310,7 +310,7 @@ class Languages extends Translations {
           'message_no_prescription':
               'No prescription yet, call susastho telemedicine for wellness suggestions.',
           'message_no_lab_report':
-              'No lab report yet, call susastho telemedicine to   do lab tests for healthy living.',
+              'No lab report yet, call susastho telemedicine to do lab tests for healthy living.',
           'message_no_measurement':
               'No measurement yet, please measure your health vitals to know health risks.',
           'message_no_facility':
@@ -338,7 +338,9 @@ class Languages extends Translations {
           'label_details': 'Details',
           'error_message_otp_dose_not_match': 'OTP does not match.',
           'error_message_user_already_registered_with_this_phone_number': 'User already registered with this phone number',
-          'label_didnt_get_code': 'Didn’t get the code?'
+          'label_didnt_get_code': 'Didn’t get the code?',
+          'label_do_you_have_diabetes': 'Do you have diabetes?*',
+          'label_are_you_hypertensive': 'Are you hypertensive?*'
         },
         'bn_BD': {
           'greeting': 'হ্যালো',
@@ -406,7 +408,7 @@ class Languages extends Translations {
           'label_service_date': 'সার্ভিসের তারিখঃ ',
           'label_body_temperature': 'শরীরের তাপমাত্রা',
           'unit_fahrenheit': 'ফারেনহাইট',
-          'title_sign_up': 'Sign Up',
+          'title_sign_up': ' Sign Up',
           'title_sign_up_success': 'Thanks for registering at CMED.',
           'label_hint_contact_number': 'Contact Number',
           'label_login': 'Login',
@@ -624,7 +626,7 @@ class Languages extends Translations {
           'message_no_prescription':
               'No prescription yet, call susastho telemedicine for wellness suggestions.',
           'message_no_lab_report':
-              'No lab report yet, call susastho telemedicine to   do lab tests for healthy living.',
+              'No lab report yet, call susastho telemedicine to do lab tests for healthy living.',
           'message_no_measurement':
               'No measurement yet, please measure your health vitals to know health risks.',
           'message_no_facility':
@@ -654,7 +656,7 @@ class Languages extends Translations {
           'message_upload_fail': 'Upload fail. Please check your internet connection and try again.',
           'message_profile_update_fail': 'Profile update fail. Please check your internet connection and try again later.',
           'message_no_prescription': 'No prescription yet, call susastho telemedicine for wellness suggestions.',
-          'message_no_lab_report': 'No lab report yet, call susastho telemedicine to   do lab tests for healthy living.',
+          'message_no_lab_report': 'No lab report yet, call susastho telemedicine to do lab tests for healthy living.',
           'message_no_measurement': 'No measurement yet, please measure your health vitals to know health risks.',
           'message_no_facility': 'No facility found, please check your internet connection and try again later.',
           'message_no_notification': 'No notification yet please have a look to get health related notification.',
@@ -670,7 +672,9 @@ class Languages extends Translations {
           'label_enter_date': 'Enter Date',
           'error_message_otp_dose_not_match': 'OTP does not match.',
           'error_message_user_already_registered_with_this_phone_number': 'User already registered with this phone number',
-          'label_didnt_get_code': 'Didn’t get the code?'
+          'label_didnt_get_code': 'Didn’t get the code?',
+          'label_do_you_have_diabetes': 'Do you have diabetes?*',
+          'label_are_you_hypertensive': 'Are you hypertensive?*'
         },
       };
 }
