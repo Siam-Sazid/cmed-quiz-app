@@ -7,6 +7,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_downloader/flutter_downloader.dart';
 import 'package:fluttertoast/fluttertoast.dart';
 import 'package:get/get.dart';
+import 'package:get_storage/get_storage.dart';
 import 'package:share_plus/share_plus.dart';
 
 import '../../../../api/all_url.dart';
@@ -104,6 +105,7 @@ class ScreeningReportListController extends IBaseController {
     await FlutterDownloader.enqueue(
       url: getScreeningReportDownloadLink(),
       savedDir: _localPath,
+      requiresStorageNotLow: false,
       saveInPublicStorage: isDownload.value,
       fileName: _getFileName(),
       showNotification: isDownload.value,
@@ -137,11 +139,7 @@ class ScreeningReportListController extends IBaseController {
   }
 
   String _getFileName() {
-    if(isDownload.value) {
-      return "${'label_screening_report'.tr}:${selectedUserDTO.value.firstName}:${CustomDateUtils.format(fromDate.millisecondsSinceEpoch)}-${CustomDateUtils.format(toDate.millisecondsSinceEpoch)}.pdf";
-    } else {
-      return "${selectedUserDTO.value.id}_${fromDate.millisecondsSinceEpoch}_${toDate.millisecondsSinceEpoch}.pdf";
-    }
+      return "${'label_screening_report'.tr}-${selectedUserDTO.value.firstName}-${CustomDateUtils.format(fromDate.millisecondsSinceEpoch, format: CustomDateUtils.DD_MM_YYYY)}-${CustomDateUtils.format(toDate.millisecondsSinceEpoch, format: CustomDateUtils.DD_MM_YYYY)}.pdf";
   }
 
   @pragma('vm:entry-point')
@@ -197,6 +195,8 @@ class ScreeningReportListController extends IBaseController {
             ['$_localPath/${_getFileName()}'],
           );
         }
+      } else if(status.value == DownloadTaskStatus.failed.value) {
+        isLoading.value = false;
       }
     });
   }
