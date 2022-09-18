@@ -12,6 +12,7 @@ import 'package:get/get.dart';
 import 'package:percent_indicator/linear_percent_indicator.dart';
 
 import '../../../../utils/color_util.dart';
+import '../../../../utils/date_utils.dart';
 import '../../../../utils/text_utils.dart';
 import '../../../../widget/cmed_filtering_and_sort_options.dart';
 import '../../../../widget/cmed_from_to_date_picker.dart';
@@ -59,7 +60,7 @@ class PrescriptionList extends GetView<PrescriptionListController> {
                   controller.toDate = data;
                   controller.getPrescriptions(
                       fromDate: controller.fromDate.millisecondsSinceEpoch,
-                      toDate: date.millisecondsSinceEpoch);
+                      toDate: CustomDateUtils.getLastTime(date).millisecondsSinceEpoch);
                 },
               ),
             ),

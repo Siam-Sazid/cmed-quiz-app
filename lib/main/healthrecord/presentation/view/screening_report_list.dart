@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
+import '../../../../utils/date_utils.dart';
 import '../../../../widget/cmed_filtering_and_sort_options.dart';
 import '../../../../widget/cmed_from_to_date_picker.dart';
 import '../../../../widget/cmed_header_with_back.dart';
@@ -48,7 +49,7 @@ class ScreeningReportList extends GetView<ScreeningReportListController> {
                   controller.toDate = data;
                   controller.getScreeningReports(
                       fromDate: controller.fromDate.millisecondsSinceEpoch,
-                      toDate: date.millisecondsSinceEpoch);
+                      toDate: CustomDateUtils.getLastTime(date).millisecondsSinceEpoch);
                 },
               ),
             ),

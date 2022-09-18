@@ -54,6 +54,10 @@ class CustomDateUtils {
 
   }
 
+  static DateTime getLastTime(date) {
+    return date.add(const Duration(days: 1)).subtract(const Duration(milliseconds: 1));
+  }
+
   static DateTime getThisMonthsFirstDate() {
     return DateTime.now().subtract(Duration(days: DateTime.now().day - 1));
   }
