@@ -4,6 +4,7 @@ import 'package:fl_chart/fl_chart.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
+import '../../../../utils/text_utils.dart';
 import '../../../../widget/cmed_from_to_date_picker.dart';
 import '../../../../widget/cmed_header_with_back.dart';
 import '../controller/my_health_details_controller.dart';
@@ -146,7 +147,7 @@ class MyHealthDetails extends GetView<MyHealthDetailsController> {
                   ),
                   Obx(() => Visibility(
                       visible: controller.isNoDataAvailable.isTrue,
-                      child: NoDataView())),
+                      child: Text('No health record available within this date range.',style: CMEDTextUtils.labelTextStyle,textAlign: TextAlign.center,),)),
                   Obx(() => Visibility(
                       visible: controller.isLoading.isTrue,
                       child: const CircularProgressIndicator()))
