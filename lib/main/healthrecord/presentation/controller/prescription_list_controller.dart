@@ -53,11 +53,10 @@ class PrescriptionListController extends IBaseController {
     if (isUploading.value) return;
     isUploading.value = true;
     uploadingPercent.value = 0.0;
+    String url = AllUrl.uploadPrescriptionUrl(selectedUserDTO.value.loggedUserProfile?.userId, name:  Uri.encodeQueryComponent(data.getName()!), prescriptionDate: data.prescriptionDate, doctorName: Uri.encodeQueryComponent(data.doctorName??""));
+
     uploadDownloadRepository?.uploadWithProgress(
-        AllUrl.uploadPrescriptionUrl(selectedUserDTO.value.loggedUserProfile?.userId,
-            name: data.getName(),
-            prescriptionDate: data.prescriptionDate,
-            doctorName: data.doctorName),
+        url,
         data.getFormData(), progress: (percent) {
       uploadingPercent.value = percent;
       debugPrint("percent:$percent");

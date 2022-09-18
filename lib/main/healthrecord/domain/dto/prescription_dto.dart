@@ -65,7 +65,6 @@ class PrescriptionDTO extends PrescriptionAndLabReportBaseDto {
   String? referPlace;
   String? ticketNo;
   String? drugHistory;
-  String? ageOfMenarche;
   String? menstruationCycle;
   String? menstruationFlow;
   String? menstruationPeriod;
@@ -75,7 +74,6 @@ class PrescriptionDTO extends PrescriptionAndLabReportBaseDto {
   String? obsPara;
   String? obsGravida;
   String? obsAlc;
-  String? obsDeliveryType;
   String? obsPvExam;
   String? obsContraceptiveType;
   bool? sendSmsReport;
@@ -146,7 +144,6 @@ class PrescriptionDTO extends PrescriptionAndLabReportBaseDto {
       this.referPlace,
       this.ticketNo,
       this.drugHistory,
-      this.ageOfMenarche,
       this.menstruationCycle,
       this.menstruationFlow,
       this.menstruationPeriod,
@@ -156,7 +153,6 @@ class PrescriptionDTO extends PrescriptionAndLabReportBaseDto {
       this.obsPara,
       this.obsGravida,
       this.obsAlc,
-      this.obsDeliveryType,
       this.obsPvExam,
       this.obsContraceptiveType,
       this.sendSmsReport,
@@ -243,7 +239,6 @@ class PrescriptionDTO extends PrescriptionAndLabReportBaseDto {
     referPlace = json['referPlace'];
     ticketNo = json['ticketNo'];
     drugHistory = json['drugHistory'];
-    ageOfMenarche = json['ageOfMenarche'];
     menstruationCycle = json['menstruationCycle'];
     menstruationFlow = json['menstruationFlow'];
     menstruationPeriod = json['menstruationPeriod'];
@@ -253,7 +248,6 @@ class PrescriptionDTO extends PrescriptionAndLabReportBaseDto {
     obsPara = json['obsPara'];
     obsGravida = json['obsGravida'];
     obsAlc = json['obsAlc'];
-    obsDeliveryType = json['obsDeliveryType'];
     obsPvExam = json['obsPvExam'];
     obsContraceptiveType = json['obsContraceptiveType'];
     sendSmsReport = json['sendSmsReport'];
@@ -346,7 +340,6 @@ class PrescriptionDTO extends PrescriptionAndLabReportBaseDto {
     data['referPlace'] = referPlace;
     data['ticketNo'] = ticketNo;
     data['drugHistory'] = drugHistory;
-    data['ageOfMenarche'] = ageOfMenarche;
     data['menstruationCycle'] = menstruationCycle;
     data['menstruationFlow'] = menstruationFlow;
     data['menstruationPeriod'] = menstruationPeriod;
@@ -356,7 +349,6 @@ class PrescriptionDTO extends PrescriptionAndLabReportBaseDto {
     data['obsPara'] = obsPara;
     data['obsGravida'] = obsGravida;
     data['obsAlc'] = obsAlc;
-    data['obsDeliveryType'] = obsDeliveryType;
     data['obsPvExam'] = obsPvExam;
     data['obsContraceptiveType'] = obsContraceptiveType;
     data['sendSmsReport'] = sendSmsReport;

@@ -1,6 +1,7 @@
 import 'dart:io';
 
 import 'package:cmed_user_app_flutter/widget/cmed_white_elevated_icon_button.dart';
+import 'package:cmed_user_app_flutter/widget/no_data_available.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_pdfview/flutter_pdfview.dart';
 import 'package:get/get.dart';
@@ -30,7 +31,7 @@ class PrescriptionDetails extends GetView<PrescriptionDetailsController> {
               child: Obx(
                 () => Stack(alignment: Alignment.center, children: [
                   Visibility(
-                      visible: controller.filePath.value.isNotEmpty,
+                      visible: controller.filePath.value.isNotEmpty && controller.noDataAvailable.isFalse,
                       child: PDFView(
                         filePath: File(controller.filePath.value).path,
                         enableSwipe: true,
@@ -47,7 +48,10 @@ class PrescriptionDetails extends GetView<PrescriptionDetailsController> {
                       )),
                   Visibility(
                       visible: controller.isLoading.value,
-                      child: const CircularProgressIndicator())
+                      child: const CircularProgressIndicator()),
+                  Visibility(
+                      visible: controller.noDataAvailable.value,
+                      child: NoDataView())
                 ]),
               ),
             ),

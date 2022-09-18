@@ -6,6 +6,7 @@ import 'package:cmed_user_app_flutter/api/all_url.dart';
 import 'package:cmed_user_app_flutter/env/environment.dart';
 import 'package:cmed_user_app_flutter/main/healthrecord/data/i_prescription_base_repository.dart';
 import 'package:cmed_user_app_flutter/utils/color_util.dart';
+import 'package:cmed_user_app_flutter/utils/date_utils.dart';
 import 'package:cmed_user_app_flutter/utils/file_utils.dart';
 import 'package:flutter_downloader/flutter_downloader.dart';
 import 'package:fluttertoast/fluttertoast.dart';
@@ -22,6 +23,7 @@ class PrescriptionDetailsController extends IBaseController {
   var prescription = PrescriptionDTO().obs;
   var filePath = "".obs;
   var isDownload = false.obs;
+  var noDataAvailable = false.obs;
 
   late String _localPath;
   final ReceivePort _port = ReceivePort();
@@ -104,7 +106,8 @@ class PrescriptionDetailsController extends IBaseController {
   }
 
   String _getFileName() {
-    return "${prescription.value.patientName}_${prescription.value.patientId}_${prescription.value.id}${prescription.value.createdAt}.pdf";
+    return "prescription_${prescription.value.id}_${prescription.value.patientName}_${CustomDateUtils.format(prescription.value.createdAt, format: CustomDateUtils.YYYY_MM_DD_HH_MM)}.pdf".replaceAll('null', '')
+        .replaceAll("__", "_");;
   }
 
   @pragma('vm:entry-point')
@@ -150,6 +153,8 @@ class PrescriptionDetailsController extends IBaseController {
       if (status.value == DownloadTaskStatus.complete.value && progress == 100) {
         filePath.value = "$_localPath/${_getFileName()}";
         isLoading.value = false;
+        noDataAvailable.value = true;
+        noDataAvailable.value = false;
         if(isDownload.value) {
           Fluttertoast.showToast(
               msg: 'msg_download_complete'.tr,
@@ -157,6 +162,9 @@ class PrescriptionDetailsController extends IBaseController {
               toastLength: Toast.LENGTH_LONG);
           isDownload.value = false;
         }
+      } else if(status.value == DownloadTaskStatus.failed.value) {
+        isLoading.value = false;
+        noDataAvailable.value = true;
       }
     });
   }

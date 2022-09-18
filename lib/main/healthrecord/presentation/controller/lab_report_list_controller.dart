@@ -47,8 +47,9 @@ class LabReportListController extends IBaseController {
     if (isUploading.value) return;
     isUploading.value = true;
     uploadingPercent.value = 0.0;
+    String url = AllUrl.uploadLabReportUrl(selectedUserDTO.value.loggedUserProfile?.userId, name:  Uri.encodeQueryComponent(data.getName()!), reportDate: data.reportDate, reportName: Uri.encodeQueryComponent(data.reportName??""), labName:  Uri.encodeQueryComponent(data.labName??''));
     uploadDownloadRepository?.uploadWithProgress(
-        AllUrl.uploadLabReportUrl(selectedUserDTO.value.loggedUserProfile?.userId, name: data.getName(), reportDate: data.reportDate, reportName: data.reportName, labName: data.labName),
+       url,
         data.getFormData(), progress: (percent) {
         uploadingPercent.value = percent;
       debugPrint("percent:$percent");

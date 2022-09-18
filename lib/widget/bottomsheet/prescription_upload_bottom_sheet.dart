@@ -10,6 +10,7 @@ import 'package:image_picker/image_picker.dart';
 import '../../enum/file_upload_enum.dart';
 import '../../main/fileloader/domain/lab_report_prescriptionn_upload_request_dto.dart';
 import '../../utils/color_util.dart';
+import '../../utils/date_utils.dart';
 import '../../utils/file_utils.dart';
 import '../../utils/toast_utils.dart';
 import '../cmed_birth_date_picker.dart';
@@ -33,7 +34,7 @@ class _PrescriptionUploadBottomSheet extends State<PrescriptionUploadBottomSheet
   TextEditingController doctorNameController = TextEditingController(text: '');
   TextEditingController labNameController = TextEditingController(text: '');
   var doctorName = '';
-  DateTime? selectedDate;
+  var selectedDate = DateTime.now().obs;
 
   @override
   Widget build(BuildContext context) {
@@ -133,9 +134,10 @@ class _PrescriptionUploadBottomSheet extends State<PrescriptionUploadBottomSheet
                           padding: const EdgeInsets.symmetric(horizontal: 16.0, vertical: 0.0),
                           child: CMEDBirthDatePicker(
                             isShowCurrentDate: true,
-                            hint: 'hint_prescription_date'.tr,
+                            title: CustomDateUtils.format(selectedDate.value.millisecondsSinceEpoch),
+                            hint: CustomDateUtils.format(selectedDate.value.millisecondsSinceEpoch),
                             onDateSelect: (DateTime date) {
-                              selectedDate = date;
+                              selectedDate.value = date;
                               debugPrint("onDateSelect:$date");
                             },
                           ),
@@ -255,7 +257,7 @@ class _PrescriptionUploadBottomSheet extends State<PrescriptionUploadBottomSheet
         file: selectedFile,
         name:  FileUtils.getFileNameFromFile(selectedFile),
         doctorName: doctorNameController.value.text,
-        prescriptionDate: selectedDate?.millisecondsSinceEpoch??DateTime.now().millisecondsSinceEpoch,
+        prescriptionDate: selectedDate.value.millisecondsSinceEpoch,
         fileType: FileUploadEnum.PRESCRIPTION.name);
   }
 
