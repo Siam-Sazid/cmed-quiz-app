@@ -48,27 +48,37 @@ class CMEDHeaderWithBack extends BaseStatelessWidget {
                 const SizedBox(
                   width: 48.0,
                 ),
-                Text(
-                  getSelectedDTO()?.getFullName() ?? '',
-                  style: const TextStyle(
-                    fontSize: 14.0,
-                    color: CMEDColor.blackColor,
-                    fontWeight: FontWeight.bold,
+                Expanded(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Text(
+                        getSelectedDTO()?.getFullName() ?? '',
+                        maxLines: 1,
+                        style: const TextStyle(
+                          fontSize: 14.0,
+                          color: CMEDColor.blackColor,
+                          fontWeight: FontWeight.bold,
+                        ),
+                      )
+                    ],
                   ),
                 ),
                 const SizedBox(
                   width: 4,
                 ),
-                Text(
-                  getSelectedDTO()?.phone ?? '',
-                  style: const TextStyle(
-                    fontSize: 14.0,
-                    color: CMEDColor.blackColor,
-                    fontWeight: FontWeight.normal,
+                Expanded(
+                  child: Text(
+                    getSelectedDTO()?.phone ?? '',
+                    style: const TextStyle(
+                      fontSize: 14.0,
+                      color: CMEDColor.blackColor,
+                      fontWeight: FontWeight.normal,
+                    ),
                   ),
                 ),
                 const SizedBox(
-                  width: 4,
+                  width: 12,
                 ),
                 const Visibility(
                     visible: false,
