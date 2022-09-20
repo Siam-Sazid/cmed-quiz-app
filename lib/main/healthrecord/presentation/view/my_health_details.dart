@@ -4,6 +4,7 @@ import 'package:fl_chart/fl_chart.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
+import '../../../../utils/date_utils.dart';
 import '../../../../utils/text_utils.dart';
 import '../../../../widget/cmed_from_to_date_picker.dart';
 import '../../../../widget/cmed_header_with_back.dart';
@@ -53,7 +54,7 @@ class MyHealthDetails extends GetView<MyHealthDetailsController> {
                     controller.toDate = data;
                     controller.getScreeningReports(
                         fromDate: controller.fromDate.millisecondsSinceEpoch,
-                        toDate: date.millisecondsSinceEpoch);
+                        toDate: CustomDateUtils.getLastTime(date).millisecondsSinceEpoch);
                   },
                 ),
               ),

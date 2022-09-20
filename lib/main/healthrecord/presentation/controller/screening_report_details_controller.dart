@@ -99,11 +99,7 @@ class ScreeningReportDetailsController extends IBaseController {
   }
 
   String _getFileName() {
-    if (isDownload.value) {
-      return "${'label_screening_report'.tr}:${selectedUserDTO.value.firstName}:${CustomDateUtils.format(screeningReport.value.measuredAt)}.pdf";
-    } else {
-      return "${screeningReport.value.userFullName}_${screeningReport.value.id}_${screeningReport.value.measuredAt}.pdf";
-    }
+    return "${'label_screening_report'.tr}-${selectedUserDTO.value.firstName}-${CustomDateUtils.format(screeningReport.value.measuredAt, format: CustomDateUtils.DD_MM_YYYY)}_${DateTime.now().millisecondsSinceEpoch}.pdf";
   }
 
   @pragma('vm:entry-point')
