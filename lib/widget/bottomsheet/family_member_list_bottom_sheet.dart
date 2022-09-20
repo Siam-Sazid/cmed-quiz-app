@@ -71,6 +71,7 @@ class FamilyMemberListBottomSheet extends BaseStatelessWidget {
                           color: Colors.grey,
                         ),
                         onTap: () {
+                          //familyMemberList?.clear();
                           Get.back();
                         },
                       ),

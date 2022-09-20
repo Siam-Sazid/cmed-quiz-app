@@ -36,13 +36,8 @@ class HomePage extends GetView<HomeController> {
             Obx(() {
               return CMEDHeaderWithoutBack(
                 controller.currentSelectedUser.value,
-                onClickAction: () => {
-                  controller.getFamilyMember(),
-                  showFamilyMemberList((item) {
-                    FamilyMember fm = item;
-                    controller.setSelectedUserDTO(fm.toLoggedUserDTO());
-                    Get.back();
-                  }),
+                onClickAction: () {
+                  controller.getFamilyMember(isRefresh: true);
                 },
                 onNavigationClick: () => {
                   if (scaffoldKey.currentState!.isDrawerOpen)
@@ -165,17 +160,30 @@ class HomePage extends GetView<HomeController> {
                                             Get.toNamed(SearchHomePage.PATH),
                                           }),
 
-                                  ItemServiceCard('Family',
-                                      "assets/images/familymember/ic_family.svg",
-                                      subTitle: 'Member',
-                                      onClickAction: () => {
-                                        controller.getFamilyMember(),
-                                        showFamilyMemberList((item) {
-                                          FamilyMember fm = item;
-                                          controller.setSelectedUserDTO(fm.toLoggedUserDTO());
-                                          Get.back();
-                                        }),
-                                      }),
+                                 Stack(
+                                   children: [
+                                     ItemServiceCard('Family',
+                                          "assets/images/familymember/ic_family.svg",
+                                          subTitle: 'Member',
+                                          onClickAction: () => {
+                                            controller.getFamilyMember(isRefresh:true),
+
+                                          }),
+                                     Obx(() {
+                                       if (controller.isFamilyMemberLoadDone.value) {
+                                         Future.delayed(Duration.zero, () async {
+                                           controller.isFamilyMemberLoadDone.value = false;
+                                           showFamilyMemberList((item) {
+                                             FamilyMember fm = item;
+                                             controller.setSelectedUserDTO(fm.toLoggedUserDTO());
+                                             Get.back();
+                                           });
+                                         });
+                                       }
+                                       return Visibility(visible: controller.isLoading.value, child: const Center(child: CircularProgressIndicator()));
+                                     }),
+                                   ],
+                                 ),
                                 ],
                               ),
                             ),

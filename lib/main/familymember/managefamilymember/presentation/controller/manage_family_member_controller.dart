@@ -14,6 +14,7 @@ import '../../../domain/dto/family_member_dto.dart';
 
 class ManageFamilyMemberController extends IBaseController {
   var familyMemberList = <FamilyMember>[].obs;
+  var isFamilyMemberLoadDone = false.obs;
   List<MasterDataDTO>? relationList = [];
   var relationDTO = MasterDataDTO(value: MasterDataTypeConstant.TYPE_RELATION_SELF_VALUE).obs;
   List<MasterDataDTO>? bloodGroupList = [];
@@ -29,12 +30,12 @@ class ManageFamilyMemberController extends IBaseController {
     getFamilyMember();
   }
 
-  getFamilyMember() {
-    familyMemberList.clear();
-    if(getStorage.read(PrefKey.keyFamilyMemberList)!=null) {
-      var fmList = jsonDecode(getStorage.read(PrefKey.keyFamilyMemberList));
-      familyMemberList.value =  List<FamilyMember>.from(fmList.map((model) => FamilyMember.fromJson(model)));
+  getFamilyMember({bool? isRefresh = false}) {
+    if(isRefresh!=null && isRefresh){
+      isLoading.value=true;
+      isFamilyMemberLoadDone.value = false;
     }
+    familyMemberList.clear();
     familyMemberRepository?.receiveData(AllUrl.getFamilyMembersUrl(loggedUserDTO?.loggedUserProfile?.userId ?? 0, ApiConstant.DEFAULT_PAGE_NUMBER, ApiConstant.PAGE_SIZE)).then((value) {
       if (value != null) {
         if(relationList == null ||relationList!.isEmpty) {
@@ -65,9 +66,24 @@ class ManageFamilyMemberController extends IBaseController {
           }
 
         }
+        getStorage.remove(PrefKey.keyFamilyMemberList);
         getStorage.write(PrefKey.keyFamilyMemberList, jsonEncode(value));
         familyMemberList.clear();
         familyMemberList.value = value;
+        if(isRefresh!=null && isRefresh){
+          isFamilyMemberLoadDone.value = true;
+          isLoading.value=false;
+        }
+      }
+      else {
+        if(getStorage.read(PrefKey.keyFamilyMemberList)!=null) {
+          var fmList = jsonDecode(getStorage.read(PrefKey.keyFamilyMemberList));
+          familyMemberList.value =  List<FamilyMember>.from(fmList.map((model) => FamilyMember.fromJson(model)));
+        }
+        if(isRefresh!=null && isRefresh){
+          isFamilyMemberLoadDone.value = true;
+          isLoading.value=false;
+        }
       }
     });
   }
