@@ -3,6 +3,7 @@ import 'package:cmed_user_app_flutter/main/masterdata/domain/dto/master_data_dto
 import 'package:cmed_user_app_flutter/widget/cmed_birth_date_picker.dart';
 import 'package:cmed_user_app_flutter/widget/cmed_header_with_back_without_username.dart';
 import 'package:cmed_user_app_flutter/widget/cmed_radio_button.dart';
+import 'package:cmed_user_app_flutter/widget/marquee_widget.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import '../../../../../../utils/color_util.dart';
@@ -101,83 +102,7 @@ class RegisterFamilyMemberPage extends GetView<RegisterFamilyMemberController> {
                         const SizedBox(
                           height: 16.0,
                         ),
-                        // Padding(
-                        //   padding: const EdgeInsets.fromLTRB(12.0, 0.0, 12.0, 0.0),
-                        //   child: Row(
-                        //     children: [
-                        //       Expanded(
-                        //         flex: 1,
-                        //         child: TextFormField(
-                        //           textAlign: TextAlign.start,
-                        //           // controller: controller.yearController,
-                        //           textAlignVertical: TextAlignVertical.center,
-                        //           keyboardType: TextInputType.number,
-                        //           maxLength: 4,
-                        //           style: const TextStyle(color: CMEDColor.textFieldTextColor, fontSize: 14),
-                        //           obscureText: false,
-                        //           decoration: const InputDecoration(
-                        //               hintText: "Year*",
-                        //               border: InputBorder.none,
-                        //               counterText: "",
-                        //               hintStyle: TextStyle(color: CMEDColor.textFieldHintColor, fontSize: 14),
-                        //               fillColor: CMEDColor.accentBackgroundColor,
-                        //               filled: true),
-                        //           // validator: (value) {
-                        //           //   return controller.yearIsEmpty(value!);
-                        //           // },
-                        //         ),
-                        //       ),
-                        //       const SizedBox(
-                        //         width: 8.0,
-                        //       ),
-                        //       Expanded(
-                        //         flex: 1,
-                        //         child: TextFormField(
-                        //           textAlign: TextAlign.start,
-                        //           controller: controller.monthController,
-                        //           textAlignVertical: TextAlignVertical.center,
-                        //           keyboardType: TextInputType.number,
-                        //           maxLength: 2,
-                        //           style: const TextStyle(color: CMEDColor.textFieldTextColor, fontSize: 14),
-                        //           obscureText: false,
-                        //           decoration: const InputDecoration(
-                        //               hintText: "Month",
-                        //               border: InputBorder.none,
-                        //               counterText: "",
-                        //               hintStyle: TextStyle(color: CMEDColor.textFieldHintColor, fontSize: 14),
-                        //               fillColor: CMEDColor.accentBackgroundColor,
-                        //               filled: true),
-                        //         ),
-                        //       ),
-                        //       const SizedBox(
-                        //         width: 8,
-                        //       ),
-                        //       Expanded(
-                        //         flex: 1,
-                        //         child: TextFormField(
-                        //           textAlign: TextAlign.start,
-                        //           controller: controller.dayController,
-                        //           textAlignVertical: TextAlignVertical.center,
-                        //           keyboardType: TextInputType.number,
-                        //           maxLength: 2,
-                        //           style: const TextStyle(color: CMEDColor.textFieldTextColor, fontSize: 14),
-                        //           obscureText: false,
-                        //           decoration: const InputDecoration(
-                        //               hintText: "Day",
-                        //               border: InputBorder.none,
-                        //               counterText: "",
-                        //               hintStyle: TextStyle(color: CMEDColor.textFieldHintColor, fontSize: 14),
-                        //               fillColor: CMEDColor.accentBackgroundColor,
-                        //               filled: true),
-                        //         ),
-                        //       ),
-                        //     ],
-                        //   ),
-                        // ),
-                        //
-                        // const SizedBox(
-                        //   height: 16.0,
-                        // ),
+
                         Obx(() => Padding(
                               padding: const EdgeInsets.symmetric(horizontal: 12.0),
                               child: CMEDDropdownItemView(controller.gender.value.labelEn ?? 'label_gender'.tr, () {
@@ -216,15 +141,16 @@ class RegisterFamilyMemberPage extends GetView<RegisterFamilyMemberController> {
                                   flex: 8,
                                   child: Padding(
                                     padding: const EdgeInsets.all(12.0),
-                                    child: Text('label_do_you_have_diabetes'.tr,
-                                        maxLines: 1,
-                                        overflow: TextOverflow.clip,
-                                        softWrap: false,
-                                        style: const TextStyle(
-                                          fontSize: 14,
-                                          color: CMEDColor.blackColor,
-                                          fontWeight: FontWeight.w600,
-                                        )),
+                                    child: MarqueeWidget(
+                                      direction: Axis.horizontal,
+                                      child: Text('label_do_you_have_diabetes'.tr,
+                                          maxLines: 1,
+                                          style: const TextStyle(
+                                            fontSize: 14,
+                                            color: CMEDColor.blackColor,
+                                            fontWeight: FontWeight.w600,
+                                          )),
+                                    ),
                                   ),
                                 ),
                                 Expanded(
@@ -263,12 +189,16 @@ class RegisterFamilyMemberPage extends GetView<RegisterFamilyMemberController> {
                                   flex: 8,
                                   child: Padding(
                                     padding: const EdgeInsets.all(12.0),
-                                    child: Text('label_are_you_hypertensive'.tr,
-                                        style: const TextStyle(
-                                          fontSize: 14,
-                                          color: CMEDColor.blackColor,
-                                          fontWeight: FontWeight.w600,
-                                        )),
+                                    child: MarqueeWidget(
+                                      direction: Axis.horizontal,
+                                      child: Text('label_are_you_hypertensive'.tr,
+                                          maxLines: 1,
+                                          style: const TextStyle(
+                                            fontSize: 14,
+                                            color: CMEDColor.blackColor,
+                                            fontWeight: FontWeight.w600,
+                                          )),
+                                    ),
                                   ),
                                 ),
                                 Expanded(
