@@ -5,6 +5,7 @@ import 'package:get/get.dart';
 
 import '../../../../utils/color_util.dart';
 import '../../../../utils/text_utils.dart';
+import '../../../../utils/toast_utils.dart';
 import '../../../../widget/cmed_dropdown_view.dart';
 import '../../../../widget/cmed_header_with_back.dart';
 import '../../../../widget/cmed_white_elevated_button.dart';
@@ -23,7 +24,8 @@ class BloodGlucoseSelectTimePeriodPage
           children: [
             CMEDHeaderWithBack(
               "Blood Glucose",
-              onClickAction: () => {
+              onClickAction: () =>
+              {
                 debugPrint("Family member  from  Blood Pressure"),
               },
             ),
@@ -58,13 +60,13 @@ class BloodGlucoseSelectTimePeriodPage
                         children: [
                           Expanded(
                               child: CMEDDropdownWidget([
-                            MasterDataDTO(labelEn: 'Random', id: 9),
-                            MasterDataDTO(labelEn: 'Fasting', id: 10),
-                            MasterDataDTO(labelEn: 'OGTT', id: 11)
-                          ], dropdownTitle: 'label_select_time_period'.tr,
+                                MasterDataDTO(labelEn: 'Random', id: 9),
+                                MasterDataDTO(labelEn: 'Fasting', id: 10),
+                                MasterDataDTO(labelEn: 'OGTT', id: 11)
+                              ], dropdownTitle: 'label_select_time_period'.tr,
                                   onItemSelected: (data) {
-                            controller.selectedItem.value = data;
-                          })),
+                                    controller.selectedItem.value = data;
+                                  })),
                         ],
                       ),
                       const SizedBox(
@@ -77,18 +79,27 @@ class BloodGlucoseSelectTimePeriodPage
             ),
             Padding(
               padding:
-                  const EdgeInsets.symmetric(vertical: 8.0, horizontal: 12.0),
+              const EdgeInsets.symmetric(vertical: 8.0, horizontal: 12.0),
               child: Row(
                 children: [
                   Expanded(
                     child: CMEDWhiteElevatedButton(
                       'label_next'.tr,
-                      () => {
-                        Get.toNamed(BloodGlucoseInputPage.PATH, arguments: [
+                          () =>
+                      {
+                        if(controller
+                            .selectedItem.value.id != null) {
+                          Get.toNamed(BloodGlucoseInputPage.PATH,
+                            arguments: [
+                              {
+                                MeasurementConstant
+                                    .GLUCOSE_TIME_PERIOD: controller
+                                    .selectedItem.value
+                              }
+                            ]),} else
                           {
-                            MeasurementConstant.GLUCOSE_TIME_PERIOD: controller.selectedItem.value
+                            CMEDToastUtils.showErrorToast('error_select_time_period'.tr)
                           }
-                        ]),
                       },
                     ),
                   ),

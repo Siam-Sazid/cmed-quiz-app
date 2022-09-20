@@ -25,9 +25,7 @@ class BloodGlucoseInputController extends IBaseController {
   void onInit() {
     super.onInit();
     bloodGlucoseEditTextController = TextEditingController();
-    tagId.value = (argumentData[0][MeasurementConstant.GLUCOSE_TIME_PERIOD]
-            as MasterDataDTO)
-        .id.toString();
+    tagId.value = (argumentData[0][MeasurementConstant.GLUCOSE_TIME_PERIOD] as MasterDataDTO).id.toString();
     debugPrint(tagId.value.toString());
   }
 
