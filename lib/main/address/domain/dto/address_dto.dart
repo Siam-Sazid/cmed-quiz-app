@@ -2,6 +2,7 @@ import 'package:cmed_user_app_flutter/main/address/domain/dto/district_dto.dart'
 import 'package:cmed_user_app_flutter/main/address/domain/dto/division_dto.dart';
 import 'package:cmed_user_app_flutter/main/address/domain/dto/union_dto.dart';
 import 'package:cmed_user_app_flutter/main/address/domain/dto/upazila_dto.dart';
+import 'package:get/get.dart';
 
 class Address {
   int? id;
@@ -22,20 +23,20 @@ class Address {
 
   Address(
       {this.id,
-        this.uuid,
-        this.createdAt,
-        this.lastUpdated,
-        this.createdById,
-        this.updatedById,
-        this.address,
-        this.addressDetails,
-        this.divisionId,
-        this.districtId,
-        this.upazilaId,
-        this.unionId,
-        this.villageId,
-        this.lat,
-        this.lng});
+      this.uuid,
+      this.createdAt,
+      this.lastUpdated,
+      this.createdById,
+      this.updatedById,
+      this.address,
+      this.addressDetails,
+      this.divisionId,
+      this.districtId,
+      this.upazilaId,
+      this.unionId,
+      this.villageId,
+      this.lat,
+      this.lng});
 
   Address.fromJson(Map<String, dynamic> json) {
     id = json['id'];
@@ -88,26 +89,32 @@ class AddressDetails {
     division = json['division'] != null ? Division.fromJson(json['division']) : null;
     district = json['district'] != null ? District.fromJson(json['district']) : null;
     upazila = json['upazila'] != null ? Upazila.fromJson(json['upazila']) : null;
-    union = json['union'] !=null ? Union.fromJson(json['union']):null;
-
+    union = json['union'] != null ? Union.fromJson(json['union']) : null;
   }
 
   Map<String, dynamic> toJson() {
     final Map<String, dynamic> data = <String, dynamic>{};
-      data['division'] = division?.toJson();
-      data['district'] = district?.toJson();
-      data['upazila'] = upazila?.toJson();
-      data['union'] = union?.toJson();
+    data['division'] = division?.toJson();
+    data['district'] = district?.toJson();
+    data['upazila'] = upazila?.toJson();
+    data['union'] = union?.toJson();
     return data;
   }
 
-  String? getShowAbleAddress(){
-    if(union!=null) {
-      return "${union?.nameEn ?? ''}, ${upazila?.nameEn ?? ''}, ${district?.nameEn ?? ''}, ${division?.nameEn ?? ''}";
-    }else {
-      return "${upazila?.nameEn ?? ''}, ${district?.nameEn ?? ''}, ${division?.nameEn ?? ''}";
-    }
+  String? getShowAbleAddress() {
+    String? unionName = '';
+    if (union?.nameEn != null) unionName = '${union?.nameEn},';
+
+    String? thanaName = '';
+    if (upazila?.nameEn != null) thanaName = '${upazila?.nameEn},';
+
+    String? districtName = '';
+    if (district?.nameEn != null) districtName = '${district?.nameEn},';
+
+    String? divisionName = '';
+    if (division?.nameEn != null) divisionName = '${division?.nameEn}';
+
+    String? address = "$unionName $thanaName $districtName $divisionName";
+    return address;
   }
 }
-
-
