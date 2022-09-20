@@ -10,6 +10,7 @@ import 'package:get/get.dart';
 
 import '../../../../../utils/color_util.dart';
 import '../../../../../utils/url_utils.dart';
+import '../../../../../widget/marquee_widget.dart';
 import '../../../../../widget/cmed_checkbox.dart';
 import '../../../../../widget/cmed_header_with_back_without_username.dart';
 import '../../../../../widget/cmed_text_field.dart';
@@ -229,15 +230,16 @@ class SignUpPage extends GetView<SignUpController> {
                                       flex: 8,
                                       child: Padding(
                                         padding: const EdgeInsets.all(12.0),
-                                        child: Text('label_do_you_have_diabetes'.tr,
-                                            maxLines: 1,
-                                            overflow: TextOverflow.clip,
-                                            softWrap: false,
-                                            style: const TextStyle(
-                                              fontSize: 14,
-                                              color: CMEDColor.blackColor,
-                                              fontWeight: FontWeight.w600,
-                                            )),
+                                        child: MarqueeWidget(
+                                          direction: Axis.horizontal,
+                                          child: Text('label_do_you_have_diabetes'.tr,
+                                              maxLines: 1,
+                                              style: const TextStyle(
+                                                fontSize: 14,
+                                                color: CMEDColor.blackColor,
+                                                fontWeight: FontWeight.w600,
+                                              )),
+                                        ),
                                       ),
                                     ),
                                     Expanded(
@@ -276,12 +278,16 @@ class SignUpPage extends GetView<SignUpController> {
                                       flex: 8,
                                       child: Padding(
                                         padding: const EdgeInsets.all(12.0),
-                                        child: Text('label_are_you_hypertensive'.tr,
-                                            style: const TextStyle(
-                                              fontSize: 14,
-                                              color: CMEDColor.blackColor,
-                                              fontWeight: FontWeight.w600,
-                                            )),
+                                        child: MarqueeWidget(
+                                          direction: Axis.horizontal,
+                                          child: Text('label_are_you_hypertensive'.tr,
+                                              maxLines: 1,
+                                              style: const TextStyle(
+                                                fontSize: 14,
+                                                color: CMEDColor.blackColor,
+                                                fontWeight: FontWeight.w600,
+                                              )),
+                                        ),
                                       ),
                                     ),
                                     Expanded(

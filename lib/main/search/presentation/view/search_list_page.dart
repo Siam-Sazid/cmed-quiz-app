@@ -30,18 +30,22 @@ class SearchList extends GetView<SearchListController> {
                     children: [
                       Padding(
                         padding: const EdgeInsets.all(8.0),
-                        child: ListView.builder(
-                          itemCount: controller.searchList.length,
-                          itemBuilder: (BuildContext context, int index) {
-                            return ItemSearch(
-                              controller.searchList[index],controller.imagePath.value,
-                              onClickAction: (){
-                                showItem((onItemSelect){
-                                  controller.searchList[index];
-                                },controller.searchList[index]);
-                              },
-                            );
-                          },
+                        child: Obx((){
+                          return ListView.builder(
+                            controller: controller.scrollController,
+                            itemCount: controller.searchList.length,
+                            itemBuilder: (BuildContext context, int index) {
+                              return ItemSearch(
+                                controller.searchList[index],controller.imagePath.value,
+                                onClickAction: (){
+                                  showItem((onItemSelect){
+                                    controller.searchList[index];
+                                  },controller.searchList[index]);
+                                },
+                              );
+                            },
+                          );
+  }
                         ),
 
                       ),
