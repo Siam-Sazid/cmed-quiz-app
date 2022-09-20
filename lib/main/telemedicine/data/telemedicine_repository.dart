@@ -26,9 +26,9 @@ class TelemedicineRepository extends ITelemedicineRepository{
   }
 
   @override
-  Future<List<FacilityDTO>?> receiveData(String param) async {
+  Future<List<FacilityDTO>?> receiveData(String path) async {
     try{
-      Response<GetFacilityResponseDTO?>? response = await provider.receiveData(param);
+      Response<GetFacilityResponseDTO?>? response = await provider.receiveData(path);
       if(response == null)return null;
       if (response.status.hasError) {
         return null;
@@ -42,9 +42,9 @@ class TelemedicineRepository extends ITelemedicineRepository{
   }
 
   @override
-  Future<PostReferResponseDTO?> sendData(String param, data) async {
+  Future<PostReferResponseDTO?> sendData(String path, data) async {
     try {
-      Response<PostReferResponseDTO?>? response = await provider.sendData(param,data);
+      Response<PostReferResponseDTO?>? response = await provider.sendData(path,data);
       if(response == null || response.status.hasError)return null;
       return response.body;
     }catch(e){

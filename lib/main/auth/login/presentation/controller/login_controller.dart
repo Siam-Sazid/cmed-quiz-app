@@ -1,7 +1,5 @@
 import 'dart:convert';
-
 import 'package:cmed_user_app_flutter/api/all_url.dart';
-import 'package:cmed_user_app_flutter/base/base_controller.dart';
 import 'package:cmed_user_app_flutter/enum/gender_enum.dart';
 import 'package:cmed_user_app_flutter/main/auth/login/data/login_repository.dart';
 import 'package:cmed_user_app_flutter/main/auth/login/domain/dto/login_response_dto.dart';
@@ -36,8 +34,8 @@ class LoginController extends ManageFamilyMemberController {
   @override
   void onInit() {
     super.onInit();
-    nameController = TextEditingController(text: kReleaseMode?'':'01912500617');
-    passwordController = TextEditingController(text: kReleaseMode?'':'01912500617');
+    nameController = TextEditingController(text: kReleaseMode?'':'01798620003');
+    passwordController = TextEditingController(text: kReleaseMode?'':'01798620003');
   }
 
   String? validatePhoneNumber(String value) {

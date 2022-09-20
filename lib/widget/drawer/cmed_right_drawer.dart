@@ -186,11 +186,18 @@ class CMEDRightDrawer extends GetView<HomeController> {
   }
 
   logout(GetStorage? getStorage) async {
-    // getStorage?.write(PrefKey.keyIsLoggedIn, false);
-    // getStorage?.write(PrefKey.keyAccessToken, '');
-    // getStorage?.write(PrefKey.keyRefreshToken, '');
-    // getStorage?.remove(PrefKey.keyLoggedUserDTO);
-    // getStorage?.remove(PrefKey.keySelectedUserDTO);
+    getStorage?.write(PrefKey.keyIsLoggedIn, false);
+    getStorage?.write(PrefKey.keyAccessToken, '');
+    getStorage?.write(PrefKey.keyRefreshToken, '');
+    getStorage?.remove(PrefKey.keyLoggedUserDTO);
+    getStorage?.remove(PrefKey.keySelectedUserProfileDTO);
+    getStorage?.remove(PrefKey.keySelectedUserDTO);
+    getStorage?.remove(PrefKey.keyFamilyMemberList);
+    getStorage?.remove(PrefKey.keyCompanyList);
+    getStorage?.remove(PrefKey.keyFacilityDTO);
+    getStorage?.remove(PrefKey.keySavedCompanyDTO);
+    getStorage?.remove(PrefKey.keyIsDoNotAskAgain);
+    getStorage?.remove(PrefKey.keyIsDarkTheme);
     await getStorage?.erase();
     // getStorage.write(PrefKey.keyLoggedUserDTO, null);
     // getStorage.write(PrefKey.keySelectedUserDTO, null);
