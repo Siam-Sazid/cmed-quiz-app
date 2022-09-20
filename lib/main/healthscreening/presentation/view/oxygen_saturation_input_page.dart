@@ -87,6 +87,7 @@ class OxygenSaturationInputPage extends GetView<OxygenSaturationController> {
                       Obx(() {
                         if (controller.isSuccess.value) {
                           Future.delayed(Duration.zero, () async {
+                            controller.isSuccess.value = false;
                             Get.toNamed(ScreeningReportDetails.PATH,
                                 arguments: [
                                   {

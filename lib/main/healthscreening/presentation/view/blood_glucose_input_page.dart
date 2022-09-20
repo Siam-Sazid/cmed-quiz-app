@@ -87,6 +87,7 @@ class BloodGlucoseInputPage extends GetView<BloodGlucoseInputController> {
                   Obx(() {
                     if (controller.isSuccess.value) {
                       Future.delayed(Duration.zero, () async {
+                        controller.isSuccess.value = false;
                         Get.toNamed(ScreeningReportDetails.PATH, arguments: [
                           {"screeningReport": controller.screeningReport.value}
                         ]);
