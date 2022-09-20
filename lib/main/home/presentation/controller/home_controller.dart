@@ -1,5 +1,6 @@
 import 'dart:convert';
 import 'package:cmed_user_app_flutter/api/api_constant.dart';
+import 'package:cmed_user_app_flutter/appinfo/app_info.dart';
 import 'package:cmed_user_app_flutter/enum/referral_enum.dart';
 import 'package:cmed_user_app_flutter/main/auth/login/domain/dto/user_dto.dart';
 import 'package:cmed_user_app_flutter/main/notification/data/i_notification_base_repository.dart';
@@ -35,33 +36,33 @@ class HomeController extends ManageFamilyMemberController {
   var isEligibleForTelemedicine = false.obs;
   var isAssignToMultipleCompany = false.obs;
   var isDoNotAskMeAgain = false.obs;
+  var appVersionCode = '2.0.0'.obs;
 
   final IAdsBaseRepository? adsRepository;
   final IBaseRepository repository;
   final ITelemedicineRepository? telemedicineRepository;
 
-  HomeController(
-      {required this.repository,
-      this.adsRepository,
-      this.telemedicineRepository,
-      this.notificationBaseRepository,
-     familyMemberRepository}) : super(familyMemberRepository: familyMemberRepository);
+  HomeController({required this.repository, this.adsRepository, this.telemedicineRepository, this.notificationBaseRepository, familyMemberRepository})
+      : super(familyMemberRepository: familyMemberRepository);
 
   @override
   void onInit() {
     super.onInit();
     currentSelectedUser.value = selectedUserDTO.value;
+    AppInfo.getVersionWithBuildNumber().then((value) => {
+          appVersionCode.value = value,
+        });
     getAvailableDoctorList();
     _getFacilities();
     _getCompanies();
     getNotificationCount();
   }
 
-  bool isDoNotAskMeAgainSelected(){
-    if(getStorage.read(PrefKey.keyIsDoNotAskAgain)!=null) {
+  bool isDoNotAskMeAgainSelected() {
+    if (getStorage.read(PrefKey.keyIsDoNotAskAgain) != null) {
       isDoNotAskMeAgain.value = getStorage.read(PrefKey.keyIsDoNotAskAgain);
     }
-    if(isDoNotAskMeAgain.value){
+    if (isDoNotAskMeAgain.value) {
       savedCompanyDTO.value = CompanyDTO.fromJson(getStorage.read(PrefKey.keySavedCompanyDTO));
     }
     return isDoNotAskMeAgain.value;
@@ -77,67 +78,67 @@ class HomeController extends ManageFamilyMemberController {
     isLoading.value = true;
     adsRepository?.receiveData(AllUrl.getAvailableDoctorListUrl()).then((value) {
       isLoading.value = false;
-      if(value!=null) {
+      if (value != null) {
         doctorInfoList.value = value;
         debugPrint("value:$value");
       }
     });
   }
 
-  void getNotificationCount () {
+  void getNotificationCount() {
     notificationBaseRepository?.receiveUnseenNotificationCount(AllUrl.getUnseenNotificationCount(currentSelectedUser.value.loggedUserProfile?.userId ?? -1)).then((value) {
-     if(value is UnviewedNotificationDTO) {
-       notificationCount.value = (value).unviewed ?? 0;
-       debugPrint(notificationCount.value.toString());
-     }
-
+      if (value is UnviewedNotificationDTO) {
+        notificationCount.value = (value).unviewed ?? 0;
+        debugPrint(notificationCount.value.toString());
+      }
     });
   }
 
   _getFacilities() {
-    if(getStorage.read(PrefKey.keyFacilityDTO)!=null){
+    if (getStorage.read(PrefKey.keyFacilityDTO) != null) {
       facilityDTO.value = FacilityDTO.fromJson(getStorage.read(PrefKey.keyFacilityDTO));
     }
-    telemedicineRepository?.receiveData(AllUrl.getFacilitiesUrl(ReferralEnum.TELEMEDICINE.name, ApiConstant.DEFAULT_PAGE_NUMBER, ApiConstant.SMALL_PAGE_SIZE))
-        .then((value) => {
-              if (value != null && value is List<FacilityDTO>){
-                  facilityDTO.value = value[0],
-                  getStorage.write(PrefKey.keyFacilityDTO, facilityDTO.value.toJson()),
-                },
-            });
+    telemedicineRepository?.receiveData(AllUrl.getFacilitiesUrl(ReferralEnum.TELEMEDICINE.name, ApiConstant.DEFAULT_PAGE_NUMBER, ApiConstant.SMALL_PAGE_SIZE)).then((value) => {
+          if (value != null && value is List<FacilityDTO>)
+            {
+              facilityDTO.value = value[0],
+              getStorage.write(PrefKey.keyFacilityDTO, facilityDTO.value.toJson()),
+            },
+        });
   }
 
   _getCompanies() {
-    if(getStorage.read(PrefKey.keyCompanyList)!=null){
+    if (getStorage.read(PrefKey.keyCompanyList) != null) {
       var cList = jsonDecode(getStorage.read(PrefKey.keyCompanyList));
       companyList.clear();
-      companyList.value =  List<CompanyDTO>.from(cList.map((model) => CompanyDTO.fromJson(model)));
+      companyList.value = List<CompanyDTO>.from(cList.map((model) => CompanyDTO.fromJson(model)));
       _selectCompanyToRefer(companyList);
     }
-      telemedicineRepository?.getCompanies(AllUrl.geCompaniesUrl(loggedUserDTO?.id ?? 0)).then((value) => {
-      if (value != null && value is List<CompanyDTO>){
-        companyList.clear(),
-        companyList.value = value.where((element) => element.isTelemedicineAllowed??false).toList(),
-        getStorage.write(PrefKey.keyCompanyList,  jsonEncode(value.where((element) => element.isTelemedicineAllowed??false).toList())),
-        _selectCompanyToRefer(companyList),
-      },
-    });
+    telemedicineRepository?.getCompanies(AllUrl.geCompaniesUrl(loggedUserDTO?.id ?? 0)).then((value) => {
+          if (value != null && value is List<CompanyDTO>)
+            {
+              companyList.clear(),
+              companyList.value = value.where((element) => element.isTelemedicineAllowed ?? false).toList(),
+              getStorage.write(PrefKey.keyCompanyList, jsonEncode(value.where((element) => element.isTelemedicineAllowed ?? false).toList())),
+              _selectCompanyToRefer(companyList),
+            },
+        });
   }
 
-  _selectCompanyToRefer(List<CompanyDTO> list ){
+  _selectCompanyToRefer(List<CompanyDTO> list) {
     isEligibleForTelemedicine.value = list.isNotEmpty;
-    isAssignToMultipleCompany.value = list.length>1;
-    if(!isAssignToMultipleCompany.value){
-      selectedCompanyDTO.value = list.isNotEmpty?list[0]:CompanyDTO();
-    }else {
+    isAssignToMultipleCompany.value = list.length > 1;
+    if (!isAssignToMultipleCompany.value) {
+      selectedCompanyDTO.value = list.isNotEmpty ? list[0] : CompanyDTO();
+    } else {
       companyDropdownList.clear();
-      for (CompanyDTO c in list){
-        companyDropdownList.add(MasterDataDTO(value: c.companyUserId,labelEn: c.companyName));
+      for (CompanyDTO c in list) {
+        companyDropdownList.add(MasterDataDTO(value: c.companyUserId, labelEn: c.companyName));
       }
     }
   }
 
-  ReferDTO _getReferDTO(int companyUserId){
+  ReferDTO _getReferDTO(int companyUserId) {
     ReferDTO dto = ReferDTO();
     dto.createdById = companyUserId;
     dto.facilityId = facilityDTO.value.id;
@@ -148,20 +149,24 @@ class HomeController extends ManageFamilyMemberController {
     dto.referStatus = ReferralEnum.WAITING.name;
     return dto;
   }
+
   bool isReferring = false;
-  referToTelemedicine(int companyUserId){
-    if(isReferring)return;
+
+  referToTelemedicine(int companyUserId) {
+    if (isReferring) return;
     isReferring = true;
     telemedicineRepository?.sendData(AllUrl.sendReferralUrl(), PostReferRequestDTO(_getReferDTO(companyUserId)).toJson()).then((value) => {
-    isReferring = false,
-      if(value!=null){
-         _makePhoneCall(facilityDTO.value.phone??"01551058980"),
-      }else {
-        CMEDToastUtils.showErrorToast('error_massage_something_wrong'.tr),
-      }
-    });
+          isReferring = false,
+          if (value != null)
+            {
+              _makePhoneCall(facilityDTO.value.phone ?? "01551058980"),
+            }
+          else
+            {
+              CMEDToastUtils.showErrorToast('error_massage_something_wrong'.tr),
+            }
+        });
   }
-
 
   Future<void> _makePhoneCall(String phoneNumber) async {
     final Uri launchUri = Uri(
@@ -171,10 +176,10 @@ class HomeController extends ManageFamilyMemberController {
     await launch(launchUri.toString());
   }
 
-  String getBloodGroupFromValue(){
-    if(currentSelectedUser.value.loggedUserProfile?.bloodGroup == null)return "N/A";
-    for (BloodGroupEnum b in BloodGroupEnum.values){
-      if(b.value == currentSelectedUser.value.loggedUserProfile?.bloodGroup){
+  String getBloodGroupFromValue() {
+    if (currentSelectedUser.value.loggedUserProfile?.bloodGroup == null) return "N/A";
+    for (BloodGroupEnum b in BloodGroupEnum.values) {
+      if (b.value == currentSelectedUser.value.loggedUserProfile?.bloodGroup) {
         return b.nameEn;
       }
     }

@@ -9,11 +9,12 @@ class DrawerMenuItem extends StatefulWidget {
   int? notificationCount;
   bool? isLanguageItem;
   bool? isEnglishLanguage;
+  bool? isVersionCode;
   Function? onClickAction;
   String? notificationCountText;
 
   DrawerMenuItem(this.title, this.asset,
-      {Key? key, this.onClickAction,this.notificationCount,this.isLanguageItem,this.isEnglishLanguage })
+      {Key? key, this.onClickAction,this.notificationCount,this.isLanguageItem,this.isEnglishLanguage,this.isVersionCode = false })
       : super(key: key) {
     if (notificationCount == null || notificationCount! <= 0) {
       notificationCountText = '';
@@ -64,9 +65,20 @@ class _DrawerMenuItemState extends State<DrawerMenuItem> {
               children:  [
                 Stack(
                   children: [
-                    SvgPicture.asset(
-                        width: 36,
-                        widget.asset ?? "assets/images/home/home_payment.svg"),
+                    Visibility(
+                      visible: widget.asset!=null && !widget.isVersionCode!,
+                      child: SvgPicture.asset(
+                          width: 36,
+                          widget.asset ?? "assets/images/home/home_payment.svg"),
+                    ),
+
+                    Visibility(
+                      visible: widget.asset!=null && widget.isVersionCode!,
+                      child: Image.asset(
+                          width: 36,
+                          widget.asset ?? "assets/images/home/home_payment.svg"),
+                    ),
+
 
                     Visibility(
                       visible: widget.notificationCount != null && widget.notificationCount! > 0,

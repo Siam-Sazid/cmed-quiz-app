@@ -177,6 +177,13 @@ class CMEDRightDrawer extends GetView<HomeController> {
                           })
                 },
               ),
+
+             Obx(() =>  DrawerMenuItem(
+                'App version: ${controller.appVersionCode}',
+                "assets/images/version.png",
+                  isVersionCode: true,
+              ),
+             ),
             ],
           ),
         ),

@@ -33,4 +33,15 @@ class AppInfo {
       return "1";
     }
   }
+
+  static Future<String> getVersionWithBuildNumber() async {
+    try {
+      PackageInfo packageInfo = await PackageInfo.fromPlatform();
+      String version = packageInfo.version;
+      String code = packageInfo.buildNumber;
+      return "$version ($code)";
+    } catch (e) {
+      return "2.0.0 (2)";
+    }
+  }
 }
