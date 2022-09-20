@@ -39,18 +39,18 @@ class ManageFamilyMemberPage extends GetView<ManageFamilyMemberController> {
               ),
                   ),
             ),
-            Visibility(
+            Obx(() => Visibility(
                 visible:
                controller.familyMemberList.isEmpty,
                 child: const SizedBox(
                   height: 8.0,
-                )),
-            Visibility(
+                )),),
+           Obx(() => Visibility(
                 visible:
-                controller.familyMemberList.isEmpty,
+                !controller.isLoading.isTrue && controller.familyMemberList.isEmpty,
                 child: NoDataView(
                   message: 'message_no_family_member'.tr,
-                )),
+                )),),
           ],
         ),
       ),

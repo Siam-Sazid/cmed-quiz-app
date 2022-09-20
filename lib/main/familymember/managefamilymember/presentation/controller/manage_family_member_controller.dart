@@ -72,9 +72,10 @@ class ManageFamilyMemberController extends IBaseController {
         familyMemberList.value = value;
         if(isRefresh!=null && isRefresh){
           isFamilyMemberLoadDone.value = true;
-          isLoading.value=false;
         }
+        isLoading.value=false;
       }
+
       else {
         if(getStorage.read(PrefKey.keyFamilyMemberList)!=null) {
           var fmList = jsonDecode(getStorage.read(PrefKey.keyFamilyMemberList));
@@ -82,8 +83,8 @@ class ManageFamilyMemberController extends IBaseController {
         }
         if(isRefresh!=null && isRefresh){
           isFamilyMemberLoadDone.value = true;
-          isLoading.value=false;
         }
+        isLoading.value=false;
       }
     });
   }

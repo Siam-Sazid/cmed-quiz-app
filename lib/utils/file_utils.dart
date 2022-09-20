@@ -17,7 +17,7 @@ class FileUtils {
   static const int TERGET_IMAGE_HEIGHT = 600;
   static const int TERGET_IMAGE_WIDTH = 600;
 
-  static ImagePicker _picker = ImagePicker();
+  static final ImagePicker _picker = ImagePicker();
 
   static void takePhoto(ImageSource source, Function onImageSelect) async {
     final pickedFile = await _picker.pickImage(
@@ -28,13 +28,13 @@ class FileUtils {
     if (pickedFile != null) {
       File imageFile = File(pickedFile.path);
       int sizeInBytes = imageFile.lengthSync();
-      double sizeInKb = sizeInBytes / (1024 * 1);
-      if (sizeInKb > 1026) {
+      // double sizeInKb = sizeInBytes / (1024 * 1);
+      // if (sizeInKb > 1026) {
         File compressedFile = await _compressFile(imageFile);
         onImageSelect(compressedFile);
-      } else {
-        onImageSelect(imageFile);
-      }
+      // } else {
+      //   onImageSelect(imageFile);
+      // }
     }
   }
 
