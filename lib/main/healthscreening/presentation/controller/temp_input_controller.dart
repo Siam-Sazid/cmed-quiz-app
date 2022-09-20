@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
+import 'package:get_storage/get_storage.dart';
 
 import '../../../../api/all_url.dart';
 import '../../../../base/base_controller.dart';
@@ -53,7 +54,7 @@ class TempInputController extends IBaseController {
         measuredAt: DateTime.now().millisecondsSinceEpoch,
         inputs: {
           TemperatureAttribute.TEMP.name:
-              double.parse(temperatureUnit.value == TemperatureUnit.FAHRENHEIT.name ? temperatureEditTextController.value.text : getTemperatureInFahrenheit(temperatureEditTextController.value.text) ),
+              double.parse(temperatureUnit.value == TemperatureUnit.FAHRENHEIT.name ? temperatureEditTextController.text : getTemperatureInFahrenheit(temperatureEditTextController.text) ),
         });
 
     repository

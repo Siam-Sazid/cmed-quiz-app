@@ -133,6 +133,7 @@ class TempInputPage extends GetView<TempInputController> {
                   ),
                   Obx(() {
                     if (controller.isSuccess.value) {
+                      controller.isSuccess.value = false;
                       Future.delayed(Duration.zero, () async {
                         Get.toNamed(ScreeningReportDetails.PATH, arguments: [
                           {"screeningReport": controller.screeningReport.value}
