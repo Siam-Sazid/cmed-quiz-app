@@ -104,7 +104,7 @@ class ScreeningReportDetailsController extends IBaseController {
 
   @pragma('vm:entry-point')
   static void downloadCallback(
-    String id,q
+    String id,
     DownloadTaskStatus status,
     int progress,
   ) {
