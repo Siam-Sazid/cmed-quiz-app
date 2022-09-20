@@ -118,6 +118,9 @@ class EditFamilyMemberController extends ManageFamilyMemberController {
     updatedMember.relationWithHouseholdHeadObj = null;
     updatedMember.educationalQualificationObj = null;
     updatedMember.primaryOccupationObj = null;
+    updatedMember.educationalQualification ??= 17;
+
+    var data = jsonEncode(updatedMember); //for get json value
 
     familyMemberRepository?.updateFamilyMember(AllUrl.updateFamilyMemberUrl(familyMember.value.id!), updatedMember.toJson()).then((value) {
       if (value != null && value is FamilyMember) {
