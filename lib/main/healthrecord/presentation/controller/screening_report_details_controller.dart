@@ -99,12 +99,12 @@ class ScreeningReportDetailsController extends IBaseController {
   }
 
   String _getFileName() {
-    return "${'label_screening_report'.tr}-${selectedUserDTO.value.firstName}-${CustomDateUtils.format(screeningReport.value.measuredAt, format: CustomDateUtils.DD_MM_YYYY)}.pdf";
+    return "${'label_screening_report'.tr}-${selectedUserDTO.value.firstName}-${CustomDateUtils.format(screeningReport.value.measuredAt, format: CustomDateUtils.DD_MM_YYYY)}_${DateTime.now().millisecondsSinceEpoch}.pdf";
   }
 
   @pragma('vm:entry-point')
   static void downloadCallback(
-    String id,
+    String id,q
     DownloadTaskStatus status,
     int progress,
   ) {

@@ -79,9 +79,13 @@ class LabReportDetailsController extends IBaseController {
   Future<void> downloadFile() async {
     Fluttertoast.showToast(msg: 'msg_download_started'.tr);
     final String? path = await FileUtils.findLocalPath();
-    var fileExtension =
-        labReport.value.fileLink?.replaceAll(RegExp('.*\\.'), '');
-    var file = io.File("$path/${_getFileName()}$fileExtension");
+    var fileExtension = labReport.value.fileLink?.replaceAll(RegExp('.*\\.'), '');
+    var fullPath = "$path/${_getFileName()}$fileExtension";
+    var isExistingFile = await io.File(fullPath).exists();
+    if(isExistingFile) {
+      io.File(fullPath).delete();
+    }
+    var file = io.File(fullPath);
     try {
       var bytes = await io.File(imageUri.value).readAsBytes();
       await file.writeAsBytes(bytes);
