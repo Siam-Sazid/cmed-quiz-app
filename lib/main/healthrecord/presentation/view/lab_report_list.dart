@@ -48,6 +48,8 @@ class LabReportList extends GetView<LabReportListController> {
                   DateTime date = data;
                   debugPrint("data: ${(date)}");
                   controller.fromDate = data;
+                  controller.pageNo = 0;
+                  controller.labReportList.clear();
                   controller.getLabReports(
                       fromDate: CustomDateUtils.getFirstTime(date)
                           .millisecondsSinceEpoch,
@@ -58,6 +60,8 @@ class LabReportList extends GetView<LabReportListController> {
                   DateTime date = data;
                   debugPrint("data: ${(date)}");
                   controller.toDate = data;
+                  controller.pageNo = 0;
+                  controller.labReportList.clear();
                   controller.getLabReports(
                       fromDate: CustomDateUtils.getFirstTime(controller.fromDate)
                           .millisecondsSinceEpoch,
@@ -69,8 +73,7 @@ class LabReportList extends GetView<LabReportListController> {
             Visibility(
               visible: false,
               child: Padding(
-                padding:
-                    const EdgeInsets.symmetric(horizontal: 12.0, vertical: 2),
+                padding: const EdgeInsets.symmetric(horizontal: 12.0, vertical: 2),
                 child: CMEDFilteringAndSortOption(
                   SizedBox(
                     width: MediaQuery.of(context).size.width,
@@ -93,24 +96,26 @@ class LabReportList extends GetView<LabReportListController> {
             ),
             Obx(
               () => Visibility(
-                visible: controller.isLoading.value ||
-                    controller.labReportList.isNotEmpty,
+                visible: controller.isLoading.value || controller.labReportList.isNotEmpty,
                 child: Expanded(
                   child: Stack(
                     children: [
-                      ListView.builder(
-                        itemCount: controller.labReportList.length,
-                        itemBuilder: (BuildContext context, int index) {
-                          return ItemLabReport(
-                            controller.labReportList[index],
-                            onClickAction: () => {
-                              Get.toNamed(LabReportDetails.PATH, arguments: [
-                                {LAB_REPORT: controller.labReportList[index]}
-                              ])
-                            },
-                          );
-                        },
-                      ),
+                      Obx(() {
+                        return ListView.builder(
+                          itemCount: controller.labReportList.length,
+                          controller: controller.scrollController,
+                          itemBuilder: (BuildContext context, int index) {
+                            return ItemLabReport(
+                              controller.labReportList[index],
+                              onClickAction: () => {
+                                Get.toNamed(LabReportDetails.PATH, arguments: [
+                                  {LAB_REPORT: controller.labReportList[index]}
+                                ])
+                              },
+                            );
+                          },
+                        );
+                      }),
                       Visibility(
                           visible: controller.isLoading.value,
                           child:

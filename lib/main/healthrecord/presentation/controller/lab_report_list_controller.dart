@@ -5,18 +5,20 @@ import 'package:get/get.dart';
 
 import '../../../../api/all_url.dart';
 import '../../../../api/api_constant.dart';
-import '../../../../base/base_controller.dart';
 import '../../../../base/base_repositroy.dart';
+import '../../../../basepaginationcontroller/base_pagination_controller.dart';
 import '../../../../utils/date_utils.dart';
 import '../../../fileloader/data/image_upload_download_repository.dart';
 import '../../../fileloader/domain/lab_report_prescriptionn_upload_request_dto.dart';
 
-class LabReportListController extends IBaseController {
+class LabReportListController extends BasePaginationController {
   var labReportList = <LabReportDTO>[].obs;
+  var labReportListForPagination =<LabReportDTO>[].obs;
   var isUploading = false.obs;
   var uploadingPercent = 0.0.obs;
   final IBaseRepository repository;
   LabReportDTO? labReportDTO;
+  late int pageNo= 0;
 
   ImageUploadDownloadRepository? uploadDownloadRepository;
 
@@ -41,6 +43,22 @@ class LabReportListController extends IBaseController {
       labReportList.clear();
       labReportList.value = value;
     });
+  }
+
+  @override
+  scrollListener() {
+    if (isLoadMore()) {
+      pageNo = pageNo +1;
+      repository.receiveData(AllUrl.getLabReportListUrl(selectedUserDTO.value.loggedUserProfile?.userId ?? 0, pageNo, ApiConstant.PAGE_SIZE, LAB_REPORT, fromDate: fromDate.millisecondsSinceEpoch, toDate: toDate.millisecondsSinceEpoch))
+          .then((value) {
+        labReportListForPagination.clear();
+        labReportListForPagination.value = value;
+        labReportList.addAll(labReportListForPagination.value);
+        debugPrint("value:$value");
+
+      });
+
+    }
   }
 
   void uploadFile(LabReportPrescriptionUploadRequestDTO data) {
