@@ -2,8 +2,8 @@ import 'package:cmed_user_app_flutter/main/healthscreening/presentation/view/ite
 import 'package:cmed_user_app_flutter/main/healthscreening/presentation/controller/screening_report_home_controller.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
+import '../../../../widget/ads/cmed_available_doctor_ads.dart';
 import '../../../../widget/cmed_header_with_back.dart';
-import '../../../auth/login/domain/dto/user_dto.dart';
 import 'measurement_selected_options_page.dart';
 
 class ScreeningReportHomePage extends GetView<ScreeningReportHomeController> {
@@ -24,21 +24,40 @@ class ScreeningReportHomePage extends GetView<ScreeningReportHomeController> {
             const SizedBox(
               height: 12,
             ),
-            Expanded(
-              child: ListView(
-                children: [
-                  ItemScreeringRecordHome(
-                    "Store Health Record",
-                    "assets/images/measurement/store_health_records.svg",
-                    subTitle: "Manually enter your health data",
-                    onClickAction: () => {
-                      // debugPrint("ItemHealthRecordHome click"),
-                      Get.toNamed(MeasurementSelectedOptionsPage.PATH),
-                    },
+            ItemScreeringRecordHome(
+              "Store Health Record",
+              "assets/images/measurement/store_health_records.svg",
+              subTitle: "Manually enter your health data",
+              onClickAction: () => {
+                // debugPrint("ItemHealthRecordHome click"),
+                Get.toNamed(MeasurementSelectedOptionsPage.PATH),
+              },
+            ),
+            const SizedBox(
+              height: 12,
+            ),
+           Obx(() =>  Visibility(
+              visible: controller.doctorInfoList.isNotEmpty,
+              child: SizedBox(
+                height: 240.0,
+                child: Obx(
+                      () => Padding(
+                    padding: const EdgeInsets.all(4.0),
+                    child: ListView.builder(
+                      scrollDirection: Axis.horizontal,
+                      itemCount: controller.doctorInfoList.length,
+                      itemBuilder:
+                          (BuildContext context, int index) {
+                        return AvailableDoctorAds(
+                          controller.doctorInfoList[index],
+                        );
+                      },
+                    ),
                   ),
-                ],
+                ),
               ),
             ),
+           ),
           ],
         ),
       ),

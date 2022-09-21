@@ -15,6 +15,7 @@ import 'package:cmed_user_app_flutter/main/healthrecord/presentation/view/my_hea
 import 'package:cmed_user_app_flutter/main/healthrecord/presentation/view/screening_report_details.dart';
 import 'package:cmed_user_app_flutter/main/healthscreening/binding/blood_glucose_input_binding.dart';
 import 'package:cmed_user_app_flutter/main/healthscreening/binding/bmi_input_binding.dart';
+import 'package:cmed_user_app_flutter/main/healthscreening/binding/screening_report_home_binding.dart';
 import 'package:cmed_user_app_flutter/main/healthscreening/binding/temp_input_binding.dart';
 import 'package:cmed_user_app_flutter/main/healthscreening/presentation/view/oxygen_saturation_input_page.dart';
 import 'package:cmed_user_app_flutter/main/notification/bindings/notification_details_binding.dart';
@@ -112,7 +113,7 @@ class AppRoutes {
     list.add(GetPage(name: AddFamilyMemberApprovalCodePage.PATH, page: () => AddFamilyMemberApprovalCodePage()));
     list.add(GetPage(name: ManageFamilyMemberPage.PATH, binding: ManageFamilyMemberBinding(), page: () => ManageFamilyMemberPage()));
     list.add(GetPage(name: EditFamilyMemberPage.PATH, binding: EditFamilyMemberBinding(), page: () => EditFamilyMemberPage()));
-    list.add(GetPage(name: ScreeningReportHomePage.PATH, page: () => ScreeningReportHomePage()));
+    list.add(GetPage(name: ScreeningReportHomePage.PATH, binding: ScreeningReportHomeBinding(),page: () => ScreeningReportHomePage()));
     list.add(GetPage(name: MeasurementSelectedOptionsPage.PATH, page: () => MeasurementSelectedOptionsPage()));
     list.add(GetPage(name: BpInputPage.PATH, binding: BpInputBinding(), page: () => BpInputPage()));
     list.add(GetPage(name: BloodGlucoseSelectTimePeriodPage.PATH, binding: BloodGlucoseSelectTimePeriodBinding(), page: () => BloodGlucoseSelectTimePeriodPage()));
