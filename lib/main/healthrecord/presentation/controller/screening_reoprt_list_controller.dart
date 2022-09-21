@@ -23,6 +23,7 @@ import '../../domain/dto/measurement_dto.dart';
 
 class ScreeningReportListController extends BasePaginationController {
   var screeningReportList = [].obs;
+  var screeningReportListForPagination = [].obs;
   final IBaseRepository repository;
   ImageUploadDownloadRepository? uploadDownloadRepository;
   var isDownload = false.obs;
@@ -106,7 +107,9 @@ class ScreeningReportListController extends BasePaginationController {
                 element.measurementTypeCode?.toUpperCase() ==
                     MeasurementType.PULSE_RATE.name.toUpperCase())
             .toList();
-        screeningReportList.addAll(m);
+        screeningReportListForPagination.clear();
+        screeningReportListForPagination.value = m;
+        screeningReportList.addAll(screeningReportListForPagination.value);
         debugPrint("value:$value");
       });
     }
