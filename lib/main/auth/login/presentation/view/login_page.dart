@@ -189,6 +189,7 @@ class LoginPage extends GetView<LoginController> {
                           if (controller.isSuccess.value) {
                             Future.delayed(Duration.zero, () async {
                               Get.off(HomePage(), binding: HomeBinding());
+                              controller.isSuccess.value = false;
                             });
                           }
                           return Visibility(

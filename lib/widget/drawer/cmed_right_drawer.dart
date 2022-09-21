@@ -209,7 +209,7 @@ class CMEDRightDrawer extends GetView<HomeController> {
     // getStorage.write(PrefKey.keyLoggedUserDTO, null);
     // getStorage.write(PrefKey.keySelectedUserDTO, null);
     Future.delayed(Duration.zero, () async {
-      Get.off(LoginPage(), binding: LoginBinding());
+      Get.offAllNamed(LoginPage.PATH);
     });
   }
 }
