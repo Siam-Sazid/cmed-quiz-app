@@ -3,17 +3,16 @@ import 'dart:isolate';
 import 'dart:ui';
 
 import 'package:cmed_user_app_flutter/utils/utils.dart';
+import 'package:date_format/date_format.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_downloader/flutter_downloader.dart';
 import 'package:fluttertoast/fluttertoast.dart';
 import 'package:get/get.dart';
-import 'package:get_storage/get_storage.dart';
 import 'package:share_plus/share_plus.dart';
-
 import '../../../../api/all_url.dart';
 import '../../../../api/api_constant.dart';
-import '../../../../base/base_controller.dart';
 import '../../../../base/base_repositroy.dart';
+import '../../../../basepaginationcontroller/base_pagination_controller.dart';
 import '../../../../env/environment.dart';
 import '../../../../prefkey/pref_key.dart';
 import '../../../../utils/color_util.dart';
@@ -22,8 +21,9 @@ import '../../../../utils/file_utils.dart';
 import '../../../fileloader/data/image_upload_download_repository.dart';
 import '../../domain/dto/measurement_dto.dart';
 
-class ScreeningReportListController extends IBaseController {
+class ScreeningReportListController extends BasePaginationController {
   var screeningReportList = [].obs;
+  var screeningReportListForPagination = [].obs;
   final IBaseRepository repository;
   ImageUploadDownloadRepository? uploadDownloadRepository;
   var isDownload = false.obs;
@@ -33,15 +33,19 @@ class ScreeningReportListController extends IBaseController {
   DateTime fromDate = CustomDateUtils.getThisMonthsFirstDate();
   DateTime toDate = DateTime.now();
 
+  late int pageNo= 0;
+
   ScreeningReportListController(
       {required this.repository, this.uploadDownloadRepository});
 
   @override
   void onInit() {
     super.onInit();
+    // pageNo = 0;
     getScreeningReports(
         fromDate: fromDate.millisecondsSinceEpoch,
         toDate: toDate.millisecondsSinceEpoch);
+
     _bindBackgroundIsolate();
     FlutterDownloader.registerCallback(downloadCallback, step: 1);
     _prepare();
@@ -78,6 +82,37 @@ class ScreeningReportListController extends IBaseController {
       screeningReportList.value = m;
       debugPrint("value:$value");
     });
+  }
+
+  @override
+  scrollListener() {
+    if (scrollController.offset >= scrollController.position.maxScrollExtent && !scrollController.position.outOfRange) {
+      pageNo = pageNo +1;
+      repository
+          .receiveData(AllUrl.getMeasurementsUrl(
+              selectedUserDTO.value.loggedUserProfile?.userId ?? 0,pageNo, ApiConstant.PAGE_SIZE, fromDate: fromDate.millisecondsSinceEpoch, toDate: toDate.millisecondsSinceEpoch)).then((value) {
+        isLoading.value = false;
+        var m = (value as List<MeasurementDTO>)
+            .where((element) =>
+                element.measurementTypeCode?.toUpperCase() ==
+                    MeasurementType.BMI.name.toUpperCase() ||
+                element.measurementTypeCode?.toUpperCase() ==
+                    MeasurementType.TEMP.name.toUpperCase() ||
+                element.measurementTypeCode?.toUpperCase() ==
+                    MeasurementType.BP.name.toUpperCase() ||
+                element.measurementTypeCode?.toUpperCase() ==
+                    MeasurementType.SpO2.name.toUpperCase() ||
+                element.measurementTypeCode?.toUpperCase() ==
+                    MeasurementType.BLOOD_SUGAR.name.toUpperCase() ||
+                element.measurementTypeCode?.toUpperCase() ==
+                    MeasurementType.PULSE_RATE.name.toUpperCase())
+            .toList();
+        screeningReportListForPagination.clear();
+        screeningReportListForPagination.value = m;
+        screeningReportList.addAll(screeningReportListForPagination.value);
+        debugPrint("value:$value");
+      });
+    }
   }
 
   String getScreeningReportDownloadLink() {
@@ -139,7 +174,7 @@ class ScreeningReportListController extends IBaseController {
   }
 
   String _getFileName() {
-      return "${'label_screening_report'.tr}-${selectedUserDTO.value.firstName}-${CustomDateUtils.format(fromDate.millisecondsSinceEpoch, format: CustomDateUtils.DD_MM_YYYY)}-${CustomDateUtils.format(toDate.millisecondsSinceEpoch, format: CustomDateUtils.DD_MM_YYYY)}.pdf";
+    return "${'label_screening_report'.tr}-${selectedUserDTO.value.firstName}-${CustomDateUtils.format(fromDate.millisecondsSinceEpoch, format: CustomDateUtils.DD_MM_YYYY)}-${CustomDateUtils.format(toDate.millisecondsSinceEpoch, format: CustomDateUtils.DD_MM_YYYY)}.pdf";
   }
 
   @pragma('vm:entry-point')
@@ -182,7 +217,8 @@ class ScreeningReportListController extends IBaseController {
         'Callback on UI isolate: '
         'task ($taskId) is in status ($status) and process ($progress)',
       );
-      if (status.value == DownloadTaskStatus.complete.value && progress == 100) {
+      if (status.value == DownloadTaskStatus.complete.value &&
+          progress == 100) {
         isLoading.value = false;
         if (isDownload.value) {
           Fluttertoast.showToast(
@@ -195,7 +231,7 @@ class ScreeningReportListController extends IBaseController {
             ['$_localPath/${_getFileName()}'],
           );
         }
-      } else if(status.value == DownloadTaskStatus.failed.value) {
+      } else if (status.value == DownloadTaskStatus.failed.value) {
         isLoading.value = false;
       }
     });

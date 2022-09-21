@@ -39,6 +39,8 @@ class ScreeningReportList extends GetView<ScreeningReportListController> {
                   DateTime date = data;
                   debugPrint("data: ${(date)}");
                   controller.fromDate = data;
+                  controller.pageNo = 0;
+                  controller.screeningReportList.clear();
                   controller.getScreeningReports(
                       fromDate: date.millisecondsSinceEpoch,
                       toDate: controller.toDate.millisecondsSinceEpoch);
@@ -47,9 +49,12 @@ class ScreeningReportList extends GetView<ScreeningReportListController> {
                   DateTime date = data;
                   debugPrint("data: ${(date)}");
                   controller.toDate = data;
+                  controller.pageNo = 0;
+                  controller.screeningReportList.clear();
                   controller.getScreeningReports(
                       fromDate: controller.fromDate.millisecondsSinceEpoch,
-                      toDate: CustomDateUtils.getLastTime(date).millisecondsSinceEpoch);
+                      toDate: CustomDateUtils.getLastTime(date)
+                          .millisecondsSinceEpoch);
                 },
               ),
             ),
@@ -82,23 +87,26 @@ class ScreeningReportList extends GetView<ScreeningReportListController> {
                 child: Expanded(
                   child: Stack(
                     children: [
-                      ListView.builder(
-                        itemCount: controller.screeningReportList.length,
-                        itemBuilder: (BuildContext context, int index) {
-                          return ItemScreeningReport(
-                            controller.screeningReportList[index],
-                            onClickAction: () => {
-                              Get.toNamed(ScreeningReportDetails.PATH,
-                                  arguments: [
-                                    {
-                                      "screeningReport":
-                                          controller.screeningReportList[index]
-                                    }
-                                  ])
-                            },
-                          );
-                        },
-                      ),
+                      Obx(() {
+                        return ListView.builder(
+                          itemCount: controller.screeningReportList.length,
+                          controller: controller.scrollController,
+                          itemBuilder: (BuildContext context, int index) {
+                            return ItemScreeningReport(
+                              controller.screeningReportList[index],
+                              onClickAction: () => {
+                                Get.toNamed(ScreeningReportDetails.PATH,
+                                    arguments: [
+                                      {
+                                        "screeningReport": controller
+                                            .screeningReportList[index]
+                                      }
+                                    ])
+                              },
+                            );
+                          },
+                        );
+                      }),
                       Visibility(
                           visible: controller.isLoading.value,
                           child:

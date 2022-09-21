@@ -76,17 +76,18 @@ class SignUpController extends IBaseController {
     bloodGroupList.clear();
     try {
       for (BloodGroupEnum b in BloodGroupEnum.values) {
-        bloodGroupList.add(MasterDataDTO(value: b.value, labelEn: b.nameEn, isSelected: false));
+        bloodGroupList.add(MasterDataDTO(
+            value: b.value, labelEn: b.nameEn, isSelected: false));
       }
     } catch (e) {
       debugPrint("e:$e");
     }
   }
 
-  setSelectedBloodGroup(MasterDataDTO dto){
+  setSelectedBloodGroup(MasterDataDTO dto) {
     bloodGroup.value = dto;
-    for(MasterDataDTO m in bloodGroupList){
-      if(m.value == dto.value){
+    for (MasterDataDTO m in bloodGroupList) {
+      if (m.value == dto.value) {
         m.isSelected = true;
         return;
       }
@@ -97,22 +98,23 @@ class SignUpController extends IBaseController {
     genderList.clear();
     try {
       for (GenderEnum g in GenderEnum.values) {
-        genderList.add(MasterDataDTO(value: g.value, labelEn: g.genderFull, isSelected: false));
+        genderList.add(MasterDataDTO(
+            value: g.value, labelEn: g.genderFull, isSelected: false));
       }
     } catch (e) {
       debugPrint("e:$e");
     }
   }
 
-  setSelectedGender(MasterDataDTO dto){
+  setSelectedGender(MasterDataDTO dto) {
     gender.value = dto;
-    for(MasterDataDTO m in genderList){
-      if(m.value == dto.value){
+    for (MasterDataDTO m in genderList) {
+      if (m.value == dto.value) {
         m.isSelected = true;
         return;
       }
     }
-}
+  }
 
   getOtp() {
     signUpDTO = SignUpDTO(
@@ -154,8 +156,10 @@ class SignUpController extends IBaseController {
 
     isLoading.value = true;
 
-    repository.receiveData(AllUrl.getOTP(phoneNumController.text.trim())).then((value) {
-      if(value == null){
+    repository
+        .receiveData(AllUrl.getOTP(phoneNumController.text.trim()))
+        .then((value) {
+      if (value == null) {
         CMEDToastUtils.showErrorToast('error_massage_something_wrong'.tr);
         return;
       }
@@ -163,10 +167,11 @@ class SignUpController extends IBaseController {
         isSuccess.value = true;
       } else {
         isSuccess.value = false;
-        if(value is int && value == ApiConstant.RESPONSE_CODE_ALREADY_EXIST) {
-          CMEDToastUtils.showErrorToast('error_message_user_already_registered_with_this_phone_number'.tr);
-        }
-        else{
+        if (value is int && value == ApiConstant.RESPONSE_CODE_ALREADY_EXIST) {
+          CMEDToastUtils.showErrorToast(
+              'error_message_user_already_registered_with_this_phone_number'
+                  .tr);
+        } else {
           CMEDToastUtils.showErrorToast('error_massage_something_wrong'.tr);
         }
       }
@@ -219,5 +224,4 @@ class SignUpController extends IBaseController {
     lastNameController.dispose();
     isSuccess.value = false;
   }
-
 }
