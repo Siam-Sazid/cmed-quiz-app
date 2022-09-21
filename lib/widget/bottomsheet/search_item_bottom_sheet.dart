@@ -22,7 +22,7 @@ class SearchItemListBottomSheet extends BaseStatelessWidget {
     return SafeArea(
       child: Container(
         width: MediaQuery.of(context).size.width,
-        height:  (MediaQuery.of(context).size.height / 2),
+        height:  (MediaQuery.of(context).devicePixelRatio * 180),
         color: CMEDColor.backgroundColor,
         child: Padding(
             padding: const EdgeInsets.all(0.0),
@@ -184,7 +184,7 @@ class SearchItemListBottomSheet extends BaseStatelessWidget {
                   ),
                 ),
                 const SizedBox(
-                  height: 16,
+                  height: 8,
                 ),
               ],
             )),

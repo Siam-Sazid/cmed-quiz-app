@@ -1,3 +1,4 @@
+import 'package:cmed_user_app_flutter/enum/designation_enum.dart';
 import 'package:cmed_user_app_flutter/widget/ads/data/i_ads_data_provider.dart';
 import 'package:cmed_user_app_flutter/widget/ads/data/i_ads_repository.dart';
 import 'package:cmed_user_app_flutter/widget/ads/dto/get_available_doctors_ads_response_dto.dart';
@@ -25,6 +26,7 @@ class AdsRepository implements IAdsBaseRepository {
         if(items != null && items.isNotEmpty)
           {
             for (DoctorInfoDTO i in items){
+              i.designation = DesignationEnum.getEnumValueByName(i.designation);
               i.experience = "${CustomDateUtils.getYearFromLong(i.careerStartDate)} years experience overall";
             }
           }

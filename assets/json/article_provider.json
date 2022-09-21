@@ -1,0 +1,128 @@
+ [
+    {
+      "id": 13,
+      "name": "World Health Organization (WHO)",
+      "name_bn": "বিশ্ব স্বাস্থ্য সংস্থা (ডাব্লিউ এইচ ও)",
+      "image_url": null,
+      "web_url": "https://www.who.int/",
+      "local_image": "assets/images/article/ic_who.png",
+      "background_image": null
+    },
+    {
+      "id": 14,
+      "name": "Corona (Covid-19)",
+      "name_bn": "করোনা (কোভিড-১৯)",
+      "image_url": null,
+      "web_url": "https://corona.gov.bd/",
+      "local_image": "assets/images/article/corona_logo.png",
+      "background_image": null
+    },
+    {
+      "id": 1,
+      "name": "Heart and Stroke News",
+      "name_bn": "হৃদপিণ্ড এবং স্ট্রোকের খবর",
+      "image_url": null,
+      "web_url": "https://www.heart.org/en/news",
+      "local_image": "assets/images/article/ic_americanheart.png",
+      "background_image": null
+    },
+    {
+      "id": 2,
+      "name": "Diabetes Digest",
+      "name_bn": "ডায়াবেটিস ডাইজেস্ট",
+      "image_url": null,
+      "web_url": "http://diabetesdigest.com/",
+      "local_image": "assets/images/article/ic_diabetesdigest.png",
+      "background_image": null
+    },
+    {
+      "id": 3,
+      "name": "Diabetes Self-Management",
+      "name_bn": "ডায়াবেটিস স্ব-ব্যবস্থাপনা",
+      "image_url": null,
+      "web_url": "https://www.diabetesselfmanagement.com/",
+      "local_image": "assets/images/article/ic_diabetesself.png",
+      "background_image": null
+    },
+    {
+      "id": 4,
+      "name": "Everyday Health",
+      "name_bn": "প্রতিদিন স্বাস্থ্য",
+      "image_url": null,
+      "web_url": "https://www.everydayhealth.com/",
+      "local_image": "assets/images/article/ic_everydayhealth.png",
+      "background_image": null
+    },
+    {
+      "id": 5,
+      "name": "Healthy Indian recipes",
+      "name_bn": "স্বাস্থ্যকর ভারতীয় রেসিপি",
+      "image_url": null,
+      "web_url": "https://www.bbcgoodfood.com/recipes/collection/healthy-indian",
+      "local_image": "assets/images/article/ic_goodfood.png",
+      "background_image": null
+    },
+    {
+      "id": 6,
+      "name": "Health",
+      "name_bn": "স্বাস্থ্য",
+      "image_url": null,
+      "web_url": "https://www.health.com/",
+      "local_image": "assets/images/article/ic_health.png",
+      "background_image": null
+    },
+    {
+      "id": 7,
+      "name": "Kids Health",
+      "name_bn": "শিশুদের স্বাস্থ্য",
+      "image_url": null,
+      "web_url": "https://kidshealth.org/en/parents/?WT.ac=mhp_p_en",
+      "local_image": "assets/images/article/ic_kidshealth.png",
+      "background_image": null
+    },
+    {
+      "id": 8,
+      "name": "Symptom Checker",
+      "name_bn": "উপসর্গ মূল্যায়ন",
+      "image_url": null,
+      "web_url": "https://www.mayoclinic.org/symptom-checker/select-symptom/itt-20009075",
+      "local_image": "assets/images/article/ic_mayoclinic.png",
+      "background_image": null
+    },
+    {
+      "id": 9,
+      "name": "Medical News Today",
+      "name_bn": "মেডিকেল নিউজ টুডে",
+      "image_url": null,
+      "web_url": "https://www.medicalnewstoday.com/",
+      "local_image": "assets/images/article/ic_medicalnews.png",
+      "background_image": null
+    },
+    {
+      "id": 10,
+      "name": "Medline Plus",
+      "name_bn": "মেডিকেল প্লাস",
+      "image_url": null,
+      "web_url": "https://medlineplus.gov/",
+      "local_image": "assets/images/article/ic_medicineplus.png",
+      "background_image": null
+    },
+    {
+      "id": 11,
+      "name": "Health A to Z",
+      "name_bn": "হেলথ এ টু জেড",
+      "image_url": null,
+      "web_url": "https://www.nhs.uk/conditions/",
+      "local_image": "assets/images/article/ic_nhs.png",
+      "background_image": null
+    },
+    {
+      "id": 12,
+      "name": "Nutrition Facts",
+      "name_bn": "পুষ্টি উপাদান সমূহ",
+      "image_url": null,
+      "web_url": "https://nutritionfacts.org/",
+      "local_image": "assets/images/article/ic_nutritionfact.png",
+      "background_image": null
+    }
+  ]
