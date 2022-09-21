@@ -13,15 +13,19 @@ import '../data/login_repository.dart';
 class LoginBinding extends BaseBinding {
   @override
   void dependencies() {
-    Get.lazyPut<LoginDataProvider>(() => LoginDataProvider());
-    Get.lazyPut<LoginRepository>(() => LoginRepository(Get.find<LoginDataProvider>()));
 
-    Get.lazyPut<MasterDataProvider>(() => MasterDataProvider());
-    Get.lazyPut<MasterDataRepository>(() => MasterDataRepository(Get.find<MasterDataProvider>()));
+    Get.put(LoginDataProvider());
+    Get.put(LoginRepository(Get.find<LoginDataProvider>()));
 
-    Get.lazyPut<FamilyMemberDataProvider>(() => FamilyMemberDataProvider());
-    Get.lazyPut<FamilyMemberRepository>(() => FamilyMemberRepository(Get.find<FamilyMemberDataProvider>()));
+    Get.put(MasterDataProvider());
+    Get.put(MasterDataRepository(Get.find<MasterDataProvider>()));
 
-    Get.lazyPut<LoginController>(() => LoginController(loginRepository: Get.find<LoginRepository>(),masterDataRepository:Get.find<MasterDataRepository>(),familyMemberRepository: Get.find<FamilyMemberRepository>()));
+    Get.put(MasterDataProvider());
+    Get.put(MasterDataRepository(Get.find<MasterDataProvider>()));
+
+    Get.put(FamilyMemberDataProvider());
+    Get.put(FamilyMemberRepository(Get.find<FamilyMemberDataProvider>()));
+
+    Get.put(LoginController(loginRepository: Get.find<LoginRepository>(),masterDataRepository:Get.find<MasterDataRepository>(),familyMemberRepository: Get.find<FamilyMemberRepository>()));
   }
 }

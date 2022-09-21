@@ -144,7 +144,7 @@ class VerificationCodePage extends GetView<VerificationCodeController> {
                                 Obx(() {
                                   if (controller.isSuccess.value) {
                                     Future.delayed(Duration.zero, () async {
-                                      Get.toNamed(LoginPage.PATH);
+                                      Get.offAllNamed(LoginPage.PATH);
                                     });
                                   }
                                   return Visibility(visible: controller.isLoading.value, child: const Center(child: CircularProgressIndicator()));
