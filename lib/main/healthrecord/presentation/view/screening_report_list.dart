@@ -42,8 +42,10 @@ class ScreeningReportList extends GetView<ScreeningReportListController> {
                   controller.pageNo = 0;
                   controller.screeningReportList.clear();
                   controller.getScreeningReports(
-                      fromDate: date.millisecondsSinceEpoch,
-                      toDate: controller.toDate.millisecondsSinceEpoch);
+                      fromDate: CustomDateUtils.getFirstTime(date)
+                          .millisecondsSinceEpoch,
+                      toDate: CustomDateUtils.getLastTime(controller.toDate)
+                          .millisecondsSinceEpoch);
                 },
                 onSelectToDate: (data) {
                   DateTime date = data;
@@ -52,7 +54,8 @@ class ScreeningReportList extends GetView<ScreeningReportListController> {
                   controller.pageNo = 0;
                   controller.screeningReportList.clear();
                   controller.getScreeningReports(
-                      fromDate: controller.fromDate.millisecondsSinceEpoch,
+                      fromDate: CustomDateUtils.getFirstTime(controller.fromDate)
+                          .millisecondsSinceEpoch,
                       toDate: CustomDateUtils.getLastTime(date)
                           .millisecondsSinceEpoch);
                 },

@@ -55,6 +55,7 @@ class CMEDHeaderWithBack extends BaseStatelessWidget {
                       Text(
                         getSelectedDTO()?.getFullName() ?? '',
                         maxLines: 1,
+                        overflow: TextOverflow.ellipsis,
                         style: const TextStyle(
                           fontSize: 14.0,
                           color: CMEDColor.blackColor,

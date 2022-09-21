@@ -51,8 +51,10 @@ class LabReportList extends GetView<LabReportListController> {
                   controller.pageNo = 0;
                   controller.labReportList.clear();
                   controller.getLabReports(
-                      fromDate: date.millisecondsSinceEpoch,
-                      toDate: controller.toDate.millisecondsSinceEpoch);
+                      fromDate: CustomDateUtils.getFirstTime(date)
+                          .millisecondsSinceEpoch,
+                      toDate: CustomDateUtils.getLastTime(controller.toDate)
+                          .millisecondsSinceEpoch);
                 },
                 onSelectToDate: (data) {
                   DateTime date = data;
@@ -61,7 +63,8 @@ class LabReportList extends GetView<LabReportListController> {
                   controller.pageNo = 0;
                   controller.labReportList.clear();
                   controller.getLabReports(
-                      fromDate: controller.fromDate.millisecondsSinceEpoch,
+                      fromDate: CustomDateUtils.getFirstTime(controller.fromDate)
+                          .millisecondsSinceEpoch,
                       toDate: CustomDateUtils.getLastTime(date)
                           .millisecondsSinceEpoch);
                 },
@@ -70,8 +73,7 @@ class LabReportList extends GetView<LabReportListController> {
             Visibility(
               visible: false,
               child: Padding(
-                padding:
-                    const EdgeInsets.symmetric(horizontal: 12.0, vertical: 2),
+                padding: const EdgeInsets.symmetric(horizontal: 12.0, vertical: 2),
                 child: CMEDFilteringAndSortOption(
                   SizedBox(
                     width: MediaQuery.of(context).size.width,
@@ -94,8 +96,7 @@ class LabReportList extends GetView<LabReportListController> {
             ),
             Obx(
               () => Visibility(
-                visible: controller.isLoading.value ||
-                    controller.labReportList.isNotEmpty,
+                visible: controller.isLoading.value || controller.labReportList.isNotEmpty,
                 child: Expanded(
                   child: Stack(
                     children: [
