@@ -1,3 +1,4 @@
+import 'package:cmed_user_app_flutter/basepaginationcontroller/base_pagination_controller.dart';
 import 'package:get/get.dart';
 import 'package:get_storage/get_storage.dart';
 
