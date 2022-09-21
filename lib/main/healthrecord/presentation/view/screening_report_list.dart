@@ -40,16 +40,20 @@ class ScreeningReportList extends GetView<ScreeningReportListController> {
                   debugPrint("data: ${(date)}");
                   controller.fromDate = data;
                   controller.getScreeningReports(
-                      fromDate: date.millisecondsSinceEpoch,
-                      toDate: controller.toDate.millisecondsSinceEpoch);
+                      fromDate: CustomDateUtils.getFirstTime(date)
+                          .millisecondsSinceEpoch,
+                      toDate: CustomDateUtils.getLastTime(date)
+                          .millisecondsSinceEpoch);
                 },
                 onSelectToDate: (data) {
                   DateTime date = data;
                   debugPrint("data: ${(date)}");
                   controller.toDate = data;
                   controller.getScreeningReports(
-                      fromDate: controller.fromDate.millisecondsSinceEpoch,
-                      toDate: CustomDateUtils.getLastTime(date).millisecondsSinceEpoch);
+                      fromDate: CustomDateUtils.getFirstTime(date)
+                          .millisecondsSinceEpoch,
+                      toDate: CustomDateUtils.getLastTime(date)
+                          .millisecondsSinceEpoch);
                 },
               ),
             ),

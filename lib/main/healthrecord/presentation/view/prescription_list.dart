@@ -51,16 +51,20 @@ class PrescriptionList extends GetView<PrescriptionListController> {
                   debugPrint("data: ${(date)}");
                   controller.fromDate = data;
                   controller.getPrescriptions(
-                      fromDate: date.millisecondsSinceEpoch,
-                      toDate: controller.toDate.millisecondsSinceEpoch);
+                      fromDate: CustomDateUtils.getFirstTime(date)
+                          .millisecondsSinceEpoch,
+                      toDate: CustomDateUtils.getLastTime(date)
+                          .millisecondsSinceEpoch);
                 },
                 onSelectToDate: (data) {
                   DateTime date = data;
                   debugPrint("data: ${(date)}");
                   controller.toDate = data;
                   controller.getPrescriptions(
-                      fromDate: controller.fromDate.millisecondsSinceEpoch,
-                      toDate: CustomDateUtils.getLastTime(date).millisecondsSinceEpoch);
+                      fromDate: CustomDateUtils.getFirstTime(date)
+                          .millisecondsSinceEpoch,
+                      toDate: CustomDateUtils.getLastTime(date)
+                          .millisecondsSinceEpoch);
                 },
               ),
             ),
@@ -92,7 +96,8 @@ class PrescriptionList extends GetView<PrescriptionListController> {
             ),
             Obx(
               () => Visibility(
-                visible: controller.isLoading.value || controller.prescriptionList.isNotEmpty,
+                visible: controller.isLoading.value ||
+                    controller.prescriptionList.isNotEmpty,
                 child: Expanded(
                   child: Stack(
                     children: [
@@ -102,8 +107,25 @@ class PrescriptionList extends GetView<PrescriptionListController> {
                           return ItemPrescription(
                             controller.prescriptionList[index],
                             onClickAction: () => {
-                              controller.prescriptionList[index].getItemType() == PrescriptionAndLabReportBaseDto.VIEW_TYPE_PRESCRIPTION ? Get.toNamed(PrescriptionDetails.PATH, arguments: [{PRESCRIPTION: controller.prescriptionList[index] as PrescriptionDTO}]) : Get.toNamed(LabReportDetails.PATH, arguments: [{LAB_REPORT: controller.prescriptionList[index]}
-                              ])
+                              controller.prescriptionList[index]
+                                          .getItemType() ==
+                                      PrescriptionAndLabReportBaseDto
+                                          .VIEW_TYPE_PRESCRIPTION
+                                  ? Get.toNamed(PrescriptionDetails.PATH,
+                                      arguments: [
+                                          {
+                                            PRESCRIPTION: controller
+                                                    .prescriptionList[index]
+                                                as PrescriptionDTO
+                                          }
+                                        ])
+                                  : Get.toNamed(LabReportDetails.PATH,
+                                      arguments: [
+                                          {
+                                            LAB_REPORT: controller
+                                                .prescriptionList[index]
+                                          }
+                                        ])
                             },
                           );
                         },
@@ -129,26 +151,39 @@ class PrescriptionList extends GetView<PrescriptionListController> {
                 child: NoDataView(
                   message: 'message_no_prescription'.tr,
                 ))),
-            Obx(() =>  Visibility(
-              visible: controller.isUploading.value,
-              child: Row(
-                children: [
-                  const SizedBox(width: 4,),
-                  Expanded(
-                    child: LinearPercentIndicator(
-                      lineHeight: 5.0,
-                      leading:  Text('label_uploading'.tr,style: CMEDTextUtils.labelTextStyle,),
-                      trailing:  Text("${controller.uploadingPercent.value.toInt().toString()}%",style: CMEDTextUtils.labelTextStyle,),
-                      percent:(controller.uploadingPercent.value.toPrecision(2)/100).toPrecision(1),
-                      barRadius: const Radius.circular(8.0),
-                      backgroundColor: CMEDColor.selectedItemColor,
-                      progressColor: CMEDColor.primaryColor,
-                    ),
+            Obx(() => Visibility(
+                  visible: controller.isUploading.value,
+                  child: Row(
+                    children: [
+                      const SizedBox(
+                        width: 4,
+                      ),
+                      Expanded(
+                        child: LinearPercentIndicator(
+                          lineHeight: 5.0,
+                          leading: Text(
+                            'label_uploading'.tr,
+                            style: CMEDTextUtils.labelTextStyle,
+                          ),
+                          trailing: Text(
+                            "${controller.uploadingPercent.value.toInt().toString()}%",
+                            style: CMEDTextUtils.labelTextStyle,
+                          ),
+                          percent: (controller.uploadingPercent.value
+                                      .toPrecision(2) /
+                                  100)
+                              .toPrecision(1),
+                          barRadius: const Radius.circular(8.0),
+                          backgroundColor: CMEDColor.selectedItemColor,
+                          progressColor: CMEDColor.primaryColor,
+                        ),
+                      ),
+                      const SizedBox(
+                        width: 4,
+                      ),
+                    ],
                   ),
-                  const SizedBox(width: 4,),
-                ],
-              ),
-            ) ),
+                )),
             Visibility(
               visible: true,
               child: Padding(
@@ -157,12 +192,12 @@ class PrescriptionList extends GetView<PrescriptionListController> {
                 child: Row(
                   children: [
                     Expanded(
-                      child: CMEDWhiteIconElevatedButton('label_upload'.tr,
-                          (){
-                        CMEDBottomSheetNavigator.openPrescriptionUploadSheet((LabReportPrescriptionUploadRequestDTO data){
+                      child: CMEDWhiteIconElevatedButton('label_upload'.tr, () {
+                        CMEDBottomSheetNavigator.openPrescriptionUploadSheet(
+                            (LabReportPrescriptionUploadRequestDTO data) {
                           controller.uploadFile(data);
                         });
-                          }, Icons.file_upload_outlined),
+                      }, Icons.file_upload_outlined),
                     ),
                   ],
                 ),
