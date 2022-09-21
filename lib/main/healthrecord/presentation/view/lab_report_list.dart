@@ -51,7 +51,7 @@ class LabReportList extends GetView<LabReportListController> {
                   controller.getLabReports(
                       fromDate: CustomDateUtils.getFirstTime(date)
                           .millisecondsSinceEpoch,
-                      toDate: CustomDateUtils.getLastTime(date)
+                      toDate: CustomDateUtils.getLastTime(controller.toDate)
                           .millisecondsSinceEpoch);
                 },
                 onSelectToDate: (data) {
@@ -59,7 +59,7 @@ class LabReportList extends GetView<LabReportListController> {
                   debugPrint("data: ${(date)}");
                   controller.toDate = data;
                   controller.getLabReports(
-                      fromDate: CustomDateUtils.getFirstTime(date)
+                      fromDate: CustomDateUtils.getFirstTime(controller.fromDate)
                           .millisecondsSinceEpoch,
                       toDate: CustomDateUtils.getLastTime(date)
                           .millisecondsSinceEpoch);

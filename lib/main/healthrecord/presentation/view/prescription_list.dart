@@ -53,7 +53,7 @@ class PrescriptionList extends GetView<PrescriptionListController> {
                   controller.getPrescriptions(
                       fromDate: CustomDateUtils.getFirstTime(date)
                           .millisecondsSinceEpoch,
-                      toDate: CustomDateUtils.getLastTime(date)
+                      toDate: CustomDateUtils.getLastTime(controller.toDate)
                           .millisecondsSinceEpoch);
                 },
                 onSelectToDate: (data) {
@@ -61,7 +61,7 @@ class PrescriptionList extends GetView<PrescriptionListController> {
                   debugPrint("data: ${(date)}");
                   controller.toDate = data;
                   controller.getPrescriptions(
-                      fromDate: CustomDateUtils.getFirstTime(date)
+                      fromDate: CustomDateUtils.getFirstTime(controller.fromDate)
                           .millisecondsSinceEpoch,
                       toDate: CustomDateUtils.getLastTime(date)
                           .millisecondsSinceEpoch);

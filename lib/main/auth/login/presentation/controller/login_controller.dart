@@ -11,7 +11,6 @@ import 'package:get/get.dart';
 import 'package:jwt_decode/jwt_decode.dart';
 import '../../../../../prefkey/pref_key.dart';
 import '../../../../../utils/toast_utils.dart';
-import '../../../../familymember/data/i_family_member_base_repository.dart';
 import '../../../../familymember/managefamilymember/presentation/controller/manage_family_member_controller.dart';
 import '../../../../masterdata/utils/master_data_constant.dart';
 import '../../domain/dto/user_dto.dart';
@@ -34,8 +33,8 @@ class LoginController extends ManageFamilyMemberController {
   @override
   void onInit() {
     super.onInit();
-    nameController = TextEditingController(text: kReleaseMode?'':'01918277284');
-    passwordController = TextEditingController(text: kReleaseMode?'':'01918277284');
+    nameController = TextEditingController(text: kReleaseMode?'':'01686837727');
+    passwordController = TextEditingController(text: kReleaseMode?'':'01686837727');
   }
 
   String? validatePhoneNumber(String value) {

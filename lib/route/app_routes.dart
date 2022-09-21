@@ -1,4 +1,6 @@
 import 'package:cmed_user_app_flutter/main/address/bindings/address_details_binding.dart';
+import 'package:cmed_user_app_flutter/main/article/binding/article_list_binding.dart';
+import 'package:cmed_user_app_flutter/main/article/presentation/view/article_list_page.dart';
 import 'package:cmed_user_app_flutter/main/auth/forgot-password/bindings/changed_password_binding.dart';
 import 'package:cmed_user_app_flutter/main/contact/presentation/view/contact_cmed_page.dart';
 import 'package:cmed_user_app_flutter/main/faq/bindings/faq_list_binding.dart';
@@ -15,6 +17,7 @@ import 'package:cmed_user_app_flutter/main/healthrecord/presentation/view/my_hea
 import 'package:cmed_user_app_flutter/main/healthrecord/presentation/view/screening_report_details.dart';
 import 'package:cmed_user_app_flutter/main/healthscreening/binding/blood_glucose_input_binding.dart';
 import 'package:cmed_user_app_flutter/main/healthscreening/binding/bmi_input_binding.dart';
+import 'package:cmed_user_app_flutter/main/healthscreening/binding/screening_report_home_binding.dart';
 import 'package:cmed_user_app_flutter/main/healthscreening/binding/temp_input_binding.dart';
 import 'package:cmed_user_app_flutter/main/healthscreening/presentation/view/oxygen_saturation_input_page.dart';
 import 'package:cmed_user_app_flutter/main/notification/bindings/notification_details_binding.dart';
@@ -27,6 +30,8 @@ import 'package:get_storage/get_storage.dart';
 import 'package:jwt_decode/jwt_decode.dart';
 
 import '../main/address/presentation/view/address_details_page.dart';
+import '../main/article/binding/article_details_binding.dart';
+import '../main/article/presentation/view/article_details_page.dart';
 import '../main/auth/forgot-password/bindings/forgot_password_binding.dart';
 import '../main/auth/forgot-password/bindings/reset_password_binding.dart';
 import '../main/auth/forgot-password/bindings/verification_code_binding.dart';
@@ -112,7 +117,7 @@ class AppRoutes {
     list.add(GetPage(name: AddFamilyMemberApprovalCodePage.PATH, page: () => AddFamilyMemberApprovalCodePage()));
     list.add(GetPage(name: ManageFamilyMemberPage.PATH, binding: ManageFamilyMemberBinding(), page: () => ManageFamilyMemberPage()));
     list.add(GetPage(name: EditFamilyMemberPage.PATH, binding: EditFamilyMemberBinding(), page: () => EditFamilyMemberPage()));
-    list.add(GetPage(name: ScreeningReportHomePage.PATH, page: () => ScreeningReportHomePage()));
+    list.add(GetPage(name: ScreeningReportHomePage.PATH, binding: ScreeningReportHomeBinding(),page: () => ScreeningReportHomePage()));
     list.add(GetPage(name: MeasurementSelectedOptionsPage.PATH, page: () => MeasurementSelectedOptionsPage()));
     list.add(GetPage(name: BpInputPage.PATH, binding: BpInputBinding(), page: () => BpInputPage()));
     list.add(GetPage(name: BloodGlucoseSelectTimePeriodPage.PATH, binding: BloodGlucoseSelectTimePeriodBinding(), page: () => BloodGlucoseSelectTimePeriodPage()));
@@ -123,6 +128,8 @@ class AppRoutes {
     list.add(GetPage(name: MeasurementResultPage.PATH, page: () => MeasurementResultPage()));
     list.add(GetPage(name: SearchHomePage.PATH, page: () => SearchHomePage()));
     list.add(GetPage(name: SearchList.PATH, binding: SearchListBinding(), page: () => SearchList()));
+    list.add(GetPage(name: ArticleListPage.PATH, binding: ArticleListBinding(), page: () => ArticleListPage()));
+    list.add(GetPage(name: ArticleDetailsPage.PATH, binding: ArticleDetailsBinding(), page: () => ArticleDetailsPage()));
 
     list.add(GetPage(name: HealthRecordHomePage.PATH, binding: HealthRecordHomeBinding(), page: () => HealthRecordHomePage()));
     list.add(GetPage(name: PrescriptionList.PATH, binding: PrescriptionListBinding(), page: () => PrescriptionList()));
