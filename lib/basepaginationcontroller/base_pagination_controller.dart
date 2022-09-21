@@ -14,6 +14,10 @@ abstract class BasePaginationController extends IBaseController {
 
   }
 
+  bool isLoadMore(){
+    return scrollController.offset >= scrollController.position.maxScrollExtent && !scrollController.position.outOfRange;
+  }
+
   scrollListener(){
 
   }

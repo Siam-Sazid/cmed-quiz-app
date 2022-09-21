@@ -56,8 +56,7 @@ class SearchListController extends BasePaginationController {
 
   @override
   void scrollListener() {
-    if (scrollController.offset >= scrollController.position.maxScrollExtent &&
-        !scrollController.position.outOfRange) {
+    if (isLoadMore()) {
       pageNo = pageNo + 1;
       repository
           .receiveData(AllUrl.getFacilitiesUrl(

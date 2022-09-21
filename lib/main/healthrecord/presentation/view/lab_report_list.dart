@@ -39,7 +39,8 @@ class LabReportList extends GetView<LabReportListController> {
               height: 8,
             ),
             Padding(
-              padding: const EdgeInsets.symmetric(horizontal: 12.0, vertical: 8),
+              padding:
+                  const EdgeInsets.symmetric(horizontal: 12.0, vertical: 8),
               child: CMEDFromToDatePicker(
                 selectFromDate: controller.fromDate,
                 selectToDate: controller.toDate,
@@ -47,20 +48,30 @@ class LabReportList extends GetView<LabReportListController> {
                   DateTime date = data;
                   debugPrint("data: ${(date)}");
                   controller.fromDate = data;
-                  controller.getLabReports(fromDate: date.millisecondsSinceEpoch, toDate: controller.toDate.millisecondsSinceEpoch);
+                  controller.pageNo = 0;
+                  controller.labReportList.clear();
+                  controller.getLabReports(
+                      fromDate: date.millisecondsSinceEpoch,
+                      toDate: controller.toDate.millisecondsSinceEpoch);
                 },
                 onSelectToDate: (data) {
                   DateTime date = data;
                   debugPrint("data: ${(date)}");
                   controller.toDate = data;
-                  controller.getLabReports(fromDate: controller.fromDate.millisecondsSinceEpoch, toDate: CustomDateUtils.getLastTime(date).millisecondsSinceEpoch);
+                  controller.pageNo = 0;
+                  controller.labReportList.clear();
+                  controller.getLabReports(
+                      fromDate: controller.fromDate.millisecondsSinceEpoch,
+                      toDate: CustomDateUtils.getLastTime(date)
+                          .millisecondsSinceEpoch);
                 },
               ),
             ),
             Visibility(
               visible: false,
               child: Padding(
-                padding: const EdgeInsets.symmetric(horizontal: 12.0, vertical: 2),
+                padding:
+                    const EdgeInsets.symmetric(horizontal: 12.0, vertical: 2),
                 child: CMEDFilteringAndSortOption(
                   SizedBox(
                     width: MediaQuery.of(context).size.width,
@@ -83,71 +94,95 @@ class LabReportList extends GetView<LabReportListController> {
             ),
             Obx(
               () => Visibility(
-                visible: controller.isLoading.value || controller.labReportList.isNotEmpty,
+                visible: controller.isLoading.value ||
+                    controller.labReportList.isNotEmpty,
                 child: Expanded(
                   child: Stack(
                     children: [
-                      ListView.builder(
-                        itemCount: controller.labReportList.length,
-                        itemBuilder: (BuildContext context, int index) {
-                          return ItemLabReport(
-                            controller.labReportList[index],
-                            onClickAction: () => {
-                              Get.toNamed(LabReportDetails.PATH, arguments: [
-                                {LAB_REPORT: controller.labReportList[index]}
-                              ])
-                            },
-                          );
-                        },
-                      ),
-                      Visibility(visible: controller.isLoading.value, child: const Center(child: CircularProgressIndicator())),
+                      Obx(() {
+                        return ListView.builder(
+                          itemCount: controller.labReportList.length,
+                          controller: controller.scrollController,
+                          itemBuilder: (BuildContext context, int index) {
+                            return ItemLabReport(
+                              controller.labReportList[index],
+                              onClickAction: () => {
+                                Get.toNamed(LabReportDetails.PATH, arguments: [
+                                  {LAB_REPORT: controller.labReportList[index]}
+                                ])
+                              },
+                            );
+                          },
+                        );
+                      }),
+                      Visibility(
+                          visible: controller.isLoading.value,
+                          child:
+                              const Center(child: CircularProgressIndicator())),
                     ],
                   ),
                 ),
               ),
             ),
             Obx(() => Visibility(
-                visible: !controller.isLoading.value && controller.labReportList.isEmpty,
+                visible: !controller.isLoading.value &&
+                    controller.labReportList.isEmpty,
                 child: const SizedBox(
                   height: 8.0,
                 ))),
             Obx(() => Visibility(
-                visible: !controller.isLoading.value && controller.labReportList.isEmpty,
+                visible: !controller.isLoading.value &&
+                    controller.labReportList.isEmpty,
                 child: NoDataView(
                   message: 'message_no_lab_report'.tr,
                 ))),
-            Obx(() =>  Visibility(
-              visible: controller.isUploading.value,
-              child: Row(
-                children: [
-                  const SizedBox(width: 4,),
-                  Expanded(
-                    child: LinearPercentIndicator(
-                      lineHeight: 5.0,
-                      leading:  Text('label_uploading'.tr,style: CMEDTextUtils.labelTextStyle,),
-                      trailing:  Text("${controller.uploadingPercent.value.toInt().toString()}%",style: CMEDTextUtils.labelTextStyle,),
-                      percent:(controller.uploadingPercent.value.toPrecision(2)/100).toPrecision(1),
-                      barRadius: const Radius.circular(8.0),
-                      backgroundColor: CMEDColor.selectedItemColor,
-                      progressColor: CMEDColor.primaryColor,
-                    ),
+            Obx(() => Visibility(
+                  visible: controller.isUploading.value,
+                  child: Row(
+                    children: [
+                      const SizedBox(
+                        width: 4,
+                      ),
+                      Expanded(
+                        child: LinearPercentIndicator(
+                          lineHeight: 5.0,
+                          leading: Text(
+                            'label_uploading'.tr,
+                            style: CMEDTextUtils.labelTextStyle,
+                          ),
+                          trailing: Text(
+                            "${controller.uploadingPercent.value.toInt().toString()}%",
+                            style: CMEDTextUtils.labelTextStyle,
+                          ),
+                          percent: (controller.uploadingPercent.value
+                                      .toPrecision(2) /
+                                  100)
+                              .toPrecision(1),
+                          barRadius: const Radius.circular(8.0),
+                          backgroundColor: CMEDColor.selectedItemColor,
+                          progressColor: CMEDColor.primaryColor,
+                        ),
+                      ),
+                      const SizedBox(
+                        width: 4,
+                      ),
+                    ],
                   ),
-                  const SizedBox(width: 4,),
-                ],
-              ),
-            ) ),
-
+                )),
             Padding(
-              padding: const EdgeInsets.symmetric(vertical: 8.0, horizontal: 12.0),
+              padding:
+                  const EdgeInsets.symmetric(vertical: 8.0, horizontal: 12.0),
               child: Row(
                 children: [
                   Expanded(
                     child: CMEDWhiteIconElevatedButton('label_upload'.tr, () {
-                      if(controller.isUploading.value){
-                        CMEDToastUtils.showErrorToast('Already uploading. Please wait..');
+                      if (controller.isUploading.value) {
+                        CMEDToastUtils.showErrorToast(
+                            'Already uploading. Please wait..');
                         return;
                       }
-                      CMEDBottomSheetNavigator.openLabReportUploadSheet((LabReportPrescriptionUploadRequestDTO formData) {
+                      CMEDBottomSheetNavigator.openLabReportUploadSheet(
+                          (LabReportPrescriptionUploadRequestDTO formData) {
                         controller.uploadFile(formData);
                       });
                     }, Icons.file_upload_outlined),

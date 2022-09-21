@@ -3,7 +3,6 @@ import 'dart:isolate';
 import 'dart:ui';
 
 import 'package:cmed_user_app_flutter/utils/utils.dart';
-import 'package:date_format/date_format.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_downloader/flutter_downloader.dart';
 import 'package:fluttertoast/fluttertoast.dart';
@@ -41,7 +40,6 @@ class ScreeningReportListController extends BasePaginationController {
   @override
   void onInit() {
     super.onInit();
-    // pageNo = 0;
     getScreeningReports(
         fromDate: fromDate.millisecondsSinceEpoch,
         toDate: toDate.millisecondsSinceEpoch);
@@ -86,7 +84,7 @@ class ScreeningReportListController extends BasePaginationController {
 
   @override
   scrollListener() {
-    if (scrollController.offset >= scrollController.position.maxScrollExtent && !scrollController.position.outOfRange) {
+    if (isLoadMore()) {
       pageNo = pageNo +1;
       repository
           .receiveData(AllUrl.getMeasurementsUrl(
@@ -183,7 +181,7 @@ class ScreeningReportListController extends BasePaginationController {
     DownloadTaskStatus status,
     int progress,
   ) {
-    print(
+    debugPrint(
       'Callback on background isolate: '
       'task ($id) is in status ($status) and process ($progress)',
     );
@@ -213,7 +211,7 @@ class ScreeningReportListController extends BasePaginationController {
       final status = data[1] as DownloadTaskStatus;
       final progress = data[2] as int;
 
-      print(
+      debugPrint(
         'Callback on UI isolate: '
         'task ($taskId) is in status ($status) and process ($progress)',
       );
