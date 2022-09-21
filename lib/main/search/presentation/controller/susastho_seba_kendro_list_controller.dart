@@ -1,7 +1,6 @@
 import 'package:cmed_user_app_flutter/main/telemedicine/domain/dto/facility_dto.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:get/get.dart';
-
 import '../../../../api/all_url.dart';
 import '../../../../api/api_constant.dart';
 import '../../../../base/base_controller.dart';
@@ -34,7 +33,7 @@ class SearchListController extends IBaseController {
       title.value = "Hospital";
     }
     else if(facilityCode.value=='AMBULANCE'){
-      title.value = "Ambulanc";
+      title.value = "Ambulance";
     }
     else if(facilityCode.value=='HEALTHY_LIFESTYLE'){
       title.value = "Healthy Life Style";

@@ -1,3 +1,4 @@
+import 'package:cmed_user_app_flutter/main/article/presentation/view/article_list_page.dart';
 import 'package:cmed_user_app_flutter/main/healthrecord/presentation/view/health_record_home_page.dart';
 import 'package:cmed_user_app_flutter/main/healthscreening/presentation/view/screening_report_home_page.dart';
 import 'package:cmed_user_app_flutter/main/home/presentation/controller/home_controller.dart';
@@ -184,6 +185,13 @@ class HomePage extends GetView<HomeController> {
                                      }),
                                    ],
                                  ),
+                                  ItemServiceCard(
+                                    'Article',
+                                    "assets/images/article/icon_article.svg",
+                                    onClickAction: () => {
+                                      Get.toNamed(ArticleListPage.PATH),
+                                    },
+                                  ),
                                 ],
                               ),
                             ),
