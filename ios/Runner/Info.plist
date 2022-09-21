@@ -41,8 +41,6 @@
 			</dict>
 		</dict>
 	</dict>
-	<key>io.flutter.embedded_views_preview</key>
-	<string>yes</string>
 	<key>NSCameraUsageDescription</key>
 	<string>Please grant camera access to capture your picture using camera. We don't share this data to any third party.</string>
 	<key>NSMicrophoneUsageDescription</key>
@@ -71,5 +69,7 @@
 	</array>
 	<key>UIViewControllerBasedStatusBarAppearance</key>
 	<false/>
+	<key>io.flutter.embedded_views_preview</key>
+	<string>yes</string>
 </dict>
 </plist>

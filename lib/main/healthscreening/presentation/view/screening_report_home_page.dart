@@ -2,6 +2,7 @@ import 'package:cmed_user_app_flutter/main/healthscreening/presentation/view/ite
 import 'package:cmed_user_app_flutter/main/healthscreening/presentation/controller/screening_report_home_controller.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
+import '../../../../utils/color_util.dart';
 import '../../../../widget/ads/cmed_available_doctor_ads.dart';
 import '../../../../widget/cmed_header_with_back.dart';
 import 'measurement_selected_options_page.dart';
@@ -34,8 +35,28 @@ class ScreeningReportHomePage extends GetView<ScreeningReportHomeController> {
               },
             ),
             const SizedBox(
-              height: 12,
+              height: 16,
             ),
+            Obx(() => Visibility(
+              visible: controller.doctorInfoList.isNotEmpty,
+              child: Row(
+                children: [
+                  Padding(
+                    padding: const EdgeInsets.only(left: 16.0),
+                    child: Text('label_doctor_in_our_platform'.tr,
+                        style: const TextStyle(
+                          fontSize: 14.0,
+                          color: CMEDColor.blackColor,
+                          fontWeight: FontWeight.w600,
+                        )),
+                  ),
+                ],
+              ),
+            ),),
+            const SizedBox(
+              height: 0.0,
+            ),
+
            Obx(() =>  Visibility(
               visible: controller.doctorInfoList.isNotEmpty,
               child: SizedBox(

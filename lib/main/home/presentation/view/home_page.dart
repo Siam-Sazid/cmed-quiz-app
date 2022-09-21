@@ -212,14 +212,14 @@ class HomePage extends GetView<HomeController> {
                                     style: const TextStyle(
                                       fontSize: 14.0,
                                       color: CMEDColor.blackColor,
-                                      fontWeight: FontWeight.bold,
+                                      fontWeight: FontWeight.w600,
                                     )),
                               ),
                             ],
                           ),
                         ),
                         const SizedBox(
-                          height: 4.0,
+                          height: 0.0,
                         ),
                         Visibility(
                           visible: controller.doctorInfoList.isNotEmpty,
