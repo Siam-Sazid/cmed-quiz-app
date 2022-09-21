@@ -16,7 +16,7 @@ class SearchListController extends BasePaginationController {
   var title = "".obs;
   var imagePath = "assets/images/search/medicine.svg".obs;
 
-  int _pageNo = 0;
+  late int pageNo= 0;
 
   SearchListController({required this.repository});
 
@@ -44,7 +44,7 @@ class SearchListController extends BasePaginationController {
     isLoading.value = true;
     repository
         .receiveData(AllUrl.getFacilitiesUrl(
-            facilityCode.value, _pageNo, ApiConstant.SMALL_PAGE_SIZE))
+            facilityCode.value, ApiConstant.DEFAULT_PAGE_NUMBER, ApiConstant.SMALL_PAGE_SIZE))
         .then((value) {
       isLoading.value = false;
       if (value != null) {
@@ -58,9 +58,10 @@ class SearchListController extends BasePaginationController {
   void scrollListener() {
     if (scrollController.offset >= scrollController.position.maxScrollExtent &&
         !scrollController.position.outOfRange) {
+      pageNo = pageNo +1;
       repository
           .receiveData(AllUrl.getFacilitiesUrl(
-              facilityCode.value, ++_pageNo, ApiConstant.SMALL_PAGE_SIZE))
+              facilityCode.value, pageNo, ApiConstant.SMALL_PAGE_SIZE))
           .then((value) {
         if (value != null) {
           list.clear();

@@ -3,6 +3,7 @@ import 'dart:isolate';
 import 'dart:ui';
 
 import 'package:cmed_user_app_flutter/utils/utils.dart';
+import 'package:date_format/date_format.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_downloader/flutter_downloader.dart';
 import 'package:fluttertoast/fluttertoast.dart';
@@ -31,7 +32,7 @@ class ScreeningReportListController extends BasePaginationController {
   DateTime fromDate = CustomDateUtils.getThisMonthsFirstDate();
   DateTime toDate = DateTime.now();
 
-  int _pageNo = 0;
+  late int pageNo= 0;
 
   ScreeningReportListController(
       {required this.repository, this.uploadDownloadRepository});
@@ -39,6 +40,7 @@ class ScreeningReportListController extends BasePaginationController {
   @override
   void onInit() {
     super.onInit();
+    // pageNo = 0;
     getScreeningReports(
         fromDate: fromDate.millisecondsSinceEpoch,
         toDate: toDate.millisecondsSinceEpoch);
@@ -54,7 +56,7 @@ class ScreeningReportListController extends BasePaginationController {
     repository
         .receiveData(AllUrl.getMeasurementsUrl(
             selectedUserDTO.value.loggedUserProfile?.userId ?? 0,
-            _pageNo,
+            ApiConstant.DEFAULT_PAGE_NUMBER,
             ApiConstant.PAGE_SIZE,
             fromDate: fromDate,
             toDate: toDate))
@@ -83,16 +85,11 @@ class ScreeningReportListController extends BasePaginationController {
 
   @override
   scrollListener() {
-    if (scrollController.offset >= scrollController.position.maxScrollExtent &&
-        !scrollController.position.outOfRange) {
+    if (scrollController.offset >= scrollController.position.maxScrollExtent && !scrollController.position.outOfRange) {
+      pageNo = pageNo +1;
       repository
           .receiveData(AllUrl.getMeasurementsUrl(
-              selectedUserDTO.value.loggedUserProfile?.userId ?? 0,
-              ++_pageNo,
-              ApiConstant.PAGE_SIZE,
-              fromDate: fromDate.millisecondsSinceEpoch,
-              toDate: toDate.millisecondsSinceEpoch))
-          .then((value) {
+              selectedUserDTO.value.loggedUserProfile?.userId ?? 0,pageNo, ApiConstant.PAGE_SIZE, fromDate: fromDate.millisecondsSinceEpoch, toDate: toDate.millisecondsSinceEpoch)).then((value) {
         isLoading.value = false;
         var m = (value as List<MeasurementDTO>)
             .where((element) =>

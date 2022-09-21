@@ -39,6 +39,8 @@ class ScreeningReportList extends GetView<ScreeningReportListController> {
                   DateTime date = data;
                   debugPrint("data: ${(date)}");
                   controller.fromDate = data;
+                  controller.pageNo = 0;
+                  controller.screeningReportList.clear();
                   controller.getScreeningReports(
                       fromDate: date.millisecondsSinceEpoch,
                       toDate: controller.toDate.millisecondsSinceEpoch);
@@ -47,6 +49,8 @@ class ScreeningReportList extends GetView<ScreeningReportListController> {
                   DateTime date = data;
                   debugPrint("data: ${(date)}");
                   controller.toDate = data;
+                  controller.pageNo = 0;
+                  controller.screeningReportList.clear();
                   controller.getScreeningReports(
                       fromDate: controller.fromDate.millisecondsSinceEpoch,
                       toDate: CustomDateUtils.getLastTime(date)

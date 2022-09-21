@@ -2,7 +2,7 @@ import 'package:cmed_user_app_flutter/main/healthrecord/data/i_screening_report_
 import 'package:cmed_user_app_flutter/main/healthrecord/domain/dto/measurement_dto.dart';
 import 'package:get/get.dart';
 
-import '../../../env/environment.dart';
+
 import '../domain/dto/get_measurement_response_dto.dart';
 
 class ScreeningReportDataProvider extends IScreeningReportRemoteDataProvider {
