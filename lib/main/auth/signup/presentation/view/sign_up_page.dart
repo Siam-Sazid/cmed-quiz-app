@@ -280,7 +280,7 @@ class SignUpPage extends GetView<SignUpController> {
                                       ),
                                     ),
                                     Expanded(
-                                      flex: 7,
+                                      flex: 8,
                                       child: Padding(
                                         padding: const EdgeInsets.all(5.0),
                                         child: CMEDRadioButton(
@@ -336,7 +336,7 @@ class SignUpPage extends GetView<SignUpController> {
                                       ),
                                     ),
                                     Expanded(
-                                      flex: 7,
+                                      flex: 8,
                                       child: Padding(
                                         padding: const EdgeInsets.all(5.0),
                                         child: CMEDRadioButton(
