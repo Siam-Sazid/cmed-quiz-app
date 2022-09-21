@@ -23,6 +23,7 @@ class HealthRecordController extends IBaseController {
      repository.receiveVideoAds(AllUrl.getCmedVideoAdsListUrl(ApiConstant.DEFAULT_PAGE_NUMBER,ApiConstant.PAGE_SIZE)).then((value) {
       isLoading.value = false;
       if(value!=null && value is List<CmedAddDTO>) {
+        cmedAddList.clear();
         cmedAddList.value = value;
       }
     });

@@ -53,8 +53,8 @@ class HomeController extends ManageFamilyMemberController {
           appVersionCode.value = value,
         });
     getAvailableDoctorList();
-    _getFacilities();
-    _getCompanies();
+     getFacilities();
+     getCompanies();
     getNotificationCount();
   }
 
@@ -94,7 +94,7 @@ class HomeController extends ManageFamilyMemberController {
     });
   }
 
-  _getFacilities() {
+  getFacilities() {
     if (getStorage.read(PrefKey.keyFacilityDTO) != null) {
       facilityDTO.value = FacilityDTO.fromJson(getStorage.read(PrefKey.keyFacilityDTO));
     }
@@ -102,23 +102,25 @@ class HomeController extends ManageFamilyMemberController {
           if (value != null && value is List<FacilityDTO>)
             {
               facilityDTO.value = value[0],
+              getStorage.remove(PrefKey.keyFacilityDTO),
               getStorage.write(PrefKey.keyFacilityDTO, facilityDTO.value.toJson()),
             },
         });
   }
 
-  _getCompanies() {
+  getCompanies() {
     if (getStorage.read(PrefKey.keyCompanyList) != null) {
       var cList = jsonDecode(getStorage.read(PrefKey.keyCompanyList));
       companyList.clear();
       companyList.value = List<CompanyDTO>.from(cList.map((model) => CompanyDTO.fromJson(model)));
       _selectCompanyToRefer(companyList);
     }
-    telemedicineRepository?.getCompanies(AllUrl.geCompaniesUrl(loggedUserDTO?.id ?? 0)).then((value) => {
+    telemedicineRepository?.getCompanies(AllUrl.geCompaniesUrl(loggedUserDTO?.loggedUserProfile?.userId?? 0)).then((value) => {
           if (value != null && value is List<CompanyDTO>)
             {
               companyList.clear(),
               companyList.value = value.where((element) => element.isTelemedicineAllowed ?? false).toList(),
+              getStorage.remove(PrefKey.keyCompanyList),
               getStorage.write(PrefKey.keyCompanyList, jsonEncode(value.where((element) => element.isTelemedicineAllowed ?? false).toList())),
               _selectCompanyToRefer(companyList),
             },

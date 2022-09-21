@@ -128,6 +128,8 @@ class HomePage extends GetView<HomeController> {
                                     "assets/images/home/home_call_a_doctor.svg",
                                     subTitle: '(24/7)',
                                     onClickAction: () => {
+                                      controller.getFacilities(),
+                                      controller.getCompanies(),
                                       requestCallPermission(),
                                     },
                                   ),
