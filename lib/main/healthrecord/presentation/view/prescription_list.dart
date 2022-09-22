@@ -50,6 +50,8 @@ class PrescriptionList extends GetView<PrescriptionListController> {
                   DateTime date = data;
                   debugPrint("data: ${(date)}");
                   controller.fromDate = data;
+                  controller.pageNo = 0;
+                  controller.prescriptionList.clear();
                   controller.getPrescriptions(
                       fromDate: CustomDateUtils.getFirstTime(date)
                           .millisecondsSinceEpoch,
@@ -60,6 +62,8 @@ class PrescriptionList extends GetView<PrescriptionListController> {
                   DateTime date = data;
                   debugPrint("data: ${(date)}");
                   controller.toDate = data;
+                  controller.pageNo = 0;
+                  controller.prescriptionList.clear();
                   controller.getPrescriptions(
                       fromDate: CustomDateUtils.getFirstTime(controller.fromDate)
                           .millisecondsSinceEpoch,
@@ -101,35 +105,39 @@ class PrescriptionList extends GetView<PrescriptionListController> {
                 child: Expanded(
                   child: Stack(
                     children: [
-                      ListView.builder(
-                        itemCount: controller.prescriptionList.length,
-                        itemBuilder: (BuildContext context, int index) {
-                          return ItemPrescription(
-                            controller.prescriptionList[index],
-                            onClickAction: () => {
-                              controller.prescriptionList[index]
-                                          .getItemType() ==
-                                      PrescriptionAndLabReportBaseDto
-                                          .VIEW_TYPE_PRESCRIPTION
-                                  ? Get.toNamed(PrescriptionDetails.PATH,
-                                      arguments: [
-                                          {
-                                            PRESCRIPTION: controller
-                                                    .prescriptionList[index]
-                                                as PrescriptionDTO
-                                          }
-                                        ])
-                                  : Get.toNamed(LabReportDetails.PATH,
-                                      arguments: [
-                                          {
-                                            LAB_REPORT: controller
-                                                .prescriptionList[index]
-                                          }
-                                        ])
-                            },
-                          );
-                        },
-                      ),
+                      Obx(() {
+                        return ListView.builder(
+                          itemCount: controller.prescriptionList.length,
+                          controller: controller.scrollController,
+                          itemBuilder: (BuildContext context, int index) {
+                            return ItemPrescription(
+                              controller.prescriptionList[index],
+                              onClickAction: () =>
+                              {
+                                controller.prescriptionList[index]
+                                    .getItemType() ==
+                                    PrescriptionAndLabReportBaseDto
+                                        .VIEW_TYPE_PRESCRIPTION
+                                    ? Get.toNamed(PrescriptionDetails.PATH,
+                                    arguments: [
+                                      {
+                                        PRESCRIPTION: controller
+                                            .prescriptionList[index]
+                                        as PrescriptionDTO
+                                      }
+                                    ])
+                                    : Get.toNamed(LabReportDetails.PATH,
+                                    arguments: [
+                                      {
+                                        LAB_REPORT: controller
+                                            .prescriptionList[index]
+                                      }
+                                    ])
+                              },
+                            );
+                          },
+                        );
+                      } ),
                       Visibility(
                           visible: controller.isLoading.value,
                           child:
