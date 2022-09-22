@@ -21,7 +21,6 @@ class SearchListController extends BasePaginationController {
   List<District> filteredDistrictList = [];
 
   var searchList = <FacilityDTO>[].obs;
-  var list = <FacilityDTO>[].obs;
   final TelemedicineRepository repository;
   final AddressRepository addressRepository;
   var facilityCode = "".obs;
@@ -82,12 +81,16 @@ class SearchListController extends BasePaginationController {
   void scrollListener() {
     if (isLoadMore()) {
       pageNo = pageNo + 1;
-      repository.receiveData(AllUrl.getFacilitiesUrl(facilityCode.value, pageNo, ApiConstant.SMALL_PAGE_SIZE))
+      String url = AllUrl.getFacilitiesUrl(facilityCode.value, pageNo, ApiConstant.SMALL_PAGE_SIZE);
+      if(district.value.id!=null){
+        url = AllUrl.getFacilitiesByDistrictUrl(facilityCode.value,district.value.id!, pageNo, ApiConstant.SMALL_PAGE_SIZE);
+      }else if(division.value.id!=null){
+        url = AllUrl.getFacilitiesByDivisionUrl(facilityCode.value,division.value.id!, pageNo, ApiConstant.SMALL_PAGE_SIZE);
+      }
+      repository.receiveData(url)
           .then((value) {
         if (value != null) {
-          list.clear();
-          list.value = value;
-          searchList.addAll(list);
+          searchList.addAll(value);
           debugPrint("value:$value");
         }
       });

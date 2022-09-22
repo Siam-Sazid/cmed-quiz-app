@@ -301,12 +301,12 @@ class AllUrl {
     return "api/v6/facility?q=$query&page=$page&size=$size";
   }
 
-  static String getFacilitiesByDivisionUrl(String? query,int divisionId, int page, int size) {
-    return "api/v6/facility?q=$query&divisionId=$divisionId&page=$page&size=$size";
+  static String getFacilitiesByDivisionUrl(String? facilityType,int divisionId, int page, int size) {
+    return "api/v6/facility/types?division_id=$divisionId&page=$page&size=$size&types=$facilityType";
   }
 
-  static String getFacilitiesByDistrictUrl(String? query,int districtId, int page, int size) {
-    return "api/v6/facility?q=$query&districtId=$districtId&page=$page&size=$size";
+  static String getFacilitiesByDistrictUrl(String? facilityType,int districtId, int page, int size) {
+    return "api/v6/facility/types?district_id=$districtId&page=$page&size=$size&types=$facilityType";
   }
 
   /// Facility Url ends here
