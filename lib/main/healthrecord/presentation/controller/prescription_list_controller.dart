@@ -7,14 +7,15 @@ import 'package:get/get.dart';
 
 import '../../../../api/all_url.dart';
 import '../../../../api/api_constant.dart';
-import '../../../../base/base_controller.dart';
+import '../../../../basepaginationcontroller/base_pagination_controller.dart';
 import '../../../../utils/toast_utils.dart';
 import '../../../fileloader/data/image_upload_download_repository.dart';
 import '../../../fileloader/domain/lab_report_prescriptionn_upload_request_dto.dart';
 import '../../domain/dto/lab_report_dto.dart';
 
-class PrescriptionListController extends IBaseController {
+class PrescriptionListController extends BasePaginationController {
   var prescriptionList = <PrescriptionAndLabReportBaseDto>[].obs;
+  var prescriptionListForPagination = <PrescriptionAndLabReportBaseDto>[].obs;
   var isUploading = false.obs;
   var uploadingPercent = 0.0.obs;
   final IPrescriptionBaseRepository repository;
@@ -22,6 +23,8 @@ class PrescriptionListController extends IBaseController {
 
   DateTime fromDate = CustomDateUtils.getThisMonthsFirstDate();
   DateTime toDate = DateTime.now();
+
+  late int pageNo= 0;
 
   PrescriptionListController(
       {required this.repository, this.uploadDownloadRepository});
@@ -48,6 +51,27 @@ class PrescriptionListController extends IBaseController {
       }
     });
   }
+
+  @override
+  scrollListener() {
+   if(isLoadMore()){
+     pageNo = pageNo +1;
+     repository.receivePrescriptionAndLabReports(AllUrl.getPrescriptionListUrl(selectedUserDTO.value.loggedUserProfile?.userId ?? 0,pageNo, ApiConstant.PAGE_SIZE,
+         fromDate: fromDate.millisecondsSinceEpoch, toDate: toDate.millisecondsSinceEpoch),
+         AllUrl.getLabReportListUrl(selectedUserDTO.value.loggedUserProfile?.userId ?? 0, pageNo, ApiConstant.PAGE_SIZE,
+             PRESCRIPTION, fromDate: fromDate.millisecondsSinceEpoch, toDate: toDate.millisecondsSinceEpoch)).then((value){
+       debugPrint("value:$value");
+       if (value != null) {
+         prescriptionListForPagination.clear();
+         var list = (value as List<PrescriptionAndLabReportBaseDto>);
+         list.sort((a, b) => DateTime.fromMillisecondsSinceEpoch(a.createdAt ?? -1).compareTo(DateTime.fromMillisecondsSinceEpoch(b.createdAt ?? -1)));
+         prescriptionListForPagination.value = list.reversed.toList();
+         prescriptionList.addAll(prescriptionListForPagination);
+       }
+     });
+   }
+  }
+
 
   void uploadFile(LabReportPrescriptionUploadRequestDTO data) {
     if (isUploading.value) return;
