@@ -1,14 +1,17 @@
-import 'package:cmed_user_app_flutter/main/search/presentation/controller/susastho_seba_kendro_list_controller.dart';
 import 'package:cmed_user_app_flutter/main/search/presentation/view/item_search.dart';
 import 'package:cmed_user_app_flutter/main/telemedicine/domain/dto/facility_dto.dart';
 import 'package:cmed_user_app_flutter/widget/cmed_header_with_back_without_username.dart';
 import 'package:cmed_user_app_flutter/widget/no_data_available.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-
+import '../../../../utils/text_utils.dart';
 import '../../../../widget/bottomsheet/bottom_sheet_navigator.dart';
+import '../../../../widget/cmed_dropdown_item_view.dart';
+import '../../../address/domain/dto/district_dto.dart';
+import '../../../address/presentation/dialog/address_dialog.dart';
+import '../controller/search_list_controller.dart';
 
-class SearchList extends GetView<SearchListController> {
+class SearchListPage extends GetView<SearchListController> {
   static String PATH = '/search_list';
 
   @override
@@ -23,6 +26,64 @@ class SearchList extends GetView<SearchListController> {
             const SizedBox(
               height: 8,
             ),
+
+            Row(
+              children: [
+                const SizedBox(width: 16,),
+                Expanded(
+                  child:  Text(
+                  'label_division'.tr,
+                  style: CMEDTextUtils.inputTextLabelStyleForProfileTitle,
+                ),
+                ),
+                const SizedBox(width: 12,),
+                Expanded(
+                  child:  Text(
+                    'label_district'.tr,
+                    style: CMEDTextUtils.inputTextLabelStyleForProfileTitle,
+                  ),
+                ),
+                const SizedBox(width: 16,),
+              ],
+            ),
+            const SizedBox(height: 4,),
+
+             Row(
+              children: [
+                const SizedBox(width: 16,),
+               Obx(() => Expanded(
+                  child: CMEDDropdownItemView(controller.division.value.nameEn ?? 'label_all'.tr,(){
+                    if(controller.divisionList.isEmpty){
+                      controller.getDivisionList();
+                      controller.getAllDistrict();
+                      return;
+                    }
+                    AddressDialogs.showDivisionDropdownListDialog(controller.divisionList, controller.division.value,onItemSelected: (data){
+                      controller.division.value = data;
+                      controller.district.value = District();
+                      controller.getDistrictListByDivision();
+                      controller.getSearchResult();
+                    });
+                  }),
+               ), ),
+                const SizedBox(width: 12,),
+               Obx(() =>  Expanded(
+                  child: CMEDDropdownItemView(controller.district.value.nameEn ?? 'label_all'.tr,(){
+                    if(controller.districtList.isEmpty){
+                      controller.getDivisionList();
+                      controller.getAllDistrict();
+                      return;
+                    }
+                    AddressDialogs.showDistrictDropdownListDialog(controller.filteredDistrictList, controller.district.value,onItemSelected: (data){
+                      controller.district.value = data;
+                      controller.getSearchResult();
+                    });
+                  }),
+               ), ),
+                const SizedBox(width: 16,),
+              ],
+            ),
+
             Obx(
               () => Visibility(
                 visible: controller.isLoading.value ||  controller.searchList.isNotEmpty,

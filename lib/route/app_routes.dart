@@ -25,7 +25,6 @@ import 'package:cmed_user_app_flutter/main/notification/bindings/notification_de
 import 'package:cmed_user_app_flutter/main/notification/presentation/view/notification_details.dart';
 import 'package:cmed_user_app_flutter/main/notification/presentation/view/notification_list.dart';
 import 'package:cmed_user_app_flutter/main/profile/presentation/view/personal_profile_page.dart';
-import 'package:cmed_user_app_flutter/main/search/binding/susastho_seba_kendro_list_binding.dart';
 import 'package:get/get.dart';
 import 'package:get_storage/get_storage.dart';
 import 'package:jwt_decode/jwt_decode.dart';
@@ -81,6 +80,7 @@ import '../main/payment/presentation/view/payment_page.dart';
 import '../main/profile/binding/personal_profile_binding.dart';
 import '../main/profile/binding/profile_tab_holder_binding.dart';
 import '../main/profile/presentation/view/profile_tab_holder.dart';
+import '../main/search/binding/search_list_binding.dart';
 import '../main/search/presentation/view/search_home_page.dart';
 import '../main/search/presentation/view/search_list_page.dart';
 import '../main/settings/bindings/settings_binding.dart';
@@ -129,7 +129,7 @@ class AppRoutes {
     list.add(GetPage(name: BmiInputPage.PATH, binding: BmiInputBinding(), page: () => BmiInputPage()));
     list.add(GetPage(name: MeasurementResultPage.PATH, page: () => MeasurementResultPage()));
     list.add(GetPage(name: SearchHomePage.PATH, page: () => SearchHomePage()));
-    list.add(GetPage(name: SearchList.PATH, binding: SearchListBinding(), page: () => SearchList()));
+    list.add(GetPage(name: SearchListPage.PATH, binding: SearchListBinding(), page: () => SearchListPage()));
     list.add(GetPage(name: ArticleListPage.PATH, binding: ArticleListBinding(), page: () => ArticleListPage()));
     list.add(GetPage(name: ArticleDetailsPage.PATH, binding: ArticleDetailsBinding(), page: () => ArticleDetailsPage()));
 

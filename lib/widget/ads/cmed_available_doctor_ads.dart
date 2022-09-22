@@ -43,10 +43,12 @@ class AvailableDoctorAds extends StatelessWidget {
                   child: CachedNetworkImage(
                     imageUrl: item.getProfileImage(),
                     imageBuilder: (context, imageProvider) => Container(
+                      height: 110,
                       decoration: BoxDecoration(
+                        color: CMEDColor.selectedItemColor,
                         image: DecorationImage(
-                          fit: BoxFit.cover,
                           image: imageProvider,
+                          fit: BoxFit.fitHeight
                         ),
                       ),
                     ),

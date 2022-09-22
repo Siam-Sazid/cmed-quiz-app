@@ -30,7 +30,7 @@ class CmedAddDTO extends BaseDTO{
   }
 
   String getProfileImage(){
-    return "${Environment.environment?.baseUrl}$image";
+    return image ??'';
   }
 
   static List<CmedAddDTO> listFromJson(list) => List<CmedAddDTO>.from(list.map((x) => CmedAddDTO.fromJson(x)));

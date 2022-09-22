@@ -301,6 +301,14 @@ class AllUrl {
     return "api/v6/facility?q=$query&page=$page&size=$size";
   }
 
+  static String getFacilitiesByDivisionUrl(String? query,int divisionId, int page, int size) {
+    return "api/v6/facility?q=$query&divisionId=$divisionId&page=$page&size=$size";
+  }
+
+  static String getFacilitiesByDistrictUrl(String? query,int districtId, int page, int size) {
+    return "api/v6/facility?q=$query&districtId=$districtId&page=$page&size=$size";
+  }
+
   /// Facility Url ends here
 
   static String geCompaniesUrl(int? userId) {

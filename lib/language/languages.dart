@@ -6,6 +6,7 @@ class Languages extends Translations {
         'en_US': {
           'greeting': 'Hello',
           'yes': 'Yes',
+          'label_all': 'All',
           'no': 'No',
           'label_ok': 'OK',
           'label_enter': 'Enter',
@@ -346,6 +347,7 @@ class Languages extends Translations {
         'bn_BD': {
           'greeting': 'হ্যালো',
           'yes': 'হ্যাঁ',
+          'label_all': 'All',
           'no': 'না',
           'label_ok': 'OK',
           'label_enter': 'Enter',

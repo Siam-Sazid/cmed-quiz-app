@@ -37,48 +37,56 @@ class AddressDetailsPage extends GetView<AddressDetailsController> {
                       crossAxisAlignment: CrossAxisAlignment.start,
                       mainAxisAlignment: MainAxisAlignment.start,
                       children: [
-                            const SizedBox(
-                              height: 16,
-                            ),
-                            Text(
-                              'label_division'.tr,
-                              style: CMEDTextUtils.inputTextLabelStyleForProfileTitle,
-                            ),
-                           Obx(() => CMEDDropdownItemView(controller.division.value.nameEn ?? 'label_select'.tr,(){
-                              AddressDialogs.showDivisionDropdownListDialog(controller.divisionList, controller.division.value,onItemSelected: (data){
-                                controller.division.value = data;
-                                controller.district.value = District();
-                                controller.thana.value = Upazila();
-                                controller.union.value = Union();
-                                controller.getDistrictByDivision();
-                              });
-                            }),),
-
-
+                        const SizedBox(
+                          height: 16,
+                        ),
+                        Text(
+                          'label_division'.tr,
+                          style: CMEDTextUtils.inputTextLabelStyleForProfileTitle,
+                        ),
+                        const SizedBox(
+                          height: 4,
+                        ),
+                        Obx(
+                          () => CMEDDropdownItemView(controller.division.value.nameEn ?? 'label_select'.tr, () {
+                            AddressDialogs.showDivisionDropdownListDialog(controller.divisionList, controller.division.value, onItemSelected: (data) {
+                              controller.division.value = data;
+                              controller.district.value = District();
+                              controller.thana.value = Upazila();
+                              controller.union.value = Union();
+                              controller.getDistrictByDivision();
+                            });
+                          }),
+                        ),
                         Obx(
                           () => Visibility(
                             visible: controller.division.value.id != null,
-                            child: Obx(() => Column(
-                              mainAxisAlignment: MainAxisAlignment.start,
-                              crossAxisAlignment: CrossAxisAlignment.start,
-                              children: [
-                                const SizedBox(
-                                  height: 8,
-                                ),
-                                Text(
-                                  'label_district'.tr,
-                                  style: CMEDTextUtils.inputTextLabelStyleForProfileTitle,
-                                ),
-                                CMEDDropdownItemView(controller.district.value.nameEn ?? 'label_select'.tr,(){
-                                  AddressDialogs.showDistrictDropdownListDialog(controller.districtList, controller.district.value,onItemSelected: (data){
-                                    controller.district.value = data;
-                                    controller.thana.value = Upazila();
-                                    controller.union.value = Union();
-                                    controller.getThanaByDistrict();
-                                  });
-                                }),
-                              ],
-                            ),),
+                            child: Obx(
+                              () => Column(
+                                mainAxisAlignment: MainAxisAlignment.start,
+                                crossAxisAlignment: CrossAxisAlignment.start,
+                                children: [
+                                  const SizedBox(
+                                    height: 8,
+                                  ),
+                                  Text(
+                                    'label_district'.tr,
+                                    style: CMEDTextUtils.inputTextLabelStyleForProfileTitle,
+                                  ),
+                                  const SizedBox(
+                                    height: 4,
+                                  ),
+                                  CMEDDropdownItemView(controller.district.value.nameEn ?? 'label_select'.tr, () {
+                                    AddressDialogs.showDistrictDropdownListDialog(controller.districtList, controller.district.value, onItemSelected: (data) {
+                                      controller.district.value = data;
+                                      controller.thana.value = Upazila();
+                                      controller.union.value = Union();
+                                      controller.getThanaByDistrict();
+                                    });
+                                  }),
+                                ],
+                              ),
+                            ),
                           ),
                         ),
                         Obx(
@@ -95,9 +103,11 @@ class AddressDetailsPage extends GetView<AddressDetailsController> {
                                   'label_upazila'.tr,
                                   style: CMEDTextUtils.inputTextLabelStyleForProfileTitle,
                                 ),
-
-                                CMEDDropdownItemView(controller.thana.value.nameEn ?? 'label_select'.tr,(){
-                                  AddressDialogs.showThanaDropdownListDialog(controller.upazilaList, controller.thana.value,onItemSelected: (data){
+                                const SizedBox(
+                                  height: 4,
+                                ),
+                                CMEDDropdownItemView(controller.thana.value.nameEn ?? 'label_select'.tr, () {
+                                  AddressDialogs.showThanaDropdownListDialog(controller.upazilaList, controller.thana.value, onItemSelected: (data) {
                                     controller.thana.value = data;
                                     controller.union.value = Union();
                                     controller.getUnionByThana();
@@ -121,9 +131,11 @@ class AddressDetailsPage extends GetView<AddressDetailsController> {
                                   'label_union_ward'.tr,
                                   style: CMEDTextUtils.inputTextLabelStyleForProfileTitle,
                                 ),
-
-                                CMEDDropdownItemView(controller.union.value.nameEn ?? 'label_select'.tr,(){
-                                  AddressDialogs.showUnionDropdownListDialog(controller.unionList, controller.union.value,onItemSelected: (data){
+                                const SizedBox(
+                                  height: 4,
+                                ),
+                                CMEDDropdownItemView(controller.union.value.nameEn ?? 'label_select'.tr, () {
+                                  AddressDialogs.showUnionDropdownListDialog(controller.unionList, controller.union.value, onItemSelected: (data) {
                                     controller.union.value = data;
                                   });
                                 }),
@@ -169,26 +181,20 @@ class AddressDetailsPage extends GetView<AddressDetailsController> {
                   padding: const EdgeInsets.symmetric(vertical: 8.0, horizontal: 32.0),
                   child: Stack(
                     children: [
-                      Obx(() => Row(
-                        children: [
-                          Expanded(
-                            child: CMEDWhiteElevatedButton(
-                              controller.address.value.id!=null?'label_update'.tr:'label_save'.tr,
-                              () => {
-                                if( controller.address.value.id!=null)
-                                controller.updateAddress()
-                                else controller.addAddress()
-                              },
+                      Obx(
+                        () => Row(
+                          children: [
+                            Expanded(
+                              child: CMEDWhiteElevatedButton(
+                                controller.address.value.id != null ? 'label_update'.tr : 'label_save'.tr,
+                                () => {if (controller.address.value.id != null) controller.updateAddress() else controller.addAddress()},
+                              ),
                             ),
-                          ),
-                        ],
-                      ),),
-
-                      Obx(() =>
-                         Visibility(
-                            visible: controller.isLoading.value,
-                            child: const Center(
-                                child: CircularProgressIndicator())),
+                          ],
+                        ),
+                      ),
+                      Obx(
+                        () => Visibility(visible: controller.isLoading.value, child: const Center(child: CircularProgressIndicator())),
                       ),
                     ],
                   ),
