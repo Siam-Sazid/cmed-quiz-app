@@ -30,7 +30,7 @@ class NotificationListController extends BasePaginationController {
     repository.receiveData(AllUrl.getNotificationListUrl(
             selectedUserDTO.value.loggedUserProfile?.userId ?? 0,
             ApiConstant.DEFAULT_PAGE_NUMBER,
-            ApiConstant.PAGE_SIZE))
+            ApiConstant.SMALL_PAGE_SIZE))
         .then((value) {
       debugPrint("value:$value");
       isLoading.value = false;
@@ -51,7 +51,7 @@ class NotificationListController extends BasePaginationController {
       repository.receiveData(AllUrl.getNotificationListUrl(
           selectedUserDTO.value.loggedUserProfile?.userId ?? 0,
           pageNo,
-          ApiConstant.PAGE_SIZE))
+          ApiConstant.SMALL_PAGE_SIZE))
           .then((value) {
         debugPrint("value:$value");
         isLoading.value = false;
