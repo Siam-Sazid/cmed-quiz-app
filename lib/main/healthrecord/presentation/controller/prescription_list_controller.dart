@@ -40,7 +40,7 @@ class PrescriptionListController extends BasePaginationController {
   getPrescriptions({fromDate, toDate}) {
     if (isLoading.isTrue) return;
     isLoading.value = true;
-    repository.receivePrescriptionAndLabReports(AllUrl.getPrescriptionListUrl(selectedUserDTO.value.loggedUserProfile?.userId ?? 0, ApiConstant.DEFAULT_PAGE_NUMBER, 5, fromDate: fromDate, toDate: toDate), AllUrl.getLabReportListUrl(selectedUserDTO.value.loggedUserProfile?.userId ?? 0, ApiConstant.DEFAULT_PAGE_NUMBER, ApiConstant.PAGE_SIZE, PRESCRIPTION, fromDate: fromDate, toDate: toDate)).then((value){
+    repository.receivePrescriptionAndLabReports(AllUrl.getPrescriptionListUrl(selectedUserDTO.value.loggedUserProfile?.userId ?? 0, ApiConstant.DEFAULT_PAGE_NUMBER, ApiConstant.PAGE_SIZE, fromDate: fromDate, toDate: toDate), AllUrl.getLabReportListUrl(selectedUserDTO.value.loggedUserProfile?.userId ?? 0, ApiConstant.DEFAULT_PAGE_NUMBER, ApiConstant.PAGE_SIZE, PRESCRIPTION, fromDate: fromDate, toDate: toDate)).then((value){
       debugPrint("value:$value");
       isLoading.value = false;
       if (value != null) {
