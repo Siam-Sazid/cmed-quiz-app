@@ -15,7 +15,6 @@ import '../../../../../widget/cmed_header_with_back.dart';
 import '../../../../../widget/cmed_text_field.dart';
 import '../../../../../widget/cmed_white_elevated_button.dart';
 import '../../../../../widget/dialog/cmed_dropdown_dialog.dart';
-import '../../../../home/bindings/home_binding.dart';
 import '../../../../home/presentation/view/home_page.dart';
 import '../../../../masterdata/domain/dto/master_data_dto.dart';
 import '../controller/edit_family_member_controller.dart';
@@ -313,7 +312,7 @@ class EditFamilyMemberPage extends GetView<EditFamilyMemberController> {
                       Obx(() {
                         if (controller.isSuccess.value) {
                           Future.delayed(Duration.zero, () async {
-                            Get.off(HomePage(), binding: HomeBinding());
+                            Get.offAllNamed(HomePage.PATH);
                           });
                         }
                         return Visibility(visible: controller.isLoading.value, child: const Center(child: CircularProgressIndicator()));

@@ -4,9 +4,8 @@ import 'package:cmed_user_app_flutter/widget/dialog/cmed_dialog.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:get_storage/get_storage.dart';
-
+import '../../../../prefkey/pref_key.dart';
 import '../../../../widget/cmed_header_with_back.dart';
-import '../../../auth/login/bindings/login_binding.dart';
 import '../../../auth/login/presentation/view/login_page.dart';
 import '../controller/settings_controller.dart';
 
@@ -128,10 +127,26 @@ class DeleteAccount extends GetView<SettingsController> {
     );
   }
 
-  delete(GetStorage? getStorage) async{
+
+
+  delete(GetStorage? getStorage) async {
+    getStorage?.write(PrefKey.keyIsLoggedIn, false);
+    getStorage?.write(PrefKey.keyAccessToken, '');
+    getStorage?.write(PrefKey.keyRefreshToken, '');
+    getStorage?.remove(PrefKey.keyLoggedUserDTO);
+    getStorage?.remove(PrefKey.keySelectedUserProfileDTO);
+    getStorage?.remove(PrefKey.keySelectedUserDTO);
+    getStorage?.remove(PrefKey.keyFamilyMemberList);
+    getStorage?.remove(PrefKey.keyCompanyList);
+    getStorage?.remove(PrefKey.keyFacilityDTO);
+    getStorage?.remove(PrefKey.keySavedCompanyDTO);
+    getStorage?.remove(PrefKey.keyIsDoNotAskAgain);
+    getStorage?.remove(PrefKey.keyIsDarkTheme);
     await getStorage?.erase();
+    // getStorage.write(PrefKey.keyLoggedUserDTO, null);
+    // getStorage.write(PrefKey.keySelectedUserDTO, null);
     Future.delayed(Duration.zero, () async {
-      Get.off(LoginPage(), binding: LoginBinding());
+      Get.offAllNamed(LoginPage.PATH);
     });
   }
 }

@@ -39,11 +39,11 @@ class ManageFamilyMemberController extends IBaseController {
     familyMemberList.clear();
     familyMemberRepository?.receiveData(AllUrl.getFamilyMembersUrl(loggedUserDTO?.loggedUserProfile?.userId ?? 0, ApiConstant.DEFAULT_PAGE_NUMBER, ApiConstant.PAGE_SIZE)).then((value) {
       if (value != null) {
-        if(relationList == null ||relationList!.isEmpty) {
+        if(relationList == null || relationList!.isEmpty) {
           generateRelationList();
         }
 
-        if(bloodGroupList == null ||bloodGroupList!.isEmpty) {
+        if(bloodGroupList == null || bloodGroupList!.isEmpty) {
           generateBloodGroupList();
         }
         for (FamilyMember f in value) {
