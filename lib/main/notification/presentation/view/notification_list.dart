@@ -31,22 +31,27 @@ class NotificationList extends GetView<NotificationListController> {
                 child: Expanded(
                   child: Stack(
                     children: [
-                      ListView.builder(
-                        itemCount: controller.notificationList.length,
-                        itemBuilder: (BuildContext context, int index) {
-                          return ItemNotification(
-                            controller.notificationList[index],
-                            onClickAction: () => {
-                              Get.toNamed(NotificationDetails.PATH, arguments: [
-                                {
-                                  NOTIFICATION_ID:
-                                  controller.notificationList[index].id
-                                }
-                              ])
-                            },
-                          );
-                        },
-                      ),
+                      Obx(() {
+                        return ListView.builder(
+                          itemCount: controller.notificationList.length,
+                          controller: controller.scrollController,
+                          itemBuilder: (BuildContext context, int index) {
+                            return ItemNotification(
+                              controller.notificationList[index],
+                              onClickAction: () =>
+                              {
+                                Get.toNamed(
+                                    NotificationDetails.PATH, arguments: [
+                                  {
+                                    NOTIFICATION_ID:
+                                    controller.notificationList[index].id
+                                  }
+                                ])
+                              },
+                            );
+                          },
+                        );
+                      }),
                       Visibility(
                           visible: controller.isLoading.value,
                           child:
