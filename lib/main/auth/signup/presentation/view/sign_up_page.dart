@@ -190,7 +190,7 @@ class SignUpPage extends GetView<SignUpController> {
                               child: CMEDTextField(
                                 textEditingController:
                                     controller.lastNameController,
-                                'label_last_name'.tr,
+                                'label_last_name_required'.tr,
                                 onSaved: (value) {
                                   controller.lastName = value!;
                                 },
@@ -221,7 +221,7 @@ class SignUpPage extends GetView<SignUpController> {
                                       horizontal: 12.0),
                                   child: CMEDDropdownItemView(
                                       controller.gender.value.labelEn ??
-                                          'label_gender'.tr, () {
+                                          'label_gender_required'.tr, () {
                                     CMEDDropdownDialog.showDropdownListDialog(
                                         'label_gender'.tr,
                                         controller.genderList,
@@ -239,7 +239,7 @@ class SignUpPage extends GetView<SignUpController> {
                                       horizontal: 12.0),
                                   child: CMEDDropdownItemView(
                                       controller.bloodGroup.value.labelEn ??
-                                          'label_blood_group'.tr, () {
+                                          'label_blood_group_required'.tr, () {
                                     CMEDDropdownDialog.showDropdownListDialog(
                                         'label_blood_group'.tr,
                                         controller.bloodGroupList,

@@ -56,7 +56,6 @@ class EditFamilyMemberController extends ManageFamilyMemberController {
     ageController = TextEditingController(text: familyMember.value.ageInText);
   }
 
-
   void _generateRelationList() {
     relationList?.clear();
     if (getStorage.read(MasterDataTypeConstant.TYPE_RELATION_KEY) != null) {
@@ -76,29 +75,29 @@ class EditFamilyMemberController extends ManageFamilyMemberController {
     }
   }
 
-  void _generateGenderList(){
-    try{
+  void _generateGenderList() {
+    try {
       genderList.clear();
-      for (GenderEnum g in GenderEnum.values){
-        if(g.value == familyMember.value.gender){
-          genderList.add(MasterDataDTO(value: g.value,labelEn: g.genderFull,isSelected: true));
-          gender.value = MasterDataDTO(value: g.value,labelEn: g.genderFull);
-        }else {
-          genderList.add(MasterDataDTO(value: g.value,labelEn: g.genderFull,isSelected: false));
+      for (GenderEnum g in GenderEnum.values) {
+        if (g.value == familyMember.value.gender) {
+          genderList.add(MasterDataDTO(value: g.value, labelEn: g.genderFull, isSelected: true));
+          gender.value = MasterDataDTO(value: g.value, labelEn: g.genderFull);
+        } else {
+          genderList.add(MasterDataDTO(value: g.value, labelEn: g.genderFull, isSelected: false));
         }
       }
-    }catch(e){
+    } catch (e) {
       debugPrint("e:$e");
     }
   }
 
   updateMember() {
-    if(isLoading.isTrue)return;
+    if (isLoading.isTrue) return;
     final isValid = formKey.currentState!.validate();
     if (!isValid) return;
     formKey.currentState!.save();
 
-    if(relationDTO.value.value == null){
+    if (relationDTO.value.value == null) {
       CMEDToastUtils.showErrorToast('Please select relationship.');
       return;
     }
@@ -119,9 +118,15 @@ class EditFamilyMemberController extends ManageFamilyMemberController {
     updatedMember.educationalQualificationObj = null;
     updatedMember.primaryOccupationObj = null;
     updatedMember.educationalQualification ??= 17;
+    if (updatedMember.firstNameBn?.isEmpty ?? true) {
+      updatedMember.firstNameBn = familyMember.value.firstNameEn;
+    }
+
+    if (updatedMember.lastNameBn?.isEmpty ?? true) {
+      updatedMember.lastNameBn = familyMember.value.lastNameBn;
+    }
 
     var data = jsonEncode(updatedMember); //for get json value
-
     familyMemberRepository?.updateFamilyMember(AllUrl.updateFamilyMemberUrl(familyMember.value.id!), updatedMember.toJson()).then((value) {
       if (value != null && value is FamilyMember) {
         getFamilyMember();
@@ -162,6 +167,4 @@ class EditFamilyMemberController extends ManageFamilyMemberController {
     }
     return null;
   }
-
-
 }

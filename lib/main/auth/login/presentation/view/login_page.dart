@@ -270,35 +270,38 @@ class LoginPage extends GetView<LoginController> {
                     ],
                   ),
 
-                  const SizedBox(
-                    height: 200.0,
-                  ),
-                  Stack(
-                    children: const [
-                      Padding(
-                        padding: EdgeInsets.only(right: 12.0),
-                        child: Align(
-                          // alignment: Alignment.bottomRight,
-                          alignment: AlignmentDirectional.topEnd,
-                          child: Text("FAQ",
-                              style: TextStyle(
-                                  color: CMEDColor.whiteColor,
-                                  fontSize: 14,
-                                  fontWeight: FontWeight.bold)),
+                  // const SizedBox(
+                  //   height: 200.0,
+                  // ),
+                  Visibility(
+                    visible: false,
+                    child: Stack(
+                      children: const [
+                        Padding(
+                          padding: EdgeInsets.only(right: 12.0),
+                          child: Align(
+                            // alignment: Alignment.bottomRight,
+                            alignment: AlignmentDirectional.topEnd,
+                            child: Text("FAQ",
+                                style: TextStyle(
+                                    color: CMEDColor.whiteColor,
+                                    fontSize: 14,
+                                    fontWeight: FontWeight.bold)),
+                          ),
                         ),
-                      ),
-                      Padding(
-                        padding: EdgeInsets.only(left: 12.0),
-                        child: Align(
-                          alignment: Alignment.bottomLeft,
-                          child: Text("Contact us",
-                              style: TextStyle(
-                                  color: CMEDColor.whiteColor,
-                                  fontSize: 14,
-                                  fontWeight: FontWeight.bold)),
+                        Padding(
+                          padding: EdgeInsets.only(left: 12.0),
+                          child: Align(
+                            alignment: Alignment.bottomLeft,
+                            child: Text("Contact us",
+                                style: TextStyle(
+                                    color: CMEDColor.whiteColor,
+                                    fontSize: 14,
+                                    fontWeight: FontWeight.bold)),
+                          ),
                         ),
-                      ),
-                    ],
+                      ],
+                    ),
                   ),
                 ],
               ),

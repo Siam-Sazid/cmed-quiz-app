@@ -74,20 +74,24 @@ class CMEDRightDrawer extends GetView<HomeController> {
                           mainAxisAlignment: MainAxisAlignment.spaceBetween,
                           crossAxisAlignment: CrossAxisAlignment.center,
                           children: [
-                            Padding(
-                              padding: const EdgeInsets.only(left: 24.0),
-                              child: Column(
-                                crossAxisAlignment: CrossAxisAlignment.start,
-                                children: [
-                                  Text(
-                                    controller.selectedUserDTO.value.getFullName(),
-                                    style: const TextStyle(fontSize: 14, color: CMEDColor.primaryColor, fontWeight: FontWeight.bold),
-                                  ),
-                                  Text(
-                                    'label_view_and_edit_profile'.tr,
-                                    style: const TextStyle(fontSize: 10, color: CMEDColor.primaryColor, fontWeight: FontWeight.normal),
-                                  ),
-                                ],
+                            Expanded(
+                              child: Padding(
+                                padding: const EdgeInsets.only(left: 24.0),
+                                child: Column(
+                                  crossAxisAlignment: CrossAxisAlignment.start,
+                                  children: [
+                                    Text(
+                                      controller.selectedUserDTO.value.getFullName(),
+                                      maxLines: 1,
+                                      overflow: TextOverflow.ellipsis,
+                                      style: const TextStyle(fontSize: 14, color: CMEDColor.primaryColor, fontWeight: FontWeight.bold,),
+                                    ),
+                                    Text(
+                                      'label_view_and_edit_profile'.tr,
+                                      style: const TextStyle(fontSize: 10, color: CMEDColor.primaryColor, fontWeight: FontWeight.normal),
+                                    ),
+                                  ],
+                                ),
                               ),
                             ),
                             const Padding(

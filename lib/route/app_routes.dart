@@ -104,8 +104,6 @@ class AppRoutes {
       name: SignUpPage.PATH,
       binding: SignUpBinding(),
       page: () => SignUpPage(),
-      transition: Transition.leftToRight,
-      transitionDuration: const Duration(milliseconds: 100),
     ));
     list.add(GetPage(name: ForgotPasswordPage.PATH,binding: ForgotPasswordBinding(), page: () => ForgotPasswordPage()));
     list.add(GetPage(name: ResetPasswordPage.PATH,binding: ResetPasswordBinding(), page: () => ResetPasswordPage()));
