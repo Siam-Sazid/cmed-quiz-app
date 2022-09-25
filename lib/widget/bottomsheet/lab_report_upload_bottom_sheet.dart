@@ -15,6 +15,7 @@ import '../../enum/file_upload_enum.dart';
 import '../../main/fileloader/domain/lab_report_prescriptionn_upload_request_dto.dart';
 import '../../main/healthrecord/domain/dto/lab_report_dto.dart';
 import '../../utils/color_util.dart';
+import '../../utils/date_utils.dart';
 import '../../utils/file_utils.dart';
 import '../cmed_birth_date_picker.dart';
 import '../cmed_white_elevated_button.dart';
@@ -38,7 +39,7 @@ class _LabReportUploadBottomSheet extends State<LabReportUploadBottomSheet> {
   TextEditingController labNameController = TextEditingController(text: '');
   var testName = '';
   var labName = '';
-  DateTime? selectedDate;
+  var selectedDate = DateTime.now().obs;
 
   @override
   Widget build(BuildContext context) {
@@ -162,10 +163,11 @@ class _LabReportUploadBottomSheet extends State<LabReportUploadBottomSheet> {
                         Padding(
                           padding: const EdgeInsets.symmetric(horizontal: 16.0, vertical: 0.0),
                           child: CMEDBirthDatePicker(
-                            hint: 'label_enter_date'.tr,
+                            title: CustomDateUtils.format(selectedDate.value.millisecondsSinceEpoch),
+                            hint: CustomDateUtils.format(selectedDate.value.millisecondsSinceEpoch),
                             isShowCurrentDate: true,
                             onDateSelect: (DateTime date) {
-                              selectedDate = date;
+                              selectedDate.value = date;
                               debugPrint("onDateSelect:$date");
                             },
                           ),
@@ -288,7 +290,7 @@ class _LabReportUploadBottomSheet extends State<LabReportUploadBottomSheet> {
         name:  FileUtils.getFileNameFromFile(selectedFile),
         reportName: testNameController.value.text,
         labName: labNameController.value.text,
-        reportDate: selectedDate?.millisecondsSinceEpoch??DateTime.now().millisecondsSinceEpoch,
+        reportDate: selectedDate.value.millisecondsSinceEpoch,
         fileType: FileUploadEnum.LAB_REPORT.name);
   }
 
