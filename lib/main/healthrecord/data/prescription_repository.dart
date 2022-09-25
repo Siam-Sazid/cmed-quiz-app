@@ -68,7 +68,9 @@ class PrescriptionRepository implements IPrescriptionBaseRepository {
     List<LabReportDTO>? labReportList;
     try {
       Response<GetPrescriptionResponseDTO?>? prescriptionResponse = await provider.receiveData(prescriptionPath);
+      debugPrint("LAB_REPORT_SIZE: ${prescriptionResponse?.body?.data?.length}");
       Response<GetLabReportResponseDTO?>? response = await labReportProvider.receiveData(labReportPath);
+      debugPrint("LAB_REPORT_SIZE: ${response?.body?.data?.length}");
       if (prescriptionResponse != null &&
           prescriptionResponse.status.hasError) {
         prescriptionList?.clear();

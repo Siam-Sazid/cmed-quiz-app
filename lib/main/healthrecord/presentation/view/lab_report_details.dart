@@ -53,7 +53,7 @@ class LabReportDetails extends GetView<LabReportDetailsController> {
                                   Padding(
                                       padding: const EdgeInsets.symmetric(
                                           vertical: 4, horizontal: 8),
-                                      child: Text(CustomDateUtils.format(controller.labReport.value.reportDate),
+                                      child: Text(CustomDateUtils.format(controller.labReport.value.getReportDate()),
                                           style: CMEDTextUtils
                                               .itemSubtitleTextStyle))
                                 ],

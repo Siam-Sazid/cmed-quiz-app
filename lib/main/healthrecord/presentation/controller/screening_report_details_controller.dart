@@ -152,8 +152,8 @@ class ScreeningReportDetailsController extends IBaseController {
               toastLength: Toast.LENGTH_LONG);
           isDownload.value = false;
         } else {
-          Share.shareFiles(
-            ['$_localPath/${_getFileName()}'],
+          var file = File('$_localPath/${_getFileName()}');
+          Share.shareFiles([file.path],
           );
         }
       }

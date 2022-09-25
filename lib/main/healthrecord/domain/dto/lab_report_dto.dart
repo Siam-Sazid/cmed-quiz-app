@@ -81,6 +81,14 @@ class LabReportDTO extends PrescriptionAndLabReportBaseDto {
     return data;
   }
 
+  int? getReportDate(){
+    if(fileType?.toUpperCase() == LAB_REPORT) {
+      return reportDate;
+    } else {
+      return prescriptionDate;
+    }
+  }
+
   static List<LabReportDTO> listFromJson(list) =>
       List<LabReportDTO>.from(list.map((x) => LabReportDTO.fromJson(x)));
 
