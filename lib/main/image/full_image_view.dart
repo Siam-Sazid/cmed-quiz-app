@@ -1,5 +1,6 @@
+import 'dart:io';
+
 import 'package:cached_network_image/cached_network_image.dart';
-import 'package:cmed_user_app_flutter/env/environment.dart';
 import 'package:cmed_user_app_flutter/main/image/full_image_controller.dart';
 import 'package:cmed_user_app_flutter/utils/color_util.dart';
 import 'package:flutter/material.dart';
@@ -39,10 +40,8 @@ class FullImageView extends GetView<FullImageController> {
                       maxScale: PhotoViewComputedScale.covered * 3.5,
                       initialScale: PhotoViewComputedScale.contained,
                       basePosition: Alignment.center,
-                      imageProvider: CachedNetworkImageProvider(
-                        controller.imageUrl.value,
-                      ),
-                    ),
+                      imageProvider: _getImageProvider()),
+
                   ),
                 ),
               ),
@@ -53,5 +52,13 @@ class FullImageView extends GetView<FullImageController> {
         ),
       ),
     );
+  }
+
+  ImageProvider? _getImageProvider(){
+    if( controller.isLocalFile.value) {
+      return FileImage(File(controller.imageUrl.value));
+    }else {
+      return CachedNetworkImageProvider(controller.imageUrl.value,);
+    }
   }
 }

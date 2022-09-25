@@ -14,8 +14,8 @@ class FullImageController extends IBaseController{
   void onInit() {
     super.onInit();
     imageUrl.value = argumentData[0][FULL_IMAGE_URL];
-    if(argumentData[0][IS_LOCAL_IAMGE]!=null) {
-      isLocalFile.value = argumentData[0][IS_LOCAL_IAMGE];
+    if(argumentData[1][IS_LOCAL_IAMGE]!=null) {
+      isLocalFile.value = argumentData[1][IS_LOCAL_IAMGE];
     }
   }
   

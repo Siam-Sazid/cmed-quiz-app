@@ -28,9 +28,9 @@ class PrescriptionDetails extends GetView<PrescriptionDetailsController> {
               height: 8,
             ),
             Expanded(
-              child: Obx(
-                () => Stack(alignment: Alignment.center, children: [
-                  Visibility(
+              child:
+                 Stack(alignment: Alignment.center, children: [
+                  Obx(() => Visibility(
                       visible: controller.filePath.value.isNotEmpty && controller.noDataAvailable.isFalse,
                       child: PDFView(
                         filePath: File(controller.filePath.value).path,
@@ -45,15 +45,15 @@ class PrescriptionDetails extends GetView<PrescriptionDetailsController> {
                           print('$page: ${error.toString()}');
                         },
                         onViewCreated: (PDFViewController pdfViewController) {},
-                      )),
-                  Visibility(
+                      )),),
+      Obx(() =>   Visibility(
                       visible: controller.isLoading.value,
-                      child: const CircularProgressIndicator()),
-                  Visibility(
+                      child: const CircularProgressIndicator()),),
+                   Obx(() => Visibility(
                       visible: controller.noDataAvailable.value,
-                      child: NoDataView())
+                      child: NoDataView()))
                 ]),
-              ),
+
             ),
             Row(
               children: [

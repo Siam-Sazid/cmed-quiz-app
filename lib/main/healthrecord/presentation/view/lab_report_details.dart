@@ -7,6 +7,7 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
 import '../../../../widget/cmed_header_with_back.dart';
+import '../../../../widget/cmed_header_without_back.dart';
 import '../../../../widget/cmed_white_elevated_icon_button.dart';
 import '../controller/lab_report_details_controller.dart';
 
@@ -115,8 +116,13 @@ class LabReportDetails extends GetView<LabReportDetailsController> {
                         Visibility(
                           visible: !controller.isLoading.value &&
                               controller.isPreviewAvailable.value,
-                          child: Image.file(
-                            File(controller.imageUri.value),
+                          child: InkWell(
+                            child: Image.file(
+                              File(controller.imageUri.value),
+                            ),
+                            onTap: (){
+                              CMEDHeaderWithoutBack.goToFullImageView(controller.imageUri.value,isFile: true);
+                            },
                           ),
                         ),
                         Visibility(

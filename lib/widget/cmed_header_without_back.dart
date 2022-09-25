@@ -165,6 +165,9 @@ class CMEDHeaderWithoutBack extends BaseStatelessWidget {
         arguments: [
           {
             FULL_IMAGE_URL:imageUrl
+          },
+          {
+            IS_LOCAL_IAMGE:isFile??false
           }
         ]);
   }
