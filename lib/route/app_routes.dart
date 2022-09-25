@@ -21,6 +21,8 @@ import 'package:cmed_user_app_flutter/main/healthscreening/binding/bmi_input_bin
 import 'package:cmed_user_app_flutter/main/healthscreening/binding/screening_report_home_binding.dart';
 import 'package:cmed_user_app_flutter/main/healthscreening/binding/temp_input_binding.dart';
 import 'package:cmed_user_app_flutter/main/healthscreening/presentation/view/oxygen_saturation_input_page.dart';
+import 'package:cmed_user_app_flutter/main/image/full_image_binding.dart';
+import 'package:cmed_user_app_flutter/main/image/full_image_view.dart';
 import 'package:cmed_user_app_flutter/main/notification/bindings/notification_details_binding.dart';
 import 'package:cmed_user_app_flutter/main/notification/presentation/view/notification_details.dart';
 import 'package:cmed_user_app_flutter/main/notification/presentation/view/notification_list.dart';
@@ -158,6 +160,7 @@ class AppRoutes {
 
     list.add(GetPage(name: DeleteAccount.PATH, binding: SettingsBinding(), page: () => DeleteAccount()));
     list.add(GetPage(name: AddressDetailsPage.PATH, binding: AddressDetailsBinding(), page: () => AddressDetailsPage()));
+    list.add(GetPage(name: FullImageView.PATH, binding: FullImageBinding(), page: () => FullImageView()));
 
     return list;
   }

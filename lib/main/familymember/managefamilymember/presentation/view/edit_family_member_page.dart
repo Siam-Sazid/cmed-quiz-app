@@ -2,6 +2,7 @@ import 'package:age_calculator/age_calculator.dart';
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:cmed_user_app_flutter/main/masterdata/utils/master_data_constant.dart';
 import 'package:cmed_user_app_flutter/utils/toast_utils.dart';
+import 'package:cmed_user_app_flutter/widget/cmed_header_without_back.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_svg/flutter_svg.dart';
@@ -58,22 +59,28 @@ class EditFamilyMemberPage extends GetView<EditFamilyMemberController> {
                                 Row(
                                   mainAxisAlignment: MainAxisAlignment.center,
                                   children: [
-                                    CachedNetworkImage(
-                                      imageUrl: controller.familyMember.value.getPhotoUrl(),
-                                      imageBuilder: (context, imageProvider) => Container(
-                                        width: Utils.DEFAULT_PROFILE_IMAGE_SIZE_LARGE,
-                                        height: Utils.DEFAULT_PROFILE_IMAGE_SIZE_LARGE,
-                                        decoration: BoxDecoration(
-                                          shape: BoxShape.circle,
-                                          color: Colors.grey.shade100,
-                                          image: DecorationImage(image: imageProvider, fit: BoxFit.cover),
+                                    InkWell(
+                                      onTap: (){
+                                        if(controller.familyMember.value.getPhotoUrl().isEmpty)return;
+                                        CMEDHeaderWithoutBack.goToFullImageView(controller.familyMember.value.getPhotoUrl());
+                                      },
+                                      child: CachedNetworkImage(
+                                        imageUrl: controller.familyMember.value.getPhotoUrl(),
+                                        imageBuilder: (context, imageProvider) => Container(
+                                          width: Utils.DEFAULT_PROFILE_IMAGE_SIZE_LARGE,
+                                          height: Utils.DEFAULT_PROFILE_IMAGE_SIZE_LARGE,
+                                          decoration: BoxDecoration(
+                                            shape: BoxShape.circle,
+                                            color: Colors.grey.shade100,
+                                            image: DecorationImage(image: imageProvider, fit: BoxFit.cover),
+                                          ),
                                         ),
+                                        placeholder: (context, url) => SvgPicture.asset(
+                                          "assets/images/default_user.svg",
+                                          width: Utils.DEFAULT_PROFILE_IMAGE_SIZE_LARGE,
+                                        ),
+                                        errorWidget: (context, url, error) => SvgPicture.asset("assets/images/default_user.svg", width: Utils.DEFAULT_PROFILE_IMAGE_SIZE_LARGE),
                                       ),
-                                      placeholder: (context, url) => SvgPicture.asset(
-                                        "assets/images/default_user.svg",
-                                        width: Utils.DEFAULT_PROFILE_IMAGE_SIZE_LARGE,
-                                      ),
-                                      errorWidget: (context, url, error) => SvgPicture.asset("assets/images/default_user.svg", width: Utils.DEFAULT_PROFILE_IMAGE_SIZE_LARGE),
                                     ),
                                   ],
                                 ),

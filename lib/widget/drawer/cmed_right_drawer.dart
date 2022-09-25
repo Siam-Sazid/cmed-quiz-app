@@ -7,6 +7,7 @@ import 'package:cmed_user_app_flutter/main/profile/presentation/view/personal_pr
 import 'package:cmed_user_app_flutter/main/settings/presentation/view/settings.dart';
 import 'package:cmed_user_app_flutter/utils/color_util.dart';
 import 'package:cmed_user_app_flutter/utils/utils.dart';
+import 'package:cmed_user_app_flutter/widget/cmed_header_without_back.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:get/get.dart';
@@ -45,21 +46,27 @@ class CMEDRightDrawer extends GetView<HomeController> {
                       ),
                       Align(
                         alignment: Alignment.centerLeft,
-                        child: Padding(
-                          padding: const EdgeInsets.symmetric(vertical: 8, horizontal: 24),
-                          child: CachedNetworkImage(
-                            imageUrl: controller.selectedUserDTO.value.loggedUserProfile?.getProfilePhotoUrl() ?? '',
-                            imageBuilder: (context, imageProvider) => Container(
-                              width: Utils.DEFAULT_PROFILE_IMAGE_SIZE,
-                              height: Utils.DEFAULT_PROFILE_IMAGE_SIZE,
-                              decoration: BoxDecoration(
-                                shape: BoxShape.circle,
-                                color: Colors.grey.shade100,
-                                image: DecorationImage(image: imageProvider, fit: BoxFit.cover),
+                        child: InkWell(
+                          onTap: (){
+                            if((controller.selectedUserDTO.value.loggedUserProfile?.getProfilePhotoUrl()??'').isEmpty)return;
+                           CMEDHeaderWithoutBack.goToFullImageView(controller.selectedUserDTO.value.loggedUserProfile?.getProfilePhotoUrl());
+                          },
+                          child: Padding(
+                            padding: const EdgeInsets.symmetric(vertical: 8, horizontal: 24),
+                            child: CachedNetworkImage(
+                              imageUrl: controller.selectedUserDTO.value.loggedUserProfile?.getProfilePhotoUrl() ?? '',
+                              imageBuilder: (context, imageProvider) => Container(
+                                width: Utils.DEFAULT_PROFILE_IMAGE_SIZE,
+                                height: Utils.DEFAULT_PROFILE_IMAGE_SIZE,
+                                decoration: BoxDecoration(
+                                  shape: BoxShape.circle,
+                                  color: Colors.grey.shade100,
+                                  image: DecorationImage(image: imageProvider, fit: BoxFit.cover),
+                                ),
                               ),
+                              placeholder: (context, url) => SvgPicture.asset("assets/images/default_user.svg"),
+                              errorWidget: (context, url, error) => SvgPicture.asset("assets/images/default_user.svg"),
                             ),
-                            placeholder: (context, url) => SvgPicture.asset("assets/images/default_user.svg"),
-                            errorWidget: (context, url, error) => SvgPicture.asset("assets/images/default_user.svg"),
                           ),
                         ),
                       ),
