@@ -1,12 +1,12 @@
 import 'dart:io';
 
 import 'package:cmed_user_app_flutter/widget/cmed_white_elevated_icon_button.dart';
-import 'package:cmed_user_app_flutter/widget/no_data_available.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_pdfview/flutter_pdfview.dart';
 import 'package:get/get.dart';
 
 import '../../../../widget/cmed_header_with_back.dart';
+import '../../../../widget/no_data_available_without_expanded.dart';
 import '../controller/prescription_details_controller.dart';
 
 class PrescriptionDetails extends GetView<PrescriptionDetailsController> {
@@ -28,49 +28,47 @@ class PrescriptionDetails extends GetView<PrescriptionDetailsController> {
               height: 8,
             ),
             Expanded(
-              child:
-                 Stack(alignment: Alignment.center, children: [
-                  Obx(() => Visibility(
-                      visible: controller.filePath.value.isNotEmpty && controller.noDataAvailable.isFalse,
+              child: Stack(alignment: Alignment.center, children: [
+                Obx(
+                  () => Visibility(
+                      visible:  controller.isLoading.isFalse && controller.noDataAvailable.isFalse,
                       child: PDFView(
-                        filePath: File(controller.filePath.value).path,
+                        filePath: File(controller.filePath.value).toString(),
                         enableSwipe: true,
                         autoSpacing: false,
                         pageFling: true,
-                        onRender: (_pages) {},
+                        onRender: (_pages) {
+                          debugPrint("_pages:$_pages");
+                        },
                         onError: (error) {
-                          print(error.toString());
+                          debugPrint(error.toString());
                         },
                         onPageError: (page, error) {
-                          print('$page: ${error.toString()}');
+                          debugPrint('$page: ${error.toString()}');
                         },
-                        onViewCreated: (PDFViewController pdfViewController) {},
-                      )),),
-      Obx(() =>   Visibility(
-                      visible: controller.isLoading.value,
-                      child: const CircularProgressIndicator()),),
-                   Obx(() => Visibility(
-                      visible: controller.noDataAvailable.value,
-                      child: NoDataView()))
-                ]),
+                        onViewCreated: (PDFViewController pdfViewController) {
+                          debugPrint("pdfViewController:$pdfViewController");
+                        },
+                      )),
+                ),
+                Obx(
+                  () => Visibility(visible: controller.isLoading.value, child: const CircularProgressIndicator()),
+                ),
+                Obx(() => Visibility(visible: controller.noDataAvailable.value, child: NoDataViewWithoutExpanded(),)),
 
+              ]),
             ),
             Row(
               children: [
                 Expanded(
                     child: Padding(
-                        padding: const EdgeInsets.symmetric(
-                            vertical: 12.0, horizontal: 12.0),
-                        child: CMEDWhiteIconElevatedButton('label_download'.tr,
-                            () {
+                        padding: const EdgeInsets.symmetric(vertical: 12.0, horizontal: 12.0),
+                        child: CMEDWhiteIconElevatedButton('label_download'.tr, () {
                           controller.download();
                         }, Icons.calendar_today_outlined))),
                 Expanded(
                     child: Padding(
-                        padding: const EdgeInsets.symmetric(
-                            vertical: 4.0, horizontal: 12.0),
-                        child: CMEDWhiteIconElevatedButton('label_share'.tr,
-                            () => {controller.shareFile()}, Icons.share))),
+                        padding: const EdgeInsets.symmetric(vertical: 4.0, horizontal: 12.0), child: CMEDWhiteIconElevatedButton('label_share'.tr, () => {controller.shareFile()}, Icons.share))),
               ],
             ),
           ],
