@@ -3,7 +3,9 @@ import 'package:cmed_user_app_flutter/base/base_stateless_widget.dart';
 import 'package:cmed_user_app_flutter/utils/utils.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
+import 'package:get/get.dart';
 import '../main/auth/login/domain/dto/user_dto.dart';
+import '../main/image/full_image_view.dart';
 import '../utils/color_util.dart';
 import '../utils/text_utils.dart';
 
@@ -41,22 +43,28 @@ class CMEDHeaderWithoutBack extends BaseStatelessWidget {
       ),
       child: Row(
         children: [
-          Padding(
-            padding: const EdgeInsets.all(8),
-            child: CachedNetworkImage(
-              imageUrl: selectedUserDTO.loggedUserProfile?.getProfilePhotoUrl() ?? '',
-              imageBuilder: (context, imageProvider) => Container(
-                width: Utils.DEFAULT_PROFILE_IMAGE_SIZE,
-                height: Utils.DEFAULT_PROFILE_IMAGE_SIZE,
-                decoration: BoxDecoration(
-                  shape: BoxShape.circle,
-                  color: Colors.grey.shade100,
-                  image: DecorationImage(
-                      image: imageProvider, fit: BoxFit.cover),
+          InkWell(
+            onTap: (){
+              if((selectedUserDTO.loggedUserProfile?.getProfilePhotoUrl()??'').isEmpty)return;
+             goToFullImageView(selectedUserDTO.loggedUserProfile?.getProfilePhotoUrl());
+            },
+            child: Padding(
+              padding: const EdgeInsets.all(8),
+              child: CachedNetworkImage(
+                imageUrl: selectedUserDTO.loggedUserProfile?.getProfilePhotoUrl() ?? '',
+                imageBuilder: (context, imageProvider) => Container(
+                  width: Utils.DEFAULT_PROFILE_IMAGE_SIZE,
+                  height: Utils.DEFAULT_PROFILE_IMAGE_SIZE,
+                  decoration: BoxDecoration(
+                    shape: BoxShape.circle,
+                    color: Colors.grey.shade100,
+                    image: DecorationImage(
+                        image: imageProvider, fit: BoxFit.cover),
+                  ),
                 ),
+                placeholder: (context, url) => SvgPicture.asset("assets/images/default_user.svg"),
+                errorWidget: (context, url, error) => SvgPicture.asset("assets/images/default_user.svg"),
               ),
-              placeholder: (context, url) => SvgPicture.asset("assets/images/default_user.svg"),
-              errorWidget: (context, url, error) => SvgPicture.asset("assets/images/default_user.svg"),
             ),
           ),
           Expanded(
@@ -151,4 +159,17 @@ class CMEDHeaderWithoutBack extends BaseStatelessWidget {
       ),
     );
   }
+
+  static void goToFullImageView(String? imageUrl,{bool? isFile = false}){
+    Get.toNamed(FullImageView.PATH,
+        arguments: [
+          {
+            FULL_IMAGE_URL:imageUrl
+          }
+        ]);
+  }
 }
+
+
+const String FULL_IMAGE_URL = 'full_image_url';
+const String IS_LOCAL_IAMGE = 'is_local_file';

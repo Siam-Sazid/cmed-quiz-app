@@ -112,89 +112,95 @@ class FamilyMemberListBottomSheet extends BaseStatelessWidget {
               const SizedBox(
                 height: 4,
               ),
-              InkWell(
-                onTap: () {
-                  Get.back();
-                  Get.toNamed(ManageFamilyMemberPage.PATH);
-                },
-                child: Row(
-                  crossAxisAlignment: CrossAxisAlignment.center,
-                  children: [
-                    const SizedBox(
-                      width: 24,
-                    ),
-                    AvatarGlow(
-                      glowColor: CMEDColor.primaryColor,
-                      endRadius: 24.0,
-                      showTwoGlows: true,
-                      repeat: true,
-                      repeatPauseDuration: const Duration(milliseconds: 200),
-                      child: Material(
-                        // Replace this child with your own
-                        elevation: 4.0,
-                        shape: const CircleBorder(),
-                        shadowColor: CMEDColor.primaryColor,
-                        child: CircleAvatar(
-                          backgroundColor: Colors.white,
-                          radius: 20.0,
-                          child: SvgPicture.asset(
-                            "assets/images/familymember/ic_manage_family_member.svg",
+              Visibility(
+                visible: (familyMemberList?.length??0).isGreaterThan(0),
+                child: InkWell(
+                  onTap: () {
+                    Get.back();
+                    Get.toNamed(ManageFamilyMemberPage.PATH);
+                  },
+                  child: Row(
+                    crossAxisAlignment: CrossAxisAlignment.center,
+                    children: [
+                      const SizedBox(
+                        width: 24,
+                      ),
+                      AvatarGlow(
+                        glowColor: CMEDColor.primaryColor,
+                        endRadius: 24.0,
+                        showTwoGlows: true,
+                        repeat: true,
+                        repeatPauseDuration: const Duration(milliseconds: 200),
+                        child: Material(
+                          // Replace this child with your own
+                          elevation: 4.0,
+                          shape: const CircleBorder(),
+                          shadowColor: CMEDColor.primaryColor,
+                          child: CircleAvatar(
+                            backgroundColor: Colors.white,
+                            radius: 20.0,
+                            child: SvgPicture.asset(
+                              "assets/images/familymember/ic_manage_family_member.svg",
+                            ),
                           ),
                         ),
                       ),
-                    ),
-                    const SizedBox(
-                      width: 4,
-                    ),
-                    Text(
-                      'label_manage_family_member'.tr,
-                      style: const TextStyle(color: CMEDColor.blackColor, fontSize: 12, fontWeight: FontWeight.bold),
-                    ),
-                  ],
+                      const SizedBox(
+                        width: 4,
+                      ),
+                      Text(
+                        'label_manage_family_member'.tr,
+                        style: const TextStyle(color: CMEDColor.blackColor, fontSize: 12, fontWeight: FontWeight.bold),
+                      ),
+                    ],
+                  ),
                 ),
               ),
               const SizedBox(
                 height: 4,
               ),
-              InkWell(
-                onTap: () {
-                  Get.back();
-                  Get.toNamed(AddFamilyMemberPage.PATH);
-                },
-                child: Row(
-                  crossAxisAlignment: CrossAxisAlignment.center,
-                  children: [
-                    const SizedBox(
-                      width: 24,
-                    ),
-                    AvatarGlow(
-                      glowColor: CMEDColor.primaryColor,
-                      endRadius: 24.0,
-                      showTwoGlows: true,
-                      repeat: true,
-                      repeatPauseDuration: const Duration(milliseconds: 200),
-                      child: Material(
-                        // Replace this child with your own
-                        elevation: 4.0,
-                        shape: const CircleBorder(),
-                        shadowColor: CMEDColor.primaryColor,
-                        child: CircleAvatar(
-                          backgroundColor: Colors.white,
-                          radius: 20.0,
-                          child: SvgPicture.asset(
-                            "assets/images/familymember/ic_add_user.svg",
+              Visibility(
+                visible: (familyMemberList?.length?? 0).isLowerThan(10),
+                child: InkWell(
+                  onTap: () {
+                    Get.back();
+                    Get.toNamed(AddFamilyMemberPage.PATH);
+                  },
+                  child: Row(
+                    crossAxisAlignment: CrossAxisAlignment.center,
+                    children: [
+                      const SizedBox(
+                        width: 24,
+                      ),
+                      AvatarGlow(
+                        glowColor: CMEDColor.primaryColor,
+                        endRadius: 24.0,
+                        showTwoGlows: true,
+                        repeat: true,
+                        repeatPauseDuration: const Duration(milliseconds: 200),
+                        child: Material(
+                          // Replace this child with your own
+                          elevation: 4.0,
+                          shape: const CircleBorder(),
+                          shadowColor: CMEDColor.primaryColor,
+                          child: CircleAvatar(
+                            backgroundColor: Colors.white,
+                            radius: 20.0,
+                            child: SvgPicture.asset(
+                              "assets/images/familymember/ic_add_user.svg",
+                            ),
                           ),
                         ),
                       ),
-                    ),
-                    const SizedBox(
-                      width: 4,
-                    ),
-                    Text(
-                      'label_add_new_member'.tr,
-                      style: const TextStyle(color: CMEDColor.blackColor, fontSize: 12, fontWeight: FontWeight.bold),
-                    ),
-                  ],
+                      const SizedBox(
+                        width: 4,
+                      ),
+                      Text(
+                        'label_add_new_member'.tr,
+                        style: const TextStyle(color: CMEDColor.blackColor, fontSize: 12, fontWeight: FontWeight.bold),
+                      ),
+                    ],
+                  ),
                 ),
               ),
               const SizedBox(

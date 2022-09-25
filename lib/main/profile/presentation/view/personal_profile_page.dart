@@ -12,6 +12,7 @@ import 'package:percent_indicator/linear_percent_indicator.dart';
 import '../../../../utils/color_util.dart';
 import '../../../../utils/text_utils.dart';
 import '../../../../widget/cmed_header_with_back_without_username.dart';
+import '../../../../widget/cmed_header_without_back.dart';
 import '../../../../widget/dialog/cmed_dropdown_dialog.dart';
 import '../../../../widget/dialog/cmed_file_upload_download_dialog.dart';
 import '../../../../widget/dialog/cmed_input_dialog.dart';
@@ -69,19 +70,25 @@ class PersonalProfilePage extends GetView<PersonalProfileController> {
                                           ),
                                           Obx(() => Expanded(
                                                 flex: 1,
-                                                child: CachedNetworkImage(
-                                                  imageUrl: controller.userProfile.value.getProfilePhotoUrl(),
-                                                  imageBuilder: (context, imageProvider) => Container(
-                                                    width: 80.0,
-                                                    height: 80.0,
-                                                    decoration: BoxDecoration(
-                                                      shape: BoxShape.circle,
-                                                      color: Colors.grey.shade100,
-                                                      image: DecorationImage(image: imageProvider, fit: BoxFit.cover),
+                                                child: InkWell(
+                                                  onTap: (){
+                                                    if(controller.userProfile.value.getProfilePhotoUrl().isEmpty)return;
+                                                    CMEDHeaderWithoutBack.goToFullImageView(controller.userProfile.value.getProfilePhotoUrl());
+                                                  },
+                                                  child: CachedNetworkImage(
+                                                    imageUrl: controller.userProfile.value.getProfilePhotoUrl(),
+                                                    imageBuilder: (context, imageProvider) => Container(
+                                                      width: 80.0,
+                                                      height: 80.0,
+                                                      decoration: BoxDecoration(
+                                                        shape: BoxShape.circle,
+                                                        color: Colors.grey.shade100,
+                                                        image: DecorationImage(image: imageProvider, fit: BoxFit.cover),
+                                                      ),
                                                     ),
+                                                    placeholder: (context, url) => SvgPicture.asset("assets/images/default_user.svg"),
+                                                    errorWidget: (context, url, error) => SvgPicture.asset("assets/images/default_user.svg"),
                                                   ),
-                                                  placeholder: (context, url) => SvgPicture.asset("assets/images/default_user.svg"),
-                                                  errorWidget: (context, url, error) => SvgPicture.asset("assets/images/default_user.svg"),
                                                 ),
                                               )),
                                         ],

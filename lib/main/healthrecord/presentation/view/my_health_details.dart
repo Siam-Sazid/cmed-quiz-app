@@ -1,5 +1,4 @@
 import 'package:cmed_user_app_flutter/utils/color_util.dart';
-import 'package:cmed_user_app_flutter/widget/no_data_available.dart';
 import 'package:fl_chart/fl_chart.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
