@@ -160,10 +160,7 @@ class FamilyMemebrOtpVerificationCodePage extends GetView<FamilyMemberOtpVerific
                                   if (controller.tokenMatch.value == 'true') {
                                     if (controller.isExistingUser == 'true') {
                                       Future.delayed(Duration.zero, () async {
-                                        Get.off(
-                                          HomePage(),
-                                          binding: HomeBinding(),
-                                        );
+                                        Get.offAllNamed(HomePage.PATH);
                                       });
                                     } else {
                                       Future.delayed(Duration.zero, () async {

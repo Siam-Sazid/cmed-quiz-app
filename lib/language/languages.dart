@@ -344,7 +344,8 @@ class Languages extends Translations {
           'error_message_user_already_registered_with_this_phone_number': 'User already registered with this phone number',
           'label_didnt_get_code': 'Didn’t get the code?',
           'label_do_you_have_diabetes': 'Do you have diabetes?*',
-          'label_are_you_hypertensive': 'Are you hypertensive?*'
+          'label_are_you_hypertensive': 'Are you hypertensive?*',
+          'label_session_expire': 'Your session has been expired. Please logout and login again.',
         },
         'bn_BD': {
           'greeting': 'হ্যালো',
@@ -680,7 +681,8 @@ class Languages extends Translations {
           'error_message_user_already_registered_with_this_phone_number': 'User already registered with this phone number',
           'label_didnt_get_code': 'Didn’t get the code?',
           'label_do_you_have_diabetes': 'Do you have diabetes?*',
-          'label_are_you_hypertensive': 'Are you hypertensive?*'
+          'label_are_you_hypertensive': 'Are you hypertensive?*',
+          'label_session_expire': 'Your session has been expired. Please logout and login again.',
         },
       };
 }
