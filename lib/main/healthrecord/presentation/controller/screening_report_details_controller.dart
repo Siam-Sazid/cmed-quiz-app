@@ -26,6 +26,7 @@ class ScreeningReportDetailsController extends IBaseController {
   var isDownload = false.obs;
 
   late String _localPath;
+  String _fileName = "";
   final ReceivePort _port = ReceivePort();
 
   final IScreeningReportBaseRepository repository;
@@ -37,6 +38,7 @@ class ScreeningReportDetailsController extends IBaseController {
     super.onInit();
     screeningReport.value = argumentData[0]['screeningReport'];
     debugPrint(screeningReport.value.toString());
+    _fileName = _getFileName();
     _bindBackgroundIsolate();
     FlutterDownloader.registerCallback(downloadCallback, step: 1);
     _prepare();
@@ -69,7 +71,7 @@ class ScreeningReportDetailsController extends IBaseController {
       savedDir: _localPath,
       requiresStorageNotLow: false,
       saveInPublicStorage: isDownload.value,
-      fileName: _getFileName(),
+      fileName: _fileName,
       showNotification: isDownload.value,
       // show download progress in status bar (for Android)
       openFileFromNotification: isDownload.value,
@@ -154,7 +156,7 @@ class ScreeningReportDetailsController extends IBaseController {
           isDownload.value = false;
         } else {
           Share.shareFiles(
-            ['$_localPath/${_getFileName()}'],
+            ['$_localPath/$_fileName'],
           );
         }
       } else if (status.value == DownloadTaskStatus.failed.value) {
