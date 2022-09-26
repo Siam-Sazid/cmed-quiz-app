@@ -2,6 +2,7 @@ import 'dart:convert';
 
 import 'package:get/get.dart';
 
+import '../../../../appinfo/app_info.dart';
 import '../../../../base/base_controller.dart';
 import '../../../../base/base_repositroy.dart';
 import '../../../../prefkey/pref_key.dart';
@@ -15,12 +16,18 @@ class SettingsController extends IBaseController {
   var companyDropdownList = <MasterDataDTO>[].obs;
   var companyList = <CompanyDTO>[].obs;
 
+  var appVersionCode = '2.0.0'.obs;
+
+
   SettingsController({required this.repository});
 
   @override
   void onInit() {
     super.onInit();
     getCompany();
+    AppInfo.getVersionWithBuildNumber().then((value) => {
+      appVersionCode.value = value,
+    });
   }
 
   getCompany() {

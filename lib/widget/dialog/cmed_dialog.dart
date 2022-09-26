@@ -9,14 +9,13 @@ class CMEDDialogs {
       {String? positiveButtonText,String? negativeButtonText,Function? onPositiveButtonClick, Function? onNegativeButtonClick,String? centerImageUrl}) {
     Get.defaultDialog(
         title: titleText,
-        titlePadding:
-            const EdgeInsets.symmetric(horizontal: 16.0, vertical: 16),
+        radius: 0,
+        titlePadding: const EdgeInsets.symmetric(horizontal: 16.0, vertical: 16),
         titleStyle: CMEDTextUtils.alertTitleTextStyle,
         content: Column(
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
-            SvgPicture.asset(
-                centerImageUrl ?? ''),
+            SvgPicture.asset(centerImageUrl ?? ''),
             const SizedBox(
               height: 16,
             ),

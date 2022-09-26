@@ -21,7 +21,7 @@ class CMEDInputDialogs {
     List<TextInputFormatter>? inputFormatters,
   }) {
     Get.defaultDialog(
-        radius: 4,
+        radius: 0,
         backgroundColor: Colors.grey.shade100,
         title: titleText,
         titlePadding: const EdgeInsets.symmetric(horizontal: 16.0, vertical: 8.0),
@@ -110,7 +110,7 @@ class CMEDInputDialogs {
     TextEditingController? heightInchController,
   }) {
     Get.defaultDialog(
-      radius: 4,
+      radius: 0,
       backgroundColor: Colors.grey.shade100,
       title: 'label_edit_height'.tr,
       titlePadding: const EdgeInsets.symmetric(horizontal: 16.0, vertical: 8.0),

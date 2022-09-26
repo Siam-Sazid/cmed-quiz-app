@@ -15,7 +15,7 @@ class CMEDFileUploadDownloadDialogs {
     Function? onClickButton,
   }) {
     Get.defaultDialog(
-        radius: 4,
+        radius: 0,
         backgroundColor: Colors.grey.shade100,
         title: titleText,
         titlePadding: const EdgeInsets.symmetric(horizontal: 16.0, vertical: 8.0),
@@ -52,87 +52,105 @@ class _SingleFileUploadContentState extends State<SingleFileUploadContent> {
             crossAxisAlignment: CrossAxisAlignment.start,
             mainAxisAlignment: MainAxisAlignment.center,
             children: [
-              Padding(
-                padding: const EdgeInsets.all(8.0),
-                child: InkWell(
-                  onTap: () {
-                    FileUtils.takePhoto(ImageSource.camera, (File data) {
-                      selectedFile = data;
-                      setState(() {
-                        debugPrint("selectedFile from camera:${selectedFile?.path}");
-                      });
-                    });
-                  },
-                  child: Row(
-                    crossAxisAlignment: CrossAxisAlignment.center,
-                    mainAxisAlignment: MainAxisAlignment.start,
-                    children: [
-                      Expanded(
-                        flex: 1,
-                        child: SvgPicture.asset(
-                          // width: 48.0,
-                          "assets/images/icon_camera.svg",
-                        ),
-                      ),
-                      Expanded(
-                          flex: 7,
+              Row(
+                crossAxisAlignment: CrossAxisAlignment.center,
+                mainAxisAlignment: MainAxisAlignment.center,
+                children: [
+                  Expanded(
+                    child: Padding(
+                      padding: const EdgeInsets.all(8.0),
+                      child: Card(
+                        shadowColor: CMEDColor.primaryColor,
+                        elevation: 2,
+                        child: InkWell(
+                          onTap: () {
+                            FileUtils.takePhoto(ImageSource.camera, (File data) {
+                              selectedFile = data;
+                              setState(() {
+                                debugPrint("selectedFile from camera:${selectedFile?.path}");
+                              });
+                            });
+                          },
                           child: Padding(
-                            padding: const EdgeInsets.only(left: 4),
-                            child: Text('label_take_photo'.tr,
-                                style: const TextStyle(
-                                  fontSize: 12,
-                                  color: CMEDColor.blackColor,
-                                  fontWeight: FontWeight.bold,
-                                )),
-                          )),
-                    ],
-                  ),
-                ),
-              ),
-              Padding(
-                padding: const EdgeInsets.all(8.0),
-                child: InkWell(
-                  onTap: () {
-                    FileUtils.takePhoto(ImageSource.gallery, (File data) {
-                      selectedFile = data;
-                      setState(() {
-                        debugPrint("selectedFile from gallery:${selectedFile?.path}");
-                      });
-                    });
-                  },
-                  child: Row(
-                    crossAxisAlignment: CrossAxisAlignment.center,
-                    mainAxisAlignment: MainAxisAlignment.start,
-                    children: [
-                      Expanded(
-                        flex: 1,
-                        child: SvgPicture.asset(
-                          // width: 48.0,
-                          "assets/images/icon_gallery.svg",
-                        ),
-                      ),
-                      Expanded(
-                          flex: 7,
-                          child: Padding(
-                            padding: const EdgeInsets.only(left: 4),
-                            child: Text(
-                              'label_upload_from_gallery'.tr,
-                              style: const TextStyle(
-                                fontSize: 12,
-                                color: CMEDColor.blackColor,
-                                fontWeight: FontWeight.bold,
-                              ),
+                            padding: const EdgeInsets.all(12.0),
+                            child: Column(
+                              crossAxisAlignment: CrossAxisAlignment.center,
+                              mainAxisAlignment: MainAxisAlignment.center,
+                              children: [
+                                SvgPicture.asset(
+                                  width: 36.0,
+                                  "assets/images/icon_camera.svg",
+                                ),
+                                const SizedBox(
+                                  height: 8,
+                                ),
+                                Text('label_take_photo'.tr,
+                                    style: const TextStyle(
+                                      fontSize: 14,
+                                      color: CMEDColor.blackColor,
+                                      fontWeight: FontWeight.normal,
+                                    )),
+                              ],
                             ),
-                          )),
-                    ],
+                          ),
+                        ),
+                      ),
+                    ),
                   ),
-                ),
+                  Expanded(
+                    child: Padding(
+                      padding: const EdgeInsets.all(8.0),
+                      child: Card(
+                        shadowColor: CMEDColor.primaryColor,
+                        elevation: 2,
+                        child: InkWell(
+                          onTap: () {
+                            FileUtils.takePhoto(ImageSource.gallery, (File data) {
+                              selectedFile = data;
+                              setState(() {
+                                debugPrint("selectedFile from gallery:${selectedFile?.path}");
+                              });
+                            });
+                          },
+                          child: Padding(
+                            padding: const EdgeInsets.all(12.0),
+                            child: Column(
+                              crossAxisAlignment: CrossAxisAlignment.center,
+                              mainAxisAlignment: MainAxisAlignment.start,
+                              children: [
+                                SvgPicture.asset(
+                                  width: 36.0,
+                                  "assets/images/icon_gallery.svg",
+                                ),
+                                const SizedBox(
+                                  height: 8,
+                                ),
+                                Text(
+                                  'label_upload_from_gallery'.tr,
+                                  style: const TextStyle(
+                                    fontSize: 14,
+                                    color: CMEDColor.blackColor,
+                                    fontWeight: FontWeight.normal,
+                                  ),
+                                ),
+                              ],
+                            ),
+                          ),
+                        ),
+                      ),
+                    ),
+                  ),
+                ],
               ),
+
             ],
           ),
         ),
-        const SizedBox(
-          height: 20,
+        Visibility(
+          visible: selectedFile != null,
+          child: const SizedBox(
+            height: 20,
+          ),
         ),
         Visibility(
             visible: selectedFile != null,
@@ -155,8 +173,10 @@ class _SingleFileUploadContentState extends State<SingleFileUploadContent> {
                 child: CMEDWhiteElevatedButton(
                   'label_save'.tr,
                   () => {
-                    if (widget.onClickButton != null){
-                        if (selectedFile != null){
+                    if (widget.onClickButton != null)
+                      {
+                        if (selectedFile != null)
+                          {
                             widget.onClickButton!(selectedFile),
                           },
                       },
@@ -164,14 +184,13 @@ class _SingleFileUploadContentState extends State<SingleFileUploadContent> {
                   },
                 ),
               ),
-
               const SizedBox(
                 width: 12.0,
               ),
               Expanded(
                 child: CMEDWhiteElevatedButton(
                   'label_cancel'.tr,
-                      () => {Get.back()},
+                  () => {Get.back()},
                   buttonTextColor: CMEDColor.colorRed,
                 ),
               ),
