@@ -1,8 +1,10 @@
 import 'package:cmed_user_app_flutter/basepaginationcontroller/base_pagination_controller.dart';
+import 'package:cmed_user_app_flutter/main/familymember/domain/dto/family_member_dto.dart';
 import 'package:get/get.dart';
 import 'package:get_storage/get_storage.dart';
 
 import '../main/auth/login/domain/dto/user_dto.dart';
+import '../main/auth/login/domain/dto/user_profile_dto.dart';
 import '../prefkey/pref_key.dart';
 
 abstract class IBaseController extends GetxController {
@@ -34,5 +36,36 @@ abstract class IBaseController extends GetxController {
     } else {
       selectedUserDTO.value = loggedUserDTO??LoggedUserDTO();
     }
+  }
+
+  updateSelectedUserInLocal(FamilyMember fm){
+    LoggedUserDTO updatedLoggedUser =LoggedUserDTO();
+    updatedLoggedUser = selectedUserDTO.value;
+
+    updatedLoggedUser.phone = fm.phone;
+    updatedLoggedUser.userName = fm.username;
+    updatedLoggedUser.id = fm.userId;
+    updatedLoggedUser.firstName = fm.firstNameEn;
+    updatedLoggedUser.lastName =  fm.lastNameEn;
+
+    UserProfile profile = UserProfile();
+    profile = selectedUserDTO.value.loggedUserProfile?? UserProfile();
+    profile.photo = fm.photo;
+    profile.birthday = fm.birthday;
+    profile.bloodGroup = fm.bloodGroup;
+    profile.bloodGroupDTO = fm.bloodGroupObj;
+    profile.userId = fm.userId;
+    profile.firstName = fm.firstNameEn;
+    profile.lastName = fm.lastNameEn;
+    profile.firstNameBn = fm.firstNameBn;
+    profile.lastNameBn = fm.lastNameBn;
+    profile.email = fm.email;
+    profile.primaryOccupation = fm.primaryOccupation;
+    profile.secondaryOccupation = fm.secondaryOccupation;
+    profile.gender = fm.gender;
+    profile.genderDTO = fm.genderObj;
+    updatedLoggedUser.loggedUserProfile = profile;
+    getStorage.remove(PrefKey.keySelectedUserDTO);
+    getStorage.write(PrefKey.keySelectedUserDTO, updatedLoggedUser.toJson());
   }
 }
