@@ -14,7 +14,10 @@ class LabReportDataProvider extends ILabReportRemoteDataProvider {
   }
 
   @override
-  Future<Response<GetLabReportResponseDTO?>?> receiveData(String path) => getDataWithAuthorization<GetLabReportResponseDTO?>(path);
+  Future<Response<GetLabReportResponseDTO?>?> receiveData(String path) {
+    initDecoder((data) => GetLabReportResponseDTO.fromJson(data));
+    return getDataWithAuthorization<GetLabReportResponseDTO?>(path);
+  }
 
   @override
   Future sendData( String param,data ) {
