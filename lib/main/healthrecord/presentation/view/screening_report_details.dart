@@ -1,13 +1,12 @@
+import 'package:cmed_user_app_flutter/main/home/presentation/view/home_page.dart';
 import 'package:cmed_user_app_flutter/utils/color_util.dart';
 import 'package:cmed_user_app_flutter/utils/date_utils.dart';
 import 'package:cmed_user_app_flutter/utils/text_utils.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:get/get.dart';
-
 import '../../../../widget/cmed_header_with_back.dart';
 import '../../../../widget/cmed_white_elevated_icon_button.dart';
-import '../../../healthscreening/presentation/view/measurement_selected_options_page.dart';
 import '../controller/screening_report_details_controller.dart';
 
 class ScreeningReportDetails extends GetView<ScreeningReportDetailsController> {
@@ -263,10 +262,10 @@ class ScreeningReportDetails extends GetView<ScreeningReportDetailsController> {
                     child: Padding(
                         padding: const EdgeInsets.symmetric(
                             vertical: 12.0, horizontal: 12.0),
-                        child: CMEDWhiteIconElevatedButton('label_done'.tr,
+                        child: CMEDWhiteIconElevatedButton('label_go_to_home'.tr,
                                 () => {
-                             Get.toNamed(MeasurementSelectedOptionsPage.PATH),
-                            }, Icons.done))),
+                             Get.offAllNamed(HomePage.PATH),
+                            }, Icons.home))),
               ],
             ),
     ],
