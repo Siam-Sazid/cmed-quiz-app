@@ -1,3 +1,5 @@
+import 'dart:io';
+
 import 'package:age_calculator/age_calculator.dart';
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:cmed_user_app_flutter/main/masterdata/utils/master_data_constant.dart';
@@ -16,6 +18,7 @@ import '../../../../../widget/cmed_header_with_back.dart';
 import '../../../../../widget/cmed_text_field.dart';
 import '../../../../../widget/cmed_white_elevated_button.dart';
 import '../../../../../widget/dialog/cmed_dropdown_dialog.dart';
+import '../../../../../widget/dialog/cmed_file_upload_download_dialog.dart';
 import '../../../../home/presentation/view/home_page.dart';
 import '../../../../masterdata/domain/dto/master_data_dto.dart';
 import '../controller/edit_family_member_controller.dart';
@@ -60,9 +63,16 @@ class EditFamilyMemberPage extends GetView<EditFamilyMemberController> {
                                   mainAxisAlignment: MainAxisAlignment.center,
                                   children: [
                                     InkWell(
-                                      onTap: (){
-                                        if(controller.familyMember.value.getPhotoUrl().isEmpty)return;
-                                        CMEDHeaderWithoutBack.goToFullImageView(controller.familyMember.value.getPhotoUrl());
+                                      onTap: () {
+                                        if (controller.familyMember.value.getPhotoUrl().isEmpty) {
+                                          {
+                                            CMEDFileUploadDownloadDialogs.showProfilePictureUploadDialog('label_edit_profile_picture'.tr, onClickButton: (File data) {
+                                              // controller.uploadProfilePicture(data);
+                                            });
+                                          }
+                                        } else {
+                                          CMEDHeaderWithoutBack.goToFullImageView(controller.familyMember.value.getPhotoUrl());
+                                        }
                                       },
                                       child: CachedNetworkImage(
                                         imageUrl: controller.familyMember.value.getPhotoUrl(),
@@ -156,13 +166,16 @@ class EditFamilyMemberPage extends GetView<EditFamilyMemberController> {
                                 ),
                                 Padding(
                                   padding: const EdgeInsets.symmetric(vertical: 0.0, horizontal: 12),
-                                  child: CMEDTextField("", textEditingController: controller.lastNameController,
+                                  child: CMEDTextField(
+                                    "",
+                                    textEditingController: controller.lastNameController,
                                     onSaved: (value) {
                                       controller.lastName = value!;
                                     },
                                     onValidator: (value) {
                                       return controller.validateLastName(value);
-                                    },),
+                                    },
+                                  ),
                                 ),
                                 const SizedBox(
                                   height: 8.0,
@@ -180,13 +193,16 @@ class EditFamilyMemberPage extends GetView<EditFamilyMemberController> {
                                 ),
                                 Padding(
                                   padding: const EdgeInsets.symmetric(vertical: 0.0, horizontal: 12),
-                                  child: CMEDTextField("", textEditingController: controller.emailController,
+                                  child: CMEDTextField(
+                                    "",
+                                    textEditingController: controller.emailController,
                                     onSaved: (value) {
                                       controller.email = value!;
                                     },
                                     onValidator: (value) {
                                       return controller.validateEmail(value);
-                                    },),
+                                    },
+                                  ),
                                 ),
                                 const SizedBox(
                                   height: 8.0,
@@ -228,7 +244,7 @@ class EditFamilyMemberPage extends GetView<EditFamilyMemberController> {
                                 ),
                                 Padding(
                                   padding: const EdgeInsets.symmetric(vertical: 0.0, horizontal: 12),
-                                  child: CMEDTextField("",isReadOnly: true, textEditingController: controller.ageController),
+                                  child: CMEDTextField("", isReadOnly: true, textEditingController: controller.ageController),
                                 ),
                                 const SizedBox(
                                   height: 8.0,
@@ -275,7 +291,7 @@ class EditFamilyMemberPage extends GetView<EditFamilyMemberController> {
                                 Obx(() => Padding(
                                       padding: const EdgeInsets.symmetric(horizontal: 12.0),
                                       child: CMEDDropdownItemView(controller.relationDTO.value.labelEn ?? 'label_self'.tr, () {
-                                        if(controller.relationDTO.value.value == MasterDataTypeConstant.TYPE_RELATION_SELF_VALUE){
+                                        if (controller.relationDTO.value.value == MasterDataTypeConstant.TYPE_RELATION_SELF_VALUE) {
                                           CMEDToastUtils.showErrorToast('Relationship Self can not be changed.');
                                           return;
                                         }
