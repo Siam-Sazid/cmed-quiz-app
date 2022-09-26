@@ -1,5 +1,6 @@
 import 'dart:convert';
 import 'package:cmed_user_app_flutter/api/all_url.dart';
+import 'package:cmed_user_app_flutter/base/base_controller.dart';
 import 'package:cmed_user_app_flutter/enum/gender_enum.dart';
 import 'package:cmed_user_app_flutter/main/auth/login/data/login_repository.dart';
 import 'package:cmed_user_app_flutter/main/auth/login/domain/dto/login_response_dto.dart';
@@ -11,11 +12,10 @@ import 'package:get/get.dart';
 import 'package:jwt_decode/jwt_decode.dart';
 import '../../../../../prefkey/pref_key.dart';
 import '../../../../../utils/toast_utils.dart';
-import '../../../../familymember/managefamilymember/presentation/controller/manage_family_member_controller.dart';
 import '../../../../masterdata/utils/master_data_constant.dart';
 import '../../domain/dto/user_dto.dart';
 
-class LoginController extends ManageFamilyMemberController {
+class LoginController extends IBaseController {
   final LoginRepository loginRepository;
   final MasterDataRepository? masterDataRepository;
 
@@ -28,7 +28,7 @@ class LoginController extends ManageFamilyMemberController {
   var password = '';
   var isPasswordHidden = true.obs;
 
-  LoginController({required this.loginRepository, this.masterDataRepository,familyMemberRepository}): super(familyMemberRepository: familyMemberRepository);
+  LoginController({required this.loginRepository, this.masterDataRepository});
 
   @override
   void onInit() {
@@ -110,7 +110,6 @@ class LoginController extends ManageFamilyMemberController {
     if (responseDTO.loggedUserProfile != null) {
       getStorage.write(PrefKey.keySelectedUserProfileDTO, responseDTO.loggedUserProfile?.toJson());
     }
-    getFamilyMember();
     Future.delayed(const Duration(milliseconds: 500),() async{
       isSuccess.value = true;
     });

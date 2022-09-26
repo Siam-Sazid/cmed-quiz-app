@@ -29,6 +29,7 @@ class NoDataViewWithoutExpanded extends BaseStatelessWidget {
               mainAxisAlignment: MainAxisAlignment.center,
               crossAxisAlignment: CrossAxisAlignment.center,
               children: [
+                const SizedBox(height: 12,),
                 SvgPicture.asset(imagePath??"assets/images/common/no_data_found.svg",height: imageHeight?? 200,),
                 Padding(
                   padding: const EdgeInsets.symmetric(vertical: 8.0,horizontal: 8.0),

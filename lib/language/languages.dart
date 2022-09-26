@@ -10,6 +10,7 @@ class Languages extends Translations {
           'no': 'No',
           'label_ok': 'OK',
           'label_enter': 'Enter',
+          'label_go_to_home': 'Go to Home',
           'label_self': 'Self',
           'label_select': '--- Select ---',
           'label_next': 'Next',
@@ -297,8 +298,8 @@ class Languages extends Translations {
           'title_forgot_password': 'Forgot Password',
           'message_feedback_success': 'Thanks for feedback us. We will review your feedback and get back to you soon.',
           'message_feedback_fail': 'Feedback save fail. Please check your internet connection and try again later.',
-          'label_upload_from_gallery': 'Upload from gallery',
-          'label_take_photo': 'Take photo',
+          'label_upload_from_gallery': 'Gallery',
+          'label_take_photo': 'Camera',
           'label_test_name': 'Test Name',
           'label_enter_report_name': 'Enter Report Name',
           'label_lab_hospital_name': 'Lab/Hospital Name',
@@ -325,8 +326,8 @@ class Languages extends Translations {
               'Thanks for feedback us. We will review your feedback and get back to you soon.',
           'message_feedback_fail':
               'Feedback save fail. Please check your internet connection and try again later.',
-          'label_upload_from_gallery': 'Upload from gallery',
-          'label_take_photo': 'Take photo',
+          'label_upload_from_gallery': 'Gallery',
+          'label_take_photo': 'Camera',
           'label_test_name': 'Test Name',
           'label_enter_report_name': 'Enter Report Name',
           'label_lab_hospital_name': 'Lab/Hospital Name',
@@ -343,7 +344,8 @@ class Languages extends Translations {
           'error_message_user_already_registered_with_this_phone_number': 'User already registered with this phone number',
           'label_didnt_get_code': 'Didn’t get the code?',
           'label_do_you_have_diabetes': 'Do you have diabetes?*',
-          'label_are_you_hypertensive': 'Are you hypertensive?*'
+          'label_are_you_hypertensive': 'Are you hypertensive?*',
+          'label_session_expire': 'Your session has been expired. Please logout and login again.',
         },
         'bn_BD': {
           'greeting': 'হ্যালো',
@@ -352,6 +354,7 @@ class Languages extends Translations {
           'no': 'না',
           'label_ok': 'OK',
           'label_enter': 'Enter',
+          'label_go_to_home': 'Go to Home',
           'label_self': 'Self',
           'label_select': '--- Select ---',
           'label_next': 'Next',
@@ -678,7 +681,8 @@ class Languages extends Translations {
           'error_message_user_already_registered_with_this_phone_number': 'User already registered with this phone number',
           'label_didnt_get_code': 'Didn’t get the code?',
           'label_do_you_have_diabetes': 'Do you have diabetes?*',
-          'label_are_you_hypertensive': 'Are you hypertensive?*'
+          'label_are_you_hypertensive': 'Are you hypertensive?*',
+          'label_session_expire': 'Your session has been expired. Please logout and login again.',
         },
       };
 }

@@ -1,10 +1,10 @@
+import 'package:cmed_user_app_flutter/main/home/presentation/view/home_page.dart';
 import 'package:cmed_user_app_flutter/utils/color_util.dart';
 import 'package:cmed_user_app_flutter/utils/date_utils.dart';
 import 'package:cmed_user_app_flutter/utils/text_utils.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:get/get.dart';
-
 import '../../../../widget/cmed_header_with_back.dart';
 import '../../../../widget/cmed_white_elevated_icon_button.dart';
 import '../controller/screening_report_details_controller.dart';
@@ -16,43 +16,44 @@ class ScreeningReportDetails extends GetView<ScreeningReportDetailsController> {
   Widget build(BuildContext context) {
     return Scaffold(
       body: SafeArea(
-        child: SingleChildScrollView(
-          child: Column(
-            children: [
-              CMEDHeaderWithBack(
-                'label_screening_report'.tr,
-                onClickAction: () => {
-                  debugPrint("Screening Report"),
-                },
-              ),
-              const SizedBox(
-                height: 8,
-              ),
-              Padding(
-                padding: const EdgeInsets.all(8),
-                child: Card(
-                  child: Padding(
-                    padding: const EdgeInsets.all(12),
-                    child: Row(
-                      children: [
-                        const Spacer(),
-                        const Icon(
-                          Icons.calendar_today_outlined,
-                          color: CMEDColor.primaryColor,
-                        ),
-                        Padding(
-                            padding: const EdgeInsets.all(8),
-                            child: Text(
-                              "${'label_service_date'.tr}${CustomDateUtils.format(controller.screeningReport.value.measuredAt)}",
-                              style: CMEDTextUtils.header1TextStyle,
-                            )),
-                        const Spacer(),
-                      ],
+        child: Column(
+          children:[ SingleChildScrollView(
+            child: Column(
+              children: [
+                CMEDHeaderWithBack(
+                  'label_screening_report'.tr,
+                  onClickAction: () => {
+                    debugPrint("Screening Report"),
+                  },
+                ),
+                const SizedBox(
+                  height: 8,
+                ),
+                Padding(
+                  padding: const EdgeInsets.all(8),
+                  child: Card(
+                    child: Padding(
+                      padding: const EdgeInsets.all(12),
+                      child: Row(
+                        children: [
+                          const Spacer(),
+                          const Icon(
+                            Icons.calendar_today_outlined,
+                            color: CMEDColor.primaryColor,
+                          ),
+                          Padding(
+                              padding: const EdgeInsets.all(8),
+                              child: Text(
+                                "${'label_service_date'.tr}${CustomDateUtils.format(controller.screeningReport.value.measuredAt)}",
+                                style: CMEDTextUtils.header1TextStyle,
+                              )),
+                          const Spacer(),
+                        ],
+                      ),
                     ),
                   ),
                 ),
-              ),
-              Stack(
+                Stack(
                 alignment: Alignment.center,
                 children: [
                   Padding(
@@ -242,7 +243,7 @@ class ScreeningReportDetails extends GetView<ScreeningReportDetailsController> {
                   Obx(() => Visibility(
                       visible: controller.isLoading.isTrue,
                       child: const CircularProgressIndicator()),),
-                ],
+                  ],
               ),
               Row(
                 children: [
@@ -253,7 +254,7 @@ class ScreeningReportDetails extends GetView<ScreeningReportDetailsController> {
                           child: CMEDWhiteIconElevatedButton(
                               'label_download'.tr,
                               () => {controller.download()},
-                              Icons.calendar_today_outlined))),
+                                Icons.calendar_today_outlined))),
                   Expanded(
                       child: Padding(
                           padding: const EdgeInsets.symmetric(
@@ -262,9 +263,27 @@ class ScreeningReportDetails extends GetView<ScreeningReportDetailsController> {
                               () => {controller.shareFile()}, Icons.share))),
                 ],
               ),
-            ],
+
+              ],
+            ),
           ),
+
+            const Spacer(),
+            Row(
+              children: [
+                Expanded(
+                    child: Padding(
+                        padding: const EdgeInsets.symmetric(
+                            vertical: 12.0, horizontal: 12.0),
+                        child: CMEDWhiteIconElevatedButton('label_go_to_home'.tr,
+                                () => {
+                             Get.offAllNamed(HomePage.PATH),
+                            }, Icons.home))),
+              ],
+            ),
+    ],
         ),
+
       ),
     );
   }

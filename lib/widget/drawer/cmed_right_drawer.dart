@@ -1,5 +1,4 @@
 import 'package:cached_network_image/cached_network_image.dart';
-import 'package:cmed_user_app_flutter/main/auth/login/bindings/login_binding.dart';
 import 'package:cmed_user_app_flutter/main/auth/login/presentation/view/login_page.dart';
 import 'package:cmed_user_app_flutter/main/contact/presentation/view/contact_cmed_page.dart';
 import 'package:cmed_user_app_flutter/main/faq/presentation/view/faq_list.dart';
@@ -12,7 +11,6 @@ import 'package:flutter/material.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:get/get.dart';
 import 'package:get_storage/get_storage.dart';
-import '../../base/base_stateless_widget.dart';
 import '../../main/home/presentation/controller/home_controller.dart';
 import '../../main/notification/presentation/view/notification_list.dart';
 import '../../prefkey/pref_key.dart';
@@ -188,13 +186,6 @@ class CMEDRightDrawer extends GetView<HomeController> {
                           })
                 },
               ),
-
-             Obx(() =>  DrawerMenuItem(
-                'App version: ${controller.appVersionCode}',
-                "assets/images/version.png",
-                  isVersionCode: true,
-              ),
-             ),
             ],
           ),
         ),

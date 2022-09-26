@@ -36,7 +36,6 @@ class HomeController extends ManageFamilyMemberController {
   var isEligibleForTelemedicine = false.obs;
   var isAssignToMultipleCompany = false.obs;
   var isDoNotAskMeAgain = false.obs;
-  var appVersionCode = '2.0.0'.obs;
 
   final IAdsBaseRepository? adsRepository;
   final IBaseRepository repository;
@@ -49,9 +48,6 @@ class HomeController extends ManageFamilyMemberController {
   void onInit() {
     super.onInit();
     currentSelectedUser.value = selectedUserDTO.value;
-    AppInfo.getVersionWithBuildNumber().then((value) => {
-          appVersionCode.value = value,
-        });
     getAvailableDoctorList();
      getFacilities();
      getCompanies();

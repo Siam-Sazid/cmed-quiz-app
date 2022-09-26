@@ -4,7 +4,6 @@ import 'package:cmed_user_app_flutter/api/all_url.dart';
 import 'package:cmed_user_app_flutter/main/familymember/domain/dto/family_member_dto.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-import '../../../../../base/base_controller.dart';
 import '../../../../../enum/gender_enum.dart';
 import '../../../../../utils/toast_utils.dart';
 import '../../../../masterdata/domain/dto/master_data_dto.dart';
@@ -129,6 +128,10 @@ class EditFamilyMemberController extends ManageFamilyMemberController {
     var data = jsonEncode(updatedMember); //for get json value
     familyMemberRepository?.updateFamilyMember(AllUrl.updateFamilyMemberUrl(familyMember.value.id!), updatedMember.toJson()).then((value) {
       if (value != null && value is FamilyMember) {
+        FamilyMember fm = value;
+        if(selectedUserDTO.value.loggedUserProfile?.userId == fm.userId ){
+          updateSelectedUserInLocal(fm);
+        }
         getFamilyMember();
         isSuccess.value = true;
       } else {

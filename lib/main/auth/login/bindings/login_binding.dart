@@ -23,9 +23,7 @@ class LoginBinding extends BaseBinding {
     Get.put(MasterDataProvider());
     Get.put(MasterDataRepository(Get.find<MasterDataProvider>()));
 
-    Get.put(FamilyMemberDataProvider());
-    Get.put(FamilyMemberRepository(Get.find<FamilyMemberDataProvider>()));
 
-    Get.put(LoginController(loginRepository: Get.find<LoginRepository>(),masterDataRepository:Get.find<MasterDataRepository>(),familyMemberRepository: Get.find<FamilyMemberRepository>()));
+    Get.put(LoginController(loginRepository: Get.find<LoginRepository>(),masterDataRepository:Get.find<MasterDataRepository>()));
   }
 }
