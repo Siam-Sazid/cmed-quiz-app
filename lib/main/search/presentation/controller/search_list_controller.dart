@@ -41,7 +41,7 @@ class SearchListController extends BasePaginationController {
     } else if (facilityCode.value == 'HOSPITAL') {
       title.value = "Hospital";
     } else if (facilityCode.value == 'AMBULANCE') {
-      title.value = "Ambulanc";
+      title.value = "Ambulance";
     } else if (facilityCode.value == 'HEALTHY_LIFESTYLE') {
       title.value = "Healthy Life Style";
     } else if (facilityCode.value == 'SUSASTHO_SEBA_KENDRO') {
