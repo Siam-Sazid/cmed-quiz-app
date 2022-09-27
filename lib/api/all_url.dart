@@ -88,8 +88,8 @@ class AllUrl {
     return "api/v1/push-notification/user/$userId/count/unviewed";
   }
 
-  static String updateViewStatus(int userId, {bool viewed = true}) {
-    return "api/v1/push-notification/user/$userId/viewed?viewed=$viewed";
+  static String updateViewStatus(int userId, viewStatus, {bool viewed = true}) {
+    return "api/v1/push-notification/user/$userId/viewed?viewed=$viewed$viewStatus";
   }
 
   //TODO send notification in @Body param
