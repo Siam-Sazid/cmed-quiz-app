@@ -33,7 +33,7 @@ class PrescriptionDetails extends GetView<PrescriptionDetailsController> {
                   () => Visibility(
                       visible:  controller.isLoading.isFalse && controller.noDataAvailable.isFalse,
                       child: PDFView(
-                        filePath: File(controller.filePath.value).toString(),
+                        filePath: controller.filePath.value,
                         enableSwipe: true,
                         autoSpacing: false,
                         pageFling: true,
