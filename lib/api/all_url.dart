@@ -76,8 +76,8 @@ class AllUrl {
 
   /// Notification Url starts here
 
-  static String getNotificationListUrl(int userId, int page, int size) {
-    return "api/v1/push-notification/user/$userId?&page=$page&size=$size";
+  static String getNotificationListUrl(int userId, int page, int size, {bool showAvgSpendTime = true, sort = 'id', order = 'desc'}) {
+    return "api/v1/push-notification/user/$userId?&page=$page&showAvgSpendTime=$showAvgSpendTime&size=$size&sort=$sort&order=$order";
   }
 
   static String getNotificationUrl(int id, int userId, {bool showAvgSpendTime = true}) {

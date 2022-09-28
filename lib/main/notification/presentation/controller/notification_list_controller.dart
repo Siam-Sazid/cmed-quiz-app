@@ -70,9 +70,12 @@ class NotificationListController extends BasePaginationController {
   }
 
   updateViewStatus(unviewedNotificationIds) {
-
+    var ids = unviewedNotificationIds as List<int?>;
+    if(ids.isEmpty) {
+      return;
+    }
     var s = "";
-    for(var id in unviewedNotificationIds as List<int?>){
+    for(var id in ids){
       s += "&pushNotificationId=$id";
     }
 
