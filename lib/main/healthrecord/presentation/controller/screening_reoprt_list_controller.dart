@@ -1,9 +1,11 @@
+import 'dart:convert';
 import 'dart:io';
 import 'dart:isolate';
 import 'dart:ui';
 
 import 'package:cmed_user_app_flutter/utils/utils.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_downloader/flutter_downloader.dart';
 import 'package:fluttertoast/fluttertoast.dart';
 import 'package:get/get.dart';
@@ -18,10 +20,12 @@ import '../../../../utils/color_util.dart';
 import '../../../../utils/date_utils.dart';
 import '../../../../utils/file_utils.dart';
 import '../../../fileloader/data/image_upload_download_repository.dart';
+import '../../../healthscreening/domain/dto/screening_report_dto.dart';
 import '../../domain/dto/measurement_dto.dart';
 
 class ScreeningReportListController extends BasePaginationController {
   var screeningReportList = [].obs;
+  var screeningTypeList = <ScreeningTypeDTO>[].obs;
   var screeningReportListForPagination = [].obs;
   final IBaseRepository repository;
   ImageUploadDownloadRepository? uploadDownloadRepository;
@@ -41,6 +45,7 @@ class ScreeningReportListController extends BasePaginationController {
   @override
   void onInit() {
     super.onInit();
+    parseScreeningTypeList();
     getScreeningReports(
         fromDate: fromDate.millisecondsSinceEpoch,
         toDate: toDate.millisecondsSinceEpoch);
@@ -253,5 +258,16 @@ class ScreeningReportListController extends BasePaginationController {
         .replaceAll(" ", "");
     debugPrint(typesList);
     return typesList;
+  }
+
+  parseScreeningTypeList() {
+    _loadScreeningReportType().then((value) => {
+      screeningTypeList.clear(),
+      screeningTypeList.value = ScreeningTypeDTO.listFromJson(jsonDecode(value)),
+    });
+  }
+
+  Future<String> _loadScreeningReportType() async {
+    return await rootBundle.loadString('assets/json/screening_type_list.json');
   }
 }

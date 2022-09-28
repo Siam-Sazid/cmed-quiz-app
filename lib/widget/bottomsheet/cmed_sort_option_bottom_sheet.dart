@@ -1,3 +1,4 @@
+import 'package:cmed_user_app_flutter/base/base_stateless_widget.dart';
 import 'package:cmed_user_app_flutter/main/masterdata/domain/dto/master_data_dto.dart';
 import 'package:cmed_user_app_flutter/utils/color_util.dart';
 import 'package:flutter/material.dart';
@@ -5,7 +6,7 @@ import 'package:get/get.dart';
 import '../cmed_primary_elevated_button.dart';
 import '../cmed_radio_button.dart';
 
-class CMEDSortOptionBottomSheets extends StatelessWidget {
+class CMEDSortOptionBottomSheets extends BaseStatelessWidget {
   Function onClickAction;
 
 
@@ -18,13 +19,13 @@ class CMEDSortOptionBottomSheets extends StatelessWidget {
       height: 240.0,
       color: CMEDColor.whiteColor,
       child: Padding(
-          padding: const EdgeInsets.all(8.0),
+          padding: const EdgeInsets.symmetric(horizontal: 8.0,vertical: 4.0),
           child: Column(
             mainAxisAlignment: MainAxisAlignment.start,
             crossAxisAlignment: CrossAxisAlignment.center,
             children: [
               Padding(
-                padding: const EdgeInsets.all(8.0),
+                padding: const EdgeInsets.symmetric(horizontal: 8.0,vertical: 4.0),
                 child: Row(
                   mainAxisAlignment: MainAxisAlignment.spaceBetween,
                   children: [
@@ -48,7 +49,7 @@ class CMEDSortOptionBottomSheets extends StatelessWidget {
                 ),
               ),
               const SizedBox(
-                height: 8,
+                height: 4,
               ),
               const Divider(
                 height: 2,
@@ -68,7 +69,7 @@ class CMEDSortOptionBottomSheets extends StatelessWidget {
                 onClickAction,
               }),
               const SizedBox(
-                height: 12,
+                height: 24,
               ),
             ],
           )

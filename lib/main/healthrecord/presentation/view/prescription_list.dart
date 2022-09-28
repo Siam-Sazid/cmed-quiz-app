@@ -92,9 +92,6 @@ class PrescriptionList extends GetView<PrescriptionListController> {
                   onClickSortButton: () => {
                     debugPrint("onClickSortButton click"),
                   },
-                  onClickFilterButton: () => {
-                    debugPrint("onClickFilterButton click"),
-                  },
                 ),
               ),
             ),
