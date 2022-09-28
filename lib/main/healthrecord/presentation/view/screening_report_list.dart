@@ -1,7 +1,9 @@
+import 'package:cmed_user_app_flutter/main/healthscreening/domain/dto/screening_report_dto.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
 import '../../../../utils/date_utils.dart';
+import '../../../../widget/bottomsheet/cmed_screening_report_filter_bottom_sheet.dart';
 import '../../../../widget/cmed_filtering_and_sort_options.dart';
 import '../../../../widget/cmed_from_to_date_picker.dart';
 import '../../../../widget/cmed_header_with_back.dart';
@@ -61,28 +63,24 @@ class ScreeningReportList extends GetView<ScreeningReportListController> {
                 },
               ),
             ),
-            Visibility(
-              visible: false,
+           Obx(() => Visibility(
+              visible: controller.screeningTypeList.isNotEmpty,
               child: Padding(
                 padding:
                     const EdgeInsets.symmetric(horizontal: 12.0, vertical: 2),
                 child: CMEDFilteringAndSortOption(
-                  SizedBox(
-                    width: MediaQuery.of(context).size.width,
-                    height: 240,
-                    child: const Card(
-                      child: Text('Screening Report filtering'),
-                    ),
-                  ),
+                    CMEDScreeningReportFilterBottomSheets((){
+                      for(ScreeningTypeDTO s in controller.screeningTypeList){
+                        debugPrint("code: ${s.name} isSelected: ${s.isSelected}");
+                      }
+                    },controller.screeningTypeList),
                   onClickSortButton: () => {
                     debugPrint("onClickSortButton click"),
                   },
-                  onClickFilterButton: () => {
-                    debugPrint("onClickFilterButton click"),
-                  },
+
                 ),
               ),
-            ),
+            ),),
             Obx(
               () => Visibility(
                 visible: controller.isLoading.value ||

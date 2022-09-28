@@ -88,9 +88,6 @@ class LabReportList extends GetView<LabReportListController> {
                   onClickSortButton: () => {
                     debugPrint("onClickSortButton click"),
                   },
-                  onClickFilterButton: () => {
-                    debugPrint("onClickFilterButton click"),
-                  },
                 ),
               ),
             ),

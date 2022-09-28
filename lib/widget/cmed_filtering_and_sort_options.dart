@@ -1,15 +1,16 @@
+import 'package:cmed_user_app_flutter/base/base_stateful_widget.dart';
 import 'package:cmed_user_app_flutter/widget/bottomsheet/bottom_sheet_navigator.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import '../utils/color_util.dart';
 
-class CMEDFilteringAndSortOption extends StatefulWidget {
+class CMEDFilteringAndSortOption extends BaseStatefulWidget {
   Function? onClickSortButton;
   Function? onClickFilterButton;
   Widget filteringOptionUI;
 
   CMEDFilteringAndSortOption(this.filteringOptionUI,
-      {Key? key, this.onClickSortButton, this.onClickFilterButton})
+      {Key? key, this.onClickSortButton})
       : super(key: key);
 
   @override
@@ -84,9 +85,6 @@ class _CMEDFilteringAndSortOptionState
                       onTap: () {
                         CMEDBottomSheetNavigator.openFilteringBottomSheet(
                             widget.filteringOptionUI);
-                        if (widget.onClickFilterButton != null) {
-                          widget.onClickFilterButton!();
-                        }
                       },
                       child: Padding(
                         padding: const EdgeInsets.symmetric(
