@@ -10,4 +10,7 @@ class ApiConstant{
   static const int RESPONSE_CODE_TOKEN_EXPIRE =  401;
   static const int RESPONSE_CODE_OK =  200;
   static const int RESPONSE_CODE_FORBIDDEN =  403;
+
+  static const String DESC =  'DESC';
+  static const String ASC =  'DESC';
 }

@@ -1,4 +1,5 @@
 
+import 'package:cmed_user_app_flutter/api/api_constant.dart';
 import 'package:cmed_user_app_flutter/enum/file_upload_enum.dart';
 
 class AllUrl {
@@ -153,8 +154,8 @@ class AllUrl {
 
   /// Measurement Url starts here
 
-  static String getMeasurementsUrl(int userId, int page, int size, {fromDate, toDate}) {
-    return "api/v6/measurements?userId=$userId&page=$page&size=$size&from_date=$fromDate&to_date=$toDate";
+  static String getMeasurementsUrl(int userId, int page, int size, {fromDate, toDate, order = ApiConstant.DESC}) {
+    return "api/v6/measurements?userId=$userId&page=$page&size=$size&from_date=$fromDate&to_date=$toDate&direction=$order";
   }
 
   static String getMeasurementsByTypeUrl(int userId, int page, int size, type, {fromDate, toDate}) {

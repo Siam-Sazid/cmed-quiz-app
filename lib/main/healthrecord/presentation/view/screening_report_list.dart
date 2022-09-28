@@ -70,9 +70,7 @@ class ScreeningReportList extends GetView<ScreeningReportListController> {
                     const EdgeInsets.symmetric(horizontal: 12.0, vertical: 2),
                 child: CMEDFilteringAndSortOption(
                     CMEDScreeningReportFilterBottomSheets((){
-                      for(ScreeningTypeDTO s in controller.screeningTypeList){
-                        debugPrint("code: ${s.name} isSelected: ${s.isSelected}");
-                      }
+                      controller.filterScreeningReports();
                     },controller.screeningTypeList),
                   onClickSortButton: () => {
                     debugPrint("onClickSortButton click"),

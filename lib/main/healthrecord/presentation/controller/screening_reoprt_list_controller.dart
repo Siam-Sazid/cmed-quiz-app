@@ -10,6 +10,7 @@ import 'package:flutter_downloader/flutter_downloader.dart';
 import 'package:fluttertoast/fluttertoast.dart';
 import 'package:get/get.dart';
 import 'package:share_plus/share_plus.dart';
+
 import '../../../../api/all_url.dart';
 import '../../../../api/api_constant.dart';
 import '../../../../base/base_repositroy.dart';
@@ -37,7 +38,7 @@ class ScreeningReportListController extends BasePaginationController {
   DateTime fromDate = CustomDateUtils.getThisMonthsFirstDate();
   DateTime toDate = DateTime.now();
 
-  late int pageNo= 0;
+  late int pageNo = 0;
 
   ScreeningReportListController(
       {required this.repository, this.uploadDownloadRepository});
@@ -55,16 +56,18 @@ class ScreeningReportListController extends BasePaginationController {
     _prepare();
   }
 
-  getScreeningReports({fromDate, toDate}) {
+  getScreeningReports({fromDate, toDate, order = ApiConstant.DESC}) {
     if (isLoading.isTrue) return;
     isLoading.value = true;
+    pageNo = 0;
     repository
         .receiveData(AllUrl.getMeasurementsUrl(
             selectedUserDTO.value.loggedUserProfile?.userId ?? 0,
             ApiConstant.DEFAULT_PAGE_NUMBER,
             ApiConstant.PAGE_SIZE,
             fromDate: fromDate,
-            toDate: toDate))
+            toDate: toDate,
+            order: order))
         .then((value) {
       isLoading.value = false;
       var m = (value as List<MeasurementDTO>)
@@ -91,10 +94,15 @@ class ScreeningReportListController extends BasePaginationController {
   @override
   scrollListener() {
     if (isLoadMore()) {
-      pageNo = pageNo +1;
+      pageNo = pageNo + 1;
       repository
           .receiveData(AllUrl.getMeasurementsUrl(
-              selectedUserDTO.value.loggedUserProfile?.userId ?? 0,pageNo, ApiConstant.PAGE_SIZE, fromDate: fromDate.millisecondsSinceEpoch, toDate: toDate.millisecondsSinceEpoch)).then((value) {
+              selectedUserDTO.value.loggedUserProfile?.userId ?? 0,
+              pageNo,
+              ApiConstant.PAGE_SIZE,
+              fromDate: fromDate.millisecondsSinceEpoch,
+              toDate: toDate.millisecondsSinceEpoch))
+          .then((value) {
         isLoading.value = false;
         var m = (value as List<MeasurementDTO>)
             .where((element) =>
@@ -178,7 +186,8 @@ class ScreeningReportListController extends BasePaginationController {
   }
 
   String _getFileName() {
-    _fileName = "${'label_screening_report'.tr}-${selectedUserDTO.value.firstName}-${CustomDateUtils.format(fromDate.millisecondsSinceEpoch, format: CustomDateUtils.DD_MM_YYYY)}-${CustomDateUtils.format(toDate.millisecondsSinceEpoch, format: CustomDateUtils.DD_MM_YYYY)}_${DateTime.now().millisecondsSinceEpoch}.pdf";
+    _fileName =
+        "${'label_screening_report'.tr}-${selectedUserDTO.value.firstName}-${CustomDateUtils.format(fromDate.millisecondsSinceEpoch, format: CustomDateUtils.DD_MM_YYYY)}-${CustomDateUtils.format(toDate.millisecondsSinceEpoch, format: CustomDateUtils.DD_MM_YYYY)}_${DateTime.now().millisecondsSinceEpoch}.pdf";
     return _fileName;
   }
 
@@ -262,12 +271,44 @@ class ScreeningReportListController extends BasePaginationController {
 
   parseScreeningTypeList() {
     _loadScreeningReportType().then((value) => {
-      screeningTypeList.clear(),
-      screeningTypeList.value = ScreeningTypeDTO.listFromJson(jsonDecode(value)),
-    });
+          screeningTypeList.clear(),
+          screeningTypeList.value =
+              ScreeningTypeDTO.listFromJson(jsonDecode(value)),
+        });
   }
 
   Future<String> _loadScreeningReportType() async {
     return await rootBundle.loadString('assets/json/screening_type_list.json');
+  }
+
+  void filterScreeningReports() {
+    var selectedTypes =
+        screeningTypeList.where((e) => e.isSelected == true).toList();
+    var selectedCodes =
+        selectedTypes.map((e) => e.code?.toUpperCase()).toList();
+    debugPrint(selectedCodes.toString());
+
+    if (isLoading.isTrue) return;
+    isLoading.value = true;
+    pageNo = 0;
+    repository
+        .receiveData(
+      AllUrl.getLastMeasurementsUrl(
+          selectedUserDTO.value.loggedUserProfile?.userId ?? 0,
+          ApiConstant.DEFAULT_PAGE_NUMBER,
+          ApiConstant.PAGE_SIZE,
+          fromDate: fromDate.millisecondsSinceEpoch,
+          toDate: toDate.millisecondsSinceEpoch),
+    )
+        .then((value) {
+      isLoading.value = false;
+      var m = (value as List<MeasurementDTO>)
+          .where((element) => selectedCodes
+              .contains(element.measurementTypeCode?.toUpperCase()))
+          .toList();
+      screeningReportList.clear();
+      screeningReportList.value = m;
+      debugPrint("value:$value");
+    });
   }
 }
