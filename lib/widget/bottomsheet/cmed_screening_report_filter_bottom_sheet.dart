@@ -10,7 +10,7 @@ class CMEDScreeningReportFilterBottomSheets extends BaseStatefulWidget {
   Function onClickAction;
   List<ScreeningTypeDTO> list;
   bool isAllSelected = false;
-  ScreeningTypeDTO header = ScreeningTypeDTO(id: ScreeningTypeDTO.TYPE_ALL_ID, name: "All", nameBn: "সকল", code: "ALL",isSelected: true);
+  ScreeningTypeDTO header = ScreeningTypeDTO(id: ScreeningTypeDTO.TYPE_ALL_ID, name: "All", nameBn: "সকল", code: "ALL",isSelected: false);
 
   CMEDScreeningReportFilterBottomSheets(this.onClickAction, this.list, {Key? key}){
     checkIfAllSelected();
