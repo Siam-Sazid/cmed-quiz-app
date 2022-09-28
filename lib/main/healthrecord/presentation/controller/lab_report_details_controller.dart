@@ -77,6 +77,10 @@ class LabReportDetailsController extends IBaseController {
   }
 
   Future<void> downloadFile() async {
+    var isPermissionGranted = await FileUtils.checkPermission();
+    if(!isPermissionGranted) {
+      return;
+    }
     Fluttertoast.showToast(msg: 'msg_download_started'.tr);
     final String? path = await FileUtils.findLocalPath();
     var fileExtension = labReport.value.fileLink?.replaceAll(RegExp('.*\\.'), '');

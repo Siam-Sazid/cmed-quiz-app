@@ -26,6 +26,7 @@ class ScreeningReportDetailsController extends IBaseController {
   var isDownload = false.obs;
 
   late String _localPath;
+  String _fileName = "";
   final ReceivePort _port = ReceivePort();
 
   final IScreeningReportBaseRepository repository;
@@ -34,9 +35,10 @@ class ScreeningReportDetailsController extends IBaseController {
 
   @override
   void onInit() {
+    super.onInit();
     screeningReport.value = argumentData[0]['screeningReport'];
     debugPrint(screeningReport.value.toString());
-    super.onInit();
+    _fileName = _getFileName();
     _bindBackgroundIsolate();
     FlutterDownloader.registerCallback(downloadCallback, step: 1);
     _prepare();
@@ -67,8 +69,9 @@ class ScreeningReportDetailsController extends IBaseController {
     await FlutterDownloader.enqueue(
       url: getScreeningReportDownloadLink(),
       savedDir: _localPath,
+      requiresStorageNotLow: false,
       saveInPublicStorage: isDownload.value,
-      fileName: _getFileName(),
+      fileName: _fileName,
       showNotification: isDownload.value,
       // show download progress in status bar (for Android)
       openFileFromNotification: isDownload.value,
@@ -138,9 +141,9 @@ class ScreeningReportDetailsController extends IBaseController {
       final status = data[1] as DownloadTaskStatus;
       final progress = data[2] as int;
 
-      print(
+      debugPrint(
         'Callback on UI isolate: '
-        'task ($taskId) is in status ($status) and process ($progress)',
+            'task ($taskId) is in status ($status) and process ($progress)',
       );
       if (status.value == DownloadTaskStatus.complete.value &&
           progress == 100) {
@@ -152,10 +155,12 @@ class ScreeningReportDetailsController extends IBaseController {
               toastLength: Toast.LENGTH_LONG);
           isDownload.value = false;
         } else {
-          var file = File('$_localPath/${_getFileName()}');
-          Share.shareFiles([file.path],
+          Share.shareFiles(
+            ['$_localPath/$_fileName'],
           );
         }
+      } else if (status.value == DownloadTaskStatus.failed.value) {
+        isLoading.value = false;
       }
     });
   }
