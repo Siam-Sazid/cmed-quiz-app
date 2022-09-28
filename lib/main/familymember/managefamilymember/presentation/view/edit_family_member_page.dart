@@ -35,7 +35,6 @@ class EditFamilyMemberPage extends GetView<EditFamilyMemberController> {
               children: [
                 CMEDHeaderWithBack(
                   "Edit Family Member",
-                  onClickAction: () => {},
                 ),
                 const SizedBox(
                   height: 16,
@@ -272,24 +271,24 @@ class EditFamilyMemberPage extends GetView<EditFamilyMemberController> {
                                 const SizedBox(
                                   height: 8.0,
                                 ),
-                                Padding(
-                                  padding: const EdgeInsets.symmetric(vertical: 0.0, horizontal: 12),
-                                  child: Text(
-                                    'label_age'.tr,
-                                    style: const TextStyle(
-                                      fontSize: 14.0,
-                                      color: CMEDColor.blackColor,
-                                      fontWeight: FontWeight.w600,
-                                    ),
-                                  ),
-                                ),
-                                Padding(
-                                  padding: const EdgeInsets.symmetric(vertical: 0.0, horizontal: 12),
-                                  child: CMEDTextField("", isReadOnly: true, textEditingController: controller.ageController),
-                                ),
-                                const SizedBox(
-                                  height: 8.0,
-                                ),
+                                // Padding(
+                                //   padding: const EdgeInsets.symmetric(vertical: 0.0, horizontal: 12),
+                                //   child: Text(
+                                //     'label_age'.tr,
+                                //     style: const TextStyle(
+                                //       fontSize: 14.0,
+                                //       color: CMEDColor.blackColor,
+                                //       fontWeight: FontWeight.w600,
+                                //     ),
+                                //   ),
+                                // ),
+                                // Padding(
+                                //   padding: const EdgeInsets.symmetric(vertical: 0.0, horizontal: 12),
+                                //   child: CMEDTextField("", isReadOnly: true, textEditingController: controller.ageController),
+                                // ),
+                                // const SizedBox(
+                                //   height: 8.0,
+                                // ),
                                 Padding(
                                   padding: const EdgeInsets.symmetric(vertical: 0.0, horizontal: 12),
                                   child: Text(
