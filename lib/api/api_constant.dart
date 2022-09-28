@@ -10,4 +10,24 @@ class ApiConstant{
   static const int RESPONSE_CODE_TOKEN_EXPIRE =  401;
   static const int RESPONSE_CODE_OK =  200;
   static const int RESPONSE_CODE_FORBIDDEN =  403;
+
+  static const String DESC =  'DESC';
+  static const String ASC =  'DESC';
+}
+
+enum OrderEnum {
+  DESC(0),
+  ASC(1);
+
+  const OrderEnum(this.id);
+
+  final int id;
+
+  static OrderEnum getOrder(id) {
+    if(id == 1) {
+      return OrderEnum.ASC;
+    } else {
+      return OrderEnum.DESC;
+    }
+  }
 }

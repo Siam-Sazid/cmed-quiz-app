@@ -1,4 +1,5 @@
 
+import 'package:cmed_user_app_flutter/api/api_constant.dart';
 import 'package:cmed_user_app_flutter/enum/file_upload_enum.dart';
 
 class AllUrl {
@@ -76,8 +77,8 @@ class AllUrl {
 
   /// Notification Url starts here
 
-  static String getNotificationListUrl(int userId, int page, int size) {
-    return "api/v1/push-notification/user/$userId?&page=$page&size=$size";
+  static String getNotificationListUrl(int userId, int page, int size, {bool showAvgSpendTime = true, sort = 'id', order = 'desc'}) {
+    return "api/v1/push-notification/user/$userId?&page=$page&showAvgSpendTime=$showAvgSpendTime&size=$size&sort=$sort&order=$order";
   }
 
   static String getNotificationUrl(int id, int userId, {bool showAvgSpendTime = true}) {
@@ -88,8 +89,8 @@ class AllUrl {
     return "api/v1/push-notification/user/$userId/count/unviewed";
   }
 
-  static String updateViewStatus(int userId, {bool viewed = true}) {
-    return "api/v1/push-notification/user/$userId/viewed?viewed=$viewed";
+  static String updateViewStatus(int userId, viewStatus, {bool viewed = true}) {
+    return "api/v1/push-notification/user/$userId/viewed?viewed=$viewed$viewStatus";
   }
 
   //TODO send notification in @Body param
@@ -153,12 +154,12 @@ class AllUrl {
 
   /// Measurement Url starts here
 
-  static String getMeasurementsUrl(int userId, int page, int size, {fromDate, toDate}) {
-    return "api/v6/measurements?userId=$userId&page=$page&size=$size&from_date=$fromDate&to_date=$toDate";
+  static String getMeasurementsUrl(int userId, int page, int size, {fromDate, toDate, order = ApiConstant.DESC, typeCodes}) {
+    return "api/v6/measurements?userId=$userId&page=$page&size=$size&from_date=$fromDate&to_date=$toDate&direction=$order&type_codes=$typeCodes";
   }
 
-  static String getMeasurementsByTypeUrl(int userId, int page, int size, type, {fromDate, toDate}) {
-    return "api/v6/measurements?userId=$userId&page=$page&size=$size&from_date=$fromDate&to_date=$toDate&type_codes=$type";
+  static String getMeasurementsByTypeUrl(int userId, int page, int size, types, {fromDate, toDate}) {
+    return "api/v6/measurements?userId=$userId&page=$page&size=$size&from_date=$fromDate&to_date=$toDate&type_codes=$types";
   }
 
   static String getLastMeasurementsUrl(int userId, int page, int size, {fromDate, toDate}) {
