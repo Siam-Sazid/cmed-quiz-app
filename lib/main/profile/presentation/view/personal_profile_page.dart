@@ -12,7 +12,6 @@ import 'package:percent_indicator/linear_percent_indicator.dart';
 import '../../../../utils/color_util.dart';
 import '../../../../utils/text_utils.dart';
 import '../../../../widget/cmed_header_with_back_without_username.dart';
-import '../../../../widget/cmed_header_without_back.dart';
 import '../../../../widget/dialog/cmed_dropdown_dialog.dart';
 import '../../../../widget/dialog/cmed_file_upload_download_dialog.dart';
 import '../../../../widget/dialog/cmed_input_dialog.dart';
@@ -97,7 +96,7 @@ class PersonalProfilePage extends GetView<PersonalProfileController> {
                                                 }),
                                               }
                                           }),
-
+                                  const Divider(height: 1,color: CMEDColor.disableColor,),
                                   Obx(() => Visibility(
                                         visible: controller.isUploading.value,
                                         child: Row(
@@ -174,7 +173,10 @@ class PersonalProfilePage extends GetView<PersonalProfileController> {
                                   const SizedBox(
                                     height: 8,
                                   ),
-
+                                  const Divider(height: 1,color: CMEDColor.disableColor,),
+                                  const SizedBox(
+                                    height: 8,
+                                  ),
                                   InkWell(
                                     onTap: () => {
                                       controller.initTextEditorController(),
@@ -218,6 +220,10 @@ class PersonalProfilePage extends GetView<PersonalProfileController> {
                                   const SizedBox(
                                     height: 8,
                                   ),
+                                  const Divider(height: 1,color: CMEDColor.disableColor,),
+                                  const SizedBox(
+                                    height: 8,
+                                  ),
                                   InkWell(
                                     onTap: () => {
                                       controller.initTextEditorController(),
@@ -258,6 +264,10 @@ class PersonalProfilePage extends GetView<PersonalProfileController> {
                                     ),
                                   ),
 
+                                  const SizedBox(
+                                    height: 8,
+                                  ),
+                                  const Divider(height: 1,color: CMEDColor.disableColor,),
                                   const SizedBox(
                                     height: 8,
                                   ),
@@ -306,6 +316,10 @@ class PersonalProfilePage extends GetView<PersonalProfileController> {
                                   const SizedBox(
                                     height: 8,
                                   ),
+                                  const Divider(height: 1,color: CMEDColor.disableColor,),
+                                  const SizedBox(
+                                    height: 8,
+                                  ),
                                   InkWell(
                                     onTap: () => {
                                       CMEDDropdownDialog.showDropdownListDialog('label_edit_gender'.tr, controller.genderList, controller.genderObject.value, onItemSelected: (data) {
@@ -342,6 +356,10 @@ class PersonalProfilePage extends GetView<PersonalProfileController> {
                                     ),
                                   ),
 
+                                  const SizedBox(
+                                    height: 8,
+                                  ),
+                                  const Divider(height: 1,color: CMEDColor.disableColor,),
                                   const SizedBox(
                                     height: 8,
                                   ),
@@ -385,6 +403,10 @@ class PersonalProfilePage extends GetView<PersonalProfileController> {
                                   const SizedBox(
                                     height: 8,
                                   ),
+                                  const Divider(height: 1,color: CMEDColor.disableColor,),
+                                  const SizedBox(
+                                    height: 8,
+                                  ),
                                   InkWell(
                                     onTap: () => {
                                       CMEDDropdownDialog.showDropdownListDialog('label_edit_blood_group'.tr, controller.bloodGroupList, controller.bloodGroup.value, onItemSelected: (data) {
@@ -420,6 +442,10 @@ class PersonalProfilePage extends GetView<PersonalProfileController> {
                                     ),
                                   ),
 
+                                  const SizedBox(
+                                    height: 8,
+                                  ),
+                                  const Divider(height: 1,color: CMEDColor.disableColor,),
                                   const SizedBox(
                                     height: 8,
                                   ),
@@ -482,6 +508,10 @@ class PersonalProfilePage extends GetView<PersonalProfileController> {
                                   const SizedBox(
                                     height: 8,
                                   ),
+                                  const Divider(height: 1,color: CMEDColor.disableColor,),
+                                  const SizedBox(
+                                    height: 8,
+                                  ),
                                   InkWell(
                                     onTap: () => {
                                       Get.toNamed(AddressDetailsPage.PATH, arguments: {
@@ -524,6 +554,10 @@ class PersonalProfilePage extends GetView<PersonalProfileController> {
                                   const SizedBox(
                                     height: 8,
                                   ),
+                                  const Divider(height: 1,color: CMEDColor.disableColor,),
+                                  const SizedBox(
+                                    height: 8,
+                                  ),
                                   InkWell(
                                     onTap: () => {
                                       CMEDDropdownDialog.showDropdownListDialog('label_edit_occupation'.tr, controller.occupationList, controller.occupation.value, onItemSelected: (data) {
@@ -561,6 +595,10 @@ class PersonalProfilePage extends GetView<PersonalProfileController> {
                                   const SizedBox(
                                     height: 8,
                                   ),
+                                  const Divider(height: 1,color: CMEDColor.disableColor,),
+                                  const SizedBox(
+                                    height: 8,
+                                  ),
                                   Padding(
                                     padding: const EdgeInsets.symmetric(horizontal: 2.0),
                                     child: Text(
@@ -579,8 +617,9 @@ class PersonalProfilePage extends GetView<PersonalProfileController> {
                                     ),
                                   ),
                                   const SizedBox(
-                                    height: 6,
+                                    height: 8,
                                   ),
+
                                 ],
                               )),
                         ),
