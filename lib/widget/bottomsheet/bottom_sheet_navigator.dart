@@ -45,8 +45,8 @@ class CMEDBottomSheetNavigator {
     );
   }
 
-  static void openCompanySelectionBottomSheet(Function function,List<MasterDataDTO> items) {
-    Get.bottomSheet(CMEDCompanySelectionBottomSheets(items,function),
+  static void openCompanySelectionBottomSheet(Function function,List<MasterDataDTO> items,{ MasterDataDTO? selectedItem}) {
+    Get.bottomSheet(CMEDCompanySelectionBottomSheets(items,function,selectedItem: selectedItem,),
       // barrierColor: CMEDColor.colorTransparent,
       isDismissible: true,
       elevation: 4,

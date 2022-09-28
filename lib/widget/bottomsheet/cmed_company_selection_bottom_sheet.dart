@@ -5,7 +5,6 @@ import 'package:cmed_user_app_flutter/widget/cmed_white_elevated_button.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:get/get.dart';
-import 'package:get_storage/get_storage.dart';
 import '../../main/masterdata/domain/dto/master_data_dto.dart';
 import '../../main/telemedicine/domain/dto/company_dto.dart';
 import '../cmed_checkbox.dart';
@@ -16,10 +15,11 @@ class CMEDCompanySelectionBottomSheets extends StatelessWidget {
   Function onClickAction;
   final List<MasterDataDTO> dropdownItems;
   MasterDataDTO? selectedItem;
-  GetStorage c = GetStorage ();
 
-  CMEDCompanySelectionBottomSheets(this.dropdownItems,this.onClickAction){
-    selectedItem = dropdownItems[0];
+  CMEDCompanySelectionBottomSheets(this.dropdownItems,this.onClickAction,{this.selectedItem}){
+    if(selectedItem == null || selectedItem?.value == null) {
+      selectedItem = dropdownItems[0];
+    }
   }
 
   @override
@@ -85,7 +85,7 @@ class CMEDCompanySelectionBottomSheets extends StatelessWidget {
               const SizedBox(
                 height: 4,
               ),
-              CMEDDropdownWidget (dropdownItems,dropdownTitle: dropdownItems[0].labelEn,onItemSelected: (data){
+              CMEDDropdownWidget (dropdownItems,dropdownTitle:selectedItem?.labelEn,onItemSelected: (data){
                 selectedItem = data;
               },),
               const SizedBox(
