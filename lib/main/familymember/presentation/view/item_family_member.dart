@@ -5,6 +5,7 @@ import 'package:cmed_user_app_flutter/utils/utils.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import '../../../../utils/text_utils.dart';
+import '../../../../widget/cmed_header_without_back.dart';
 
 class ItemFamilyMember extends StatelessWidget {
   final FamilyMember familyMember;
@@ -27,24 +28,30 @@ class ItemFamilyMember extends StatelessWidget {
           const SizedBox(
             width: 8,
           ),
-          Padding(
-            padding: const EdgeInsets.all(8),
-            child: CachedNetworkImage(
-              imageUrl: familyMember.getPhotoUrl(),
-              imageBuilder: (context, imageProvider) => Container(
-                width: Utils.DEFAULT_PROFILE_IMAGE_SIZE_SMALL,
-                height: Utils.DEFAULT_PROFILE_IMAGE_SIZE_SMALL,
-                decoration: BoxDecoration(
-                  shape: BoxShape.circle,
-                  color: Colors.grey.shade100,
-                  image: DecorationImage(
-                      image: imageProvider, fit: BoxFit.cover),
+          InkWell(
+            onTap: (){
+              if( familyMember.getPhotoUrl().isEmpty)return;
+              CMEDHeaderWithoutBack.goToFullImageView(familyMember.getPhotoUrl());
+            },
+            child: Padding(
+              padding: const EdgeInsets.all(8),
+              child: CachedNetworkImage(
+                imageUrl: familyMember.getPhotoUrl(),
+                imageBuilder: (context, imageProvider) => Container(
+                  width: Utils.DEFAULT_PROFILE_IMAGE_SIZE_SMALL,
+                  height: Utils.DEFAULT_PROFILE_IMAGE_SIZE_SMALL,
+                  decoration: BoxDecoration(
+                    shape: BoxShape.circle,
+                    color: Colors.grey.shade100,
+                    image: DecorationImage(
+                        image: imageProvider, fit: BoxFit.cover),
+                  ),
                 ),
+                placeholder: (context, url) => SvgPicture.asset("assets/images/default_user.svg",width: Utils.DEFAULT_PROFILE_IMAGE_SIZE_SMALL,),
+                errorWidget: (context, url, error) => SvgPicture.asset("assets/images/default_user.svg",width: Utils.DEFAULT_PROFILE_IMAGE_SIZE_SMALL),
               ),
-              placeholder: (context, url) => SvgPicture.asset("assets/images/default_user.svg",width: Utils.DEFAULT_PROFILE_IMAGE_SIZE_SMALL,),
-              errorWidget: (context, url, error) => SvgPicture.asset("assets/images/default_user.svg",width: Utils.DEFAULT_PROFILE_IMAGE_SIZE_SMALL),
+              // child: SvgPicture.asset(width: 48,"assets/images/default_user.svg")
             ),
-            // child: SvgPicture.asset(width: 48,"assets/images/default_user.svg")
           ),
           Expanded(
               child: Padding(

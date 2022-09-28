@@ -4,13 +4,14 @@ import 'package:age_calculator/age_calculator.dart';
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:cmed_user_app_flutter/main/masterdata/utils/master_data_constant.dart';
 import 'package:cmed_user_app_flutter/utils/toast_utils.dart';
-import 'package:cmed_user_app_flutter/widget/cmed_header_without_back.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:get/get.dart';
+import 'package:percent_indicator/linear_percent_indicator.dart';
 import '../../../../../utils/color_util.dart';
 import '../../../../../utils/date_utils.dart';
+import '../../../../../utils/text_utils.dart';
 import '../../../../../utils/utils.dart';
 import '../../../../../widget/cmed_birth_date_picker.dart';
 import '../../../../../widget/cmed_dropdown_item_view.dart';
@@ -59,44 +60,84 @@ class EditFamilyMemberPage extends GetView<EditFamilyMemberController> {
                                 const SizedBox(
                                   height: 12,
                                 ),
-                                Row(
-                                  mainAxisAlignment: MainAxisAlignment.center,
-                                  children: [
-                                    InkWell(
-                                      onTap: () {
-                                        if (controller.familyMember.value.getPhotoUrl().isEmpty) {
-                                          {
-                                            CMEDFileUploadDownloadDialogs.showProfilePictureUploadDialog('label_edit_profile_picture'.tr, onClickButton: (File data) {
-                                              // controller.uploadProfilePicture(data);
-                                            });
-                                          }
-                                        } else {
-                                          CMEDHeaderWithoutBack.goToFullImageView(controller.familyMember.value.getPhotoUrl());
-                                        }
-                                      },
-                                      child: CachedNetworkImage(
-                                        imageUrl: controller.familyMember.value.getPhotoUrl(),
-                                        imageBuilder: (context, imageProvider) => Container(
-                                          width: Utils.DEFAULT_PROFILE_IMAGE_SIZE_LARGE,
-                                          height: Utils.DEFAULT_PROFILE_IMAGE_SIZE_LARGE,
-                                          decoration: BoxDecoration(
-                                            shape: BoxShape.circle,
-                                            color: Colors.grey.shade100,
-                                            image: DecorationImage(image: imageProvider, fit: BoxFit.cover),
+                                InkWell(
+                                    child: Row(
+                                      crossAxisAlignment: CrossAxisAlignment.center,
+                                      mainAxisAlignment: MainAxisAlignment.start,
+                                      children: [
+                                        const SizedBox(
+                                          width: 12,
+                                        ),
+                                        Expanded(
+                                            flex: 7,
+                                            child: Text('label_change_profile_picture'.tr, style: const TextStyle(color: CMEDColor.blackColor, fontSize: 14, fontWeight: FontWeight.bold))),
+                                        const SizedBox(
+                                          width: 8,
+                                        ),
+                                        Obx(() => Expanded(
+                                          flex: 1,
+                                          child: CachedNetworkImage(
+                                            imageUrl:controller.familyMember.value.getPhotoUrl(),
+                                            imageBuilder: (context, imageProvider) => Container(
+                                              width: 80.0,
+                                              height: 80.0,
+                                              decoration: BoxDecoration(
+                                                shape: BoxShape.circle,
+                                                color: Colors.grey.shade100,
+                                                image: DecorationImage(image: imageProvider, fit: BoxFit.cover),
+                                              ),
+                                            ),
+                                            placeholder: (context, url) => SvgPicture.asset("assets/images/default_user.svg"),
+                                            errorWidget: (context, url, error) => SvgPicture.asset("assets/images/default_user.svg"),
                                           ),
+                                        )),
+                                        const SizedBox(
+                                          width: 12,
                                         ),
-                                        placeholder: (context, url) => SvgPicture.asset(
-                                          "assets/images/default_user.svg",
-                                          width: Utils.DEFAULT_PROFILE_IMAGE_SIZE_LARGE,
-                                        ),
-                                        errorWidget: (context, url, error) => SvgPicture.asset("assets/images/default_user.svg", width: Utils.DEFAULT_PROFILE_IMAGE_SIZE_LARGE),
-                                      ),
+                                      ],
                                     ),
-                                  ],
-                                ),
-                                const SizedBox(
-                                  height: 12,
-                                ),
+                                    // onTap: () {
+
+                                    onTap: () => {
+                                      if (!controller.isUploading.value)
+                                        {
+                                          CMEDFileUploadDownloadDialogs.showProfilePictureUploadDialog('label_edit_profile_picture'.tr, onClickButton: (File data) {
+                                            controller.uploadProfilePicture(data);
+                                          }),
+                                        }
+                                    }),
+
+                                Obx(() => Visibility(
+                                  visible: controller.isUploading.value,
+                                  child: Row(
+                                    children: [
+                                      const SizedBox(
+                                        width: 4,
+                                      ),
+                                      Expanded(
+                                        child: LinearPercentIndicator(
+                                          lineHeight: 6.0,
+                                          leading: Text(
+                                            "Uploading",
+                                            style: CMEDTextUtils.labelTextStyle,
+                                          ),
+                                          trailing: Text(
+                                            "${controller.uploadingPercent.value.toInt().toString()}%",
+                                            style: CMEDTextUtils.labelTextStyle,
+                                          ),
+                                          percent: (controller.uploadingPercent.value.toPrecision(2) / 100).toPrecision(1),
+                                          barRadius: const Radius.circular(8.0),
+                                          backgroundColor: CMEDColor.selectedItemColor,
+                                          progressColor: CMEDColor.primaryColor,
+                                        ),
+                                      ),
+                                      const SizedBox(
+                                        width: 4,
+                                      ),
+                                    ],
+                                  ),
+                                )),
+
                                 Padding(
                                   padding: const EdgeInsets.symmetric(vertical: 0.0, horizontal: 12),
                                   child: Text(

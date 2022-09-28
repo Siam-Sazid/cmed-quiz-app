@@ -1,11 +1,16 @@
 import 'dart:convert';
+import 'dart:io';
 
 import 'package:cmed_user_app_flutter/api/all_url.dart';
 import 'package:cmed_user_app_flutter/main/familymember/domain/dto/family_member_dto.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import '../../../../../enum/gender_enum.dart';
+import '../../../../../utils/file_utils.dart';
 import '../../../../../utils/toast_utils.dart';
+import '../../../../fileloader/data/image_upload_download_repository.dart';
+import '../../../../fileloader/domain/image_upload_request_dto.dart';
+import '../../../../fileloader/domain/image_upload_response_dto.dart';
 import '../../../../masterdata/domain/dto/master_data_dto.dart';
 import '../../../../masterdata/utils/master_data_constant.dart';
 import '../../../data/i_family_member_base_repository.dart';
@@ -15,6 +20,11 @@ class EditFamilyMemberController extends ManageFamilyMemberController {
   dynamic argumentData = Get.arguments;
   var familyMember = FamilyMember().obs;
   final IFamilyMemberBaseRepository repository;
+  ImageUploadDownloadRepository? uploadDownloadRepository;
+
+  var uploadingPercent = 0.0.obs;
+  var isUploading = false.obs;
+
 
   final GlobalKey<FormState> formKey = GlobalKey<FormState>();
 
@@ -36,7 +46,7 @@ class EditFamilyMemberController extends ManageFamilyMemberController {
 
   DateTime? birthDate;
 
-  EditFamilyMemberController({required this.repository}) : super(familyMemberRepository: repository);
+  EditFamilyMemberController({required this.repository,this.uploadDownloadRepository}) : super(familyMemberRepository: repository);
 
   @override
   void onInit() {
@@ -139,6 +149,33 @@ class EditFamilyMemberController extends ManageFamilyMemberController {
         CMEDToastUtils.showErrorToast('error_massage_something_wrong'.tr);
       }
       isLoading.value = false;
+    });
+  }
+
+  uploadProfilePicture(File f) {
+    if (isUploading.value) return;
+    ImageUploadRequestDTO dto = ImageUploadRequestDTO();
+    dto.file = f;
+    dto.namespace = FileUtils.getFileNameFromFile(f);
+    isUploading.value = true;
+    uploadDownloadRepository?.uploadWithProgress(AllUrl.getImageUploadUrl(), dto.getFormData(), progress: (percent) {
+      uploadingPercent.value = percent;
+      debugPrint("percent:$percent");
+    }).then((value) {
+      isUploading.value = false;
+      if (value != null) {
+        try {
+          ImageUploadResponseDTO response = ImageUploadResponseDTO.fromJson(value);
+          familyMember.value.photo = response.imageUrl;
+         updateMember();
+          debugPrint("value:${response.imageUrl}");
+        } catch (e) {
+          debugPrint("e:$e");
+          CMEDToastUtils.showErrorToast('Profile picture upload fail. Please check your internet connection and try again.');
+        }
+      } else {
+        CMEDToastUtils.showErrorToast('Profile picture upload fail. Please check your internet connection and try again.');
+      }
     });
   }
 

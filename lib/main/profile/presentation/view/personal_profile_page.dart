@@ -70,25 +70,19 @@ class PersonalProfilePage extends GetView<PersonalProfileController> {
                                           ),
                                           Obx(() => Expanded(
                                                 flex: 1,
-                                                child: InkWell(
-                                                  onTap: (){
-                                                    if(controller.userProfile.value.getProfilePhotoUrl().isEmpty)return;
-                                                    CMEDHeaderWithoutBack.goToFullImageView(controller.userProfile.value.getProfilePhotoUrl());
-                                                  },
-                                                  child: CachedNetworkImage(
-                                                    imageUrl: controller.userProfile.value.getProfilePhotoUrl(),
-                                                    imageBuilder: (context, imageProvider) => Container(
-                                                      width: 80.0,
-                                                      height: 80.0,
-                                                      decoration: BoxDecoration(
-                                                        shape: BoxShape.circle,
-                                                        color: Colors.grey.shade100,
-                                                        image: DecorationImage(image: imageProvider, fit: BoxFit.cover),
-                                                      ),
+                                                child: CachedNetworkImage(
+                                                  imageUrl: controller.userProfile.value.getProfilePhotoUrl(),
+                                                  imageBuilder: (context, imageProvider) => Container(
+                                                    width: 80.0,
+                                                    height: 80.0,
+                                                    decoration: BoxDecoration(
+                                                      shape: BoxShape.circle,
+                                                      color: Colors.grey.shade100,
+                                                      image: DecorationImage(image: imageProvider, fit: BoxFit.cover),
                                                     ),
-                                                    placeholder: (context, url) => SvgPicture.asset("assets/images/default_user.svg"),
-                                                    errorWidget: (context, url, error) => SvgPicture.asset("assets/images/default_user.svg"),
                                                   ),
+                                                  placeholder: (context, url) => SvgPicture.asset("assets/images/default_user.svg"),
+                                                  errorWidget: (context, url, error) => SvgPicture.asset("assets/images/default_user.svg"),
                                                 ),
                                               )),
                                         ],
