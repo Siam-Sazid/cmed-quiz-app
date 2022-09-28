@@ -22,7 +22,6 @@ import '../../../../utils/date_utils.dart';
 import '../../../../utils/file_utils.dart';
 import '../../../fileloader/data/image_upload_download_repository.dart';
 import '../../../healthscreening/domain/dto/screening_report_dto.dart';
-import '../../domain/dto/measurement_dto.dart';
 
 class ScreeningReportListController extends BasePaginationController {
   var screeningReportList = [].obs;
@@ -49,48 +48,9 @@ class ScreeningReportListController extends BasePaginationController {
   void onInit() {
     super.onInit();
     parseScreeningTypeList();
-    getScreeningReports(
-        fromDate: fromDate.millisecondsSinceEpoch,
-        toDate: toDate.millisecondsSinceEpoch);
-
     _bindBackgroundIsolate();
     FlutterDownloader.registerCallback(downloadCallback, step: 1);
     _prepare();
-  }
-
-  getScreeningReports({int? fromDate, int?toDate, order = ApiConstant.DESC}) {
-    if (isLoading.isTrue) return;
-    isLoading.value = true;
-    pageNo = 0;
-    repository
-        .receiveData(AllUrl.getMeasurementsUrl(
-            selectedUserDTO.value.loggedUserProfile?.userId ?? 0,
-            ApiConstant.DEFAULT_PAGE_NUMBER,
-            ApiConstant.PAGE_SIZE,
-            fromDate: fromDate,
-            toDate: toDate,
-            order: order))
-        .then((value) {
-      isLoading.value = false;
-      var m = (value as List<MeasurementDTO>)
-          .where((element) =>
-              element.measurementTypeCode?.toUpperCase() ==
-                  MeasurementType.BMI.name.toUpperCase() ||
-              element.measurementTypeCode?.toUpperCase() ==
-                  MeasurementType.TEMP.name.toUpperCase() ||
-              element.measurementTypeCode?.toUpperCase() ==
-                  MeasurementType.BP.name.toUpperCase() ||
-              element.measurementTypeCode?.toUpperCase() ==
-                  MeasurementType.SpO2.name.toUpperCase() ||
-              element.measurementTypeCode?.toUpperCase() ==
-                  MeasurementType.BLOOD_SUGAR.name.toUpperCase() ||
-              element.measurementTypeCode?.toUpperCase() ==
-                  MeasurementType.PULSE_RATE.name.toUpperCase())
-          .toList();
-      screeningReportList.clear();
-      screeningReportList.value = m;
-      debugPrint("value:$value");
-    });
   }
 
   @override
@@ -98,31 +58,17 @@ class ScreeningReportListController extends BasePaginationController {
     if (isLoadMore()) {
       pageNo = pageNo + 1;
       repository
-          .receiveData(AllUrl.getMeasurementsUrl(
-              selectedUserDTO.value.loggedUserProfile?.userId ?? 0,
-              pageNo,
-              ApiConstant.PAGE_SIZE,
-              fromDate: fromDate.millisecondsSinceEpoch,
-              toDate: toDate.millisecondsSinceEpoch, order: order.value))
+          .receiveData(
+        AllUrl.getMeasurementsUrl(
+            selectedUserDTO.value.loggedUserProfile?.userId ?? 0, pageNo, ApiConstant.PAGE_SIZE,
+            fromDate: fromDate.millisecondsSinceEpoch,
+            toDate: toDate.millisecondsSinceEpoch,
+            typeCodes: _getTypeCodes(),
+            order: order.value),
+      )
           .then((value) {
-        isLoading.value = false;
-        var m = (value as List<MeasurementDTO>)
-            .where((element) =>
-                element.measurementTypeCode?.toUpperCase() ==
-                    MeasurementType.BMI.name.toUpperCase() ||
-                element.measurementTypeCode?.toUpperCase() ==
-                    MeasurementType.TEMP.name.toUpperCase() ||
-                element.measurementTypeCode?.toUpperCase() ==
-                    MeasurementType.BP.name.toUpperCase() ||
-                element.measurementTypeCode?.toUpperCase() ==
-                    MeasurementType.SpO2.name.toUpperCase() ||
-                element.measurementTypeCode?.toUpperCase() ==
-                    MeasurementType.BLOOD_SUGAR.name.toUpperCase() ||
-                element.measurementTypeCode?.toUpperCase() ==
-                    MeasurementType.PULSE_RATE.name.toUpperCase())
-            .toList();
         screeningReportListForPagination.clear();
-        screeningReportListForPagination.value = m;
+        screeningReportListForPagination.value = value;
         screeningReportList.addAll(screeningReportListForPagination.value);
         debugPrint("value:$value");
       });
@@ -276,6 +222,7 @@ class ScreeningReportListController extends BasePaginationController {
           screeningTypeList.clear(),
           screeningTypeList.value =
               ScreeningTypeDTO.listFromJson(jsonDecode(value)),
+          getScreeningReports()
         });
   }
 
@@ -283,33 +230,37 @@ class ScreeningReportListController extends BasePaginationController {
     return await rootBundle.loadString('assets/json/screening_type_list.json');
   }
 
-  void filterScreeningReports() {
-    var selectedTypes =
-        screeningTypeList.where((e) => e.isSelected == true).toList();
-    var selectedCodes =
-        selectedTypes.map((e) => e.code?.toUpperCase()).toList();
-    debugPrint(selectedCodes.toString());
-
+  void getScreeningReports() {
     if (isLoading.isTrue) return;
     isLoading.value = true;
     pageNo = 0;
     repository
         .receiveData(
-      AllUrl.getLastMeasurementsUrl(
+      AllUrl.getMeasurementsUrl(
           selectedUserDTO.value.loggedUserProfile?.userId ?? 0,
           ApiConstant.DEFAULT_PAGE_NUMBER,
           ApiConstant.PAGE_SIZE,
           fromDate: fromDate.millisecondsSinceEpoch,
-          toDate: toDate.millisecondsSinceEpoch),
-    ).then((value) {
+          toDate: toDate.millisecondsSinceEpoch,
+          typeCodes: _getTypeCodes(),
+          order: order.value),
+    )
+        .then((value) {
       isLoading.value = false;
-      var m = (value as List<MeasurementDTO>)
-          .where((element) => selectedCodes
-              .contains(element.measurementTypeCode?.toUpperCase()))
-          .toList();
       screeningReportList.clear();
-      screeningReportList.value = m;
+      screeningReportList.value = value;
       debugPrint("value:$value");
     });
+  }
+
+  String _getTypeCodes() {
+    var selectedTypes =
+        screeningTypeList.where((e) => e.isSelected == true).toList();
+    var selectedCodes =
+        selectedTypes.map((e) => e.code?.toUpperCase()).toList();
+    var encodedTypeCodes = Uri.encodeQueryComponent(
+            selectedCodes.toString().replaceAll("[", "").replaceAll("]", ""))
+        .replaceAll("+", "");
+    return encodedTypeCodes;
   }
 }

@@ -13,8 +13,10 @@ class ScreeningReportDataProvider extends IScreeningReportRemoteDataProvider {
   }
 
   @override
-  Future<Response<GetMeasurementResponseDTO?>?> receiveData(String path) =>
-      getDataWithAuthorization<GetMeasurementResponseDTO?>(path);
+  Future<Response<GetMeasurementResponseDTO?>?> receiveData(String path) {
+    var response = getDataWithAuthorization<GetMeasurementResponseDTO?>(path);
+    return response;
+  }
 
 
   @override
