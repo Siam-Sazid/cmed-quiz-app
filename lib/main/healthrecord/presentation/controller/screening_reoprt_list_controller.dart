@@ -27,6 +27,7 @@ class ScreeningReportListController extends BasePaginationController {
   var screeningReportList = [].obs;
   var screeningTypeList = <ScreeningTypeDTO>[].obs;
   var screeningReportListForPagination = [].obs;
+  var sortItemIndex = 0.obs;
   final IBaseRepository repository;
   ImageUploadDownloadRepository? uploadDownloadRepository;
   var isDownload = false.obs;

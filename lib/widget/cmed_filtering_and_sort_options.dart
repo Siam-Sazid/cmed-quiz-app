@@ -8,9 +8,10 @@ class CMEDFilteringAndSortOption extends BaseStatefulWidget {
   Function? onClickSortButton;
   Function? onClickFilterButton;
   Widget filteringOptionUI;
+  int? selectedItemPosition;
 
   CMEDFilteringAndSortOption(this.filteringOptionUI,
-      {Key? key, this.onClickSortButton})
+      {Key? key, this.onClickSortButton,this.selectedItemPosition})
       : super(key: key);
 
   @override
@@ -42,7 +43,7 @@ class _CMEDFilteringAndSortOptionState
                     child: InkWell(
                       splashColor: CMEDColor.accentBackgroundColor,
                       onTap: () {
-                        CMEDBottomSheetNavigator.openSortBottomSheet((data) {});
+                        CMEDBottomSheetNavigator.openSortBottomSheet(widget.onClickSortButton??(data){},selectedItemPosition:widget.selectedItemPosition);
                       },
                       child: Padding(
                         padding: const EdgeInsets.symmetric(

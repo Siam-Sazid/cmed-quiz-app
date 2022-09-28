@@ -36,7 +36,7 @@ class SettingsPage extends GetView<SettingsController> {
                       onClickAction: () => {
                         CMEDBottomSheetNavigator.openCompanySelectionBottomSheet((MasterDataDTO? data) {
                           controller.getStorage.write(PrefKey.keySavedCompanyDTO, CompanyDTO(companyName: data?.labelEn, companyUserId: data?.value).toJson());
-                        }, controller.companyDropdownList,selectedItem: controller.selectedCompany.value)
+                        }, controller.companyDropdownList,selectedItem: controller.selectedCompany.value,isHideRemember: true)
                       },
                     ),
                   ),),
