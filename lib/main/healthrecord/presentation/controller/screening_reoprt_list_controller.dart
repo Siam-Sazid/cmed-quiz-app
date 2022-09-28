@@ -27,6 +27,7 @@ class ScreeningReportListController extends BasePaginationController {
   ImageUploadDownloadRepository? uploadDownloadRepository;
   var isDownload = false.obs;
   late String _localPath;
+  String _fileName = "";
   final ReceivePort _port = ReceivePort();
 
   DateTime fromDate = CustomDateUtils.getThisMonthsFirstDate();
@@ -172,7 +173,8 @@ class ScreeningReportListController extends BasePaginationController {
   }
 
   String _getFileName() {
-    return "${'label_screening_report'.tr}-${selectedUserDTO.value.firstName}-${CustomDateUtils.format(fromDate.millisecondsSinceEpoch, format: CustomDateUtils.DD_MM_YYYY)}-${CustomDateUtils.format(toDate.millisecondsSinceEpoch, format: CustomDateUtils.DD_MM_YYYY)}.pdf";
+    _fileName = "${'label_screening_report'.tr}-${selectedUserDTO.value.firstName}-${CustomDateUtils.format(fromDate.millisecondsSinceEpoch, format: CustomDateUtils.DD_MM_YYYY)}-${CustomDateUtils.format(toDate.millisecondsSinceEpoch, format: CustomDateUtils.DD_MM_YYYY)}_${DateTime.now().millisecondsSinceEpoch}.pdf";
+    return _fileName;
   }
 
   @pragma('vm:entry-point')
@@ -226,7 +228,7 @@ class ScreeningReportListController extends BasePaginationController {
           isDownload.value = false;
         } else {
           Share.shareFiles(
-            ['$_localPath/${_getFileName()}'],
+            ['$_localPath/$_fileName'],
           );
         }
       } else if (status.value == DownloadTaskStatus.failed.value) {

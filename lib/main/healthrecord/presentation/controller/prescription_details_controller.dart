@@ -82,6 +82,7 @@ class PrescriptionDetailsController extends IBaseController {
     await FlutterDownloader.enqueue(
       url: prescriptionLink.value,
       savedDir: _localPath,
+      requiresStorageNotLow: false,
       saveInPublicStorage: isDownload.value,
       fileName: _getFileName(),
       showNotification: isDownload.value,
