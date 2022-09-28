@@ -1,4 +1,4 @@
-import 'package:cmed_user_app_flutter/main/healthscreening/domain/dto/screening_report_dto.dart';
+import 'package:cmed_user_app_flutter/api/api_constant.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
@@ -33,7 +33,8 @@ class ScreeningReportList extends GetView<ScreeningReportListController> {
               height: 8,
             ),
             Padding(
-              padding: const EdgeInsets.symmetric(horizontal: 12.0, vertical: 8),
+              padding:
+                  const EdgeInsets.symmetric(horizontal: 12.0, vertical: 8),
               child: CMEDFromToDatePicker(
                 selectFromDate: controller.fromDate,
                 selectToDate: controller.toDate,
@@ -43,7 +44,10 @@ class ScreeningReportList extends GetView<ScreeningReportListController> {
                   controller.fromDate = data;
                   controller.pageNo = 0;
                   controller.screeningReportList.clear();
-                  controller.getScreeningReports(fromDate: CustomDateUtils.getFirstTime(date).millisecondsSinceEpoch, toDate: CustomDateUtils.getLastTime(controller.toDate).millisecondsSinceEpoch);
+                  controller.toDate =
+                      CustomDateUtils.getLastTime(controller.toDate);
+                  controller.fromDate = CustomDateUtils.getFirstTime(date);
+                  controller.getScreeningReports();
                 },
                 onSelectToDate: (data) {
                   DateTime date = data;
@@ -51,7 +55,10 @@ class ScreeningReportList extends GetView<ScreeningReportListController> {
                   controller.toDate = data;
                   controller.pageNo = 0;
                   controller.screeningReportList.clear();
-                  controller.getScreeningReports(fromDate: CustomDateUtils.getFirstTime(controller.fromDate).millisecondsSinceEpoch, toDate: CustomDateUtils.getLastTime(date).millisecondsSinceEpoch);
+                  controller.toDate = CustomDateUtils.getLastTime(date);
+                  controller.fromDate =
+                      CustomDateUtils.getFirstTime(controller.fromDate);
+                  controller.getScreeningReports();
                 },
               ),
             ),
@@ -59,19 +66,21 @@ class ScreeningReportList extends GetView<ScreeningReportListController> {
               () => Visibility(
                 visible: controller.screeningTypeList.isNotEmpty,
                 child: Padding(
-                  padding: const EdgeInsets.symmetric(horizontal: 12.0, vertical: 2),
+                  padding:
+                      const EdgeInsets.symmetric(horizontal: 12.0, vertical: 2),
                   child: CMEDFilteringAndSortOption(
                     CMEDScreeningReportFilterBottomSheets(
                       () {
-                        for (ScreeningTypeDTO s in controller.screeningTypeList) {
-                          debugPrint("code: ${s.name} isSelected: ${s.isSelected}");
-                        }
+                        controller.getScreeningReports();
                       },
                       controller.screeningTypeList,
                     ),
                     onClickSortButton: (MasterDataDTO data) => {
-                      debugPrint("onClickSortButton click: ${data.labelEn}"),
-                      controller.sortItemIndex.value = data.index??0
+                      debugPrint("onClickSortButton click: ${data.type}"),
+                      controller.sortItemIndex.value = data.index ?? 0,
+                      controller.order.value =
+                          OrderEnum.getOrder(data.value).name,
+                      controller.getScreeningReports()
                     },
                     selectedItemPosition: controller.sortItemIndex.value,
                   ),
@@ -80,7 +89,8 @@ class ScreeningReportList extends GetView<ScreeningReportListController> {
             ),
             Obx(
               () => Visibility(
-                visible: controller.isLoading.value || controller.screeningReportList.isNotEmpty,
+                visible: controller.isLoading.value ||
+                    controller.screeningReportList.isNotEmpty,
                 child: Expanded(
                   child: Stack(
                     children: [
@@ -92,27 +102,36 @@ class ScreeningReportList extends GetView<ScreeningReportListController> {
                             return ItemScreeningReport(
                               controller.screeningReportList[index],
                               onClickAction: () => {
-                                Get.toNamed(ScreeningReportDetails.PATH, arguments: [
-                                  {"screeningReport": controller.screeningReportList[index]}
-                                ])
+                                Get.toNamed(ScreeningReportDetails.PATH,
+                                    arguments: [
+                                      {
+                                        "screeningReport": controller
+                                            .screeningReportList[index]
+                                      }
+                                    ])
                               },
                             );
                           },
                         );
                       }),
-                      Visibility(visible: controller.isLoading.value, child: const Center(child: CircularProgressIndicator())),
+                      Visibility(
+                          visible: controller.isLoading.value,
+                          child:
+                              const Center(child: CircularProgressIndicator())),
                     ],
                   ),
                 ),
               ),
             ),
             Obx(() => Visibility(
-                visible: !controller.isLoading.value && controller.screeningReportList.isEmpty,
+                visible: !controller.isLoading.value &&
+                    controller.screeningReportList.isEmpty,
                 child: const SizedBox(
                   height: 8.0,
                 ))),
             Obx(() => Visibility(
-                visible: !controller.isLoading.value && controller.screeningReportList.isEmpty,
+                visible: !controller.isLoading.value &&
+                    controller.screeningReportList.isEmpty,
                 child: NoDataView(
                   message: 'message_no_measurement'.tr,
                 ))),
@@ -120,12 +139,18 @@ class ScreeningReportList extends GetView<ScreeningReportListController> {
               children: [
                 Expanded(
                     child: Padding(
-                        padding: const EdgeInsets.symmetric(vertical: 12.0, horizontal: 12.0),
-                        child: CMEDWhiteIconElevatedButton('label_download'.tr, () => {controller.download()}, Icons.calendar_today_outlined))),
+                        padding: const EdgeInsets.symmetric(
+                            vertical: 12.0, horizontal: 12.0),
+                        child: CMEDWhiteIconElevatedButton(
+                            'label_download'.tr,
+                            () => {controller.download()},
+                            Icons.calendar_today_outlined))),
                 Expanded(
                     child: Padding(
-                  padding: const EdgeInsets.symmetric(vertical: 4.0, horizontal: 12.0),
-                  child: CMEDWhiteIconElevatedButton('label_share'.tr, () => {controller.shareFile()}, Icons.share),
+                  padding: const EdgeInsets.symmetric(
+                      vertical: 4.0, horizontal: 12.0),
+                  child: CMEDWhiteIconElevatedButton('label_share'.tr,
+                      () => {controller.shareFile()}, Icons.share),
                 )),
               ],
             ),
