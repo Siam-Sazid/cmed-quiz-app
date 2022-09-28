@@ -1,12 +1,5 @@
 [
-  {
-    "id": 0,
-    "name": "All",
-    "name_bn": "সকল",
-    "code": "ALL",
-    "code_id": 0,
-    "is_selected": false
-  },
+
   {
     "id": 1,
     "code_id": 1,

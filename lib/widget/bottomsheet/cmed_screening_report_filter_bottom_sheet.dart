@@ -1,5 +1,4 @@
 import 'package:cmed_user_app_flutter/base/base_stateful_widget.dart';
-import 'package:cmed_user_app_flutter/base/base_stateless_widget.dart';
 import 'package:cmed_user_app_flutter/main/healthscreening/domain/dto/screening_report_dto.dart';
 import 'package:cmed_user_app_flutter/utils/color_util.dart';
 import 'package:flutter/material.dart';
@@ -18,6 +17,8 @@ class CMEDScreeningReportFilterBottomSheets extends BaseStatefulWidget {
 }
 
 class _CMEDScreeningReportFilterBottomSheetsState extends State<CMEDScreeningReportFilterBottomSheets> {
+  ScreeningTypeDTO header = ScreeningTypeDTO(id: ScreeningTypeDTO.TYPE_ALL_ID, name: "All", nameBn: "সকল", code: "ALL");
+  bool isAllSelected = false;
   @override
   Widget build(BuildContext context) {
     return Container(
@@ -57,11 +58,27 @@ class _CMEDScreeningReportFilterBottomSheetsState extends State<CMEDScreeningRep
               const Divider(
                 height: 2,
               ),
+              ItemScreeningType(header, widget.list, (ScreeningTypeDTO data) {
+                for (var element in widget.list) {element.isSelected = data.isSelected;}
+                setState(() {
+                  debugPrint("item change");
+                });
+              }),
+
               Expanded(
                 child: ListView.builder(
                   itemCount: widget.list.length,
                   itemBuilder: (BuildContext context, int index) {
-                    return ItemScreeningType( widget.list[index],  widget.list, () {
+                    return ItemScreeningType(widget.list[index], widget.list, (ScreeningTypeDTO data) {
+                      if (data.isSelected != true) {
+                        header.isSelected = false;
+                      }else {
+                        for(ScreeningTypeDTO s in widget.list){
+                          isAllSelected = s.isSelected ?? false;
+                          if(!isAllSelected)return;
+                        }
+                        header.isSelected = isAllSelected;
+                      }
                       setState(() {
                         debugPrint("item change");
                       });
