@@ -3,7 +3,7 @@ import 'package:cmed_user_app_flutter/main/auth/login/presentation/view/login_pa
 import 'package:cmed_user_app_flutter/main/contact/presentation/view/contact_cmed_page.dart';
 import 'package:cmed_user_app_flutter/main/faq/presentation/view/faq_list.dart';
 import 'package:cmed_user_app_flutter/main/profile/presentation/view/personal_profile_page.dart';
-import 'package:cmed_user_app_flutter/main/settings/presentation/view/settings.dart';
+import 'package:cmed_user_app_flutter/main/settings/presentation/view/settings_page.dart';
 import 'package:cmed_user_app_flutter/utils/color_util.dart';
 import 'package:cmed_user_app_flutter/utils/utils.dart';
 import 'package:cmed_user_app_flutter/widget/cmed_header_without_back.dart';
@@ -172,7 +172,7 @@ class CMEDRightDrawer extends GetView<HomeController> {
                 "assets/images/drawer/ic_settings.svg",
                 onClickAction: () => {
                   Get.toNamed(
-                    Settings.PATH,
+                    SettingsPage.PATH,
                   )
                 },
               ),

@@ -28,6 +28,8 @@ class ScreeningReportListController extends BasePaginationController {
   var screeningReportList = [].obs;
   var screeningTypeList = <ScreeningTypeDTO>[].obs;
   var screeningReportListForPagination = [].obs;
+  var sortItemIndex = 0.obs;
+  var order = OrderEnum.DESC.name.obs;
   final IBaseRepository repository;
   ImageUploadDownloadRepository? uploadDownloadRepository;
   var isDownload = false.obs;
@@ -56,7 +58,7 @@ class ScreeningReportListController extends BasePaginationController {
     _prepare();
   }
 
-  getScreeningReports({fromDate, toDate, order = ApiConstant.DESC}) {
+  getScreeningReports({int? fromDate, int?toDate, order = ApiConstant.DESC}) {
     if (isLoading.isTrue) return;
     isLoading.value = true;
     pageNo = 0;
@@ -101,7 +103,7 @@ class ScreeningReportListController extends BasePaginationController {
               pageNo,
               ApiConstant.PAGE_SIZE,
               fromDate: fromDate.millisecondsSinceEpoch,
-              toDate: toDate.millisecondsSinceEpoch))
+              toDate: toDate.millisecondsSinceEpoch, order: order.value))
           .then((value) {
         isLoading.value = false;
         var m = (value as List<MeasurementDTO>)
@@ -299,8 +301,7 @@ class ScreeningReportListController extends BasePaginationController {
           ApiConstant.PAGE_SIZE,
           fromDate: fromDate.millisecondsSinceEpoch,
           toDate: toDate.millisecondsSinceEpoch),
-    )
-        .then((value) {
+    ).then((value) {
       isLoading.value = false;
       var m = (value as List<MeasurementDTO>)
           .where((element) => selectedCodes

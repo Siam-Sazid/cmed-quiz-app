@@ -12,8 +12,8 @@ import 'cmed_sort_option_bottom_sheet.dart';
 import 'family_member_list_bottom_sheet.dart';
 
 class CMEDBottomSheetNavigator {
-  static void openSortBottomSheet(Function function) {
-    Get.bottomSheet(CMEDSortOptionBottomSheets(function),
+  static void openSortBottomSheet(Function function,{int? selectedItemPosition}) {
+    Get.bottomSheet(CMEDSortOptionBottomSheets(function,selectedItemPosition: selectedItemPosition,),
       // barrierColor: CMEDColor.colorTransparent,
       isDismissible: true,
       elevation: 4,
@@ -45,8 +45,8 @@ class CMEDBottomSheetNavigator {
     );
   }
 
-  static void openCompanySelectionBottomSheet(Function function,List<MasterDataDTO> items) {
-    Get.bottomSheet(CMEDCompanySelectionBottomSheets(items,function),
+  static void openCompanySelectionBottomSheet(Function function,List<MasterDataDTO> items,{ MasterDataDTO? selectedItem,bool? isHideRemember}) {
+    Get.bottomSheet(CMEDCompanySelectionBottomSheets(items,function,selectedItem: selectedItem,isHideRemember: isHideRemember,),
       // barrierColor: CMEDColor.colorTransparent,
       isDismissible: true,
       elevation: 4,

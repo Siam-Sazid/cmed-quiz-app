@@ -17,7 +17,7 @@ class CMEDScreeningReportFilterBottomSheets extends BaseStatefulWidget {
 }
 
 class _CMEDScreeningReportFilterBottomSheetsState extends State<CMEDScreeningReportFilterBottomSheets> {
-  ScreeningTypeDTO header = ScreeningTypeDTO(id: ScreeningTypeDTO.TYPE_ALL_ID, name: "All", nameBn: "সকল", code: "ALL");
+  ScreeningTypeDTO header = ScreeningTypeDTO(id: ScreeningTypeDTO.TYPE_ALL_ID, name: "All", nameBn: "সকল", code: "ALL",isSelected: true);
   bool isAllSelected = false;
   @override
   Widget build(BuildContext context) {

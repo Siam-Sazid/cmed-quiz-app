@@ -14,3 +14,20 @@ class ApiConstant{
   static const String DESC =  'DESC';
   static const String ASC =  'DESC';
 }
+
+enum OrderEnum {
+  DESC(0),
+  ASC(1);
+
+  const OrderEnum(this.id);
+
+  final int id;
+
+  static OrderEnum getOrder(id) {
+    if(id == 1) {
+      return OrderEnum.ASC;
+    } else {
+      return OrderEnum.DESC;
+    }
+  }
+}
