@@ -45,7 +45,8 @@
 
     <application
         android:requestLegacyExternalStorage="true"
-        android:icon="@mipmap/ic_launcher"
+        android:icon="@mipmap/ic_launcher_square"
+        android:roundIcon="@mipmap/ic_launcher_round"
         android:label="CMED"
         android:name="${applicationName}">
         <activity

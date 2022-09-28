@@ -29,7 +29,7 @@ class CustomDateUtils {
 
  static openDatePicker(BuildContext context,Function onConfirm,{DateTime ? maxDateTime,DateTime ? minDateTime,DateTime ? initialDateTime,Function? onDateChange,}) {
     return DatePicker.showDatePicker(context,
-        pickerTheme: DateTimePickerTheme.Default,
+        pickerTheme: const DateTimePickerTheme(showTitle: true),
         onMonthChangeStartWithFirstDate: true,
         onClose: () => {
           debugPrint("onClose"),
@@ -44,7 +44,7 @@ class CustomDateUtils {
         onChange: (DateTime dateTime, List<int> selectedIndex) => {
           debugPrint("onChange$dateTime selectedIndex:$selectedIndex"),
         },
-        minDateTime: minDateTime ?? DateTime(1952),
+        minDateTime: minDateTime ?? DateTime(1910),
         maxDateTime: maxDateTime ??  DateTime.now(),
         initialDateTime: initialDateTime ?? DateTime.now(),
         pickerMode: DateTimePickerMode.date);
