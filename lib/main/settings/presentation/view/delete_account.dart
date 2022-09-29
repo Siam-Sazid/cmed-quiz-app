@@ -56,7 +56,7 @@ class DeleteAccount extends GetView<SettingsController> {
                           padding:
                               EdgeInsets.symmetric(vertical: 8, horizontal: 16),
                           child: Text(
-                            'You wil loose access yo everything from your practo account, including following',
+                            'You will loose access to everything from your Susastho account, including the following:',
                             style: TextStyle(fontWeight: FontWeight.w300),
                           ),
                         ),
