@@ -34,7 +34,6 @@ class ManageFamilyMemberController extends IBaseController {
     if(isRefresh!=null && isRefresh && isLoading.value)return;
     isLoading.value=true;
     if(isRefresh!=null && isRefresh){
-      isLoading.value=true;
       isFamilyMemberLoadDone.value = false;
     }
     familyMemberList.clear();
