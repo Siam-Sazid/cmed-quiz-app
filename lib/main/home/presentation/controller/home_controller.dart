@@ -36,6 +36,7 @@ class HomeController extends ManageFamilyMemberController {
   var isEligibleForTelemedicine = false.obs;
   var isAssignToMultipleCompany = false.obs;
   var isDoNotAskMeAgain = false.obs;
+  var isLoadingAds = false.obs;
 
   final IAdsBaseRepository? adsRepository;
   final IBaseRepository repository;
@@ -70,10 +71,10 @@ class HomeController extends ManageFamilyMemberController {
   }
 
   getAvailableDoctorList() {
-    if (isLoading.isTrue) return;
-    isLoading.value = true;
+    if (isLoadingAds.isTrue) return;
+    isLoadingAds.value = true;
     adsRepository?.receiveData(AllUrl.getAvailableDoctorListUrl()).then((value) {
-      isLoading.value = false;
+      isLoadingAds.value = false;
       if (value != null) {
         doctorInfoList.value = value;
         debugPrint("value:$value");

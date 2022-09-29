@@ -40,12 +40,7 @@ class HomePage extends GetView<HomeController> {
                 onClickAction: () {
                   controller.getFamilyMember(isRefresh: true);
                 },
-                onNavigationClick: () => {
-                  if (scaffoldKey.currentState!.isDrawerOpen)
-                    scaffoldKey.currentState!.closeEndDrawer()
-                  else
-                    scaffoldKey.currentState!.openEndDrawer()
-                },
+                onNavigationClick: () => {if (scaffoldKey.currentState!.isDrawerOpen) scaffoldKey.currentState!.closeEndDrawer() else scaffoldKey.currentState!.openEndDrawer()},
                 notificationCount: controller.notificationCount.value,
               );
             }),
@@ -66,35 +61,30 @@ class HomePage extends GetView<HomeController> {
                                   "Age",
                                   "assets/images/home/ic_gender.svg",
                                   "assets/images/home/circle_for_profile.svg",
-                                  subTitle:
-                                      CustomDateUtils.getYearMonthDayFromLong(controller.currentSelectedUser.value.loggedUserProfile?.birthday),
+                                  subTitle: CustomDateUtils.getYearMonthDayFromLong(controller.currentSelectedUser.value.loggedUserProfile?.birthday),
                                 ),
-
-                                ItemHomeHeaderCard(
-                                  "Blood Group",
-                                  "assets/images/home/ic_blood_group.svg",
-                                  "assets/images/home/blood_circle.svg",
-                                  subTitle: controller.getBloodGroupFromValue()),
-
+                                ItemHomeHeaderCard("Blood Group", "assets/images/home/ic_blood_group.svg", "assets/images/home/blood_circle.svg", subTitle: controller.getBloodGroupFromValue()),
                                 Visibility(
                                   visible: (controller.currentSelectedUser.value.loggedUserProfile?.pregnant ?? false),
                                   child: ItemHomeHeaderCard(
                                     "Pregnancy",
                                     "assets/images/home/ic_pregnant.svg",
                                     "assets/images/home/pregnancy_circle.svg",
-                                    subTitle: (controller.currentSelectedUser.value.loggedUserProfile?.pregnant ?? false) ? 'Yes' : 'No',),
+                                    subTitle: (controller.currentSelectedUser.value.loggedUserProfile?.pregnant ?? false) ? 'Yes' : 'No',
+                                  ),
                                 ),
                                 ItemHomeHeaderCard(
                                   "Diabetes",
                                   "assets/images/home/ic_diabetes.svg",
                                   "assets/images/home/d_circle.svg",
-                                  subTitle: (controller.currentSelectedUser.value.loggedUserProfile?.diabetic ?? false) ? 'Yes' : 'No',),
-
+                                  subTitle: (controller.currentSelectedUser.value.loggedUserProfile?.diabetic ?? false) ? 'Yes' : 'No',
+                                ),
                                 ItemHomeHeaderCard(
                                   "Hypertensive",
                                   "assets/images/home/ic_hypertensive.svg",
                                   "assets/images/home/h_circle.svg",
-                                  subTitle: (controller.currentSelectedUser.value.loggedUserProfile?.hypertensive ?? false) ? 'Yes' : 'No',),
+                                  subTitle: (controller.currentSelectedUser.value.loggedUserProfile?.hypertensive ?? false) ? 'Yes' : 'No',
+                                ),
                               ],
                             ),
                           ),
@@ -107,7 +97,11 @@ class HomePage extends GetView<HomeController> {
                             Padding(
                               padding: EdgeInsets.only(left: 8.0),
                               child: Text("Services",
-                                  style: TextStyle(fontSize: 16.0, color: CMEDColor.blackColor, fontWeight: FontWeight.bold,)),
+                                  style: TextStyle(
+                                    fontSize: 16.0,
+                                    color: CMEDColor.blackColor,
+                                    fontWeight: FontWeight.bold,
+                                  )),
                             ),
                           ],
                         ),
@@ -121,7 +115,9 @@ class HomePage extends GetView<HomeController> {
                               child: GridView(
                                 physics: const NeverScrollableScrollPhysics(),
                                 shrinkWrap: true,
-                                gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(crossAxisCount: 3,),
+                                gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
+                                  crossAxisCount: 3,
+                                ),
                                 children: [
                                   ItemServiceCard(
                                     'Call a Doctor',
@@ -157,36 +153,32 @@ class HomePage extends GetView<HomeController> {
                                       Get.toNamed(PaymentPage.PATH),
                                     },
                                   ),
-                                  ItemServiceCard('Search',
-                                      "assets/images/home/home_search.svg",
+                                  ItemServiceCard('Search', "assets/images/home/home_search.svg",
                                       onClickAction: () => {
                                             Get.toNamed(SearchHomePage.PATH),
                                           }),
-
-                                 Stack(
-                                   children: [
-                                     ItemServiceCard('Family',
-                                          "assets/images/familymember/ic_family.svg",
+                                  Stack(
+                                    children: [
+                                      ItemServiceCard('Family', "assets/images/familymember/ic_family.svg",
                                           subTitle: 'Member',
                                           onClickAction: () => {
-                                            controller.getFamilyMember(isRefresh:true),
-
-                                          }),
-                                     Obx(() {
-                                       if (controller.isFamilyMemberLoadDone.value) {
-                                         Future.delayed(Duration.zero, () async {
-                                           controller.isFamilyMemberLoadDone.value = false;
-                                           showFamilyMemberList((item) {
-                                             FamilyMember fm = item;
-                                             controller.setSelectedUserDTO(fm.toLoggedUserDTO());
-                                             Get.back();
-                                           });
-                                         });
-                                       }
-                                       return Visibility(visible: controller.isLoading.value, child: const Center(child: CircularProgressIndicator()));
-                                     }),
-                                   ],
-                                 ),
+                                                controller.getFamilyMember(isRefresh: true),
+                                              }),
+                                      Obx(() {
+                                        if (controller.isFamilyMemberLoadDone.value) {
+                                          Future.delayed(Duration.zero, () async {
+                                            controller.isFamilyMemberLoadDone.value = false;
+                                            showFamilyMemberList((item) {
+                                              FamilyMember fm = item;
+                                              controller.setSelectedUserDTO(fm.toLoggedUserDTO());
+                                              Get.back();
+                                            });
+                                          });
+                                        }
+                                        return Visibility(visible: controller.isLoading.value, child: const Center(child: CircularProgressIndicator()));
+                                      }),
+                                    ],
+                                  ),
                                   ItemServiceCard(
                                     'Article',
                                     "assets/images/article/icon_article.svg",
@@ -202,41 +194,44 @@ class HomePage extends GetView<HomeController> {
                         const SizedBox(
                           height: 16.0,
                         ),
-                        Visibility(
-                          visible: controller.doctorInfoList.isNotEmpty,
-                          child: Row(
-                            children: [
-                              Padding(
-                                padding: const EdgeInsets.only(left: 16.0),
-                                child: Text('label_doctor_in_our_platform'.tr,
-                                    style: const TextStyle(
-                                      fontSize: 14.0,
-                                      color: CMEDColor.blackColor,
-                                      fontWeight: FontWeight.w600,
-                                    )),
-                              ),
-                            ],
+                        Obx(
+                          () => Visibility(
+                            visible: controller.doctorInfoList.isNotEmpty,
+                            child: Row(
+                              children: [
+                                Padding(
+                                  padding: const EdgeInsets.only(left: 16.0),
+                                  child: Text('label_doctor_in_our_platform'.tr,
+                                      style: const TextStyle(
+                                        fontSize: 14.0,
+                                        color: CMEDColor.blackColor,
+                                        fontWeight: FontWeight.w600,
+                                      )),
+                                ),
+                              ],
+                            ),
                           ),
                         ),
                         const SizedBox(
                           height: 0.0,
                         ),
-                        Visibility(
-                          visible: controller.doctorInfoList.isNotEmpty,
-                          child: SizedBox(
-                            height: 240.0,
-                            child: Obx(
-                              () => Padding(
-                                padding: const EdgeInsets.all(4.0),
-                                child: ListView.builder(
-                                  scrollDirection: Axis.horizontal,
-                                  itemCount: controller.doctorInfoList.length,
-                                  itemBuilder:
-                                      (BuildContext context, int index) {
-                                    return AvailableDoctorAds(
-                                      controller.doctorInfoList[index],
-                                    );
-                                  },
+                        Obx(
+                          () => Visibility(
+                            visible: controller.doctorInfoList.isNotEmpty,
+                            child: SizedBox(
+                              height: 240.0,
+                              child: Obx(
+                                () => Padding(
+                                  padding: const EdgeInsets.all(4.0),
+                                  child: ListView.builder(
+                                    scrollDirection: Axis.horizontal,
+                                    itemCount: controller.doctorInfoList.length,
+                                    itemBuilder: (BuildContext context, int index) {
+                                      return AvailableDoctorAds(
+                                        controller.doctorInfoList[index],
+                                      );
+                                    },
+                                  ),
                                 ),
                               ),
                             ),
@@ -258,10 +253,10 @@ class HomePage extends GetView<HomeController> {
       CMEDDialogs.showDoubleButtonDialog('label_dialog_call_doctor'.tr,
           centerImageUrl: 'assets/images/img_customer_service.svg',
           onPositiveButtonClick: () => {
-                if (controller.isDoNotAskMeAgainSelected() && controller.isEligibleForTelemedicine.value){
-                    controller.referToTelemedicine(controller.savedCompanyDTO.value.companyUserId ?? 0)
-                  }
-                else {
+                if (controller.isDoNotAskMeAgainSelected() && controller.isEligibleForTelemedicine.value)
+                  {controller.referToTelemedicine(controller.savedCompanyDTO.value.companyUserId ?? 0)}
+                else
+                  {
                     _referToTelemedicine(),
                   }
               });
@@ -273,12 +268,10 @@ class HomePage extends GetView<HomeController> {
       if (controller.isAssignToMultipleCompany.value) {
         CMEDBottomSheetNavigator.openCompanySelectionBottomSheet((data) {
           MasterDataDTO selectedItem = data;
-          controller.selectedCompanyDTO.value = CompanyDTO(
-              companyUserId: selectedItem.value,
-              companyName: selectedItem.labelEn,
-              isTelemedicineAllowed: true);
+          controller.selectedCompanyDTO.value = CompanyDTO(companyUserId: selectedItem.value, companyName: selectedItem.labelEn, isTelemedicineAllowed: true);
 
-          controller.referToTelemedicine(controller.selectedCompanyDTO.value.companyUserId ?? 0);}, controller.companyDropdownList);
+          controller.referToTelemedicine(controller.selectedCompanyDTO.value.companyUserId ?? 0);
+        }, controller.companyDropdownList);
       } else {
         controller.referToTelemedicine(controller.selectedCompanyDTO.value.companyUserId ?? 0);
       }
@@ -291,7 +284,6 @@ class HomePage extends GetView<HomeController> {
   }
 
   void showFamilyMemberList(Function onItemSelect) {
-    CMEDBottomSheetNavigator.openFamilyMemberListBottomSheet(
-        items: controller.familyMemberList, onItemSelect: onItemSelect);
+    CMEDBottomSheetNavigator.openFamilyMemberListBottomSheet(items: controller.familyMemberList, onItemSelect: onItemSelect);
   }
 }
