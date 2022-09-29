@@ -69,7 +69,6 @@ class LabReportDetailsController extends IBaseController {
     fileUri.value = outputFile.path;
     isImagePreviewAvailable.value = false;
     isPDFPreviewAvailable.value = false;
-    isLoading.value = false;
     if (fileExtension?.toLowerCase() == "png" ||
         fileExtension?.toLowerCase() == "jpg" ||
         fileExtension?.toLowerCase() == "jpeg" ||
@@ -81,6 +80,7 @@ class LabReportDetailsController extends IBaseController {
     } else if (fileExtension?.toLowerCase() == "pdf") {
       isPDFPreviewAvailable.value = true;
     }
+    isLoading.value = false;
     debugPrint(outputFile.path);
   }
 

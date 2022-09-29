@@ -116,8 +116,7 @@ class LabReportDetails extends GetView<LabReportDetailsController> {
                     () => (Stack(
                       children: [
                         Visibility(
-                          visible: !controller.isLoading.value &&
-                              !controller.isImagePreviewAvailable.value,
+                          visible: controller.isLoading.isFalse && controller.isImagePreviewAvailable.isFalse && controller.isPDFPreviewAvailable.isFalse,
                           child: Padding(
                             padding: const EdgeInsets.all(32),
                             child: Row(
