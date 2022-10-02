@@ -7,6 +7,7 @@ import 'package:get/get.dart';
 import '../../../../api/all_url.dart';
 import '../../../../api/api_constant.dart';
 import '../../../../base/base_controller.dart';
+import '../../../../utils/date_utils.dart';
 import '../../data/i_my_health_base_repository.dart';
 import '../../data/i_screening_report_base_repository.dart';
 import '../../domain/dto/measurement_dto.dart';
@@ -32,8 +33,7 @@ class MyHealthDetailsController extends IBaseController {
 
   var screeningReportList = [].obs;
 
-  DateTime fromDate =
-      DateTime.now().subtract(Duration(days: DateTime.now().day + 60));
+  DateTime fromDate = CustomDateUtils.getThisMonthsFirstDate();
   DateTime toDate = DateTime.now();
 
   @override
