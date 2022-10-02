@@ -114,22 +114,28 @@ class LabReportDetails extends GetView<LabReportDetailsController> {
                 child: Center(
                   child: Obx(
                     () => (Stack(
+                      alignment: Alignment.center,
                       children: [
                         Visibility(
                           visible: controller.isLoading.isFalse && controller.isImagePreviewAvailable.isFalse && controller.isPDFPreviewAvailable.isFalse,
                           child: Padding(
                             padding: const EdgeInsets.all(32),
-                            child: Row(
+                            child: Column(
                               mainAxisAlignment: MainAxisAlignment.center,
+                              crossAxisAlignment: CrossAxisAlignment.center,
                               children: const [
+                                Spacer(),
                                 Icon(
                                   Icons.warning_amber,
                                   color: CMEDColor.colorYellow,
                                 ),
-                                Padding(
-                                    padding:
-                                        EdgeInsets.symmetric(horizontal: 8),
-                                    child: Text("Preview unavailable!"))
+                                Expanded(
+                                  child: Padding(
+                                      padding:
+                                          EdgeInsets.symmetric(horizontal: 16),
+                                      child: Text("Preview unavailable, please download!", textAlign: TextAlign.center,)),
+                                ),
+                                Spacer()
                               ],
                             ),
                           ),
