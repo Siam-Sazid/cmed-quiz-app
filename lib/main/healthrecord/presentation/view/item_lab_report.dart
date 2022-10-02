@@ -37,8 +37,14 @@ class ItemLabReport extends StatelessWidget {
                     Padding(
                       padding: const EdgeInsets.symmetric(
                           vertical: 2, horizontal: 8),
-                      child: Text("${(item.labName == null || item.labName?.isEmpty == true) ? "N/A" : item.labName}",
+                      child: Text("${(item.reportName == null || item.reportName?.isEmpty == true) ? "N/A" : item.reportName}",
                           style: CMEDTextUtils.itemTitleTextStyle),
+                    ),
+                    Padding(
+                      padding: const EdgeInsets.symmetric(
+                          vertical: 2, horizontal: 8),
+                      child: Text("${(item.labName == null || item.labName?.isEmpty == true) ? "N/A" : item.labName}",
+                          style: CMEDTextUtils.itemSubtitleTextStyle),
                     ),
                     Visibility(
                       visible: (item.facilityName != null && item.facilityName?.isNotEmpty == true),
@@ -54,14 +60,14 @@ class ItemLabReport extends StatelessWidget {
                       padding: const EdgeInsets.symmetric(
                           vertical: 2, horizontal: 8),
                       child: Text(
-                        'Completion Date: ${CustomDateUtils.format(item.reportDate)}',
+                        'Completion Date: ${CustomDateUtils.format(item.reportDate, format: CustomDateUtils.DD_MMM_YYYY_HH_MM_A)}',
                         style: CMEDTextUtils.itemSubtitleTextStyle,
                       ),
                     ),
                     Padding(
                       padding: const EdgeInsets.symmetric(
                           vertical: 2, horizontal: 8),
-                      child: Text('Uploaded: ${CustomDateUtils.format(item.createdAt)}',
+                      child: Text('Uploaded: ${CustomDateUtils.format(item.createdAt, format: CustomDateUtils.DD_MMM_YYYY_HH_MM_A)}',
                           style: CMEDTextUtils.itemSubtitleTextStyle),
                     ),
                   ],
