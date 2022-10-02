@@ -98,7 +98,7 @@ class BpInputController extends IBaseController {
           BPAttribute.SYSTOLIC.name:
               double.parse(systolicController.value.text),
           BPAttribute.DIASTOLIC.name:
-              double.parse(diastolicController.value.text)
+              double.parse(diastolicController.value.text),
         });
 
     if(pulseController.value.text.isNotEmpty) {
@@ -138,6 +138,7 @@ class BpInputController extends IBaseController {
       debugPrint(value?.toJson().toString());
       isLoading.value = false;
       if (value != null) {
+        value.inputs?.addAll({BPAttribute.PULSE.name:double.parse(pulseController.value.text)});
         screeningReport.value = value;
         isSuccess.value = true;
       }
