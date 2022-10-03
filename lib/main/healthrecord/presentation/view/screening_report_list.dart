@@ -37,6 +37,7 @@ class ScreeningReportList extends GetView<ScreeningReportListController> {
                   const EdgeInsets.symmetric(horizontal: 12.0, vertical: 8),
               child: CMEDFromToDatePicker(
                 selectFromDate: controller.fromDate,
+                minFromDate: controller.toDate.subtract(const Duration(days: 30)),
                 selectToDate: controller.toDate,
                 onSelectFromDate: (data) {
                   DateTime date = data;

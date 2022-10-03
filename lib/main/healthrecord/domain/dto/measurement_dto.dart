@@ -267,9 +267,9 @@ class MeasurementDTO extends BaseDTO {
   String? getValue1Title() {
     String? value;
     if (measurementTypeCodeId == MeasurementType.BP.value) {
-      value = BPAttribute.SYSTOLIC.name;
+      value = BPAttribute.SYSTOLIC.displayName;
     } else if (measurementTypeCodeId == MeasurementType.BMI.value) {
-      value = BmiAttribute.HEIGHT.name;
+      value = BmiAttribute.HEIGHT.displayName;
     } else if (measurementTypeCodeId == MeasurementType.TEMP.value ||
         measurementTypeCodeId == MeasurementType.SpO2.value ||
         measurementTypeCodeId == MeasurementType.PULSE_RATE.value ||
@@ -308,7 +308,7 @@ class MeasurementDTO extends BaseDTO {
   String getValue2Title() {
     String value = "";
     if (measurementTypeCodeId == MeasurementType.BP.value) {
-      value = BPAttribute.DIASTOLIC.name;
+      value = BPAttribute.DIASTOLIC.displayName;
     } else if (measurementTypeCodeId == MeasurementType.BMI.value) {
       value = "BMI";
     }
@@ -318,8 +318,9 @@ class MeasurementDTO extends BaseDTO {
   String? getValue3Title() {
     String? value;
     if (measurementTypeCodeId == MeasurementType.BP.value) {
+      value = BPAttribute.PULSE.displayName;
     } else if (measurementTypeCodeId == MeasurementType.BMI.value) {
-      value = "Weight";
+      value = BmiAttribute.WEIGHT.displayName;
     }
     return value;
   }
@@ -401,9 +402,10 @@ class MeasurementDTO extends BaseDTO {
   String? getValue3() {
     String? value;
     if (measurementTypeCodeId == MeasurementType.BP.value) {
+      value = inputs![BPAttribute.PULSE.name]?.toStringAsFixed(inputs![BPAttribute.PULSE.name]?.truncateToDouble() == inputs![BPAttribute.PULSE.name] ? 0 : 2) ?? "";
     } else if (measurementTypeCodeId == MeasurementType.BMI.value) {
-      value = inputs!["WEIGHT"]?.toStringAsFixed(
-              inputs!["WEIGHT"]?.truncateToDouble() == inputs!["WEIGHT"]
+      value = inputs![BmiAttribute.WEIGHT.name]?.toStringAsFixed(
+              inputs![BmiAttribute.WEIGHT.name]?.truncateToDouble() == inputs![BmiAttribute.WEIGHT.name]
                   ? 0
                   : 2) ??
           "";
@@ -431,6 +433,8 @@ class MeasurementDTO extends BaseDTO {
     String value = "";
     if (measurementTypeCodeId == MeasurementType.BMI.value) {
       value = "Kilogram";
+    } else if (measurementTypeCodeId == MeasurementType.BP.value) {
+      value = "bpm";
     } else {
       value = getMeasurementValueWithUnitString();
     }
@@ -566,8 +570,13 @@ enum MeasurementType {
 }
 
 enum BPAttribute {
-  SYSTOLIC,
-  DIASTOLIC;
+  SYSTOLIC("Systolic"),
+  DIASTOLIC("Diastolic"),
+  PULSE("Pulse");
+
+  const BPAttribute(this.displayName);
+
+  final String displayName;
 }
 
 enum PulseAttribute {
@@ -583,8 +592,12 @@ enum TemperatureAttribute {
 }
 
 enum BmiAttribute {
-  HEIGHT,
-  WEIGHT;
+  HEIGHT("Height"),
+  WEIGHT("Weight");
+
+  const BmiAttribute(this.displayName);
+
+  final String displayName;
 }
 
 enum BmiUnit {

@@ -130,9 +130,7 @@ class ScreeningReportDetails extends GetView<ScreeningReportDetailsController> {
                               mainAxisAlignment: MainAxisAlignment.center,
                               children: [
                                 Visibility(
-                                  visible: controller.screeningReport.value
-                                          .getValue1() !=
-                                      null,
+                                  visible: controller.screeningReport.value.getValue1() != null && controller.screeningReport.value.getValue1()?.isEmpty == false,
                                   child: Expanded(
                                     child: Column(
                                       children: [
@@ -165,9 +163,7 @@ class ScreeningReportDetails extends GetView<ScreeningReportDetailsController> {
                                   ),
                                 ),
                                 Visibility(
-                                  visible: controller.screeningReport.value
-                                          .getValue2() !=
-                                      null,
+                                  visible: controller.screeningReport.value.getValue2() != null && controller.screeningReport.value.getValue2()?.isEmpty == false,
                                   child: Expanded(
                                     child: Column(
                                       children: [
@@ -200,9 +196,7 @@ class ScreeningReportDetails extends GetView<ScreeningReportDetailsController> {
                                   ),
                                 ),
                                 Visibility(
-                                  visible: controller.screeningReport.value
-                                          .getValue3() !=
-                                      null,
+                                  visible: controller.screeningReport.value.getValue3() != null && controller.screeningReport.value.getValue3()?.isEmpty == false,
                                   child: Expanded(
                                     child: Column(
                                       children: [
@@ -263,18 +257,15 @@ class ScreeningReportDetails extends GetView<ScreeningReportDetailsController> {
                               () => {controller.shareFile()}, Icons.share))),
                 ],
               ),
-
               ],
             ),
           ),
-
             const Spacer(),
             Row(
               children: [
                 Expanded(
                     child: Padding(
-                        padding: const EdgeInsets.symmetric(
-                            vertical: 12.0, horizontal: 12.0),
+                        padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
                         child: CMEDWhiteIconElevatedButton('label_go_to_home'.tr,
                                 () => {
                              Get.offAllNamed(HomePage.PATH),

@@ -9,6 +9,7 @@ class CMEDFromToDatePicker extends StatefulWidget {
   String? fromTitle;
   String? toTitle;
   DateTime? selectFromDate;
+  DateTime? minFromDate;
   DateTime? selectToDate;
   Function? onSelectFromDate;
   Function? onSelectToDate;
@@ -19,6 +20,7 @@ class CMEDFromToDatePicker extends StatefulWidget {
       this.fromTitle,
       this.toTitle,
       this.selectFromDate,
+      this.minFromDate,
       this.selectToDate,
       this.onSelectFromDate,
       this.onSelectToDate})
@@ -81,7 +83,7 @@ class _CMEDFromToDatePickerState extends State<CMEDFromToDatePicker> {
                     child: InkWell(
                       splashColor: CMEDColor.accentBackgroundColor,
                       onTap: () {
-                        datePicker(true, maxDate: widget.selectToDate ?? DateTime.now(), initialDateTime: widget.selectFromDate);
+                        datePicker(true, maxDate: widget.selectToDate ?? DateTime.now(), minDate: widget.minFromDate, initialDateTime: widget.selectFromDate);
                       },
                       child: Padding(
                         padding: const EdgeInsets.symmetric(
