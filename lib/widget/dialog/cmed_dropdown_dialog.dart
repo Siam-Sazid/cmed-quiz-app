@@ -88,6 +88,9 @@ class CMEDDropdownDialog {
     Function? onItemSelected,
     String? labelText,
   }) {
+    if(items.isNotEmpty){
+      items.sort((a, b) => (a.labelEn??'').compareTo((b.labelEn ??'')));
+    }
     MasterDataDTO? selectedItem = currentItem;
     int? selectedItemId = selectedItem.value;
     Get.defaultDialog(
