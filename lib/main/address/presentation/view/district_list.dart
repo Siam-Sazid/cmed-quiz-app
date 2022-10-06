@@ -1,6 +1,5 @@
 import 'package:cmed_user_app_flutter/base/base_stateful_widget.dart';
 import 'package:cmed_user_app_flutter/main/address/domain/dto/district_dto.dart';
-import 'package:cmed_user_app_flutter/main/address/domain/dto/division_dto.dart';
 import 'package:cmed_user_app_flutter/main/address/presentation/view/item_district.dart';
 import 'package:flutter/material.dart';
 

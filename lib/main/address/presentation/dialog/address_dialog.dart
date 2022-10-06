@@ -17,6 +17,7 @@ class AddressDialogs {
     Division currentItem, {
     Function? onItemSelected,
   }) {
+    items.sort((a, b) => (a.nameEn??'').compareTo((b.nameEn ??'')));
     Division? selectedItem = currentItem;
     int? selectedItemId = selectedItem.id;
     Get.defaultDialog(
@@ -95,6 +96,7 @@ class AddressDialogs {
     District currentItem, {
     Function? onItemSelected,
   }) {
+    items.sort((a, b) => (a.nameEn??'').compareTo((b.nameEn ??'')));
     District? selectedItem = currentItem;
     int? selectedItemId = selectedItem.id;
     Get.defaultDialog(
@@ -173,6 +175,7 @@ class AddressDialogs {
     Upazila currentItem, {
     Function? onItemSelected,
   }) {
+    items.sort((a, b) => (a.nameEn??'').compareTo((b.nameEn ??'')));
     Upazila? selectedItem = currentItem;
     int? selectedItemId = selectedItem.id;
     Get.defaultDialog(
@@ -252,6 +255,7 @@ class AddressDialogs {
     Union currentItem, {
     Function? onItemSelected,
   }) {
+    items.sort((a, b) => (a.nameEn??'').compareTo((b.nameEn ??'')));
     Union? selectedItem = currentItem;
     int? selectedItemId = selectedItem.id;
     Get.defaultDialog(

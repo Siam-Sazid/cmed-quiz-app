@@ -87,6 +87,7 @@ class ManageFamilyMemberController extends IBaseController {
         }
         isLoading.value=false;
       }
+      familyMemberList.sort((a, b) => (a.firstNameEn??'').compareTo((b.firstNameEn ??'')));
     });
   }
 
