@@ -348,6 +348,9 @@ class FamilyMember {
     profile.hasCancer = hasCancer;
     profile.hasCardiovascularDisease = hasCardiovascularDisease;
     profile.hasCopd = hasCopd;
+    profile.hasAsthma = hasAsthma;
+    profile.hadStroke = hadStroke;
+    profile.hasKidneyDisease = hasKidneyDisease;
     item.loggedUserProfile = profile;
     return item;
   }

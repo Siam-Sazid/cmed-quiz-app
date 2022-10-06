@@ -85,6 +85,77 @@ class HomePage extends GetView<HomeController> {
                                   "assets/images/home/h_circle.svg",
                                   subTitle: (controller.currentSelectedUser.value.loggedUserProfile?.hypertensive ?? false) ? 'Yes' : 'No',
                                 ),
+
+                                Visibility(
+                                  visible: (controller.currentSelectedUser.value.loggedUserProfile?.hasCancer ?? false),
+                                  child: ItemHomeHeaderCard(
+                                    "Cancer",
+                                    "assets/images/home/ic_pregnant.svg",
+                                    "assets/images/home/pregnancy_circle.svg",
+                                    subTitle: (controller.currentSelectedUser.value.loggedUserProfile?.hasCancer ?? false) ? 'Yes' : 'No',
+                                  ),
+                                ),
+
+                                Visibility(
+                                  visible: (controller.currentSelectedUser.value.loggedUserProfile?.hasCopd ?? false),
+                                  child: ItemHomeHeaderCard(
+                                    "COPD",
+                                    "assets/images/home/ic_pregnant.svg",
+                                    "assets/images/home/pregnancy_circle.svg",
+                                    subTitle: (controller.currentSelectedUser.value.loggedUserProfile?.hasCopd ?? false) ? 'Yes' : 'No',
+                                  ),
+                                ),
+
+                                Visibility(
+                                  visible: (controller.currentSelectedUser.value.loggedUserProfile?.hadStroke ?? false),
+                                  child: ItemHomeHeaderCard(
+                                    "Stroke",
+                                    "assets/images/home/ic_pregnant.svg",
+                                    "assets/images/home/pregnancy_circle.svg",
+                                    subTitle: (controller.currentSelectedUser.value.loggedUserProfile?.hadStroke ?? false) ? 'Yes' : 'No',
+                                  ),
+                                ),
+
+                                Visibility(
+                                  visible: (controller.currentSelectedUser.value.loggedUserProfile?.hasCardiovascularDisease ?? false),
+                                  child: ItemHomeHeaderCard(
+                                    "Heart Disease",
+                                    "assets/images/home/ic_pregnant.svg",
+                                    "assets/images/home/pregnancy_circle.svg",
+                                    subTitle: (controller.currentSelectedUser.value.loggedUserProfile?.hasCardiovascularDisease ?? false) ? 'Yes' : 'No',
+                                  ),
+                                ),
+
+                                Visibility(
+                                  visible: (controller.currentSelectedUser.value.loggedUserProfile?.hasKidneyDisease ?? false),
+                                  child: ItemHomeHeaderCard(
+                                    "CKD",
+                                    "assets/images/home/ic_pregnant.svg",
+                                    "assets/images/home/pregnancy_circle.svg",
+                                    subTitle: (controller.currentSelectedUser.value.loggedUserProfile?.hasKidneyDisease ?? false) ? 'Yes' : 'No',
+                                  ),
+                                ),
+
+                                Visibility(
+                                  visible: (controller.currentSelectedUser.value.loggedUserProfile?.disable ?? false),
+                                  child: ItemHomeHeaderCard(
+                                    "Disable",
+                                    "assets/images/home/ic_pregnant.svg",
+                                    "assets/images/home/pregnancy_circle.svg",
+                                    subTitle: (controller.currentSelectedUser.value.loggedUserProfile?.disable ?? false) ? 'Yes' : 'No',
+                                  ),
+                                ),
+
+                                Visibility(
+                                  visible: (controller.currentSelectedUser.value.loggedUserProfile?.hasAsthma ?? false),
+                                  child: ItemHomeHeaderCard(
+                                    "Asthma",
+                                    "assets/images/home/ic_pregnant.svg",
+                                    "assets/images/home/pregnancy_circle.svg",
+                                    subTitle: (controller.currentSelectedUser.value.loggedUserProfile?.hasAsthma ?? false) ? 'Yes' : 'No',
+                                  ),
+                                ),
+
                               ],
                             ),
                           ),
