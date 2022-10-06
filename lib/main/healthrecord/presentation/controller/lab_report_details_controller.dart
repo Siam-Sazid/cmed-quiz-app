@@ -1,5 +1,6 @@
 import 'dart:convert';
 import 'dart:io' as io;
+import 'dart:io';
 
 import 'package:cmed_user_app_flutter/main/healthrecord/domain/dto/get_lab_report_base_64_response_dto.dart';
 import 'package:cmed_user_app_flutter/main/healthrecord/domain/dto/prescription_dto.dart';
@@ -101,10 +102,14 @@ class LabReportDetailsController extends IBaseController {
     try {
       var bytes = await io.File(fileUri.value).readAsBytes();
       await file.writeAsBytes(bytes);
-      Fluttertoast.showToast(
-          msg: 'msg_download_complete'.tr,
-          backgroundColor: CMEDColor.colorGreen,
-          toastLength: Toast.LENGTH_LONG);
+      if (Platform.isIOS) {
+        Share.shareFiles([(fileUri.value)], subject: 'label_save_to_files'.tr);
+      } else {
+        Fluttertoast.showToast(
+            msg: 'msg_download_complete'.tr,
+            backgroundColor: CMEDColor.colorGreen,
+            toastLength: Toast.LENGTH_LONG);
+      }
     } catch (e) {
       debugPrint("$e");
     }

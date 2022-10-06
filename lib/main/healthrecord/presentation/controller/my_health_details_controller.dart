@@ -7,6 +7,7 @@ import 'package:get/get.dart';
 import '../../../../api/all_url.dart';
 import '../../../../api/api_constant.dart';
 import '../../../../base/base_controller.dart';
+import '../../../../utils/date_utils.dart';
 import '../../data/i_my_health_base_repository.dart';
 import '../../data/i_screening_report_base_repository.dart';
 import '../../domain/dto/measurement_dto.dart';
@@ -25,6 +26,7 @@ class MyHealthDetailsController extends IBaseController {
 
   var spotData1 = <FlSpot>[].obs;
   var spotData2 = <FlSpot>[].obs;
+  var spotDates = <int, int>{}.obs;
 
   final IScreeningReportBaseRepository screeningReportRepository;
 
@@ -32,8 +34,7 @@ class MyHealthDetailsController extends IBaseController {
 
   var screeningReportList = [].obs;
 
-  DateTime fromDate =
-      DateTime.now().subtract(Duration(days: DateTime.now().day + 60));
+  DateTime fromDate = CustomDateUtils.getThisMonthsFirstDate();
   DateTime toDate = DateTime.now();
 
   @override
@@ -73,15 +74,18 @@ class MyHealthDetailsController extends IBaseController {
 
       List<FlSpot> spots1 = [];
       List<FlSpot> spots2 = [];
+      spotDates.clear();
 
       if (isBP.isTrue) {
         for (var i = value.length - 1; i >= 0; i--) {
           spots1.add(FlSpot(i.toDouble(), value[i].getValueY1()));
           spots2.add(FlSpot(i.toDouble(), value[i].getValueY2()));
+          spotDates.addAll({i: (value[i] as MeasurementDTO).measuredAt ?? 0});
         }
       } else {
         for (var i = value.length - 1; i >= 0; i--) {
           spots1.add(FlSpot(i.toDouble(), value[i].getValueY1()));
+          spotDates.addAll({i: (value[i] as MeasurementDTO).measuredAt ?? 0});
         }
       }
 
@@ -91,6 +95,7 @@ class MyHealthDetailsController extends IBaseController {
       spotData1.value = spots1;
       spotData2.value = spots2;
       debugPrint("value:${spotData1.value}");
+      debugPrint("dates:${spotDates.value}");
       isLoading.value = false;
     });
   }
@@ -110,10 +115,8 @@ class MyHealthDetailsController extends IBaseController {
 
   double getBottomInterval() {
     var length = spotData1.length;
-    if (length > 100) {
-      return length / 20;
-    } else if (length > 20) {
-      return length / 10;
+    if (length > 4) {
+      return (length /3);
     } else {
       return 1.0;
     }

@@ -64,7 +64,7 @@ class MyHealthDetails extends GetView<MyHealthDetailsController> {
                 alignment: Alignment.center,
                 children: [
                   Container(
-                    padding: const EdgeInsets.all(16),
+                    padding: const EdgeInsets.only(left: 16, top: 16, bottom: 16, right: 40),
                     height: 400,
                     child: Obx(() =>
                         Visibility(
@@ -162,7 +162,7 @@ class MyHealthDetails extends GetView<MyHealthDetailsController> {
 
   FlTitlesData get titlesData1 => FlTitlesData(
         bottomTitles: AxisTitles(
-          sideTitles: bottomTitles,
+          sideTitles: bottomTitles
         ),
         rightTitles: AxisTitles(
           sideTitles: SideTitles(showTitles: false),
@@ -177,7 +177,7 @@ class MyHealthDetails extends GetView<MyHealthDetailsController> {
 
   SideTitles get bottomTitles => SideTitles(
         showTitles: true,
-        reservedSize: 32,
+        reservedSize: 48,
         interval: controller.getBottomInterval(),
         getTitlesWidget: bottomTitleWidgets,
       );
@@ -205,10 +205,7 @@ class MyHealthDetails extends GetView<MyHealthDetailsController> {
       fontWeight: FontWeight.normal,
       fontSize: 12,
     );
-    Widget text = Text(
-      value.toInt().toString(),
-      style: style,
-    );
+    Widget text = Text("${CustomDateUtils.format(controller.spotDates[value.toInt()], format: CustomDateUtils.DD_HH_MM_A)}\n${CustomDateUtils.format(controller.spotDates[value.toInt()], format: CustomDateUtils.MMM_YYYY)}", style: style, textAlign: TextAlign.center,);
 
     return SideTitleWidget(
       axisSide: meta.axisSide,

@@ -87,8 +87,8 @@ class PrescriptionDetailsController extends IBaseController {
       fileName: _getFileName(),
       showNotification: isDownload.value,
       // show download progress in status bar (for Android)
-      openFileFromNotification:
-      isDownload.value, // click on notification to open downloaded file (for Android)
+      openFileFromNotification: isDownload
+          .value, // click on notification to open downloaded file (for Android)
     );
   }
 
@@ -98,17 +98,18 @@ class PrescriptionDetailsController extends IBaseController {
     _downloadFile();
   }
 
-
   Future<void> shareFile() async {
-    if(filePath.value.isEmpty) {
+    if (filePath.value.isEmpty) {
       Fluttertoast.showToast(msg: 'nothing_to_share'.tr);
     }
-    Share.shareFiles([filePath.value], text: "Share prescription:");
+    Share.shareFiles([filePath.value], subject: "Share prescription:");
   }
 
   String _getFileName() {
-    return "prescription_${prescription.value.id}_${prescription.value.patientName}_${CustomDateUtils.format(prescription.value.createdAt, format: CustomDateUtils.YYYY_MM_DD_HH_MM)}.pdf".replaceAll('null', '')
-        .replaceAll("__", "_");;
+    return "prescription_${prescription.value.id}_${prescription.value.patientName}_${CustomDateUtils.format(prescription.value.createdAt, format: CustomDateUtils.YYYY_MM_DD_HH_MM)}.pdf"
+        .replaceAll('null', '')
+        .replaceAll("__", "_");
+    ;
   }
 
   @pragma('vm:entry-point')
@@ -151,19 +152,24 @@ class PrescriptionDetailsController extends IBaseController {
         'Callback on UI isolate: '
         'task ($taskId) is in status ($status) and process ($progress)',
       );
-      if (status.value == DownloadTaskStatus.complete.value && progress == 100) {
+      if (status.value == DownloadTaskStatus.complete.value &&
+          progress == 100) {
         filePath.value = "$_localPath/${_getFileName()}";
         isLoading.value = false;
         noDataAvailable.value = true;
         noDataAvailable.value = false;
-        if(isDownload.value) {
-          Fluttertoast.showToast(
-              msg: 'msg_download_complete'.tr,
-              backgroundColor: CMEDColor.colorGreen,
-              toastLength: Toast.LENGTH_LONG);
+        if (isDownload.value) {
+          if (Platform.isIOS) {
+            Share.shareFiles(['$filePath'], subject: 'label_save_to_files'.tr);
+          } else {
+            Fluttertoast.showToast(
+                msg: 'msg_download_complete'.tr,
+                backgroundColor: CMEDColor.colorGreen,
+                toastLength: Toast.LENGTH_LONG);
+          }
           isDownload.value = false;
         }
-      } else if(status.value == DownloadTaskStatus.failed.value) {
+      } else if (status.value == DownloadTaskStatus.failed.value) {
         isLoading.value = false;
         noDataAvailable.value = true;
       }
