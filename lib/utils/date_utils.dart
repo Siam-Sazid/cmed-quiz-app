@@ -9,6 +9,8 @@ class CustomDateUtils {
   static const String DD_MM_YYYY = 'dd MM yyyy';
   static const String DD_MMM_YYYY_HH_MM_A = 'dd MMM yyyy, hh:mm a';
   static const String YYYY_MM_DD_HH_MM = 'yyyy_MM_dd_hh_mm';
+  static const String DD_HH_MM_A = 'dd(hh:mm a)';
+  static const String MMM_YYYY = 'MMM yyyy';
 
   static String format(int? timeInMilliseconds, {String format = DD_MMM_YYYY}) {
     if(timeInMilliseconds == null) return 'N/A';
