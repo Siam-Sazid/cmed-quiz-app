@@ -14,7 +14,7 @@ class FamilyMemberDataProvider extends IFamilyMemberRemoteDataProvider {
   @override
   void onInit() {
     super.onInit();
-    initDecoder((data) => GetFamilyMemberResponseDTO.fromJson(data));
+    initDecoder((data) => GetFamilyMemberResponseDTO.fromJson(data),checkVersionUpdate: true);
   }
 
   @override

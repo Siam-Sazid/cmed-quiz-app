@@ -65,7 +65,7 @@ class CMEDDialogs {
         ));
   }
 
-  static void showSingleButtonDialog(String titleText, {String? positiveButtonText, String? centerImageUrl, Function? onButtonClick, bool? cancelable = true}) {
+  static void showSingleButtonDialog(String titleText, {String? positiveButtonText, String? centerImageUrl, Function? onButtonClick, bool? cancelable = true, bool? isGoBack = true}) {
     Get.defaultDialog(
         title: titleText,
         barrierDismissible: cancelable ?? true,
@@ -89,7 +89,7 @@ class CMEDDialogs {
                 CMEDPrimaryElevatedButton(
                   positiveButtonText ?? 'label_ok'.tr,
                   () => {
-                    Get.back(),
+                    if(isGoBack ?? true) Get.back(),
                     if (onButtonClick != null) onButtonClick(),
                   },
                   buttonBgColor: Colors.green,
