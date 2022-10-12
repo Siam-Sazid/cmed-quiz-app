@@ -138,7 +138,9 @@ class BpInputController extends IBaseController {
       debugPrint(value?.toJson().toString());
       isLoading.value = false;
       if (value != null) {
-        value.inputs?.addAll({BPAttribute.PULSE.name:double.parse(pulseController.value.text)});
+        if(pulseController.value.text.isNotEmpty) {
+          value.inputs?.addAll({BPAttribute.PULSE.name:double.parse(pulseController.value.text)});
+        }
         screeningReport.value = value;
         isSuccess.value = true;
       }
