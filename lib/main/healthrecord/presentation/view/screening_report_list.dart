@@ -35,33 +35,33 @@ class ScreeningReportList extends GetView<ScreeningReportListController> {
             Padding(
               padding:
                   const EdgeInsets.symmetric(horizontal: 12.0, vertical: 8),
-              child: CMEDFromToDatePicker(
+              child: Obx(() => CMEDFromToDatePicker(
                 selectFromDate: controller.fromDate,
-                minFromDate: controller.toDate.subtract(const Duration(days: 30)),
-                selectToDate: controller.toDate,
+                minFromDate: controller.toDate.value.subtract(const Duration(days: 30)),
+                selectToDate: controller.toDate.value,
                 onSelectFromDate: (data) {
                   DateTime date = data;
                   debugPrint("data: ${(date)}");
                   controller.fromDate = data;
                   controller.pageNo = 0;
                   controller.screeningReportList.clear();
-                  controller.toDate =
-                      CustomDateUtils.getLastTime(controller.toDate);
+                  controller.toDate.value =
+                      CustomDateUtils.getLastTime(controller.toDate.value);
                   controller.fromDate = CustomDateUtils.getFirstTime(date);
                   controller.getScreeningReports();
                 },
                 onSelectToDate: (data) {
                   DateTime date = data;
                   debugPrint("data: ${(date)}");
-                  controller.toDate = data;
+                  controller.toDate.value = data;
                   controller.pageNo = 0;
                   controller.screeningReportList.clear();
-                  controller.toDate = CustomDateUtils.getLastTime(date);
+                  controller.toDate.value = CustomDateUtils.getLastTime(date);
                   controller.fromDate =
                       CustomDateUtils.getFirstTime(controller.fromDate);
                   controller.getScreeningReports();
                 },
-              ),
+              )),
             ),
             Obx(
               () => Visibility(
