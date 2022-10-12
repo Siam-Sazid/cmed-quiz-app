@@ -9,6 +9,7 @@ import 'package:flutter/services.dart';
 import 'package:flutter_downloader/flutter_downloader.dart';
 import 'package:fluttertoast/fluttertoast.dart';
 import 'package:get/get.dart';
+import 'package:get_storage/get_storage.dart';
 import 'package:share_plus/share_plus.dart';
 
 import '../../../../api/all_url.dart';
@@ -37,7 +38,7 @@ class ScreeningReportListController extends BasePaginationController {
   final ReceivePort _port = ReceivePort();
 
   DateTime fromDate = CustomDateUtils.getThisMonthsFirstDate();
-  DateTime toDate = DateTime.now();
+  var toDate = DateTime.now().obs;
 
   late int pageNo = 0;
 
@@ -62,7 +63,7 @@ class ScreeningReportListController extends BasePaginationController {
         AllUrl.getMeasurementsUrl(
             selectedUserDTO.value.loggedUserProfile?.userId ?? 0, pageNo, ApiConstant.PAGE_SIZE,
             fromDate: fromDate.millisecondsSinceEpoch,
-            toDate: toDate.millisecondsSinceEpoch,
+            toDate: toDate.value.millisecondsSinceEpoch,
             typeCodes: _getTypeCodes(),
             order: order.value),
       )
@@ -76,7 +77,7 @@ class ScreeningReportListController extends BasePaginationController {
   }
 
   String getScreeningReportDownloadLink() {
-    return "${Environment.environment?.baseUrl}${AllUrl.getMeasurementReportFileUrl(selectedUserDTO.value.loggedUserProfile?.userId, getStorage.read(PrefKey.keyAccessToken), fromDate.millisecondsSinceEpoch, toDate.millisecondsSinceEpoch, getMeasurementTypeCodes())}";
+    return "${Environment.environment?.baseUrl}${AllUrl.getMeasurementReportFileUrl(selectedUserDTO.value.loggedUserProfile?.userId, getStorage.read(PrefKey.keyAccessToken), fromDate.millisecondsSinceEpoch, toDate.value.millisecondsSinceEpoch, getMeasurementTypeCodes())}";
   }
 
   Future<void> _prepare() async {
@@ -135,7 +136,7 @@ class ScreeningReportListController extends BasePaginationController {
 
   String _getFileName() {
     _fileName =
-        "${'label_screening_report'.tr}-${selectedUserDTO.value.firstName}-${CustomDateUtils.format(fromDate.millisecondsSinceEpoch, format: CustomDateUtils.DD_MM_YYYY)}-${CustomDateUtils.format(toDate.millisecondsSinceEpoch, format: CustomDateUtils.DD_MM_YYYY)}_${DateTime.now().millisecondsSinceEpoch}.pdf";
+        "${'label_screening_report'.tr}-${selectedUserDTO.value.firstName}-${CustomDateUtils.format(fromDate.millisecondsSinceEpoch, format: CustomDateUtils.DD_MM_YYYY)}-${CustomDateUtils.format(toDate.value.millisecondsSinceEpoch, format: CustomDateUtils.DD_MM_YYYY)}_${DateTime.now().millisecondsSinceEpoch}.pdf";
     return _fileName;
   }
 
@@ -247,7 +248,7 @@ class ScreeningReportListController extends BasePaginationController {
           ApiConstant.DEFAULT_PAGE_NUMBER,
           ApiConstant.PAGE_SIZE,
           fromDate: fromDate.millisecondsSinceEpoch,
-          toDate: toDate.millisecondsSinceEpoch,
+          toDate: toDate.value.millisecondsSinceEpoch,
           typeCodes: _getTypeCodes(),
           order: order.value),
     )
