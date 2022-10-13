@@ -16,7 +16,7 @@ abstract class IRemoteDataProvider extends GetConnect implements IDataProvider {
   LoggedUserDTO? loggedUserDTO;
 
   static const KEY_APP_VERSION_CODE = 'x-supported-min-android-cmed-user-app-version';
-  static const KEY_IOS_APP_VERSION_CODE = 'x-supported-min-android-ios-cmed-user-app-version';
+  static const KEY_IOS_APP_VERSION_CODE = 'x-supported-min-ios-cmed-user-app-version';
 
   void initDecoder(Decoder? defaultDecoder, {String? accessToken, bool? checkVersionUpdate = false}) {
     httpClient.defaultDecoder = defaultDecoder;
