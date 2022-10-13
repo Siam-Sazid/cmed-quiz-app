@@ -10,12 +10,12 @@ class UrlUtils {
       'https://apps.apple.com/us/app/cmed-health/id1505328545';
   static String PLAY_STORE_URL =
       'https://play.google.com/store/apps/details?id=com.cmedhealth.android';
-  static String CMED_FACEBOOK = 'https://facebook.com/cmedhealth';
-  static String CMED_LINKEDIN = 'https://linkedin.com/in/cmedhealth';
+  static String CMED_FACEBOOK = 'https://facebook.com/CMEDHealth/';
+  static String CMED_LINKEDIN = 'https://linkedin.com/company/cmedhealth/';
   static String CMED_YOUTUBE = 'https://youtube.com/cmedhealth';
   static String CMED_MAP_URL = "https://goo.gl/maps/2wbnpbmAuCsFucZC9";
   static String CMED_PHONE = "01742925686";
-  static String CMED_EMAIL = "cmedhealth@cmedhealth.com";
+  static String CMED_EMAIL = "cmed@cmedhealth.com";
 
   static void launchURL(String url) async {
     if (await canLaunch(url)) {

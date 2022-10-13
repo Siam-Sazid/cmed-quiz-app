@@ -486,7 +486,7 @@ class HomePage extends GetView<HomeController> {
                                     ],
                                   ),
                                   const SizedBox(
-                                    height: 8,
+                                    height: 4,
                                   ),
                                   Text(
                                     'label_access_to_healthcare'.tr,
