@@ -11,6 +11,7 @@ import 'package:cmed_user_app_flutter/main/telemedicine/domain/dto/company_dto.d
 import 'package:cmed_user_app_flutter/main/telemedicine/domain/dto/facility_dto.dart';
 import 'package:cmed_user_app_flutter/prefkey/pref_key.dart';
 import 'package:cmed_user_app_flutter/utils/toast_utils.dart';
+import 'package:cmed_user_app_flutter/utils/url_utils.dart';
 import 'package:cmed_user_app_flutter/widget/ads/data/i_ads_repository.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:get/get.dart';
@@ -165,6 +166,10 @@ class HomeController extends ManageFamilyMemberController {
               CMEDToastUtils.showErrorToast('error_massage_something_wrong'.tr),
             }
         });
+  }
+
+  void callCMED() {
+    _makePhoneCall(UrlUtils.CMED_PHONE);
   }
 
   Future<void> _makePhoneCall(String phoneNumber) async {

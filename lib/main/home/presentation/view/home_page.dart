@@ -7,6 +7,7 @@ import 'package:cmed_user_app_flutter/main/masterdata/domain/dto/master_data_dto
 import 'package:cmed_user_app_flutter/main/payment/presentation/view/payment_page.dart';
 import 'package:cmed_user_app_flutter/main/search/presentation/view/search_home_page.dart';
 import 'package:cmed_user_app_flutter/main/telemedicine/domain/dto/company_dto.dart';
+import 'package:cmed_user_app_flutter/utils/url_utils.dart';
 import 'package:cmed_user_app_flutter/widget/cmed_header_without_back.dart';
 import 'package:cmed_user_app_flutter/widget/drawer/cmed_right_drawer.dart';
 import 'package:flutter/material.dart';
@@ -452,20 +453,37 @@ class HomePage extends GetView<HomeController> {
                                         ),
                                       ),
                                       Container(
-                                        margin: const EdgeInsets.only(bottom: 6, left: 2),
-                                        width: 48, height: 2, decoration: const BoxDecoration(color: CMEDColor.whiteColor),)
+                                        margin: const EdgeInsets.only(
+                                            bottom: 6, left: 2),
+                                        width: 48,
+                                        height: 2,
+                                        decoration: const BoxDecoration(
+                                            color: CMEDColor.whiteColor),
+                                      )
                                     ],
                                   ),
                                   const SizedBox(
                                     height: 16,
                                   ),
-                                  Text(
-                                    'label_get_in_touch'.tr,
-                                    style: const TextStyle(
-                                      fontSize: 16.0,
-                                      color: CMEDColor.whiteColor,
-                                      fontWeight: FontWeight.w600,
-                                    ),
+                                  Row(
+                                    children: [
+                                      Text(
+                                        'label_get_in'.tr,
+                                        style: const TextStyle(
+                                          fontSize: 20.0,
+                                          color: CMEDColor.whiteColor,
+                                          fontWeight: FontWeight.w600,
+                                        ),
+                                      ),
+                                      Text(
+                                        'label_touch'.tr,
+                                        style: const TextStyle(
+                                          fontSize: 20.0,
+                                          color: CMEDColor.primaryColor,
+                                          fontWeight: FontWeight.w600,
+                                        ),
+                                      ),
+                                    ],
                                   ),
                                   const SizedBox(
                                     height: 8,
@@ -478,55 +496,59 @@ class HomePage extends GetView<HomeController> {
                                       fontWeight: FontWeight.w400,
                                     ),
                                   ),
-                                  const SizedBox(
-                                    height: 4,
-                                  ),
-                                  Text(
-                                    'label_subscribe_to_our_newsletter'.tr,
-                                    style: const TextStyle(
-                                      fontSize: 16.0,
-                                      color: CMEDColor.whiteColor,
-                                      fontWeight: FontWeight.w600,
-                                    ),
-                                  ),
-                                  const SizedBox(height: 4,),
-                                  Row(
-                                    children: [
-                                      Expanded(
-                                          child: TextFormField(
-                                        decoration: InputDecoration(
-                                          errorMaxLines: 1,
-                                          contentPadding: const EdgeInsets.symmetric(horizontal: 8),
-                                          border: OutlineInputBorder(
-                                            borderSide: BorderSide.none,
-                                            borderRadius: BorderRadius.circular(4.0),
-                                          ),
-                                          fillColor: CMEDColor.whiteColor,
-                                          filled: true,
-                                        ),
-                                      ),
-                                      ),
-                                      const SizedBox(
-                                        width: 16,
-                                      ),
-                                      ElevatedButton(
-                                        onPressed: () {},
-                                        style: ElevatedButton.styleFrom(
-                                            primary: CMEDColor.whiteColor,
-                                            padding: const EdgeInsets.symmetric(
-                                                vertical: 8, horizontal: 24),
-                                        side: BorderSide.none
-                                        ),
-                                        child: Text(
-                                          'label_submit'.tr,
-                                          style: const TextStyle(
-                                              color: CMEDColor.primaryColor,
-                                              fontWeight: FontWeight.bold,
-                                              fontSize: 20),
-                                        ),
-                                      )
-                                    ],
-                                  ),
+                                  // const SizedBox(
+                                  //   height: 4,
+                                  // ),
+                                  // Text(
+                                  //   'label_subscribe_to_our_newsletter'.tr,
+                                  //   style: const TextStyle(
+                                  //     fontSize: 16.0,
+                                  //     color: CMEDColor.whiteColor,
+                                  //     fontWeight: FontWeight.w600,
+                                  //   ),
+                                  // ),
+                                  // const SizedBox(
+                                  //   height: 4,
+                                  // ),
+                                  // Row(
+                                  //   children: [
+                                  //     Expanded(
+                                  //       child: TextFormField(
+                                  //         decoration: InputDecoration(
+                                  //           errorMaxLines: 1,
+                                  //           contentPadding:
+                                  //               const EdgeInsets.symmetric(
+                                  //                   horizontal: 8, vertical: 0),
+                                  //           border: OutlineInputBorder(
+                                  //             borderSide: BorderSide.none,
+                                  //             borderRadius:
+                                  //                 BorderRadius.circular(4.0),
+                                  //           ),
+                                  //           fillColor: CMEDColor.whiteColor,
+                                  //           filled: true,
+                                  //         ),
+                                  //       ),
+                                  //     ),
+                                  //     const SizedBox(
+                                  //       width: 16,
+                                  //     ),
+                                  //     ElevatedButton(
+                                  //       onPressed: () {},
+                                  //       style: ElevatedButton.styleFrom(
+                                  //           primary: CMEDColor.whiteColor,
+                                  //           padding: const EdgeInsets.symmetric(
+                                  //               vertical: 10, horizontal: 24),
+                                  //           side: BorderSide.none),
+                                  //       child: Text(
+                                  //         'label_submit'.tr,
+                                  //         style: const TextStyle(
+                                  //             color: CMEDColor.primaryColor,
+                                  //             fontWeight: FontWeight.bold,
+                                  //             fontSize: 18),
+                                  //       ),
+                                  //     )
+                                  //   ],
+                                  // ),
                                   const SizedBox(
                                     height: 16,
                                   ),
@@ -540,12 +562,17 @@ class HomePage extends GetView<HomeController> {
                                       fontWeight: FontWeight.w600,
                                     ),
                                   ),
-                                  Text(
-                                    'desc_cmed_address'.tr,
-                                    style: const TextStyle(
-                                      fontSize: 15.0,
-                                      color: CMEDColor.whiteColor,
-                                      fontWeight: FontWeight.w400,
+                                  InkWell(
+                                    onTap: () {
+                                      UrlUtils.launchURL(UrlUtils.CMED_MAP_URL);
+                                    },
+                                    child: Text(
+                                      'desc_cmed_address'.tr,
+                                      style: const TextStyle(
+                                        fontSize: 15.0,
+                                        color: CMEDColor.whiteColor,
+                                        fontWeight: FontWeight.w400,
+                                      ),
                                     ),
                                   ),
                                   const SizedBox(
@@ -561,12 +588,17 @@ class HomePage extends GetView<HomeController> {
                                       fontWeight: FontWeight.w600,
                                     ),
                                   ),
-                                  const Text(
-                                    '(+88) 01742925686',
-                                    style: TextStyle(
-                                      fontSize: 15.0,
-                                      color: CMEDColor.whiteColor,
-                                      fontWeight: FontWeight.w400,
+                                  InkWell(
+                                    onTap: () {
+                                      controller.callCMED();
+                                    },
+                                    child: Text(
+                                      "(+88) ${UrlUtils.CMED_PHONE}",
+                                      style: const TextStyle(
+                                        fontSize: 15.0,
+                                        color: CMEDColor.whiteColor,
+                                        fontWeight: FontWeight.w400,
+                                      ),
                                     ),
                                   ),
                                   const SizedBox(
@@ -582,12 +614,17 @@ class HomePage extends GetView<HomeController> {
                                       fontWeight: FontWeight.w600,
                                     ),
                                   ),
-                                  const Text(
-                                    'cmed@cmedhealth.com',
-                                    style: TextStyle(
-                                      fontSize: 15.0,
-                                      color: CMEDColor.whiteColor,
-                                      fontWeight: FontWeight.w400,
+                                  InkWell(
+                                    onTap: (){
+                                      UrlUtils.launchEmail(UrlUtils.CMED_EMAIL);
+                                    },
+                                    child: Text(
+                                      UrlUtils.CMED_EMAIL,
+                                      style: const TextStyle(
+                                        fontSize: 15.0,
+                                        color: CMEDColor.whiteColor,
+                                        fontWeight: FontWeight.w400,
+                                      ),
                                     ),
                                   ),
                                   Padding(
@@ -595,14 +632,32 @@ class HomePage extends GetView<HomeController> {
                                     child: Row(
                                       children: [
                                         const Spacer(),
-                                        SvgPicture.asset(
-                                            'assets/images/home/logo_facebook.svg'),
+                                        InkWell(
+                                          onTap: () {
+                                            UrlUtils.launchURL(
+                                                UrlUtils.CMED_FACEBOOK);
+                                          },
+                                          child: SvgPicture.asset(
+                                              'assets/images/home/logo_facebook.svg'),
+                                        ),
                                         const Spacer(),
-                                        SvgPicture.asset(
-                                            'assets/images/home/logo_linkedin.svg'),
+                                        InkWell(
+                                          onTap: () {
+                                            UrlUtils.launchURL(
+                                                UrlUtils.CMED_LINKEDIN);
+                                          },
+                                          child: SvgPicture.asset(
+                                              'assets/images/home/logo_linkedin.svg'),
+                                        ),
                                         const Spacer(),
-                                        SvgPicture.asset(
-                                            'assets/images/home/logo_youtube.svg'),
+                                        InkWell(
+                                          onTap: () {
+                                            UrlUtils.launchURL(
+                                                UrlUtils.CMED_YOUTUBE);
+                                          },
+                                          child: SvgPicture.asset(
+                                              'assets/images/home/logo_youtube.svg'),
+                                        ),
                                         const Spacer(),
                                       ],
                                     ),
