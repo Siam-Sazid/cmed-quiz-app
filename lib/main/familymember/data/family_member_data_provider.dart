@@ -30,7 +30,7 @@ class FamilyMemberDataProvider extends IFamilyMemberRemoteDataProvider {
 
   @override
   Future<Response<dynamic>?> receiveData(String path) async {
-    initDecoder((data) => data);
+    initDecoder((data) => data,checkVersionUpdate: true);
     return await getDataWithAuthorization(path);
   }
 

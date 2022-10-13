@@ -4,7 +4,6 @@ import 'package:cmed_user_app_flutter/appinfo/app_info.dart';
 import 'package:cmed_user_app_flutter/data/data_provider.dart';
 import 'package:cmed_user_app_flutter/main/auth/login/domain/dto/user_dto.dart';
 import 'package:cmed_user_app_flutter/widget/dialog/cmed_dialog.dart';
-import 'package:flutter/foundation.dart';
 import 'package:get/get.dart';
 import 'package:get_storage/get_storage.dart';
 import '../env/environment.dart';
@@ -22,7 +21,7 @@ abstract class IRemoteDataProvider extends GetConnect implements IDataProvider {
     httpClient.defaultDecoder = defaultDecoder;
     httpClient.timeout = const Duration(seconds: 20);
     httpClient.baseUrl = Environment.environment?.baseUrl;
-    if ((checkVersionUpdate ?? false) && !kDebugMode) {
+    if ((checkVersionUpdate ?? false)) {
       httpClient.addResponseModifier((request, response) {
         String versionKey = Platform.isIOS ? KEY_IOS_APP_VERSION_CODE : KEY_APP_VERSION_CODE;
         if (response.headers != null && (response.headers?.containsKey(versionKey) ?? false)) {
@@ -33,6 +32,7 @@ abstract class IRemoteDataProvider extends GetConnect implements IDataProvider {
                 showVersionUpdateDialog(updatedAppVersionCode, currentAppVersionCode),
               });
         }
+        return response;
       });
     }
     if (getStorage.read(PrefKey.keyLoggedUserDTO) != null) {

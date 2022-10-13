@@ -193,7 +193,7 @@ class AllUrl {
   }
 
   static String getFamilyMembersUrl(int userId, int page, int size) {
-    return "api/v6/members/my-family-members?userId=$userId&page=$page&size=$size";
+    return "api/v6/members/my-family-members?user_id=$userId&page=$page&size=$size";
   }
 
   static String getUserByUsernameUrl(String userName) {
