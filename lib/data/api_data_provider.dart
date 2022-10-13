@@ -16,6 +16,7 @@ abstract class IRemoteDataProvider extends GetConnect implements IDataProvider {
   LoggedUserDTO? loggedUserDTO;
 
   static const KEY_APP_VERSION_CODE = 'x-supported-min-android-cmed-user-app-version';
+  static const KEY_IOS_APP_VERSION_CODE = 'x-supported-min-android-ios-cmed-user-app-version';
 
   void initDecoder(Decoder? defaultDecoder, {String? accessToken, bool? checkVersionUpdate = false}) {
     httpClient.defaultDecoder = defaultDecoder;
@@ -23,8 +24,9 @@ abstract class IRemoteDataProvider extends GetConnect implements IDataProvider {
     httpClient.baseUrl = Environment.environment?.baseUrl;
     if ((checkVersionUpdate ?? false) && !kDebugMode) {
       httpClient.addResponseModifier((request, response) {
-        if (response.headers != null && (response.headers?.containsKey(KEY_APP_VERSION_CODE) ?? false)) {
-          int updatedAppVersionCode = int.parse(response.headers![KEY_APP_VERSION_CODE] ?? '1000');
+        String versionKey = Platform.isIOS ? KEY_IOS_APP_VERSION_CODE : KEY_APP_VERSION_CODE;
+        if (response.headers != null && (response.headers?.containsKey(versionKey) ?? false)) {
+          int updatedAppVersionCode = int.parse(response.headers![versionKey] ?? '15000');
           int currentAppVersionCode = 1000;
           AppInfo.getVersionNumber().then((value) => {
                 currentAppVersionCode = int.parse(value.replaceAll(".", "")),
@@ -40,8 +42,8 @@ abstract class IRemoteDataProvider extends GetConnect implements IDataProvider {
 
   void showVersionUpdateDialog(int updatedAppVersionCode, int currentAppVersionCode) {
     if (currentAppVersionCode < updatedAppVersionCode) {
-      CMEDDialogs.showSingleButtonDialog(Platform.isIOS ? 'message_new_apple_app'.tr :'message_new_android_app'.tr,
-          positiveButtonText: 'label_update'.tr, cancelable: false,isGoBack: false, onButtonClick: () {
+      CMEDDialogs.showSingleButtonDialog(Platform.isIOS ? 'message_new_apple_app'.tr : 'message_new_android_app'.tr, positiveButtonText: 'label_update'.tr, cancelable: false, isGoBack: false,
+          onButtonClick: () {
         if (Platform.isIOS) {
           UrlUtils.launchURL(UrlUtils.APPLE_STORE_URL);
         } else {
