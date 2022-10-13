@@ -22,4 +22,5 @@ class CMEDColor {
   static const colorGreen = Color(0xFF00C853);
   static const colorRed = Color(0xFFF5061F);
   static const colorYellow = Color(0xFFF9B326);
+  static const colorDarkBlue = Color(0xFF000A3D);
 }
