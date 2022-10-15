@@ -11,6 +11,7 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:percent_indicator/linear_percent_indicator.dart';
 
+import '../../../../api/api_constant.dart';
 import '../../../../utils/color_util.dart';
 import '../../../../utils/date_utils.dart';
 import '../../../../utils/text_utils.dart';
@@ -72,46 +73,47 @@ class PrescriptionList extends GetView<PrescriptionListController> {
                 },
               ),
             ),
-            Visibility(
-              visible: false,
-              child: Padding(
-                padding:
-                    const EdgeInsets.symmetric(horizontal: 12.0, vertical: 2),
-                child: CMEDFilteringAndSortOption(
-                  SizedBox(
-                    width: MediaQuery.of(context).size.width,
-                    height: 420,
-                    child: DoctorListBottomSheet(
-                      doctorList: [
-                        DoctorDTO(0, 'Dr. Alamgir', 'CMED', 1234, 0, 'uuid'),
-                        DoctorDTO(1, 'Dr. Mahfuj', 'CMED', 1235, 0, 'uuid'),
-                        DoctorDTO(2, 'Dr. Yeasser', 'CMED', 1236, 0, 'uuid'),
-                      ],
-                    ),
+            Padding(
+              padding:
+                  const EdgeInsets.symmetric(horizontal: 12.0, vertical: 2),
+              child: CMEDFilteringAndSortOption(
+                SizedBox(
+                  width: MediaQuery.of(context).size.width,
+                  height: 480,
+                  child: DoctorListBottomSheet(
+                    doctorList: controller.doctorList,
+                    doneAction: (){
+                      debugPrint("onClickDoneButton");
+                      controller.applyFilter();
+                    },
                   ),
-                  onClickSortButton: () => {
-                    debugPrint("onClickSortButton click"),
-                  },
                 ),
+                onClickSortButton: (data) => {
+                  debugPrint("onClickSortButton click: ${data.type}"),
+                  controller.sortItemIndex.value = data.index ?? 0,
+                  controller.sort.value = OrderEnum.getOrder(data.value).name,
+                  controller.getPrescriptions()
+                },
+                selectedItemPosition: controller.sortItemIndex.value,
               ),
             ),
             Obx(
               () => Visibility(
                 visible: controller.isLoading.value ||
-                    controller.prescriptionList.isNotEmpty,
+                    controller.filteredPrescriptionList.isNotEmpty,
                 child: Expanded(
                   child: Stack(
                     children: [
                       Obx(() {
                         return ListView.builder(
-                          itemCount: controller.prescriptionList.length,
+                          itemCount: controller.filteredPrescriptionList.length,
                           controller: controller.scrollController,
                           itemBuilder: (BuildContext context, int index) {
                             return ItemPrescription(
-                              controller.prescriptionList[index],
+                              controller.filteredPrescriptionList[index],
                               onClickAction: () =>
                               {
-                                controller.prescriptionList[index]
+                                controller.filteredPrescriptionList[index]
                                     .getItemType() ==
                                     PrescriptionAndLabReportBaseDto
                                         .VIEW_TYPE_PRESCRIPTION
@@ -119,7 +121,7 @@ class PrescriptionList extends GetView<PrescriptionListController> {
                                     arguments: [
                                       {
                                         PRESCRIPTION: controller
-                                            .prescriptionList[index]
+                                            .filteredPrescriptionList[index]
                                         as PrescriptionDTO
                                       }
                                     ])
@@ -127,7 +129,7 @@ class PrescriptionList extends GetView<PrescriptionListController> {
                                     arguments: [
                                       {
                                         LAB_REPORT: controller
-                                            .prescriptionList[index]
+                                            .filteredPrescriptionList[index]
                                       }
                                     ])
                               },

@@ -11,14 +11,24 @@ import '../../main/healthrecord/presentation/view/item_lab_test.dart';
 import '../../utils/color_util.dart';
 
 class DoctorListBottomSheet extends StatefulWidget {
-  List<DoctorDTO>? doctorList;
-  Function? doneAction;
+  DoctorDTO header = DoctorDTO(DoctorDTO.TYPE_ALL_ID, "All", "", 0, 0, "");
+  List<DoctorDTO> doctorList;
+  Function doneAction;
+  bool isAllSelected = false;
 
-  DoctorListBottomSheet({Key? key, this.doctorList, this.doneAction})
+  DoctorListBottomSheet({Key? key, required this.doctorList, required this.doneAction})
       : super(key: key);
 
   @override
   State<DoctorListBottomSheet> createState() => _DoctorListBottomSheetState();
+
+  checkIfAllSelected(){
+    for(DoctorDTO s in doctorList){
+      isAllSelected = s.isSelected ?? false;
+      if(!isAllSelected)return;
+    }
+    header.isSelected = isAllSelected;
+  }
 }
 class _DoctorListBottomSheetState extends State<DoctorListBottomSheet> {
   @override
@@ -82,21 +92,35 @@ class _DoctorListBottomSheetState extends State<DoctorListBottomSheet> {
                                   horizontal: 12, vertical: 4),
                               child: CMEDTextField(
                                   'label_search_by_doctors_name'.tr)),
+                          ItemDoctor(widget.header, widget.doctorList, (DoctorDTO data) {
+                            for (var element in widget.doctorList) {element.isSelected = data.isSelected;}
+                            setState(() {
+                              debugPrint("item change");
+                            });
+                          }),
                           SizedBox(
                             height: 160,
                             child: Visibility(
-                              visible: widget.doctorList != null &&
-                                  widget.doctorList!.isNotEmpty,
+                              visible: widget.doctorList.isNotEmpty,
                               child: Expanded(
                                 child: Scrollbar(
                                   child: ListView.builder(
-                                    itemCount: widget.doctorList!.length,
-                                    itemBuilder:
-                                        (BuildContext context, int index) {
-                                      return ItemDoctor(
-                                        widget.doctorList![index],
-                                        onClickAction: () => {},
-                                      );
+                                    itemCount: widget.doctorList.length,
+                                    itemBuilder: (BuildContext context, int index) {
+                                      return ItemDoctor(widget.doctorList[index], widget.doctorList, (DoctorDTO data) {
+                                        if (data.isSelected != true) {
+                                          widget.header.isSelected = false;
+                                        }else {
+                                          for(DoctorDTO s in widget.doctorList){
+                                            widget.isAllSelected = s.isSelected ?? false;
+                                            if(!widget.isAllSelected)return;
+                                          }
+                                          widget.header.isSelected = widget.isAllSelected;
+                                        }
+                                        setState(() {
+                                          debugPrint("item change");
+                                        });
+                                      });
                                     },
                                   ),
                                 ),
@@ -114,7 +138,10 @@ class _DoctorListBottomSheetState extends State<DoctorListBottomSheet> {
                       children: [
                         Expanded(
                           child: CMEDWhiteElevatedButton(
-                              'label_done'.tr, () => {}),
+                              'label_done'.tr, () => {
+                                Get.back(),
+                            widget.doneAction()
+                          }),
                         ),
                       ],
                     ),

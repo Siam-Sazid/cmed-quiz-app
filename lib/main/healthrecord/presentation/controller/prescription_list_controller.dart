@@ -1,7 +1,9 @@
 import 'package:cmed_user_app_flutter/main/healthrecord/data/i_prescription_base_repository.dart';
+import 'package:cmed_user_app_flutter/main/healthrecord/domain/dto/doctor_dto.dart';
 import 'package:cmed_user_app_flutter/main/healthrecord/domain/dto/prescription_and%20_lab_report_base_dto.dart';
 import 'package:cmed_user_app_flutter/main/healthrecord/domain/dto/prescription_dto.dart';
 import 'package:cmed_user_app_flutter/utils/date_utils.dart';
+import 'package:cmed_user_app_flutter/utils/utils.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
@@ -15,9 +17,13 @@ import '../../domain/dto/lab_report_dto.dart';
 
 class PrescriptionListController extends BasePaginationController {
   var prescriptionList = <PrescriptionAndLabReportBaseDto>[].obs;
+  var filteredPrescriptionList = <PrescriptionAndLabReportBaseDto>[].obs;
   var prescriptionListForPagination = <PrescriptionAndLabReportBaseDto>[].obs;
+  var doctorList = <DoctorDTO>[].obs;
   var isUploading = false.obs;
   var uploadingPercent = 0.0.obs;
+  var sort = OrderEnum.DESC.name.obs;
+  var sortItemIndex = 0.obs;
   final IPrescriptionBaseRepository repository;
   ImageUploadDownloadRepository? uploadDownloadRepository;
 
@@ -40,14 +46,15 @@ class PrescriptionListController extends BasePaginationController {
   getPrescriptions({fromDate, toDate}) {
     if (isLoading.isTrue) return;
     isLoading.value = true;
-    repository.receivePrescriptionAndLabReports(AllUrl.getPrescriptionListUrl(selectedUserDTO.value.loggedUserProfile?.userId ?? 0, ApiConstant.DEFAULT_PAGE_NUMBER, ApiConstant.PAGE_SIZE, fromDate: fromDate, toDate: toDate), AllUrl.getLabReportListUrl(selectedUserDTO.value.loggedUserProfile?.userId ?? 0, ApiConstant.DEFAULT_PAGE_NUMBER, ApiConstant.PAGE_SIZE, PRESCRIPTION, fromDate: fromDate, toDate: toDate)).then((value){
+    repository.receivePrescriptionAndLabReports(AllUrl.getPrescriptionListUrl(selectedUserDTO.value.loggedUserProfile?.userId ?? 0, ApiConstant.DEFAULT_PAGE_NUMBER, ApiConstant.PAGE_SIZE, fromDate: fromDate, toDate: toDate, sort: sort.value), AllUrl.getLabReportListUrl(selectedUserDTO.value.loggedUserProfile?.userId ?? 0, ApiConstant.DEFAULT_PAGE_NUMBER, ApiConstant.PAGE_SIZE, PRESCRIPTION, fromDate: fromDate, toDate: toDate, sort: sort.value)).then((value){
       debugPrint("value:$value");
       isLoading.value = false;
       if (value != null) {
         prescriptionList.clear();
-        var list = (value as List<PrescriptionAndLabReportBaseDto>);
-        list.sort((a, b) => DateTime.fromMillisecondsSinceEpoch(a.createdAt ?? -1).compareTo(DateTime.fromMillisecondsSinceEpoch(b.createdAt ?? -1)));
-        prescriptionList.value = list.reversed.toList();
+        var list = getSortedList(value as List<PrescriptionAndLabReportBaseDto>);
+        prescriptionList.value = list;
+        doctorList.value = getDoctorsList(list);
+        filteredPrescriptionList.value = prescriptionList.value;
       }
     });
   }
@@ -57,16 +64,16 @@ class PrescriptionListController extends BasePaginationController {
    if(isLoadMore()){
      pageNo = pageNo +1;
      repository.receivePrescriptionAndLabReports(AllUrl.getPrescriptionListUrl(selectedUserDTO.value.loggedUserProfile?.userId ?? 0,pageNo, ApiConstant.PAGE_SIZE,
-         fromDate: fromDate.millisecondsSinceEpoch, toDate: toDate.millisecondsSinceEpoch),
+         fromDate: fromDate.millisecondsSinceEpoch, toDate: toDate.millisecondsSinceEpoch, sort: sort.value),
          AllUrl.getLabReportListUrl(selectedUserDTO.value.loggedUserProfile?.userId ?? 0, pageNo, ApiConstant.PAGE_SIZE,
-             PRESCRIPTION, fromDate: fromDate.millisecondsSinceEpoch, toDate: toDate.millisecondsSinceEpoch)).then((value){
+             PRESCRIPTION, fromDate: fromDate.millisecondsSinceEpoch, toDate: toDate.millisecondsSinceEpoch, sort: sort.value)).then((value){
        debugPrint("value:$value");
        if (value != null) {
          prescriptionListForPagination.clear();
-         var list = (value as List<PrescriptionAndLabReportBaseDto>);
-         list.sort((a, b) => DateTime.fromMillisecondsSinceEpoch(a.createdAt ?? -1).compareTo(DateTime.fromMillisecondsSinceEpoch(b.createdAt ?? -1)));
-         prescriptionListForPagination.value = list.reversed.toList();
+         prescriptionListForPagination.value = getSortedList(value as List<PrescriptionAndLabReportBaseDto>);
+         doctorList.addAll(getDoctorsList(prescriptionListForPagination).where((element) => !doctorList.map((e) => e.name).contains(element.name)));
          prescriptionList.addAll(prescriptionListForPagination);
+         filteredPrescriptionList.addAll(getFilteredList(prescriptionListForPagination.value));
        }
      });
    }
@@ -102,4 +109,29 @@ class PrescriptionListController extends BasePaginationController {
       isUploading.value = false;
     });
   }
+
+  List<DoctorDTO> getDoctorsList(List<PrescriptionAndLabReportBaseDto> list) {
+    var doctors = list.where((element) => element.getDoctorName(element) != 'N/A').distinctBy((e) => e.getDoctorName(e)).map((e) => DoctorDTO(0, e.getDoctorName(e), '', 0, 0, '')).toList();
+    doctors.sort((a, b) => a.name!.compareTo(b.name ?? ''));
+    return doctors;
+  }
+
+  void applyFilter() {
+    filteredPrescriptionList.value = getFilteredList(prescriptionList.value);
+  }
+
+  List<PrescriptionAndLabReportBaseDto> getFilteredList(List<PrescriptionAndLabReportBaseDto> list) {
+    return list.where((p) => doctorList.where((p0) => p0.isSelected ?? false).map((element) => element.name).contains(p.getDoctorName(p))).toList();
+  }
+
+  List<PrescriptionAndLabReportBaseDto> getSortedList(List<PrescriptionAndLabReportBaseDto> list) {
+    list.sort((a, b) => DateTime.fromMillisecondsSinceEpoch(a.createdAt ?? -1).compareTo(DateTime.fromMillisecondsSinceEpoch(b.createdAt ?? -1)));
+    doctorList.value = getDoctorsList(list);
+    if(sort.value == OrderEnum.DESC.name) {
+      return list.reversed.toList();
+    } else{
+      return list;
+    }
+  }
+
 }

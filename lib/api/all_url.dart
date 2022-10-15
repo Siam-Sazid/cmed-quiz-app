@@ -115,8 +115,8 @@ class AllUrl {
 
   /// Prescription Url starts here
 
-  static String getPrescriptionListUrl(int userId, int page, int size, {fromDate, toDate}) {
-    return "api/v1/prescription/patient/$userId?page=$page&size=$size&from_date=$fromDate&to_date=$toDate";
+  static String getPrescriptionListUrl(int userId, int page, int size, {fromDate, toDate, sort = 'desc'}) {
+    return "api/v1/prescription/patient/$userId?page=$page&size=$size&from_date=$fromDate&to_date=$toDate&sort=$sort";
   }
 
   static String getPrescriptionFileUrl(prescriptionId, token) {
@@ -128,8 +128,8 @@ class AllUrl {
 
   /// Lab Report Url starts here
 
-  static String getLabReportListUrl(int userId, int page, int size, String type, {fromDate, toDate}) {
-    return "api/v1/lab/report/upload?user_id=$userId&file_type=$type&page=$page&size=$size&from_date=$fromDate&to_date=$toDate";
+  static String getLabReportListUrl(int userId, int page, int size, String type, {fromDate, toDate, sort = 'desc'}) {
+    return "api/v1/lab/report/upload?user_id=$userId&file_type=$type&page=$page&size=$size&from_date=$fromDate&to_date=$toDate&sort=$sort";
   }
 
   static String getLabReportInBase64Url(int id) {
