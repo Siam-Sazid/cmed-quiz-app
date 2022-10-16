@@ -1,4 +1,5 @@
 import 'package:cmed_user_app_flutter/main/familymember/domain/dto/family_member_dto.dart';
+import 'package:cmed_user_app_flutter/main/healthrecord/domain/dto/doctor_dto.dart';
 import 'package:cmed_user_app_flutter/main/healthrecord/domain/dto/lab_report_dto.dart';
 import 'package:cmed_user_app_flutter/main/telemedicine/domain/dto/facility_dto.dart';
 import 'package:cmed_user_app_flutter/widget/bottomsheet/lab_report_upload_bottom_sheet.dart';
@@ -113,8 +114,8 @@ class CMEDBottomSheetNavigator {
     );
   }
 
-  static void openPrescriptionUploadSheet(Function onUploadClick) {
-    Get.bottomSheet(PrescriptionUploadBottomSheet(onUploadClick:onUploadClick),
+  static void openPrescriptionUploadSheet(Function onUploadClick, List<DoctorDTO> doctors) {
+    Get.bottomSheet(PrescriptionUploadBottomSheet(onUploadClick:onUploadClick, doctors: doctors,),
       // barrierColor: CMEDColor.colorTransparent,
       // isScrollControlled: true,
       isDismissible: true,

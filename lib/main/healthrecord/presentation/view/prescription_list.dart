@@ -201,7 +201,7 @@ class PrescriptionList extends GetView<PrescriptionListController> {
                         CMEDBottomSheetNavigator.openPrescriptionUploadSheet(
                             (LabReportPrescriptionUploadRequestDTO data) {
                           controller.uploadFile(data);
-                        });
+                        }, controller.doctorList);
                       }, Icons.file_upload_outlined),
                     ),
                   ],
