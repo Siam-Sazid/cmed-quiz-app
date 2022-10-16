@@ -53,8 +53,8 @@ class PrescriptionListController extends BasePaginationController {
         prescriptionList.clear();
         var list = getSortedList(value as List<PrescriptionAndLabReportBaseDto>);
         prescriptionList.value = list;
-        doctorList.value = getDoctorsList(list);
-        filteredPrescriptionList.value = prescriptionList.value;
+        setDoctorList(list);
+        filteredPrescriptionList.value = getFilteredList(prescriptionList.value);
       }
     });
   }
@@ -71,9 +71,9 @@ class PrescriptionListController extends BasePaginationController {
        if (value != null) {
          prescriptionListForPagination.clear();
          prescriptionListForPagination.value = getSortedList(value as List<PrescriptionAndLabReportBaseDto>);
-         doctorList.addAll(getDoctorsList(prescriptionListForPagination).where((element) => !doctorList.map((e) => e.name).contains(element.name)));
          prescriptionList.addAll(prescriptionListForPagination);
-         filteredPrescriptionList.addAll(getFilteredList(prescriptionListForPagination.value));
+         setDoctorList(prescriptionList.value);
+         filteredPrescriptionList.addAll(getFilteredList(prescriptionList.value));
        }
      });
    }
@@ -111,7 +111,7 @@ class PrescriptionListController extends BasePaginationController {
   }
 
   List<DoctorDTO> getDoctorsList(List<PrescriptionAndLabReportBaseDto> list) {
-    var doctors = list.where((element) => element.getDoctorName(element) != 'N/A').distinctBy((e) => e.getDoctorName(e)).map((e) => DoctorDTO(0, e.getDoctorName(e), '', 0, 0, '')).toList();
+    var doctors = list.where((element) => element.getDoctorName(element) != 'N/A').distinctBy((e) => e.getDoctorName(e)).map((e) => DoctorDTO(1, e.getDoctorName(e), '', 0, 0, '')).toList();
     doctors.sort((a, b) => a.name!.compareTo(b.name ?? ''));
     return doctors;
   }
@@ -121,16 +121,28 @@ class PrescriptionListController extends BasePaginationController {
   }
 
   List<PrescriptionAndLabReportBaseDto> getFilteredList(List<PrescriptionAndLabReportBaseDto> list) {
+    if(doctorList.where((p0) => p0.isSelected ?? false).isEmpty) return list;
     return list.where((p) => doctorList.where((p0) => p0.isSelected ?? false).map((element) => element.name).contains(p.getDoctorName(p))).toList();
   }
 
   List<PrescriptionAndLabReportBaseDto> getSortedList(List<PrescriptionAndLabReportBaseDto> list) {
     list.sort((a, b) => DateTime.fromMillisecondsSinceEpoch(a.createdAt ?? -1).compareTo(DateTime.fromMillisecondsSinceEpoch(b.createdAt ?? -1)));
-    doctorList.value = getDoctorsList(list);
     if(sort.value == OrderEnum.DESC.name) {
       return list.reversed.toList();
     } else{
       return list;
+    }
+  }
+
+  void setDoctorList(List<PrescriptionAndLabReportBaseDto> list) {
+    var selectedDoctors = doctorList.where((e) => e.isSelected ?? false).toList();
+
+    if(doctorList.isEmpty) {
+      doctorList.value = getDoctorsList(list).map((e) => DoctorDTO(e.id, e.name, e.facilityName, e.userId, e.createdAt, e.uuid, isSelected: true)).toList();
+    } else if(doctorList.length == selectedDoctors.length) {
+      doctorList.addAll(getDoctorsList(list).where((element) => !doctorList.map((e) => e.name).contains(element.name)).map((e) => DoctorDTO(e.id, e.name, e.facilityName, e.userId, e.createdAt, e.uuid, isSelected: true)));
+    } else {
+      doctorList.addAll(getDoctorsList(list).where((element) => !doctorList.map((e) => e.name).contains(element.name)));
     }
   }
 
