@@ -186,6 +186,17 @@ class CMEDRightDrawer extends GetView<HomeController> {
                           })
                 },
               ),
+              const SizedBox(height: 60,),
+              Row(
+                mainAxisAlignment: MainAxisAlignment.center,
+                crossAxisAlignment: CrossAxisAlignment.center,
+                children: [
+                  AnimatedOpacity(
+                      opacity: controller.isDrawerLogoVisible.value  ? 1.0 : 0.0,
+                      duration: const Duration(milliseconds: 1000),
+                      child: SvgPicture.asset('assets/images/logo.svg'))
+                ],
+              ),
             ],
           ),
         ),
