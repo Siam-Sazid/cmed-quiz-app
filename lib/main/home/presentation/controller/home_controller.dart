@@ -38,6 +38,7 @@ class HomeController extends ManageFamilyMemberController {
   var isAssignToMultipleCompany = false.obs;
   var isDoNotAskMeAgain = false.obs;
   var isLoadingAds = false.obs;
+  var isDrawerLogoVisible = false.obs;
 
   final IAdsBaseRepository? adsRepository;
   final IBaseRepository repository;

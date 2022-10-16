@@ -46,8 +46,11 @@ class HomePage extends GetView<HomeController> {
                 onNavigationClick: () => {
                   if (scaffoldKey.currentState!.isDrawerOpen)
                     scaffoldKey.currentState!.closeEndDrawer()
-                  else
-                    scaffoldKey.currentState!.openEndDrawer()
+                  else {
+                    scaffoldKey.currentState!.openEndDrawer(),
+                    controller.isDrawerLogoVisible.value = false,
+                    Future.delayed(const Duration(milliseconds: 300)).then((value) => controller.isDrawerLogoVisible.value = true)
+                  }
                 },
                 notificationCount: controller.notificationCount.value,
               );
