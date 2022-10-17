@@ -144,7 +144,7 @@ class PrescriptionListController extends BasePaginationController {
     } else {
       doctorList.addAll(getDoctorsList(list).where((element) => !doctorList.map((e) => e.name).contains(element.name)));
     }
-    doctorList.value = doctorList.value.where((element) => prescriptionList.map((e) => e.getDoctorName(e)).contains(element.name)).toList();
+    doctorList.value = doctorList.value.where((element) => prescriptionList.map((e) => e.getDoctorName(e)).contains(element.name)).where((element) => element.name?.isNotEmpty == true).toList();
   }
 
 }
