@@ -9,11 +9,24 @@ import '../../main/healthrecord/presentation/view/item_lab_test.dart';
 import '../../utils/color_util.dart';
 
 class LabTestListBottomSheet extends StatefulWidget {
-  List<LabTestDTO>? labTestList;
-  Function? doneAction;
+  List<LabTestDTO> labTestList;
+  Function doneAction;
+  LabTestDTO header =
+      LabTestDTO(LabTestDTO.TYPE_ALL_ID, "All", 0, '', isSelected: false);
+  bool isAllSelected = true;
 
-  LabTestListBottomSheet({Key? key, this.labTestList, this.doneAction})
-      : super(key: key);
+  LabTestListBottomSheet({Key? key, required this.labTestList, required this.doneAction})
+      : super(key: key) {
+    checkIfAllSelected();
+  }
+
+  checkIfAllSelected() {
+    for (LabTestDTO s in labTestList) {
+      isAllSelected = s.isSelected ?? false;
+      if (!isAllSelected) return;
+    }
+    header.isSelected = isAllSelected;
+  }
 
   @override
   State<LabTestListBottomSheet> createState() => _LabTestListBottomSheetState();
@@ -22,104 +35,109 @@ class LabTestListBottomSheet extends StatefulWidget {
 class _LabTestListBottomSheetState extends State<LabTestListBottomSheet> {
   @override
   Widget build(BuildContext context) {
-    return InkWell(
-      onTap: () {
-        Get.back();
-      },
-      child: Container(
-        width: MediaQuery.of(context).size.width,
-        height: (MediaQuery.of(context).size.height),
-        color: CMEDColor.backgroundColor,
-        child: SingleChildScrollView(
-          child: Padding(
-              padding: const EdgeInsets.all(0.0),
-              child: Column(
-                mainAxisAlignment: MainAxisAlignment.start,
-                crossAxisAlignment: CrossAxisAlignment.center,
+    return Container(
+      width: MediaQuery.of(context).size.width,
+      height: (MediaQuery.of(context).size.height),
+      color: CMEDColor.backgroundColor,
+      child: SingleChildScrollView(
+        child: Column(
+          mainAxisAlignment: MainAxisAlignment.start,
+          crossAxisAlignment: CrossAxisAlignment.center,
+          children: [
+            Padding(
+              padding: const EdgeInsets.all(12.0),
+              child: Row(
+                mainAxisSize: MainAxisSize.max,
+                mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 children: [
-                  Padding(
-                    padding: const EdgeInsets.all(12.0),
-                    child: Row(
-                      mainAxisSize: MainAxisSize.max,
-                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                      children: [
-                        Text(
-                          'label_filter'.tr,
-                          style: const TextStyle(
-                              color: CMEDColor.primaryColor,
-                              fontSize: 16,
-                              fontWeight: FontWeight.bold),
-                        ),
-                        InkWell(
-                          child: const Icon(
-                            Icons.cancel,
-                            color: Colors.red,
-                          ),
-                          onTap: () {
-                            Get.back();
-                          },
-                        ),
-                      ],
-                    ),
+                  Text(
+                    'label_filter'.tr,
+                    style: const TextStyle(
+                        color: CMEDColor.primaryColor,
+                        fontSize: 16,
+                        fontWeight: FontWeight.bold),
                   ),
-                  Padding(
-                    padding: const EdgeInsets.all(8),
-                    child: Card(
-                      child: Column(
-                        children: [
-                          Align(
-                              alignment: Alignment.centerLeft,
-                              child: Padding(
-                                padding: const EdgeInsets.all(12),
-                                child: Text(
-                                  'label_search_by_test_name'.tr,
-                                  style: CMEDTextUtils.inputTextLabelStyle,
-                                ),
-                              )),
-                          Padding(
-                              padding: const EdgeInsets.symmetric(
-                                  horizontal: 12, vertical: 4),
-                              child: CMEDTextField(
-                                  'label_search_by_test_name'.tr)),
-                          SizedBox(
-                            height: 160,
-                            child: Visibility(
-                              visible: widget.labTestList != null &&
-                                  widget.labTestList!.isNotEmpty,
-                              child: Expanded(
-                                child: Scrollbar(
-                                  child: ListView.builder(
-                                    itemCount: widget.labTestList!.length,
-                                    itemBuilder:
-                                        (BuildContext context, int index) {
-                                      return ItemLabTest(
-                                        widget.labTestList![index],
-                                        onClickAction: () => {},
-                                      );
-                                    },
-                                  ),
-                                ),
-                              ),
-                            ),
-                          )
-                        ],
-                      ),
+                  InkWell(
+                    child: const Icon(
+                      Icons.cancel,
+                      color: Colors.red,
                     ),
-                  ),
-                  Padding(
-                    padding: const EdgeInsets.symmetric(
-                        vertical: 8.0, horizontal: 12.0),
-                    child: Row(
-                      children: [
-                        Expanded(
-                          child: CMEDWhiteElevatedButton(
-                              'label_done'.tr, () => {}),
-                        ),
-                      ],
-                    ),
+                    onTap: () {
+                      Get.back();
+                    },
                   ),
                 ],
-              )),
+              ),
+            ),
+            Padding(
+              padding: const EdgeInsets.all(8),
+              child: Card(
+                child: Column(
+                  children: [
+                    Align(
+                        alignment: Alignment.centerLeft,
+                        child: Padding(
+                          padding: const EdgeInsets.all(12),
+                          child: Text(
+                            'label_filter_by_test_name'.tr,
+                            style: CMEDTextUtils.inputTextLabelStyle,
+                          ),
+                        )),
+                    ItemLabTest(widget.header, widget.labTestList, (LabTestDTO data) {
+                      for (var element in widget.labTestList) {element.isSelected = data.isSelected;}
+                      setState(() {
+                        debugPrint("item change");
+                      });
+                    }),
+                    SizedBox(
+                      height: 160,
+                      child: Visibility(
+                        visible: widget.labTestList.isNotEmpty,
+                        child: Expanded(
+                          child: Scrollbar(
+                            child: ListView.builder(
+                              itemCount: widget.labTestList.length,
+                              itemBuilder: (BuildContext context, int index) {
+                                return ItemLabTest(widget.labTestList[index], widget.labTestList, (LabTestDTO data) {
+                                  if (data.isSelected != true) {
+                                    widget.header.isSelected = false;
+                                  }else {
+                                    for(LabTestDTO s in widget.labTestList){
+                                      widget.isAllSelected = s.isSelected ?? false;
+                                      if(!widget.isAllSelected)return;
+                                    }
+                                    widget.header.isSelected = widget.isAllSelected;
+                                  }
+                                  setState(() {
+                                    debugPrint("item change");
+                                  });
+                                });
+                              },
+                            ),
+                          ),
+                        ),
+                      ),
+                    )
+                  ],
+                ),
+              ),
+            ),
+            Padding(
+              padding: const EdgeInsets.symmetric(
+                  vertical: 8.0, horizontal: 12.0),
+              child: Row(
+                children: [
+                  Expanded(
+                    child: CMEDWhiteElevatedButton(
+                        'label_done'.tr, () => {
+                      Get.back(),
+                      widget.doneAction()
+                    }),
+                  ),
+                ],
+              ),
+            ),
+          ],
         ),
       ),
     );

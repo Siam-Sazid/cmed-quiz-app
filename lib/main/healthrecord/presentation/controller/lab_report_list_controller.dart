@@ -1,5 +1,7 @@
 import 'package:cmed_user_app_flutter/main/healthrecord/domain/dto/lab_report_dto.dart';
+import 'package:cmed_user_app_flutter/main/healthrecord/domain/dto/lab_test_dto.dart';
 import 'package:cmed_user_app_flutter/utils/toast_utils.dart';
+import 'package:cmed_user_app_flutter/utils/utils.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
@@ -14,7 +16,11 @@ import '../../../fileloader/domain/lab_report_prescriptionn_upload_request_dto.d
 class LabReportListController extends BasePaginationController {
   var labReportList = <LabReportDTO>[].obs;
   var labReportListForPagination =<LabReportDTO>[].obs;
-  var isUploading = false.obs;
+  var filteredLabReportList = <LabReportDTO>[].obs;
+  var labTestList = <LabTestDTO>[].obs;
+  var isUploading = false.obs;  
+  var sort = OrderEnum.DESC.name.obs;
+  var sortItemIndex = 0.obs;
   var uploadingPercent = 0.0.obs;
   final IBaseRepository repository;
   LabReportDTO? labReportDTO;
@@ -37,11 +43,14 @@ class LabReportListController extends BasePaginationController {
     if (isLoading.isTrue) return;
     isLoading.value = true;
     repository
-        .receiveData(AllUrl.getLabReportListUrl(selectedUserDTO.value.loggedUserProfile?.userId ?? 0, ApiConstant.DEFAULT_PAGE_NUMBER, ApiConstant.PAGE_SIZE, LAB_REPORT, fromDate: fromDate, toDate: toDate))
+        .receiveData(AllUrl.getLabReportListUrl(selectedUserDTO.value.loggedUserProfile?.userId ?? 0, ApiConstant.DEFAULT_PAGE_NUMBER, ApiConstant.PAGE_SIZE, LAB_REPORT, fromDate: fromDate, toDate: toDate, sort: sort.value))
         .then((value) {
       isLoading.value = false;
       labReportList.clear();
-      labReportList.value = value;
+      var list = getSortedList(value);
+      labReportList.value = list;
+      setLabTestList(list);
+      filteredLabReportList.value = getFilteredList(list);
     });
   }
 
@@ -49,11 +58,13 @@ class LabReportListController extends BasePaginationController {
   scrollListener() {
     if (isLoadMore()) {
       pageNo = pageNo +1;
-      repository.receiveData(AllUrl.getLabReportListUrl(selectedUserDTO.value.loggedUserProfile?.userId ?? 0, pageNo, ApiConstant.PAGE_SIZE, LAB_REPORT, fromDate: fromDate.millisecondsSinceEpoch, toDate: toDate.millisecondsSinceEpoch))
+      repository.receiveData(AllUrl.getLabReportListUrl(selectedUserDTO.value.loggedUserProfile?.userId ?? 0, pageNo, ApiConstant.PAGE_SIZE, LAB_REPORT, fromDate: fromDate.millisecondsSinceEpoch, toDate: toDate.millisecondsSinceEpoch, sort: sort.value))
           .then((value) {
         labReportListForPagination.clear();
-        labReportListForPagination.value = value;
+        labReportListForPagination.value = getSortedList(value);
         labReportList.addAll(labReportListForPagination.value);
+        setLabTestList(labReportList.value);
+        filteredLabReportList.addAll(getFilteredList(labReportListForPagination.value));
         debugPrint("value:$value");
 
       });
@@ -89,5 +100,43 @@ class LabReportListController extends BasePaginationController {
       }
       isUploading.value = false;
     });
+  }
+
+
+  List<LabTestDTO> getLabTestList(List<LabReportDTO> list) {
+    var labTests = list.where((element) => element.reportName != 'N/A').distinctBy((e) => e.reportName ??  'N/A').map((e) => LabTestDTO(1, e.reportName, e.createdAt, e.uuid)).toList();
+    labTests.sort((a, b) => a.name!.compareTo(b.name ?? ''));
+    return labTests;
+  }
+
+  void applyFilter() {
+    filteredLabReportList.value = getFilteredList(labReportList.value);
+  }
+
+  List<LabReportDTO> getFilteredList(List<LabReportDTO> list) {
+    if(labTestList.where((p0) => p0.isSelected ?? false).isEmpty) return list;
+    return list.where((p) => labTestList.where((p0) => p0.isSelected ?? false).map((element) => element.name).contains(p.reportName)).toList();
+  }
+
+  List<LabReportDTO> getSortedList(List<LabReportDTO> list) {
+    list.sort((a, b) => DateTime.fromMillisecondsSinceEpoch(a.createdAt ?? -1).compareTo(DateTime.fromMillisecondsSinceEpoch(b.createdAt ?? -1)));
+    if(sort.value == OrderEnum.DESC.name) {
+      return list.reversed.toList();
+    } else{
+      return list;
+    }
+  }
+
+  void setLabTestList(List<LabReportDTO> list) {
+    var selectedLabTest = labTestList.where((e) => e.isSelected ?? false).toList();
+
+    if(labTestList.isEmpty) {
+      labTestList.value = getLabTestList(list).map((e) => LabTestDTO(1, e.name, e.createdAt, e.uuid, isSelected: true)).toList();
+    } else if(labTestList.length == selectedLabTest.length) {
+      labTestList.addAll(getLabTestList(list).where((element) => !labTestList.map((e) => e.name).contains(element.name)).map((e) => LabTestDTO(1, e.name, e.createdAt, e.uuid, isSelected: true)));
+    } else {
+      labTestList.addAll(getLabTestList(list).where((element) => !labTestList.map((e) => e.name).contains(element.name)));
+    }
+    labTestList.value = labTestList.value.where((element) => labReportList.map((e) => e.reportName).contains(element.name)).where((element) => element.name?.isNotEmpty == true).toList();
   }
 }
