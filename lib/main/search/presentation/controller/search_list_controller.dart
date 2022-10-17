@@ -20,7 +20,10 @@ class SearchListController extends BasePaginationController {
   List<District> districtList = [];
   List<District> filteredDistrictList = [];
 
-  var searchList = <FacilityDTO>[].obs;
+  final GlobalKey<FormState> searchFormKey = GlobalKey<FormState>();
+  late TextEditingController searchTextEditController;
+
+  var facilityList = <FacilityDTO>[].obs;
   final TelemedicineRepository repository;
   final AddressRepository addressRepository;
   var facilityCode = "".obs;
@@ -34,6 +37,7 @@ class SearchListController extends BasePaginationController {
   @override
   void onInit() {
     super.onInit();
+    searchTextEditController = TextEditingController();
     facilityCode.value = argumentData[0];
     imagePath.value = argumentData[1];
     if (facilityCode.value == 'BLOOD_BANK') {
@@ -67,12 +71,12 @@ class SearchListController extends BasePaginationController {
     repository.receiveData(url).then((value) {
       isLoading.value = false;
       if (value != null) {
-        searchList.clear();
-        searchList.value = value;
+        facilityList.clear();
+        facilityList.value = value;
         debugPrint("value:$value");
       }else {
-        searchList.clear();
-        searchList.value = [];
+        facilityList.clear();
+        facilityList.value = [];
       }
     });
   }
@@ -81,16 +85,27 @@ class SearchListController extends BasePaginationController {
   void scrollListener() {
     if (isLoadMore()) {
       pageNo = pageNo + 1;
+
       String url = AllUrl.getFacilitiesUrl(facilityCode.value, pageNo, ApiConstant.SMALL_PAGE_SIZE);
       if(district.value.id!=null){
         url = AllUrl.getFacilitiesByDistrictUrl(facilityCode.value,district.value.id!, pageNo, ApiConstant.SMALL_PAGE_SIZE);
       }else if(division.value.id!=null){
         url = AllUrl.getFacilitiesByDivisionUrl(facilityCode.value,division.value.id!, pageNo, ApiConstant.SMALL_PAGE_SIZE);
       }
+
+      if(searchTextEditController.text.isNotEmpty) {
+        url = AllUrl.getFacilitiesUrlByType(searchTextEditController.text, facilityCode.value, ApiConstant.DEFAULT_PAGE_NUMBER, ApiConstant.SMALL_PAGE_SIZE);
+        if(district.value.id!=null){
+          url = AllUrl.getFacilitiesByTypeDistrictUrl(searchTextEditController.text, facilityCode.value,district.value.id!, ApiConstant.DEFAULT_PAGE_NUMBER, ApiConstant.SMALL_PAGE_SIZE);
+        }else if(division.value.id!=null){
+          url = AllUrl.getFacilitiesByTypeDivisionUrl(searchTextEditController.text, facilityCode.value,division.value.id!, ApiConstant.DEFAULT_PAGE_NUMBER, ApiConstant.SMALL_PAGE_SIZE);
+        }
+      }
+
       repository.receiveData(url)
           .then((value) {
         if (value != null) {
-          searchList.addAll(value);
+          facilityList.addAll(value);
           debugPrint("value:$value");
         }
       });
@@ -141,9 +156,35 @@ class SearchListController extends BasePaginationController {
     });
   }
 
+  void search(query) {
+    if (isLoading.isTrue) return;
+    pageNo = 0;
+    String url = AllUrl.getFacilitiesUrlByType(query, facilityCode.value, ApiConstant.DEFAULT_PAGE_NUMBER, ApiConstant.SMALL_PAGE_SIZE);
+    if(district.value.id!=null){
+      url = AllUrl.getFacilitiesByTypeDistrictUrl(query, facilityCode.value,district.value.id!, ApiConstant.DEFAULT_PAGE_NUMBER, ApiConstant.SMALL_PAGE_SIZE);
+    }else if(division.value.id!=null){
+      url = AllUrl.getFacilitiesByTypeDivisionUrl(query, facilityCode.value,division.value.id!, ApiConstant.DEFAULT_PAGE_NUMBER, ApiConstant.SMALL_PAGE_SIZE);
+    }
+
+    repository.receiveData(url)
+        .then((value) {
+      if (value != null) {
+        facilityList.clear();
+        facilityList.addAll(value);
+        debugPrint("value:$value");
+      }
+    });
+  }
+
   getDistrictListByDivision(){
     if (division.value.id == null && districtList.isEmpty) return;
     filteredDistrictList.clear();
     filteredDistrictList.addAll(districtList.where((element) => element.divisionId == division.value.id).toList());
+  }
+
+  @override
+  void onClose() {
+    super.onClose();
+    searchTextEditController.dispose();
   }
 }

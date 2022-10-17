@@ -299,15 +299,27 @@ class AllUrl {
   /// Facility Url starts here
 
   static String getFacilitiesUrl(String? query, int page, int size) {
-    return "api/v6/facility?q=$query&page=$page&size=$size";
+    return "api/v6/facility?q=$query&&page=$page&size=$size";
+  }
+
+  static String getFacilitiesUrlByType(String? query, String? type, int page, int size) {
+    return "api/v6/facility/type?q=$query&type=$type&page=$page&size=$size";
   }
 
   static String getFacilitiesByDivisionUrl(String? facilityType,int divisionId, int page, int size) {
     return "api/v6/facility/types?division_id=$divisionId&page=$page&size=$size&types=$facilityType";
   }
 
+  static String getFacilitiesByTypeDivisionUrl(String? query, String? facilityType,int divisionId, int page, int size) {
+    return "api/v6/facility/types?q=$query&division_id=$divisionId&page=$page&size=$size&types=$facilityType";
+  }
+
   static String getFacilitiesByDistrictUrl(String? facilityType,int districtId, int page, int size) {
     return "api/v6/facility/types?district_id=$districtId&page=$page&size=$size&types=$facilityType";
+  }
+
+  static String getFacilitiesByTypeDistrictUrl(String? query, String? facilityType,int districtId, int page, int size) {
+    return "api/v6/facility/types?q=$query&district_id=$districtId&page=$page&size=$size&types=$facilityType";
   }
 
   /// Facility Url ends here

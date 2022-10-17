@@ -193,6 +193,7 @@ class Languages extends Translations {
               'Confirm password does not match.',
           'label_new_user': 'New User?',
           'label_search_by_test_name': 'Search by Test Name',
+          'label_search_by_name': 'Search by Name',
           'label_filter_by_test_name': 'Filter by Test Name',
           'message_no_data': 'No data available.',
           'message_no_family_member':
@@ -450,6 +451,7 @@ class Languages extends Translations {
               'Confirm password does not match.',
           'label_new_user': 'New User?',
           'label_search_by_test_name': 'Search by Test Name',
+          'label_search_by_name': 'Search by Name',
           'label_filter_by_test_name': 'Filter by Test Name',
           'message_no_data': 'No data available.',
           'message_no_family_member':
