@@ -6,6 +6,7 @@ import 'package:flutter_html/flutter_html.dart';
 import 'package:get/get.dart';
 import 'package:get/get_state_manager/src/simple/get_view.dart';
 
+import '../../../../utils/color_util.dart';
 import '../../../../widget/cmed_header_with_back.dart';
 import '../controller/notification_details_controller.dart';
 
@@ -51,13 +52,65 @@ class NotificationDetails extends GetView<NotificationDetailsController> {
                                                 ''))),
                                   ),
                                   Padding(
-                                      padding: const EdgeInsets.symmetric(
-                                          vertical: 8, horizontal: 12),
-                                      child: Text(
-                                        controller.notification.value.title ??
-                                            '',
-                                        style: CMEDTextUtils.header1TextStyle,
-                                      )),
+                                    padding: const EdgeInsets.all(8),
+                                    child: Row(
+                                      crossAxisAlignment: CrossAxisAlignment.start,
+                                      mainAxisAlignment: MainAxisAlignment.start,
+                                      children: [
+                                        Visibility(
+                                          visible: controller.notification.value
+                                                  .titleIconUrl?.isNotEmpty ==
+                                              true,
+                                          child: Container(
+                                              height: 48,
+                                              width: 48,
+                                              decoration: BoxDecoration(
+                                                  color: CMEDColor
+                                                      .accentBackgroundColor,
+                                                  borderRadius:
+                                                      BorderRadius.circular(8)),
+                                              margin: const EdgeInsets.symmetric(
+                                                  vertical: 4),
+                                              child: Image.network(
+                                                height: 24,
+                                                controller.notification.value
+                                                        .titleIconUrl ??
+                                                    "",
+                                                fit: BoxFit.cover,
+                                              )),
+                                        ),
+                                        Expanded(
+                                          child: Column(
+                                            crossAxisAlignment: CrossAxisAlignment.start,
+                                            mainAxisAlignment: MainAxisAlignment.start,
+                                            children: [
+                                              Padding(
+                                                  padding:
+                                                      const EdgeInsets.only(left: 8, right: 8),
+                                                  child: Text(
+                                                    controller.notification.value
+                                                            .title ??
+                                                        '',
+                                                    style: CMEDTextUtils
+                                                        .header1TextStyle,
+                                                  )),
+                                              Padding(
+                                                  padding: const EdgeInsets
+                                                          .symmetric(
+                                                      horizontal: 12),
+                                                  child: Text(
+                                                    controller.notification
+                                                            .value.subTitle ??
+                                                        '',
+                                                    style: CMEDTextUtils
+                                                        .itemSubtitleTextStyle,
+                                                  )),
+                                            ],
+                                          ),
+                                        )
+                                      ],
+                                    ),
+                                  ),
                                   Visibility(
                                     visible: controller.notification.value
                                             .description?.isNotEmpty ==
@@ -67,7 +120,7 @@ class NotificationDetails extends GetView<NotificationDetailsController> {
                                             horizontal: 12),
                                         child: Html(
                                           onLinkTap: (url, _, __, ___) async {
-                                            if(url != null) {
+                                            if (url != null) {
                                               UrlUtils.launchURL(url);
                                             }
                                           },
