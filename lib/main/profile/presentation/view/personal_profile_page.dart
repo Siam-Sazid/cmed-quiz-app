@@ -599,21 +599,27 @@ class PersonalProfilePage extends GetView<PersonalProfileController> {
                                   const SizedBox(
                                     height: 8,
                                   ),
-                                  Padding(
-                                    padding: const EdgeInsets.symmetric(horizontal: 2.0),
-                                    child: Text(
-                                      'label_organization'.tr,
-                                      style: CMEDTextUtils.inputTextLabelStyleForProfileTitle,
+                                  Visibility(
+                                    visible: controller.userProfile.value.organizationName?.isNotEmpty ?? false,
+                                    child: Padding(
+                                      padding: const EdgeInsets.symmetric(horizontal: 2.0),
+                                      child: Text(
+                                        'label_organization'.tr,
+                                        style: CMEDTextUtils.inputTextLabelStyleForProfileTitle,
+                                      ),
                                     ),
                                   ),
                                   const SizedBox(
                                     height: 4,
                                   ),
-                                  Padding(
-                                    padding: const EdgeInsets.symmetric(horizontal: 2.0),
-                                    child: Text(
-                                      controller.userProfile.value.organizationName ?? 'N/A',
-                                      style: CMEDTextUtils.inputTextLabelStyleForProfileValue,
+                                  Visibility(
+                                    visible: controller.userProfile.value.organizationName?.isNotEmpty ?? false,
+                                    child: Padding(
+                                      padding: const EdgeInsets.symmetric(horizontal: 2.0),
+                                      child: Text(
+                                        controller.userProfile.value.organizationName ?? 'N/A',
+                                        style: CMEDTextUtils.inputTextLabelStyleForProfileValue,
+                                      ),
                                     ),
                                   ),
                                   const SizedBox(
