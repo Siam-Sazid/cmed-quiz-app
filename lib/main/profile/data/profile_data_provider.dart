@@ -18,9 +18,11 @@ class ProfileDataProvider extends IProfileDataProvider{
   }
 
   @override
-  Future receiveData(String path) {
-    // TODO: implement receiveData
-    throw UnimplementedError();
+  Future<Response<UserProfile?>?> receiveData(String path) async {
+    initDecoder((data) => UserProfile.fromJson(data));
+    final Response<UserProfile>? response = await getDataWithAuthorization<UserProfile>(path);
+    debugPrint("response:$response");
+    return response;
   }
 
   @override
