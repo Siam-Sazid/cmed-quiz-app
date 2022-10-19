@@ -46,10 +46,10 @@ class ItemHealthStatusRight extends StatelessWidget {
                     color: CMEDColor.whiteColor),
                 alignment: Alignment.center,
                 padding: const EdgeInsets.all(4),
-                width: 46,
+                width: 64,
                 height: 46,
                 child: Text(
-                  item.getShortName().isNotEmpty ? item.getShortName() : '--',
+                  item.getShortName().isNotEmpty ? item.getShortMyHealthName() : '--',
                   style: const TextStyle(
                     fontSize: 18.0,
                     color: CMEDColor.primaryColor,
