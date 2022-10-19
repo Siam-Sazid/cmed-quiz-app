@@ -60,7 +60,7 @@ class ItemLabReport extends StatelessWidget {
                       padding: const EdgeInsets.symmetric(
                           vertical: 2, horizontal: 8),
                       child: Text(
-                        'Completion Date: ${CustomDateUtils.format(item.reportDate, format: CustomDateUtils.DD_MMM_YYYY_HH_MM_A)}',
+                        'Completion Date: ${CustomDateUtils.format(item.reportDate, format: CustomDateUtils.DD_MMM_YYYY)}',
                         style: CMEDTextUtils.itemSubtitleTextStyle,
                       ),
                     ),
