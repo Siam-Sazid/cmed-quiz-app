@@ -304,6 +304,31 @@ class MeasurementDTO extends BaseDTO {
     }
     return value;
   }
+  String getShortMyHealthName() {
+    String value = '';
+    if (measurementTypeCodeId == MeasurementType.BP.value) {
+      value = "BP";
+    } else if (measurementTypeCodeId == MeasurementType.BMI.value) {
+      value = "BMI";
+    } else if (measurementTypeCodeId == MeasurementType.BLOOD_SUGAR.value) {
+      value = "CBG";
+    } else if (measurementTypeCodeId == MeasurementType.ECG.value) {
+      value = "ECG";
+    } else if (measurementTypeCodeId == MeasurementType.TEMP.value) {
+      value = "Temp";
+    } else if (measurementTypeCodeId == MeasurementType.PULSE_RATE.value) {
+      value = "PUL";
+    } else if (measurementTypeCodeId == MeasurementType.COVID19.value ||
+        measurementTypeCodeId == MeasurementType.CORONA_COVID19_V2.value) {
+      value = "COV";
+    } else if (measurementTypeCodeId == MeasurementType.SpO2.value) {
+      value = SPO2Attribute.SPO2.name;
+    } else if (measurementTypeCodeId ==
+        MeasurementType.RESPIRATION_RATE.value) {
+      value = "RSP";
+    }
+    return value;
+  }
 
   String getValue2Title() {
     String value = "";

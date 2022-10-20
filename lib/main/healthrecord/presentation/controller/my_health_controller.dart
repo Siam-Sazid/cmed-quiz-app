@@ -55,16 +55,11 @@ class MyHealthController extends IBaseController {
           .toList();
 
       measurementList.value = m;
-      bmi.value = m.firstWhere(
-          (element) => element.measurementTypeCode == MeasurementType.BMI.name);
-      temperature.value = m.firstWhere((element) =>
-          element.measurementTypeCode == MeasurementType.TEMP.name);
-      bp.value = m.firstWhere(
-          (element) => element.measurementTypeCode == MeasurementType.BP.name);
-      glucose.value = m.firstWhere((element) =>
-          element.measurementTypeCode == MeasurementType.BLOOD_SUGAR.name);
-      pulse.value = m.firstWhere((element) =>
-          element.measurementTypeCode == MeasurementType.PULSE_RATE.name);
+      bmi.value = m.firstWhere((element) => element.measurementTypeCode == MeasurementType.BMI.name);
+      temperature.value = m.firstWhere((element) => element.measurementTypeCode == MeasurementType.TEMP.name);
+      bp.value = m.firstWhere((element) => element.measurementTypeCode == MeasurementType.BP.name);
+      glucose.value = m.firstWhere((element) => element.measurementTypeCode == MeasurementType.BLOOD_SUGAR.name);
+      pulse.value = m.firstWhere((element) => element.measurementTypeCode == MeasurementType.PULSE_RATE.name);
       debugPrint(value.toString());
     });
   }

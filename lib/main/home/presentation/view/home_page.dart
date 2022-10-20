@@ -102,7 +102,7 @@ class HomePage extends GetView<HomeController> {
                                   ),
                                 ),
                                 ItemHomeHeaderCard(
-                                  "Diabetes",
+                                  "Diabetic",
                                   "assets/images/home/ic_diabetes.svg",
                                   "assets/images/home/d_circle.svg",
                                   subTitle: (controller
@@ -115,7 +115,7 @@ class HomePage extends GetView<HomeController> {
                                       : 'No',
                                 ),
                                 ItemHomeHeaderCard(
-                                  "Hypertensive",
+                                  "Hypertension",
                                   "assets/images/home/ic_hypertensive.svg",
                                   "assets/images/home/h_circle.svg",
                                   subTitle: (controller
@@ -126,6 +126,102 @@ class HomePage extends GetView<HomeController> {
                                           false)
                                       ? 'Yes'
                                       : 'No',
+                                ),
+                                Visibility(
+                                  visible: (controller.currentSelectedUser.value
+                                      .loggedUserProfile?.hasAsthma ??
+                                      false),
+                                  child: ItemHomeHeaderCard(
+                                    "Asthma",
+                                    "assets/images/home/ic_home_asthma.svg",
+                                    "assets/images/home/asthma_circle.svg",
+                                    subTitle: (controller
+                                        .currentSelectedUser
+                                        .value
+                                        .loggedUserProfile
+                                        ?.hasAsthma ??
+                                        false)
+                                        ? 'Yes'
+                                        : 'No',
+                                  ),
+                                ),
+                                Visibility(
+                                  visible: (controller.currentSelectedUser.value
+                                      .loggedUserProfile?.hasCopd ??
+                                      false),
+                                  child: ItemHomeHeaderCard(
+                                    "COPD",
+                                    "assets/images/home/ic_home_copd.svg",
+                                    "assets/images/home/copd_circle.svg",
+                                    subTitle: (controller
+                                        .currentSelectedUser
+                                        .value
+                                        .loggedUserProfile
+                                        ?.hasCopd ??
+                                        false)
+                                        ? 'Yes'
+                                        : 'No',
+                                  ),
+                                ),
+                                Visibility(
+                                  visible: (controller
+                                      .currentSelectedUser
+                                      .value
+                                      .loggedUserProfile
+                                      ?.hasKidneyDisease ??
+                                      false),
+                                  child: ItemHomeHeaderCard(
+                                    "CKD",
+                                    "assets/images/home/ic_home_ckd.svg",
+                                    "assets/images/home/ckd_circle.svg",
+                                    subTitle: (controller
+                                        .currentSelectedUser
+                                        .value
+                                        .loggedUserProfile
+                                        ?.hasKidneyDisease ??
+                                        false)
+                                        ? 'Yes'
+                                        : 'No',
+                                  ),
+                                ),
+                                Visibility(
+                                  visible: (controller
+                                      .currentSelectedUser
+                                      .value
+                                      .loggedUserProfile
+                                      ?.hasCardiovascularDisease ??
+                                      false),
+                                  child: ItemHomeHeaderCard(
+                                    "Heart Disease",
+                                    "assets/images/home/ic_home_heart_disease.svg",
+                                    "assets/images/home/heart_disease_circle.svg",
+                                    subTitle: (controller
+                                        .currentSelectedUser
+                                        .value
+                                        .loggedUserProfile
+                                        ?.hasCardiovascularDisease ??
+                                        false)
+                                        ? 'Yes'
+                                        : 'No',
+                                  ),
+                                ),
+                                Visibility(
+                                  visible: (controller.currentSelectedUser.value
+                                      .loggedUserProfile?.hadStroke ??
+                                      false),
+                                  child: ItemHomeHeaderCard(
+                                    "Stroke",
+                                    "assets/images/home/ic_home_stroke.svg",
+                                    "assets/images/home/stroke_circle.svg",
+                                    subTitle: (controller
+                                        .currentSelectedUser
+                                        .value
+                                        .loggedUserProfile
+                                        ?.hadStroke ??
+                                        false)
+                                        ? 'Yes'
+                                        : 'No',
+                                  ),
                                 ),
                                 Visibility(
                                   visible: (controller.currentSelectedUser.value
@@ -147,88 +243,10 @@ class HomePage extends GetView<HomeController> {
                                 ),
                                 Visibility(
                                   visible: (controller.currentSelectedUser.value
-                                          .loggedUserProfile?.hasCopd ??
-                                      false),
-                                  child: ItemHomeHeaderCard(
-                                    "COPD",
-                                    "assets/images/home/ic_home_copd.svg",
-                                    "assets/images/home/copd_circle.svg",
-                                    subTitle: (controller
-                                                .currentSelectedUser
-                                                .value
-                                                .loggedUserProfile
-                                                ?.hasCopd ??
-                                            false)
-                                        ? 'Yes'
-                                        : 'No',
-                                  ),
-                                ),
-                                Visibility(
-                                  visible: (controller.currentSelectedUser.value
-                                          .loggedUserProfile?.hadStroke ??
-                                      false),
-                                  child: ItemHomeHeaderCard(
-                                    "Stroke",
-                                    "assets/images/home/ic_home_stroke.svg",
-                                    "assets/images/home/stroke_circle.svg",
-                                    subTitle: (controller
-                                                .currentSelectedUser
-                                                .value
-                                                .loggedUserProfile
-                                                ?.hadStroke ??
-                                            false)
-                                        ? 'Yes'
-                                        : 'No',
-                                  ),
-                                ),
-                                Visibility(
-                                  visible: (controller
-                                          .currentSelectedUser
-                                          .value
-                                          .loggedUserProfile
-                                          ?.hasCardiovascularDisease ??
-                                      false),
-                                  child: ItemHomeHeaderCard(
-                                    "Heart Disease",
-                                    "assets/images/home/ic_home_heart_disease.svg",
-                                    "assets/images/home/heart_disease_circle.svg",
-                                    subTitle: (controller
-                                                .currentSelectedUser
-                                                .value
-                                                .loggedUserProfile
-                                                ?.hasCardiovascularDisease ??
-                                            false)
-                                        ? 'Yes'
-                                        : 'No',
-                                  ),
-                                ),
-                                Visibility(
-                                  visible: (controller
-                                          .currentSelectedUser
-                                          .value
-                                          .loggedUserProfile
-                                          ?.hasKidneyDisease ??
-                                      false),
-                                  child: ItemHomeHeaderCard(
-                                    "CKD",
-                                    "assets/images/home/ic_home_ckd.svg",
-                                    "assets/images/home/ckd_circle.svg",
-                                    subTitle: (controller
-                                                .currentSelectedUser
-                                                .value
-                                                .loggedUserProfile
-                                                ?.hasKidneyDisease ??
-                                            false)
-                                        ? 'Yes'
-                                        : 'No',
-                                  ),
-                                ),
-                                Visibility(
-                                  visible: (controller.currentSelectedUser.value
                                           .loggedUserProfile?.disable ??
                                       false),
                                   child: ItemHomeHeaderCard(
-                                    "Disable",
+                                    "Disability",
                                     "assets/images/home/ic_home_disable.svg",
                                     "assets/images/home/disable_circle.svg",
                                     subTitle: (controller
@@ -236,24 +254,6 @@ class HomePage extends GetView<HomeController> {
                                                 .value
                                                 .loggedUserProfile
                                                 ?.disable ??
-                                            false)
-                                        ? 'Yes'
-                                        : 'No',
-                                  ),
-                                ),
-                                Visibility(
-                                  visible: (controller.currentSelectedUser.value
-                                          .loggedUserProfile?.hasAsthma ??
-                                      false),
-                                  child: ItemHomeHeaderCard(
-                                    "Asthma",
-                                    "assets/images/home/ic_home_asthma.svg",
-                                    "assets/images/home/asthma_circle.svg",
-                                    subTitle: (controller
-                                                .currentSelectedUser
-                                                .value
-                                                .loggedUserProfile
-                                                ?.hasAsthma ??
                                             false)
                                         ? 'Yes'
                                         : 'No',
