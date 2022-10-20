@@ -3,6 +3,7 @@ import 'dart:convert';
 import 'package:cmed_user_app_flutter/api/api_constant.dart';
 import 'package:cmed_user_app_flutter/enum/referral_enum.dart';
 import 'package:cmed_user_app_flutter/main/auth/login/domain/dto/user_dto.dart';
+import 'package:cmed_user_app_flutter/main/auth/login/domain/dto/user_profile_dto.dart';
 import 'package:cmed_user_app_flutter/main/masterdata/domain/dto/master_data_dto.dart';
 import 'package:cmed_user_app_flutter/main/notification/data/i_notification_base_repository.dart';
 import 'package:cmed_user_app_flutter/main/notification/domain/dto/unseen_notification_count_dto.dart';
@@ -231,11 +232,11 @@ class HomeController extends ManageFamilyMemberController {
 
   Future<void> getProfile() async {
     profileRepository?.receiveData(AllUrl.getProfileByUserIdUrl(selectedUserDTO.value.loggedUserProfile?.userId?.toInt())).then((value) {
-        debugPrint(value);
-        getStorage.write(PrefKey.keySelectedUserDTO, value.toJson());
-        selectedUserDTO.value = value;
-        currentSelectedUser.value = value;
-      },
+      var userProfile = value as UserProfile;
+      selectedUserDTO.value.loggedUserProfile = userProfile;
+      currentSelectedUser.value.loggedUserProfile = userProfile;
+      getStorage.write(PrefKey.keySelectedUserDTO, selectedUserDTO.value.toJson());
+    },
     );
   }
 }
