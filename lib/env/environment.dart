@@ -1,7 +1,10 @@
 import 'package:cmed_user_app_flutter/core/app_component.dart';
 import 'package:cmed_user_app_flutter/core/cmed_app.dart';
+import 'package:firebase_core/firebase_core.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_downloader/flutter_downloader.dart';
+
+import '../firebase_options.dart';
 
 enum EnvType { DEVELOPMENT, STAGING, PRODUCTION }
 
@@ -31,6 +34,9 @@ class Environment {
 
   _init() async {
     WidgetsFlutterBinding.ensureInitialized();
+    await Firebase.initializeApp(
+      options: DefaultFirebaseOptions.currentPlatform,
+    );
     await application.onCreate();
     WidgetsFlutterBinding.ensureInitialized();
 
