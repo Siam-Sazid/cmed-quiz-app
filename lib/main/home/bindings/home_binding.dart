@@ -10,6 +10,8 @@ import 'package:cmed_user_app_flutter/widget/ads/data/ads_repository.dart';
 import 'package:get/get.dart';
 import '../../../base/base_binding.dart';
 import '../../../widget/ads/data/ads_api_data_provider.dart';
+import '../../profile/data/profile_data_provider.dart';
+import '../../profile/data/profile_repository.dart';
 import '../../telemedicine/data/telemedicine_data_provider.dart';
 
 
@@ -31,12 +33,16 @@ class HomeBinding extends BaseBinding {
     Get.put(TelemedicineDataProvider());
     Get.put(TelemedicineRepository(Get.find<TelemedicineDataProvider>()));
 
+    Get.put(ProfileDataProvider());
+    Get.put(ProfileRepository(Get.find<ProfileDataProvider>()));
+
     Get.put(HomeController(
       repository: Get.find<HomeRepository>(),
       adsRepository: Get.find<AdsRepository>(),
       notificationBaseRepository: Get.find<NotificationRepository>(),
       familyMemberRepository: Get.find<FamilyMemberRepository>(),
       telemedicineRepository: Get.find<TelemedicineRepository>(),
+      profileRepository: Get.find<ProfileRepository>(),
     ));
   }
 }

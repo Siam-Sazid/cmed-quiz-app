@@ -21,6 +21,10 @@ class AllUrl {
   static String getProfileUrl(){
     return "api/v6/profiles/me";
   }
+
+  static String getProfileByUserIdUrl(int? userId){
+    return "api/v6/user/$userId/profiles";
+  }
   static String getUpdateProfileUrl(int? id){
     return "api/v6/user/$id/profiles";
   }
