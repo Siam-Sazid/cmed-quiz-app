@@ -1,3 +1,4 @@
+import 'package:cmed_user_app_flutter/utils/ancor_utils.dart';
 import 'package:cmed_user_app_flutter/utils/date_utils.dart';
 import 'package:cmed_user_app_flutter/utils/text_utils.dart';
 import 'package:cmed_user_app_flutter/utils/url_utils.dart';
@@ -124,9 +125,9 @@ class NotificationDetails extends GetView<NotificationDetailsController> {
                                               UrlUtils.launchURL(url);
                                             }
                                           },
-                                          data: controller.notification.value
-                                                  .description ??
-                                              "",
+                                          data: Ancorify.ancorify(controller.notification.value
+                                              .description ??
+                                              ""),
                                         )),
                                   ),
                                   Visibility(
