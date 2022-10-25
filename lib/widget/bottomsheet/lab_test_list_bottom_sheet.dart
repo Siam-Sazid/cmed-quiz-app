@@ -93,28 +93,24 @@ class _LabTestListBottomSheetState extends State<LabTestListBottomSheet> {
                       height: 160,
                       child: Visibility(
                         visible: widget.labTestList.isNotEmpty,
-                        child: Expanded(
-                          child: Scrollbar(
-                            child: ListView.builder(
-                              itemCount: widget.labTestList.length,
-                              itemBuilder: (BuildContext context, int index) {
-                                return ItemLabTest(widget.labTestList[index], widget.labTestList, (LabTestDTO data) {
-                                  if (data.isSelected != true) {
-                                    widget.header.isSelected = false;
-                                  }else {
-                                    for(LabTestDTO s in widget.labTestList){
-                                      widget.isAllSelected = s.isSelected ?? false;
-                                      if(!widget.isAllSelected)return;
-                                    }
-                                    widget.header.isSelected = widget.isAllSelected;
-                                  }
-                                  setState(() {
-                                    debugPrint("item change");
-                                  });
-                                });
-                              },
-                            ),
-                          ),
+                        child: ListView.builder(
+                          itemCount: widget.labTestList.length,
+                          itemBuilder: (BuildContext context, int index) {
+                            return ItemLabTest(widget.labTestList[index], widget.labTestList, (LabTestDTO data) {
+                              if (data.isSelected != true) {
+                                widget.header.isSelected = false;
+                              }else {
+                                for(LabTestDTO s in widget.labTestList){
+                                  widget.isAllSelected = s.isSelected ?? false;
+                                  if(!widget.isAllSelected)return;
+                                }
+                                widget.header.isSelected = widget.isAllSelected;
+                              }
+                              setState(() {
+                                debugPrint("item change");
+                              });
+                            });
+                          },
                         ),
                       ),
                     )
