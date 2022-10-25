@@ -106,22 +106,23 @@ class LabReportList extends GetView<LabReportListController> {
                 child: Expanded(
                   child: Stack(
                     children: [
-                      Obx(() {
-                        return ListView.builder(
-                          itemCount: controller.filteredLabReportList.length,
-                          controller: controller.scrollController,
-                          itemBuilder: (BuildContext context, int index) {
-                            return ItemLabReport(
-                              controller.filteredLabReportList[index],
-                              onClickAction: () => {
-                                Get.toNamed(LabReportDetails.PATH, arguments: [
-                                  {LAB_REPORT: controller.filteredLabReportList[index]}
-                                ])
-                              },
-                            );
-                          },
-                        );
-                      }),
+                      ListView.builder(
+                        itemCount: controller.filteredLabReportList.length,
+                        controller: controller.scrollController,
+                        itemBuilder: (BuildContext context, int index) {
+                          return ItemLabReport(
+                            controller.filteredLabReportList[index],
+                            onClickAction: () => {
+                              Get.toNamed(LabReportDetails.PATH, arguments: [
+                                {
+                                  LAB_REPORT:
+                                      controller.filteredLabReportList[index]
+                                }
+                              ])
+                            },
+                          );
+                        },
+                      ),
                       Visibility(
                           visible: controller.isLoading.value,
                           child:

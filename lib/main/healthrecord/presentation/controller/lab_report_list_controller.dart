@@ -62,9 +62,9 @@ class LabReportListController extends BasePaginationController {
           .then((value) {
         labReportListForPagination.clear();
         labReportListForPagination.value = getSortedList(value);
-        labReportList.addAll(labReportListForPagination.value);
-        setLabTestList(labReportList.value);
-        filteredLabReportList.addAll(getFilteredList(labReportListForPagination.value));
+        labReportList.addAll(labReportListForPagination);
+        setLabTestList(labReportList);
+        filteredLabReportList.addAll(getFilteredList(labReportListForPagination));
         debugPrint("value:$value");
 
       });
@@ -91,6 +91,7 @@ class LabReportListController extends BasePaginationController {
           list.add(response);
           list.addAll(labReportList);
           labReportList.value = list;
+          setLabTestList(labReportList);
           applyFilter();
         } catch (e) {
           CMEDToastUtils.showErrorToast('message_upload_fail'.tr);
@@ -111,7 +112,7 @@ class LabReportListController extends BasePaginationController {
   }
 
   void applyFilter() {
-    filteredLabReportList.value = getFilteredList(labReportList.value);
+    filteredLabReportList.value = getFilteredList(labReportList);
   }
 
   List<LabReportDTO> getFilteredList(List<LabReportDTO> list) {
