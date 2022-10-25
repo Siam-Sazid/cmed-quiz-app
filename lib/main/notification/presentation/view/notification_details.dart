@@ -125,7 +125,7 @@ class NotificationDetails extends GetView<NotificationDetailsController> {
                                               UrlUtils.launchURL(url);
                                             }
                                           },
-                                          data: Ancorify.ancorify(controller.notification.value
+                                          data: Anchorify.anchorify(controller.notification.value
                                               .description ??
                                               ""),
                                         )),

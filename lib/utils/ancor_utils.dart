@@ -1,7 +1,7 @@
 
 
-class Ancorify {
-  static String ancorify(String text) {
+class Anchorify {
+  static String anchorify(String text) {
     return " $text ".replaceAllMapped(
         RegExp(r'(>|\s)+(https?.+?)(<|\s)',
             multiLine: true, caseSensitive: false), (match) {
