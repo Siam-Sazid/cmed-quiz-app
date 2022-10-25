@@ -99,6 +99,7 @@ class PrescriptionListController extends BasePaginationController {
           var tempList = <PrescriptionAndLabReportBaseDto>[response] + prescriptionList.value;
           prescriptionList.clear();
           prescriptionList.addAll(tempList);
+          applyFilter();
         } catch (e) {
           CMEDToastUtils.showErrorToast('message_upload_fail'.tr);
           debugPrint("e:$e");
