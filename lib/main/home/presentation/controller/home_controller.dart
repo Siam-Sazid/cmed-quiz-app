@@ -230,6 +230,12 @@ class HomeController extends ManageFamilyMemberController {
     return "N/A";
   }
 
+  Future<void> onRefresh() async {
+    getNotificationCount();
+    getProfile();
+
+  }
+
   Future<void> getProfile() async {
     profileRepository?.receiveData(AllUrl.getProfileByUserIdUrl(selectedUserDTO.value.loggedUserProfile?.userId?.toInt())).then((value) {
       var userProfile = value as UserProfile;
