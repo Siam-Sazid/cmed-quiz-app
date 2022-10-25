@@ -91,6 +91,7 @@ class LabReportListController extends BasePaginationController {
           list.add(response);
           list.addAll(labReportList);
           labReportList.value = list;
+          applyFilter();
         } catch (e) {
           CMEDToastUtils.showErrorToast('message_upload_fail'.tr);
           debugPrint("e:$e");
