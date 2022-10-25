@@ -60,7 +60,7 @@ class HomePage extends GetView<HomeController> {
             ),
             Expanded(
               child: RefreshIndicator(
-                onRefresh: controller.getProfile,
+                onRefresh: controller.onRefresh,
                 child: SingleChildScrollView(
                   child: Obx(() => Column(
                         children: [
