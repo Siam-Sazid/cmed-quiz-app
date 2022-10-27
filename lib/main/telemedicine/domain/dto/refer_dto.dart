@@ -9,6 +9,7 @@ class ReferDTO extends BaseDTO {
   String? disease;
   String? reason;
   String? referStatus;
+  String? appName;
   int? referDate;
 
   ReferDTO(
@@ -20,6 +21,7 @@ class ReferDTO extends BaseDTO {
       this.disease,
       this.reason,
       this.referStatus,
+        this.appName,
       this.referDate});
 
   ReferDTO.fromJson(Map<String, dynamic> json) {
@@ -28,6 +30,7 @@ class ReferDTO extends BaseDTO {
     createdById = json['created_by_id'];
     userId = json['userId'];
     referTo = json['referTo'];
+    appName = json['appNames'];
     disease = json['disease'];
     reason = json['reason'];
     referStatus = json['referStatus'];
@@ -41,6 +44,7 @@ class ReferDTO extends BaseDTO {
     data['created_by_id'] = createdById;
     data['userId'] = userId;
     data['referTo'] = referTo;
+    data['appNames'] = appName;
     data['disease'] = disease;
     data['reason'] = reason;
     data['referStatus'] = referStatus;

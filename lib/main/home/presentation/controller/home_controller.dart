@@ -182,6 +182,7 @@ class HomeController extends ManageFamilyMemberController {
     dto.disease = ReferralEnum.OTHER.name;
     dto.reason = ReferralEnum.OTHER.name;
     dto.referStatus = ReferralEnum.WAITING.name;
+    dto.appName = "USER_APP";
     return dto;
   }
 
@@ -220,8 +221,9 @@ class HomeController extends ManageFamilyMemberController {
   }
 
   String getBloodGroupFromValue() {
-    if (currentSelectedUser.value.loggedUserProfile?.bloodGroup == null)
+    if (currentSelectedUser.value.loggedUserProfile?.bloodGroup == null) {
       return "N/A";
+    }
     for (BloodGroupEnum b in BloodGroupEnum.values) {
       if (b.value == currentSelectedUser.value.loggedUserProfile?.bloodGroup) {
         return b.nameEn;
