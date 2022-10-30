@@ -107,7 +107,7 @@ class LabReportListController extends BasePaginationController {
 
   List<LabTestDTO> getLabTestList(List<LabReportDTO> list) {
     var labTests = list.where((element) => element.reportName != 'N/A').distinctBy((e) => e.reportName ??  'N/A').map((e) => LabTestDTO(1, e.reportName, e.createdAt, e.uuid)).toList();
-    labTests.sort((a, b) => a.name!.compareTo(b.name ?? ''));
+    labTests.sort((a, b) => (a.name ?? "").compareTo(b.name ?? ''));
     return labTests;
   }
 
