@@ -7,7 +7,8 @@ import '../../../../utils/text_utils.dart';
 import '../../../../widget/cmed_header_with_back.dart';
 import '../../../../widget/cmed_text_field.dart';
 import '../../../../widget/cmed_white_elevated_button.dart';
-import '../../../healthrecord/presentation/view/screening_report_details.dart';
+import '../../../../widget/dialog/cmed_dialog.dart';
+import '../../../healthrecord/presentation/view/screening_report_result_details.dart';
 
 class BloodGlucoseInputPage extends GetView<BloodGlucoseInputController> {
   static String PATH = '/blood_glucose_input_page';
@@ -77,7 +78,13 @@ class BloodGlucoseInputPage extends GetView<BloodGlucoseInputController> {
                           child: CMEDWhiteElevatedButton(
                             'label_enter'.tr,
                             () => {
-                              controller.sendMeasurement(),
+                              if (controller.isValidInput())
+                                CMEDDialogs.showDoubleButtonDialog(
+                                    'label_measurement_store_warning'.tr,
+                                    bodyText: controller.getInputText(),
+                                    onPositiveButtonClick: () => {
+                                          controller.sendMeasurement(),
+                                        }),
                             },
                           ),
                         ),
@@ -88,9 +95,13 @@ class BloodGlucoseInputPage extends GetView<BloodGlucoseInputController> {
                     if (controller.isSuccess.value) {
                       Future.delayed(Duration.zero, () async {
                         controller.isSuccess.value = false;
-                        Get.toNamed(ScreeningReportDetails.PATH, arguments: [
-                          {"screeningReport": controller.screeningReport.value}
-                        ]);
+                        Get.offNamed(ScreeningReportResultDetails.PATH,
+                            arguments: [
+                              {
+                                "screeningReport":
+                                    controller.screeningReport.value
+                              }
+                            ]);
                       });
                     }
                     return Visibility(

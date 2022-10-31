@@ -115,8 +115,8 @@ class MyHealthDetailsController extends IBaseController {
 
   double getBottomInterval() {
     var length = spotData1.length;
-    if (length > 4) {
-      return (length /3);
+    if (length > 2) {
+      return (length /1);
     } else {
       return 1.0;
     }

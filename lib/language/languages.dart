@@ -11,6 +11,8 @@ class Languages extends Translations {
           'label_ok': 'OK',
           'label_enter': 'Enter',
           'label_go_to_home': 'Go to Home',
+          'label_take_another_measurement': 'Take Another Measurement',
+          'label_measurement_store_warning': 'Do you want to store the measurement?',
           'label_self': 'Self',
           'label_select': '--- Select ---',
           'label_next': 'Next',
@@ -262,6 +264,7 @@ class Languages extends Translations {
           'label_subscribe_to_our_newsletter': 'Subscribe to Our Newsletter',
           'label_e_mail_us': 'E-Mail Us',
           'label_submit': 'Submit',
+          'label_delete_info': 'Your account is deactivated now. It will be deleted after 30 days. kindly call us to reactive your account.',
         },
         'bn_BD': {
           'greeting': 'হ্যালো',
@@ -271,6 +274,8 @@ class Languages extends Translations {
           'label_ok': 'OK',
           'label_enter': 'Enter',
           'label_go_to_home': 'Go to Home',
+          'label_take_another_measurement': 'Take Another Measurement',
+          'label_measurement_store_warning': 'Do you want to store the measurement?',
           'label_self': 'Self',
           'label_select': '--- Select ---',
           'label_next': 'Next',
@@ -531,6 +536,7 @@ class Languages extends Translations {
           'label_subscribe_to_our_newsletter': 'Subscribe to Our Newsletter',
           'label_e_mail_us': 'E-Mail Us',
           'label_submit': 'Submit',
+          'label_delete_info': 'Your account is deactivated now. It will be deleted after 30 days. kindly call us to reactive your account.',
         },
       };
 }
