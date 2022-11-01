@@ -65,6 +65,7 @@ import '../main/healthrecord/presentation/view/my_health_details.dart';
 import '../main/healthrecord/presentation/view/prescription_details.dart';
 import '../main/healthrecord/presentation/view/prescription_list.dart';
 import '../main/healthrecord/presentation/view/screening_report_list.dart';
+import '../main/healthrecord/presentation/view/screening_report_result_details.dart';
 import '../main/healthscreening/binding/blood_glucose_select_time_period_binding.dart';
 import '../main/healthscreening/binding/bp_input_binding.dart';
 import '../main/healthscreening/binding/oxygen_saturation_input_binding.dart';
@@ -142,6 +143,7 @@ class AppRoutes {
 
     list.add(GetPage(name: ScreeningReportList.PATH, binding: ScreeningReportListBinding(), page: () => ScreeningReportList()));
     list.add(GetPage(name: ScreeningReportDetails.PATH, binding: ScreeningReportDetailsBinding(), page: () => ScreeningReportDetails()));
+    list.add(GetPage(name: ScreeningReportResultDetails.PATH, binding: ScreeningReportDetailsBinding(), page: () => ScreeningReportResultDetails()));
 
     list.add(GetPage(name: MyHealth.PATH, binding: MyHealthBinding(), page: () => MyHealth()));
     list.add(GetPage(name: MyHealthDetails.PATH, binding: MyHealthDetailsBinding(), page: () => MyHealthDetails()));

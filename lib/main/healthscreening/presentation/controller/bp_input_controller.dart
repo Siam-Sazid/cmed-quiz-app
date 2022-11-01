@@ -29,7 +29,8 @@ class BpInputController extends IBaseController {
   }
 
   String? validateSystolic(String value) {
-    if (!GetUtils.isNumericOnly(value) || !GetUtils.isNumericOnly(diastolicController.value.text)) {
+    if (!GetUtils.isNumericOnly(value) ||
+        !GetUtils.isNumericOnly(diastolicController.value.text)) {
       return 'error_message_invalid_range'.tr;
     }
     if (GetUtils.isGreaterThan(
@@ -49,7 +50,8 @@ class BpInputController extends IBaseController {
   }
 
   String? validateDiastolic(String value) {
-    if (!GetUtils.isNumericOnly(value) || !GetUtils.isNumericOnly(systolicController.value.text)) {
+    if (!GetUtils.isNumericOnly(value) ||
+        !GetUtils.isNumericOnly(systolicController.value.text)) {
       return 'error_message_invalid_range'.tr;
     }
     if (GetUtils.isGreaterThan(
@@ -69,7 +71,7 @@ class BpInputController extends IBaseController {
   }
 
   String? validatePulse(String value) {
-    if(value.isEmpty) return null;
+    if (value.isEmpty) return null;
     if (!GetUtils.isNumericOnly(value)) {
       return 'error_message_invalid_range'.tr;
     }
@@ -80,6 +82,21 @@ class BpInputController extends IBaseController {
       return 'error_message_invalid_range'.tr;
     }
     return null;
+  }
+
+  bool isValidInput() {
+    return screeningReportFormKey.currentState!.validate();
+  }
+
+  String getInputText() {
+    String text =
+        "Systolic: ${systolicController.text} ${'input_hint_systolic_bp'.tr} \nDiastolic: ${diastolicController.text} ${'input_hint_systolic_bp'.tr}";
+
+    if (pulseController.text.isNotEmpty) {
+      text += "\nPulse: ${pulseController.text} bpm";
+    }
+
+    return text;
   }
 
   void sendBpAndPulseMeasurement() {
@@ -101,22 +118,20 @@ class BpInputController extends IBaseController {
               double.parse(diastolicController.value.text),
         });
 
-    if(pulseController.value.text.isNotEmpty) {
+    if (pulseController.value.text.isNotEmpty) {
       var pulseMeasurement = MeasurementDTO(
           userId: selectedUserDTO.value.loggedUserProfile?.userId,
           measurementTypeCodeId: MeasurementType.PULSE_RATE.value,
-          measuredAt: DateTime
-              .now()
-              .millisecondsSinceEpoch,
+          measuredAt: DateTime.now().millisecondsSinceEpoch,
           inputs: {
             PulseAttribute.PULSE_RATE.name:
-            double.parse(pulseController.value.text),
+                double.parse(pulseController.value.text),
           });
 
       repository
           .sendData(AllUrl.addMeasurementUrl(), (pulseMeasurement).toJson())
           .then((value) {
-            sendBP(measurement);
+        sendBP(measurement);
       });
     } else {
       sendBP(measurement);
@@ -138,8 +153,10 @@ class BpInputController extends IBaseController {
       debugPrint(value?.toJson().toString());
       isLoading.value = false;
       if (value != null) {
-        if(pulseController.value.text.isNotEmpty) {
-          value.inputs?.addAll({BPAttribute.PULSE.name:double.parse(pulseController.value.text)});
+        if (pulseController.value.text.isNotEmpty) {
+          value.inputs?.addAll({
+            BPAttribute.PULSE.name: double.parse(pulseController.value.text)
+          });
         }
         screeningReport.value = value;
         isSuccess.value = true;

@@ -37,6 +37,14 @@ class OxygenSaturationController extends IBaseController {
     return null;
   }
 
+  bool isValidInput() {
+    return screeningReportFormKey.currentState!.validate();
+  }
+
+  String getInputText() {
+    return "SpO2: ${spo2Controller.text}%";
+  }
+
   void sendMeasurement() {
     if (isLoading.isTrue) return;
     final isValid = screeningReportFormKey.currentState!.validate();

@@ -88,6 +88,25 @@ class BmiInputController extends IBaseController {
     return null;
   }
 
+  bool isValidInput() {
+    return screeningReportFormKey.currentState!.validate();
+  }
+
+  String getInputText() {
+    String text = "";
+    String height = "";
+
+    if (heightUnit.value == BmiUnit.FEET_INCH.name) {
+      height = "Height: ${heightInFeetEditTextController.text}'${heightInInchEditTextController.text}\"";
+    } else {
+      height = "Height: ${heightInCentimeterEditTextController.text} ${'hint_input_height_cm'.tr}";
+    }
+
+    text = "$height \nWeight: ${weightEditTextController.text} ${weightUnit.value}";
+
+    return text;
+  }
+
   void sendMeasurement() {
     if (isLoading.isTrue) return;
     final isValid = screeningReportFormKey.currentState!.validate();

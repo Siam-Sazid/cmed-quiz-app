@@ -1,4 +1,3 @@
-import 'package:cmed_user_app_flutter/main/healthrecord/presentation/view/screening_report_details.dart';
 import 'package:cmed_user_app_flutter/main/healthscreening/presentation/controller/bp_input_controller.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
@@ -8,6 +7,8 @@ import '../../../../utils/text_utils.dart';
 import '../../../../widget/cmed_header_with_back.dart';
 import '../../../../widget/cmed_text_field.dart';
 import '../../../../widget/cmed_white_elevated_button.dart';
+import '../../../../widget/dialog/cmed_dialog.dart';
+import '../../../healthrecord/presentation/view/screening_report_result_details.dart';
 
 class BpInputPage extends GetView<BpInputController> {
   static String PATH = '/bp_input_page';
@@ -84,8 +85,7 @@ class BpInputPage extends GetView<BpInputController> {
                           ),
                           CMEDTextField('input_hint_bpm'.tr,
                               keyboardType: TextInputType.number,
-                              textEditingController:
-                                  controller.pulseController,
+                              textEditingController: controller.pulseController,
                               onSaved: (value) {}, onValidator: (value) {
                             return controller.validatePulse(value!);
                           }),
@@ -105,7 +105,14 @@ class BpInputPage extends GetView<BpInputController> {
                             child: CMEDWhiteElevatedButton(
                               'label_enter'.tr,
                               () => {
-                                controller.sendBpAndPulseMeasurement(),
+                                if (controller.isValidInput())
+                                  CMEDDialogs.showDoubleButtonDialog(
+                                      'label_measurement_store_warning'.tr,
+                                      bodyText: controller.getInputText(),
+                                      onPositiveButtonClick: () => {
+                                            controller
+                                                .sendBpAndPulseMeasurement(),
+                                          }),
                               },
                             ),
                           ),
@@ -115,7 +122,7 @@ class BpInputPage extends GetView<BpInputController> {
                         if (controller.isSuccess.value) {
                           Future.delayed(Duration.zero, () async {
                             controller.isSuccess.value = false;
-                            Get.toNamed(ScreeningReportDetails.PATH,
+                            Get.offNamed(ScreeningReportResultDetails.PATH,
                                 arguments: [
                                   {
                                     "screeningReport":

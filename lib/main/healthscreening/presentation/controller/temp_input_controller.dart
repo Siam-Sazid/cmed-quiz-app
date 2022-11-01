@@ -46,6 +46,19 @@ class TempInputController extends IBaseController {
     return null;
   }
 
+  bool isValidInput() {
+    return screeningReportFormKey.currentState!.validate();
+  }
+
+  String getInputText() {
+    String text = "Body Temp: ${temperatureEditTextController.text}";
+    if(temperatureUnit.value == TemperatureUnit.FAHRENHEIT.name) {
+      return "$text°F";
+    } else {
+      return "$text°C";
+    }
+  }
+
   void sendMeasurement() {
     if (isLoading.isTrue) return;
     final isValid = screeningReportFormKey.currentState!.validate();

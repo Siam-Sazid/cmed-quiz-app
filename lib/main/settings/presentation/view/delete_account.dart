@@ -146,7 +146,10 @@ class DeleteAccount extends GetView<SettingsController> {
     // getStorage.write(PrefKey.keyLoggedUserDTO, null);
     // getStorage.write(PrefKey.keySelectedUserDTO, null);
     Future.delayed(Duration.zero, () async {
-      Get.offAllNamed(LoginPage.PATH);
+      CMEDDialogs.showSingleButtonDialog('label_delete_info'.tr, cancelable: false, isGoBack: false,
+          onButtonClick: () {
+            Get.offAllNamed(LoginPage.PATH);
+          });
     });
   }
 }

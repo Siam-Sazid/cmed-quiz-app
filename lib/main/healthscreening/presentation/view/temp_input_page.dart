@@ -8,7 +8,8 @@ import '../../../../utils/text_utils.dart';
 import '../../../../widget/cmed_header_with_back.dart';
 import '../../../../widget/cmed_text_field.dart';
 import '../../../../widget/cmed_white_elevated_button.dart';
-import '../../../healthrecord/presentation/view/screening_report_details.dart';
+import '../../../../widget/dialog/cmed_dialog.dart';
+import '../../../healthrecord/presentation/view/screening_report_result_details.dart';
 import '../controller/temp_input_controller.dart';
 
 class TempInputPage extends GetView<TempInputController> {
@@ -95,15 +96,17 @@ class TempInputPage extends GetView<TempInputController> {
                         const SizedBox(
                           height: 4,
                         ),
-                        Obx(() => CMEDTextField(controller.temperatureUnit.value ==
-                            TemperatureUnit.FAHRENHEIT.name
-                            ? 'input_hint_temp_f'.tr
-                            : 'input_hint_temp_c'.tr,
-                            keyboardType: TextInputType.number,
-                            textEditingController:
-                            controller.temperatureEditTextController,
-                            onSaved: (value) {}, onValidator: (value) {
-                              return controller.validateTemperatureInput(value!);
+                        Obx(() => CMEDTextField(
+                                controller.temperatureUnit.value ==
+                                        TemperatureUnit.FAHRENHEIT.name
+                                    ? 'input_hint_temp_f'.tr
+                                    : 'input_hint_temp_c'.tr,
+                                keyboardType: TextInputType.number,
+                                textEditingController:
+                                    controller.temperatureEditTextController,
+                                onSaved: (value) {}, onValidator: (value) {
+                              return controller
+                                  .validateTemperatureInput(value!);
                             })),
                         const SizedBox(
                           height: 4,
@@ -124,7 +127,14 @@ class TempInputPage extends GetView<TempInputController> {
                           child: CMEDWhiteElevatedButton(
                             'label_enter'.tr,
                             () => {
-                              controller.sendMeasurement(),
+                              if (controller.isValidInput())
+                                CMEDDialogs.showDoubleButtonDialog(
+                                    'label_measurement_store_warning'.tr,
+                                    bodyText:
+                                        controller.getInputText(),
+                                    onPositiveButtonClick: () => {
+                                          controller.sendMeasurement(),
+                                        }),
                             },
                           ),
                         ),
@@ -135,9 +145,13 @@ class TempInputPage extends GetView<TempInputController> {
                     if (controller.isSuccess.value) {
                       controller.isSuccess.value = false;
                       Future.delayed(Duration.zero, () async {
-                        Get.toNamed(ScreeningReportDetails.PATH, arguments: [
-                          {"screeningReport": controller.screeningReport.value}
-                        ]);
+                        Get.offNamed(ScreeningReportResultDetails.PATH,
+                            arguments: [
+                              {
+                                "screeningReport":
+                                    controller.screeningReport.value
+                              }
+                            ]);
                       });
                     }
                     return Visibility(
