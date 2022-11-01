@@ -275,7 +275,7 @@ class LoginPage extends GetView<LoginController> {
                   // ),
 
                   Visibility(
-                    visible: controller.hasDeleted.value,
+                    visible: controller.getDeleteStatus(),
                     child: Padding(
                       padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 16),
                         child: Text('label_delete_info'.tr, style: const TextStyle(color: CMEDColor.colorRedText, fontWeight: FontWeight.w500), textAlign: TextAlign.center,)),
