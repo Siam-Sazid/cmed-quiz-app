@@ -27,7 +27,7 @@ class SettingsController extends IBaseController {
     super.onInit();
     getSelectedCompany();
     getCompanyList();
-    AppInfo.getVersionWithBuildNumber().then((value) => {
+    AppInfo.getVersionNumber().then((value) => {
       appVersionCode.value = value,
     });
   }
