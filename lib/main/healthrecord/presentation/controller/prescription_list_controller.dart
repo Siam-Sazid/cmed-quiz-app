@@ -27,8 +27,8 @@ class PrescriptionListController extends BasePaginationController {
   final IPrescriptionBaseRepository repository;
   ImageUploadDownloadRepository? uploadDownloadRepository;
 
-  DateTime fromDate = CustomDateUtils.getThisMonthsFirstDate();
-  DateTime toDate = DateTime.now();
+  DateTime fromDate = CustomDateUtils.getFirstTime(CustomDateUtils.getThisMonthsFirstDate());
+  DateTime toDate = CustomDateUtils.getLastTime(DateTime.now());
 
   late int pageNo= 0;
 

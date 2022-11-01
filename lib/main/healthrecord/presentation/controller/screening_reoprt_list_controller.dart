@@ -37,8 +37,8 @@ class ScreeningReportListController extends BasePaginationController {
   String _fileName = "";
   final ReceivePort _port = ReceivePort();
 
-  DateTime fromDate = CustomDateUtils.getThisMonthsFirstDate();
-  var toDate = DateTime.now().obs;
+  DateTime fromDate = CustomDateUtils.getFirstTime(CustomDateUtils.getThisMonthsFirstDate());
+  var toDate = CustomDateUtils.getLastTime(DateTime.now()).obs;
 
   late int pageNo = 0;
 

@@ -56,8 +56,8 @@ class CustomDateUtils {
 
   }
 
-  static DateTime getLastTime(date) {
-    return date.add(const Duration(days: 1)).subtract(const Duration(milliseconds: 1));
+  static DateTime getLastTime(DateTime date) {
+    return DateTime(date.year, date.month, date.day, 23, 59, 59, 999);
   }
 
   static DateTime getFirstTime(DateTime date) {
