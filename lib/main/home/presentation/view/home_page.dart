@@ -104,7 +104,7 @@ class HomePage extends GetView<HomeController> {
                                     ),
                                   ),
                                   ItemHomeHeaderCard(
-                                    "Diabetic",
+                                    "Diabetes",
                                     "assets/images/home/ic_diabetes.svg",
                                     "assets/images/home/d_circle.svg",
                                     subTitle: (controller
