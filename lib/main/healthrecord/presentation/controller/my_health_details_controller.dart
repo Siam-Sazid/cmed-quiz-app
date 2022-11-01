@@ -34,8 +34,8 @@ class MyHealthDetailsController extends IBaseController {
 
   var screeningReportList = [].obs;
 
-  DateTime fromDate = CustomDateUtils.getThisMonthsFirstDate();
-  DateTime toDate = DateTime.now();
+  DateTime fromDate = CustomDateUtils.getFirstTime(CustomDateUtils.getThisMonthsFirstDate());
+  DateTime toDate = CustomDateUtils.getLastTime(DateTime.now());
 
   @override
   void onInit() {

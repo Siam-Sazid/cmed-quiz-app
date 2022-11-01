@@ -30,16 +30,16 @@ class LoginPage extends GetView<LoginController> {
               fit: BoxFit.cover,
             ),
           ),
-          child: SingleChildScrollView(
-            child: Form(
-              key: controller.loginFormKey,
-              autovalidateMode: AutovalidateMode.onUserInteraction,
+          child: Form(
+            key: controller.loginFormKey,
+            autovalidateMode: AutovalidateMode.onUserInteraction,
+            child: SingleChildScrollView(
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.center,
                 mainAxisAlignment: MainAxisAlignment.start,
                 children: [
                   const SizedBox(
-                    height: 32,
+                    height: 16,
                   ),
 
                   Stack(
@@ -273,6 +273,14 @@ class LoginPage extends GetView<LoginController> {
                   // const SizedBox(
                   //   height: 200.0,
                   // ),
+
+                  Visibility(
+                    visible: controller.getDeleteStatus(),
+                    child: Padding(
+                      padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 16),
+                        child: Text('label_delete_info'.tr, style: const TextStyle(color: CMEDColor.colorRedText, fontWeight: FontWeight.w500), textAlign: TextAlign.center,)),
+                  ),
+
                   Visibility(
                     visible: false,
                     child: Stack(

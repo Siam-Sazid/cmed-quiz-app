@@ -28,8 +28,8 @@ class LabReportListController extends BasePaginationController {
 
   ImageUploadDownloadRepository? uploadDownloadRepository;
 
-  DateTime fromDate = CustomDateUtils.getThisMonthsFirstDate();
-  DateTime toDate = DateTime.now();
+  DateTime fromDate = CustomDateUtils.getFirstTime(CustomDateUtils.getThisMonthsFirstDate());
+  DateTime toDate = CustomDateUtils.getLastTime(DateTime.now());
 
   LabReportListController({required this.repository, this.uploadDownloadRepository});
 
