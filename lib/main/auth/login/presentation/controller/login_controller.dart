@@ -6,6 +6,7 @@ import 'package:cmed_user_app_flutter/main/auth/login/data/login_repository.dart
 import 'package:cmed_user_app_flutter/main/auth/login/domain/dto/login_response_dto.dart';
 import 'package:cmed_user_app_flutter/main/masterdata/data/master_data_repository.dart';
 import 'package:cmed_user_app_flutter/main/masterdata/domain/dto/master_data_dto.dart';
+import 'package:cmed_user_app_flutter/main/settings/presentation/view/delete_account.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
@@ -28,11 +29,18 @@ class LoginController extends IBaseController {
   var password = '';
   var isPasswordHidden = true.obs;
 
+  dynamic argumentData = Get.arguments;
+
+  var hasDeleted = false.obs;
+
   LoginController({required this.loginRepository, this.masterDataRepository});
 
   @override
   void onInit() {
     super.onInit();
+    if(argumentData != null) {
+      hasDeleted.value = argumentData[0][DeleteAccount.DELETE_ACCOUNT_INFO];
+    }
     nameController = TextEditingController(text: kReleaseMode?'':'01682546881');
     passwordController = TextEditingController(text: kReleaseMode?'':'01682546881');
   }

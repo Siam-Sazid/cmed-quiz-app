@@ -45,7 +45,7 @@ class BloodGlucoseInputController extends IBaseController {
   }
 
   String getInputText() {
-    return "Time Period: ${tag.value.labelEn} \nBlood Glucose: ${bloodGlucoseEditTextController.text}";
+    return "Time Period: ${tag.value.labelEn} \nBlood Glucose: ${bloodGlucoseEditTextController.text} ${'input_hint_glucose'.tr}";
   }
 
 
