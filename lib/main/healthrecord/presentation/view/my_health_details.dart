@@ -206,7 +206,7 @@ class MyHealthDetails extends GetView<MyHealthDetailsController> {
       fontWeight: FontWeight.normal,
       fontSize: 12,
     );
-    Widget text = Text("${CustomDateUtils.format(controller.spotDates[value.toInt()], format: CustomDateUtils.DD_HH_MM_A)}\n${CustomDateUtils.format(controller.spotDates[value.toInt()], format: CustomDateUtils.MMM_YYYY)}", style: style, textAlign: TextAlign.center,);
+    Widget text = Text("${CustomDateUtils.format(controller.spotDates[value.toInt()], format: CustomDateUtils.HH_MM_A)}\n${CustomDateUtils.format(controller.spotDates[value.toInt()], format: CustomDateUtils.DD_MMM_YYYY)}", style: style, textAlign: TextAlign.center,);
 
     return SideTitleWidget(
       axisSide: meta.axisSide,

@@ -91,6 +91,7 @@ class FamilyMemberOtpVerificationCodeController extends ManageFamilyMemberContro
 
         familyMemberRepository?.addFamilyMember(AllUrl.addFamilyMemberUrl(), familyMember?.toJson()).then((value) {
           if (value != null && value is FamilyMember) {
+            CMEDToastUtils.showSuccessToast("${value.getFullName()} registered as a family member Successfully!");
             isUserAdd.value = true;
             getFamilyMember();
           } else {

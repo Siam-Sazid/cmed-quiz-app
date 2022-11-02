@@ -26,7 +26,7 @@ class BmiInputPage extends GetView<BmiInputController> {
             child: Column(
               children: [
                 CMEDHeaderWithBack(
-                  "Bmi",
+                  "BMI",
                   onClickAction: () => {
                     debugPrint("Family member  from  Blood Pressure"),
                   },
@@ -281,7 +281,7 @@ class BmiInputPage extends GetView<BmiInputController> {
                         children: [
                           Expanded(
                             child: CMEDWhiteElevatedButton(
-                              'label_next'.tr,
+                              'label_enter'.tr,
                               () => {
                                 if (controller.isValidInput())
                                   CMEDDialogs.showDoubleButtonDialog(

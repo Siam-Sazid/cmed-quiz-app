@@ -79,10 +79,7 @@ class BmiInputController extends IBaseController {
     if (!GetUtils.isNum(value)) {
       return 'error_message_invalid_range'.tr;
     }
-    if (GetUtils.isGreaterThan(
-            double.parse(value), MeasurementConstant.WEIGHT_MAX) ||
-        GetUtils.isLowerThan(
-            double.parse(value), MeasurementConstant.WEIGHT_MIN)) {
+    if (GetUtils.isGreaterThan(double.parse(value), MeasurementConstant.WEIGHT_MAX_KG) || GetUtils.isLowerThan(double.parse(value), MeasurementConstant.WEIGHT_MIN)) {
       return 'error_message_invalid_range'.tr;
     }
     return null;
