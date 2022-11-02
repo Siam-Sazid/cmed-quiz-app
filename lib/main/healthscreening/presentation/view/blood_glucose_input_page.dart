@@ -53,7 +53,7 @@ class BloodGlucoseInputPage extends GetView<BloodGlucoseInputController> {
                           ),
                         ),
                         CMEDTextField('input_hint_glucose'.tr,
-                            keyboardType: TextInputType.number,
+                            keyboardType: const TextInputType.numberWithOptions(),
                             textEditingController:
                                 controller.bloodGlucoseEditTextController,
                             onSaved: (value) {}, onValidator: (value) {
