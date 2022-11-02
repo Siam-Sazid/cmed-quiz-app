@@ -353,8 +353,7 @@ class HomePage extends GetView<HomeController> {
                                                   .value = false;
                                               showFamilyMemberList((item) {
                                                 FamilyMember fm = item;
-                                                controller.setSelectedUserDTO(
-                                                    fm.toLoggedUserDTO());
+                                                controller.setSelectedUserDTO(fm.toLoggedUserDTO());
                                                 Get.back();
                                               });
                                             });
