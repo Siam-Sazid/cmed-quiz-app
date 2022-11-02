@@ -9,4 +9,5 @@ abstract class INotificationRemoteDataProvider extends IDataProvider{
   Future updateNotificationAction(String path);
   Future updateNotificationCounter(String path);
   Future updateReadDurationRemote(String path);
+  Future sendFCMTokenRemote(String path);
 }

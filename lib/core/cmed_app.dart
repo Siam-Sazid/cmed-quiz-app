@@ -1,8 +1,11 @@
 import 'package:cmed_user_app_flutter/core/application.dart';
 import 'package:cmed_user_app_flutter/prefkey/pref_key.dart';
+import 'package:firebase_messaging/firebase_messaging.dart';
 import 'package:get_storage/get_storage.dart';
 import 'package:logger/logger.dart';
+
 import '../api/api_client.dart';
+import '../main/notification/firebase/NotificationUtils.dart';
 
 class CMEDApp extends Application {
   GetStorage? getStorage;
@@ -12,6 +15,7 @@ class CMEDApp extends Application {
   Future<void> onCreate() async {
     _initLog();
     _initApiClient();
+    _initFirebaseNotification();
     await _initGetStorage();
   }
 
@@ -29,6 +33,19 @@ class CMEDApp extends Application {
       getStorage?.write(PrefKey.keyIsDarkTheme, false);
     }
 
+  }
+
+  void _initFirebaseNotification() {
+    FirebaseMessaging.onMessage.listen(showFlutterNotification);
+
+    FirebaseMessaging.onMessageOpenedApp.listen((RemoteMessage message) {
+      print('A new onMessageOpenedApp event was published!');
+      // Navigator.pushNamed(
+      //   context,
+      //   '/message',
+      //   arguments: MessageArguments(message, true),
+      // );
+    });
   }
 
   void _initApiClient() {

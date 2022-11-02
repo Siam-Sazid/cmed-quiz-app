@@ -1,6 +1,7 @@
 class PrefKey{
   static const String keyIsEnglishLanguageSelected = "is_english_language";
   static const String keyIsLoggedIn = "is_logged_in";
+  static const String keyFCMToken = "key_fcm_token";
   static const String keyAccessToken = "access_token";
   static const String keyRefreshToken = "refresh_token";
   static const String keyIsDarkTheme = "is_dark_theme";
