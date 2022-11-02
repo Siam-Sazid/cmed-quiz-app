@@ -1,6 +1,7 @@
 import 'package:cmed_user_app_flutter/main/auth/login/domain/dto/user_dto.dart';
 import 'package:cmed_user_app_flutter/main/auth/login/domain/dto/user_profile_dto.dart';
 import 'package:cmed_user_app_flutter/main/familymember/domain/dto/symptoms_after_taken_vaccine_dto.dart';
+import 'package:get/get.dart';
 import '../../../masterdata/domain/dto/master_data_dto.dart';
 
 
@@ -14,6 +15,7 @@ class FamilyMember {
   MasterDataDTO? bloodGroupObj;
   int? createdById;
   String? createdByUuid;
+  double? height;
   bool? diabetic;
   int? educationalInstitute;
   MasterDataDTO? educationalInstituteObj;
@@ -88,6 +90,7 @@ class FamilyMember {
     this.bloodGroupObj,
     this.createdById,
     this.createdByUuid,
+    this.height,
     this.diabetic,
     this.educationalInstitute,
     this.educationalInstituteObj,
@@ -176,6 +179,7 @@ class FamilyMember {
     hadStroke = json['had_stroke'];
     hasCancer = json['has_cancer'];
     hasCopd = json['has_copd'];
+    height = json['height'];
     diabetic = json['diabetic'];
     hasAsthma = json['has_asthma'];
 
@@ -272,6 +276,7 @@ class FamilyMember {
     data['had_stroke'] = hadStroke;
     data['has_cancer'] = hasCancer;
     data['has_copd'] = hasCopd;
+    data['height'] = height;
     data['diabetic'] = diabetic;
     data['has_asthma'] = hasAsthma;
     data['relation_with_household_head'] = relationWithHouseholdHead;
@@ -331,6 +336,7 @@ class FamilyMember {
     profile.birthday = birthday;
     profile.bloodGroup = bloodGroup;
     profile.bloodGroupDTO = bloodGroupObj;
+    profile.height = height;
     profile.diabetic = diabetic;
     profile.userId = userId;
     profile.phone = phone;

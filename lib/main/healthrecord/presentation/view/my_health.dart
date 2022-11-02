@@ -134,7 +134,7 @@ class MyHealth extends GetView<MyHealthController> {
                                       Padding(
                                           padding: const EdgeInsets.all(4),
                                           child: Text(
-                                            controller.height.value,
+                                            controller.getHeight(),
                                             style:
                                                 CMEDTextUtils.header1TextStyle,
                                           )),

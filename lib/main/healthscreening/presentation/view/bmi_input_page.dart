@@ -106,7 +106,7 @@ class BmiInputPage extends GetView<BmiInputController> {
                                     height: 4,
                                   ),
                                   CMEDTextField('input_hint_cm'.tr,
-                                      keyboardType: TextInputType.number,
+                                      keyboardType: const TextInputType.numberWithOptions(),
                                       textEditingController: controller
                                           .heightInCentimeterEditTextController,
                                       onSaved: (value) {},
@@ -182,7 +182,7 @@ class BmiInputPage extends GetView<BmiInputController> {
                                         flex: 1,
                                         child: CMEDTextField(
                                             'input_label_hint_height_inch'.tr,
-                                            keyboardType: TextInputType.number,
+                                            keyboardType: const TextInputType.numberWithOptions(),
                                             textEditingController: controller
                                                 .heightInInchEditTextController,
                                             onSaved: (value) {},
@@ -259,9 +259,8 @@ class BmiInputPage extends GetView<BmiInputController> {
                                               BmiUnit.KG.name
                                           ? 'input_hint_kg'.tr
                                           : 'input_hint_lb'.tr,
-                                      keyboardType: TextInputType.number,
-                                      textEditingController:
-                                          controller.weightEditTextController,
+                                      keyboardType: const TextInputType.numberWithOptions(),
+                                      textEditingController: controller.weightEditTextController,
                                       onSaved: (value) {},
                                       onValidator: (value) {
                                     return controller.validateWeight(value!);

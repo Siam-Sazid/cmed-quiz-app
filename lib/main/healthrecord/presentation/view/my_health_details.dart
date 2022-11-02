@@ -92,6 +92,7 @@ class MyHealthDetails extends GetView<MyHealthDetailsController> {
                           titlesData: titlesData1,
                           lineBarsData: [
                             LineChartBarData(
+
                               isCurved: true,
                               color: controller.isBP.isTrue
                                   ? CMEDColor.colorYellow
