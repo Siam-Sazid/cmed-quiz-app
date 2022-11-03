@@ -17,9 +17,9 @@ class ItemHealthStatusLeft extends StatelessWidget {
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Text(
-            item.getMeasurementValueString().isNotEmpty ? item.getMeasurementValueString() : '--',
+            item.getMeasurementValueWithUnitString().isNotEmpty ? item.getMeasurementValueWithUnitString() : '--',
             style: const TextStyle(
-              fontSize: 18.0,
+              fontSize: 16.0,
               color: CMEDColor.primaryColor,
               fontWeight: FontWeight.bold,
             ),
@@ -39,7 +39,7 @@ class ItemHealthStatusLeft extends StatelessWidget {
                 child: Text(
                   item.getShortName().isNotEmpty ? item.getShortMyHealthName() : '--',
                   style: const TextStyle(
-                    fontSize: 18.0,
+                    fontSize: 16.0,
                     color: CMEDColor.primaryColor,
                     fontWeight: FontWeight.bold,
                   ),
