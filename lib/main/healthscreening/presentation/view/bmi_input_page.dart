@@ -26,7 +26,7 @@ class BmiInputPage extends GetView<BmiInputController> {
             child: Column(
               children: [
                 CMEDHeaderWithBack(
-                  "Bmi",
+                  "BMI",
                   onClickAction: () => {
                     debugPrint("Family member  from  Blood Pressure"),
                   },
@@ -254,17 +254,17 @@ class BmiInputPage extends GetView<BmiInputController> {
                                   const SizedBox(
                                     height: 4,
                                   ),
-                                  CMEDTextField(
+                                  Obx(() => CMEDTextField(
                                       controller.weightUnit.value ==
-                                              BmiUnit.KG.name
+                                          BmiUnit.KG.name
                                           ? 'input_hint_kg'.tr
                                           : 'input_hint_lb'.tr,
                                       keyboardType: const TextInputType.numberWithOptions(),
                                       textEditingController: controller.weightEditTextController,
                                       onSaved: (value) {},
                                       onValidator: (value) {
-                                    return controller.validateWeight(value!);
-                                  }),
+                                        return controller.validateWeight(value!);
+                                      })),
                                 ],
                               ))
                         ],
@@ -281,7 +281,7 @@ class BmiInputPage extends GetView<BmiInputController> {
                         children: [
                           Expanded(
                             child: CMEDWhiteElevatedButton(
-                              'label_next'.tr,
+                              'label_enter'.tr,
                               () => {
                                 if (controller.isValidInput())
                                   CMEDDialogs.showDoubleButtonDialog(

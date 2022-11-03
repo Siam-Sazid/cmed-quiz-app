@@ -41,7 +41,9 @@ class MeasurementConstant {
 
   static const double WEIGHT_MIN = 0.0;
 
-  static const double WEIGHT_MAX = 600;
+  static const double WEIGHT_MAX_KG = 120;
+
+  static const double WEIGHT_MAX_LB = 264.555;
 
   static const double MIN_SPO2 = 0.0;
 

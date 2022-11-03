@@ -263,7 +263,7 @@ class ScreeningReportDetails extends GetView<ScreeningReportDetailsController> {
                       Expanded(
                           child: Padding(
                               padding: const EdgeInsets.symmetric(
-                                  vertical: 4.0, horizontal: 12.0),
+                                  horizontal: 12.0),
                               child: CMEDWhiteIconElevatedButton(
                                   'label_download'.tr,
                                       () => {controller.download()},
@@ -271,7 +271,7 @@ class ScreeningReportDetails extends GetView<ScreeningReportDetailsController> {
                       Expanded(
                           child: Padding(
                               padding: const EdgeInsets.symmetric(
-                                  vertical: 4.0, horizontal: 12.0),
+                                  horizontal: 12.0),
                               child: CMEDWhiteIconElevatedButton('label_share'.tr,
                                       () => {controller.shareFile()}, Icons.share))),
                     ],

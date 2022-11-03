@@ -133,6 +133,7 @@ class RegisterFamilyMemberController extends ManageFamilyMemberController {
     isLoading.value = true;
     familyMemberRepository?.addFamilyMember(AllUrl.addFamilyMemberUrl(), dataToSend).then((value) {
       if (value != null && value is FamilyMember) {
+        CMEDToastUtils.showSuccessToast("${value.getFullName()} registered as a family member Successfully!");
         isSuccess.value = true;
         getFamilyMember();
       } else if (value != null && value is int && value == ApiConstant.RESPONSE_CODE_ALREADY_EXIST) {
