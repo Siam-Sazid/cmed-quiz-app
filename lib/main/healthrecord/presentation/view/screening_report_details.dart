@@ -5,6 +5,7 @@ import 'package:cmed_user_app_flutter/utils/text_utils.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:get/get.dart';
+import 'package:marquee/marquee.dart';
 
 import '../../../../widget/cmed_header_with_back.dart';
 import '../../../../widget/cmed_white_elevated_icon_button.dart';
@@ -102,12 +103,15 @@ class ScreeningReportDetails extends GetView<ScreeningReportDetailsController> {
                                                       .screeningReport.value
                                                       .getAssetPath()),
                                               Padding(
-                                                padding:
-                                                    const EdgeInsets.all(8),
-                                                child: Text(
-                                                  '${controller.screeningReport.value.result?.status}',
-                                                  maxLines: 1,
-                                                  textAlign: TextAlign.center,
+                                                padding: const EdgeInsets.all(8),
+                                                child: SizedBox(
+                                                  height: 20,
+                                                  child: Marquee(
+                                                    crossAxisAlignment: CrossAxisAlignment.center,
+                                                    text: '${controller.screeningReport.value.result?.status}',
+                                                    blankSpace: 20,
+                                                    pauseAfterRound: const Duration(seconds: 2),
+                                                  ),
                                                 ),
                                               ),
                                               const Spacer(),
