@@ -21,12 +21,12 @@ class ItemHealthStatusRight extends StatelessWidget {
             item.getMeasurementValueWithUnitString().isNotEmpty ? item.getMeasurementValueWithUnitString() : '--',
             maxLines: 1,
             style: const TextStyle(
-              fontSize: 16.0,
+              fontSize: 14.0,
               color: CMEDColor.primaryColor,
               fontWeight: FontWeight.bold,
             ),
           ),
-          const SizedBox(height: 12.0),
+          const SizedBox(height: 4.0),
           Row(
             children: [
               Container(
@@ -52,7 +52,7 @@ class ItemHealthStatusRight extends StatelessWidget {
                 child: Text(
                   item.getShortName().isNotEmpty ? item.getShortMyHealthName() : '--',
                   style: const TextStyle(
-                    fontSize: 16.0,
+                    fontSize: 14.0,
                     color: CMEDColor.primaryColor,
                     fontWeight: FontWeight.bold,
                   ),
