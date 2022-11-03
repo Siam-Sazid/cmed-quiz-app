@@ -94,12 +94,18 @@ class PrescriptionList extends GetView<PrescriptionListController> {
                       controller.sortItemIndex.value = data.index ?? 0,
                       controller.sort.value =
                           OrderEnum.getOrder(data.value).name,
-                      controller.getPrescriptions(fromDate: controller.fromDate.millisecondsSinceEpoch, toDate: controller.toDate.millisecondsSinceEpoch)
+                      controller.getPrescriptions(
+                          fromDate:
+                              CustomDateUtils.getFirstTime(controller.fromDate)
+                                  .millisecondsSinceEpoch,
+                          toDate: CustomDateUtils.getLastTime(controller.toDate)
+                              .millisecondsSinceEpoch)
                     },
                     selectedItemPosition: controller.sortItemIndex.value,
                   )),
             ),
-            Obx(() => Visibility(
+            Obx(
+              () => Visibility(
                 visible: controller.isLoading.value ||
                     controller.filteredPrescriptionList.isNotEmpty,
                 child: Expanded(
