@@ -69,7 +69,7 @@ class ItemMyHealthMeasurement extends StatelessWidget {
                       crossAxisAlignment: CrossAxisAlignment.end,
                       children: [
                         Text(
-                          "${item.getShortName()} ${item.getMeasurementValueString()}",
+                          "${item.getShortName()} ${item.getMeasurementValueWithUnitString()}",
                           style: TextStyle(
                             fontSize: 16.0,
                             color: Color(item.getColorCode()),
