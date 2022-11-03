@@ -79,7 +79,9 @@ class BmiInputController extends IBaseController {
     if (!GetUtils.isNum(value)) {
       return 'error_message_invalid_range'.tr;
     }
-    if (GetUtils.isGreaterThan(double.parse(value), MeasurementConstant.WEIGHT_MAX_KG) || GetUtils.isLowerThan(double.parse(value), MeasurementConstant.WEIGHT_MIN)) {
+    if (GetUtils.isGreaterThan(double.parse(value), getMaxWeight()) ||
+        GetUtils.isLowerThan(
+            double.parse(value), MeasurementConstant.WEIGHT_MIN)) {
       return 'error_message_invalid_range'.tr;
     }
     return null;
@@ -194,8 +196,7 @@ class BmiInputController extends IBaseController {
   }
 
   num getWeightInKg() {
-
-    if(weightEditTextController.value.text.isEmpty) return 0;
+    if (weightEditTextController.value.text.isEmpty) return 0;
 
     if (weightUnit.value == BmiUnit.KG.name) {
       return double.parse(weightEditTextController.value.text);
@@ -203,5 +204,12 @@ class BmiInputController extends IBaseController {
       return Utils.getKgFromLb(
           double.parse(weightEditTextController.value.text));
     }
+  }
+
+  double getMaxWeight() {
+    if (weightUnit.value == BmiUnit.LB.name) {
+      return MeasurementConstant.WEIGHT_MAX_LB;
+    }
+    return MeasurementConstant.WEIGHT_MAX_KG;
   }
 }
