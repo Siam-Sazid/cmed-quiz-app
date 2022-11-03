@@ -1,5 +1,6 @@
 import 'package:cmed_user_app_flutter/main/healthscreening/presentation/controller/blood_glucose_input_controller.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:get/get.dart';
 
 import '../../../../utils/color_util.dart';
@@ -53,7 +54,8 @@ class BloodGlucoseInputPage extends GetView<BloodGlucoseInputController> {
                           ),
                         ),
                         CMEDTextField('input_hint_glucose'.tr,
-                            keyboardType: const TextInputType.numberWithOptions(),
+                            keyboardType: const TextInputType.numberWithOptions(decimal: true),
+                            inputFormatters: <TextInputFormatter>[FilteringTextInputFormatter.allow(RegExp(r'^\d+\.?\d{0,2}'))],
                             textEditingController:
                                 controller.bloodGlucoseEditTextController,
                             onSaved: (value) {}, onValidator: (value) {
