@@ -1,5 +1,6 @@
 import 'package:cmed_user_app_flutter/main/healthrecord/domain/dto/measurement_dto.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:get/get.dart';
 
@@ -101,7 +102,13 @@ class TempInputPage extends GetView<TempInputController> {
                                         TemperatureUnit.FAHRENHEIT.name
                                     ? 'input_hint_temp_f'.tr
                                     : 'input_hint_temp_c'.tr,
-                                keyboardType: const TextInputType.numberWithOptions(),
+                                keyboardType:
+                                    const TextInputType.numberWithOptions(
+                                        decimal: true),
+                                inputFormatters: <TextInputFormatter>[
+                                  FilteringTextInputFormatter.allow(
+                                      RegExp(r'^\d+\.?\d{0,2}'))
+                                ],
                                 textEditingController:
                                     controller.temperatureEditTextController,
                                 onSaved: (value) {}, onValidator: (value) {
@@ -130,8 +137,7 @@ class TempInputPage extends GetView<TempInputController> {
                               if (controller.isValidInput())
                                 CMEDDialogs.showDoubleButtonDialog(
                                     'label_measurement_store_warning'.tr,
-                                    bodyText:
-                                        controller.getInputText(),
+                                    bodyText: controller.getInputText(),
                                     onPositiveButtonClick: () => {
                                           controller.sendMeasurement(),
                                         }),

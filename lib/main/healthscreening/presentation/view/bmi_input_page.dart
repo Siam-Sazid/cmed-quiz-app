@@ -1,5 +1,6 @@
 import 'package:cmed_user_app_flutter/main/healthrecord/domain/dto/measurement_dto.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:get/get.dart';
 
@@ -182,7 +183,8 @@ class BmiInputPage extends GetView<BmiInputController> {
                                         flex: 1,
                                         child: CMEDTextField(
                                             'input_label_hint_height_inch'.tr,
-                                            keyboardType: const TextInputType.numberWithOptions(),
+                                            keyboardType: const TextInputType.numberWithOptions(decimal: true),
+                                            inputFormatters: <TextInputFormatter>[FilteringTextInputFormatter.allow(RegExp(r'^\d+\.?\d{0,2}'))],
                                             textEditingController: controller
                                                 .heightInInchEditTextController,
                                             onSaved: (value) {},
@@ -259,7 +261,8 @@ class BmiInputPage extends GetView<BmiInputController> {
                                           BmiUnit.KG.name
                                           ? 'input_hint_kg'.tr
                                           : 'input_hint_lb'.tr,
-                                      keyboardType: const TextInputType.numberWithOptions(),
+                                      keyboardType: const TextInputType.numberWithOptions(decimal: true),
+                                      inputFormatters: <TextInputFormatter>[FilteringTextInputFormatter.allow(RegExp(r'^\d+\.?\d{0,2}'))],
                                       textEditingController: controller.weightEditTextController,
                                       onSaved: (value) {},
                                       onValidator: (value) {
@@ -299,13 +302,13 @@ class BmiInputPage extends GetView<BmiInputController> {
                     ),
                     Obx(() {
                       if (controller.isSuccess.value) {
+                        controller.isSuccess.value = false;
                         Future.delayed(Duration.zero, () async {
-                          controller.isSuccess.value = false;
                           Get.offNamed(ScreeningReportResultDetails.PATH,
                               arguments: [
                                 {
                                   "screeningReport":
-                                      controller.screeningReport.value
+                                  controller.screeningReport.value
                                 }
                               ]);
                         });
@@ -313,7 +316,7 @@ class BmiInputPage extends GetView<BmiInputController> {
                       return Visibility(
                           visible: controller.isLoading.value,
                           child:
-                              const Center(child: CircularProgressIndicator()));
+                          const Center(child: CircularProgressIndicator()));
                     }),
                   ],
                 ),

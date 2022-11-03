@@ -120,21 +120,21 @@ class BpInputPage extends GetView<BpInputController> {
                       ),
                       Obx(() {
                         if (controller.isSuccess.value) {
+                          controller.isSuccess.value = false;
                           Future.delayed(Duration.zero, () async {
-                            controller.isSuccess.value = false;
                             Get.offNamed(ScreeningReportResultDetails.PATH,
                                 arguments: [
                                   {
                                     "screeningReport":
-                                        controller.screeningReport.value
+                                    controller.screeningReport.value
                                   }
                                 ]);
                           });
                         }
                         return Visibility(
                             visible: controller.isLoading.value,
-                            child: const Center(
-                                child: CircularProgressIndicator()));
+                            child:
+                            const Center(child: CircularProgressIndicator()));
                       }),
                     ],
                   ),

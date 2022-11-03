@@ -8,7 +8,6 @@ import 'package:get/get.dart';
 
 import '../../../../widget/cmed__screening_result_header.dart';
 import '../../../../widget/cmed_white_elevated_icon_button.dart';
-import '../../../healthscreening/presentation/view/measurement_selected_options_page.dart';
 import '../controller/screening_report_details_controller.dart';
 
 class ScreeningReportResultDetails
@@ -103,7 +102,10 @@ class ScreeningReportResultDetails
                                                 const Spacer(),
                                                 SvgPicture.asset(
                                                     width: 40,
-                                                    "assets/images/screening/ic_temp.svg"),
+                                                    height: 40,
+                                                    controller
+                                                        .screeningReport.value
+                                                        .getAssetPath()),
                                                 Padding(
                                                   padding:
                                                       const EdgeInsets.all(8),
