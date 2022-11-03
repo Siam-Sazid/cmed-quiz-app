@@ -162,8 +162,8 @@ class MyHealthDetails extends GetView<MyHealthDetailsController> {
                       child: const CircularProgressIndicator()))
                 ],
               ),
-              Visibility(
-                visible: controller.isBP.isTrue,
+              Obx(() => Visibility(
+                visible: controller.isBP.isTrue && controller.isNoDataAvailable.isFalse,
                 child: Row(
                   children: [
                     Container(
@@ -183,9 +183,9 @@ class MyHealthDetails extends GetView<MyHealthDetailsController> {
                         ))
                   ],
                 ),
-              ),
-              Visibility(
-                visible: controller.isBP.isTrue,
+              ),),
+              Obx(() => Visibility(
+                visible: controller.isBP.isTrue && controller.isNoDataAvailable.isFalse,
                 child: Row(
                   children: [
                     Container(
@@ -205,9 +205,9 @@ class MyHealthDetails extends GetView<MyHealthDetailsController> {
                         ))
                   ],
                 ),
-              ),
-              Visibility(
-                visible: controller.isBP.isFalse,
+              ),),
+              Obx(() => Visibility(
+                visible: controller.isBP.isFalse && controller.isNoDataAvailable.isFalse,
                 child: Row(
                   children: [
                     Container(
@@ -228,7 +228,7 @@ class MyHealthDetails extends GetView<MyHealthDetailsController> {
                         ))
                   ],
                 ),
-              ),
+              ),),
             ],
           ),
         ),
