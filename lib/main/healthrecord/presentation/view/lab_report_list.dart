@@ -93,8 +93,8 @@ class LabReportList extends GetView<LabReportListController> {
                       controller.sort.value =
                           OrderEnum.getOrder(data.value).name,
                       controller.getLabReports(
-                          fromDate: controller.fromDate.millisecondsSinceEpoch,
-                          toDate: controller.toDate.millisecondsSinceEpoch)
+                          fromDate: CustomDateUtils.getFirstTime(controller.fromDate).millisecondsSinceEpoch,
+                          toDate: CustomDateUtils.getLastTime(controller.toDate).millisecondsSinceEpoch)
                     },
                     selectedItemPosition: controller.sortItemIndex.value,
                   )),

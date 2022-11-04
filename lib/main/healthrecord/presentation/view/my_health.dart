@@ -60,38 +60,36 @@ class MyHealth extends GetView<MyHealthController> {
                               Row(
                                 crossAxisAlignment: CrossAxisAlignment.center,
                                 children: [
-                                  Expanded(
-                                    child: Obx(
-                                      () => Column(
-                                        children: [
-                                          ItemHealthStatusLeft(
-                                              controller.bmi.value),
-                                          const SizedBox(
-                                            height: 36,
-                                          ),
-                                          ItemHealthStatusLeft(
-                                              controller.temperature.value)
-                                        ],
-                                      ),
+                                  Obx(
+                                    () => Column(
+                                      children: [
+                                        ItemHealthStatusLeft(
+                                            controller.bmi.value),
+                                        const SizedBox(
+                                          height: 36,
+                                        ),
+                                        ItemHealthStatusLeft(
+                                            controller.temperature.value)
+                                      ],
                                     ),
                                   ),
-                                  SvgPicture.asset(
-                                      "assets/images/healthrecord/img_human_body.svg"),
                                   Expanded(
-                                    child: Obx(
-                                      () => Column(
-                                        children: [
-                                          ItemHealthStatusRight(
-                                            controller.bp.value,
-                                          ),
-                                          const SizedBox(
-                                            height: 36,
-                                          ),
-                                          ItemHealthStatusRight(
-                                            controller.glucose.value,
-                                          )
-                                        ],
-                                      ),
+                                    child: SvgPicture.asset(
+                                        "assets/images/healthrecord/img_human_body.svg"),
+                                  ),
+                                  Obx(
+                                    () => Column(
+                                      children: [
+                                        ItemHealthStatusRight(
+                                          controller.bp.value,
+                                        ),
+                                        const SizedBox(
+                                          height: 36,
+                                        ),
+                                        ItemHealthStatusRight(
+                                          controller.glucose.value,
+                                        )
+                                      ],
                                     ),
                                   ),
                                 ],
