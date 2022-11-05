@@ -58,8 +58,8 @@ android {
         minSdkVersion 21
         targetSdkVersion 33
         multiDexEnabled true
-        versionCode 18
-        versionName '18.0.0.0'
+        versionCode 19
+        versionName '19.0.0.0'
     }
 
     signingConfigs {
