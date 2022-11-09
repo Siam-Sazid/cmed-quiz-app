@@ -125,7 +125,9 @@ class FamilyMemebrOtpVerificationCodePage
                               const SizedBox(
                                 width: 2,
                               ),
-                              TimerCountdown(
+                              Obx(() => Visibility(
+                                visible: controller.timerInitialized.isTrue,
+                                child: TimerCountdown(
                                 format: CountDownTimerFormat.minutesSeconds,
                                 endTime: DateTime.now().add(
                                   const Duration(
@@ -136,6 +138,7 @@ class FamilyMemebrOtpVerificationCodePage
                                 onEnd: () {
                                   Duration.zero;
                                   controller.isSendOtpVisible.value = true;
+                                  controller.timerInitialized.value = false;
                                 },
                                 timeTextStyle: const TextStyle(
                                     fontWeight: FontWeight.bold,
@@ -145,7 +148,7 @@ class FamilyMemebrOtpVerificationCodePage
                                     fontWeight: FontWeight.bold,
                                     fontSize: 14,
                                     color: CMEDColor.colorRed),
-                              ),
+                              ),))
                             ],
                           ),
                           const SizedBox(
@@ -229,13 +232,19 @@ class FamilyMemebrOtpVerificationCodePage
                           const SizedBox(
                             height: 16.0,
                           ),
+                          Obx(() => Visibility(
+                              visible: controller.isLoading.value,
+                              child: const Center(
+                                  child:
+                                  CircularProgressIndicator()))),
                           Obx(
                             () {
                               return Visibility(
-                                visible: controller.isSendOtpVisible.value,
+                                visible: controller.isSendOtpVisible.isTrue,
                                 child: InkWell(
                                   onTap: () {
                                     controller.reSendOTP();
+                                    controller.isLoading.value = true;
                                   },
                                   child: Text('label_send_the_code_again'.tr,
                                       style: const TextStyle(

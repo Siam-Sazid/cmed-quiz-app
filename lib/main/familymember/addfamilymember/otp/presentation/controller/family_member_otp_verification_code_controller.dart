@@ -19,6 +19,7 @@ import '../../../presentation/view/add_family_member_page.dart';
 class FamilyMemberOtpVerificationCodeController extends ManageFamilyMemberController {
   var isUserAdd = false.obs;
   var isSendOtpVisible = false.obs;
+  var timerInitialized = true.obs;
   var isButtonVisible = false.obs;
   var tokenMatch = ''.obs;
 
@@ -51,6 +52,7 @@ class FamilyMemberOtpVerificationCodeController extends ManageFamilyMemberContro
   }
 
   reSendOTP() {
+    timerInitialized.value = true;
     familyMemberRepository?.getOTP(AllUrl.getFamilyMemberOTP(loggedUserDTO?.username ?? "", phoneNumber)).then((value) {
       if (value != null && value is FamilyMemberOTPResponse) {
         isSuccess.value = true;
@@ -60,6 +62,7 @@ class FamilyMemberOtpVerificationCodeController extends ManageFamilyMemberContro
         CMEDToastUtils.showErrorToast('error_massage_something_wrong'.tr);
       }
       isLoading.value = false;
+      isSendOtpVisible.value = false;
     });
   }
 
