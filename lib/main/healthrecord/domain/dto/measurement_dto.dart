@@ -174,17 +174,14 @@ class MeasurementDTO extends BaseDTO {
           '${inputs![BPAttribute.SYSTOLIC.name]}/${inputs![BPAttribute.DIASTOLIC.name]} mmHg'
               .replaceAll(".0", "");
     } else if (measurementTypeCodeId == MeasurementType.BMI.value) {
-      value = result?.value?.toStringAsFixed(
-              result?.value?.truncateToDouble() == result?.value ? 0 : 2) ??
-          "";
+      value = '${result?.value?.toStringAsFixed(result?.value?.truncateToDouble() == result?.value ? 0 : 2) ?? ""} kg/m\u00B2';
     } else if (measurementTypeCodeId == MeasurementType.BLOOD_SUGAR.value) {
       value = '${inputs![BloodGlucoseAttribute.SUGAR.name]} mmol/L';
     } else if (measurementTypeCodeId == MeasurementType.TEMP.value) {
       value = '${inputs![TemperatureAttribute.TEMP.name]}\u2109';
     } else if (measurementTypeCodeId == MeasurementType.PULSE_RATE.value) {
       value = '${inputs![PulseAttribute.PULSE_RATE.name]} bpm';
-    } else if (measurementTypeCodeId ==
-        MeasurementType.RESPIRATION_RATE.value) {
+    } else if (measurementTypeCodeId == MeasurementType.RESPIRATION_RATE.value) {
       value = '${inputs!["RESPIRATION_RATE"]}'.replaceAll(".0", "");
     } else if (measurementTypeCodeId == MeasurementType.ECG.value) {
     } else if (measurementTypeCodeId == MeasurementType.SpO2.value) {
@@ -241,7 +238,7 @@ class MeasurementDTO extends BaseDTO {
     if (measurementTypeCodeId == MeasurementType.BP.value) {
       unit = 'mmHg';
     } else if (measurementTypeCodeId == MeasurementType.BMI.value) {
-      unit = 'Ratio';
+      unit = 'kg/m\u00B2';
     } else if (measurementTypeCodeId == MeasurementType.BLOOD_SUGAR.value) {
       unit = 'mmol/L';
     } else if (measurementTypeCodeId == MeasurementType.TEMP.value) {
