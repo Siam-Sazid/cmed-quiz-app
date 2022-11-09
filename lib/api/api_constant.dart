@@ -12,7 +12,7 @@ class ApiConstant{
   static const int RESPONSE_CODE_FORBIDDEN =  403;
 
   static const String DESC =  'DESC';
-  static const String ASC =  'DESC';
+  static const String ASC =  'ASC';
 }
 
 enum OrderEnum {

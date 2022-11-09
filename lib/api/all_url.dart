@@ -162,8 +162,8 @@ class AllUrl {
     return "api/v6/measurements?userId=$userId&page=$page&size=$size&from_date=$fromDate&to_date=$toDate&direction=$order&type_codes=$typeCodes";
   }
 
-  static String getMeasurementsByTypeUrl(int userId, int page, int size, types, {fromDate, toDate}) {
-    return "api/v6/measurements?userId=$userId&page=$page&size=$size&from_date=$fromDate&to_date=$toDate&type_codes=$types";
+  static String getMeasurementsByTypeUrl(int userId, int page, int size, types, {fromDate, toDate,order = ApiConstant.ASC,}) {
+    return "api/v6/measurements?userId=$userId&page=$page&size=$size&from_date=$fromDate&to_date=$toDate&direction=$order&type_codes=$types";
   }
 
   static String getLastMeasurementsUrl(int userId, int page, int size, {fromDate, toDate}) {
