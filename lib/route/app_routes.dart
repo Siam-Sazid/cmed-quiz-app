@@ -61,9 +61,11 @@ import '../main/faq/presentation/view/faq_list.dart';
 import '../main/healthrecord/bindings/health_record_home_binding.dart';
 import '../main/healthrecord/bindings/lab_report_list_binding.dart';
 import '../main/healthrecord/bindings/my_health_details_binding.dart';
+import '../main/healthrecord/bindings/screening_report_ecg_details_binding.dart';
 import '../main/healthrecord/presentation/view/my_health_details.dart';
 import '../main/healthrecord/presentation/view/prescription_details.dart';
 import '../main/healthrecord/presentation/view/prescription_list.dart';
+import '../main/healthrecord/presentation/view/screening_report_ecg_details.dart';
 import '../main/healthrecord/presentation/view/screening_report_list.dart';
 import '../main/healthrecord/presentation/view/screening_report_result_details.dart';
 import '../main/healthscreening/binding/blood_glucose_select_time_period_binding.dart';
@@ -143,6 +145,7 @@ class AppRoutes {
 
     list.add(GetPage(name: ScreeningReportList.PATH, binding: ScreeningReportListBinding(), page: () => ScreeningReportList()));
     list.add(GetPage(name: ScreeningReportDetails.PATH, binding: ScreeningReportDetailsBinding(), page: () => ScreeningReportDetails()));
+    list.add(GetPage(name: ScreeningReportECGDetails.PATH, binding: ScreeningReportECGDetailsBinding(), page: () => ScreeningReportECGDetails()));
     list.add(GetPage(name: ScreeningReportResultDetails.PATH, binding: ScreeningReportDetailsBinding(), page: () => ScreeningReportResultDetails()));
 
     list.add(GetPage(name: MyHealth.PATH, binding: MyHealthBinding(), page: () => MyHealth()));

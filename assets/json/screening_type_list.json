@@ -1,5 +1,4 @@
 [
-
   {
     "id": 1,
     "code_id": 1,
@@ -38,6 +37,14 @@
     "name": "Pulse Rate",
     "code": "PULSE_RATE",
     "name_bn": "Pulse Rate",
+    "is_selected": true
+  },
+  {
+    "id": 7,
+    "code_id": 7,
+    "name": "Electrocardiogram",
+    "name_bn": "Electrocardiogram",
+    "code": "ECG",
     "is_selected": true
   },
   {
