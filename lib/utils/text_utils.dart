@@ -25,6 +25,18 @@ class CMEDTextUtils {
       color: CMEDColor.textFieldTextColor,
       fontSize: 12,
       fontWeight: FontWeight.w400);
+
+  static var extraSmallTextStyle = const TextStyle(
+      color: CMEDColor.textFieldTextColor,
+      fontSize: 9,
+      fontWeight: FontWeight.w400);
+
+
+  static var smallTextStyle = const TextStyle(
+      color: CMEDColor.textFieldTextColor,
+      fontSize: 10,
+      fontWeight: FontWeight.w400);
+
   static var itemTitleTextStyle = const TextStyle(
       color: CMEDColor.textFieldTextColor,
       fontSize: 14,

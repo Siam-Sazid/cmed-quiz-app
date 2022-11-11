@@ -159,18 +159,15 @@ class RegisterFamilyMemberPage extends GetView<RegisterFamilyMemberController> {
                                   ),
                                   Expanded(
                                     flex: 7,
-                                    child: Padding(
-                                      padding: const EdgeInsets.all(5.0),
-                                      child: CMEDRadioButton(
-                                        textEditingController: controller.diabeticController,
-                                        (data) {
-                                          debugPrint("data:$data");
-                                          controller.diabetic = data.value;
-                                        },
-                                        [MasterDataDTO(labelEn: "Yes", value: 1), MasterDataDTO(labelEn: "No", value: 0)],
-                                        isHorizontal: true,
-                                        selectedItemPosition: 1,
-                                      ),
+                                    child: CMEDRadioButton(
+                                      textEditingController: controller.diabeticController,
+                                      (data) {
+                                        debugPrint("data:$data");
+                                        controller.diabetic = data.value;
+                                      },
+                                      [MasterDataDTO(labelEn: "Yes", value: 1), MasterDataDTO(labelEn: "No", value: 0)],
+                                      isHorizontal: true,
+                                      selectedItemPosition: 1,
                                     ),
                                   ),
                                 ],
@@ -207,17 +204,14 @@ class RegisterFamilyMemberPage extends GetView<RegisterFamilyMemberController> {
                                   ),
                                   Expanded(
                                     flex: 7,
-                                    child: Padding(
-                                      padding: const EdgeInsets.all(5.0),
-                                      child: CMEDRadioButton(
-                                        (data) {
-                                          debugPrint("data:$data");
-                                          controller.hypertensive = data.value;
-                                        },
-                                        [MasterDataDTO(labelEn: "Yes", value: 1), MasterDataDTO(labelEn: "No", value: 0)],
-                                        isHorizontal: true,
-                                        selectedItemPosition: 1,
-                                      ),
+                                    child: CMEDRadioButton(
+                                      (data) {
+                                        debugPrint("data:$data");
+                                        controller.hypertensive = data.value;
+                                      },
+                                      [MasterDataDTO(labelEn: "Yes", value: 1), MasterDataDTO(labelEn: "No", value: 0)],
+                                      isHorizontal: true,
+                                      selectedItemPosition: 1,
                                     ),
                                   ),
                                 ],

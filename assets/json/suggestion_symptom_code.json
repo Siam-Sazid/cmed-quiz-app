@@ -1,0 +1,167 @@
+[
+  {
+    "sympcode": "0.0",
+    "name": "Normal Electrocardiogram",
+    "color_code": "#43A047",
+    "symp_name_bn": "স্বাভাবিক ইলেক্ট্রোকার্ডিওগ্রাম",
+    "alias": "Normal",
+    "symp_desc": "In the present test, the waveform of the electrocardiogram was regular, and no abnormalities were found. We recommended you form good living habits, eat more green vegetables and fruits, exercise regularly, defecate regularly and avoid staying up late.",
+    "symp_desc_bn": "আপনার ইলেক্ট্রোকার্ডিওগ্রামের ফলাফল স্বাভাবিক।",
+    "suggestion": "Test result indicates that your electrocardiogram was regular, and no abnormalities were found. We recommended you to form good living habits, eat more green vegetables and fruits, exercise regularly, defecate regularly and avoid staying up late.",
+    "suggestion_bn": "আপনার ইলেক্ট্রোকার্ডিওগ্রাম পরীক্ষার ফলাফল স্বাভাবিক। সঠিক জীবনাচারণ, নিয়মিত ব্যায়াম, দৈহিক পরিশ্রম ও সুষম খাবার গ্রহণের মাধ্যমে এই স্বাভাবিক অবস্থা বজায় রাখুন।"
+  },
+  {
+    "sympcode": "0.001",
+    "name": "Premature beat",
+    "color_code": "#dfdfdf",
+    "symp_name_bn": "অকাল হৃদস্পন্ধন",
+    "alias": "Premature beat",
+    "symp_desc": "Premature beat can lead to reduced cardiac output, fatigue, dizziness and other symptoms. We recommended that the measurement should be adhered to. Be hospitalized in time when leakage pulses, stopped pulses or heart rates suddenly increased.",
+    "symp_desc_bn": "অকাল বা অপরিণত বীট ইকটোপিক প্যাসিং পয়েন্টের অকাল উত্তেজনাকে বোঝায়। সাধারনত যখন পুনরাবৃত্তির হার ফ্রিকোয়েন্সি প্রতি মিনিটে 5 বারের কম হয়, একে অনিয়মিত অকাল বীট বলা হয়। এক্ষেত্রে নিয়মিত জীবনযাত্রা এবং মাঝারি অনুশীলন করা  এবং পুনরায় পরীক্ষা করা উচিত। যখন ফ্রিকোয়েন্সি প্রতি মিনিটে 5 বারের বেশি হয়, একে নিয়মিত অকাল বীট বলা হয় এবং এক্ষেত্রে সময়োচিত চিকিৎসা করা উচিত।",
+    "suggestion": "Test result indicates that you have premature beat. We recommended you to maintain good living habits, take balanced diet, exercise regularly and re-examine. You need intime treatment and be hospitalized when leakage pulses, stopped pulses or heart rates is suddenly increased.",
+    "suggestion_bn": "ইলেক্ট্রোকার্ডিওগ্রাম পরীক্ষার ফলাফল অনুযায়ী আপনার অকাল বীট রয়েছে। আপনাকে সঠিক জীবনাচারণ, নিয়মিত ব্যায়াম, দৈহিক পরিশ্রম ও সুষম খাবার গ্রহণের পরামর্শ দেয়া যাছে। আপনার পুনরায় পরীক্ষা করা উচিত। হৃৎস্পন্দন হঠাৎ বেড়ে গেলে বা  কমে গেলে সাথে সাথে হাসপাতালে ভর্তি হতে হবে।"
+  },
+  {
+    "sympcode": "0.002",
+    "name": "Depression",
+    "color_code": "#dfdfdf",
+    "symp_name_bn": "বিষণ্ণতা",
+    "alias": "Depression",
+    "symp_desc": "Your mental state is biased towards depression, which may be caused by neurasthenia, pessimism, poor ability to cope with stress, poor self-confidence and excessive worry. In the long run, both physiology and psychology will be damaged, and the immune system will be affected to liable to disease. We recommended you to relax, do moderate exercise and increase communication with people.",
+    "symp_desc_bn": "সময় এবং পরিবেশের সাথে সাথে মানুষের  মানসিক বা শারীরবৃত্তীয় চাপ আলাদা হয়। মনস্তাত্ত্বিক চাপ সাধারণত বর্তমান সময়ের মেজাজ, মনের অবস্থা, ইত্যাদি প্রকাশ করে।  যখন মনস্তাত্ত্বিক চাপ স্বাভাবিক থাকে তখন মন এবং দেহ অনেক ভাল অবস্থায় থাকে, শরীরে কোনও অস্বস্তি থাকে না, মন এবং মেজাজ থাকে শান্ত। অপরদিকে মনস্তাত্ত্বিক চাপ যখন অনেক বেশি থাকে, তখন শরীর প্রায়শই ক্লান্ত থাকে এবং মন থাকে অশান্ত এবং উদ্বিগ্ন। সংশ্লিষ্ট  ব্যক্তি শরীরে ক্লান্তি এবং দূর্বলতা অনুভব করেন, সাথে থাকতে পারে বিরক্তি, বিষণ্ণতা, হতাশা এবং একাগ্রতার অভাব। এর সাথে  অন্যান্য শারীরিক এবং মানসিক অসুস্থতাও থাকতে পারে। তাই সময়মত এই  মনস্তাত্ত্বিক চাপ থেকে মুক্ত হওয়া উচিত।",
+    "suggestion": "Test result indicates that your mental state is biased towards depression. We recommended you to relax, do moderate exercise and increase communication with people.",
+    "suggestion_bn": "ইলেক্ট্রোকার্ডিওগ্রাম পরীক্ষার ফলাফল অনুযায়ী আপনার মানসিক অবস্থা হতাশা প্রবন। আপনাকে চিন্তামুক্ত থাকার, নিয়মিত ব্যায়াম, দৈহিক পরিশ্রম ও সুষম খাবার গ্রহণ এবং মানুষের সাথে যোগাযোগ বাড়ানোর পরামর্শ দেয়া হচ্ছে।"
+  },
+  {
+    "sympcode": "0.003",
+    "name": "Anxiety",
+    "color_code": "#dfdfdf",
+    "symp_name_bn": "দুশ্চিন্তা",
+    "alias": "Anxiety",
+    "symp_desc": "Your mental state is biased towards anxiety, which may be caused by work and life stress, frequent social activities and stay up late to work overtime. In the long run, both physiology and psychology will be damaged, and the immune system will be affected to liable to disease. We recommended that you should improve your habits, keep your mood relaxed, do moderate exercise and take more deep breathes.",
+    "symp_desc_bn": "সময় এবং পরিবেশের সাথে সাথে মানুষের  মানসিক বা শারীরবৃত্তীয় চাপ আলাদা হয়। মনস্তাত্ত্বিক চাপ সাধারণত বর্তমান সময়ের মেজাজ, মনের অবস্থা, ইত্যাদি প্রকাশ করে।  যখন মনস্তাত্ত্বিক চাপ স্বাভাবিক থাকে তখন মন এবং দেহ অনেক ভাল অবস্থায় থাকে, শরীরে কোনও অস্বস্তি থাকে না, মন এবং মেজাজ থাকে শান্ত। অপরদিকে মনস্তাত্ত্বিক চাপ যখন অনেক বেশি থাকে, তখন শরীর প্রায়শই ক্লান্ত থাকে এবং মন থাকে অশান্ত এবং উদ্বিগ্ন। সংশ্লিষ্ট  ব্যক্তি শরীরে ক্লান্তি এবং দূর্বলতা অনুভব করেন, সাথে থাকতে পারে বিরক্তি, বিষণ্ণতা, হতাশা এবং একাগ্রতার অভাব। এর সাথে  অন্যান্য শারীরিক এবং মানসিক অসুস্থতাও থাকতে পারে। তাই সময়মত এই  মনস্তাত্ত্বিক চাপ থেকে মুক্ত হওয়া উচিত।",
+    "suggestion": "Test result indicates that your mental state is biased towards Anxity. We recommended you to relax, do moderate exercise and increase communication with people.",
+    "suggestion_bn": "ইলেক্ট্রোকার্ডিওগ্রাম পরীক্ষার ফলাফল অনুযায়ী আপনার মানসিক অবস্থা উদ্বেগ প্রবণ। আপনাকে চিন্তামুক্ত থাকার, নিয়মিত ব্যায়াম, দৈহিক পরিশ্রম ও সুষম খাবার গ্রহণ এবং মানুষের সাথে যোগাযোগ বাড়ানোর পরামর্শ দেয়া হলো।"
+  },
+  {
+    "sympcode": "0.004",
+    "name": "Tachypnea",
+    "color_code": "#dfdfdf",
+    "symp_name_bn": "শ্বাস প্রশ্বাসের হার স্বাভাবিকের চেয়ে বেশী হওয়া",
+    "alias": "Tachypnea",
+    "symp_desc": "Tachypnea is commonly found in strenuous exercise, emotional stress, fever, pain, heart failure and so on. In general, the respiration increases about 4 times per minute when the body temperature rises 1 degree centigrade. The tachypnea caused by the personal mood and activity can be decline to the normal range by properly rest; If the tachypnea is caused by pain and complicated condition, timely treatment should be taken.",
+    "symp_desc_bn": "শ্বাস প্রশ্বাস বলতে প্রতি মিনিটে শ্বাসের সংখ্যা বোঝায়। সাধারণভাবে, শ্বাসের ফ্রিকোয়েন্সি প্রতি মিনিটে 12-24 বীট হয় এবং বয়স, লিঙ্গ বা অন্যান্য শারীরবৃত্তীয় কারণগুলির দ্বারা পৃথক পৃথক পার্থক্য রয়েছে। টাচিপনিয়া শ্বাসের ফ্রিকোয়েন্সি বোঝায় প্রতি মিনিটে 24 টির বেশি বেট, এটি ব্যথা, জ্বর, রক্তাল্পতা, হাইপারথাইরয়েডিজম, হার্ট ফেইলিওর এবং অন্যান্য ক্ষেত্রে পাওয়া যায়। সাধারণভাবে, যখন শরীরে তাপমাত্রা 1 ডিগ্রি সেন্টিগ্রেড বৃদ্ধি পায় তখন শ্বাস প্রশ্বাসটি প্রতি মিনিটে প্রায় 4 বার বৃদ্ধি পায়। ব্র্যাডিপিনিয়া শ্বাসের ফ্রিকোয়েন্সি বোঝায় প্রতি মিনিটে 12 টিরও কম। হাইপোপেনিয়া অত্যধিক অ্যানাস্থেসিক বা শেশকের এবং পাওয়া যায় ইন্ট্রাক্রানিয়াল চাপ এবং আরও অনেক কিছুতে পাওয়া যায়।",
+    "suggestion": "The test result indicates you have developed Tachypnea.It generally belongs to the normal phenomenon due to excercise, emotional stress, etc., which usually declines to the noral range by proper rest. In some cases Tachypnea is Pathological. When you feel discomfort, need to see a physician for further evaluation.",
+    "suggestion_bn": "ইলেক্ট্রোকার্ডিওগ্রাম পরীক্ষার ফলাফল অনুযায়ী আপনার টেকিপেনিয়া হয়েছে, অর্থাৎ আপনার শ্বাস প্রশ্বাসের হার স্বাভাবিকের চেয়ে বেশী। ব্যায়াম, মানসিক চাপ, ইত্যাদি কারনে এমন হতে পারে যা কিছুক্ষন বিশ্রাম নিলে স্বাভাবিক হয়ে যায়। কিন্তু অন্য কোন রোগের জন্য এরুপ হলে সম্পূর্ণ মূল্যায়নের জন্য চিকিত্সককে দেখানোর পরামর্শ দেয়া হলো।"
+  },
+  {
+    "sympcode": "0.005",
+    "name": "Bradypnea",
+    "color_code": "#dfdfdf",
+    "symp_name_bn": "শ্বাস প্রশ্বাসের হার স্বাভাবিকের চেয়ে ধীর হওয়া",
+    "alias": "Bradypnea",
+    "symp_desc": "Bradypnea is commonly found in athletes, and persons who take long-term sports, their lung capacity is more than that of the general people because of the frequent exercise, due to more time is needed for the inhalation of oxygen in each time, the frequency is lower. It generally belongs to the normal phenomenon if there were no complicated discomfort symptoms; If the bradypnea is caused by the complex condition, timely treatment should be taken.",
+    "symp_desc_bn": "Bradypnea is commonly found in athletes, and persons who take long-term sports, their lung capacity is more than that of the general people because of the frequent exercise, due to more time is needed for the inhalation of oxygen in each time, the frequency is lower. It generally belongs to the normal phenomenon if there were no complicated discomfort symptoms; If the bradypnea is caused by the complex condition, timely treatment should be taken.",
+    "suggestion": "Test result indicates you have developed Bradypnea.It generally belongs to the normal phenomenon for athletes or those who are engaged in frequent excecise. In some cases Bradypnea is Pathological. When you feel discomfort or unwell need to see a physician for further evaluation.",
+    "suggestion_bn": "ইলেক্ট্রোকার্ডিওগ্রাম পরীক্ষার ফলাফল অনুযায়ী আপনার ব্রাডিপেনিয়া হয়েছে, অর্থাৎ আপনার শ্বাস প্রশ্বাসের হার স্বাভাবিকের চেয়ে কম। খেলোয়ার বা যারা অত্যাধিক ব্যায়াম করেন তাদের ক্ষেত্রে এটা স্বাভাবিক। কিন্তু অন্য কোন রোগের জন্য এরুপ হলে বা অস্বস্তি হলে সম্পূর্ণ মূল্যায়নের জন্য চিকিত্সককে দেখানোর পরামর্শ দেয়া হলো।"
+  },
+  {
+    "sympcode": "0.006",
+    "name": "Unknown",
+    "color_code": "#dfdfdf",
+    "symp_name_bn": "অজানা",
+    "alias": "Unknown",
+    "symp_desc": "Unable to analyze ECG, the uploaded ECG data is damaged",
+    "symp_desc_bn": "Unable to analyze ECG, the uploaded ECG data is damaged",
+    "suggestion": "Unable to analyze ECG, the uploaded ECG data is damaged",
+    "suggestion_bn": "আপলোড হওয়া ইসিজি ডেটা ক্ষতিগ্রস্থ  হওয়ায় ইসিজি বিশ্লেষণ করা যায়নি। অনুগ্রহ পূর্বক পুনরায় পরিমাপ করুন। "
+  },
+  {
+    "sympcode": "0.007",
+    "name": "Noise",
+    "color_code": "#dfdfdf",
+    "symp_name_bn": "ইসিজি বিশ্লেষণ করা যায়নি",
+    "alias": "Noise",
+    "symp_desc": "ECG is too noisy to analyze",
+    "symp_desc_bn": "আপলোড হওয়া ইসিজি ডেটা ক্ষতিগ্রস্থ হওয়ায় ইসিজি বিশ্লেষণ করা যায়নি। অনুগ্রহ পূর্বক পুনরায় পরিমাপ করুন। ",
+    "suggestion": "ECG is too noisy to analyze",
+    "suggestion_bn": "আপলোড হওয়া ইসিজি ডেটা ক্ষতিগ্রস্থ হওয়ায় ইসিজি বিশ্লেষণ করা যায়নি। অনুগ্রহ পূর্বক পুনরায় পরিমাপ করুন। "
+  },
+  {
+    "sympcode": "0.009",
+    "name": "Tachycardia",
+    "color_code": "#dfdfdf",
+    "symp_name_bn": "Tachycardia",
+    "alias": "Tachycardia",
+    "symp_desc": "Tachycardia (tachycardia), refers to the heart rate more than 100 times per minute",
+    "symp_desc_bn": "Tachycardia (tachycardia), refers to the heart rate more than 100 times per minute",
+    "suggestion": "",
+    "suggestion_bn": ""
+  },
+  {
+    "sympcode": "I44.601",
+    "name": "Complete left bundle branch block",
+    "color_code": "#dfdfdf",
+    "symp_name_bn": "সম্পূর্ণ বাম বান্ডিল শাখা প্রতিবন্ধকতা",
+    "alias": "Complete left bundle branch block",
+    "symp_desc": "Complete left bundle branch block generally does not produce significant hemodynamic abnormalities, so there is generally no discomfort. The simple left bundle branch block can be seen in normal people, but it is rare, and it is more common in patients with structural heart disease, such as coronary heart disease, hypertensive heart disease, cardiomyopathy and rheumatic heart disease. Patients with no structural heart disease need no special treatment, but should be followed up regularly (including ECG, echocardiography and other regular examinations); if accompanied by organic heart disease (discovered in coronary heart disease, myocardial infarction, hypertension, myocarditis, Cardiomyopathy, etc.) requires treatment of the primary disease.",
+    "symp_desc_bn": "Complete left bundle branch block generally does not produce significant hemodynamic abnormalities, so there is generally no discomfort. The simple left bundle branch block can be seen in normal people, but it is rare, and it is more common in patients with structural heart disease, such as coronary heart disease, hypertensive heart disease, cardiomyopathy and rheumatic heart disease. Patients with no structural heart disease need no special treatment, but should be followed up regularly (including ECG, echocardiography and other regular examinations); if accompanied by organic heart disease (discovered in coronary heart disease, myocardial infarction, hypertension, myocarditis, Cardiomyopathy, etc.) requires treatment of the primary disease.",
+    "suggestion": "Test result indicate that you have developed Complete Left Bundle Branch Block. It is more common in patients with organic or structured heart disease.  Need to see a physician for a full evaluation.",
+    "suggestion_bn": "ইলেক্ট্রোকার্ডিওগ্রাম পরীক্ষার ফলাফল অনুযায়ী আপনার লেফট বান্ডল-ব্রাঞ্চ প্রতিবন্ধকতা বিদ্যমান। হৃদরোগের রোগীদের ক্ষেত্রে এটি বেশি দেখা যায়। রোগের চিকিৎসা না করলে শারীরিক জটিলতা দেখা দিতে পারে। সম্পূর্ণ মূল্যায়নের জন্য চিকিত্সককে দেখান।"
+  },
+  {
+    "sympcode": "I45.102",
+    "name": "Complete right bundle branch block",
+    "color_code": "#dfdfdf",
+    "symp_name_bn": "সম্পূর্ণ ডান বান্ডিল শাখা প্রতিবন্ধকতা",
+    "alias": "Complete right bundle branch block",
+    "symp_desc": "Complete right bundle branch block generally does not produce significant hemodynamic abnormalities, so there is generally no discomfort. Simple right bundle branch block can be seen in normal people, no special treatment is required, but regular follow-up observation (including ECG, echocardiography, etc.); if there is organic heart disease (coronary heart disease, hypertensive heart disease) , rheumatic heart disease, cardiomyopathy, congenital heart disease, large area of lung infarction, after acute myocardial infarction, etc.) need to treat the primary disease.",
+    "symp_desc_bn": "Complete right bundle branch block generally does not produce significant hemodynamic abnormalities, so there is generally no discomfort. Simple right bundle branch block can be seen in normal people, no special treatment is required, but regular follow-up observation (including ECG, echocardiography, etc.); if there is organic heart disease (coronary heart disease, hypertensive heart disease) , rheumatic heart disease, cardiomyopathy, congenital heart disease, large area of lung infarction, after acute myocardial infarction, etc.) need to treat the primary disease.",
+    "suggestion": "Test result indicate that you have developed Complete Right Bundle Branch Block.Complete right bundle branch block generally does not produce significant  abnormalities.No special treatment is required, but regular follow-up observation needed. If there is  heart disease than need to see a physician for a full evaluation.",
+    "suggestion_bn": "ইলেক্ট্রোকার্ডিওগ্রাম পরীক্ষার ফলাফল অনুযায়ী আপনার ডান বান্ডল-ব্রাঞ্চ প্রতিবন্ধকতা বিদ্যমান। সম্পূর্ণ ডান বান্ডিল শাখা ব্লক সাধারণত উল্লেখযোগ্য শারীরিক অস্বাভাবিকতা উত্পাদন করে না। কোন বিশেষ চিকিত্সার প্রয়োজন হয় না, তবে নিয়মিত ফলো-আপ পর্যবেক্ষণ প্রয়োজন। যদি হৃদরোগ থাকে তাহলে সম্পূর্ণ মূল্যায়নের জন্য একজন চিকিত্সকের সাথে দেখা করা প্রয়োজন।"
+  },
+  {
+    "sympcode": "I47.102",
+    "name": "Sinus tachycardia",
+    "color_code": "#dfdfdf",
+    "symp_name_bn": "সাইনাস টাকিকার্ডিয়া",
+    "alias": "Tachycardia",
+    "symp_desc": "Tachycardia refers to the heart rate is more than 100 times per minute. Physiological tachycardia is common in running, drinking, heavy manual labor and emotional excitement; Pathological tachycardia is common in diseases such as high fever, anemia, bleeding, pain, hypoxia, heart failure and so on. It is recommended to consult a doctor if it is a pathological or indiscriminable tachycardia.",
+    "symp_desc_bn": "Tachycardia refers to the heart rate is more than 100 times per minute. Physiological tachycardia is common in running, drinking, heavy manual labor and emotional excitement; Pathological tachycardia is common in diseases such as high fever, anemia, bleeding, pain, hypoxia, heart failure and so on. It is recommended to consult a doctor if it is a pathological or indiscriminable tachycardia.",
+    "suggestion": "Test result indicates you have developed Sinus Tachycardia. In some cases like running, drinking, heavy manual labor or excitement, sinus tachycardia is completely normal. It is recommended to consult a doctor  when it is pathological tachycardia.",
+    "suggestion_bn": "ইলেক্ট্রোকার্ডিওগ্রাম পরীক্ষার ফলাফল অনুযায়ী আপনার সাইনাস টাকিকার্ডিয়া বিদ্যমান। দৌড়ানো, মদ্যপান, অতিরিক্ত শারীরিক শ্রম বা উত্তেজনার মতো কিছু ক্ষেত্রে সাইনাস ট্যাকিকার্ডিয়া সম্পূর্ণ স্বাভাবিক। তবে যদি প্যাথলজিকাল বা অন্য রোগের কারনে টেকিকার্ডিয়া হয়, অবশ্যই চিকিৎসকের পরামর্শ নিতে হবে।"
+  },
+  {
+    "sympcode": "I48",
+    "name": "Atrial fibrillation and flutter",
+    "color_code": "#dfdfdf",
+    "symp_name_bn": "অ্যাট্রিয়াল ফাইব্রিলেশন এবং অ্যাট্রিয়াল অনিশ্চয়তা",
+    "alias": "Atrial fibrillation",
+    "symp_desc": "Atrial fibrillation is common in postoperative patients with cardiac disease, such as rheumatic heart disease, coronary heart disease, hypertensive heart disease, cardiomyopathy, infectious endocarditis, and so on. We recommended you give concerns to it and be hospitalized as soon as possible to get a comprehensive understanding of the causes and treat timely.",
+    "symp_desc_bn": "Atrial fibrillation is common in postoperative patients with cardiac disease, such as rheumatic heart disease, coronary heart disease, hypertensive heart disease, cardiomyopathy, infectious endocarditis, and so on. We recommended you give concerns to it and be hospitalized as soon as possible to get a comprehensive understanding of the causes and treat timely.",
+    "suggestion": "Test result indicates that you have developed Atrial fibrilllation & Atrial flutter. We recommended you immediately consult a doctor and be hospitalized to get a treatment timely.",
+    "suggestion_bn": "ইলেক্ট্রোকার্ডিওগ্রাম পরীক্ষার ফলাফল অনুযায়ী আপনার অ্যাট্রিয়াল ফাইব্রিলেশন এবং অ্যাট্রিয়াল অনিশ্চয়তা বিদ্যমান। সময় মতো চিকিৎসকের পরামর্শ নিতে এবং প্রয়োজনে হাসপাতালে ভর্তি হওয়ার পরামর্শ দেয়া হলো।"
+  },
+  {
+    "sympcode": "I49.904",
+    "name": "Arrhythmia",
+    "color_code": "#dfdfdf",
+    "symp_name_bn": "বুক ধড়ফড় করা",
+    "alias": "Arrhythmia",
+    "symp_desc": "Arrhythmia refers to the suddenly fast and suddenly slow heartbeat. Simple arrhythmia often occurs in adolescents, and it usually disappears after holding breath, which is a physiological arrhythmia. When the arrhythmia is accompanied by other cardiac abnormalities, you need to see a doctor in time.",
+    "symp_desc_bn": "Arrhythmia refers to the suddenly fast and suddenly slow heartbeat. Simple arrhythmia often occurs in adolescents, and it usually disappears after holding breath, which is a physiological arrhythmia. When the arrhythmia is accompanied by other cardiac abnormalities, you need to see a doctor in time.",
+    "suggestion": "Test result indicate that you have developed Arrhythmia. Simple or physiological arrhythmia is free of harmful effects, and usually disappears without treatment by following some simple rules like holding breath for some time, etc. When the arrhythmia is accompanied by other cardiac abnormalities & discomfort, you need to see a doctor in time.",
+    "suggestion_bn": "ইলেক্ট্রোকার্ডিওগ্রাম পরীক্ষার ফলাফল অনুযায়ী আপনার অ্যারিদমিয়া বা বুক ধড়ফড় করা রোগ বিদ্যমান। কিছু কিছু অ্যারিদমিয়া ক্ষতিকর প্রভাবমুক্ত, এ ধরনের রোগীর ক্ষেত্রে চিকিৎসা ছাড়াই সাধারণ কিছু নিয়ম মানলে (কিছু সময়ের জন্য দম বন্ধ রাখা) এবং জীবনযাপনে পরিবর্তন আনলেই হৃৎস্পন্দনের মাত্রা ঠিক হয়ে যায়। অ্যারিদমিয়া যখন অন্যান্য কার্ডিয়াক সমস্যার সাথে থাকে, তখন আপনাকে সময়মতো ডাক্তার দেখাতে হবে।"
+  },
+  {
+    "sympcode": "R00.101",
+    "name": "Sinus bradycardia",
+    "color_code": "#dfdfdf",
+    "symp_name_bn": "সাইনাস ব্র্যাডিকার্ডিয়া",
+    "alias": "Bradycardia",
+    "symp_desc": "Bradycardia refers to the heart rate is less than 55 beats per minute. It is a physiological bradycardia in normal people if the heart rate is 55~60 beats per minute, and the appropriate increase of aerobic exercise is recommend. When the heart rate is less than 55 beats per minute and combined with the discomfort symptoms, it is the suspected pathological bradycardia, and timely treatment is recommended.",
+    "symp_desc_bn": "Bradycardia refers to the heart rate is less than 55 beats per minute. It is a physiological bradycardia in normal people if the heart rate is 55~60 beats per minute, and the appropriate increase of aerobic exercise is recommend. When the heart rate is less than 55 beats per minute and combined with the discomfort symptoms, it is the suspected pathological bradycardia, and timely treatment is recommended.",
+    "suggestion": "Test result indicates you have developed Sinus Bradycardia. In some cases, Sinus Bradycardia is completely normal. It is recommended to consult a doctor when heart rate is less than 55 beats per minute with discomfort symptoms.",
+    "suggestion_bn": "ইলেক্ট্রোকার্ডিওগ্রাম পরীক্ষার ফলাফল অনুযায়ী আপনার সাইনাস টাকিকার্ডিয়া বিদ্যমান। কিছু পরিস্থিতিতে সাইনাস টাকিকার্ডিয়া সম্পূর্ণ স্বাভাবিক। হার্টের হার প্রতি মিনিটে 55 টিরও কম ও শারীরিক অস্বস্তি থাকে তখন আপনাকে একজন ডাক্তারের সাথে আপনাকে করার পরামর্শ দেওয়া হয়।"
+  }
+]
