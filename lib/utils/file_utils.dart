@@ -30,8 +30,8 @@ class FileUtils {
       int sizeInBytes = imageFile.lengthSync();
       // double sizeInKb = sizeInBytes / (1024 * 1);
       // if (sizeInKb > 1026) {
-        File compressedFile = await _compressFile(imageFile);
-        onImageSelect(compressedFile);
+      File compressedFile = await _compressFile(imageFile);
+      onImageSelect(compressedFile);
       // } else {
       //   onImageSelect(imageFile);
       // }
@@ -102,10 +102,10 @@ class FileUtils {
 
     final deviceInfo = DeviceInfoPlugin();
     final androidInfo = await deviceInfo.androidInfo;
-    if (Platform.isAndroid && androidInfo.version.sdkInt! <= 28) {
-      final status = await Permission.storage.status;
+    if (Platform.isAndroid && androidInfo.version.sdkInt! > 28) {
+      final status = await Permission.mediaLibrary.status;
       if (status != PermissionStatus.granted) {
-        final result = await Permission.storage.request();
+        final result = await Permission.mediaLibrary.request();
         if (result == PermissionStatus.granted) {
           return true;
         }
@@ -113,9 +113,9 @@ class FileUtils {
         return true;
       }
     } else {
-      final status = await Permission.mediaLibrary.status;
+      final status = await Permission.storage.status;
       if (status != PermissionStatus.granted) {
-        final result = await Permission.mediaLibrary.request();
+        final result = await Permission.storage.request();
         if (result == PermissionStatus.granted) {
           return true;
         }
