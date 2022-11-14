@@ -139,29 +139,48 @@ class ScreeningReportECGDetails
                                     )
                                   ],
                                 ),
-
-                                const SizedBox(height: 16,),
-                                Text('Average heart rate: ${controller.avgHeartRate} BPM', style: CMEDTextUtils.inputTextLabelStyle,),
+                                const SizedBox(
+                                  height: 16,
+                                ),
+                                Text(
+                                  'Average heart rate: ${controller.avgHeartRate} BPM',
+                                  style: CMEDTextUtils.inputTextLabelStyle,
+                                ),
                                 Row(
                                   children: [
                                     Expanded(
                                       child: Container(),
                                     ),
                                     Padding(
-                                      padding: const EdgeInsets.only(left: 4, top: 4, bottom: 4),
-                                        child: Text("55", style: CMEDTextUtils.extraSmallTextStyle,)),
+                                        padding: const EdgeInsets.only(
+                                            left: 4, top: 4, bottom: 4),
+                                        child: Text(
+                                          "55",
+                                          style:
+                                              CMEDTextUtils.extraSmallTextStyle,
+                                        )),
                                     Expanded(
                                       child: Container(),
                                     ),
                                     Padding(
-                                        padding: const EdgeInsets.symmetric(vertical: 4),
-                                        child: Text("60", style: CMEDTextUtils.extraSmallTextStyle,)),
+                                        padding: const EdgeInsets.symmetric(
+                                            vertical: 4),
+                                        child: Text(
+                                          "60",
+                                          style:
+                                              CMEDTextUtils.extraSmallTextStyle,
+                                        )),
                                     Expanded(
                                       child: Container(),
                                     ),
                                     Padding(
-                                        padding: const EdgeInsets.symmetric(vertical: 4),
-                                        child: Text("100", style: CMEDTextUtils.extraSmallTextStyle,)),
+                                        padding: const EdgeInsets.symmetric(
+                                            vertical: 4),
+                                        child: Text(
+                                          "100",
+                                          style:
+                                              CMEDTextUtils.extraSmallTextStyle,
+                                        )),
                                     Expanded(
                                       child: Container(),
                                     ),
@@ -174,74 +193,125 @@ class ScreeningReportECGDetails
                                         children: [
                                           Container(
                                             height: 4,
-                                            decoration: BoxDecoration(color: controller.bradycardiaColor.value),
+                                            decoration: BoxDecoration(
+                                                color: controller
+                                                    .bradycardiaColor.value),
                                           ),
                                           Padding(
-                                              padding: const EdgeInsets.only(top: 4),
-                                              child: Text('Bradycardia', style: CMEDTextUtils.extraSmallTextStyle,))
+                                              padding:
+                                                  const EdgeInsets.only(top: 4),
+                                              child: Text(
+                                                'Bradycardia',
+                                                style: CMEDTextUtils
+                                                    .extraSmallTextStyle,
+                                              ))
                                         ],
                                       ),
                                     ),
-                                    const SizedBox(width: 8,),
+                                    const SizedBox(
+                                      width: 8,
+                                    ),
                                     Expanded(
                                       child: Column(
                                         children: [
                                           Container(
                                             height: 4,
-                                            decoration: BoxDecoration(color: controller.roughlyNormalColor.value),
+                                            decoration: BoxDecoration(
+                                                color: controller
+                                                    .roughlyNormalColor.value),
                                           ),
                                           Padding(
-                                              padding: const EdgeInsets.only(top: 4),
-                                              child: Text('Roughly Normal', style: CMEDTextUtils.extraSmallTextStyle, maxLines: 1,))
+                                              padding:
+                                                  const EdgeInsets.only(top: 4),
+                                              child: Text(
+                                                'Roughly Normal',
+                                                style: CMEDTextUtils
+                                                    .extraSmallTextStyle,
+                                                maxLines: 1,
+                                              ))
                                         ],
                                       ),
                                     ),
-                                    const SizedBox(width: 8,),
+                                    const SizedBox(
+                                      width: 8,
+                                    ),
                                     Expanded(
                                       child: Column(
                                         children: [
                                           Container(
                                             height: 4,
-                                            decoration: BoxDecoration(color: controller.normalColor.value),
+                                            decoration: BoxDecoration(
+                                                color: controller
+                                                    .normalColor.value),
                                           ),
                                           Padding(
-                                              padding: const EdgeInsets.only(top: 4),
-                                              child: Text('Normal', style: CMEDTextUtils.extraSmallTextStyle,))
+                                              padding:
+                                                  const EdgeInsets.only(top: 4),
+                                              child: Text(
+                                                'Normal',
+                                                style: CMEDTextUtils
+                                                    .extraSmallTextStyle,
+                                              ))
                                         ],
                                       ),
                                     ),
-                                    const SizedBox(width: 8,),
+                                    const SizedBox(
+                                      width: 8,
+                                    ),
                                     Expanded(
                                       child: Column(
                                         children: [
                                           Container(
                                             height: 4,
-                                            decoration: BoxDecoration(color: controller.tachycardiaColor.value),
+                                            decoration: BoxDecoration(
+                                                color: controller
+                                                    .tachycardiaColor.value),
                                           ),
                                           Padding(
-                                              padding: const EdgeInsets.only(top: 4),
-                                              child: Text('Tachycardia', style: CMEDTextUtils.extraSmallTextStyle, maxLines: 1,))
+                                              padding:
+                                                  const EdgeInsets.only(top: 4),
+                                              child: Text(
+                                                'Tachycardia',
+                                                style: CMEDTextUtils
+                                                    .extraSmallTextStyle,
+                                                maxLines: 1,
+                                              ))
                                         ],
                                       ),
                                     ),
                                   ],
                                 ),
-                                const SizedBox(height: 24,),
-                                Text('Breathe rate: ${controller.breathRate}/m', style: CMEDTextUtils.inputTextLabelStyle,),
+                                const SizedBox(
+                                  height: 24,
+                                ),
+                                Text(
+                                  'Breathe rate: ${controller.breathRate}/m',
+                                  style: CMEDTextUtils.inputTextLabelStyle,
+                                ),
                                 Row(
                                   children: [
                                     Expanded(
                                       child: Container(),
                                     ),
                                     Padding(
-                                      padding: const EdgeInsets.only(left: 4, top: 4, bottom: 4),
-                                        child: Text("12", style: CMEDTextUtils.extraSmallTextStyle,)),
+                                        padding: const EdgeInsets.only(
+                                            left: 4, top: 4, bottom: 4),
+                                        child: Text(
+                                          "12",
+                                          style:
+                                              CMEDTextUtils.extraSmallTextStyle,
+                                        )),
                                     Expanded(
                                       child: Container(),
                                     ),
                                     Padding(
-                                        padding: const EdgeInsets.symmetric(vertical: 4),
-                                        child: Text("24", style: CMEDTextUtils.extraSmallTextStyle,)),
+                                        padding: const EdgeInsets.symmetric(
+                                            vertical: 4),
+                                        child: Text(
+                                          "24",
+                                          style:
+                                              CMEDTextUtils.extraSmallTextStyle,
+                                        )),
                                     Expanded(
                                       child: Container(),
                                     ),
@@ -254,76 +324,128 @@ class ScreeningReportECGDetails
                                         children: [
                                           Container(
                                             height: 4,
-                                            decoration: BoxDecoration(color: controller.breathRateColorLow.value),
+                                            decoration: BoxDecoration(
+                                                color: controller
+                                                    .breathRateColorLow.value),
                                           ),
                                           Padding(
-                                              padding: const EdgeInsets.only(top: 4),
-                                              child: Text('Low', style: CMEDTextUtils.extraSmallTextStyle,))
+                                              padding:
+                                                  const EdgeInsets.only(top: 4),
+                                              child: Text(
+                                                'Low',
+                                                style: CMEDTextUtils
+                                                    .extraSmallTextStyle,
+                                              ))
                                         ],
                                       ),
                                     ),
-                                    const SizedBox(width: 8,),
+                                    const SizedBox(
+                                      width: 8,
+                                    ),
                                     Expanded(
                                       child: Column(
                                         children: [
                                           Container(
                                             height: 4,
-                                            decoration: BoxDecoration(color: controller.breathRateColorNormal.value),
+                                            decoration: BoxDecoration(
+                                                color: controller
+                                                    .breathRateColorNormal
+                                                    .value),
                                           ),
                                           Padding(
-                                              padding: const EdgeInsets.only(top: 4),
-                                              child: Text('Normal', style: CMEDTextUtils.extraSmallTextStyle, maxLines: 1,))
+                                              padding:
+                                                  const EdgeInsets.only(top: 4),
+                                              child: Text(
+                                                'Normal',
+                                                style: CMEDTextUtils
+                                                    .extraSmallTextStyle,
+                                                maxLines: 1,
+                                              ))
                                         ],
                                       ),
                                     ),
-                                    const SizedBox(width: 8,),
+                                    const SizedBox(
+                                      width: 8,
+                                    ),
                                     Expanded(
                                       child: Column(
                                         children: [
                                           Container(
                                             height: 4,
-                                            decoration: BoxDecoration(color: controller.breathRateColorHigh.value),
+                                            decoration: BoxDecoration(
+                                                color: controller
+                                                    .breathRateColorHigh.value),
                                           ),
                                           Padding(
-                                              padding: const EdgeInsets.only(top: 4),
-                                              child: Text('High', style: CMEDTextUtils.extraSmallTextStyle,))
+                                              padding:
+                                                  const EdgeInsets.only(top: 4),
+                                              child: Text(
+                                                'High',
+                                                style: CMEDTextUtils
+                                                    .extraSmallTextStyle,
+                                              ))
                                         ],
                                       ),
                                     ),
                                   ],
                                 ),
-
-                                const SizedBox(height: 24,),
-                                Text('Stress: ${controller.pressure}/100', style: CMEDTextUtils.inputTextLabelStyle,),
-                                const SizedBox(height: 8,),
+                                const SizedBox(
+                                  height: 24,
+                                ),
+                                Text(
+                                  'Stress: ${controller.pressure}/100',
+                                  style: CMEDTextUtils.inputTextLabelStyle,
+                                ),
+                                const SizedBox(
+                                  height: 8,
+                                ),
                                 Stack(
                                   alignment: AlignmentDirectional.centerEnd,
                                   children: [
                                     Container(
                                       height: 4,
-                                      decoration: BoxDecoration(gradient: LinearGradient(
+                                      decoration: BoxDecoration(
+                                          gradient: LinearGradient(
                                         begin: Alignment.topLeft,
                                         end: Alignment.bottomRight,
-                                        colors: [Colors.lightBlue, Colors.green.shade600, Colors.red],
-                                      )),),
+                                        colors: [
+                                          Colors.lightBlue,
+                                          Colors.green.shade600,
+                                          Colors.red
+                                        ],
+                                      )),
+                                    ),
                                     Row(
                                       children: [
-                                        Spacer(flex: controller.pressure.value,),
+                                        Spacer(
+                                          flex: controller.pressure.value,
+                                        ),
                                         Expanded(
                                           flex: 100 - controller.pressure.value,
-                                          child:                                     Container(
-                                          height: 4,
-                                          decoration: BoxDecoration(color: Colors.grey.shade400),),)
+                                          child: Container(
+                                            height: 4,
+                                            decoration: BoxDecoration(
+                                                color: Colors.grey.shade400),
+                                          ),
+                                        )
                                       ],
                                     )
                                   ],
                                 ),
-                                const SizedBox(height: 24,),
-                                Text('Further Analysis', style: CMEDTextUtils.inputTextLabelStyle,),
-                                const SizedBox(height: 6,),
-                                Text(controller.suggestions.value, style: CMEDTextUtils.labelTextStyle,),
-
-
+                                const SizedBox(
+                                  height: 24,
+                                ),
+                                Text(
+                                  'Further Analysis',
+                                  style: CMEDTextUtils.inputTextLabelStyle,
+                                ),
+                                const SizedBox(
+                                  height: 6,
+                                ),
+                                Text(
+                                  controller.suggestions.value,
+                                  style: CMEDTextUtils.labelTextStyle,
+                                ),
                               ],
                             ),
                           ),

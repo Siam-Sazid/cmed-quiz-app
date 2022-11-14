@@ -49,7 +49,7 @@ class ItemFaq extends StatelessWidget {
                       child: Text(
                         '${item.answer}',
                         style: CMEDTextUtils.itemSubtitleTextStyle,
-                        maxLines: 3,
+                        maxLines: 8,
                       ),
                     ),
                   ],

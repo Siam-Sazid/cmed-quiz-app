@@ -102,7 +102,7 @@ class AppRoutes {
 
   List<GetPage>? getPages() {
     List<GetPage>? list = [];
-    list.add(GetPage(name: '/', binding:isAuthenticated() ?HomeBinding():LoginBinding(), page: () => isAuthenticated() ? HomePage() : LoginPage()));
+    list.add(GetPage(name: '/', binding:isAuthenticated() ? HomeBinding():LoginBinding(), page: () => isAuthenticated() ? HomePage() : LoginPage()));
     list.add(GetPage(name: HomePage.PATH, binding:HomeBinding(),page: () => HomePage()));
     list.add(GetPage(name: LoginPage.PATH, binding:LoginBinding(),page: () => LoginPage()));
     list.add(GetPage(
@@ -114,7 +114,6 @@ class AppRoutes {
     list.add(GetPage(name: ResetPasswordPage.PATH,binding: ResetPasswordBinding(), page: () => ResetPasswordPage()));
     list.add(GetPage(name: VerificationCodePage.PATH, binding: VerificationCodeBinding(), page: () => VerificationCodePage()));
     list.add(GetPage(name: ChangedPasswordPage.PATH,binding: ChangedPasswordBinding(), page: () => ChangedPasswordPage()));
-    list.add(GetPage(name: HomePage.PATH, binding: HomeBinding(), page: () => HomePage()));
     list.add(GetPage(name: PaymentPage.PATH, page: () => PaymentPage()));
     list.add(GetPage(name: AddFamilyMemberPage.PATH, binding: AddFamilyMemberBinding(), page: () => AddFamilyMemberPage()));
     list.add(GetPage(name: FamilyMemebrOtpVerificationCodePage.PATH, binding: FamilyMemberOtpVerificationCodeBinding(), page: () => FamilyMemebrOtpVerificationCodePage()));

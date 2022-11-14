@@ -42,6 +42,9 @@ class FaqList extends GetView<FaqListController> {
                 ),
               ),
             ),
+            const SizedBox(
+              height: 16,
+            ),
           ],
         ),
       ),
