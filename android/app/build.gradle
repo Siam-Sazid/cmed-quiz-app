@@ -59,7 +59,7 @@ android {
         targetSdkVersion 33
         multiDexEnabled true
         versionCode 19000
-        versionName '19.0.0.0-production'
+        versionName '19.0.0.0 - production'
     }
 
     signingConfigs {

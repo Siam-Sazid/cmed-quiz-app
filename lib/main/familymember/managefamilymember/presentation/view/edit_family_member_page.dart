@@ -382,7 +382,7 @@ class EditFamilyMemberPage extends GetView<EditFamilyMemberController> {
                         Obx(() {
                           if (controller.isSuccess.value) {
                             Future.delayed(Duration.zero, () async {
-                              Get.offAllNamed(HomePage.PATH);
+                              Get.back(result: true);
                             });
                           }
                           return Visibility(visible: controller.isLoading.value, child: const Center(child: CircularProgressIndicator()));
