@@ -102,7 +102,7 @@ class FileUtils {
 
     final deviceInfo = DeviceInfoPlugin();
     final androidInfo = await deviceInfo.androidInfo;
-    if (Platform.isAndroid && androidInfo.version.sdkInt! > 28) {
+    if (Platform.isAndroid && androidInfo.version.sdkInt! > 29) {
       final status = await Permission.mediaLibrary.status;
       if (status != PermissionStatus.granted) {
         final result = await Permission.mediaLibrary.request();

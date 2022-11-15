@@ -192,7 +192,7 @@ class LoginPage extends GetView<LoginController> {
                           Obx(() {
                             if (controller.isSuccess.value) {
                               Future.delayed(Duration.zero, () async {
-                                Get.off(HomePage(), binding: HomeBinding());
+                                Get.offAllNamed(HomePage.PATH);
                                 controller.isSuccess.value = false;
                               });
                             }
