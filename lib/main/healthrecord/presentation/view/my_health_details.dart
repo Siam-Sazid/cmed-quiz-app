@@ -282,7 +282,7 @@ class MyHealthDetails extends GetView<MyHealthDetailsController> {
       fontSize: 12,
     );
     String text = value.toInt().toString();
-    if (value.toInt() == controller.lastValue.value.toInt()) {
+    if (controller.lastValue.value.toInt() - 4 <= value.toInt() && value.toInt() <= controller.lastValue.value.toInt() + 4) {
       text = "";
     }
     controller.lastValue.value = value;
