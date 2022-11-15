@@ -21,11 +21,13 @@ class AddFamilyMemberPage extends GetView<AddFamilyMemberController> {
 
   @override
   Widget build(BuildContext context) {
-    return GestureDetector(
-      onTap: (){
-        FocusScope.of(context).requestFocus(FocusNode());
-      },
-      child: Scaffold(
+    return
+      // GestureDetector(
+      // onTap: (){
+      //   FocusScope.of(context).requestFocus(FocusNode());
+      // },
+      // child:
+      Scaffold(
         body: SafeArea(
           child: Column(
             children: [
@@ -208,7 +210,6 @@ class AddFamilyMemberPage extends GetView<AddFamilyMemberController> {
             ],
           ),
         ),
-      ),
     );
   }
 }
