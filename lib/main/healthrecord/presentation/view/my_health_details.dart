@@ -3,6 +3,7 @@ import 'package:cmed_user_app_flutter/utils/color_util.dart';
 import 'package:fl_chart/fl_chart.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
+import 'package:get_storage/get_storage.dart';
 
 import '../../../../utils/date_utils.dart';
 import '../../../../utils/text_utils.dart';
@@ -162,73 +163,84 @@ class MyHealthDetails extends GetView<MyHealthDetailsController> {
                       child: const CircularProgressIndicator()))
                 ],
               ),
-              Obx(() => Visibility(
-                visible: controller.isBP.isTrue && controller.isNoDataAvailable.isFalse,
-                child: Row(
-                  children: [
-                    Container(
-                      margin: const EdgeInsets.only(left: 16),
-                      width: 12,
-                      height: 12,
-                      decoration: BoxDecoration(
-                          borderRadius: BorderRadius.circular(40),
-                          color: CMEDColor.colorSystolic),
-                    ),
-                    Padding(
-                        padding: const EdgeInsets.symmetric(
-                            vertical: 4, horizontal: 8),
-                        child: Text(
-                          BPAttribute.SYSTOLIC.displayName,
-                          style: CMEDTextUtils.labelTextStyle,
-                        ))
-                  ],
+              Obx(
+                () => Visibility(
+                  visible: controller.isBP.isTrue &&
+                      controller.isNoDataAvailable.isFalse,
+                  child: Row(
+                    children: [
+                      Container(
+                        margin: const EdgeInsets.only(left: 16),
+                        width: 12,
+                        height: 12,
+                        decoration: BoxDecoration(
+                            borderRadius: BorderRadius.circular(40),
+                            color: CMEDColor.colorSystolic),
+                      ),
+                      Padding(
+                          padding: const EdgeInsets.symmetric(
+                              vertical: 4, horizontal: 8),
+                          child: Text(
+                            BPAttribute.SYSTOLIC.displayName,
+                            style: CMEDTextUtils.labelTextStyle,
+                          ))
+                    ],
+                  ),
                 ),
-              ),),
-              Obx(() => Visibility(
-                visible: controller.isBP.isTrue && controller.isNoDataAvailable.isFalse,
-                child: Row(
-                  children: [
-                    Container(
-                      margin: const EdgeInsets.only(left: 16),
-                      width: 12,
-                      height: 12,
-                      decoration: BoxDecoration(
-                          borderRadius: BorderRadius.circular(40),
-                          color: CMEDColor.colorDiastolic),
-                    ),
-                    Padding(
-                        padding: const EdgeInsets.symmetric(
-                            vertical: 4, horizontal: 8),
-                        child: Text(
-                          BPAttribute.DIASTOLIC.displayName,
-                          style: CMEDTextUtils.labelTextStyle,
-                        ))
-                  ],
+              ),
+              Obx(
+                () => Visibility(
+                  visible: controller.isBP.isTrue &&
+                      controller.isNoDataAvailable.isFalse,
+                  child: Row(
+                    children: [
+                      Container(
+                        margin: const EdgeInsets.only(left: 16),
+                        width: 12,
+                        height: 12,
+                        decoration: BoxDecoration(
+                            borderRadius: BorderRadius.circular(40),
+                            color: CMEDColor.colorDiastolic),
+                      ),
+                      Padding(
+                          padding: const EdgeInsets.symmetric(
+                              vertical: 4, horizontal: 8),
+                          child: Text(
+                            BPAttribute.DIASTOLIC.displayName,
+                            style: CMEDTextUtils.labelTextStyle,
+                          ))
+                    ],
+                  ),
                 ),
-              ),),
-              Obx(() => Visibility(
-                visible: controller.isBP.isFalse && controller.isNoDataAvailable.isFalse,
-                child: Row(
-                  children: [
-                    Container(
-                      margin: const EdgeInsets.only(left: 16),
-                      width: 12,
-                      height: 12,
-                      decoration: BoxDecoration(
-                          borderRadius: BorderRadius.circular(40),
-                          color: CMEDColor.colorDiastolic,
-                          gradient: LinearGradient(colors: gradientColors)),
-                    ),
-                    Padding(
-                        padding: const EdgeInsets.symmetric(
-                            vertical: 4, horizontal: 8),
-                        child: Text(
-                          controller.screeningReport.value.measurementTypeName?? "",
-                          style: CMEDTextUtils.labelTextStyle,
-                        ))
-                  ],
+              ),
+              Obx(
+                () => Visibility(
+                  visible: controller.isBP.isFalse &&
+                      controller.isNoDataAvailable.isFalse,
+                  child: Row(
+                    children: [
+                      Container(
+                        margin: const EdgeInsets.only(left: 16),
+                        width: 12,
+                        height: 12,
+                        decoration: BoxDecoration(
+                            borderRadius: BorderRadius.circular(40),
+                            color: CMEDColor.colorDiastolic,
+                            gradient: LinearGradient(colors: gradientColors)),
+                      ),
+                      Padding(
+                          padding: const EdgeInsets.symmetric(
+                              vertical: 4, horizontal: 8),
+                          child: Text(
+                            controller.screeningReport.value
+                                    .measurementTypeName ??
+                                "",
+                            style: CMEDTextUtils.labelTextStyle,
+                          ))
+                    ],
+                  ),
                 ),
-              ),),
+              ),
             ],
           ),
         ),
@@ -270,6 +282,10 @@ class MyHealthDetails extends GetView<MyHealthDetailsController> {
       fontSize: 12,
     );
     String text = value.toInt().toString();
+    if (value.toInt() == controller.lastValue.value.toInt()) {
+      text = "";
+    }
+    controller.lastValue.value = value;
     return Text(text, style: style, textAlign: TextAlign.left);
   }
 

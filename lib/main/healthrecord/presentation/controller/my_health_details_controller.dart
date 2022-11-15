@@ -19,6 +19,7 @@ class MyHealthDetailsController extends IBaseController {
 
   var xMaxValue = 0.0.obs;
   var yMaxValue = 0.0.obs;
+  var lastValue = 0.0.obs;
 
   var screeningReport = MeasurementDTO().obs;
   var isBP = false.obs;
@@ -91,7 +92,7 @@ class MyHealthDetailsController extends IBaseController {
 
       xMaxValue.value = spots1.length.toDouble() - 1;
       var maxY = spots1.map((e) => e.y).toList().reduce(max);
-      yMaxValue.value = maxY + maxY / 10;
+      yMaxValue.value = (maxY + maxY / 10);
       spotData1.value = spots1;
       spotData2.value = spots2;
       debugPrint("value:${spotData1.value}");
