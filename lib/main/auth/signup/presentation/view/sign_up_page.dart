@@ -26,12 +26,13 @@ class SignUpPage extends GetView<SignUpController> {
 
   @override
   Widget build(BuildContext context) {
-    return Obx(() => Scaffold(
-          body: GestureDetector(
-            onTap: () {
-              FocusScope.of(context).requestFocus(FocusNode());
-            },
-            child: SafeArea(
+    return Scaffold(
+          // body: GestureDetector(
+          //   onTap: () {
+          //     FocusScope.of(context).requestFocus(FocusNode());
+          //   },
+          //   child:
+          body: SafeArea(
               child: Container(
                 width: double.infinity,
                 height: double.infinity,
@@ -109,7 +110,7 @@ class SignUpPage extends GetView<SignUpController> {
                               const SizedBox(
                                 height: 10.0,
                               ),
-                              Padding(
+                          Obx(() =>      Padding(
                                 padding: const EdgeInsets.fromLTRB(
                                     12.0, 0.0, 12.0, 0.0),
                                 child: CMEDPasswordField(
@@ -133,11 +134,11 @@ class SignUpPage extends GetView<SignUpController> {
                                         !controller.isPasswordHidden.value,
                                   },
                                 ),
-                              ),
+                              ),),
                               const SizedBox(
                                 height: 5.0,
                               ),
-                              Padding(
+                            Obx(() =>     Padding(
                                 padding: const EdgeInsets.fromLTRB(
                                     12.0, 0.0, 12.0, 0.0),
                                 child: CMEDPasswordField(
@@ -167,7 +168,7 @@ class SignUpPage extends GetView<SignUpController> {
                                             .isConfirmPasswordHidden.value,
                                   },
                                 ),
-                              ),
+                              ),),
                               const SizedBox(
                                 height: 5.0,
                               ),
@@ -504,7 +505,7 @@ class SignUpPage extends GetView<SignUpController> {
                 ),
               ),
             ),
-          ),
-        ));
+
+        );
   }
 }

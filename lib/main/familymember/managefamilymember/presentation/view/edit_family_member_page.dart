@@ -12,7 +12,6 @@ import 'package:percent_indicator/linear_percent_indicator.dart';
 import '../../../../../utils/color_util.dart';
 import '../../../../../utils/date_utils.dart';
 import '../../../../../utils/text_utils.dart';
-import '../../../../../utils/utils.dart';
 import '../../../../../widget/cmed_birth_date_picker.dart';
 import '../../../../../widget/cmed_dropdown_item_view.dart';
 import '../../../../../widget/cmed_header_with_back.dart';
@@ -29,13 +28,17 @@ class EditFamilyMemberPage extends GetView<EditFamilyMemberController> {
 
   @override
   Widget build(BuildContext context) {
-    return GestureDetector(
-      onTap: (){
-        FocusScope.of(context).requestFocus(FocusNode());
-      },
-      child: Scaffold(
+    return
+      //
+      // GestureDetector(
+      // onTap: (){
+      //   FocusScope.of(context).requestFocus(FocusNode());
+      // },
+      // child:
+
+      Scaffold(
         body: SafeArea(
-          child: Obx(() => Column(
+          child:  Column(
                 children: [
                   CMEDHeaderWithBack(
                     "Edit Family Member",
@@ -389,8 +392,7 @@ class EditFamilyMemberPage extends GetView<EditFamilyMemberController> {
                   ),
                 ],
               )),
-        ),
-      ),
-    );
+        // ),
+      );
   }
 }
