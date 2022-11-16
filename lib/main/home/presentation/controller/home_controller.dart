@@ -143,17 +143,9 @@ class HomeController extends ManageFamilyMemberController {
               if (value != null && value is List<CompanyDTO>)
                 {
                   companyList.clear(),
-                  companyList.value = value
-                      .where(
-                          (element) => element.isTelemedicineAllowed ?? false)
-                      .toList(),
+                  companyList.value = value.where((element) => ((element.isTelemedicineAllowed ?? false) && !(element.type?.toString().toUpperCase().startsWith("SSK") ?? false))).toList(),
                   getStorage.remove(PrefKey.keyCompanyList),
-                  getStorage.write(
-                      PrefKey.keyCompanyList,
-                      jsonEncode(value
-                          .where((element) =>
-                              element.isTelemedicineAllowed ?? false)
-                          .toList())),
+                  getStorage.write(PrefKey.keyCompanyList, jsonEncode(value.where((element) => ((element.isTelemedicineAllowed ?? false) && !(element.type?.toString().toUpperCase().startsWith("SSK") ?? false))).toList())),
                   _selectCompanyToRefer(companyList),
                 },
             });
