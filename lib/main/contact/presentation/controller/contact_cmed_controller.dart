@@ -43,7 +43,7 @@ class ContactCMEDController extends IBaseController {
     repository.sendData(AllUrl.sendFeedbackUrl(), feedbackDTO.toJson()).then((value) => {
           if (value != null && value is FeedbackDTO){
             isSuccess.value = true,
-           CMEDToastUtils.showErrorToast('message_feedback_success'.tr),
+           CMEDToastUtils.showSuccessToast('message_feedback_success'.tr),
             Get.back(),
           }
           else {

@@ -47,7 +47,7 @@ class ChangedPasswordController extends IBaseController {
       repository.sendData(AllUrl.changePassword(currentPasswordController.value.text, confirmNewPasswordController.value.text), null).then((value) => {
         if(value != null && value is bool && value == true ){
           isSuccess.value = value,
-          CMEDToastUtils.showErrorToast('message_password_change_success'.tr),
+          CMEDToastUtils.showSuccessToast('message_password_change_success'.tr),
           Get.back(),
         } else {
             isSuccess.value = false,
