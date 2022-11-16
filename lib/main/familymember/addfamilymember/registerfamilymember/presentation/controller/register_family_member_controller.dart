@@ -1,5 +1,6 @@
 import 'dart:convert';
 import 'package:cmed_user_app_flutter/main/familymember/addfamilymember/dto/family_member_otp_response.dart';
+import 'package:date_format/date_format.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:uuid/uuid.dart';
@@ -85,6 +86,16 @@ class RegisterFamilyMemberController extends ManageFamilyMemberController {
     } catch (e) {
       debugPrint("e:$e");
     }
+  }
+
+  String getBirthDateHint(){
+
+    return _getFormattedDate(birthDate);
+  }
+
+  String _getFormattedDate(DateTime? dateTime) {
+    if(dateTime==null){return 'label_date_of_birth'.tr;}
+    else {return formatDate(dateTime, [dd, ' ', M, ' ', yyyy]);}
   }
 
   registerFamilyMember() {
