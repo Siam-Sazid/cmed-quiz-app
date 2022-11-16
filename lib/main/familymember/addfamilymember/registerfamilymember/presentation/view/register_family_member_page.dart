@@ -309,7 +309,8 @@ class RegisterFamilyMemberPage extends GetView<RegisterFamilyMemberController> {
                                 Obx(() {
                                   if (controller.isSuccess.value) {
                                     Future.delayed(Duration.zero, () async {
-                                      Get.offAllNamed(HomePage.PATH);
+                                      Get.back();
+                                      //Get.offAllNamed(HomePage.PATH);
                                     });
                                   }
                                   return Visibility(visible: controller.isLoading.value, child: const Center(child: CircularProgressIndicator()));
