@@ -181,7 +181,8 @@ class FamilyMemebrOtpVerificationCodePage
                                               'true') {
                                             Future.delayed(Duration.zero,
                                                 () async {
-                                              Get.offAllNamed(HomePage.PATH);
+                                              Get.back();
+                                              //Get.offAllNamed(HomePage.PATH);
                                             });
                                           } else {
                                             Future.delayed(Duration.zero,
@@ -213,7 +214,7 @@ class FamilyMemebrOtpVerificationCodePage
                                                   'error_message_otp_dose_not_match'
                                                       .tr,
                                                   textAlign: TextAlign.center,
-                                                  style: TextStyle(
+                                                  style: const TextStyle(
                                                       color:
                                                           CMEDColor.colorRed)),
                                             ));

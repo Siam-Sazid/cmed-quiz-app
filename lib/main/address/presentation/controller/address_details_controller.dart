@@ -135,7 +135,7 @@ class AddressDetailsController extends IBaseController {
             Address(divisionId: division.value.id, districtId: district.value.id, upazilaId: thana.value.id, unionId: union.value.id, address: detailsAddressController.value.text).toJson())
         .then((value) => {
               if (value != null && value is Address){
-                CMEDToastUtils.showErrorToast('Address update successful.'),
+                CMEDToastUtils.showSuccessToast('Address update successful.'),
                 Get.back(result: [{
                   KEY_ADDRESS_ID: value.id,
                   KEY_IS_NEW_ADDRESS: false,
@@ -152,7 +152,7 @@ class AddressDetailsController extends IBaseController {
     isLoading.value = true;
     repository.sendData(AllUrl.getSaveAddressUrl(), Address(divisionId: division.value.id, districtId: district.value.id, upazilaId: thana.value.id, unionId: union.value.id, address: detailsAddressController.value.text).toJson()).then((value) => {
               if (value != null && value is Address){
-                CMEDToastUtils.showErrorToast('Address add successful.'),
+                CMEDToastUtils.showSuccessToast('Address add successful.'),
                 Get.back(result: [{
                   KEY_ADDRESS_ID: value.id,
                   KEY_IS_NEW_ADDRESS: true,

@@ -38,7 +38,7 @@ class VerificationCodeDataProvider extends IRemoteDataProvider {
         final Response<UserProfile>? profileResponse = await getDataWithAuthorization<UserProfile>(AllUrl.getProfileUrl());
         response.body?.loggedUserProfile = profileResponse?.body;
         response.body?.reasonCode = response.statusCode;
-        CMEDToastUtils.showErrorToast('title_sign_up_success'.tr);
+        CMEDToastUtils.showSuccessToast('title_sign_up_success'.tr);
       }else if(response != null && response.statusCode == ApiConstant.RESPONSE_CODE_FORBIDDEN){
         CMEDToastUtils.showErrorToast('error_message_otp_dose_not_match'.tr);
       }else {
