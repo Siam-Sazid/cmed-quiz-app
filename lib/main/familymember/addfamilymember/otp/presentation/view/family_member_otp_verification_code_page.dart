@@ -181,7 +181,8 @@ class FamilyMemebrOtpVerificationCodePage
                                               'true') {
                                             Future.delayed(Duration.zero,
                                                 () async {
-                                              Get.offAllNamed(HomePage.PATH);
+                                              Get.back();
+                                              //Get.offAllNamed(HomePage.PATH);
                                             });
                                           } else {
                                             Future.delayed(Duration.zero,
