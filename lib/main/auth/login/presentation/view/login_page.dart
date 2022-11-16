@@ -152,6 +152,10 @@ class LoginPage extends GetView<LoginController> {
                         textEditingController: controller.passwordController,
                         isPasswordHidden:controller.isPasswordHidden.value,
                         'label_password'.tr,
+                        prefixIcon: const Icon(
+                          Icons.lock,
+                          color: CMEDColor.primaryColor,
+                        ),
                         suffixIcon: const Icon(
                           Icons.visibility_off,
                           color: CMEDColor.primaryColor,
