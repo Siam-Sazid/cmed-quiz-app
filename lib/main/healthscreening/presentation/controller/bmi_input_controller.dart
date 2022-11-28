@@ -88,6 +88,28 @@ class BmiInputController extends IBaseController {
     return null;
   }
 
+  bool isValidInput() {
+    return screeningReportFormKey.currentState!.validate();
+  }
+
+  String getInputText() {
+    String text = "";
+    String height = "";
+
+    if (heightUnit.value == BmiUnit.FEET_INCH.name) {
+      height =
+          "Height: ${heightInFeetEditTextController.text}'${heightInInchEditTextController.text}\"";
+    } else {
+      height =
+          "Height: ${heightInCentimeterEditTextController.text} ${'hint_input_height_cm'.tr}";
+    }
+
+    text =
+        "$height \nWeight: ${weightEditTextController.text} ${weightUnit.value}";
+
+    return text;
+  }
+
   void sendMeasurement() {
     if (isLoading.isTrue) return;
     final isValid = screeningReportFormKey.currentState!.validate();
@@ -134,11 +156,16 @@ class BmiInputController extends IBaseController {
           value.toStringAsFixed(value.truncateToDouble() == value ? 0 : 2);
     } else {
       heightUnit.value = BmiUnit.FEET_INCH.name;
-      var feet = Utils.getFeetFromCentimeter(double.parse(heightInCentimeterEditTextController.value.text));
-      heightInFeetEditTextController.text = feet.toStringAsFixed(feet.truncateToDouble() == feet ? 0 : 0);
+      var feet = Utils.getFeetFromCentimeter(
+          double.parse(heightInCentimeterEditTextController.value.text));
+      heightInFeetEditTextController.text =
+          feet.toStringAsFixed(feet.truncateToDouble() == feet ? 0 : 0);
 
-      var inch = Utils.getInchFromCentimeter(double.parse(heightInCentimeterEditTextController.value.text));
-      heightInInchEditTextController.text = inch.toStringAsFixed(inch.truncateToDouble() == inch ? 0 : 2).replaceAll(".00", "");
+      var inch = Utils.getInchFromCentimeter(
+          double.parse(heightInCentimeterEditTextController.value.text));
+      heightInInchEditTextController.text = inch
+          .toStringAsFixed(inch.truncateToDouble() == inch ? 0 : 2)
+          .replaceAll(".00", "");
     }
   }
 
@@ -157,18 +184,27 @@ class BmiInputController extends IBaseController {
   }
 
   num getHeightInCentimeter() {
-    if (heightUnit.value == BmiUnit.CENTIMETER.name) {
+    if (heightUnit.value == BmiUnit.CENTIMETER.name &&
+        heightInCentimeterEditTextController.value.text.isNotEmpty) {
       return double.parse(heightInCentimeterEditTextController.value.text);
+    } else if (heightInFeetEditTextController.value.text.isNotEmpty) {
+      return ((double.parse(heightInFeetEditTextController.value.text) * 12.0) +
+              double.parse(heightInInchEditTextController.value.text)) *
+          2.54;
     } else {
-      return ((double.parse(heightInFeetEditTextController.value.text) * 12.0) + double.parse(heightInInchEditTextController.value.text)) * 2.54;
+      return 0;
     }
   }
 
   num getWeightInKg() {
+
+    if(weightEditTextController.value.text.isEmpty) return 0;
+
     if (weightUnit.value == BmiUnit.KG.name) {
       return double.parse(weightEditTextController.value.text);
     } else {
-      return Utils.getKgFromLb(double.parse(weightEditTextController.value.text));
+      return Utils.getKgFromLb(
+          double.parse(weightEditTextController.value.text));
     }
   }
 }

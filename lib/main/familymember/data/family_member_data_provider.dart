@@ -14,7 +14,7 @@ class FamilyMemberDataProvider extends IFamilyMemberRemoteDataProvider {
   @override
   void onInit() {
     super.onInit();
-    initDecoder((data) => GetFamilyMemberResponseDTO.fromJson(data));
+    initDecoder((data) => GetFamilyMemberResponseDTO.fromJson(data),checkVersionUpdate: true);
   }
 
   @override
@@ -30,7 +30,7 @@ class FamilyMemberDataProvider extends IFamilyMemberRemoteDataProvider {
 
   @override
   Future<Response<dynamic>?> receiveData(String path) async {
-    initDecoder((data) => data);
+    initDecoder((data) => data,checkVersionUpdate: true);
     return await getDataWithAuthorization(path);
   }
 

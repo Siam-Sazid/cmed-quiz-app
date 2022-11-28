@@ -5,6 +5,7 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:percent_indicator/linear_percent_indicator.dart';
 
+import '../../../../api/api_constant.dart';
 import '../../../../utils/color_util.dart';
 import '../../../../utils/date_utils.dart';
 import '../../../../utils/text_utils.dart';
@@ -16,8 +17,8 @@ import '../../../../widget/cmed_header_with_back.dart';
 import '../../../../widget/cmed_white_elevated_icon_button.dart';
 import '../../../../widget/no_data_available.dart';
 import '../../../fileloader/domain/lab_report_prescriptionn_upload_request_dto.dart';
+import '../../../masterdata/domain/dto/master_data_dto.dart';
 import '../../domain/dto/lab_report_dto.dart';
-import '../../domain/dto/lab_test_dto.dart';
 import 'item_lab_report.dart';
 
 class LabReportList extends GetView<LabReportListController> {
@@ -63,56 +64,65 @@ class LabReportList extends GetView<LabReportListController> {
                   controller.pageNo = 0;
                   controller.labReportList.clear();
                   controller.getLabReports(
-                      fromDate: CustomDateUtils.getFirstTime(controller.fromDate)
-                          .millisecondsSinceEpoch,
+                      fromDate:
+                          CustomDateUtils.getFirstTime(controller.fromDate)
+                              .millisecondsSinceEpoch,
                       toDate: CustomDateUtils.getLastTime(date)
                           .millisecondsSinceEpoch);
                 },
               ),
             ),
-            Visibility(
-              visible: false,
-              child: Padding(
-                padding: const EdgeInsets.symmetric(horizontal: 12.0, vertical: 2),
-                child: CMEDFilteringAndSortOption(
-                  SizedBox(
-                    width: MediaQuery.of(context).size.width,
-                    height: 420,
-                    child: LabTestListBottomSheet(
-                      labTestList: [
-                        LabTestDTO(0, 'CBC', 1234, 'uuid'),
-                        LabTestDTO(1, 'Urine RME', 1235, 'uuid'),
-                      ],
+            Padding(
+              padding:
+                  const EdgeInsets.symmetric(horizontal: 12.0, vertical: 2),
+              child: Obx(() => CMEDFilteringAndSortOption(
+                    SizedBox(
+                      width: MediaQuery.of(context).size.width,
+                      height: 420,
+                      child: LabTestListBottomSheet(
+                        labTestList: controller.labTestList,
+                        doneAction: () {
+                          debugPrint("onClickDoneButton");
+                          controller.applyFilter();
+                        },
+                      ),
                     ),
-                  ),
-                  onClickSortButton: () => {
-                    debugPrint("onClickSortButton click"),
-                  },
-                ),
-              ),
+                    onClickSortButton: (MasterDataDTO data) => {
+                      debugPrint("onClickSortButton click"),
+                      controller.sortItemIndex.value = data.index ?? 0,
+                      controller.sort.value =
+                          OrderEnum.getOrder(data.value).name,
+                      controller.getLabReports(
+                          fromDate: controller.fromDate.millisecondsSinceEpoch,
+                          toDate: controller.toDate.millisecondsSinceEpoch)
+                    },
+                    selectedItemPosition: controller.sortItemIndex.value,
+                  )),
             ),
             Obx(
               () => Visibility(
-                visible: controller.isLoading.value || controller.labReportList.isNotEmpty,
+                visible: controller.isLoading.value ||
+                    controller.filteredLabReportList.isNotEmpty,
                 child: Expanded(
                   child: Stack(
                     children: [
-                      Obx(() {
-                        return ListView.builder(
-                          itemCount: controller.labReportList.length,
-                          controller: controller.scrollController,
-                          itemBuilder: (BuildContext context, int index) {
-                            return ItemLabReport(
-                              controller.labReportList[index],
-                              onClickAction: () => {
-                                Get.toNamed(LabReportDetails.PATH, arguments: [
-                                  {LAB_REPORT: controller.labReportList[index]}
-                                ])
-                              },
-                            );
-                          },
-                        );
-                      }),
+                      ListView.builder(
+                        itemCount: controller.filteredLabReportList.length,
+                        controller: controller.scrollController,
+                        itemBuilder: (BuildContext context, int index) {
+                          return ItemLabReport(
+                            controller.filteredLabReportList[index],
+                            onClickAction: () => {
+                              Get.toNamed(LabReportDetails.PATH, arguments: [
+                                {
+                                  LAB_REPORT:
+                                      controller.filteredLabReportList[index]
+                                }
+                              ])
+                            },
+                          );
+                        },
+                      ),
                       Visibility(
                           visible: controller.isLoading.value,
                           child:

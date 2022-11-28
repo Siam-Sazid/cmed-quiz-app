@@ -60,9 +60,9 @@ class NotificationDataProvider extends IRemoteDataProvider implements INotificat
   }
 
   @override
-  Future<Response<void>?> updateViewStatus(String path, query) {
+  Future<Response<void>?> updateViewStatus(String path) {
     initDecoder((data) => (data));
-    return patchDataWithAuthorization<void>(path, query: query);
+    return patchDataWithAuthorization<void>(path);
   }
 
   @override

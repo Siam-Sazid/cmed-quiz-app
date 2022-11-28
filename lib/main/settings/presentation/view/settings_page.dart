@@ -11,7 +11,7 @@ import '../../../telemedicine/domain/dto/company_dto.dart';
 import '../controller/settings_controller.dart';
 import 'delete_account.dart';
 
-class Settings extends GetView<SettingsController> {
+class SettingsPage extends GetView<SettingsController> {
   static String PATH = '/settings';
 
   @override
@@ -27,26 +27,24 @@ class Settings extends GetView<SettingsController> {
             Expanded(
               child: ListView(
                 children: [
-                  Visibility(
+               Obx(() =>   Visibility(
                     visible: controller.companyDropdownList.isNotEmpty,
                     child: ItemHealthRecordHome(
                       'label_change_company'.tr,
                       "assets/images/settings/ic_change_company.svg",
                       subTitle: 'label_change_company_for_telemedicine'.tr,
                       onClickAction: () => {
-                        debugPrint("ItemMyPrescription click"),
                         CMEDBottomSheetNavigator.openCompanySelectionBottomSheet((MasterDataDTO? data) {
                           controller.getStorage.write(PrefKey.keySavedCompanyDTO, CompanyDTO(companyName: data?.labelEn, companyUserId: data?.value).toJson());
-                        }, controller.companyDropdownList)
+                        }, controller.companyDropdownList,selectedItem: controller.selectedCompany.value,isHideRemember: true)
                       },
                     ),
-                  ),
+                  ),),
                   ItemHealthRecordHome(
                     'label_change_password'.tr,
                     "assets/images/settings/ic_change_password.svg",
                     subTitle: 'label_change_your_current_password_with_new_one'.tr,
                     onClickAction: () => {
-                      debugPrint("ItemMyPrescription click"),
                       Get.toNamed(
                         ChangedPasswordPage.PATH,
                       )
@@ -65,7 +63,6 @@ class Settings extends GetView<SettingsController> {
                     "assets/images/settings/ic_delete_account.svg",
                     subTitle: 'label_delete_your_account_permanently'.tr,
                     onClickAction: () => {
-                      debugPrint("ItemMyPrescription click"),
                       Get.toNamed(
                         DeleteAccount.PATH,
                       )

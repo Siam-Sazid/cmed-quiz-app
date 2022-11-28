@@ -134,7 +134,7 @@ class MyHealth extends GetView<MyHealthController> {
                                       Padding(
                                           padding: const EdgeInsets.all(4),
                                           child: Text(
-                                            controller.height.value,
+                                            controller.getHeight(),
                                             style:
                                                 CMEDTextUtils.header1TextStyle,
                                           )),
@@ -144,18 +144,11 @@ class MyHealth extends GetView<MyHealthController> {
                                           "assets/images/healthrecord/ic_blood_group.svg"),
                                       Padding(
                                           padding: const EdgeInsets.all(4),
-                                          child: Text(
-                                            (controller
-                                                        .selectedUserDTO
-                                                        .value
-                                                        .loggedUserProfile
-                                                        ?.bloodGroupDTO
-                                                        ?.labelEn ??
-                                                    "N/A")
-                                                .replaceAll("Unknown", "N/A"),
+                                          child:Obx(() => Text(
+                                            controller.getBloodGroupFromValue(),
                                             style:
                                                 CMEDTextUtils.header1TextStyle,
-                                          )),
+                                          ),),),
                                       SvgPicture.asset(
                                           width: 24,
                                           height: 24,

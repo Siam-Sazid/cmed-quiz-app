@@ -1,19 +1,12 @@
 [
-  {
-    "id": 0,
-    "name": "All",
-    "name_bn": "সকল",
-    "code": "ALL",
-    "code_id": 0,
-    "is_selected": false
-  },
+
   {
     "id": 1,
     "code_id": 1,
     "name": "Blood Pressure",
     "name_bn": "রক্তচাপ",
     "code": "BP",
-    "is_selected": false
+    "is_selected": true
   },
   {
     "id": 2,
@@ -21,7 +14,7 @@
     "name": "Temperature",
     "name_bn": "তাপমাত্রা",
     "code": "TEMP",
-    "is_selected": false
+    "is_selected": true
   },
   {
     "id": 3,
@@ -29,7 +22,7 @@
     "name": "BMI",
     "name_bn": "বিএমআই",
     "code": "BMI",
-    "is_selected": false
+    "is_selected": true
   },
   {
     "id": 4,
@@ -37,7 +30,7 @@
     "name": "Blood Glucose",
     "name_bn": "গ্লুকোজ",
     "code": "BLOOD_SUGAR",
-    "is_selected": false
+    "is_selected": true
   },
   {
     "id": 5,
@@ -45,7 +38,7 @@
     "name": "Pulse Rate",
     "code": "PULSE_RATE",
     "name_bn": "Pulse Rate",
-    "is_selected": false
+    "is_selected": true
   },
   {
     "id": 8,
@@ -53,6 +46,6 @@
     "name": "Oxygen Saturation",
     "name_bn": "অক্সিজেন সেচুরেশন",
     "code": "SpO2",
-    "is_selected": false
+    "is_selected": true
   }
 ]

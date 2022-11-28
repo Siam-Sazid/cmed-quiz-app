@@ -1,5 +1,4 @@
 import 'package:cmed_user_app_flutter/base/base_stateful_widget.dart';
-import 'package:cmed_user_app_flutter/base/base_stateless_widget.dart';
 import 'package:cmed_user_app_flutter/main/healthscreening/domain/dto/screening_report_dto.dart';
 import 'package:cmed_user_app_flutter/utils/color_util.dart';
 import 'package:flutter/material.dart';
@@ -10,8 +9,20 @@ import '../cmed_primary_elevated_button.dart';
 class CMEDScreeningReportFilterBottomSheets extends BaseStatefulWidget {
   Function onClickAction;
   List<ScreeningTypeDTO> list;
+  bool isAllSelected = false;
+  ScreeningTypeDTO header = ScreeningTypeDTO(id: ScreeningTypeDTO.TYPE_ALL_ID, name: "All", nameBn: "সকল", code: "ALL",isSelected: false);
 
-  CMEDScreeningReportFilterBottomSheets(this.onClickAction, this.list, {Key? key});
+  CMEDScreeningReportFilterBottomSheets(this.onClickAction, this.list, {Key? key}){
+    checkIfAllSelected();
+  }
+
+  checkIfAllSelected(){
+    for(ScreeningTypeDTO s in list){
+      isAllSelected = s.isSelected ?? false;
+      if(!isAllSelected)return;
+    }
+    header.isSelected = isAllSelected;
+  }
 
   @override
   State<CMEDScreeningReportFilterBottomSheets> createState() => _CMEDScreeningReportFilterBottomSheetsState();
@@ -57,11 +68,27 @@ class _CMEDScreeningReportFilterBottomSheetsState extends State<CMEDScreeningRep
               const Divider(
                 height: 2,
               ),
+              ItemScreeningType(widget.header, widget.list, (ScreeningTypeDTO data) {
+                for (var element in widget.list) {element.isSelected = data.isSelected;}
+                setState(() {
+                  debugPrint("item change");
+                });
+              }),
+
               Expanded(
                 child: ListView.builder(
                   itemCount: widget.list.length,
                   itemBuilder: (BuildContext context, int index) {
-                    return ItemScreeningType( widget.list[index],  widget.list, () {
+                    return ItemScreeningType(widget.list[index], widget.list, (ScreeningTypeDTO data) {
+                      if (data.isSelected != true) {
+                        widget.header.isSelected = false;
+                      }else {
+                        for(ScreeningTypeDTO s in widget.list){
+                          widget.isAllSelected = s.isSelected ?? false;
+                          if(!widget.isAllSelected)return;
+                        }
+                        widget.header.isSelected = widget.isAllSelected;
+                      }
                       setState(() {
                         debugPrint("item change");
                       });

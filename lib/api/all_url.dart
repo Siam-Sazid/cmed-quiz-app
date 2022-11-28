@@ -1,4 +1,5 @@
 
+import 'package:cmed_user_app_flutter/api/api_constant.dart';
 import 'package:cmed_user_app_flutter/enum/file_upload_enum.dart';
 
 class AllUrl {
@@ -19,6 +20,10 @@ class AllUrl {
 
   static String getProfileUrl(){
     return "api/v6/profiles/me";
+  }
+
+  static String getProfileByUserIdUrl(int? userId){
+    return "api/v6/user/$userId/profiles";
   }
   static String getUpdateProfileUrl(int? id){
     return "api/v6/user/$id/profiles";
@@ -80,8 +85,8 @@ class AllUrl {
     return "api/v6/firebase/token?&token=$fcmToken";
   }
 
-  static String getNotificationListUrl(int userId, int page, int size) {
-    return "api/v1/push-notification/user/$userId?&page=$page&size=$size";
+  static String getNotificationListUrl(int userId, int page, int size, {bool showAvgSpendTime = true, sort = 'id', order = 'desc'}) {
+    return "api/v1/push-notification/user/$userId?&page=$page&showAvgSpendTime=$showAvgSpendTime&size=$size&sort=$sort&order=$order";
   }
 
   static String getNotificationUrl(int id, int userId, {bool showAvgSpendTime = true}) {
@@ -92,8 +97,8 @@ class AllUrl {
     return "api/v1/push-notification/user/$userId/count/unviewed";
   }
 
-  static String updateViewStatus(int userId, {bool viewed = true}) {
-    return "api/v1/push-notification/user/$userId/viewed?viewed=$viewed";
+  static String updateViewStatus(int userId, viewStatus, {bool viewed = true}) {
+    return "api/v1/push-notification/user/$userId/viewed?viewed=$viewed$viewStatus";
   }
 
   //TODO send notification in @Body param
@@ -118,8 +123,8 @@ class AllUrl {
 
   /// Prescription Url starts here
 
-  static String getPrescriptionListUrl(int userId, int page, int size, {fromDate, toDate}) {
-    return "api/v1/prescription/patient/$userId?page=$page&size=$size&from_date=$fromDate&to_date=$toDate";
+  static String getPrescriptionListUrl(int userId, int page, int size, {fromDate, toDate, sort = 'desc'}) {
+    return "api/v1/prescription/patient/$userId?page=$page&size=$size&from_date=$fromDate&to_date=$toDate&sort=$sort";
   }
 
   static String getPrescriptionFileUrl(prescriptionId, token) {
@@ -131,8 +136,8 @@ class AllUrl {
 
   /// Lab Report Url starts here
 
-  static String getLabReportListUrl(int userId, int page, int size, String type, {fromDate, toDate}) {
-    return "api/v1/lab/report/upload?user_id=$userId&file_type=$type&page=$page&size=$size&from_date=$fromDate&to_date=$toDate";
+  static String getLabReportListUrl(int userId, int page, int size, String type, {fromDate, toDate, sort = 'desc'}) {
+    return "api/v1/lab/report/upload?user_id=$userId&file_type=$type&page=$page&size=$size&from_date=$fromDate&to_date=$toDate&sort=$sort";
   }
 
   static String getLabReportInBase64Url(int id) {
@@ -157,12 +162,12 @@ class AllUrl {
 
   /// Measurement Url starts here
 
-  static String getMeasurementsUrl(int userId, int page, int size, {fromDate, toDate}) {
-    return "api/v6/measurements?userId=$userId&page=$page&size=$size&from_date=$fromDate&to_date=$toDate";
+  static String getMeasurementsUrl(int userId, int page, int size, {fromDate, toDate, order = ApiConstant.DESC, typeCodes}) {
+    return "api/v6/measurements?userId=$userId&page=$page&size=$size&from_date=$fromDate&to_date=$toDate&direction=$order&type_codes=$typeCodes";
   }
 
-  static String getMeasurementsByTypeUrl(int userId, int page, int size, type, {fromDate, toDate}) {
-    return "api/v6/measurements?userId=$userId&page=$page&size=$size&from_date=$fromDate&to_date=$toDate&type_codes=$type";
+  static String getMeasurementsByTypeUrl(int userId, int page, int size, types, {fromDate, toDate}) {
+    return "api/v6/measurements?userId=$userId&page=$page&size=$size&from_date=$fromDate&to_date=$toDate&type_codes=$types";
   }
 
   static String getLastMeasurementsUrl(int userId, int page, int size, {fromDate, toDate}) {
@@ -196,7 +201,7 @@ class AllUrl {
   }
 
   static String getFamilyMembersUrl(int userId, int page, int size) {
-    return "api/v6/members/my-family-members?userId=$userId&page=$page&size=$size";
+    return "api/v6/members/my-family-members?user_id=$userId&page=$page&size=$size";
   }
 
   static String getUserByUsernameUrl(String userName) {
@@ -302,15 +307,27 @@ class AllUrl {
   /// Facility Url starts here
 
   static String getFacilitiesUrl(String? query, int page, int size) {
-    return "api/v6/facility?q=$query&page=$page&size=$size";
+    return "api/v6/facility?q=$query&&page=$page&size=$size";
+  }
+
+  static String getFacilitiesUrlByType(String? query, String? type, int page, int size) {
+    return "api/v6/facility/type?q=$query&type=$type&page=$page&size=$size";
   }
 
   static String getFacilitiesByDivisionUrl(String? facilityType,int divisionId, int page, int size) {
     return "api/v6/facility/types?division_id=$divisionId&page=$page&size=$size&types=$facilityType";
   }
 
+  static String getFacilitiesByTypeDivisionUrl(String? query, String? facilityType,int divisionId, int page, int size) {
+    return "api/v6/facility/types?q=$query&division_id=$divisionId&page=$page&size=$size&types=$facilityType";
+  }
+
   static String getFacilitiesByDistrictUrl(String? facilityType,int districtId, int page, int size) {
     return "api/v6/facility/types?district_id=$districtId&page=$page&size=$size&types=$facilityType";
+  }
+
+  static String getFacilitiesByTypeDistrictUrl(String? query, String? facilityType,int districtId, int page, int size) {
+    return "api/v6/facility/types?q=$query&district_id=$districtId&page=$page&size=$size&types=$facilityType";
   }
 
   /// Facility Url ends here

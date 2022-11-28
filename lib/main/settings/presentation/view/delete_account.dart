@@ -56,7 +56,7 @@ class DeleteAccount extends GetView<SettingsController> {
                           padding:
                               EdgeInsets.symmetric(vertical: 8, horizontal: 16),
                           child: Text(
-                            'You wil loose access yo everything from your practo account, including following',
+                            'You will loose access to everything from your Susastho account, including the following:',
                             style: TextStyle(fontWeight: FontWeight.w300),
                           ),
                         ),
@@ -146,7 +146,9 @@ class DeleteAccount extends GetView<SettingsController> {
     // getStorage.write(PrefKey.keyLoggedUserDTO, null);
     // getStorage.write(PrefKey.keySelectedUserDTO, null);
     Future.delayed(Duration.zero, () async {
-      Get.offAllNamed(LoginPage.PATH);
+      Get.offAllNamed(LoginPage.PATH, arguments: [{DELETE_ACCOUNT_INFO: true}]);
     });
   }
+
+  static String DELETE_ACCOUNT_INFO = 'delete_account_info';
 }

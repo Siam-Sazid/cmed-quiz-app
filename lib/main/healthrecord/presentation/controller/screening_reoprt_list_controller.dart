@@ -9,7 +9,9 @@ import 'package:flutter/services.dart';
 import 'package:flutter_downloader/flutter_downloader.dart';
 import 'package:fluttertoast/fluttertoast.dart';
 import 'package:get/get.dart';
+import 'package:get_storage/get_storage.dart';
 import 'package:share_plus/share_plus.dart';
+
 import '../../../../api/all_url.dart';
 import '../../../../api/api_constant.dart';
 import '../../../../base/base_repositroy.dart';
@@ -21,12 +23,13 @@ import '../../../../utils/date_utils.dart';
 import '../../../../utils/file_utils.dart';
 import '../../../fileloader/data/image_upload_download_repository.dart';
 import '../../../healthscreening/domain/dto/screening_report_dto.dart';
-import '../../domain/dto/measurement_dto.dart';
 
 class ScreeningReportListController extends BasePaginationController {
   var screeningReportList = [].obs;
   var screeningTypeList = <ScreeningTypeDTO>[].obs;
   var screeningReportListForPagination = [].obs;
+  var sortItemIndex = 0.obs;
+  var order = OrderEnum.DESC.name.obs;
   final IBaseRepository repository;
   ImageUploadDownloadRepository? uploadDownloadRepository;
   var isDownload = false.obs;
@@ -34,10 +37,10 @@ class ScreeningReportListController extends BasePaginationController {
   String _fileName = "";
   final ReceivePort _port = ReceivePort();
 
-  DateTime fromDate = CustomDateUtils.getThisMonthsFirstDate();
-  DateTime toDate = DateTime.now();
+  DateTime fromDate = CustomDateUtils.getFirstTime(CustomDateUtils.getThisMonthsFirstDate());
+  var toDate = CustomDateUtils.getLastTime(DateTime.now()).obs;
 
-  late int pageNo= 0;
+  late int pageNo = 0;
 
   ScreeningReportListController(
       {required this.repository, this.uploadDownloadRepository});
@@ -46,73 +49,27 @@ class ScreeningReportListController extends BasePaginationController {
   void onInit() {
     super.onInit();
     parseScreeningTypeList();
-    getScreeningReports(
-        fromDate: fromDate.millisecondsSinceEpoch,
-        toDate: toDate.millisecondsSinceEpoch);
-
     _bindBackgroundIsolate();
     FlutterDownloader.registerCallback(downloadCallback, step: 1);
     _prepare();
   }
 
-  getScreeningReports({fromDate, toDate}) {
-    if (isLoading.isTrue) return;
-    isLoading.value = true;
-    repository
-        .receiveData(AllUrl.getMeasurementsUrl(
-            selectedUserDTO.value.loggedUserProfile?.userId ?? 0,
-            ApiConstant.DEFAULT_PAGE_NUMBER,
-            ApiConstant.PAGE_SIZE,
-            fromDate: fromDate,
-            toDate: toDate))
-        .then((value) {
-      isLoading.value = false;
-      var m = (value as List<MeasurementDTO>)
-          .where((element) =>
-              element.measurementTypeCode?.toUpperCase() ==
-                  MeasurementType.BMI.name.toUpperCase() ||
-              element.measurementTypeCode?.toUpperCase() ==
-                  MeasurementType.TEMP.name.toUpperCase() ||
-              element.measurementTypeCode?.toUpperCase() ==
-                  MeasurementType.BP.name.toUpperCase() ||
-              element.measurementTypeCode?.toUpperCase() ==
-                  MeasurementType.SpO2.name.toUpperCase() ||
-              element.measurementTypeCode?.toUpperCase() ==
-                  MeasurementType.BLOOD_SUGAR.name.toUpperCase() ||
-              element.measurementTypeCode?.toUpperCase() ==
-                  MeasurementType.PULSE_RATE.name.toUpperCase())
-          .toList();
-      screeningReportList.clear();
-      screeningReportList.value = m;
-      debugPrint("value:$value");
-    });
-  }
-
   @override
   scrollListener() {
     if (isLoadMore()) {
-      pageNo = pageNo +1;
+      pageNo = pageNo + 1;
       repository
-          .receiveData(AllUrl.getMeasurementsUrl(
-              selectedUserDTO.value.loggedUserProfile?.userId ?? 0,pageNo, ApiConstant.PAGE_SIZE, fromDate: fromDate.millisecondsSinceEpoch, toDate: toDate.millisecondsSinceEpoch)).then((value) {
-        isLoading.value = false;
-        var m = (value as List<MeasurementDTO>)
-            .where((element) =>
-                element.measurementTypeCode?.toUpperCase() ==
-                    MeasurementType.BMI.name.toUpperCase() ||
-                element.measurementTypeCode?.toUpperCase() ==
-                    MeasurementType.TEMP.name.toUpperCase() ||
-                element.measurementTypeCode?.toUpperCase() ==
-                    MeasurementType.BP.name.toUpperCase() ||
-                element.measurementTypeCode?.toUpperCase() ==
-                    MeasurementType.SpO2.name.toUpperCase() ||
-                element.measurementTypeCode?.toUpperCase() ==
-                    MeasurementType.BLOOD_SUGAR.name.toUpperCase() ||
-                element.measurementTypeCode?.toUpperCase() ==
-                    MeasurementType.PULSE_RATE.name.toUpperCase())
-            .toList();
+          .receiveData(
+        AllUrl.getMeasurementsUrl(
+            selectedUserDTO.value.loggedUserProfile?.userId ?? 0, pageNo, ApiConstant.PAGE_SIZE,
+            fromDate: fromDate.millisecondsSinceEpoch,
+            toDate: toDate.value.millisecondsSinceEpoch,
+            typeCodes: _getTypeCodes(),
+            order: order.value),
+      )
+          .then((value) {
         screeningReportListForPagination.clear();
-        screeningReportListForPagination.value = m;
+        screeningReportListForPagination.value = value;
         screeningReportList.addAll(screeningReportListForPagination.value);
         debugPrint("value:$value");
       });
@@ -120,7 +77,7 @@ class ScreeningReportListController extends BasePaginationController {
   }
 
   String getScreeningReportDownloadLink() {
-    return "${Environment.environment?.baseUrl}${AllUrl.getMeasurementReportFileUrl(selectedUserDTO.value.loggedUserProfile?.userId, getStorage.read(PrefKey.keyAccessToken), fromDate.millisecondsSinceEpoch, toDate.millisecondsSinceEpoch, getMeasurementTypeCodes())}";
+    return "${Environment.environment?.baseUrl}${AllUrl.getMeasurementReportFileUrl(selectedUserDTO.value.loggedUserProfile?.userId, getStorage.read(PrefKey.keyAccessToken), fromDate.millisecondsSinceEpoch, toDate.value.millisecondsSinceEpoch, getMeasurementTypeCodes())}";
   }
 
   Future<void> _prepare() async {
@@ -178,7 +135,8 @@ class ScreeningReportListController extends BasePaginationController {
   }
 
   String _getFileName() {
-    _fileName = "${'label_screening_report'.tr}-${selectedUserDTO.value.firstName}-${CustomDateUtils.format(fromDate.millisecondsSinceEpoch, format: CustomDateUtils.DD_MM_YYYY)}-${CustomDateUtils.format(toDate.millisecondsSinceEpoch, format: CustomDateUtils.DD_MM_YYYY)}_${DateTime.now().millisecondsSinceEpoch}.pdf";
+    _fileName =
+        "${'label_screening_report'.tr}-${selectedUserDTO.value.firstName}-${CustomDateUtils.format(fromDate.millisecondsSinceEpoch, format: CustomDateUtils.DD_MM_YYYY)}-${CustomDateUtils.format(toDate.value.millisecondsSinceEpoch, format: CustomDateUtils.DD_MM_YYYY)}_${DateTime.now().millisecondsSinceEpoch}.pdf";
     return _fileName;
   }
 
@@ -226,10 +184,16 @@ class ScreeningReportListController extends BasePaginationController {
           progress == 100) {
         isLoading.value = false;
         if (isDownload.value) {
-          Fluttertoast.showToast(
-              msg: 'msg_download_complete'.tr,
-              backgroundColor: CMEDColor.colorGreen,
-              toastLength: Toast.LENGTH_LONG);
+          if (Platform.isIOS) {
+            Share.shareFiles(
+                ['$_localPath/$_fileName'],subject: 'label_save_to_files'.tr
+            );
+          } else {
+            Fluttertoast.showToast(
+                msg: 'msg_download_complete'.tr,
+                backgroundColor: CMEDColor.colorGreen,
+                toastLength: Toast.LENGTH_LONG);
+          }
           isDownload.value = false;
         } else {
           Share.shareFiles(
@@ -262,12 +226,48 @@ class ScreeningReportListController extends BasePaginationController {
 
   parseScreeningTypeList() {
     _loadScreeningReportType().then((value) => {
-      screeningTypeList.clear(),
-      screeningTypeList.value = ScreeningTypeDTO.listFromJson(jsonDecode(value)),
-    });
+          screeningTypeList.clear(),
+          screeningTypeList.value =
+              ScreeningTypeDTO.listFromJson(jsonDecode(value)),
+          getScreeningReports()
+        });
   }
 
   Future<String> _loadScreeningReportType() async {
     return await rootBundle.loadString('assets/json/screening_type_list.json');
+  }
+
+  void getScreeningReports() {
+    if (isLoading.isTrue) return;
+    isLoading.value = true;
+    pageNo = 0;
+    repository
+        .receiveData(
+      AllUrl.getMeasurementsUrl(
+          selectedUserDTO.value.loggedUserProfile?.userId ?? 0,
+          ApiConstant.DEFAULT_PAGE_NUMBER,
+          ApiConstant.PAGE_SIZE,
+          fromDate: fromDate.millisecondsSinceEpoch,
+          toDate: toDate.value.millisecondsSinceEpoch,
+          typeCodes: _getTypeCodes(),
+          order: order.value),
+    )
+        .then((value) {
+      isLoading.value = false;
+      screeningReportList.clear();
+      screeningReportList.value = value;
+      debugPrint("value:$value");
+    });
+  }
+
+  String _getTypeCodes() {
+    var selectedTypes =
+        screeningTypeList.where((e) => e.isSelected == true).toList();
+    var selectedCodes =
+        selectedTypes.map((e) => e.code?.toUpperCase()).toList();
+    var encodedTypeCodes = Uri.encodeQueryComponent(
+            selectedCodes.toString().replaceAll("[", "").replaceAll("]", ""))
+        .replaceAll("+", "");
+    return encodedTypeCodes;
   }
 }

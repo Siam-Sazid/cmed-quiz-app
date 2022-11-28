@@ -22,9 +22,15 @@ class ProfileRepository extends IProfileRepository{
   }
 
   @override
-  Future receiveData(String param) {
-    // TODO: implement receiveData
-    throw UnimplementedError();
+  Future<UserProfile?> receiveData(String path) async {
+    try{
+      Response<UserProfile?>?response = await provider.receiveData(path);
+      if(response == null || response.status.hasError)return null;
+      return response.body;
+    }catch (e){
+      debugPrint("$e");
+      return null;
+    }
   }
 
   @override

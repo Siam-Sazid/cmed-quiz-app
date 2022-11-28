@@ -6,7 +6,7 @@ import '../cmed_primary_elevated_button.dart';
 
 class CMEDDialogs {
   static void showDoubleButtonDialog(String titleText,
-      {String? positiveButtonText, String? negativeButtonText, Function? onPositiveButtonClick, Function? onNegativeButtonClick, String? centerImageUrl, bool? cancelable = true}) {
+      {String? bodyText, String? positiveButtonText, String? negativeButtonText, Function? onPositiveButtonClick, Function? onNegativeButtonClick, String? centerImageUrl, bool? cancelable = true}) {
     Get.defaultDialog(
         title: titleText,
         radius: 0,
@@ -17,6 +17,7 @@ class CMEDDialogs {
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
             SvgPicture.asset(centerImageUrl ?? ''),
+            Visibility(visible: bodyText?.isNotEmpty ?? false, child: Text(bodyText ?? "", textAlign:  TextAlign.center,)),
             const SizedBox(
               height: 16,
             ),
@@ -65,7 +66,7 @@ class CMEDDialogs {
         ));
   }
 
-  static void showSingleButtonDialog(String titleText, {String? positiveButtonText, String? centerImageUrl, Function? onButtonClick, bool? cancelable = true}) {
+  static void showSingleButtonDialog(String titleText, {String? positiveButtonText, String? centerImageUrl, Function? onButtonClick, bool? cancelable = true, bool? isGoBack = true}) {
     Get.defaultDialog(
         title: titleText,
         barrierDismissible: cancelable ?? true,
@@ -89,7 +90,7 @@ class CMEDDialogs {
                 CMEDPrimaryElevatedButton(
                   positiveButtonText ?? 'label_ok'.tr,
                   () => {
-                    Get.back(),
+                    if(isGoBack ?? true) Get.back(),
                     if (onButtonClick != null) onButtonClick(),
                   },
                   buttonBgColor: Colors.green,

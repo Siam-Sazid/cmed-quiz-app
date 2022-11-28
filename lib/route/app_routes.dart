@@ -27,6 +27,7 @@ import 'package:cmed_user_app_flutter/main/notification/bindings/notification_de
 import 'package:cmed_user_app_flutter/main/notification/presentation/view/notification_details.dart';
 import 'package:cmed_user_app_flutter/main/notification/presentation/view/notification_list.dart';
 import 'package:cmed_user_app_flutter/main/profile/presentation/view/personal_profile_page.dart';
+import 'package:cmed_user_app_flutter/main/settings/presentation/view/settings_page.dart';
 import 'package:get/get.dart';
 import 'package:get_storage/get_storage.dart';
 import 'package:jwt_decode/jwt_decode.dart';
@@ -64,6 +65,7 @@ import '../main/healthrecord/presentation/view/my_health_details.dart';
 import '../main/healthrecord/presentation/view/prescription_details.dart';
 import '../main/healthrecord/presentation/view/prescription_list.dart';
 import '../main/healthrecord/presentation/view/screening_report_list.dart';
+import '../main/healthrecord/presentation/view/screening_report_result_details.dart';
 import '../main/healthscreening/binding/blood_glucose_select_time_period_binding.dart';
 import '../main/healthscreening/binding/bp_input_binding.dart';
 import '../main/healthscreening/binding/oxygen_saturation_input_binding.dart';
@@ -87,7 +89,6 @@ import '../main/search/presentation/view/search_home_page.dart';
 import '../main/search/presentation/view/search_list_page.dart';
 import '../main/settings/bindings/settings_binding.dart';
 import '../main/settings/presentation/view/delete_account.dart';
-import '../main/settings/presentation/view/settings.dart';
 import '../prefkey/pref_key.dart';
 
 class AppRoutes {
@@ -142,6 +143,7 @@ class AppRoutes {
 
     list.add(GetPage(name: ScreeningReportList.PATH, binding: ScreeningReportListBinding(), page: () => ScreeningReportList()));
     list.add(GetPage(name: ScreeningReportDetails.PATH, binding: ScreeningReportDetailsBinding(), page: () => ScreeningReportDetails()));
+    list.add(GetPage(name: ScreeningReportResultDetails.PATH, binding: ScreeningReportDetailsBinding(), page: () => ScreeningReportResultDetails()));
 
     list.add(GetPage(name: MyHealth.PATH, binding: MyHealthBinding(), page: () => MyHealth()));
     list.add(GetPage(name: MyHealthDetails.PATH, binding: MyHealthDetailsBinding(), page: () => MyHealthDetails()));
@@ -153,7 +155,7 @@ class AppRoutes {
 
     list.add(GetPage(name: ContactCMEDPage.PATH, binding: ContactCMEDBinding(), page: () => ContactCMEDPage()));
 
-    list.add(GetPage(name: Settings.PATH, binding: SettingsBinding(), page: () => Settings()));
+    list.add(GetPage(name: SettingsPage.PATH, binding: SettingsBinding(), page: () => SettingsPage()));
     list.add(GetPage(name: ProfileTabHolderPage.PATH, binding: ProfileTabBinding(), page: () => ProfileTabHolderPage()));
 
     list.add(GetPage(name: PersonalProfilePage.PATH, binding: PersonalProfileBinding(), page: () => PersonalProfilePage()));

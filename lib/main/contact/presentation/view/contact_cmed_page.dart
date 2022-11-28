@@ -73,6 +73,8 @@ class ContactCMEDPage extends GetView<ContactCMEDController> {
                             CMEDTextField(
                               'hint_write_your_queries'.tr,
                               textEditingController: controller.queryController,
+                              maxLines: 5,
+                              maxLength: 512,
                               onSaved: (value) {
                                 controller.message = value;
                               },

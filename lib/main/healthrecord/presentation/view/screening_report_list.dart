@@ -1,4 +1,4 @@
-import 'package:cmed_user_app_flutter/main/healthscreening/domain/dto/screening_report_dto.dart';
+import 'package:cmed_user_app_flutter/api/api_constant.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
@@ -9,6 +9,7 @@ import '../../../../widget/cmed_from_to_date_picker.dart';
 import '../../../../widget/cmed_header_with_back.dart';
 import '../../../../widget/cmed_white_elevated_icon_button.dart';
 import '../../../../widget/no_data_available.dart';
+import '../../../masterdata/domain/dto/master_data_dto.dart';
 import '../controller/screening_reoprt_list_controller.dart';
 import 'item_screening_report.dart';
 import 'screening_report_details.dart';
@@ -34,53 +35,59 @@ class ScreeningReportList extends GetView<ScreeningReportListController> {
             Padding(
               padding:
                   const EdgeInsets.symmetric(horizontal: 12.0, vertical: 8),
-              child: CMEDFromToDatePicker(
+              child: Obx(() => CMEDFromToDatePicker(
                 selectFromDate: controller.fromDate,
-                selectToDate: controller.toDate,
+                minFromDate: controller.toDate.value.subtract(const Duration(days: 30)),
+                selectToDate: controller.toDate.value,
                 onSelectFromDate: (data) {
                   DateTime date = data;
                   debugPrint("data: ${(date)}");
                   controller.fromDate = data;
                   controller.pageNo = 0;
                   controller.screeningReportList.clear();
-                  controller.getScreeningReports(
-                      fromDate: CustomDateUtils.getFirstTime(date)
-                          .millisecondsSinceEpoch,
-                      toDate: CustomDateUtils.getLastTime(controller.toDate)
-                          .millisecondsSinceEpoch);
+                  controller.toDate.value =
+                      CustomDateUtils.getLastTime(controller.toDate.value);
+                  controller.fromDate = CustomDateUtils.getFirstTime(date);
+                  controller.getScreeningReports();
                 },
                 onSelectToDate: (data) {
                   DateTime date = data;
                   debugPrint("data: ${(date)}");
-                  controller.toDate = data;
+                  controller.toDate.value = data;
                   controller.pageNo = 0;
                   controller.screeningReportList.clear();
-                  controller.getScreeningReports(
-                      fromDate: CustomDateUtils.getFirstTime(controller.fromDate)
-                          .millisecondsSinceEpoch,
-                      toDate: CustomDateUtils.getLastTime(date)
-                          .millisecondsSinceEpoch);
+                  controller.toDate.value = CustomDateUtils.getLastTime(date);
+                  controller.fromDate =
+                      CustomDateUtils.getFirstTime(controller.fromDate);
+                  controller.getScreeningReports();
                 },
-              ),
+              )),
             ),
-           Obx(() => Visibility(
-              visible: controller.screeningTypeList.isNotEmpty,
-              child: Padding(
-                padding:
-                    const EdgeInsets.symmetric(horizontal: 12.0, vertical: 2),
-                child: CMEDFilteringAndSortOption(
-                    CMEDScreeningReportFilterBottomSheets((){
-                      for(ScreeningTypeDTO s in controller.screeningTypeList){
-                        debugPrint("code: ${s.name} isSelected: ${s.isSelected}");
-                      }
-                    },controller.screeningTypeList),
-                  onClickSortButton: () => {
-                    debugPrint("onClickSortButton click"),
-                  },
-
+            Obx(
+              () => Visibility(
+                visible: controller.screeningTypeList.isNotEmpty,
+                child: Padding(
+                  padding:
+                      const EdgeInsets.symmetric(horizontal: 12.0, vertical: 2),
+                  child: CMEDFilteringAndSortOption(
+                    CMEDScreeningReportFilterBottomSheets(
+                      () {
+                        controller.getScreeningReports();
+                      },
+                      controller.screeningTypeList,
+                    ),
+                    onClickSortButton: (MasterDataDTO data) => {
+                      debugPrint("onClickSortButton click: ${data.type}"),
+                      controller.sortItemIndex.value = data.index ?? 0,
+                      controller.order.value =
+                          OrderEnum.getOrder(data.value).name,
+                      controller.getScreeningReports()
+                    },
+                    selectedItemPosition: controller.sortItemIndex.value,
+                  ),
                 ),
               ),
-            ),),
+            ),
             Obx(
               () => Visibility(
                 visible: controller.isLoading.value ||

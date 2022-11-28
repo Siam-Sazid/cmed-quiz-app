@@ -1,7 +1,6 @@
 import 'package:cmed_user_app_flutter/base/base_stateful_widget.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/svg.dart';
-import '../../../../utils/color_util.dart';
 import '../../../../utils/text_utils.dart';
 import '../../../healthscreening/domain/dto/screening_report_dto.dart';
 
@@ -27,6 +26,16 @@ class _ItemScreeningTypeState extends State<ItemScreeningType> {
         onTap: () => {
           setState(() {
             widget.item.isSelected = !(widget.item.isSelected??false);
+            // if(widget.item.id == ScreeningTypeDTO.TYPE_ALL_ID){
+            //   for (var element in widget.list) {element.isSelected = widget.item.isSelected;}
+            // }else{
+            //   if(!(widget.item.isSelected ?? false)){
+            //
+            //   }
+            // }
+            if( widget.onItemClick!=null) {
+              widget.onItemClick!(widget.item);
+            }
           }),
         },
         child: Row(

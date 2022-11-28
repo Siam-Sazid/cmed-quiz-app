@@ -11,25 +11,31 @@ class CMEDTextField extends BaseStatelessWidget {
   double? headingMargin = 2;
   TextEditingController? textEditingController;
   Function? onSaved;
+  Function? onChanged;
+  int? maxLines;
+  int? maxLength;
   Function? onValidator;
   TextInputType? keyboardType;
   List<TextInputFormatter>? inputFormatters;
-  bool? isReadOnly  = false;
+  bool? isReadOnly = false;
 
-  CMEDTextField(this.hintText,
-      {Key? key,
-      this.prefixIcon,
-      this.suffixIcon,
-      this.textEditingController,
-      this.onSaved,
-      this.onValidator,
-      this.keyboardType,
-      this.inputFormatters,
-      this.verticalMargin,
-      this.headingMargin,
-      this.isReadOnly,
-      })
-      : super(key: key);
+  CMEDTextField(
+    this.hintText, {
+    Key? key,
+    this.prefixIcon,
+    this.suffixIcon,
+    this.textEditingController,
+    this.onSaved,
+    this.onValidator,
+    this.keyboardType,
+    this.inputFormatters,
+    this.verticalMargin,
+    this.headingMargin,
+    this.isReadOnly,
+    this.onChanged,
+    this.maxLines,
+    this.maxLength,
+  }) : super(key: key);
 
   @override
   Widget build(BuildContext context) {
@@ -38,21 +44,29 @@ class CMEDTextField extends BaseStatelessWidget {
 
   Widget _entryField(BuildContext context) {
     return Container(
-      margin:  EdgeInsets.symmetric(vertical: verticalMargin ?? 5),
+      margin: EdgeInsets.symmetric(vertical: verticalMargin ?? 5),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: <Widget>[
-           SizedBox(
-            height:headingMargin ?? 2,
+          SizedBox(
+            height: headingMargin ?? 2,
           ),
           TextFormField(
             readOnly: isReadOnly ?? false,
-            keyboardType: keyboardType??TextInputType.text,
+            keyboardType: keyboardType ?? TextInputType.text,
             inputFormatters: inputFormatters,
             textAlignVertical: TextAlignVertical.center,
-            style: const TextStyle(color: CMEDColor.textFieldTextColor, fontSize: 14),
+            maxLines: maxLines,
+            maxLength: maxLength,
+            style: const TextStyle(
+                color: CMEDColor.textFieldTextColor, fontSize: 14),
             obscureText: false,
             controller: textEditingController,
+            onChanged: (value) {
+              if (onChanged != null) {
+                onChanged!(value);
+              }
+            },
             onSaved: (value) {
               if (onSaved != null) {
                 onSaved!(value!);
@@ -69,7 +83,8 @@ class CMEDTextField extends BaseStatelessWidget {
               hintText: hintText,
               errorMaxLines: 2,
               border: InputBorder.none,
-              hintStyle: const TextStyle(color: CMEDColor.textFieldHintColor, fontSize: 14),
+              hintStyle: const TextStyle(
+                  color: CMEDColor.textFieldHintColor, fontSize: 14),
               prefixIcon: prefixIcon,
               suffixIcon: suffixIcon,
               fillColor: CMEDColor.accentBackgroundColor,

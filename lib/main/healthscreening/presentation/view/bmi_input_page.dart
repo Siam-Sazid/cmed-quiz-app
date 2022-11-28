@@ -8,7 +8,8 @@ import '../../../../utils/text_utils.dart';
 import '../../../../widget/cmed_header_with_back.dart';
 import '../../../../widget/cmed_text_field.dart';
 import '../../../../widget/cmed_white_elevated_button.dart';
-import '../../../healthrecord/presentation/view/screening_report_details.dart';
+import '../../../../widget/dialog/cmed_dialog.dart';
+import '../../../healthrecord/presentation/view/screening_report_result_details.dart';
 import '../controller/bmi_input_controller.dart';
 
 class BmiInputPage extends GetView<BmiInputController> {
@@ -105,7 +106,7 @@ class BmiInputPage extends GetView<BmiInputController> {
                                     height: 4,
                                   ),
                                   CMEDTextField('input_hint_cm'.tr,
-                                      keyboardType: TextInputType.number,
+                                      keyboardType: const TextInputType.numberWithOptions(),
                                       textEditingController: controller
                                           .heightInCentimeterEditTextController,
                                       onSaved: (value) {},
@@ -181,7 +182,7 @@ class BmiInputPage extends GetView<BmiInputController> {
                                         flex: 1,
                                         child: CMEDTextField(
                                             'input_label_hint_height_inch'.tr,
-                                            keyboardType: TextInputType.number,
+                                            keyboardType: const TextInputType.numberWithOptions(),
                                             textEditingController: controller
                                                 .heightInInchEditTextController,
                                             onSaved: (value) {},
@@ -258,9 +259,8 @@ class BmiInputPage extends GetView<BmiInputController> {
                                               BmiUnit.KG.name
                                           ? 'input_hint_kg'.tr
                                           : 'input_hint_lb'.tr,
-                                      keyboardType: TextInputType.number,
-                                      textEditingController:
-                                          controller.weightEditTextController,
+                                      keyboardType: const TextInputType.numberWithOptions(),
+                                      textEditingController: controller.weightEditTextController,
                                       onSaved: (value) {},
                                       onValidator: (value) {
                                     return controller.validateWeight(value!);
@@ -283,7 +283,14 @@ class BmiInputPage extends GetView<BmiInputController> {
                             child: CMEDWhiteElevatedButton(
                               'label_next'.tr,
                               () => {
-                                controller.sendMeasurement(),
+                                if (controller.isValidInput())
+                                  CMEDDialogs.showDoubleButtonDialog(
+                                      'label_measurement_store_warning'.tr,
+                                      bodyText:
+                                      controller.getInputText(),
+                                      onPositiveButtonClick: () => {
+                                        controller.sendMeasurement(),
+                                      }),
                               },
                             ),
                           ),
@@ -294,15 +301,19 @@ class BmiInputPage extends GetView<BmiInputController> {
                       if (controller.isSuccess.value) {
                         Future.delayed(Duration.zero, () async {
                           controller.isSuccess.value = false;
-                          Get.toNamed(ScreeningReportDetails.PATH, arguments: [
-                            {"screeningReport": controller.screeningReport.value}
-                          ]);
+                          Get.offNamed(ScreeningReportResultDetails.PATH,
+                              arguments: [
+                                {
+                                  "screeningReport":
+                                      controller.screeningReport.value
+                                }
+                              ]);
                         });
                       }
                       return Visibility(
                           visible: controller.isLoading.value,
                           child:
-                          const Center(child: CircularProgressIndicator()));
+                              const Center(child: CircularProgressIndicator()));
                     }),
                   ],
                 ),

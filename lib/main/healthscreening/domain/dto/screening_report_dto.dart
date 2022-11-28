@@ -27,6 +27,7 @@ class ScreeningTypeDTO {
     data['is_selected'] = isSelected;
     return data;
   }
-  static List<ScreeningTypeDTO> listFromJson(list) => List<ScreeningTypeDTO>.from(list.map((x) => ScreeningTypeDTO.fromJson(x)));
 
+  static List<ScreeningTypeDTO> listFromJson(list) => List<ScreeningTypeDTO>.from(list.map((x) => ScreeningTypeDTO.fromJson(x)));
+  static int TYPE_ALL_ID = 0;
 }

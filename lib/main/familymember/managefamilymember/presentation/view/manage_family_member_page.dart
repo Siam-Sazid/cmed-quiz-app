@@ -16,41 +16,41 @@ class ManageFamilyMemberPage extends GetView<ManageFamilyMemberController> {
           children: [
             CMEDHeaderWithBack(
               'label_manage_family_member'.tr,
-              onClickAction: () => {
-
-              },
             ),
-
-            Obx(
-                  () => Visibility(
-                    visible: controller.familyMemberList.isNotEmpty,
-                    child: Expanded(
+           Expanded(
                 child: Padding(
-                    padding: const EdgeInsets.all(8.0),
-                    child: ListView.builder(
-                      itemCount: controller.familyMemberList.length,
-                      itemBuilder: (BuildContext context, int index) {
-                        return ItemManageFamilyMember(
-                          controller.familyMemberList[index],
-                        );
-                      },
-                    ),
+                  padding: const EdgeInsets.all(8.0),
+                  child: Stack(children: [
+                   Obx(() =>  Visibility(
+                      visible: controller.familyMemberList.isNotEmpty,
+                      child: ListView.builder(
+                        itemCount: controller.familyMemberList.length,
+                        itemBuilder: (BuildContext context, int index) {
+                          return ItemManageFamilyMember(
+                            controller.familyMemberList[index],
+                          );
+                        },
+                      ),
+                   ), ),
+                    Obx(() => Visibility(visible: controller.isLoading.value, child: const Center(child: CircularProgressIndicator()))),
+                  ]),
                 ),
               ),
-                  ),
+
+            Obx(
+              () => Visibility(
+                  visible: controller.familyMemberList.isEmpty,
+                  child: const SizedBox(
+                    height: 8.0,
+                  )),
             ),
-            Obx(() => Visibility(
-                visible:
-               controller.familyMemberList.isEmpty,
-                child: const SizedBox(
-                  height: 8.0,
-                )),),
-           Obx(() => Visibility(
-                visible:
-                !controller.isLoading.isTrue && controller.familyMemberList.isEmpty,
-                child: NoDataView(
-                  message: 'message_no_family_member'.tr,
-                )),),
+            Obx(
+              () => Visibility(
+                  visible: !controller.isLoading.isTrue && controller.familyMemberList.isEmpty,
+                  child: NoDataView(
+                    message: 'message_no_family_member'.tr,
+                  )),
+            ),
           ],
         ),
       ),

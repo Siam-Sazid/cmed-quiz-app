@@ -87,7 +87,7 @@ class CMEDHeaderWithoutBack extends BaseStatelessWidget {
                     children: [
                       InkWell(
                         onTap: () => {
-                          if (onClickAction != null) {onClickAction!()},
+                         // if (onClickAction != null) {onClickAction!()},
                         },
                         child: Text(
                           selectedUserDTO.phone ?? '',
@@ -96,7 +96,7 @@ class CMEDHeaderWithoutBack extends BaseStatelessWidget {
                       ),
                       InkWell(
                           onTap: () => {
-                                if (onClickAction != null) {onClickAction!()},
+                                //if (onClickAction != null) {onClickAction!()},
                               },
                           child: const SizedBox(
                             width: 4,
@@ -105,11 +105,13 @@ class CMEDHeaderWithoutBack extends BaseStatelessWidget {
                         children: [
                           InkWell(
                             onTap: () => {
-                              if (onClickAction != null) {onClickAction!()},
+                             // if (onClickAction != null) {onClickAction!()},
                             },
-                            child: const Icon(
-                              Icons.arrow_drop_down_outlined,
-                              color: CMEDColor.primaryColor,
+                            child: const SizedBox(
+                              width: 1,
+                              height: 1,
+                              // Icons.arrow_drop_down_outlined,
+                              // color: CMEDColor.primaryColor,
                             ),
                           ),
                         ],

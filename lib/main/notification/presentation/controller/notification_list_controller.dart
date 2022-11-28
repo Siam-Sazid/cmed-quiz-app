@@ -70,7 +70,16 @@ class NotificationListController extends BasePaginationController {
   }
 
   updateViewStatus(unviewedNotificationIds) {
-    repository.updateViewStatus(AllUrl.updateViewStatus(selectedUserDTO.value.loggedUserProfile?.userId ?? -1), {"pushNotificationId": jsonEncode(274)}).then((value) {
+    var ids = unviewedNotificationIds as List<int?>;
+    if(ids.isEmpty) {
+      return;
+    }
+    var s = "";
+    for(var id in ids){
+      s += "&pushNotificationId=$id";
+    }
+
+    repository.updateViewStatus(AllUrl.updateViewStatus(selectedUserDTO.value.loggedUserProfile?.userId ?? -1, s)).then((value) {
       debugPrint("value:$value");
     });
   }

@@ -32,8 +32,8 @@ class ManageFamilyMemberController extends IBaseController {
 
   getFamilyMember({bool? isRefresh = false}) {
     if(isRefresh!=null && isRefresh && isLoading.value)return;
+    isLoading.value=true;
     if(isRefresh!=null && isRefresh){
-      isLoading.value=true;
       isFamilyMemberLoadDone.value = false;
     }
     familyMemberList.clear();
@@ -87,6 +87,7 @@ class ManageFamilyMemberController extends IBaseController {
         }
         isLoading.value=false;
       }
+      familyMemberList.sort((a, b) => (a.firstNameEn??'').compareTo((b.firstNameEn ??'')));
     });
   }
 

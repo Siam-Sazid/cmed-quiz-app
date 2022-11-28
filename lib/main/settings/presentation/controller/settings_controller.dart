@@ -14,6 +14,7 @@ class SettingsController extends IBaseController {
   final IBaseRepository repository;
   var isEligibleForTelemedicine = false.obs;
   var companyDropdownList = <MasterDataDTO>[].obs;
+  var selectedCompany = MasterDataDTO().obs;
   var companyList = <CompanyDTO>[].obs;
 
   var appVersionCode = '2.0.0'.obs;
@@ -24,13 +25,14 @@ class SettingsController extends IBaseController {
   @override
   void onInit() {
     super.onInit();
-    getCompany();
-    AppInfo.getVersionWithBuildNumber().then((value) => {
+    getSelectedCompany();
+    getCompanyList();
+    AppInfo.getVersionNumber().then((value) => {
       appVersionCode.value = value,
     });
   }
 
-  getCompany() {
+  getCompanyList() {
     if (getStorage.read(PrefKey.keyCompanyList) != null) {
       var cList = jsonDecode(getStorage.read(PrefKey.keyCompanyList));
       companyList.clear();
@@ -39,6 +41,17 @@ class SettingsController extends IBaseController {
       for (CompanyDTO c in companyList) {
         companyDropdownList.add(MasterDataDTO(value: c.companyUserId, labelEn: c.companyName));
       }
+    }
+  }
+
+  getSelectedCompany(){
+    if (getStorage.read(PrefKey.keySavedCompanyDTO) != null) {
+      CompanyDTO companyDTO = CompanyDTO.fromJson(getStorage.read(PrefKey.keySavedCompanyDTO));
+      selectedCompany.value = MasterDataDTO(labelEn: companyDTO.companyName,value: companyDTO.companyUserId);
+      getStorage.listenKey(PrefKey.keySavedCompanyDTO, (value) {
+         companyDTO =  CompanyDTO.fromJson(value);
+        selectedCompany.value = MasterDataDTO(labelEn: companyDTO.companyName,value: companyDTO.companyUserId);
+      });
     }
   }
 

@@ -9,20 +9,11 @@ class MasterDataDTO extends BaseDTO {
   String? labelBn;
   int? type;
   int? value;
+  int? index;
   int? gender;
   bool? isSelected;
 
-  MasterDataDTO(
-      {this.id,
-      this.uuid,
-      this.createdAt,
-      this.lastUpdated,
-      this.labelEn,
-      this.labelBn,
-      this.type,
-      this.value,
-      this.gender,
-      this.isSelected});
+  MasterDataDTO({this.id, this.uuid, this.createdAt, this.lastUpdated, this.labelEn, this.labelBn, this.type, this.value, this.index, this.gender, this.isSelected});
 
   MasterDataDTO.fromJson(Map<String, dynamic> json) {
     id = json['id'];
@@ -50,6 +41,5 @@ class MasterDataDTO extends BaseDTO {
     return data;
   }
 
-  static List<MasterDataDTO> listFromJson(list) =>
-      List<MasterDataDTO>.from(list.map((x) => MasterDataDTO.fromJson(x)));
+  static List<MasterDataDTO> listFromJson(list) => List<MasterDataDTO>.from(list.map((x) => MasterDataDTO.fromJson(x)));
 }

@@ -1,5 +1,6 @@
 import 'dart:convert';
 import 'dart:io' as io;
+import 'dart:io';
 
 import 'package:cmed_user_app_flutter/main/healthrecord/domain/dto/get_lab_report_base_64_response_dto.dart';
 import 'package:cmed_user_app_flutter/main/healthrecord/domain/dto/prescription_dto.dart';
@@ -23,8 +24,9 @@ class LabReportDetailsController extends IBaseController {
 
   var labReport = LabReportDTO().obs;
   var title = 'label_lab_report'.tr.obs;
-  var imageUri = ''.obs;
-  var isPreviewAvailable = false.obs;
+  var fileUri = ''.obs;
+  var isImagePreviewAvailable = false.obs;
+  var isPDFPreviewAvailable = false.obs;
 
   final ILabReportBaseRepository repository;
 
@@ -45,25 +47,29 @@ class LabReportDetailsController extends IBaseController {
   void getLabReportFile(int? labReportId) {
     if (isLoading.isTrue || labReportId == null) return;
     isLoading.value = true;
-    repository
-        .receiveLabReportFile(AllUrl.getLabReportInBase64Url(labReportId))
-        .then((value) {
+    repository.receiveLabReportFile(AllUrl.getLabReportInBase64Url(labReportId)).then((value) {
+      if(value == null) {
+        isImagePreviewAvailable.value = false;
+        isPDFPreviewAvailable.value = false;
+        isLoading.value = false;
+        return;
+      }
       writeFile(value);
       debugPrint("request complete");
     });
   }
 
   Future<void> writeFile(value) async {
-    var contentBytes = const Base64Decoder().convert(
-        (base64.normalize((value as GetLabReportBase64ResponseDTO).content!)));
+    var contentBytes = const Base64Decoder().convert((base64.normalize((value as GetLabReportBase64ResponseDTO).content!)));
     const FileSystem fs = LocalFileSystem();
     final Directory tmp = await fs.systemTempDirectory.createTemp('example_');
     var fileExtension =
         labReport.value.fileLink?.replaceAll(RegExp('.*\\.'), '');
     final File outputFile = tmp.childFile("${_getFileName()}$fileExtension");
     await outputFile.writeAsBytes(contentBytes);
-    imageUri.value = outputFile.path;
-    isLoading.value = false;
+    fileUri.value = outputFile.path;
+    isImagePreviewAvailable.value = false;
+    isPDFPreviewAvailable.value = false;
     if (fileExtension?.toLowerCase() == "png" ||
         fileExtension?.toLowerCase() == "jpg" ||
         fileExtension?.toLowerCase() == "jpeg" ||
@@ -71,8 +77,11 @@ class LabReportDetailsController extends IBaseController {
         fileExtension?.toLowerCase() == "webp" ||
         fileExtension?.toLowerCase() == "bmp" ||
         fileExtension?.toLowerCase() == "wbmp") {
-      isPreviewAvailable.value = true;
+      isImagePreviewAvailable.value = true;
+    } else if (fileExtension?.toLowerCase() == "pdf") {
+      isPDFPreviewAvailable.value = true;
     }
+    isLoading.value = false;
     debugPrint(outputFile.path);
   }
 
@@ -91,12 +100,16 @@ class LabReportDetailsController extends IBaseController {
     }
     var file = io.File(fullPath);
     try {
-      var bytes = await io.File(imageUri.value).readAsBytes();
+      var bytes = await io.File(fileUri.value).readAsBytes();
       await file.writeAsBytes(bytes);
-      Fluttertoast.showToast(
-          msg: 'msg_download_complete'.tr,
-          backgroundColor: CMEDColor.colorGreen,
-          toastLength: Toast.LENGTH_LONG);
+      if (Platform.isIOS) {
+        Share.shareFiles([(fileUri.value)], subject: 'label_save_to_files'.tr);
+      } else {
+        Fluttertoast.showToast(
+            msg: 'msg_download_complete'.tr,
+            backgroundColor: CMEDColor.colorGreen,
+            toastLength: Toast.LENGTH_LONG);
+      }
     } catch (e) {
       debugPrint("$e");
     }
@@ -104,7 +117,7 @@ class LabReportDetailsController extends IBaseController {
 
   void share() {
     Share.shareFiles(
-      [(imageUri.value)],
+      [(fileUri.value)],
     );
   }
 

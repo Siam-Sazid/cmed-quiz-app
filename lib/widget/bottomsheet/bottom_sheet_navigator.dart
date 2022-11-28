@@ -1,4 +1,5 @@
 import 'package:cmed_user_app_flutter/main/familymember/domain/dto/family_member_dto.dart';
+import 'package:cmed_user_app_flutter/main/healthrecord/domain/dto/doctor_dto.dart';
 import 'package:cmed_user_app_flutter/main/healthrecord/domain/dto/lab_report_dto.dart';
 import 'package:cmed_user_app_flutter/main/telemedicine/domain/dto/facility_dto.dart';
 import 'package:cmed_user_app_flutter/widget/bottomsheet/lab_report_upload_bottom_sheet.dart';
@@ -12,8 +13,8 @@ import 'cmed_sort_option_bottom_sheet.dart';
 import 'family_member_list_bottom_sheet.dart';
 
 class CMEDBottomSheetNavigator {
-  static void openSortBottomSheet(Function function) {
-    Get.bottomSheet(CMEDSortOptionBottomSheets(function),
+  static void openSortBottomSheet(Function function,{int? selectedItemPosition}) {
+    Get.bottomSheet(CMEDSortOptionBottomSheets(function,selectedItemPosition: selectedItemPosition,),
       // barrierColor: CMEDColor.colorTransparent,
       isDismissible: true,
       elevation: 4,
@@ -45,8 +46,8 @@ class CMEDBottomSheetNavigator {
     );
   }
 
-  static void openCompanySelectionBottomSheet(Function function,List<MasterDataDTO> items) {
-    Get.bottomSheet(CMEDCompanySelectionBottomSheets(items,function),
+  static void openCompanySelectionBottomSheet(Function function,List<MasterDataDTO> items,{ MasterDataDTO? selectedItem,bool? isHideRemember}) {
+    Get.bottomSheet(CMEDCompanySelectionBottomSheets(items,function,selectedItem: selectedItem,isHideRemember: isHideRemember,),
       // barrierColor: CMEDColor.colorTransparent,
       isDismissible: true,
       elevation: 4,
@@ -113,8 +114,8 @@ class CMEDBottomSheetNavigator {
     );
   }
 
-  static void openPrescriptionUploadSheet(Function onUploadClick) {
-    Get.bottomSheet(PrescriptionUploadBottomSheet(onUploadClick:onUploadClick),
+  static void openPrescriptionUploadSheet(Function onUploadClick, List<DoctorDTO> doctors) {
+    Get.bottomSheet(PrescriptionUploadBottomSheet(onUploadClick:onUploadClick, doctors: doctors,),
       // barrierColor: CMEDColor.colorTransparent,
       // isScrollControlled: true,
       isDismissible: true,

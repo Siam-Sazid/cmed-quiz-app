@@ -1,4 +1,5 @@
 import 'dart:convert';
+
 import 'package:cmed_user_app_flutter/api/all_url.dart';
 import 'package:cmed_user_app_flutter/base/base_controller.dart';
 import 'package:cmed_user_app_flutter/enum/gender_enum.dart';
@@ -6,10 +7,12 @@ import 'package:cmed_user_app_flutter/main/auth/login/data/login_repository.dart
 import 'package:cmed_user_app_flutter/main/auth/login/domain/dto/login_response_dto.dart';
 import 'package:cmed_user_app_flutter/main/masterdata/data/master_data_repository.dart';
 import 'package:cmed_user_app_flutter/main/masterdata/domain/dto/master_data_dto.dart';
+import 'package:cmed_user_app_flutter/main/settings/presentation/view/delete_account.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:jwt_decode/jwt_decode.dart';
+
 import '../../../../../prefkey/pref_key.dart';
 import '../../../../../utils/toast_utils.dart';
 import '../../../../masterdata/utils/master_data_constant.dart';
@@ -18,7 +21,6 @@ import '../../domain/dto/user_dto.dart';
 class LoginController extends IBaseController {
   final LoginRepository loginRepository;
   final MasterDataRepository? masterDataRepository;
-
 
   final GlobalKey<FormState> loginFormKey = GlobalKey<FormState>();
   late TextEditingController nameController;
@@ -33,8 +35,14 @@ class LoginController extends IBaseController {
   @override
   void onInit() {
     super.onInit();
-    nameController = TextEditingController(text: kReleaseMode?'':'01682546881');
-    passwordController = TextEditingController(text: kReleaseMode?'':'01682546881');
+    nameController =
+        TextEditingController(text: kReleaseMode ? '' : '01682546881');
+    passwordController =
+        TextEditingController(text: kReleaseMode ? '' : '01682546881');
+  }
+
+  bool getDeleteStatus() {
+    return Get.arguments?[0][DeleteAccount.DELETE_ACCOUNT_INFO] ?? false;
   }
 
   String? validatePhoneNumber(String value) {
@@ -58,7 +66,10 @@ class LoginController extends IBaseController {
     loginFormKey.currentState!.save();
 
     isLoading.value = true;
-    loginRepository.receiveData(AllUrl.getLoginUrl(nameController.text.trim(), passwordController.text.trim())).then((value) {
+    loginRepository
+        .receiveData(AllUrl.getLoginUrl(
+            nameController.text.trim(), passwordController.text.trim()))
+        .then((value) {
       if (value != null) {
         _getMasterData(value);
       } else {
@@ -73,20 +84,41 @@ class LoginController extends IBaseController {
     masterDataRepository?.receiveData(AllUrl.getMasterDataUrl()).then((value) {
       if (value != null) {
         if (value.isNotEmpty) {
-          List<MasterDataDTO>? bloodGroupList = value.where((element) => element.type == MasterDataTypeConstant.TYPE_BLOOD_GROUP).toList();
-          getStorage.write(MasterDataTypeConstant.TYPE_BLOOD_GROUP_KEY, jsonEncode(bloodGroupList));
+          List<MasterDataDTO>? bloodGroupList = value
+              .where((element) =>
+                  element.type == MasterDataTypeConstant.TYPE_BLOOD_GROUP)
+              .toList();
+          getStorage.write(MasterDataTypeConstant.TYPE_BLOOD_GROUP_KEY,
+              jsonEncode(bloodGroupList));
           try {
-            responseDTO.loggedUserProfile?.bloodGroupDTO = bloodGroupList.where((element) => element.value == responseDTO.loggedUserProfile?.bloodGroup).single;
-            GenderEnum genderEnum = GenderEnum.values.where((element) => element.value == responseDTO.loggedUserProfile?.gender).single;
-            responseDTO.loggedUserProfile?.genderDTO = MasterDataDTO(labelEn: genderEnum.genderFull, value: genderEnum.value, labelBn: genderEnum.genderFullBn);
+            responseDTO.loggedUserProfile?.bloodGroupDTO = bloodGroupList
+                .where((element) =>
+                    element.value == responseDTO.loggedUserProfile?.bloodGroup)
+                .single;
+            GenderEnum genderEnum = GenderEnum.values
+                .where((element) =>
+                    element.value == responseDTO.loggedUserProfile?.gender)
+                .single;
+            responseDTO.loggedUserProfile?.genderDTO = MasterDataDTO(
+                labelEn: genderEnum.genderFull,
+                value: genderEnum.value,
+                labelBn: genderEnum.genderFullBn);
           } catch (e) {
             debugPrint("$e");
           }
-          List<MasterDataDTO>? relationList = value.where((element) => element.type == MasterDataTypeConstant.TYPE_RELATION).toList();
-          getStorage.write(MasterDataTypeConstant.TYPE_RELATION_KEY, jsonEncode(relationList));
+          List<MasterDataDTO>? relationList = value
+              .where((element) =>
+                  element.type == MasterDataTypeConstant.TYPE_RELATION)
+              .toList();
+          getStorage.write(MasterDataTypeConstant.TYPE_RELATION_KEY,
+              jsonEncode(relationList));
 
-          List<MasterDataDTO>? occupationList = value.where((element) => element.type == MasterDataTypeConstant.TYPE_OCCUPATION).toList();
-          getStorage.write(MasterDataTypeConstant.TYPE_OCCUPATION_KEY, jsonEncode(occupationList));
+          List<MasterDataDTO>? occupationList = value
+              .where((element) =>
+                  element.type == MasterDataTypeConstant.TYPE_OCCUPATION)
+              .toList();
+          getStorage.write(MasterDataTypeConstant.TYPE_OCCUPATION_KEY,
+              jsonEncode(occupationList));
         }
         _setPreferenceData(responseDTO);
       } else {
@@ -97,20 +129,20 @@ class LoginController extends IBaseController {
     });
   }
 
-
-
   void _setPreferenceData(LoginResponseDTO responseDTO) {
     getStorage.write(PrefKey.keyIsLoggedIn, true);
     getStorage.write(PrefKey.keyAccessToken, responseDTO.accessToken);
     getStorage.write(PrefKey.keyRefreshToken, responseDTO.refreshToken);
-    LoggedUserDTO? loggedUserDTO = LoggedUserDTO.fromJson(Jwt.parseJwt(responseDTO.accessToken ?? ''));
+    LoggedUserDTO? loggedUserDTO =
+        LoggedUserDTO.fromJson(Jwt.parseJwt(responseDTO.accessToken ?? ''));
     loggedUserDTO.loggedUserProfile = responseDTO.loggedUserProfile;
     getStorage.write(PrefKey.keyLoggedUserDTO, loggedUserDTO.toJson());
     getStorage.write(PrefKey.keySelectedUserDTO, loggedUserDTO.toJson());
     if (responseDTO.loggedUserProfile != null) {
-      getStorage.write(PrefKey.keySelectedUserProfileDTO, responseDTO.loggedUserProfile?.toJson());
+      getStorage.write(PrefKey.keySelectedUserProfileDTO,
+          responseDTO.loggedUserProfile?.toJson());
     }
-    Future.delayed(const Duration(milliseconds: 500),() async{
+    Future.delayed(const Duration(milliseconds: 500), () async {
       isSuccess.value = true;
     });
   }

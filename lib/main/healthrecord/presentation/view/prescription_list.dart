@@ -1,4 +1,3 @@
-import 'package:cmed_user_app_flutter/main/healthrecord/domain/dto/doctor_dto.dart';
 import 'package:cmed_user_app_flutter/main/healthrecord/domain/dto/lab_report_dto.dart';
 import 'package:cmed_user_app_flutter/main/healthrecord/domain/dto/prescription_and%20_lab_report_base_dto.dart';
 import 'package:cmed_user_app_flutter/main/healthrecord/presentation/view/lab_report_details.dart';
@@ -11,6 +10,7 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:percent_indicator/linear_percent_indicator.dart';
 
+import '../../../../api/api_constant.dart';
 import '../../../../utils/color_util.dart';
 import '../../../../utils/date_utils.dart';
 import '../../../../utils/text_utils.dart';
@@ -18,6 +18,7 @@ import '../../../../widget/cmed_filtering_and_sort_options.dart';
 import '../../../../widget/cmed_from_to_date_picker.dart';
 import '../../../../widget/cmed_header_with_back.dart';
 import '../../../fileloader/domain/lab_report_prescriptionn_upload_request_dto.dart';
+import '../../../masterdata/domain/dto/master_data_dto.dart';
 import '../../domain/dto/prescription_dto.dart';
 import '../controller/prescription_list_controller.dart';
 import 'item_prescription.dart';
@@ -65,76 +66,75 @@ class PrescriptionList extends GetView<PrescriptionListController> {
                   controller.pageNo = 0;
                   controller.prescriptionList.clear();
                   controller.getPrescriptions(
-                      fromDate: CustomDateUtils.getFirstTime(controller.fromDate)
-                          .millisecondsSinceEpoch,
+                      fromDate:
+                          CustomDateUtils.getFirstTime(controller.fromDate)
+                              .millisecondsSinceEpoch,
                       toDate: CustomDateUtils.getLastTime(date)
                           .millisecondsSinceEpoch);
                 },
               ),
             ),
-            Visibility(
-              visible: false,
-              child: Padding(
-                padding:
-                    const EdgeInsets.symmetric(horizontal: 12.0, vertical: 2),
-                child: CMEDFilteringAndSortOption(
-                  SizedBox(
-                    width: MediaQuery.of(context).size.width,
-                    height: 420,
-                    child: DoctorListBottomSheet(
-                      doctorList: [
-                        DoctorDTO(0, 'Dr. Alamgir', 'CMED', 1234, 0, 'uuid'),
-                        DoctorDTO(1, 'Dr. Mahfuj', 'CMED', 1235, 0, 'uuid'),
-                        DoctorDTO(2, 'Dr. Yeasser', 'CMED', 1236, 0, 'uuid'),
-                      ],
+            Padding(
+              padding:
+                  const EdgeInsets.symmetric(horizontal: 12.0, vertical: 2),
+              child: Obx(() => CMEDFilteringAndSortOption(
+                    SizedBox(
+                      width: MediaQuery.of(context).size.width,
+                      height: 420,
+                      child: DoctorListBottomSheet(
+                        doctorList: controller.doctorList,
+                        doneAction: () {
+                          debugPrint("onClickDoneButton");
+                          controller.applyFilter();
+                        },
+                      ),
                     ),
-                  ),
-                  onClickSortButton: () => {
-                    debugPrint("onClickSortButton click"),
-                  },
-                ),
-              ),
+                    onClickSortButton: (MasterDataDTO data) => {
+                      debugPrint("onClickSortButton click: ${data.type}"),
+                      controller.sortItemIndex.value = data.index ?? 0,
+                      controller.sort.value =
+                          OrderEnum.getOrder(data.value).name,
+                      controller.getPrescriptions(fromDate: controller.fromDate.millisecondsSinceEpoch, toDate: controller.toDate.millisecondsSinceEpoch)
+                    },
+                    selectedItemPosition: controller.sortItemIndex.value,
+                  )),
             ),
-            Obx(
-              () => Visibility(
+            Obx(() => Visibility(
                 visible: controller.isLoading.value ||
-                    controller.prescriptionList.isNotEmpty,
+                    controller.filteredPrescriptionList.isNotEmpty,
                 child: Expanded(
                   child: Stack(
                     children: [
-                      Obx(() {
-                        return ListView.builder(
-                          itemCount: controller.prescriptionList.length,
-                          controller: controller.scrollController,
-                          itemBuilder: (BuildContext context, int index) {
-                            return ItemPrescription(
-                              controller.prescriptionList[index],
-                              onClickAction: () =>
-                              {
-                                controller.prescriptionList[index]
-                                    .getItemType() ==
-                                    PrescriptionAndLabReportBaseDto
-                                        .VIEW_TYPE_PRESCRIPTION
-                                    ? Get.toNamed(PrescriptionDetails.PATH,
-                                    arguments: [
-                                      {
-                                        PRESCRIPTION: controller
-                                            .prescriptionList[index]
-                                        as PrescriptionDTO
-                                      }
-                                    ])
-                                    : Get.toNamed(LabReportDetails.PATH,
-                                    arguments: [
-                                      {
-                                        LAB_REPORT: controller
-                                            .prescriptionList[index]
-                                      }
-                                    ])
-                              },
-                            );
-                          },
-                        );
-                      } ),
+                      ListView.builder(
+                        itemCount: controller.filteredPrescriptionList.length,
+                        controller: controller.scrollController,
+                        itemBuilder: (BuildContext context, int index) {
+                          return ItemPrescription(
+                            controller.filteredPrescriptionList[index],
+                            onClickAction: () => {
+                              controller.filteredPrescriptionList[index]
+                                          .getItemType() ==
+                                      PrescriptionAndLabReportBaseDto
+                                          .VIEW_TYPE_PRESCRIPTION
+                                  ? Get.toNamed(PrescriptionDetails.PATH,
+                                      arguments: [
+                                          {
+                                            PRESCRIPTION: controller
+                                                    .filteredPrescriptionList[
+                                                index] as PrescriptionDTO
+                                          }
+                                        ])
+                                  : Get.toNamed(LabReportDetails.PATH,
+                                      arguments: [
+                                          {
+                                            LAB_REPORT: controller
+                                                .filteredPrescriptionList[index]
+                                          }
+                                        ])
+                            },
+                          );
+                        },
+                      ),
                       Visibility(
                           visible: controller.isLoading.value,
                           child:
@@ -201,7 +201,7 @@ class PrescriptionList extends GetView<PrescriptionListController> {
                         CMEDBottomSheetNavigator.openPrescriptionUploadSheet(
                             (LabReportPrescriptionUploadRequestDTO data) {
                           controller.uploadFile(data);
-                        });
+                        }, controller.doctorList);
                       }, Icons.file_upload_outlined),
                     ),
                   ],

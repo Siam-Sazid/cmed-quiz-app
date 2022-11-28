@@ -9,6 +9,8 @@ class CustomDateUtils {
   static const String DD_MM_YYYY = 'dd MM yyyy';
   static const String DD_MMM_YYYY_HH_MM_A = 'dd MMM yyyy, hh:mm a';
   static const String YYYY_MM_DD_HH_MM = 'yyyy_MM_dd_hh_mm';
+  static const String DD_HH_MM_A = 'dd(hh:mm a)';
+  static const String MMM_YYYY = 'MMM yyyy';
 
   static String format(int? timeInMilliseconds, {String format = DD_MMM_YYYY}) {
     if(timeInMilliseconds == null) return 'N/A';
@@ -54,8 +56,8 @@ class CustomDateUtils {
 
   }
 
-  static DateTime getLastTime(date) {
-    return date.add(const Duration(days: 1)).subtract(const Duration(milliseconds: 1));
+  static DateTime getLastTime(DateTime date) {
+    return DateTime(date.year, date.month, date.day, 23, 59, 59, 999);
   }
 
   static DateTime getFirstTime(DateTime date) {
