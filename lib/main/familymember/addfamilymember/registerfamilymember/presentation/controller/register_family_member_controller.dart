@@ -1,5 +1,6 @@
 import 'dart:convert';
 import 'package:cmed_user_app_flutter/main/familymember/addfamilymember/dto/family_member_otp_response.dart';
+import 'package:date_format/date_format.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:uuid/uuid.dart';
@@ -87,6 +88,16 @@ class RegisterFamilyMemberController extends ManageFamilyMemberController {
     }
   }
 
+  String getBirthDateHint(){
+
+    return _getFormattedDate(birthDate);
+  }
+
+  String _getFormattedDate(DateTime? dateTime) {
+    if(dateTime==null){return 'label_date_of_birth'.tr;}
+    else {return formatDate(dateTime, [dd, ' ', M, ' ', yyyy]);}
+  }
+
   registerFamilyMember() {
     familyMember = FamilyMember(
         uuid: const Uuid().v1(),
@@ -133,6 +144,7 @@ class RegisterFamilyMemberController extends ManageFamilyMemberController {
     isLoading.value = true;
     familyMemberRepository?.addFamilyMember(AllUrl.addFamilyMemberUrl(), dataToSend).then((value) {
       if (value != null && value is FamilyMember) {
+        CMEDToastUtils.showSuccessToast("${value.getFullName()} registered as a family member Successfully!");
         isSuccess.value = true;
         getFamilyMember();
       } else if (value != null && value is int && value == ApiConstant.RESPONSE_CODE_ALREADY_EXIST) {

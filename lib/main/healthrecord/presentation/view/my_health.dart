@@ -73,10 +73,10 @@ class MyHealth extends GetView<MyHealthController> {
                                       ],
                                     ),
                                   ),
-                                  const Spacer(),
-                                  SvgPicture.asset(
-                                      "assets/images/healthrecord/img_human_body.svg"),
-                                  const Spacer(),
+                                  Expanded(
+                                    child: SvgPicture.asset(
+                                        "assets/images/healthrecord/img_human_body.svg"),
+                                  ),
                                   Obx(
                                     () => Column(
                                       children: [

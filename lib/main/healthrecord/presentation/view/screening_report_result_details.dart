@@ -5,10 +5,10 @@ import 'package:cmed_user_app_flutter/utils/text_utils.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:get/get.dart';
+import 'package:marquee/marquee.dart';
 
 import '../../../../widget/cmed__screening_result_header.dart';
 import '../../../../widget/cmed_white_elevated_icon_button.dart';
-import '../../../healthscreening/presentation/view/measurement_selected_options_page.dart';
 import '../controller/screening_report_details_controller.dart';
 
 class ScreeningReportResultDetails
@@ -103,14 +103,21 @@ class ScreeningReportResultDetails
                                                 const Spacer(),
                                                 SvgPicture.asset(
                                                     width: 40,
-                                                    "assets/images/screening/ic_temp.svg"),
+                                                    height: 40,
+                                                    controller
+                                                        .screeningReport.value
+                                                        .getAssetPath()),
                                                 Padding(
                                                   padding:
                                                       const EdgeInsets.all(8),
-                                                  child: Text(
-                                                    '${controller.screeningReport.value.result?.status}',
-                                                    maxLines: 1,
-                                                    textAlign: TextAlign.center,
+                                                  child: SizedBox(
+                                                    height: 20,
+                                                    child: Marquee(
+                                                      crossAxisAlignment: CrossAxisAlignment.center,
+                                                      text: '${controller.screeningReport.value.result?.status}',
+                                                      blankSpace: 20,
+                                                      pauseAfterRound: const Duration(seconds: 2),
+                                                    ),
                                                   ),
                                                 ),
                                                 const Spacer(),
@@ -290,7 +297,7 @@ class ScreeningReportResultDetails
                         Expanded(
                             child: Padding(
                                 padding: const EdgeInsets.symmetric(
-                                    vertical: 4.0, horizontal: 12.0),
+                                    horizontal: 12.0),
                                 child: CMEDWhiteIconElevatedButton(
                                     'label_download'.tr,
                                     () => {controller.download()},
@@ -298,7 +305,7 @@ class ScreeningReportResultDetails
                         Expanded(
                             child: Padding(
                                 padding: const EdgeInsets.symmetric(
-                                    vertical: 4.0, horizontal: 12.0),
+                                    horizontal: 12.0),
                                 child: CMEDWhiteIconElevatedButton(
                                     'label_share'.tr,
                                     () => {controller.shareFile()},

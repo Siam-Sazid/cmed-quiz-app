@@ -28,7 +28,7 @@ abstract class IRemoteDataProvider extends GetConnect implements IDataProvider {
           int updatedAppVersionCode = int.parse(response.headers![versionKey] ?? '1500');
           int currentAppVersionCode = 1000;
           AppInfo.getVersionNumber().then((value) => {
-                currentAppVersionCode = int.parse(value.replaceAll(".", "")),
+                currentAppVersionCode = int.parse((value.replaceAll(".", "")).replaceAll(" - production", "")),
                 showVersionUpdateDialog(updatedAppVersionCode, currentAppVersionCode),
               });
         }

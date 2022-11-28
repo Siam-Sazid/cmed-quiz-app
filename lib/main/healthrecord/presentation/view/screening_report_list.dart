@@ -1,4 +1,6 @@
 import 'package:cmed_user_app_flutter/api/api_constant.dart';
+import 'package:cmed_user_app_flutter/main/healthrecord/domain/dto/measurement_dto.dart';
+import 'package:cmed_user_app_flutter/main/healthrecord/presentation/view/screening_report_ecg_details.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
@@ -103,13 +105,23 @@ class ScreeningReportList extends GetView<ScreeningReportListController> {
                             return ItemScreeningReport(
                               controller.screeningReportList[index],
                               onClickAction: () => {
-                                Get.toNamed(ScreeningReportDetails.PATH,
-                                    arguments: [
-                                      {
-                                        "screeningReport": controller
-                                            .screeningReportList[index]
-                                      }
-                                    ])
+                                if(controller.screeningReportList[index].measurementTypeCodeId == MeasurementType.ECG.value) {
+                                  Get.toNamed(ScreeningReportECGDetails.PATH,
+                                      arguments: [
+                                        {
+                                          "screeningReport": controller
+                                              .screeningReportList[index]
+                                        }
+                                      ])
+                                } else {
+                                  Get.toNamed(ScreeningReportDetails.PATH,
+                                      arguments: [
+                                        {
+                                          "screeningReport": controller
+                                              .screeningReportList[index]
+                                        }
+                                      ])
+                                }
                               },
                             );
                           },

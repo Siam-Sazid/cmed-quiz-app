@@ -6,6 +6,7 @@ import '../../../../common/dto/location_dto.dart';
 
 class MeasurementDTO extends BaseDTO {
   Map<String, dynamic>? inputs;
+  List<Ecgsymps>? ecgsymps;
   String? meta;
   int? outcome;
   int? id;
@@ -42,6 +43,7 @@ class MeasurementDTO extends BaseDTO {
 
   MeasurementDTO(
       {this.inputs,
+        this.ecgsymps,
       this.meta,
       this.outcome,
       this.id,
@@ -78,6 +80,12 @@ class MeasurementDTO extends BaseDTO {
 
   MeasurementDTO.fromJson(Map<String, dynamic> json) {
     inputs = json['inputs'];
+    if (json['ecgsymps'] != null) {
+      ecgsymps = <Ecgsymps>[];
+      json['ecgsymps'].forEach((v) {
+        ecgsymps!.add(Ecgsymps.fromJson(v));
+      });
+    }
     meta = json['meta'];
     outcome = json['outcome'];
     id = json['id'];
@@ -120,6 +128,9 @@ class MeasurementDTO extends BaseDTO {
     final Map<String, dynamic> data = <String, dynamic>{};
     if (inputs != null) {
       data['inputs'] = inputs;
+    }
+    if (ecgsymps != null) {
+      data['ecgsymps'] = ecgsymps!.map((v) => v.toJson()).toList();
     }
     data['meta'] = meta;
     data['outcome'] = outcome;
@@ -174,17 +185,14 @@ class MeasurementDTO extends BaseDTO {
           '${inputs![BPAttribute.SYSTOLIC.name]}/${inputs![BPAttribute.DIASTOLIC.name]} mmHg'
               .replaceAll(".0", "");
     } else if (measurementTypeCodeId == MeasurementType.BMI.value) {
-      value = result?.value?.toStringAsFixed(
-              result?.value?.truncateToDouble() == result?.value ? 0 : 2) ??
-          "";
+      value = '${result?.value?.toStringAsFixed(result?.value?.truncateToDouble() == result?.value ? 0 : 2) ?? ""} kg/m\u00B2';
     } else if (measurementTypeCodeId == MeasurementType.BLOOD_SUGAR.value) {
       value = '${inputs![BloodGlucoseAttribute.SUGAR.name]} mmol/L';
     } else if (measurementTypeCodeId == MeasurementType.TEMP.value) {
       value = '${inputs![TemperatureAttribute.TEMP.name]}\u2109';
     } else if (measurementTypeCodeId == MeasurementType.PULSE_RATE.value) {
       value = '${inputs![PulseAttribute.PULSE_RATE.name]} bpm';
-    } else if (measurementTypeCodeId ==
-        MeasurementType.RESPIRATION_RATE.value) {
+    } else if (measurementTypeCodeId == MeasurementType.RESPIRATION_RATE.value) {
       value = '${inputs!["RESPIRATION_RATE"]}'.replaceAll(".0", "");
     } else if (measurementTypeCodeId == MeasurementType.ECG.value) {
     } else if (measurementTypeCodeId == MeasurementType.SpO2.value) {
@@ -241,7 +249,7 @@ class MeasurementDTO extends BaseDTO {
     if (measurementTypeCodeId == MeasurementType.BP.value) {
       unit = 'mmHg';
     } else if (measurementTypeCodeId == MeasurementType.BMI.value) {
-      unit = 'Ratio';
+      unit = 'kg/m\u00B2';
     } else if (measurementTypeCodeId == MeasurementType.BLOOD_SUGAR.value) {
       unit = 'mmol/L';
     } else if (measurementTypeCodeId == MeasurementType.TEMP.value) {
@@ -360,7 +368,7 @@ class MeasurementDTO extends BaseDTO {
                   : 2) ??
           "";
     } else if (measurementTypeCodeId == MeasurementType.BMI.value) {
-      value ="${Utils.getFeetFromCentimeter(inputs![BmiAttribute.HEIGHT.name])}' ${Utils.getInchFromCentimeter(inputs![BmiAttribute.HEIGHT.name]).toStringAsFixed(1)}''".replaceAll(".00", "");
+      value ="${Utils.getFeetFromCentimeter(inputs![BmiAttribute.HEIGHT.name])}' ${Utils.getInchFromCentimeter(inputs![BmiAttribute.HEIGHT.name]).toStringAsFixed(1)}''".replaceAll(".00", "").replaceAll(".0", "");
     } else if (measurementTypeCodeId == MeasurementType.SpO2.value) {
       value = inputs![SPO2Attribute.SPO2.name]?.toStringAsFixed(
               inputs![SPO2Attribute.SPO2.name]?.truncateToDouble() ==
@@ -649,4 +657,49 @@ enum GlucoseTag {
   const GlucoseTag(this.tagId);
 
   final int tagId;
+}
+
+class Ecgsymps {
+  String? name;
+  String? sympNameBn;
+  String? suggestion;
+  String? suggestionBn;
+  String? sympDesc;
+  String? sympDescBn;
+  String? colorCode;
+  String? sympcode;
+
+  Ecgsymps(
+      {this.name,
+        this.sympNameBn,
+        this.suggestion,
+        this.suggestionBn,
+        this.sympDesc,
+        this.sympDescBn,
+        this.colorCode,
+        this.sympcode});
+
+  Ecgsymps.fromJson(Map<String, dynamic> json) {
+    name = json['name'];
+    sympNameBn = json['symp_name_bn'];
+    suggestion = json['suggestion'];
+    suggestionBn = json['suggestion_bn'];
+    sympDesc = json['symp_desc'];
+    sympDescBn = json['symp_desc_bn'];
+    colorCode = json['color_code'];
+    sympcode = json['sympcode'];
+  }
+
+  Map<String, dynamic> toJson() {
+    final Map<String, dynamic> data = new Map<String, dynamic>();
+    data['name'] = this.name;
+    data['symp_name_bn'] = this.sympNameBn;
+    data['suggestion'] = this.suggestion;
+    data['suggestion_bn'] = this.suggestionBn;
+    data['symp_desc'] = this.sympDesc;
+    data['symp_desc_bn'] = this.sympDescBn;
+    data['color_code'] = this.colorCode;
+    data['sympcode'] = this.sympcode;
+    return data;
+  }
 }

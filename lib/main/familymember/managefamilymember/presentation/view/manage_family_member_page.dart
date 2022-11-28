@@ -1,9 +1,11 @@
 import 'package:cmed_user_app_flutter/main/familymember/managefamilymember/presentation/controller/manage_family_member_controller.dart';
+import 'package:cmed_user_app_flutter/main/familymember/managefamilymember/presentation/view/edit_family_member_page.dart';
 import 'package:cmed_user_app_flutter/main/familymember/managefamilymember/presentation/view/item_manage_family_member.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import '../../../../../widget/cmed_header_with_back.dart';
 import '../../../../../widget/no_data_available.dart';
+import '../../../domain/dto/family_member_dto.dart';
 
 class ManageFamilyMemberPage extends GetView<ManageFamilyMemberController> {
   static String PATH = '/manage_family_member_page';
@@ -28,6 +30,15 @@ class ManageFamilyMemberPage extends GetView<ManageFamilyMemberController> {
                         itemBuilder: (BuildContext context, int index) {
                           return ItemManageFamilyMember(
                             controller.familyMemberList[index],
+                            onClickAction: (FamilyMember familyMember){
+                           Get.toNamed(EditFamilyMemberPage.PATH,arguments: [{FAMILY_MEMBER_ARGUMENT:familyMember}])?.then((data) => {
+                           if(data!=null && data is bool){
+                               debugPrint("data: $data"),
+                           controller.getFamilyMember(isRefresh: false),
+                            }
+                           });
+
+                            },
                           );
                         },
                       ),

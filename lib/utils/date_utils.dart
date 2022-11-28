@@ -9,7 +9,7 @@ class CustomDateUtils {
   static const String DD_MM_YYYY = 'dd MM yyyy';
   static const String DD_MMM_YYYY_HH_MM_A = 'dd MMM yyyy, hh:mm a';
   static const String YYYY_MM_DD_HH_MM = 'yyyy_MM_dd_hh_mm';
-  static const String DD_HH_MM_A = 'dd(hh:mm a)';
+  static const String HH_MM_A = '(hh:mm a)';
   static const String MMM_YYYY = 'MMM yyyy';
 
   static String format(int? timeInMilliseconds, {String format = DD_MMM_YYYY}) {
@@ -20,7 +20,21 @@ class CustomDateUtils {
   static String getYearMonthDayFromLong(int? timeInMilliseconds) {
     if(timeInMilliseconds == null) return 'N/A';
     DateTime dateTime = DateTime.fromMillisecondsSinceEpoch(timeInMilliseconds);
-    return "${AgeCalculator.age(dateTime).years}Y ${AgeCalculator.age(dateTime).months}M ${AgeCalculator.age(dateTime).days}D";
+
+    var age = "";
+    "${AgeCalculator.age(dateTime).years}Y ${AgeCalculator.age(dateTime).months}M ${AgeCalculator.age(dateTime).days}D";
+
+    if(AgeCalculator.age(dateTime).years > 0) {
+      age += "${AgeCalculator.age(dateTime).years}Y";
+    }
+    if(AgeCalculator.age(dateTime).months > 0) {
+      age += " ${AgeCalculator.age(dateTime).months}M";
+    }
+    if(AgeCalculator.age(dateTime).days > 0 || age.isEmpty) {
+      age += " ${AgeCalculator.age(dateTime).days}D";
+    }
+
+    return age.trim();
   }
 
   static String getYearFromLong(int? timeInMilliseconds) {

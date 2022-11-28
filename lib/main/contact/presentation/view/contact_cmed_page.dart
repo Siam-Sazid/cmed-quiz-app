@@ -114,7 +114,7 @@ class ContactCMEDPage extends GetView<ContactCMEDController> {
                               child: Padding(
                                   padding: EdgeInsets.only(left: 8),
                                   child: Text(
-                                      "House# 460, 4Th Floor, Road#31, New DOHS, Mohakhali, Dhaka-1206.")))
+                                      "House# 460, 4th Floor, Road#31, New DOHS, Mohakhali, Dhaka-1206.")))
                         ],
                       ),
                       const SizedBox(
