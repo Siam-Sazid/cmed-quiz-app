@@ -122,7 +122,7 @@ class LabReportDetailsController extends IBaseController {
   }
 
   String _getFileName() {
-    return "${loggedUserDTO?.firstName}-${labReport.value.labName}-${labReport.value.reportName}-${CustomDateUtils.format(labReport.value.createdAt, format: CustomDateUtils.YYYY_MM_DD_HH_MM)}."
+    return "${loggedUserDTO?.firstName}-${labReport.value.labName}-${labReport.value.reportName}-${CustomDateUtils.format(labReport.value.createdAt, format: CustomDateUtils.DD_MM_YYYY).replaceAll(" ", "_ ")}."
         .replaceAll('null', '')
         .replaceAll("__", "_");
   }
