@@ -19,21 +19,21 @@ void processNotification(RemoteMessage message) {
   debugPrint(message.data.toString());
   var measurementNotification = NotificationDTO(
     title: message.data['title'],
-    description: message.data['title'],
+    description: message.data['message'],
     type: message.data['type'],
     titleIconUrl: message.data['imageUrl'],
   );
   var notification = NotificationDTO(
-    id: int.parse(message.data['PUSH_NOTIFICATION_ID'] ?? '0'),
+    id: int.parse(message.data['PUSH_NOTIFICATION_ID'] ?? '-1'),
     title: message.data['TITLE'],
     description: message.data['BODY'],
     titleIconUrl: message.data['IMAGE_URL'],
   );
 
-  if(notification.id != null) {
-    showFlutterNotification(notification);
-  } else {
+  if(notification.id == -1) {
     showFlutterNotification(measurementNotification);
+  } else {
+    showFlutterNotification(notification);
   }
 }
 
@@ -47,7 +47,6 @@ void showFlutterNotification(NotificationDTO notification) {
         channel.id,
         channel.name,
         channelDescription: channel.description,
-        // TODO add a proper drawable resource to android, for now using
         //      one that already exists in example app.
         icon: 'ic_notification',
       ),
