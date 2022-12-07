@@ -4,6 +4,7 @@ import 'package:cmed_user_app_flutter/prefkey/pref_key.dart';
 import 'package:firebase_core/firebase_core.dart';
 import 'package:firebase_messaging/firebase_messaging.dart';
 import 'package:flutter/foundation.dart';
+import 'package:flutter_local_notifications/flutter_local_notifications.dart';
 import 'package:get_storage/get_storage.dart';
 import 'package:logger/logger.dart';
 
