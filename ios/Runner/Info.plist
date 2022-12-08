@@ -42,11 +42,11 @@
 		</dict>
 	</dict>
 	<key>NSCameraUsageDescription</key>
-	<string>Please grant camera access to capture your picture using camera. We don&apos;t share this data to any third party.</string>
+	<string>Please grant camera access to capture your picture using camera. We don't share this data to any third party.</string>
 	<key>NSMicrophoneUsageDescription</key>
-	<string>Please grant microphone access. We don&apos;t share this data to any third party.</string>
+	<string>Please grant microphone access. We don't share this data to any third party.</string>
 	<key>NSPhotoLibraryUsageDescription</key>
-	<string>Please grant photo gallery access to select your picture from gallery. We don&apos;t share this data  to any third party.</string>
+	<string>Please grant photo gallery access to select your picture from gallery. We don't share this data  to any third party.</string>
 	<key>UIBackgroundModes</key>
 	<array>
 		<string>fetch</string>
@@ -71,7 +71,5 @@
 	<false/>
 	<key>io.flutter.embedded_views_preview</key>
 	<string>yes</string>
-	<key>FirebaseMessagingAutoInitEnabled</key>
-	<false/>
 </dict>
 </plist>
