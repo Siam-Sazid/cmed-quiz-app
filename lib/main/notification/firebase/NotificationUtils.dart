@@ -62,6 +62,13 @@ void showFlutterNotification(NotificationDTO notification) {
         //      one that already exists in example app.
         icon: 'ic_notification',
       ),
+      iOS: DarwinNotificationDetails(
+        presentAlert: true,
+        presentBadge: true,
+        presentSound: true,
+        interruptionLevel: InterruptionLevel.timeSensitive,
+        subtitle: notification.subTitle
+      ),
     ),
   );
 }
