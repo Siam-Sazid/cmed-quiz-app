@@ -43,9 +43,8 @@ class LoginPage extends GetView<LoginController> {
                   mainAxisAlignment: MainAxisAlignment.start,
                   children: [
                     const SizedBox(
-                      height: 16,
+                      height: 64,
                     ),
-
                     Stack(
                       children: [
                         Visibility(
@@ -78,8 +77,7 @@ class LoginPage extends GetView<LoginController> {
                         Align(
                           alignment: Alignment.center,
                           child: SvgPicture.asset(
-                            height: 130.0,
-                            // width : 120.0,
+                            height: 64.0,
                             "assets/images/logo.svg",
                             alignment: Alignment.center,
                           ),
@@ -87,7 +85,7 @@ class LoginPage extends GetView<LoginController> {
                       ],
                     ),
                     const SizedBox(
-                      height: 24.0,
+                      height: 48.0,
                     ),
                     Row(
                       children: [
@@ -172,7 +170,7 @@ class LoginPage extends GetView<LoginController> {
                       ),
                     ),
                     const SizedBox(
-                      height: 24.0,
+                      height: 48.0,
                     ),
                     Padding(
                       padding: const EdgeInsets.symmetric(

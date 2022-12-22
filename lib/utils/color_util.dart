@@ -1,22 +1,22 @@
 import 'package:flutter/material.dart';
 
 class CMEDColor {
-  static const primaryColor = Color(0xFF006FC7);
-  static const primaryColorWithFiftyPercentOpacity = Color(0x80006FC7);
+  static const primaryColor = Color(0xFF146F36);
+  static const primaryColorWithFiftyPercentOpacity = Color(0x803AAA35);
   static const whiteColor = Color(0xFFFFFFFF);
   static const cardBgColor = Color(0xFFFFFFFF);
   static const selectedItemColor = Color(0xFFE8F6FE);
   static const colorTransparent = Colors.transparent;
   static const colorGray = Colors.grey;
   static const disableColor =  Color(0xFFE0E0E0);
-  static const cardShadowColor = Color(0xFF006FC7);
-  static const cardBorderColor = Color(0xFF9ACDEB);
+  static const cardShadowColor = Color(0xFFD6FAD5);
+  static const  cardBorderColor = Color(0xFFD6FAD5);
   static const datePickerBgColor = Color(0xFFE8F6FE);
   static const datePickerTextColor = Color(0xFF808080);
   static const blackColor = Color(0xFF000000);
   static const backgroundColor = Color(0xFFF8FAFA);
   static const accentBackgroundColor = Color(0xFFD4E7F6);
-  static const textFieldIconColor = Color(0xFF006FC7);
+  static const textFieldIconColor = Color(0xFF3BAA34);
   static const textFieldHintColor = Color(0xFF808080);
   static const textFieldTextColor = Color(0xFF1F1F1F);
   static const colorGreen = Color(0xFF00C853);

@@ -82,7 +82,7 @@ class HomePage extends GetView<HomeController> {
                                   ItemHomeHeaderCard(
                                       "Blood Group",
                                       "assets/images/home/ic_blood_group.svg",
-                                      "assets/images/home/blood_circle.svg",
+                                      "assets/images/home/circle_for_profile.svg",
                                       subTitle:
                                           controller.getBloodGroupFromValue()),
                                   Visibility(
@@ -92,7 +92,7 @@ class HomePage extends GetView<HomeController> {
                                     child: ItemHomeHeaderCard(
                                       "Pregnancy",
                                       "assets/images/home/ic_pregnant.svg",
-                                      "assets/images/home/pregnancy_circle.svg",
+                                      "assets/images/home/circle_for_profile.svg",
                                       subTitle: (controller
                                                   .currentSelectedUser
                                                   .value
@@ -106,7 +106,7 @@ class HomePage extends GetView<HomeController> {
                                   ItemHomeHeaderCard(
                                     "Diabetes",
                                     "assets/images/home/ic_diabetes.svg",
-                                    "assets/images/home/d_circle.svg",
+                                    "assets/images/home/circle_for_profile.svg",
                                     subTitle: (controller
                                                 .currentSelectedUser
                                                 .value
@@ -119,7 +119,7 @@ class HomePage extends GetView<HomeController> {
                                   ItemHomeHeaderCard(
                                     "Hypertension",
                                     "assets/images/home/ic_hypertensive.svg",
-                                    "assets/images/home/h_circle.svg",
+                                    "assets/images/home/circle_for_profile.svg",
                                     subTitle: (controller
                                                 .currentSelectedUser
                                                 .value
@@ -136,7 +136,7 @@ class HomePage extends GetView<HomeController> {
                                     child: ItemHomeHeaderCard(
                                       "Asthma",
                                       "assets/images/home/ic_home_asthma.svg",
-                                      "assets/images/home/asthma_circle.svg",
+                                      "assets/images/home/circle_for_profile.svg",
                                       subTitle: (controller
                                           .currentSelectedUser
                                           .value
@@ -154,7 +154,7 @@ class HomePage extends GetView<HomeController> {
                                     child: ItemHomeHeaderCard(
                                       "COPD",
                                       "assets/images/home/ic_home_copd.svg",
-                                      "assets/images/home/copd_circle.svg",
+                                      "assets/images/home/circle_for_profile.svg",
                                       subTitle: (controller
                                           .currentSelectedUser
                                           .value
@@ -175,7 +175,7 @@ class HomePage extends GetView<HomeController> {
                                     child: ItemHomeHeaderCard(
                                       "CKD",
                                       "assets/images/home/ic_home_ckd.svg",
-                                      "assets/images/home/ckd_circle.svg",
+                                      "assets/images/home/circle_for_profile.svg",
                                       subTitle: (controller
                                           .currentSelectedUser
                                           .value
@@ -196,7 +196,7 @@ class HomePage extends GetView<HomeController> {
                                     child: ItemHomeHeaderCard(
                                       "Heart Disease",
                                       "assets/images/home/ic_home_heart_disease.svg",
-                                      "assets/images/home/heart_disease_circle.svg",
+                                      "assets/images/home/circle_for_profile.svg",
                                       subTitle: (controller
                                           .currentSelectedUser
                                           .value
@@ -214,7 +214,7 @@ class HomePage extends GetView<HomeController> {
                                     child: ItemHomeHeaderCard(
                                       "Stroke",
                                       "assets/images/home/ic_home_stroke.svg",
-                                      "assets/images/home/stroke_circle.svg",
+                                      "assets/images/home/circle_for_profile.svg",
                                       subTitle: (controller
                                           .currentSelectedUser
                                           .value
@@ -232,7 +232,7 @@ class HomePage extends GetView<HomeController> {
                                     child: ItemHomeHeaderCard(
                                       "Cancer",
                                       "assets/images/home/ic_home_cancer.svg",
-                                      "assets/images/home/cancer_circle.svg",
+                                      "assets/images/home/circle_for_profile.svg",
                                       subTitle: (controller
                                                   .currentSelectedUser
                                                   .value
@@ -250,7 +250,7 @@ class HomePage extends GetView<HomeController> {
                                     child: ItemHomeHeaderCard(
                                       "Disability",
                                       "assets/images/home/ic_home_disable.svg",
-                                      "assets/images/home/disable_circle.svg",
+                                      "assets/images/home/circle_for_profile.svg",
                                       subTitle: (controller
                                                   .currentSelectedUser
                                                   .value
@@ -691,7 +691,7 @@ class HomePage extends GetView<HomeController> {
                               ),
                               Container(
                                 padding: const EdgeInsets.symmetric(
-                                    vertical: 8, horizontal: 64),
+                                    vertical: 8, horizontal: 28),
                                 decoration: BoxDecoration(
                                     color: CMEDColor.whiteColor,
                                     borderRadius: BorderRadius.circular(4.0)),
