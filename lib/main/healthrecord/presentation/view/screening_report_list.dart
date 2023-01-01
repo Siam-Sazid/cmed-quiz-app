@@ -39,7 +39,6 @@ class ScreeningReportList extends GetView<ScreeningReportListController> {
                   const EdgeInsets.symmetric(horizontal: 12.0, vertical: 8),
               child: Obx(() => CMEDFromToDatePicker(
                 selectFromDate: controller.fromDate,
-                minFromDate: controller.toDate.value.subtract(const Duration(days: 30)),
                 selectToDate: controller.toDate.value,
                 onSelectFromDate: (data) {
                   DateTime date = data;
@@ -59,8 +58,7 @@ class ScreeningReportList extends GetView<ScreeningReportListController> {
                   controller.pageNo = 0;
                   controller.screeningReportList.clear();
                   controller.toDate.value = CustomDateUtils.getLastTime(date);
-                  controller.fromDate =
-                      CustomDateUtils.getFirstTime(controller.fromDate);
+                  controller.fromDate = CustomDateUtils.getFirstTime(controller.fromDate);
                   controller.getScreeningReports();
                 },
               )),
