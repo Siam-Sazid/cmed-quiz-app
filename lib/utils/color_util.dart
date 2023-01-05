@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 class CMEDColor {
   static const primaryColor = Color(0xFF146F36);
   static const primaryColorWithFiftyPercentOpacity = Color(0x803AAA35);
+  static const textFieldColor = Color(0xFFD6FAD5);
   static const whiteColor = Color(0xFFFFFFFF);
   static const cardBgColor = Color(0xFFFFFFFF);
   static const selectedItemColor = Color(0xFFE8F6FE);

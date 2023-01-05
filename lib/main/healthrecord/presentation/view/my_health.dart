@@ -37,7 +37,7 @@ class MyHealth extends GetView<MyHealthController> {
                   children: [
                     Expanded(
                       child: Card(
-                        color: CMEDColor.accentBackgroundColor,
+                        color: CMEDColor.textFieldColor.withOpacity(0.7),
                         child: Padding(
                           padding: const EdgeInsets.all(4),
                           child: Column(

@@ -45,7 +45,7 @@ class ItemMyHealthMeasurement extends StatelessWidget {
                 ],
               ),
               Center(
-                child: SvgPicture.asset("assets/images/healthrecord/img_my_health_measurement_graph.svg"),
+                child: Image.asset("assets/images/healthrecord/img_my_health_measurement_graph.png"),
               ),
               Row(
                 crossAxisAlignment: CrossAxisAlignment.start,

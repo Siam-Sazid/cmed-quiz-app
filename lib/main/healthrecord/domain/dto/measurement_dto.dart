@@ -492,13 +492,13 @@ class MeasurementDTO extends BaseDTO {
   String getAssetPath() {
     var path = "";
     if (measurementTypeCodeId == MeasurementType.BP.value) {
-      path = "assets/images/screening/ic_bp.svg";
+      path = "assets/images/measurement/bp.svg";
     } else if (measurementTypeCodeId == MeasurementType.BMI.value) {
-      path = "assets/images/screening/ic_bmi.svg";
+      path = "assets/images/measurement/bmi.svg";
     } else if (measurementTypeCodeId == MeasurementType.BLOOD_SUGAR.value) {
-      path = "assets/images/screening/ic_glu.svg";
+      path = "assets/images/measurement/glucose.svg";
     } else if (measurementTypeCodeId == MeasurementType.TEMP.value) {
-      path = "assets/images/screening/ic_temp.svg";
+      path = "assets/images/measurement/temp.svg";
     } else if (measurementTypeCodeId == MeasurementType.PULSE_RATE.value) {
       path = "assets/images/screening/ic_pulse.svg";
     } else if (measurementTypeCodeId ==
@@ -507,7 +507,7 @@ class MeasurementDTO extends BaseDTO {
     } else if (measurementTypeCodeId == MeasurementType.ECG.value) {
       path = "assets/images/screening/ic_ecg.svg";
     } else if (measurementTypeCodeId == MeasurementType.SpO2.value) {
-      path = "assets/images/screening/ic_spo2.svg";
+      path = "assets/images/measurement/oxygen.svg";
     } else if (measurementTypeCodeId == MeasurementType.MUAC.value) {
       path = "assets/images/screening/ic_muac.svg";
     } else if (measurementTypeCodeId == MeasurementType.HFA.value) {
