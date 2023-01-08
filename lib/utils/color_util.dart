@@ -16,7 +16,7 @@ class CMEDColor {
   static const datePickerTextColor = Color(0xFF808080);
   static const blackColor = Color(0xFF000000);
   static const backgroundColor = Color(0xFFF8FAFA);
-  static const accentBackgroundColor = Color(0xFFD4E7F6);
+  static const accentBackgroundColor = Color(0xFFD6FAD5);
   static const textFieldIconColor = Color(0xFF3BAA34);
   static const textFieldHintColor = Color(0xFF808080);
   static const textFieldTextColor = Color(0xFF1F1F1F);
