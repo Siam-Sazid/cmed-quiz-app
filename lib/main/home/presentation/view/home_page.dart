@@ -436,7 +436,7 @@ class HomePage extends GetView<HomeController> {
                                 padding: const EdgeInsets.all(16),
                                 decoration: BoxDecoration(
                                   borderRadius: BorderRadius.circular(4),
-                                  color: CMEDColor.colorDarkBlue,
+                                  color: CMEDColor.colorDarkGreen,
                                 ),
                                 child: Column(
                                   crossAxisAlignment: CrossAxisAlignment.start,

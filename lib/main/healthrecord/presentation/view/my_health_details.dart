@@ -15,8 +15,8 @@ class MyHealthDetails extends GetView<MyHealthDetailsController> {
   static String PATH = '/my_health_details';
 
   List<Color> gradientColors = [
-    const Color(0xff23b6e6),
-    const Color(0xff02d39a),
+    const Color(0xff02eae2),
+    const Color(0xff3bcb35),
   ];
 
   @override

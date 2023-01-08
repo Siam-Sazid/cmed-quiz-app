@@ -25,6 +25,7 @@ class CMEDColor {
   static const colorRedText = Color(0xFFF63C4B);
   static const colorYellow = Color(0xFFF9B326);
   static const colorDarkBlue = Color(0xFF000A3D);
+  static const colorDarkGreen = Color(0xFF146F36);
 
   static const colorSystolic = colorYellow;
   static const colorDiastolic = Color(0xffaa4cfc);
