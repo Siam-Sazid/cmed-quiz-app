@@ -1,6 +1,7 @@
 import 'dart:convert';
 import 'dart:io';
 
+import 'package:cmed_user_app_flutter/enum/file_upload_enum.dart';
 import 'package:cmed_user_app_flutter/main/notification/domain/dto/notification_dto.dart';
 import 'package:firebase_messaging/firebase_messaging.dart';
 import 'package:flutter/foundation.dart';
@@ -28,6 +29,12 @@ void processNotification(RemoteMessage message) {
     type: message.data['type'],
     titleIconUrl: message.data['imageUrl'],
   );
+  var labReportPrescriptionNotification = NotificationDTO(
+    title: message.data['TITLE'],
+    description: message.data['BODY'],
+    type: message.data['TRIGGER'],
+    titleIconUrl: message.data['imageUrl'],
+  );
   var notification = NotificationDTO(
     id: int.parse(message.data['PUSH_NOTIFICATION_ID'] ?? '-1'),
     title: message.data['TITLE'],
@@ -36,7 +43,11 @@ void processNotification(RemoteMessage message) {
   );
 
   if (notification.id == -1) {
-    showFlutterNotification(measurementNotification);
+    if (labReportPrescriptionNotification.type == "LAB_REPORT_UPLOAD" || labReportPrescriptionNotification.type == "PRESCRIPTION_CREATE") {
+      showFlutterNotification(labReportPrescriptionNotification);
+    } else {
+      showFlutterNotification(measurementNotification);
+    }
   } else {
     showFlutterNotification(notification);
   }
@@ -87,10 +98,11 @@ Future<void> setupFlutterNotifications() async {
     return;
   }
   channel = const AndroidNotificationChannel(
-      importance: Importance.high,
-      'high_importance_channel', // id
-      'High Importance Notifications', // title
-      description: 'This channel is used for important notifications.', // description
+    importance: Importance.high,
+    'high_importance_channel', // id
+    'High Importance Notifications', // title
+    description:
+        'This channel is used for important notifications.', // description
   );
 
   flutterLocalNotificationsPlugin = FlutterLocalNotificationsPlugin();
