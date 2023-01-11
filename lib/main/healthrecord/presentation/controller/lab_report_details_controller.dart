@@ -122,7 +122,12 @@ class LabReportDetailsController extends IBaseController {
   }
 
   String _getFileName() {
-    return "${loggedUserDTO?.firstName}-${labReport.value.labName}-${labReport.value.reportName}-${CustomDateUtils.format(labReport.value.createdAt, format: CustomDateUtils.YYYY_MM_DD_HH_MM)}."
+    var split = loggedUserDTO?.firstName?.split(" ");
+    var name = split?[0];
+    if((split?.length??0)  >= 2) {
+      name = "${name}_${split?[1]}";
+    }
+    return "$name-${labReport.value.labName?.replaceAll("/", "-")}-${labReport.value.reportName?.replaceAll("/", "-")}-${CustomDateUtils.format(labReport.value.createdAt, format: CustomDateUtils.DD_MM_YYYY).replaceAll(" ", "_ ")}."
         .replaceAll('null', '')
         .replaceAll("__", "_");
   }

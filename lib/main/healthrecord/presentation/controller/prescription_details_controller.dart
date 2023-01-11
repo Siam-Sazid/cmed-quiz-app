@@ -106,7 +106,12 @@ class PrescriptionDetailsController extends IBaseController {
   }
 
   String _getFileName() {
-    return "prescription_${prescription.value.id}_${prescription.value.patientName}_${CustomDateUtils.format(prescription.value.createdAt, format: CustomDateUtils.YYYY_MM_DD_HH_MM)}.pdf"
+    var split = prescription.value.patientName?.split(" ");
+    var name = split?[0];
+    if((split?.length??0)  >= 2) {
+      name = "${name}_${split?[1]}";
+    }
+    return "prescription_${prescription.value.id}_${name?.replaceAll('.', '')}_${CustomDateUtils.format(prescription.value.createdAt, format: CustomDateUtils.DD_MM_YYYY).replaceAll(" ", "_")}.pdf"
         .replaceAll('null', '')
         .replaceAll("__", "_");
     ;

@@ -67,6 +67,9 @@ class BloodGlucoseInputController extends IBaseController {
               double.parse(bloodGlucoseEditTextController.value.text),
         });
 
+    var json = measurement.toJson().toString();
+    debugPrint(json);
+
     repository
         .sendData(AllUrl.addMeasurementUrl(), (measurement).toJson())
         .then((value) {
