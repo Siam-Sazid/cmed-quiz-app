@@ -91,7 +91,7 @@ class HomePage extends GetView<HomeController> {
                                         false),
                                     child: ItemHomeHeaderCard(
                                       "Pregnancy",
-                                      "assets/images/home/ic_pregnant.svg",
+                                      "assets/images/home/ic_pregnancy.svg",
                                       "assets/images/home/circle_for_profile.svg",
                                       subTitle: (controller
                                                   .currentSelectedUser
@@ -105,7 +105,7 @@ class HomePage extends GetView<HomeController> {
                                   ),
                                   ItemHomeHeaderCard(
                                     "Diabetes",
-                                    "assets/images/home/ic_diabetes.svg",
+                                    "assets/images/home/ic_diabetic.svg",
                                     "assets/images/home/circle_for_profile.svg",
                                     subTitle: (controller
                                                 .currentSelectedUser
@@ -118,7 +118,7 @@ class HomePage extends GetView<HomeController> {
                                   ),
                                   ItemHomeHeaderCard(
                                     "Hypertension",
-                                    "assets/images/home/ic_hypertensive.svg",
+                                    "assets/images/home/ic_hypertension.svg",
                                     "assets/images/home/circle_for_profile.svg",
                                     subTitle: (controller
                                                 .currentSelectedUser
