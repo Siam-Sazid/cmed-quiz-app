@@ -39,9 +39,9 @@ class LoginController extends IBaseController {
   void onInit() {
     super.onInit();
     nameController =
-        TextEditingController(text: kReleaseMode ? '' : '01682546881');
+        TextEditingController(text: kReleaseMode ? '' : '01783228309');
     passwordController =
-        TextEditingController(text: kReleaseMode ? '' : '01682546881');
+        TextEditingController(text: kReleaseMode ? '' : '01783228309');
   }
 
   bool getDeleteStatus() {
