@@ -1,0 +1,77 @@
+{
+  "project_info": {
+    "project_number": "126287843967",
+    "firebase_url": "https://cmed-app-1748e.firebaseio.com",
+    "project_id": "cmed-app-1748e",
+    "storage_bucket": "cmed-app-1748e.appspot.com"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:126287843967:android:08f812af51d74b41",
+        "android_client_info": {
+          "package_name": "com.cmedhealth.android"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "126287843967-uou1embvisnk7l1n5hn57fvlisk6ui3f.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyDDnk8t0yfC0WyTLJCvmq3Lv7mTgFf-YKo"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "126287843967-uou1embvisnk7l1n5hn57fvlisk6ui3f.apps.googleusercontent.com",
+              "client_type": 3
+            }
+          ]
+        }
+      }
+    },
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:126287843967:android:cc41c3cd22757d06",
+        "android_client_info": {
+          "package_name": "com.cmedhealth.android.user"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "126287843967-g2cclnekbcun44da62fb3dnfvsc6uhpi.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.cmedhealth.android.user",
+            "certificate_hash": "07ff9c05823fb65e794cc9f1b5418cdd333036f2"
+          }
+        },
+        {
+          "client_id": "126287843967-uou1embvisnk7l1n5hn57fvlisk6ui3f.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyDDnk8t0yfC0WyTLJCvmq3Lv7mTgFf-YKo"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "126287843967-uou1embvisnk7l1n5hn57fvlisk6ui3f.apps.googleusercontent.com",
+              "client_type": 3
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

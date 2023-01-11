@@ -7,10 +7,13 @@ import 'package:cmed_user_app_flutter/main/auth/login/data/login_repository.dart
 import 'package:cmed_user_app_flutter/main/auth/login/domain/dto/login_response_dto.dart';
 import 'package:cmed_user_app_flutter/main/masterdata/data/master_data_repository.dart';
 import 'package:cmed_user_app_flutter/main/masterdata/domain/dto/master_data_dto.dart';
+import 'package:cmed_user_app_flutter/main/notification/firebase/FirebaseTokenHelper.dart';
 import 'package:cmed_user_app_flutter/main/settings/presentation/view/delete_account.dart';
+import 'package:firebase_messaging/firebase_messaging.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
+import 'package:get_storage/get_storage.dart';
 import 'package:jwt_decode/jwt_decode.dart';
 
 import '../../../../../prefkey/pref_key.dart';
@@ -142,6 +145,7 @@ class LoginController extends IBaseController {
       getStorage.write(PrefKey.keySelectedUserProfileDTO,
           responseDTO.loggedUserProfile?.toJson());
     }
+    _setFirebaseToken();
     Future.delayed(const Duration(milliseconds: 500), () async {
       isSuccess.value = true;
     });
@@ -153,5 +157,16 @@ class LoginController extends IBaseController {
     nameController.dispose();
     passwordController.dispose();
     isSuccess.value = false;
+  }
+
+  void _setFirebaseToken() {
+    var tokenHelper = FirebaseTokenHelper();
+    if (GetStorage().read(PrefKey.keyFCMToken) != null) {
+      tokenHelper.firebaseTokenRegister(GetStorage().read(PrefKey.keyFCMToken));
+    } else {
+      FirebaseMessaging.instance
+          .getToken()
+          .then((value) => tokenHelper.firebaseTokenRegister(value));
+    }
   }
 }

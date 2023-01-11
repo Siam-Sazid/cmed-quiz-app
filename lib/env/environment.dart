@@ -8,21 +8,22 @@ enum EnvType { DEVELOPMENT, STAGING, PRODUCTION }
 class Environment {
   static Environment? environment;
   late CMEDApp application;
-  late  String appName;
+  late String appName;
   late String baseUrl;
-  late  MaterialColor primarySwatch = Colors.green;
+  late MaterialColor primarySwatch = Colors.green;
   late Color primaryAccent = Colors.greenAccent;
   EnvType environmentType = EnvType.DEVELOPMENT;
-  late ThemeData theme ;
+  late ThemeData theme;
 
-  Environment(CMEDApp app, this.appName, this.baseUrl,this.primaryAccent, this.primarySwatch) {
+  Environment(CMEDApp app, this.appName, this.baseUrl, this.primaryAccent,
+      this.primarySwatch) {
     application = app;
     _initTheme();
     environment = this;
     _init();
   }
 
-  _initTheme(){
+  _initTheme() {
     theme = ThemeData(
       primaryColor: primaryAccent,
       primarySwatch: primarySwatch,
@@ -32,13 +33,13 @@ class Environment {
   _init() async {
     WidgetsFlutterBinding.ensureInitialized();
     await application.onCreate();
-    WidgetsFlutterBinding.ensureInitialized();
-
     // Plugin must be initialized before using
     await FlutterDownloader.initialize(
-        debug: true, // optional: set to false to disable printing logs to console (default: true)
-        ignoreSsl: true // option: set to false to disable working with http links (default: false)
-    );
+        debug: true,
+        // optional: set to false to disable printing logs to console (default: true)
+        ignoreSsl:
+            true // option: set to false to disable working with http links (default: false)
+        );
     runApp(AppComponent(cmedApp: application));
   }
 }

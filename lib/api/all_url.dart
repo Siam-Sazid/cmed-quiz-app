@@ -81,6 +81,10 @@ class AllUrl {
 
   /// Notification Url starts here
 
+  static String sendFCMTokenUrl(String fcmToken) {
+    return "api/v6/firebase/token?&token=$fcmToken";
+  }
+
   static String getNotificationListUrl(int userId, int page, int size, {bool showAvgSpendTime = true, sort = 'id', order = 'desc'}) {
     return "api/v1/push-notification/user/$userId?&page=$page&showAvgSpendTime=$showAvgSpendTime&size=$size&sort=$sort&order=$order";
   }
