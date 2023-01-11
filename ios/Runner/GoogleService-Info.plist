@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>CLIENT_ID</key>
+	<string>126287843967-657rusfjfhjnj1ufufv1lptjrvcntdhu.apps.googleusercontent.com</string>
+	<key>REVERSED_CLIENT_ID</key>
+	<string>com.googleusercontent.apps.126287843967-657rusfjfhjnj1ufufv1lptjrvcntdhu</string>
+	<key>ANDROID_CLIENT_ID</key>
+	<string>126287843967-7uq3spmrl0jbobmkqfn55h9dahsur3im.apps.googleusercontent.com</string>
+	<key>API_KEY</key>
+	<string>AIzaSyDm8Ctu23EmmVrHb463SKiMeVUNi_BDI9Q</string>
+	<key>GCM_SENDER_ID</key>
+	<string>126287843967</string>
+	<key>PLIST_VERSION</key>
+	<string>1</string>
+	<key>BUNDLE_ID</key>
+	<string>com.cmedhealth.userappios</string>
+	<key>PROJECT_ID</key>
+	<string>cmed-app-1748e</string>
+	<key>STORAGE_BUCKET</key>
+	<string>cmed-app-1748e.appspot.com</string>
+	<key>IS_ADS_ENABLED</key>
+	<false></false>
+	<key>IS_ANALYTICS_ENABLED</key>
+	<false></false>
+	<key>IS_APPINVITE_ENABLED</key>
+	<true></true>
+	<key>IS_GCM_ENABLED</key>
+	<true></true>
+	<key>IS_SIGNIN_ENABLED</key>
+	<true></true>
+	<key>GOOGLE_APP_ID</key>
+	<string>1:126287843967:ios:944a5ff4f5bb79f414a54a</string>
+	<key>DATABASE_URL</key>
+	<string>https://cmed-app-1748e.firebaseio.com</string>
+</dict>
+</plist>

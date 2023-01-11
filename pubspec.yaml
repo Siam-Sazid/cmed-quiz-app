@@ -17,11 +17,14 @@ dependencies:
   intl: ^0.17.0
   dropdown_button2: ^1.6.3
   file: ^6.1.4
+  firebase_core: ^2.4.0
+  firebase_messaging: ^14.1.4
   flutter:
     sdk: flutter
   flutter_cupertino_date_picker_fork: ^1.0.6
   flutter_downloader: ^1.8.4
   flutter_html: ^3.0.0-alpha.3
+  flutter_local_notifications: ^12.0.2
   flutter_native_image: 0.0.6+1
   flutter_pdfview: ^1.2.5
   flutter_native_splash: ^2.2.16

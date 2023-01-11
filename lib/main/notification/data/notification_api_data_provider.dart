@@ -64,4 +64,10 @@ class NotificationDataProvider extends IRemoteDataProvider implements INotificat
     initDecoder((data) => (data));
     return patchDataWithAuthorization<void>(path);
   }
+
+  @override
+  Future sendFCMTokenRemote(String path) {
+    initDecoder((data) => (data));
+    return postDataWithAuthorization(path, null);
+  }
 }

@@ -7,6 +7,7 @@ import 'package:cmed_user_app_flutter/main/settings/presentation/view/settings_p
 import 'package:cmed_user_app_flutter/utils/color_util.dart';
 import 'package:cmed_user_app_flutter/utils/utils.dart';
 import 'package:cmed_user_app_flutter/widget/cmed_header_without_back.dart';
+import 'package:firebase_messaging/firebase_messaging.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:get/get.dart';
@@ -206,6 +207,7 @@ class CMEDRightDrawer extends GetView<HomeController> {
   }
 
   logout(GetStorage? getStorage) async {
+    FirebaseMessaging.instance.deleteToken();
     getStorage?.write(PrefKey.keyIsLoggedIn, false);
     getStorage?.write(PrefKey.keyAccessToken, '');
     getStorage?.write(PrefKey.keyRefreshToken, '');

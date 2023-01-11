@@ -2,6 +2,8 @@
 <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
 <plist version="1.0">
 <dict>
+	<key>FirebaseAppDelegateProxyEnabled</key>
+	<true/>
 	<key>CADisableMinimumFrameDurationOnPhone</key>
 	<true/>
 	<key>CFBundleDevelopmentRegion</key>
@@ -28,6 +30,8 @@
 	<true/>
 	<key>NSAppTransportSecurity</key>
 	<dict>
+		<key>NSAllowsLocalNetworking</key>
+		<true/>
 		<key>NSExceptionDomains</key>
 		<dict>
 			<key>www.cmed-core-prod.cmedhealth.com</key>
@@ -42,13 +46,14 @@
 		</dict>
 	</dict>
 	<key>NSCameraUsageDescription</key>
-	<string>Please grant camera access to capture your picture using camera. We don't share this data to any third party.</string>
+	<string>Please grant camera access to capture your picture using camera. We don&apos;t share this data to any third party.</string>
 	<key>NSMicrophoneUsageDescription</key>
-	<string>Please grant microphone access. We don't share this data to any third party.</string>
+	<string>Please grant microphone access. We don&apos;t share this data to any third party.</string>
 	<key>NSPhotoLibraryUsageDescription</key>
-	<string>Please grant photo gallery access to select your picture from gallery. We don't share this data  to any third party.</string>
+	<string>Please grant photo gallery access to select your picture from gallery. We don&apos;t share this data  to any third party.</string>
 	<key>UIBackgroundModes</key>
 	<array>
+		<string>processing</string>
 		<string>fetch</string>
 		<string>remote-notification</string>
 	</array>
