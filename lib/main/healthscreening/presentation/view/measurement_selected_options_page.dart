@@ -21,7 +21,7 @@ class MeasurementSelectedOptionsPage
         child: Column(
           children: [
             CMEDHeaderWithBack(
-              "Health Screening",
+              'label_health_screening'.tr,
               onClickAction: () => {
                 debugPrint("Family member  from  Health Screening"),
               },

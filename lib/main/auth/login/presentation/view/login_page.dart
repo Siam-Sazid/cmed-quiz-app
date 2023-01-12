@@ -4,11 +4,13 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:get/get.dart';
+import '../../../../../prefkey/pref_key.dart';
 import '../../../../../utils/color_util.dart';
 import '../../../../../widget/cmed_text_field.dart';
 import '../../../../../widget/cmed_white_elevated_button.dart';
 import '../../../../home/bindings/home_binding.dart';
 import '../../../../home/presentation/view/home_page.dart';
+import '../../../../sidemenu/menu_dashboard_page.dart';
 import '../../../forgot-password/presentation/view/forgot_password_page.dart';
 import '../../../signup/presentation/view/sign_up_page.dart';
 
@@ -43,46 +45,45 @@ class LoginPage extends GetView<LoginController> {
                   mainAxisAlignment: MainAxisAlignment.start,
                   children: [
                     const SizedBox(
-                      height: 64,
+                      height: 32,
                     ),
-                    Stack(
-                      children: [
-                        Visibility(
-                          visible: false,
-                          child: Padding(
-                            padding: const EdgeInsets.only(right: 12.0),
-                            child: Align(
-                              alignment: Alignment.topRight,
-                              child: Column(
-                                children: [
-                                  SvgPicture.asset(
-                                    "assets/images/language.svg",
-                                  ),
-                                  const SizedBox(
-                                    height: 8,
-                                  ),
-                                  const Text("English",
-                                      style: TextStyle(
-                                          color: CMEDColor.blackColor,
-                                          fontSize: 14,
-                                          fontWeight: FontWeight.bold)),
-                                  const SizedBox(
-                                    height: 8,
-                                  ),
-                                ],
+                    InkWell(
+                      onTap: (){
+                        controller.switchLanguage();
+                      },
+                      child: Align(
+                        alignment: Alignment.topRight,
+                        child: Container(
+                          padding: const EdgeInsets.only(right: 12.0),
+                          width: 82,
+                          child: Column(
+                            children: [
+                              SvgPicture.asset(
+                                controller.isEnglishLanguage.isTrue ? "assets/images/language_off.svg" : "assets/images/language_on.svg",
                               ),
-                            ),
+                              const SizedBox(
+                                height: 8,
+                              ),
+                              Text(controller.isEnglishLanguage.isTrue ? 'label_bangla'.tr : 'label_english'.tr,
+                                  style: const TextStyle(
+                                      color: CMEDColor.blackColor,
+                                      fontSize: 14,
+                                      fontWeight: FontWeight.bold)),
+                              const SizedBox(
+                                height: 8,
+                              ),
+                            ],
                           ),
                         ),
-                        Align(
-                          alignment: Alignment.center,
-                          child: SvgPicture.asset(
-                            height: 64.0,
-                            "assets/images/logo.svg",
-                            alignment: Alignment.center,
-                          ),
-                        ),
-                      ],
+                      ),
+                    ),
+                    Align(
+                      alignment: Alignment.center,
+                      child: SvgPicture.asset(
+                        height: 64.0,
+                        "assets/images/logo.svg",
+                        alignment: Alignment.center,
+                      ),
                     ),
                     const SizedBox(
                       height: 48.0,

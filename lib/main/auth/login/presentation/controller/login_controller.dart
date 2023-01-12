@@ -32,6 +32,7 @@ class LoginController extends IBaseController {
   var userId = '';
   var password = '';
   var isPasswordHidden = true.obs;
+  var isEnglishLanguage = true.obs;
 
   LoginController({required this.loginRepository, this.masterDataRepository});
 
@@ -168,5 +169,11 @@ class LoginController extends IBaseController {
           .getToken()
           .then((value) => tokenHelper.firebaseTokenRegister(value));
     }
+  }
+
+  switchLanguage() {
+    getStorage.write(PrefKey.keyIsEnglishLanguageSelected, !(getStorage.read(PrefKey.keyIsEnglishLanguageSelected) ?? true));
+    Get.updateLocale((getStorage.read(PrefKey.keyIsEnglishLanguageSelected) ?? true) ? const Locale('en', 'US') : const Locale('bn', 'BD'));
+    isEnglishLanguage.value = getStorage.read(PrefKey.keyIsEnglishLanguageSelected) ?? true;
   }
 }

@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/svg.dart';
+import 'package:get/get.dart';
 
 import '../../../../utils/date_utils.dart';
 import '../../../../utils/text_utils.dart';
@@ -60,14 +61,14 @@ class ItemLabReport extends StatelessWidget {
                       padding: const EdgeInsets.symmetric(
                           vertical: 2, horizontal: 8),
                       child: Text(
-                        'Completion Date: ${CustomDateUtils.format(item.reportDate, format: CustomDateUtils.DD_MMM_YYYY)}',
+                        '${'label_completion_date'.tr}: ${CustomDateUtils.format(item.reportDate, format: CustomDateUtils.DD_MMM_YYYY)}',
                         style: CMEDTextUtils.itemSubtitleTextStyle,
                       ),
                     ),
                     Padding(
                       padding: const EdgeInsets.symmetric(
                           vertical: 2, horizontal: 8),
-                      child: Text('Uploaded: ${CustomDateUtils.format(item.createdAt, format: CustomDateUtils.DD_MMM_YYYY_HH_MM_A)}',
+                      child: Text("${'label_uploaded'.tr}: ${CustomDateUtils.format(item.createdAt, format: CustomDateUtils.DD_MMM_YYYY_HH_MM_A)}",
                           style: CMEDTextUtils.itemSubtitleTextStyle),
                     ),
                   ],

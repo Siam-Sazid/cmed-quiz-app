@@ -71,7 +71,7 @@ class HomePage extends GetView<HomeController> {
                               child: Row(
                                 children: <Widget>[
                                   ItemHomeHeaderCard(
-                                    "Age",
+                                    'label_age'.tr,
                                     "assets/images/home/ic_gender.svg",
                                     "assets/images/home/circle_for_profile.svg",
                                     subTitle:
@@ -80,7 +80,7 @@ class HomePage extends GetView<HomeController> {
                                                 .loggedUserProfile?.birthday),
                                   ),
                                   ItemHomeHeaderCard(
-                                      "Blood Group",
+                                      'label_blood_group'.tr,
                                       "assets/images/home/ic_blood_group.svg",
                                       "assets/images/home/circle_for_profile.svg",
                                       subTitle:
@@ -90,7 +90,7 @@ class HomePage extends GetView<HomeController> {
                                             .loggedUserProfile?.pregnant ??
                                         false),
                                     child: ItemHomeHeaderCard(
-                                      "Pregnancy",
+                                      'label_pregnancy'.tr,
                                       "assets/images/home/ic_pregnancy.svg",
                                       "assets/images/home/circle_for_profile.svg",
                                       subTitle: (controller
@@ -104,7 +104,7 @@ class HomePage extends GetView<HomeController> {
                                     ),
                                   ),
                                   ItemHomeHeaderCard(
-                                    "Diabetes",
+                                    'label_diabetes'.tr,
                                     "assets/images/home/ic_diabetic.svg",
                                     "assets/images/home/circle_for_profile.svg",
                                     subTitle: (controller
@@ -117,7 +117,7 @@ class HomePage extends GetView<HomeController> {
                                         : 'No',
                                   ),
                                   ItemHomeHeaderCard(
-                                    "Hypertension",
+                                    'label_hypertension'.tr,
                                     "assets/images/home/ic_hypertension.svg",
                                     "assets/images/home/circle_for_profile.svg",
                                     subTitle: (controller
@@ -134,7 +134,7 @@ class HomePage extends GetView<HomeController> {
                                         .loggedUserProfile?.hasAsthma ??
                                         false),
                                     child: ItemHomeHeaderCard(
-                                      "Asthma",
+                                      'label_asthma'.tr,
                                       "assets/images/home/ic_home_asthma.svg",
                                       "assets/images/home/circle_for_profile.svg",
                                       subTitle: (controller
@@ -152,7 +152,7 @@ class HomePage extends GetView<HomeController> {
                                         .loggedUserProfile?.hasCopd ??
                                         false),
                                     child: ItemHomeHeaderCard(
-                                      "COPD",
+                                      'label_copd'.tr,
                                       "assets/images/home/ic_home_copd.svg",
                                       "assets/images/home/circle_for_profile.svg",
                                       subTitle: (controller
@@ -173,7 +173,7 @@ class HomePage extends GetView<HomeController> {
                                         ?.hasKidneyDisease ??
                                         false),
                                     child: ItemHomeHeaderCard(
-                                      "CKD",
+                                      'label_ckd'.tr,
                                       "assets/images/home/ic_home_ckd.svg",
                                       "assets/images/home/circle_for_profile.svg",
                                       subTitle: (controller
@@ -194,7 +194,7 @@ class HomePage extends GetView<HomeController> {
                                         ?.hasCardiovascularDisease ??
                                         false),
                                     child: ItemHomeHeaderCard(
-                                      "Heart Disease",
+                                      'label_heart_disease'.tr,
                                       "assets/images/home/ic_home_heart_disease.svg",
                                       "assets/images/home/circle_for_profile.svg",
                                       subTitle: (controller
@@ -212,7 +212,7 @@ class HomePage extends GetView<HomeController> {
                                         .loggedUserProfile?.hadStroke ??
                                         false),
                                     child: ItemHomeHeaderCard(
-                                      "Stroke",
+                                      'label_stroke'.tr,
                                       "assets/images/home/ic_home_stroke.svg",
                                       "assets/images/home/circle_for_profile.svg",
                                       subTitle: (controller
@@ -230,7 +230,7 @@ class HomePage extends GetView<HomeController> {
                                             .loggedUserProfile?.hasCancer ??
                                         false),
                                     child: ItemHomeHeaderCard(
-                                      "Cancer",
+                                      'label_cancer'.tr,
                                       "assets/images/home/ic_home_cancer.svg",
                                       "assets/images/home/circle_for_profile.svg",
                                       subTitle: (controller
@@ -248,7 +248,7 @@ class HomePage extends GetView<HomeController> {
                                             .loggedUserProfile?.disable ??
                                         false),
                                     child: ItemHomeHeaderCard(
-                                      "Disability",
+                                      'label_disability'.tr,
                                       "assets/images/home/ic_home_disable.svg",
                                       "assets/images/home/circle_for_profile.svg",
                                       subTitle: (controller
@@ -269,11 +269,11 @@ class HomePage extends GetView<HomeController> {
                             height: 16.0,
                           ),
                           Row(
-                            children: const [
+                            children: [
                               Padding(
-                                padding: EdgeInsets.only(left: 8.0),
-                                child: Text("Services",
-                                    style: TextStyle(
+                                padding: const EdgeInsets.only(left: 8.0),
+                                child: Text('label_services'.tr,
+                                    style: const TextStyle(
                                       fontSize: 16.0,
                                       color: CMEDColor.blackColor,
                                       fontWeight: FontWeight.bold,
@@ -297,9 +297,9 @@ class HomePage extends GetView<HomeController> {
                                   ),
                                   children: [
                                     ItemServiceCard(
-                                      'Call a Doctor',
+                                      'label_call_a_doctor'.tr,
                                       "assets/images/home/home_call_a_doctor.svg",
-                                      subTitle: '(24/7)',
+                                      subTitle: 'label_24_7'.tr,
                                       onClickAction: () => {
                                         controller.getFacilities(),
                                         controller.getCompanies(),
@@ -307,39 +307,39 @@ class HomePage extends GetView<HomeController> {
                                       },
                                     ),
                                     ItemServiceCard(
-                                      'Health',
+                                      'label_health'.tr,
                                       "assets/images/home/home_health_records.svg",
-                                      subTitle: 'Records',
+                                      subTitle: 'label_records'.tr,
                                       onClickAction: () => {
                                         Get.toNamed(HealthRecordHomePage.PATH),
                                         // debugPrint("ItemHealthRecordHome click"),
                                       },
                                     ),
                                     ItemServiceCard(
-                                      'Health',
+                                      'label_health'.tr,
                                       "assets/images/home/home_health_screening.svg",
-                                      subTitle: 'Screening',
+                                      subTitle: 'label_screening'.tr,
                                       onClickAction: () => {
                                         Get.toNamed(ScreeningReportHomePage.PATH),
                                       },
                                     ),
                                     ItemServiceCard(
-                                      'Payment',
+                                      'label_payment'.tr,
                                       "assets/images/home/home_payment.svg",
                                       onClickAction: () => {
                                         Get.toNamed(PaymentPage.PATH),
                                       },
                                     ),
-                                    ItemServiceCard('Search',
+                                    ItemServiceCard('label_search'.tr,
                                         "assets/images/home/home_search.svg",
                                         onClickAction: () => {
                                               Get.toNamed(SearchHomePage.PATH),
                                             }),
                                     Stack(
                                       children: [
-                                        ItemServiceCard('Family',
+                                        ItemServiceCard('label_family'.tr,
                                             "assets/images/familymember/ic_family.svg",
-                                            subTitle: 'Member',
+                                            subTitle: 'label_member'.tr,
                                             onClickAction: () => {
                                                   controller.getFamilyMember(
                                                       isRefresh: true),
@@ -367,7 +367,7 @@ class HomePage extends GetView<HomeController> {
                                       ],
                                     ),
                                     ItemServiceCard(
-                                      'Article',
+                                      'label_article'.tr,
                                       "assets/images/article/icon_article.svg",
                                       onClickAction: () => {
                                         Get.toNamed(ArticleListPage.PATH),
