@@ -181,7 +181,7 @@ class MyHealthDetails extends GetView<MyHealthDetailsController> {
                           padding: const EdgeInsets.symmetric(
                               vertical: 4, horizontal: 8),
                           child: Text(
-                            BPAttribute.SYSTOLIC.displayName,
+                            BPAttribute.getDisplayName(BPAttribute.SYSTOLIC),
                             style: CMEDTextUtils.labelTextStyle,
                           ))
                     ],
@@ -206,7 +206,7 @@ class MyHealthDetails extends GetView<MyHealthDetailsController> {
                           padding: const EdgeInsets.symmetric(
                               vertical: 4, horizontal: 8),
                           child: Text(
-                            BPAttribute.DIASTOLIC.displayName,
+                            BPAttribute.getDisplayName(BPAttribute.DIASTOLIC),
                             style: CMEDTextUtils.labelTextStyle,
                           ))
                     ],

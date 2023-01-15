@@ -97,14 +97,14 @@ class BmiInputController extends IBaseController {
 
     if (heightUnit.value == BmiUnit.FEET_INCH.name) {
       height =
-          "Height: ${heightInFeetEditTextController.text}'${heightInInchEditTextController.text}\"";
+          "${'label_height'.tr}: ${heightInFeetEditTextController.text}'${heightInInchEditTextController.text}\"";
     } else {
       height =
-          "Height: ${heightInCentimeterEditTextController.text} ${'hint_input_height_cm'.tr}";
+          "${'label_height'.tr}: ${heightInCentimeterEditTextController.text} ${'hint_input_height_cm'.tr}";
     }
 
     text =
-        "$height \nWeight: ${weightEditTextController.text} ${weightUnit.value}";
+        "$height \n${'label_weight'.tr}: ${weightEditTextController.text} ${weightUnit.value}";
 
     return text;
   }

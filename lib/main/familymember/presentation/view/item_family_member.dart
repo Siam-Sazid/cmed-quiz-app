@@ -4,6 +4,7 @@ import 'package:cmed_user_app_flutter/main/familymember/domain/dto/family_member
 import 'package:cmed_user_app_flutter/utils/utils.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
+import 'package:get/get.dart';
 import '../../../../utils/text_utils.dart';
 import '../../../../widget/cmed_header_without_back.dart';
 
@@ -76,10 +77,10 @@ class ItemFamilyMember extends StatelessWidget {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.end,
               children: [
-                Text(familyMember.relationWithHouseholdHeadObj?.labelEn ??'Self',
+                Text(familyMember.relationWithHouseholdHeadObj?.getLabel() ??'label_self'.tr,
                     style: CMEDTextUtils.listItemSubTitleTextStyle),
                 Text(
-                  "Age: ${familyMember.ageInText ?? AgeCalculator.age(DateTime.fromMillisecondsSinceEpoch(familyMember.birthday ?? 0)).years}",
+                  "${'label_age'.tr}: ${familyMember.ageInText ?? AgeCalculator.age(DateTime.fromMillisecondsSinceEpoch(familyMember.birthday ?? 0)).years}",
                   style: CMEDTextUtils.listItemSubTitleTextStyle,
                 ),
               ],

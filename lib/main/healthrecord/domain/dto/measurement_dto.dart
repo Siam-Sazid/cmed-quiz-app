@@ -1,6 +1,9 @@
 import 'package:cmed_user_app_flutter/main/masterdata/domain/dto/master_data_dto.dart';
+import 'package:cmed_user_app_flutter/main/sidemenu/menu_dashboard_page.dart';
+import 'package:cmed_user_app_flutter/prefkey/pref_key.dart';
 import 'package:cmed_user_app_flutter/utils/utils.dart';
 import 'package:flutter/material.dart';
+import 'package:get/get.dart';
 import '../../../../base/base_dto.dart';
 import '../../../../common/dto/location_dto.dart';
 
@@ -178,6 +181,14 @@ class MeasurementDTO extends BaseDTO {
   static List<MeasurementDTO> listFromJson(list) =>
       List<MeasurementDTO>.from(list.map((x) => MeasurementDTO.fromJson(x)));
 
+  getStatus() {
+    if(getStorage.read(PrefKey.keyIsEnglishLanguageSelected)) {
+      return result?.status;
+    } else {
+      return result?.statusBn;
+    }
+  }
+
   String getMeasurementValueWithUnitString() {
     String value = "";
     if (measurementTypeCodeId == MeasurementType.BP.value) {
@@ -207,6 +218,38 @@ class MeasurementDTO extends BaseDTO {
             MeasurementType.CORONA_COVID19_V2.value ||
         measurementTypeCodeId == MeasurementType.COVID19.value) {
     } else if (measurementTypeCodeId == MeasurementType.WAVE_COUNT.value) {}
+    return value;
+  }
+
+  String getMeasurementNameString() {
+    String value = "";
+    if (measurementTypeCodeId == MeasurementType.BP.value) {
+      value = 'label_blood_pressure'.tr;
+    } else if (measurementTypeCodeId == MeasurementType.BMI.value) {
+      value ='label_bmi'.tr;
+    } else if (measurementTypeCodeId == MeasurementType.BLOOD_SUGAR.value) {
+      value = 'label_blood_glucose'.tr;
+    } else if (measurementTypeCodeId == MeasurementType.TEMP.value) {
+      value = 'label_temperature'.tr;
+    } else if (measurementTypeCodeId == MeasurementType.PULSE_RATE.value) {
+      value = 'label_pulse_rate'.tr;
+    } else if (measurementTypeCodeId == MeasurementType.RESPIRATION_RATE.value) {
+      value = 'label_respiration_rate'.tr;
+    } else if (measurementTypeCodeId == MeasurementType.ECG.value) {
+      value = 'label_ecg'.tr;
+    } else if (measurementTypeCodeId == MeasurementType.SpO2.value) {
+      value = 'label_oxygen_saturation'.tr;
+    } else if (measurementTypeCodeId == MeasurementType.MUAC.value) {
+      value = 'label_muac'.tr;
+    } else if (measurementTypeCodeId == MeasurementType.HFA.value) {
+      value = 'label_hfa'.tr;
+    } else if (measurementTypeCodeId == MeasurementType.WFA.value) {
+      value = 'label_wfa'.tr;
+    } else if (measurementTypeCodeId == MeasurementType.CORONA_COVID19_V2.value || measurementTypeCodeId == MeasurementType.COVID19.value) {
+      value = 'label_covid'.tr;
+    } else {
+      value = measurementTypeName ?? "";
+    }
     return value;
   }
 
@@ -275,14 +318,14 @@ class MeasurementDTO extends BaseDTO {
   String? getValue1Title() {
     String? value;
     if (measurementTypeCodeId == MeasurementType.BP.value) {
-      value = BPAttribute.SYSTOLIC.displayName;
+      value = BPAttribute.getDisplayName(BPAttribute.SYSTOLIC);
     } else if (measurementTypeCodeId == MeasurementType.BMI.value) {
-      value = BmiAttribute.HEIGHT.displayName;
+      value = BmiAttribute.getDisplayName(BmiAttribute.HEIGHT);
     } else if (measurementTypeCodeId == MeasurementType.TEMP.value ||
         measurementTypeCodeId == MeasurementType.SpO2.value ||
         measurementTypeCodeId == MeasurementType.PULSE_RATE.value ||
         measurementTypeCodeId == MeasurementType.BLOOD_SUGAR.value) {
-      value = measurementTypeName;
+      value = getMeasurementNameString();
     }
     return value;
   }
@@ -341,9 +384,9 @@ class MeasurementDTO extends BaseDTO {
   String getValue2Title() {
     String value = "";
     if (measurementTypeCodeId == MeasurementType.BP.value) {
-      value = BPAttribute.DIASTOLIC.displayName;
+      value = BPAttribute.getDisplayName(BPAttribute.DIASTOLIC);
     } else if (measurementTypeCodeId == MeasurementType.BMI.value) {
-      value = "BMI";
+      value = 'label_bmi'.tr;
     }
     return value;
   }
@@ -351,9 +394,9 @@ class MeasurementDTO extends BaseDTO {
   String? getValue3Title() {
     String? value;
     if (measurementTypeCodeId == MeasurementType.BP.value) {
-      value = BPAttribute.PULSE.displayName;
+      value = BPAttribute.getDisplayName(BPAttribute.PULSE);
     } else if (measurementTypeCodeId == MeasurementType.BMI.value) {
-      value = BmiAttribute.WEIGHT.displayName;
+      value = BmiAttribute.getDisplayName(BmiAttribute.WEIGHT);
     }
     return value;
   }
@@ -523,6 +566,14 @@ class MeasurementDTO extends BaseDTO {
     }
     return path;
   }
+
+  getAdvice() {
+    if(getStorage.read(PrefKey.keyIsEnglishLanguageSelected)) {
+      return result?.engAdvice;
+    } else {
+      return result?.bnAdvice;
+    }
+  }
 }
 
 class ResultDTO extends BaseDTO {
@@ -603,13 +654,22 @@ enum MeasurementType {
 }
 
 enum BPAttribute {
-  SYSTOLIC("Systolic"),
-  DIASTOLIC("Diastolic"),
-  PULSE("Pulse");
+  SYSTOLIC("Systolic", "সিস্টোলিক"),
+  DIASTOLIC("Diastolic", "ডায়াস্টলিক"),
+  PULSE("Pulse", "পালস্‌");
 
-  const BPAttribute(this.displayName);
+  const BPAttribute(this.displayNameEn, this.displayNameBn);
 
-  final String displayName;
+  final String displayNameEn;
+  final String displayNameBn;
+
+  static getDisplayName(BPAttribute attribute) {
+    if(getStorage.read(PrefKey.keyIsEnglishLanguageSelected)) {
+      return attribute.displayNameEn;
+    } else {
+      return attribute.displayNameBn;
+    }
+  }
 }
 
 enum PulseAttribute {
@@ -625,12 +685,21 @@ enum TemperatureAttribute {
 }
 
 enum BmiAttribute {
-  HEIGHT("Height"),
-  WEIGHT("Weight");
+  HEIGHT("Height", "উচ্চতা"),
+  WEIGHT("Weight", "ওজন");
 
-  const BmiAttribute(this.displayName);
+  const BmiAttribute(this.displayNameEn, this.displayNameBn);
 
-  final String displayName;
+  final String displayNameEn;
+  final String displayNameBn;
+
+  static getDisplayName(BmiAttribute attribute) {
+    if(getStorage.read(PrefKey.keyIsEnglishLanguageSelected)) {
+      return attribute.displayNameEn;
+    } else {
+      return attribute.displayNameBn;
+    }
+  }
 }
 
 enum BmiUnit {
