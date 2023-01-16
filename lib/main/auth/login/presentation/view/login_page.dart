@@ -81,7 +81,7 @@ class LoginPage extends GetView<LoginController> {
                       alignment: Alignment.center,
                       child: SvgPicture.asset(
                         height: 64.0,
-                        "assets/images/logo.svg",
+                        controller.isEnglishLanguage.isTrue ? "assets/images/logo.svg" : "assets/images/logo_bn.svg",
                         alignment: Alignment.center,
                       ),
                     ),

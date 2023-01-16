@@ -54,7 +54,7 @@ class AppComponentState extends State<AppComponent> {
       initialRoute: '/',
       initialBinding: routes.isAuthenticated()? HomeBinding():LoginBinding(),
       getPages: routes.getPages(),
-      theme: cmedApp?.getStorage?.read(PrefKey.keyIsDarkTheme) ? ThemeData(fontFamily: "poppins"): ThemeData(fontFamily: "poppins") ,
+      theme: cmedApp?.getStorage?.read(PrefKey.keyIsDarkTheme)??false ? ThemeData(fontFamily: "poppins"): ThemeData(fontFamily: "poppins") ,
     );
   }
 }
