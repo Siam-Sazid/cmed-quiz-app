@@ -260,9 +260,9 @@ class LoginPage extends GetView<LoginController> {
                     Row(
                       mainAxisAlignment: MainAxisAlignment.center,
                       children: [
-                        const Text(
-                          "Powered By",
-                          style: TextStyle(
+                        Text(
+                          'label_powered_by'.tr,
+                          style: const TextStyle(
                             color: CMEDColor.primaryColor,
                             fontSize: 16.0,
                             fontWeight: FontWeight.bold,

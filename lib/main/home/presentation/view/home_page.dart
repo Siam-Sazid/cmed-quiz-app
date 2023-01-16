@@ -83,8 +83,7 @@ class HomePage extends GetView<HomeController> {
                                       'label_blood_group'.tr,
                                       "assets/images/home/ic_blood_group.svg",
                                       "assets/images/home/circle_for_profile.svg",
-                                      subTitle:
-                                          controller.getBloodGroupFromValue()),
+                                      subTitle: controller.getBloodGroupFromValue()),
                                   Visibility(
                                     visible: (controller.currentSelectedUser.value
                                             .loggedUserProfile?.pregnant ??
@@ -99,8 +98,8 @@ class HomePage extends GetView<HomeController> {
                                                   .loggedUserProfile
                                                   ?.pregnant ??
                                               false)
-                                          ? 'Yes'
-                                          : 'No',
+                                          ? 'yes'.tr
+                                          : 'no'.tr,
                                     ),
                                   ),
                                   ItemHomeHeaderCard(
@@ -113,8 +112,8 @@ class HomePage extends GetView<HomeController> {
                                                 .loggedUserProfile
                                                 ?.diabetic ??
                                             false)
-                                        ? 'Yes'
-                                        : 'No',
+                                        ? 'label_comorbidity_yes'.tr
+                                        : 'label_comorbidity_no'.tr,
                                   ),
                                   ItemHomeHeaderCard(
                                     'label_hypertension'.tr,
@@ -126,8 +125,8 @@ class HomePage extends GetView<HomeController> {
                                                 .loggedUserProfile
                                                 ?.hypertensive ??
                                             false)
-                                        ? 'Yes'
-                                        : 'No',
+                                        ? 'label_comorbidity_yes'.tr
+                                        : 'label_comorbidity_no'.tr,
                                   ),
                                   Visibility(
                                     visible: (controller.currentSelectedUser.value
@@ -143,8 +142,8 @@ class HomePage extends GetView<HomeController> {
                                           .loggedUserProfile
                                           ?.hasAsthma ??
                                           false)
-                                          ? 'Yes'
-                                          : 'No',
+                                          ? 'label_comorbidity_yes'.tr
+                                          : 'label_comorbidity_no'.tr,
                                     ),
                                   ),
                                   Visibility(
@@ -161,8 +160,8 @@ class HomePage extends GetView<HomeController> {
                                           .loggedUserProfile
                                           ?.hasCopd ??
                                           false)
-                                          ? 'Yes'
-                                          : 'No',
+                                          ? 'label_comorbidity_yes'.tr
+                                          : 'label_comorbidity_no'.tr,
                                     ),
                                   ),
                                   Visibility(
@@ -182,8 +181,8 @@ class HomePage extends GetView<HomeController> {
                                           .loggedUserProfile
                                           ?.hasKidneyDisease ??
                                           false)
-                                          ? 'Yes'
-                                          : 'No',
+                                          ? 'label_comorbidity_yes'.tr
+                                          : 'label_comorbidity_no'.tr,
                                     ),
                                   ),
                                   Visibility(
@@ -203,8 +202,8 @@ class HomePage extends GetView<HomeController> {
                                           .loggedUserProfile
                                           ?.hasCardiovascularDisease ??
                                           false)
-                                          ? 'Yes'
-                                          : 'No',
+                                          ? 'label_comorbidity_yes'.tr
+                                          : 'label_comorbidity_no'.tr,
                                     ),
                                   ),
                                   Visibility(
@@ -221,8 +220,8 @@ class HomePage extends GetView<HomeController> {
                                           .loggedUserProfile
                                           ?.hadStroke ??
                                           false)
-                                          ? 'Yes'
-                                          : 'No',
+                                          ? 'yes'.tr
+                                          : 'no'.tr,
                                     ),
                                   ),
                                   Visibility(
@@ -239,8 +238,8 @@ class HomePage extends GetView<HomeController> {
                                                   .loggedUserProfile
                                                   ?.hasCancer ??
                                               false)
-                                          ? 'Yes'
-                                          : 'No',
+                                          ? 'label_comorbidity_yes'.tr
+                                          : 'label_comorbidity_no'.tr,
                                     ),
                                   ),
                                   Visibility(
@@ -257,8 +256,8 @@ class HomePage extends GetView<HomeController> {
                                                   .loggedUserProfile
                                                   ?.disable ??
                                               false)
-                                          ? 'Yes'
-                                          : 'No',
+                                          ? 'label_comorbidity_yes'.tr
+                                          : 'label_comorbidity_no'.tr,
                                     ),
                                   ),
                                 ],

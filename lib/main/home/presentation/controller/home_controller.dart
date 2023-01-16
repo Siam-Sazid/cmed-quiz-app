@@ -230,7 +230,7 @@ class HomeController extends ManageFamilyMemberController {
     }
     for (BloodGroupEnum b in BloodGroupEnum.values) {
       if (b.value == currentSelectedUser.value.loggedUserProfile?.bloodGroup) {
-        return b.nameEn;
+        return getStorage.read(PrefKey.keyIsEnglishLanguageSelected) ? b.nameEn : b.nameBn;
       }
     }
     return "N/A";

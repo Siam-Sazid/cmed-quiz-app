@@ -70,7 +70,7 @@ class ScreeningReportECGDetails
                                   child: Padding(
                                       padding: const EdgeInsets.all(4),
                                       child: Text(
-                                        "${controller.screeningReport.value.measurementTypeName}",
+                                        controller.screeningReport.value.getMeasurementNameString(),
                                         style: CMEDTextUtils.header1TextStyle,
                                       )),
                                 ),
@@ -116,7 +116,7 @@ class ScreeningReportECGDetails
                                                         CrossAxisAlignment
                                                             .center,
                                                     text:
-                                                        '${controller.screeningReport.value.result?.status}',
+                                                        '${controller.screeningReport.value.getStatus()}',
                                                     blankSpace: 20,
                                                     pauseAfterRound:
                                                         const Duration(
@@ -133,7 +133,7 @@ class ScreeningReportECGDetails
                                           padding: const EdgeInsets.all(8),
                                           child: Text(
                                             controller.screeningReport.value
-                                                    .result?.engAdvice ??
+                                                    .getAdvice() ??
                                                 "",
                                           )),
                                     )
@@ -143,7 +143,7 @@ class ScreeningReportECGDetails
                                   height: 16,
                                 ),
                                 Text(
-                                  'Average heart rate: ${controller.avgHeartRate} BPM',
+                                  '${'label_average_heart_rate'.tr}: ${controller.avgHeartRate} BPM',
                                   style: CMEDTextUtils.inputTextLabelStyle,
                                 ),
                                 Row(
@@ -201,7 +201,7 @@ class ScreeningReportECGDetails
                                               padding:
                                                   const EdgeInsets.only(top: 4),
                                               child: Text(
-                                                'Bradycardia',
+                                                'label_bradycardia'.tr,
                                                 style: CMEDTextUtils
                                                     .extraSmallTextStyle,
                                               ))
@@ -224,7 +224,7 @@ class ScreeningReportECGDetails
                                               padding:
                                                   const EdgeInsets.only(top: 4),
                                               child: Text(
-                                                'Roughly Normal',
+                                                'label_roughly_normal'.tr,
                                                 style: CMEDTextUtils
                                                     .extraSmallTextStyle,
                                                 maxLines: 1,
@@ -248,7 +248,7 @@ class ScreeningReportECGDetails
                                               padding:
                                                   const EdgeInsets.only(top: 4),
                                               child: Text(
-                                                'Normal',
+                                                'label_normal'.tr,
                                                 style: CMEDTextUtils
                                                     .extraSmallTextStyle,
                                               ))
@@ -271,7 +271,7 @@ class ScreeningReportECGDetails
                                               padding:
                                                   const EdgeInsets.only(top: 4),
                                               child: Text(
-                                                'Tachycardia',
+                                                'label_tachycardia'.tr,
                                                 style: CMEDTextUtils
                                                     .extraSmallTextStyle,
                                                 maxLines: 1,
@@ -285,7 +285,7 @@ class ScreeningReportECGDetails
                                   height: 24,
                                 ),
                                 Text(
-                                  'Breathe rate: ${controller.breathRate}/m',
+                                  '${'label_breathe_rate'.tr}: ${controller.breathRate}/m',
                                   style: CMEDTextUtils.inputTextLabelStyle,
                                 ),
                                 Row(
@@ -332,7 +332,7 @@ class ScreeningReportECGDetails
                                               padding:
                                                   const EdgeInsets.only(top: 4),
                                               child: Text(
-                                                'Low',
+                                                'label_low'.tr,
                                                 style: CMEDTextUtils
                                                     .extraSmallTextStyle,
                                               ))
@@ -356,7 +356,7 @@ class ScreeningReportECGDetails
                                               padding:
                                                   const EdgeInsets.only(top: 4),
                                               child: Text(
-                                                'Normal',
+                                                'label_normal'.tr,
                                                 style: CMEDTextUtils
                                                     .extraSmallTextStyle,
                                                 maxLines: 1,
@@ -380,7 +380,7 @@ class ScreeningReportECGDetails
                                               padding:
                                                   const EdgeInsets.only(top: 4),
                                               child: Text(
-                                                'High',
+                                                'label_high'.tr,
                                                 style: CMEDTextUtils
                                                     .extraSmallTextStyle,
                                               ))
@@ -393,7 +393,7 @@ class ScreeningReportECGDetails
                                   height: 24,
                                 ),
                                 Text(
-                                  'Stress: ${controller.pressure}/100',
+                                  '${'label_stress'.tr}: ${controller.pressure}/100',
                                   style: CMEDTextUtils.inputTextLabelStyle,
                                 ),
                                 const SizedBox(
@@ -436,7 +436,7 @@ class ScreeningReportECGDetails
                                   height: 24,
                                 ),
                                 Text(
-                                  'Further Analysis',
+                                  'label_further_analysis'.tr,
                                   style: CMEDTextUtils.inputTextLabelStyle,
                                 ),
                                 const SizedBox(
