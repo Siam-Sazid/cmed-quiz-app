@@ -43,6 +43,7 @@ import '../main/auth/forgot-password/presentation/view/forgot_password_page.dart
 import '../main/auth/forgot-password/presentation/view/reset_password_page.dart';
 import '../main/auth/forgot-password/presentation/view/verification_code_page.dart';
 import '../main/auth/login/presentation/view/login_page.dart';
+import '../main/auth/privacy-policy/presentation/view/privacy_policy_page.dart';
 import '../main/auth/signup/bindings/sign_up_binding.dart';
 import '../main/auth/signup/presentation/view/sign_up_page.dart';
 import '../main/contact/bindings/contact_cmed_binding.dart';
@@ -165,6 +166,9 @@ class AppRoutes {
     list.add(GetPage(name: DeleteAccount.PATH, binding: SettingsBinding(), page: () => DeleteAccount()));
     list.add(GetPage(name: AddressDetailsPage.PATH, binding: AddressDetailsBinding(), page: () => AddressDetailsPage()));
     list.add(GetPage(name: FullImageView.PATH, binding: FullImageBinding(), page: () => FullImageView()));
+
+    //privacy policy
+    list.add(GetPage(name: PrivacyPolicyPage.PATH, page: () => PrivacyPolicyPage()));
 
     return list;
   }
