@@ -14,7 +14,8 @@ class Languages extends Translations {
           'label_enter': 'Enter',
           'label_go_to_home': 'Go to Home',
           'label_take_another_measurement': 'Take Another Measurement',
-          'label_measurement_store_warning': 'Do you want to store the measurement?',
+          'label_measurement_store_warning':
+              'Do you want to store the measurement?',
           'label_self': 'Self',
           'label_select': '--- Select ---',
           'label_next': 'Next',
@@ -57,7 +58,8 @@ class Languages extends Translations {
           'label_to': 'To',
           'label_download': 'Download',
           'msg_download_started': 'Download started',
-          'msg_download_complete': 'Download complete, Please check download folder',
+          'msg_download_complete':
+              'Download complete, Please check download folder',
           'msg_nothing_to_download': 'Nothing to download',
           'label_upload': 'Upload',
           'label_share': 'Share',
@@ -102,12 +104,14 @@ class Languages extends Translations {
           'label_blood_group_required': 'Blood Group*',
           'label_select_company': 'Please Select a Company',
           'label_select_file': 'Please select file.',
-          'message_multiple_company': 'You are under multiple companies, please select one.',
+          'message_multiple_company':
+              'You are under multiple companies, please select one.',
           'label_do_not_ask_': 'Do not ask me again',
           'label_done': 'Done',
           'label_agree_to_term_condition': 'I agree to the term & conditions *',
           'label_select_family_member': 'Select  Family Members',
-          'label_family_member_selection_message': '(Click on the member from below list to provide health services)',
+          'label_family_member_selection_message':
+              '(Click on the member from below list to provide health services)',
           'label_manage_family_member': 'Manage Family Members',
           'label_add_new_member': 'Add New Member',
           'label_notifications': 'Notifications',
@@ -121,9 +125,11 @@ class Languages extends Translations {
           'hint_write_your_queries': 'Write your queries*',
           'label_send': 'Send',
           'label_call_us': 'Call Us',
-          'desc_cmed_address': 'House# 460, 4th Floor, Road#31, New DOHS, Mohakhali, Dhaka-1206.',
+          'desc_cmed_address':
+              'House# 460, 4th Floor, Road#31, New DOHS, Mohakhali, Dhaka-1206.',
           'label_faq': 'FAQ',
-          'label_input_your_phone_number_or_emil_id': 'Input your Phone Number or Email ID',
+          'label_input_your_phone_number_or_emil_id':
+              'Input your Phone Number or Email ID',
           'label_forgot_password': 'Forgot Password?',
           'label_phone_num_email_id': 'Phone Number/ Email ID',
           'label_get_otp': 'Get OTP',
@@ -132,22 +138,29 @@ class Languages extends Translations {
           'label_send_the_code_again': 'Send the code again',
           'label_verify': 'Verify',
           'label_current_password': 'Current Password',
-          'message_password_change_fail': 'Password change fail. Please check your internet connection,current password and then try again later.',
+          'message_password_change_fail':
+              'Password change fail. Please check your internet connection,current password and then try again later.',
           'message_password_change_success': 'Password change successful.',
           'label_change_password': 'Change Password',
           'label_new_password': 'New Password',
           'label_settings': 'Settings',
           'label_change_company': 'Change Company',
-          'label_change_company_for_telemedicine': 'Change company for telemedicine',
-          'label_change_your_current_password_with_new_one': 'Change your current password with new one',
+          'label_change_company_for_telemedicine':
+              'Change company for telemedicine',
+          'label_change_your_current_password_with_new_one':
+              'Change your current password with new one',
           'label_privacy_policy': 'Privacy Policy',
-          'label_agree_to_the_terms_and_conditions': 'Agree to the terms & Conditions',
+          'label_agree_to_the_terms_and_conditions':
+              'Agree to the terms & Conditions',
           'label_notification_settings': 'Notification Settings',
-          'label_change_your_notification_settings': 'Change your notification settings',
+          'label_change_your_notification_settings':
+              'Change your notification settings',
           'label_delete_account': 'Delete Account',
-          'label_delete_your_account_permanently': 'Delete your account permanently',
+          'label_delete_your_account_permanently':
+              'Delete your account permanently',
           'label_delete': 'Delete',
-          'label_delete_proceed': 'Will you proceed? All your health data will be deleted.',
+          'label_delete_proceed':
+              'Will you proceed? All your health data will be deleted.',
           'label_view_and_edit_profile': 'View and edit profile',
           'label_menu': 'MENU',
           'label_english': 'English',
@@ -196,7 +209,8 @@ class Languages extends Translations {
           'label_healthy_lifestyle': 'Healthy Life Style',
           'label_ambulance': 'Ambulance',
           'label_store_health_record': 'Store Health Record',
-          'label_manually_enter_your_health_data': 'Manually enter your health data',
+          'label_manually_enter_your_health_data':
+              'Manually enter your health data',
           'label_referral_id': 'Referral ID',
           'label_prescription_id': 'Prescription ID',
           'label_prescribed': 'Prescribed',
@@ -206,8 +220,9 @@ class Languages extends Translations {
           'label_nid': 'NID',
           'label_phone_num': 'Phone number',
           'label_update': 'Update',
-          'message_new_apple_app':'New version is available in apple store.',
-          'message_new_android_app':'New version is available in google play store.',
+          'message_new_apple_app': 'New version is available in apple store.',
+          'message_new_android_app':
+              'New version is available in google play store.',
           'label_has_cmed_account': 'Has CMED Account',
           'label_change_your_profile_picture': 'Change your profile picture',
           'label_change_profile_picture': 'Change profile picture',
@@ -255,8 +270,10 @@ class Languages extends Translations {
               'Something went wrong, please try again later.',
           'error_massage_user_not_found': 'User not found',
           'label_register': 'Register',
-          'error_systolic_is_equal_or_less_than_diastolic': 'Systolic cannot be equal or less than diastolic',
-          'error_diastolic_is_equal_or_greater_than_systolic': 'Diastolic cannot be equal or greater than systolic',
+          'error_systolic_is_equal_or_less_than_diastolic':
+              'Systolic cannot be equal or less than diastolic',
+          'error_diastolic_is_equal_or_greater_than_systolic':
+              'Diastolic cannot be equal or greater than systolic',
           'label_edit_first_name': 'Edit Your First Name',
           'label_edit_profile_picture': 'Edit Your Profile Picture',
           'label_edit_last_name': 'Edit Your Last Name',
@@ -270,18 +287,29 @@ class Languages extends Translations {
           'label_input_height_cm': 'Input Height (cm)',
           'hint_input_height_cm': 'cm',
           'message_input_data': 'Please input data.',
-          'message_login_fail': 'Login fail. Please check your internet connection and login credential.',
-          'message_address_fail': 'Address fetch fail. Please check your internet connection and try again later.',
-          'message_upload_fail': 'Upload fail. Please check your internet connection and try again.',
-          'message_profile_update_fail': 'Profile update fail. Please check your internet connection and try again later.',
-          'message_no_prescription': 'No prescription yet, call susastho telemedicine for wellness suggestions.',
-          'message_no_lab_report': 'No lab report yet, call susastho telemedicine to do lab tests for healthy living.',
-          'message_no_measurement': 'No measurement yet, please measure your health vitals to know health risks.',
-          'message_no_facility': 'No facility found, please check your internet connection and try again later.',
-          'message_no_notification': 'No notification yet please have a look to get health related notification. ',
+          'message_login_fail':
+              'Login fail. Please check your internet connection and login credential.',
+          'message_address_fail':
+              'Address fetch fail. Please check your internet connection and try again later.',
+          'message_upload_fail':
+              'Upload fail. Please check your internet connection and try again.',
+          'message_profile_update_fail':
+              'Profile update fail. Please check your internet connection and try again later.',
+          'message_no_prescription':
+              'No prescription yet, call susastho telemedicine for wellness suggestions.',
+          'message_no_lab_report':
+              'No lab report yet, call susastho telemedicine to do lab tests for healthy living.',
+          'message_no_measurement':
+              'No measurement yet, please measure your health vitals to know health risks.',
+          'message_no_facility':
+              'No facility found, please check your internet connection and try again later.',
+          'message_no_notification':
+              'No notification yet please have a look to get health related notification. ',
           'title_forgot_password': 'Forgot Password',
-          'message_feedback_success': 'Thanks for feedback us. We will review your feedback and get back to you soon.',
-          'message_feedback_fail': 'Feedback save fail. Please check your internet connection and try again later.',
+          'message_feedback_success':
+              'Thanks for feedback us. We will review your feedback and get back to you soon.',
+          'message_feedback_fail':
+              'Feedback save fail. Please check your internet connection and try again later.',
           'label_upload_from_gallery': 'Gallery',
           'label_take_photo': 'Camera',
           'label_test_name': 'Test Name',
@@ -297,19 +325,23 @@ class Languages extends Translations {
           'label_union_ward': 'Union/ward',
           'label_details': 'Details',
           'error_message_otp_dose_not_match': 'OTP does not match.',
-          'error_message_user_already_registered_with_this_phone_number': 'User already registered with this phone number',
+          'error_message_user_already_registered_with_this_phone_number':
+              'User already registered with this phone number',
           'label_didnt_get_code': 'Didn’t get the code?',
           'label_do_you_have_diabetes': 'Do you have diabetes?*',
           'label_are_you_hypertensive': 'Are you hypertensive?*',
-          'label_session_expire': 'Your session has been expired. Please logout and login again.',
+          'label_session_expire':
+              'Your session has been expired. Please logout and login again.',
           'label_find_us_now': 'Find Us now',
           'label_get_in': 'Get In ',
           'label_touch': 'Touch',
-          'label_access_to_healthcare': 'Access to healthcare is a right for everyone, everywhere. That\'s our job to ensure.',
+          'label_access_to_healthcare':
+              'Access to healthcare is a right for everyone, everywhere. That\'s our job to ensure.',
           'label_subscribe_to_our_newsletter': 'Subscribe to Our Newsletter',
           'label_e_mail_us': 'E-Mail Us',
           'label_submit': 'Submit',
-          'label_delete_info': 'Your account is deactivated now. It will be deleted after 30 days. kindly call us to reactive your account.',
+          'label_delete_info':
+              'Your account is deactivated now. It will be deleted after 30 days. kindly call us to reactive your account.',
           'label_bp': 'BP',
           'label_systolic': 'Systolic',
           'label_diastolic': 'Diastolic',
@@ -334,14 +366,19 @@ class Languages extends Translations {
           'label_date': 'Date',
           'label_hello': 'Hello',
           'label_see_more': 'See More',
-          'label_confirm_your_account_delete': 'Confirm your account deletion request in order to delete your account',
+          'label_confirm_your_account_delete':
+              'Confirm your account deletion request in order to delete your account',
           'label_membership': 'Membership',
-          'label_consultation_and_medical_records': 'Consultation and Medical Records',
+          'label_consultation_and_medical_records':
+              'Consultation and Medical Records',
           'label_test': 'Test',
           'label_appointments': 'Appointments',
-          'label_you_will_access_following': 'You will loose access to everything from your Susastho account, including the following:',
-          'label_once_the_deletion_process_begins': 'Once the deletion process begins, you won’t be able to reactive your account or retrieve any data or information.',
-          'label_Are_you_sure_delete_your_account': 'Are you sure? This will permanently delete your CMED account',
+          'label_you_will_access_following':
+              'You will loose access to everything from your Susastho account, including the following:',
+          'label_once_the_deletion_process_begins':
+              'Once the deletion process begins, you won’t be able to reactive your account or retrieve any data or information.',
+          'label_Are_you_sure_delete_your_account':
+              'Are you sure? This will permanently delete your CMED account',
           'label_powered_by': 'Powered By',
           'label_app_version': 'App version',
           'label_dont_you_need_more_help': 'Don\'t you need more help?',
@@ -409,11 +446,12 @@ class Languages extends Translations {
           'label_select_date': 'তারিখ নির্বাচন করুন',
           'label_sort': 'সর্ট করুন',
           'label_filter': 'ফিল্টার',
-          'label_view_data_from': 'তথ্য দেখুনঃ হইতে',
+          'label_view_data_from': 'তথ্য দেখুনঃ হতে',
           'label_to': 'পর্যন্ত',
           'label_download': 'ডাউনলোড করুন',
           'msg_download_started': 'ডাউনলোড শুরু হয়েছে',
-          'msg_download_complete': 'ডাউনলোড সম্পূর্ণ, অনুগ্রহ করে ডাউনলোড ফোল্ডার চেক করুন',
+          'msg_download_complete':
+              'ডাউনলোড সম্পূর্ণ, অনুগ্রহ করে ডাউনলোড ফোল্ডার চেক করুন',
           'msg_nothing_to_download': 'ডাউনলোড করার কিছু নেই',
           'label_upload': 'আপলোড করুন',
           'label_share': 'শেয়ার করুন',
@@ -427,13 +465,15 @@ class Languages extends Translations {
           'label_save': 'সংরক্ষণ করুন',
           'label_save_to_files': 'ফাইললিষ্টে  সংরক্ষণ করুন...',
           'label_cancel': 'বাতিল করুন',
-          'label_dialog_call_doctor': 'আপনি কি নিশ্চিত যে আপনি  ডাক্তারের সাথে কথা বলতে চান?',
+          'label_dialog_call_doctor':
+              'আপনি কি নিশ্চিত যে আপনি  ডাক্তারের সাথে কথা বলতে চান?',
           'label_screening_report': 'স্ক্রিনিং রিপোর্ট',
           'label_service_date': 'সেবা গ্রহনের তারিখঃ ',
           'label_body_temperature': 'শরীরের তাপমাত্রা',
           'unit_fahrenheit': 'ফারেনহাইট',
           'title_sign_up': ' রেজিস্ট্রেশন করুন',
-          'title_sign_up_success': 'সুস্বাস্থ্য সেবায় রেজিস্ট্রেশনের জন্য আপনাকে ধন্যবাদ.',
+          'title_sign_up_success':
+              'সুস্বাস্থ্য সেবায় রেজিস্ট্রেশনের জন্য আপনাকে ধন্যবাদ।',
           'label_hint_contact_number': 'মোবাইল নম্বর',
           'label_login': 'লগ-ইন করুন',
           'label_user_id': 'ইউজার আইডি*',
@@ -451,14 +491,17 @@ class Languages extends Translations {
           'label_blood_group': 'রক্তের গ্রুপ',
           'label_blood_group_required': 'রক্তের গ্রুপ*',
           'label_select_company': 'প্রতিষ্ঠান নির্বাচন করুন',
-          'label_select_file': 'ফাইল নির্বাচন করুন.',
-          'message_multiple_company': 'আপনি একাধিক প্রতিষ্ঠানের অধীনে আছেন, অনুগ্রহ করে যথাযথ প্রতিষ্ঠান নির্বাচন করুন.',
+          'label_select_file': 'ফাইল নির্বাচন করুন।',
+          'message_multiple_company':
+              'আপনি একাধিক প্রতিষ্ঠানের অধীনে আছেন, অনুগ্রহ করে যথাযথ প্রতিষ্ঠান নির্বাচন করুন।',
           'label_do_not_ask_': 'পরবর্তীতে আবার জিজ্ঞাসার প্রয়োজন নেই',
           'label_done': 'সম্পন্ন',
-          'label_agree_to_term_condition': 'আমি সকল নিয়ম এবং শর্তাবলীতে সম্মতি জ্ঞাপন করছি *',
+          'label_agree_to_term_condition':
+              'আমি সকল নিয়ম এবং শর্তাবলীতে সম্মতি জ্ঞাপন করছি *',
           'label_my_health': 'আমার স্বাস্থ্য',
           'label_select_family_member': 'পরিবারের সদস্য নির্বাচন করুন',
-          'label_family_member_selection_message': '(স্বাস্থ্য সেবা প্রদানের জন্য নিচের তালিকা থেকে সদস্য নির্বাচন করুন)',
+          'label_family_member_selection_message':
+              '(স্বাস্থ্য সেবা প্রদানের জন্য নিচের তালিকা থেকে সদস্য নির্বাচন করুন)',
           'label_manage_family_member': 'পরিবারের সদস্যদের তথ্য পরিবর্তন করুন',
           'label_add_new_member': 'নতুন সদস্য যোগ করুন',
           'label_notifications': 'ঘোষণা',
@@ -472,32 +515,41 @@ class Languages extends Translations {
           'hint_write_your_queries': 'আপনার প্রশ্ন লিখুন*',
           'label_send': 'সেন্ড করুন',
           'label_call_us': 'আমাদের কল করুন',
-          'desc_cmed_address': 'অ্যাপার্টমেন্ট#৪, বাড়ি #৪৬০, ৪র্থ ফ্লোর, রোড #৩১, নিউ ডিওএইচএস, মহাখালী, ঢাকা-১২০৬.',
+          'desc_cmed_address':
+              'অ্যাপার্টমেন্ট#৪, বাড়ি #৪৬০, ৪র্থ ফ্লোর, রোড #৩১, নিউ ডিওএইচএস, মহাখালী, ঢাকা-১২০৬.',
           'label_faq': 'সচরাচর জিজ্ঞাসা',
-          'label_input_your_phone_number_or_emil_id': 'আপনার মোবাইল নম্বর বা ইমেল আইডি লিখুন',
+          'label_input_your_phone_number_or_emil_id':
+              'আপনার মোবাইল নম্বর বা ইমেল আইডি লিখুন',
           'label_forgot_password': 'পাসওয়ার্ড ভুলে গেছেন?',
           'title_forgot_password': 'পাসওয়ার্ড ভুলে গেছেন',
           'label_phone_num_email_id': 'মোবাইল নম্বর/ ইমেইল আইডি',
-          'label_get_otp': 'OTP সংগ্রহ করুন',
+          'label_get_otp': 'ওটিপি সংগ্রহ করুন',
           'label_enter_your_verification_code': 'আপনার ভেরিফিকেশন কোড লিখুন',
-          'label_we_sent_a_verification_code': 'আমরা একটি ভেরিফিকেশন কোড পাঠিয়েছি',
+          'label_we_sent_a_verification_code':
+              'আমরা একটি ভেরিফিকেশন কোড পাঠিয়েছি',
           'label_send_the_code_again': 'আবার কোড পাঠান',
           'label_verify': 'যাচাই করুন',
           'label_current_password': 'বর্তমান পাসওয়ার্ড',
           'label_change_password': 'পাসওয়ার্ড পরিবর্তন করুন',
           'label_new_password': 'নতুন পাসওয়ার্ড',
-          'message_password_change_fail': 'পাসওয়ার্ড পরিবর্তন হয়নি। অনুগ্রহ করে আপনার ইন্টারনেট সংযোগ এবং বর্তমান পাসওয়ার্ড চেক করুন এবং পুনরায় চেষ্টা করুন.',
-          'message_password_change_success': 'পাসওয়ার্ড পরিবর্তন সফল হয়েছে.',
+          'message_password_change_fail':
+              'পাসওয়ার্ড পরিবর্তন হয়নি। অনুগ্রহ করে আপনার ইন্টারনেট সংযোগ এবং বর্তমান পাসওয়ার্ড চেক করুন এবং পুনরায় চেষ্টা করুন।',
+          'message_password_change_success': 'পাসওয়ার্ড পরিবর্তন সফল হয়েছে।',
           'label_settings': 'সেটিংস',
           'label_change_company': 'প্রতিষ্ঠান পরিবর্তন',
-          'label_change_company_for_telemedicine': 'টেলিমেডিসিনের জন্য প্রতিষ্ঠান পরিবর্তন করুন',
-          'label_change_your_current_password_with_new_one': ' বর্তমান পাসওয়ার্ড পরিবর্তন করতে নতুন পাসওয়ার্ড  দিন ',
+          'label_change_company_for_telemedicine':
+              'টেলিমেডিসিনের জন্য প্রতিষ্ঠান পরিবর্তন করুন',
+          'label_change_your_current_password_with_new_one':
+              ' বর্তমান পাসওয়ার্ড পরিবর্তন করতে নতুন পাসওয়ার্ড  দিন ',
           'label_privacy_policy': 'গোপনীয়তার নীতি',
-          'label_agree_to_the_terms_and_conditions': 'আমি সকল নিয়ম এবং শর্তাবলীতে সম্মতি জ্ঞাপন করছি',
+          'label_agree_to_the_terms_and_conditions':
+              'আমি সকল নিয়ম এবং শর্তাবলীতে সম্মতি জ্ঞাপন করছি',
           'label_notification_settings': 'নোটিফিকেশন সেটিংস',
-          'label_change_your_notification_settings': 'নোটিফিকেশন সেটিংস পরিবর্তন করুন',
+          'label_change_your_notification_settings':
+              'নোটিফিকেশন সেটিংস পরিবর্তন করুন',
           'label_delete_account': 'অ্যাকাউন্ট ডিলিট করুন ',
-          'label_delete_your_account_permanently': 'স্থায়ীভাবে আপনার অ্যাকাউন্ট ডিলিট করুন',
+          'label_delete_your_account_permanently':
+              'স্থায়ীভাবে আপনার অ্যাকাউন্ট ডিলিট করুন',
           'label_delete': 'ডিলিট',
           'label_view_and_edit_profile': 'প্রোফাইল দেখুন এবং এডিট করুন',
           'label_menu': 'মেন্যু',
@@ -547,7 +599,8 @@ class Languages extends Translations {
           'label_healthy': 'স্বাস্থ্যকর',
           'label_ambulance': 'অ্যাম্বুল্যান্স',
           'label_store_health_record': 'স্বাস্থ্য তথ্য জমা করুন',
-          'label_manually_enter_your_health_data': 'মানুয়াললি আপনার স্বাস্থ্য তথ্য প্রদান করুন',
+          'label_manually_enter_your_health_data':
+              'মানুয়াললি আপনার স্বাস্থ্য তথ্য প্রদান করুন',
           'label_referral_id': 'রেফারাল আইডি',
           'label_prescription_id': 'প্রেসক্রিপশন আইডি',
           'label_prescribed': 'প্রেসক্রাইবড্‌',
@@ -555,13 +608,16 @@ class Languages extends Translations {
           'label_completion_date': 'কমপ্লিশন তারিখ',
           'label_email_id': 'ইমেইল আইডি',
           'label_nid': 'এনাআইডি',
-          'label_delete_proceed': 'আপনি কি সামনে এগোতে চান? আপনার সকল তথ্য মুছে যাবে',
+          'label_delete_proceed':
+              'আপনি কি সামনে এগোতে চান? আপনার সকল তথ্য মুছে যাবে',
           'label_first_name_for_edit': 'নামের প্রথম অংশ',
-          'label_phone_num': 'মোবাইল নাম্বার',
+          'label_phone_num': 'মোবাইল নম্বর',
           'label_update': 'আপডেট',
-          'message_new_apple_app':'অ্যাপল স্টোরে নতুন ভার্সন পাওয়া যাচ্ছে .',
-          'message_new_android_app':'গুগল প্লে স্টোরে নতুন ভার্সন পাওয়া যাচ্ছে.',
-          'label_has_cmed_account': 'নতুন সদস্যের কি সুস্বাস্থ্য অ্যাকাউন্ট আছে?',
+          'message_new_apple_app': 'অ্যাপল স্টোরে নতুন ভার্সন পাওয়া যাচ্ছে।',
+          'message_new_android_app':
+              'গুগল প্লে স্টোরে নতুন ভার্সন পাওয়া যাচ্ছে।',
+          'label_has_cmed_account':
+              'নতুন সদস্যের কি সুস্বাস্থ্য অ্যাকাউন্ট আছে?',
           'label_change_your_profile_picture': 'প্রোফাইলের ছবি পরিবর্তন করুন',
           'label_change_profile_picture': 'প্রোফাইলের ছবি পরিবর্তন',
           'label_height': 'উচ্চতা',
@@ -582,34 +638,36 @@ class Languages extends Translations {
           'label_food_preference': 'পছন্দনীয় খাদ্য',
           'label_search_by_doctors_name': 'ডাক্তারের নাম দ্বারা সার্চ করুন',
           'label_filter_by_doctors_name': 'ডাক্তারের নাম দ্বারা ফিল্টার করুন',
-          'error_message_empty_field': 'অবশ্যক.',
-          'error_message_invalid_data': 'সঠিক তথ্য দিন.',
-          'error_message_invalid_email': 'অনুগ্রহ করে আপনার সঠিক ইমেইল ​​আইডি দিন.',
-          'error_message_invalid_nid': 'অনুগ্রহ করে আপনার সঠিক এনআইডি দিন.',
-          'error_message_invalid_phone': 'অনুগ্রহ করে আপনার সঠিক মোবাইল নাম্বার দিন.',
+          'error_message_empty_field': 'অবশ্যক।',
+          'error_message_invalid_data': 'সঠিক তথ্য দিন।',
+          'error_message_invalid_email':
+              'অনুগ্রহ করে আপনার সঠিক ইমেইল ​​আইডি দিন।',
+          'error_message_invalid_nid': 'অনুগ্রহ করে আপনার সঠিক এনআইডি দিন।',
+          'error_message_invalid_phone':
+              'অনুগ্রহ করে আপনার সঠিক মোবাইল নাম্বার দিন।',
           'error_message_invalid_password':
-          'পাসওয়ার্ড অবশ্যই ৬ অক্ষরের বেশি হতে হবে.',
+              'পাসওয়ার্ড অবশ্যই ৬ অক্ষরের বেশি হতে হবে।',
           'error_message_password_confirm_password_does_not_match':
-          'কনফার্ম করা পাসওয়ার্ড মিল পাওয়া যায়নি.',
+              'নতুন পাসওয়ার্ড এবং পুনরায় পাসওয়ার্ডের মধ্যে মিল পাওয়া যায়নি।',
           'label_new_user': 'নতুন ইউজার?',
           'label_search_by_test_name': 'টেস্ট নাম দ্বারা সার্চ করুন',
           'label_search_by_name': 'নাম দ্বারা সার্চ করুন',
           'label_filter_by_test_name': 'টেস্ট নাম দ্বারা ফিল্টার করুন',
-          'message_no_data': 'কোন তথ্য নেই.',
+          'message_no_data': 'কোন তথ্য নেই।',
           'message_no_family_member':
-          'পরিবারের কোনো সদস্য পাওয়া যায় নাই। এখন আপনার পরিবারের সদস্য যোগ করুন.',
+              'পরিবারের কোনো সদস্য পাওয়া যায় নাই। এখন আপনার পরিবারের সদস্য যোগ করুন।',
           'label_doctor_in_our_platform': 'আমাদের ডাক্তারগন',
           'error_massage_for_first_name': 'নামের প্রথম অংশ খালি',
           'error_massage_for_last_name': 'নামের শেষাংশ খালি',
-          'error_massage_otp_not_matched': 'otp মিল পাওয়া যায় নাই',
+          'error_massage_otp_not_matched': 'ওটিপি মিল পাওয়া যায় নাই',
           'label_verification': 'যাচাইকরণ',
           'error_massage_something_wrong':
-          'কিছুএকটা ভুল হচ্ছে। পরে আবার চেষ্টা করুন.',
+              'কিছুএকটা ভুল হচ্ছে। পরে আবার চেষ্টা করুন।',
           'error_message_invalid_range': 'দয়া করে সঠিক পরিসর লিখুন',
           'error_systolic_is_equal_or_less_than_diastolic':
-          'সিস্টোলিক বিপি ডায়াস্টলিকের বিপির সমান বা কম হতে পারে না',
+              'সিস্টোলিক বিপি ডায়াস্টলিকের বিপির সমান বা কম হতে পারে না',
           'error_diastolic_is_equal_or_greater_than_systolic':
-          'ডায়াস্টলিক বিপি সিস্টোলিক বিপির সমান বা কম হতে পারে না',
+              'ডায়াস্টলিক বিপি সিস্টোলিক বিপির সমান বা কম হতে পারে না',
           'error_massage_user_not_found': 'ইউজার খুঁজে পাওয়া যায়নি',
           'label_register': 'রেজিস্টার',
           'label_edit_first_name': 'নামের প্রথম অংশ এডিট করুন',
@@ -624,34 +682,33 @@ class Languages extends Translations {
           'label_edit_height': 'অপনার উচ্চতা এডিট করুন',
           'label_input_height_cm': 'উচ্চতা এডিট করুন (সে.মি)',
           'hint_input_height_cm': 'সে.মি',
-          'message_input_data': 'তথ্য পূরন করুন.',
+          'message_input_data': 'তথ্য পূরন করুন।',
           'message_login_fail':
-          'লগইন ব্যর্থ. অনুগ্রহ করে আপনার ইন্টারনেট সংযোগ এবং ইউজার আইডি পাসওয়ার্ড ভালোভাবে দেখে নিন। .',
+              'লগইন ব্যর্থ। অনুগ্রহ করে আপনার ইন্টারনেট সংযোগ এবং ইউজার আইডি পাসওয়ার্ড ভালোভাবে দেখে নিন।',
           'message_address_fail':
-          'ঠিকানা দেখাতে ব্যর্থ হয়েছে. দয়া করে আপনার ইন্টারনেট সংযোগ চেক করুন এবং পরে আবার চেষ্টা করুন.',
+              'ঠিকানা দেখাতে ব্যর্থ হয়েছে। দয়া করে আপনার ইন্টারনেট সংযোগ দেখে নিন এবং পুনরায় চেষ্টা করুন',
           'message_profile_update_fail':
-          'প্রোফাইল আপডেট ব্যর্থ হয়েছে.  দয়া করে আপনার ইন্টারনেট সংযোগ চেক করুন এবং পরে আবার চেষ্টা করুন.',
+              'প্রোফাইল আপডেট ব্যর্থ হয়েছে। দয়া করে আপনার ইন্টারনেট সংযোগ দেখে নিন এবং পুনরায় চেষ্টা করুন',
           'message_no_prescription':
-          'এখনো প্রেসক্রিপশন আসেনি, বিস্তারিত পরামর্শের জন্য টেলিমেডিসিন নাম্বারে কল করুন.',
+              'এখনো প্রেসক্রিপশন আসেনি, বিস্তারিত পরামর্শের জন্য টেলিমেডিসিন নাম্বারে কল করুন',
           'message_no_lab_report':
-          'কোন ল্যাব রিপোর্ট নেই, বিস্তারিত পরামর্শের জন্য টেলিমেডিসিন নাম্বারে কল করুন.',
+              'কোন ল্যাব রিপোর্ট নেই, বিস্তারিত পরামর্শের জন্য টেলিমেডিসিন নাম্বারে কল করুন',
           'message_no_measurement':
-          'কোন স্বাস্থ্য পরিমাপ নেই, স্বাস্থ্যের ঝুঁকি সম্পর্কে জানতে ডিভাইসের মাধ্যমে স্বাস্থ্য পরিমাপ করুন.',
+              'কোন স্বাস্থ্য পরিমাপ নেই, স্বাস্থ্যের ঝুঁকি সম্পর্কে জানতে ডিভাইসের মাধ্যমে স্বাস্থ্য পরিমাপ করুন',
           'message_no_facility':
-          'কোনো ফেসিলিটি পাওয়া যায়নি, অনুগ্রহ করে আপনার ইন্টারনেট সংযোগ পরীক্ষা করুন এবং পরে আবার চেষ্টা করুন.',
-          'message_no_notification':
-          'এই মুহুর্তে কোন ঘোষনা নেই।.',
+              'কোনো ফেসিলিটি পাওয়া যায়নি, অনুগ্রহ করে আপনার ইন্টারনেট সংযোগ দেখে নিন এবং পুনরায় চেষ্টা করুন',
+          'message_no_notification': 'এই মুহুর্তে কোন ঘোষনা নেই।',
           'message_feedback_success':
-          'অপনার মতামতের জন্য ধন্যবাদ. আমরা আপনার মতামত পর্যালোচনা করব এবং শীঘ্রই আপনার সাথে যোগাযোগ করবো.',
+              'অপনার মতামতের জন্য ধন্যবাদ। আমরা আপনার মতামত পর্যালোচনা করব এবং শীঘ্রই আপনার সাথে যোগাযোগ করবো',
           'message_feedback_fail':
-          'অপনি মতামত পাঠাতে ব্যর্থ হয়েছেন. আপনার ইন্টারনেট সংযোগ চেক করুন এবং পরে আবার চেষ্টা করুন.',
+              'অপনি মতামত পাঠাতে ব্যর্থ হয়েছেন। আপনার ইন্টারনেট সংযোগ চেক করুন এবং পরে আবার চেষ্টা করুন',
           'label_upload_from_gallery': 'গ্যালারি',
           'label_take_photo': 'ক্যামেরা',
           'label_test_name': 'টেষ্টের নাম',
           'label_enter_report_name': 'রিপোর্টের নাম লিখুন',
           'label_lab_hospital_name': 'ল্যাব/হাসপাতালের নাম',
           'label_enter_lab_hospital_name': 'ল্যাব/হাসপিটালের নাম লিখুন',
-          'label_date_of_test_completion': 'পরীক্ষা করানোর তারিখ',
+          'label_date_of_test_completion': 'টেস্ট করানোর তারিখ',
           'label_enter_date': 'তারিখ লিখুন',
           'label_division': 'বিভাগ',
           'label_district': 'জেলা',
@@ -659,28 +716,34 @@ class Languages extends Translations {
           'label_upazila_thana': 'উপজেলা/থানা নির্বাচন করুন',
           'label_union_ward': 'ইউনিয়ন/ওয়ার্ড',
           'label_details': 'বিস্তারিত',
-          'message_upload_fail': 'আপলোড ব্যর্থ হয়েছে. আপনার ইন্টারনেট সংযোগ দেখে নিন এবং পূনরায় চেষ্টা করুন.',
-          'error_message_otp_dose_not_match': 'OTP মিল পাওয়া যায়নি.',
-          'error_message_user_already_registered_with_this_phone_number': 'ইউজার ইতিমধ্যে এই ফোন নম্বর দ্বারা রেজিষ্টারকৃত',
+          'message_upload_fail':
+              'আপলোড ব্যর্থ হয়েছে। আপনার ইন্টারনেট সংযোগ দেখে নিন এবং পুনরায় চেষ্টা করুন।',
+          'error_message_otp_dose_not_match': 'ওটিপি মিল পাওয়া যায়নি।',
+          'error_message_user_already_registered_with_this_phone_number':
+              'ইউজার ইতিমধ্যে এই ফোন নম্বর দ্বারা রেজিষ্টারকৃত',
           'label_didnt_get_code': 'এখনো কোড পাইনি?',
           'label_do_you_have_diabetes': 'আপনার কি ডায়াবেটিস আছে?*',
           'label_are_you_hypertensive': 'আপনার কি উচ্চ রক্তচাপ আছে?*',
-          'label_session_expire': 'আপনার লগ-ইনের মেয়াদ শেষ হয়ে গেছে। লগ-আউট করে পূনরায় লগ-ইন করুন.',
+          'label_session_expire':
+              'আপনার লগ-ইনের মেয়াদ শেষ হয়ে গেছে। লগ-আউট করে পূনরায় লগ-ইন করুন',
           'label_find_us_now': 'আমাদের খুজে পেতে',
           'label_get_in': 'যোগাযোগ  ',
           'label_touch': 'করুন',
-          'label_access_to_healthcare': 'সর্বাবস্থায় ন্যায়সঙ্গত স্বাস্থ্যসেবা সকলের অধিকার, আমরা তা নিশ্চিতে দৃয় প্রতিজ্ঞাবদ্ধ',
-          'label_subscribe_to_our_newsletter': 'আমাদের নিউজলেটার সাবস্ক্রাইব করুন',
+          'label_access_to_healthcare':
+              'সর্বাবস্থায় ন্যায়সঙ্গত স্বাস্থ্যসেবা সকলের অধিকার, আমরা তা নিশ্চিতে দৃয় প্রতিজ্ঞাবদ্ধ',
+          'label_subscribe_to_our_newsletter':
+              'আমাদের নিউজলেটার সাবস্ক্রাইব করুন',
           'label_e_mail_us': 'আমাদের ইমেইল করুন',
           'label_submit': 'জমা দিন',
-          'label_delete_info': 'আপনার অ্যাকাউন্টটি নিস্ক্রিয় করা হয়েছে। এটি 30 দিন পরে ডিলিট করা হবে। আপনার অ্যাকাউন্ট পুনরায় সচল করতে আমাদের কল করুন.',
+          'label_delete_info':
+              'আপনার অ্যাকাউন্টটি নিস্ক্রিয় করা হয়েছে। এটি 30 দিন পরে ডিলিট করা হবে। আপনার অ্যাকাউন্ট পুনরায় সচল করতে আমাদের কল করুন।',
           'label_bp': 'বিপি',
           'label_systolic': 'সিস্টোলিক',
           'label_diastolic': 'ডায়াস্টলিক',
           'label_pulse': 'পাল্‌স',
           'label_blood_pressure': 'ব্লাড প্রেশার',
           'label_bmi': 'বিএমআই',
-          'label_body_temp': 'বডি টেম্প.',
+          'label_body_temp': 'বডি টেম্পারেচার',
           'label_body_mass_index': 'বডি ম্যাস ইনডেক্স',
           'label_blood_sugar': 'ব্লাড সুগার',
           'label_blood_glucose': 'ব্লাড গ্লুকোজ',
@@ -698,27 +761,32 @@ class Languages extends Translations {
           'label_date': 'দিন',
           'label_hello': 'হ্যালো',
           'label_see_more': 'আরও দেখুন',
-          'label_confirm_your_account_delete': 'Confirm your account deletion request in order to delete your account',
+          'label_confirm_your_account_delete':
+              'Confirm your account deletion request in order to delete your account',
           'label_membership': 'Membership',
-          'label_consultation_and_medical_records': 'Consultation and Medical Records',
+          'label_consultation_and_medical_records':
+              'Consultation and Medical Records',
           'label_test': 'Test',
           'label_appointments': 'Appointments',
-          'label_you_will_access_following': 'You will loose access to everything from your Susastho account, including the following:',
-          'label_once_the_deletion_process_begins': 'Once the deletion process begins, you won’t be able to reactive your account or retrieve any data or information.',
-          'label_Are_you_sure_delete_your_account': 'Are you sure? This will permanently delete your CMED account',
+          'label_you_will_access_following':
+              'You will loose access to everything from your Susastho account, including the following:',
+          'label_once_the_deletion_process_begins':
+              'Once the deletion process begins, you won’t be able to reactive your account or retrieve any data or information.',
+          'label_Are_you_sure_delete_your_account':
+              'Are you sure? This will permanently delete your CMED account',
           'label_powered_by': 'Powered By',
           'label_app_version': 'App version',
           'label_dont_you_need_more_help': 'Don\'t you need more help?',
           'label_average_heart_rate': 'Average heart rate',
-          'label_bradycardia': 'Bradycardia',
-          'label_roughly_normal': 'Roughly Normal',
-          'label_normal': 'Normal',
-          'label_tachycardia': 'Tachycardia',
-          'label_breathe_rate': 'Breathe rate',
-          'label_low': 'Low',
-          'label_high': 'High',
-          'label_stress': 'Stress',
-          'label_further_analysis': 'Further Analysis',
+          'label_bradycardia': ' ব্র্যাডিকার্ডিয়া',
+          'label_roughly_normal': 'প্রায় স্বাভাবিক',
+          'label_normal': 'প্রায় স্বাভাবিক',
+          'label_tachycardia': 'ট্যাকিকার্ডিয়া',
+          'label_breathe_rate': 'শ্বাস-প্রশ্বাসের পরিমান',
+          'label_low': 'কম',
+          'label_high': 'উচ্চ',
+          'label_stress': 'স্ট্রেস',
+          'label_further_analysis': 'আরও বিশ্লেষণ'
         },
       };
 }

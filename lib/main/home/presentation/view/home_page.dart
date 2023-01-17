@@ -425,7 +425,7 @@ class HomePage extends GetView<HomeController> {
                             () => Visibility(
                               visible: controller.doctorInfoList.isNotEmpty,
                               child: SizedBox(
-                                height: 248.0,
+                                height: 264.0,
                                 child: Obx(
                                   () => Padding(
                                     padding: const EdgeInsets.all(4.0),
