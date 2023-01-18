@@ -15,7 +15,6 @@ class AvailableDoctorAds extends StatelessWidget {
   Widget build(BuildContext context) {
     return SizedBox(
       width: 200,
-      height: 248,
       child: Card(
         elevation: 2,
         shape: RoundedRectangleBorder(

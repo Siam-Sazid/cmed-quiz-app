@@ -70,7 +70,7 @@ class HomeController extends ManageFamilyMemberController {
 
   bool isDoNotAskMeAgainSelected() {
     if (getStorage.read(PrefKey.keyIsDoNotAskAgain) != null) {
-      isDoNotAskMeAgain.value = getStorage.read(PrefKey.keyIsDoNotAskAgain);
+      isDoNotAskMeAgain.value = getStorage.read(PrefKey.keyIsDoNotAskAgain)??false;
     }
     if (isDoNotAskMeAgain.value) {
       savedCompanyDTO.value =
@@ -230,7 +230,7 @@ class HomeController extends ManageFamilyMemberController {
     }
     for (BloodGroupEnum b in BloodGroupEnum.values) {
       if (b.value == currentSelectedUser.value.loggedUserProfile?.bloodGroup) {
-        return getStorage.read(PrefKey.keyIsEnglishLanguageSelected) ? b.nameEn : b.nameBn;
+        return getStorage.read(PrefKey.keyIsEnglishLanguageSelected)??true ? b.nameEn : b.nameBn;
       }
     }
     return "N/A";

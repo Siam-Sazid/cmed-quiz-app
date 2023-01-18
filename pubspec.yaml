@@ -17,8 +17,8 @@ dependencies:
   intl: ^0.17.0
   dropdown_button2: ^1.6.3
   file: ^6.1.4
-  firebase_core: ^2.4.0
-  firebase_messaging: ^14.1.4
+  firebase_core: ^2.4.1
+  firebase_messaging: ^14.2.1
   flutter:
     sdk: flutter
   flutter_cupertino_date_picker_fork: ^1.0.6
