@@ -229,6 +229,8 @@ class Languages extends Translations {
           'message_address_fail': 'Address fetch fail. Please check your internet connection and try again later.',
           'message_upload_fail': 'Upload fail. Please check your internet connection and try again.',
           'message_profile_update_fail': 'Profile update fail. Please check your internet connection and try again later.',
+          'message_profile_update_successful': 'Your profile update successfully.',
+          'message_family_member_profile_update_successful': 'Your family \'s profile update successfully.',
           'message_no_prescription': 'No prescription yet, call susastho telemedicine for wellness suggestions.',
           'message_no_lab_report': 'No lab report yet, call susastho telemedicine to do lab tests for healthy living.',
           'message_no_measurement': 'No measurement yet, please measure your health vitals to know health risks.',
@@ -494,6 +496,8 @@ class Languages extends Translations {
               'Address fetch fail. Please check your internet connection and try again later.',
           'message_profile_update_fail':
               'Profile update fail. Please check your internet connection and try again later.',
+          'message_profile_update_successful': 'আপনার প্রোফাইল সফলভাবে আপডেট হয়েছে।',
+          'message_family_member_profile_update_successful': 'আপনার পরিবারের সদস্যের প্রোফাইল সফলভাবে আপডেট হয়েছে।',
           'message_no_prescription':
               'No prescription yet, call susastho telemedicine for wellness suggestions.',
           'message_no_lab_report':
