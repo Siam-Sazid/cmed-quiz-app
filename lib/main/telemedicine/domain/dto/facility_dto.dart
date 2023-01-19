@@ -100,7 +100,7 @@ class FacilityDTO extends BaseDTO {
     upazila =
     json['upazila'] != null ? Upazila.fromJson(json['upazila']) : null;
     union = json['union'] != null ? Union.fromJson(json['union']) : null;
-    memberBenefits = json['member_benefits'].cast<int>();
+    memberBenefits = json['member_benefits']?.cast<int>();
     if (json['member_benefitDto'] != null) {
       memberBenefitDto = <MemberBenefits>[];
       json['member_benefitDto'].forEach((v) {
