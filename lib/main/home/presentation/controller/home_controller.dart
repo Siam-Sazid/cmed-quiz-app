@@ -16,12 +16,14 @@ import 'package:cmed_user_app_flutter/utils/toast_utils.dart';
 import 'package:cmed_user_app_flutter/utils/url_utils.dart';
 import 'package:cmed_user_app_flutter/widget/ads/data/i_ads_repository.dart';
 import 'package:flutter/cupertino.dart';
+import 'package:flutter/services.dart';
 import 'package:get/get.dart';
 import 'package:url_launcher/url_launcher.dart';
 
 import '../../../../api/all_url.dart';
 import '../../../../base/base_repositroy.dart';
 import '../../../../enum/blood_group_enum.dart';
+import '../../../../widget/dialog/cmed_dialog.dart';
 import '../../../familymember/managefamilymember/presentation/controller/manage_family_member_controller.dart';
 import '../../../telemedicine/domain/dto/post_refer_request_dto.dart';
 import '../../../telemedicine/domain/dto/refer_dto.dart';
@@ -237,6 +239,15 @@ class HomeController extends ManageFamilyMemberController {
       currentSelectedUser.value.loggedUserProfile = userProfile;
       getStorage.write(PrefKey.keySelectedUserDTO, selectedUserDTO.value.toJson());
     },
+    );
+  }
+
+
+  showExitDialog() async {
+    CMEDDialogs.showDoubleButtonDialog("label_dialog_logout".tr,
+      onNegativeButtonClick: () => {
+        SystemNavigator.pop(),
+      }
     );
   }
 }
