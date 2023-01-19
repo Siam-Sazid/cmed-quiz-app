@@ -43,7 +43,7 @@ class BmiInputController extends IBaseController {
 
     initUserProfile(selectedUserDTO.value.loggedUserProfile);
   }
-  
+
   initUserProfile(UserProfile? profile) {
     userProfile.value = profile ?? UserProfile();
     if (userProfile.value.height != null && userProfile.value.height! >= 1.0) {
@@ -169,8 +169,6 @@ class BmiInputController extends IBaseController {
           userProfile.value = value,
           _setUpdatedProfileToLocalStorage(value),
         }
-      else
-        {CMEDToastUtils.showErrorToast('message_profile_update_fail'.tr)}
     });
   }
 
