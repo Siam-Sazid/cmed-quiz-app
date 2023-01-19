@@ -9,14 +9,16 @@ import '../../../../utils/utils.dart';
 import '../../../auth/login/domain/dto/user_profile_dto.dart';
 import '../../../healthrecord/data/screening_report_repository.dart';
 import '../../../healthrecord/domain/dto/measurement_dto.dart';
+import '../../../home/presentation/controller/home_controller.dart';
 import '../../../profile/data/profile_repository.dart';
 import '../../measurementconstants.dart';
 
 class BmiInputController extends IBaseController {
   final ScreeningReportRepository repository;
   final ProfileRepository profileRepository;
+  final HomeController homeController;
 
-  BmiInputController({required this.repository, required this.profileRepository});
+  BmiInputController({required this.repository, required this.homeController, required this.profileRepository});
 
   final GlobalKey<FormState> screeningReportFormKey = GlobalKey<FormState>();
 
@@ -159,7 +161,7 @@ class BmiInputController extends IBaseController {
     });
   }
 
-  updateProfile() {
+  updateProfile() async {
     isLoading.value = true;
     userProfile.value.height = getHeightInCentimeter() as double?;
     profileRepository?.updateProfile(AllUrl.getUpdateProfileUrl(userProfile.value.userId), userProfile.value).then((value) => {
@@ -167,13 +169,13 @@ class BmiInputController extends IBaseController {
       if (value != null && value is UserProfile)
         {
           userProfile.value = value,
-          _setUpdatedProfileToLocalStorage(value),
+          _setUpdatedProfile(),
         }
     });
   }
 
-  _setUpdatedProfileToLocalStorage(UserProfile up) {
-    getStorage.write(PrefKey.keySelectedUserProfileDTO, up.toJson());
+  _setUpdatedProfile() async{
+    await homeController.getProfile();
   }
 
   @override
