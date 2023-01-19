@@ -8,8 +8,10 @@ import 'package:flutter/services.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:get/get.dart';
 
+import '../../../../utils/date_utils.dart';
 import '../../../../utils/text_utils.dart';
 import '../../../../utils/toast_utils.dart';
+import '../../../../widget/cmed_birth_date_picker.dart';
 import '../../../../widget/cmed_radio_button.dart';
 import '../../../../widget/dialog/cmed_input_dialog.dart';
 import '../../../masterdata/domain/dto/master_data_dto.dart';
@@ -32,6 +34,114 @@ class CurrentMedicationInputDialogView extends BaseStatefulWidget {
 
 class _CurrentMedicationInputDialogViewState extends State<CurrentMedicationInputDialogView> {
   bool? isCurrentMedicationInput;
+
+  List<TextEditingController> medicineNameControllers = [];
+  List<TextEditingController> medicineDoseTypeControllers = [];
+  List<TextEditingController> medicineDoseDateControllers = [];
+  List<Widget> medicineNameFieldWidgets = [];
+
+  @override
+  initState() {
+    super.initState();
+    medicineNameControllers.add(TextEditingController());
+    medicineDoseTypeControllers.add(TextEditingController());
+    medicineDoseDateControllers.add(TextEditingController());
+    medicineNameFieldWidgets = [generateMedicineNameFieldWidget(medicineNameControllers.last, medicineDoseTypeControllers.last, medicineDoseDateControllers.last, UniqueKey())];
+  }
+
+  @override
+  void dispose() {
+    super.dispose();
+    for (var element in medicineNameControllers) {element.dispose();}
+    for (var element in medicineDoseTypeControllers) {element.dispose();}
+  }
+
+  generateMedicineNameFieldWidget(TextEditingController medicineNameController, TextEditingController medicineDoseTypeController, TextEditingController medicineDoseDateController, Key uniqueKey) {
+    return Column(
+      key: uniqueKey,
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        const SizedBox(
+          height: 8.0,
+        ),
+        Row(
+          children: [
+            Expanded(
+              child: Text(
+                'Medicine Name*',
+                style: CMEDTextUtils.inputTextLabelStyle,
+              ),
+            ),
+            IconButton(
+                icon: const Icon(Icons.delete, size: 20, color: Colors.red,),
+                onPressed: (){
+                  int index = 0;
+                  for (var element in medicineNameFieldWidgets) {
+                    if(element.key == uniqueKey) {
+                      break;
+                    }
+                    index++;
+                  }
+                  setState(() {
+                    medicineNameFieldWidgets.removeAt(index);
+                    medicineNameControllers.removeAt(index);
+                    medicineDoseTypeControllers.removeAt(index);
+                    medicineDoseDateControllers.removeAt(index);
+                  });
+                }
+            )
+          ],
+        ),
+        CMEDTextField(
+          'Type Name',
+          textEditingController: medicineNameController,
+          //onValidator: onValidator,
+          //onSaved: onSaved,
+          //keyboardType: keyboardType,
+          //inputFormatters: inputFormatters,
+        ),
+
+
+        const SizedBox(
+          height: 8.0,
+        ),
+        Text(
+          'Dose',
+          style: CMEDTextUtils.inputTextLabelStyle,
+        ),
+        CMEDTextField(
+          'Type Dose',
+          textEditingController: medicineDoseTypeController,
+          //onValidator: onValidator,
+          //onSaved: onSaved,
+          //keyboardType: keyboardType,
+          //inputFormatters: inputFormatters,
+        ),
+
+        const SizedBox(
+          height: 8.0,
+        ),
+        Text(
+          'Using For',
+          style: CMEDTextUtils.inputTextLabelStyle,
+        ),
+        Padding(
+          padding: const EdgeInsets.symmetric(vertical: 10),
+          child: CMEDBirthDatePicker(
+            hint: CustomDateUtils.format(10102020),
+            onDateSelect: (DateTime date) {
+              //controller.birthDate = date;
+              //controller.ageController.text = "${AgeCalculator.age(date).years}";
+              medicineDoseDateController.text = date.toString();
+            },
+          ),
+        ),
+        const Divider(height: 1,color: CMEDColor.disableColor,),
+
+      ],
+    );
+  }
+
 
   @override
   Widget build(BuildContext context) {
@@ -85,59 +195,9 @@ class _CurrentMedicationInputDialogViewState extends State<CurrentMedicationInpu
                     visible: isCurrentMedicationInput?? false,
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        const SizedBox(
-                          height: 8.0,
-                        ),
-                        Text(
-                          'Medical Name *',
-                          style: CMEDTextUtils.inputTextLabelStyle,
-                        ),
-                        CMEDTextField(
-                          'Type Name',
-                          textEditingController: widget.currentMedicationController,
-                          //onValidator: onValidator,
-                          //onSaved: onSaved,
-                          //keyboardType: keyboardType,
-                          //inputFormatters: inputFormatters,
-                        ),
-
-
-                        const SizedBox(
-                          height: 8.0,
-                        ),
-                        Text(
-                          'Dose',
-                          style: CMEDTextUtils.inputTextLabelStyle,
-                        ),
-                        CMEDTextField(
-                          'Type Dose',
-                          textEditingController: widget.currentMedicationController,
-                          //onValidator: onValidator,
-                          //onSaved: onSaved,
-                          //keyboardType: keyboardType,
-                          //inputFormatters: inputFormatters,
-                        ),
-
-                        const SizedBox(
-                          height: 8.0,
-                        ),
-                        Text(
-                          'Using For',
-                          style: CMEDTextUtils.inputTextLabelStyle,
-                        ),
-                        CMEDTextField(
-                          'Type Dose',
-                          textEditingController: widget.currentMedicationController,
-                          //onValidator: onValidator,
-                          //onSaved: onSaved,
-                          //keyboardType: keyboardType,
-                          //inputFormatters: inputFormatters,
-                        ),
-                      ],
+                      children: medicineNameFieldWidgets,
                     ),
                   )
-
 
                 ],
               ),
@@ -147,21 +207,28 @@ class _CurrentMedicationInputDialogViewState extends State<CurrentMedicationInpu
             const SizedBox(
               height: 8.0,
             ),
-            Row(
-              children: [
-                Expanded(
-                  child: Padding(
-                    padding: const EdgeInsets.symmetric(vertical: 0.0, horizontal: 2.0),
-                    child: CMEDWhiteElevatedButton(
-                      'Add More', () => {
-                        if (widget.onClickButton != null){
-                            //Get.back()
+            Visibility(
+              visible: isCurrentMedicationInput?? false,
+              child: Row(
+                children: [
+                  Expanded(
+                    child: Padding(
+                      padding: const EdgeInsets.symmetric(vertical: 0.0, horizontal: 2.0),
+                      child: CMEDWhiteElevatedButton(
+                        'Add More', () => {
+                          setState(() {
+                            for (var element in medicineNameControllers) {print(element.text);}
+                            medicineNameControllers.add(TextEditingController());
+                            medicineDoseTypeControllers.add(TextEditingController());
+                            medicineDoseDateControllers.add(TextEditingController());
+                            medicineNameFieldWidgets.add(generateMedicineNameFieldWidget(medicineNameControllers.last, medicineDoseTypeControllers.last, medicineDoseDateControllers.last, UniqueKey()));
+                          }),
                         },
-                      },
+                      ),
                     ),
                   ),
-                ),
-              ],
+                ],
+              ),
             ),
             const SizedBox(
               height: 8.0,
