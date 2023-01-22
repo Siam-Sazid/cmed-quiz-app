@@ -51,6 +51,7 @@ dependencies:
   url_launcher: ^6.1.5
   uuid: 3.0.6
   webview_flutter: ^3.0.4
+  connectivity_plus: ^2.3.9
 
 
 dev_dependencies:

@@ -76,7 +76,6 @@ class LoginController extends IBaseController {
       if (value != null) {
         _getMasterData(value);
       } else {
-        CMEDToastUtils.showErrorToast('message_login_fail'.tr);
         isSuccess.value = false;
         isLoading.value = false;
       }
@@ -125,7 +124,6 @@ class LoginController extends IBaseController {
         }
         _setPreferenceData(responseDTO);
       } else {
-        CMEDToastUtils.showErrorToast('message_login_fail'.tr);
         isSuccess.value = false;
       }
       isLoading.value = false;

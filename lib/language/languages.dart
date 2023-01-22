@@ -265,6 +265,9 @@ class Languages extends Translations {
           'label_e_mail_us': 'E-Mail Us',
           'label_submit': 'Submit',
           'label_delete_info': 'Your account is deactivated now. It will be deleted after 30 days. kindly call us to reactive your account.',
+          'message_internal_server_error': 'Internal server error',
+          'message_no_internet': 'No internet. Please check your internet connection',
+          'message_bad_credential': 'incorrect User ID or password',
         },
         'bn_BD': {
           'greeting': 'হ্যালো',
@@ -537,6 +540,10 @@ class Languages extends Translations {
           'label_e_mail_us': 'E-Mail Us',
           'label_submit': 'Submit',
           'label_delete_info': 'Your account is deactivated now. It will be deleted after 30 days. kindly call us to reactive your account.',
+          'message_internal_server_error': 'অভ্যন্তরীণ সার্ভার ত্রুটি',
+          'message_no_internet': 'ইন্টারনেট সংযোগ নেই। অনুগ্রহ করে আপনার ইন্টারনেট সংযোগ দেখে নিন',
+          'message_bad_credential': 'ভুল ইউজার আইডি পাসওয়ার্ড',
+
         },
       };
 }
