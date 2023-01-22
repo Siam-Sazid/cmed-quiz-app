@@ -5,11 +5,14 @@ import 'package:flutter/services.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:get/get.dart';
 import '../../../../../utils/color_util.dart';
+import '../../../../../utils/url_utils.dart';
+import '../../../../../widget/cmed_checkbox.dart';
 import '../../../../../widget/cmed_text_field.dart';
 import '../../../../../widget/cmed_white_elevated_button.dart';
 import '../../../../home/bindings/home_binding.dart';
 import '../../../../home/presentation/view/home_page.dart';
 import '../../../forgot-password/presentation/view/forgot_password_page.dart';
+import '../../../privacy-policy/presentation/view/privacy_policy_page.dart';
 import '../../../signup/presentation/view/sign_up_page.dart';
 
 class LoginPage extends GetView<LoginController> {
@@ -171,6 +174,58 @@ class LoginPage extends GetView<LoginController> {
                         },
                       ),
                     ),
+
+                    Padding(
+                      padding: const EdgeInsets.fromLTRB(12.0, 0.0, 12.0, 0.0),
+                      child: Row(
+                        children: [
+                          CMEDCheckbox(
+                            controller.isTermConditionAccepted.value,
+                            label: '',
+                            textColor: CMEDColor.primaryColor,
+                            textSize: 16,
+                            onChecked: (checked) {
+                              controller.isTermConditionAccepted.value = checked;
+                            },
+                          ),
+                          Expanded(
+                            child:InkWell(
+                              onTap: () {
+                                UrlUtils.launchURL(UrlUtils.TERM_CONDITION_AND_POLICY_URL);
+                              },
+                              child: Center(
+                                child: RichText(
+                                  text: TextSpan(
+                                    text:
+                                    'label_subject_to_privacy_policy'.tr,
+                                    style: const TextStyle(
+                                      color: CMEDColor.blackColor,
+                                      fontSize: 16.0,
+                                    ),
+                                    /*defining default style is optional */
+                                    children: <TextSpan>[
+                                      TextSpan(
+                                          text: 'label_privacy_policy'.tr,
+                                          style: const TextStyle(
+                                              fontWeight: FontWeight.bold,
+                                              color: CMEDColor.primaryColor,
+                                              fontSize: 16.0)),
+                                    ],
+                                  ),
+                                ),
+                              ),
+                            ),
+                              /*child: TextButton(
+                                child: Text('You are accepting that you have read and agree to the Privacy Policy'.tr),
+                                onPressed: () {
+                                  Get.toNamed(PrivacyPolicyPage.PATH);
+                                },
+                              )*/
+                          )
+                        ],
+                      ),
+                    ),
+
                     const SizedBox(
                       height: 24.0,
                     ),
@@ -184,6 +239,9 @@ class LoginPage extends GetView<LoginController> {
                               Expanded(
                                 child: CMEDWhiteElevatedButton(
                                   'label_login'.tr,
+                                  isEnable: controller
+                                      .isTermConditionAccepted
+                                      .value,
                                   () => {
                                     controller.doLogin(),
 
