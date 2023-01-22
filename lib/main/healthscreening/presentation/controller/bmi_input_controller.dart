@@ -3,15 +3,20 @@ import 'package:get/get.dart';
 
 import '../../../../api/all_url.dart';
 import '../../../../base/base_controller.dart';
+import '../../../../prefkey/pref_key.dart';
 import '../../../../utils/utils.dart';
+import '../../../auth/login/domain/dto/user_profile_dto.dart';
 import '../../../healthrecord/data/screening_report_repository.dart';
 import '../../../healthrecord/domain/dto/measurement_dto.dart';
+import '../../../profile/data/profile_repository.dart';
 import '../../measurementconstants.dart';
 
 class BmiInputController extends IBaseController {
   final ScreeningReportRepository repository;
+  final ProfileRepository profileRepository;
 
-  BmiInputController({required this.repository});
+  BmiInputController(
+      {required this.repository, required this.profileRepository});
 
   final GlobalKey<FormState> screeningReportFormKey = GlobalKey<FormState>();
 
@@ -26,6 +31,7 @@ class BmiInputController extends IBaseController {
   var heightUnit = BmiUnit.FEET_INCH.name.obs;
 
   var screeningReport = MeasurementDTO().obs;
+  var userProfile = UserProfile().obs;
 
   @override
   void onInit() {
@@ -34,6 +40,22 @@ class BmiInputController extends IBaseController {
     heightInInchEditTextController = TextEditingController();
     heightInCentimeterEditTextController = TextEditingController();
     weightEditTextController = TextEditingController();
+
+    initUserProfile(selectedUserDTO.value.loggedUserProfile);
+  }
+
+  initUserProfile(UserProfile? profile) {
+    userProfile.value = profile ?? UserProfile();
+    if (userProfile.value.height != null && userProfile.value.height! >= 1.0) {
+      heightInFeetEditTextController.text =
+          Utils.getFeetFromCentimeter(userProfile.value.height).toString();
+      heightInInchEditTextController.text =
+          Utils.getInchFromCentimeter(userProfile.value.height)
+              .toStringAsFixed(1)
+              .toString();
+      heightInCentimeterEditTextController.text =
+          userProfile.value.height.toString();
+    }
   }
 
   String? validateHeightInFeet(String value) {
@@ -131,11 +153,37 @@ class BmiInputController extends IBaseController {
         .then((value) {
       debugPrint(value?.toJson().toString());
       isLoading.value = false;
+
       if (value != null) {
         screeningReport.value = value;
         isSuccess.value = true;
+
+        updateProfile();
       }
     });
+  }
+
+  updateProfile() {
+    isLoading.value = true;
+    userProfile.value.height = getHeightInCentimeter() as double?;
+    profileRepository
+        .updateProfile(AllUrl.getUpdateProfileUrl(userProfile.value.userId),
+            userProfile.value)
+        .then((value) => {
+              isLoading.value = false,
+              if (value != null)
+                {
+                  userProfile.value = value,
+                  _setUpdatedProfileToLocalStorage(value),
+                }
+            });
+  }
+
+  _setUpdatedProfileToLocalStorage(UserProfile up) {
+    selectedUserDTO.value.loggedUserProfile = up;
+    getStorage.write(
+        PrefKey.keySelectedUserDTO, selectedUserDTO.value.toJson());
+    getStorage.write(PrefKey.keySelectedUserProfileDTO, up.toJson());
   }
 
   @override

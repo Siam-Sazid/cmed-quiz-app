@@ -295,6 +295,8 @@ class Languages extends Translations {
               'Upload fail. Please check your internet connection and try again.',
           'message_profile_update_fail':
               'Profile update fail. Please check your internet connection and try again later.',
+          'message_profile_update_successful': 'Your profile update successfully.',
+          'message_family_member_profile_update_successful': 'Your family \'s profile update successfully.',
           'message_no_prescription':
               'No prescription yet, call susastho telemedicine for wellness suggestions.',
           'message_no_lab_report':
@@ -689,6 +691,8 @@ class Languages extends Translations {
               'ঠিকানা দেখাতে ব্যর্থ হয়েছে। দয়া করে আপনার ইন্টারনেট সংযোগ দেখে নিন এবং পুনরায় চেষ্টা করুন',
           'message_profile_update_fail':
               'প্রোফাইল আপডেট ব্যর্থ হয়েছে। দয়া করে আপনার ইন্টারনেট সংযোগ দেখে নিন এবং পুনরায় চেষ্টা করুন',
+          'message_profile_update_successful': 'আপনার প্রোফাইল সফলভাবে আপডেট হয়েছে।',
+          'message_family_member_profile_update_successful': 'আপনার পরিবারের সদস্যের প্রোফাইল সফলভাবে আপডেট হয়েছে।',
           'message_no_prescription':
               'এখনো প্রেসক্রিপশন আসেনি, বিস্তারিত পরামর্শের জন্য টেলিমেডিসিন নাম্বারে কল করুন',
           'message_no_lab_report':
