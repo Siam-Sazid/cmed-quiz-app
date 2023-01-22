@@ -151,6 +151,8 @@ class Languages extends Translations {
           'label_change_your_current_password_with_new_one':
               'Change your current password with new one',
           'label_privacy_policy': 'Privacy Policy',
+          'label_subject_to_privacy_policy':
+              'Use of CMED service is subject to the ',
           'label_agree_to_the_terms_and_conditions':
               'Agree to the terms & Conditions',
           'label_notification_settings': 'Notification Settings',
@@ -296,8 +298,10 @@ class Languages extends Translations {
               'Upload fail. Please check your internet connection and try again.',
           'message_profile_update_fail':
               'Profile update fail. Please check your internet connection and try again later.',
-          'message_profile_update_successful': 'Your profile update successfully.',
-          'message_family_member_profile_update_successful': 'Your family \'s profile update successfully.',
+          'message_profile_update_successful':
+              'Your profile update successfully.',
+          'message_family_member_profile_update_successful':
+              'Your family \'s profile update successfully.',
           'message_no_prescription':
               'No prescription yet, call susastho telemedicine for wellness suggestions.',
           'message_no_lab_report':
@@ -546,6 +550,7 @@ class Languages extends Translations {
           'label_change_your_current_password_with_new_one':
               ' বর্তমান পাসওয়ার্ড পরিবর্তন করতে নতুন পাসওয়ার্ড  দিন ',
           'label_privacy_policy': 'গোপনীয়তার নীতি',
+          'label_subject_to_privacy_policy': 'CMED সেবা ব্যবহার সাপেক্ষে ',
           'label_agree_to_the_terms_and_conditions':
               'আমি সকল নিয়ম এবং শর্তাবলীতে সম্মতি জ্ঞাপন করছি',
           'label_notification_settings': 'নোটিফিকেশন সেটিংস',
@@ -693,8 +698,10 @@ class Languages extends Translations {
               'ঠিকানা দেখাতে ব্যর্থ হয়েছে। দয়া করে আপনার ইন্টারনেট সংযোগ দেখে নিন এবং পুনরায় চেষ্টা করুন',
           'message_profile_update_fail':
               'প্রোফাইল আপডেট ব্যর্থ হয়েছে। দয়া করে আপনার ইন্টারনেট সংযোগ দেখে নিন এবং পুনরায় চেষ্টা করুন',
-          'message_profile_update_successful': 'আপনার প্রোফাইল সফলভাবে আপডেট হয়েছে।',
-          'message_family_member_profile_update_successful': 'আপনার পরিবারের সদস্যের প্রোফাইল সফলভাবে আপডেট হয়েছে।',
+          'message_profile_update_successful':
+              'আপনার প্রোফাইল সফলভাবে আপডেট হয়েছে।',
+          'message_family_member_profile_update_successful':
+              'আপনার পরিবারের সদস্যের প্রোফাইল সফলভাবে আপডেট হয়েছে।',
           'message_no_prescription':
               'এখনো প্রেসক্রিপশন আসেনি, বিস্তারিত পরামর্শের জন্য টেলিমেডিসিন নাম্বারে কল করুন',
           'message_no_lab_report':
@@ -782,7 +789,8 @@ class Languages extends Translations {
               'আপনি কি নিশ্চিত? এটি স্থায়ীভাবে আপনার সুস্বাস্থ্য অ্যাকাউন্ট ডিলিট করে ফেলবে',
           'label_powered_by': 'পাওয়ার্ড বাই',
           'label_app_version': 'অ্যাপ সংস্করণ',
-          'label_dont_you_need_more_help': 'আপনার আর কোন সাহায্যের প্রয়োজন আছে?',
+          'label_dont_you_need_more_help':
+              'আপনার আর কোন সাহায্যের প্রয়োজন আছে?',
           'label_average_heart_rate': 'হার্টরেট',
           'label_bradycardia': ' ব্র্যাডিকার্ডিয়া',
           'label_roughly_normal': 'প্রায় স্বাভাবিক',

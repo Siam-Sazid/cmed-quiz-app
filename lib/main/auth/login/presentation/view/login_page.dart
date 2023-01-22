@@ -6,12 +6,15 @@ import 'package:flutter_svg/svg.dart';
 import 'package:get/get.dart';
 import '../../../../../prefkey/pref_key.dart';
 import '../../../../../utils/color_util.dart';
+import '../../../../../utils/url_utils.dart';
+import '../../../../../widget/cmed_checkbox.dart';
 import '../../../../../widget/cmed_text_field.dart';
 import '../../../../../widget/cmed_white_elevated_button.dart';
 import '../../../../home/bindings/home_binding.dart';
 import '../../../../home/presentation/view/home_page.dart';
 import '../../../../sidemenu/menu_dashboard_page.dart';
 import '../../../forgot-password/presentation/view/forgot_password_page.dart';
+import '../../../privacy-policy/presentation/view/privacy_policy_page.dart';
 import '../../../signup/presentation/view/sign_up_page.dart';
 
 class LoginPage extends GetView<LoginController> {
@@ -170,8 +173,60 @@ class LoginPage extends GetView<LoginController> {
                         },
                       ),
                     ),
+
+                    Padding(
+                      padding: const EdgeInsets.fromLTRB(0.0, 0.0, 12.0, 0.0),
+                      child: Row(
+                        children: [
+                          CMEDCheckbox(
+                            controller.isTermConditionAccepted.value,
+                            label: '',
+                            textColor: CMEDColor.primaryColor,
+                            textSize: 14,
+                            onChecked: (checked) {
+                              controller.isTermConditionAccepted.value = checked;
+                            },
+                          ),
+                          Expanded(
+                            child:InkWell(
+                              onTap: () {
+                                UrlUtils.launchURL(UrlUtils.TERM_CONDITION_AND_POLICY_URL);
+                              },
+                              child: Center(
+                                child: RichText(
+                                  text: TextSpan(
+                                    text:
+                                    'label_subject_to_privacy_policy'.tr,
+                                    style: const TextStyle(
+                                      color: CMEDColor.blackColor,
+                                      fontSize: 14.0,
+                                    ),
+                                    /*defining default style is optional */
+                                    children: <TextSpan>[
+                                      TextSpan(
+                                          text: 'label_privacy_policy'.tr,
+                                          style: const TextStyle(
+                                              fontWeight: FontWeight.bold,
+                                              color: CMEDColor.primaryColor,
+                                              fontSize: 14.0)),
+                                    ],
+                                  ),
+                                ),
+                              ),
+                            ),
+                              /*child: TextButton(
+                                child: Text('You are accepting that you have read and agree to the Privacy Policy'.tr),
+                                onPressed: () {
+                                  Get.toNamed(PrivacyPolicyPage.PATH);
+                                },
+                              )*/
+                          )
+                        ],
+                      ),
+                    ),
+
                     const SizedBox(
-                      height: 48.0,
+                      height: 36.0,
                     ),
                     Padding(
                       padding: const EdgeInsets.symmetric(
@@ -183,6 +238,9 @@ class LoginPage extends GetView<LoginController> {
                               Expanded(
                                 child: CMEDWhiteElevatedButton(
                                   'label_login'.tr,
+                                  isEnable: controller
+                                      .isTermConditionAccepted
+                                      .value,
                                   () => {
                                     controller.doLogin(),
 
