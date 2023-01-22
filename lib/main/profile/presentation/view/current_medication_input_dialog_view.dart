@@ -43,10 +43,16 @@ class _CurrentMedicationInputDialogViewState extends State<CurrentMedicationInpu
   @override
   initState() {
     super.initState();
+    medicineNameControllers.add(TextEditingController(text: 'hello'));
+    medicineDoseTypeControllers.add(TextEditingController());
+    medicineDoseDateControllers.add(TextEditingController());
+    medicineNameFieldWidgets.add(generateMedicineNameFieldWidget(medicineNameControllers.last, medicineDoseTypeControllers.last, medicineDoseDateControllers.last, UniqueKey()));
+
     medicineNameControllers.add(TextEditingController());
     medicineDoseTypeControllers.add(TextEditingController());
     medicineDoseDateControllers.add(TextEditingController());
-    medicineNameFieldWidgets = [generateMedicineNameFieldWidget(medicineNameControllers.last, medicineDoseTypeControllers.last, medicineDoseDateControllers.last, UniqueKey())];
+    medicineNameFieldWidgets.add(generateMedicineNameFieldWidget(medicineNameControllers.last, medicineDoseTypeControllers.last, medicineDoseDateControllers.last, UniqueKey()));
+
   }
 
   @override
@@ -72,23 +78,29 @@ class _CurrentMedicationInputDialogViewState extends State<CurrentMedicationInpu
                 style: CMEDTextUtils.inputTextLabelStyle,
               ),
             ),
-            IconButton(
-                icon: const Icon(Icons.delete, size: 20, color: Colors.red,),
-                onPressed: (){
-                  int index = 0;
-                  for (var element in medicineNameFieldWidgets) {
-                    if(element.key == uniqueKey) {
-                      break;
+            Visibility(
+              visible: medicineNameFieldWidgets.length > 0,
+              child: IconButton(
+                  icon: const Icon(Icons.delete, size: 20, color: Colors.red,),
+                  onPressed: (){
+                    int index = 0;
+                    for (var element in medicineNameFieldWidgets) {
+                      if(element.key == uniqueKey) {
+                        break;
+                      }
+                      index++;
                     }
-                    index++;
+                    setState(() {
+                      medicineNameFieldWidgets.removeAt(index);
+                      medicineNameControllers.removeAt(index);
+                      medicineDoseTypeControllers.removeAt(index);
+                      medicineDoseDateControllers.removeAt(index);
+                      if(medicineNameFieldWidgets.length == 0) {
+                        isCurrentMedicationInput = false;
+                      }
+                    });
                   }
-                  setState(() {
-                    medicineNameFieldWidgets.removeAt(index);
-                    medicineNameControllers.removeAt(index);
-                    medicineDoseTypeControllers.removeAt(index);
-                    medicineDoseDateControllers.removeAt(index);
-                  });
-                }
+              ),
             )
           ],
         ),
