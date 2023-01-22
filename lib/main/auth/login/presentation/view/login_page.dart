@@ -195,18 +195,18 @@ class LoginPage extends GetView<LoginController> {
                               },
                               child: Center(
                                 child: RichText(
-                                  text: const TextSpan(
+                                  text: TextSpan(
                                     text:
-                                    'Use of CMED service is subject to the ',
-                                    style: TextStyle(
+                                    'label_subject_to_privacy_policy'.tr,
+                                    style: const TextStyle(
                                       color: CMEDColor.blackColor,
                                       fontSize: 16.0,
                                     ),
                                     /*defining default style is optional */
                                     children: <TextSpan>[
                                       TextSpan(
-                                          text: 'Privacy policy',
-                                          style: TextStyle(
+                                          text: 'label_privacy_policy'.tr,
+                                          style: const TextStyle(
                                               fontWeight: FontWeight.bold,
                                               color: CMEDColor.primaryColor,
                                               fontSize: 16.0)),
