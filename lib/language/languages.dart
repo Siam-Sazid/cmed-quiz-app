@@ -78,6 +78,7 @@ class Languages extends Translations {
           'label_save_to_files': 'Save to files...',
           'label_cancel': 'Cancel',
           'label_dialog_call_doctor': 'Are you sure you want to call a doctor?',
+          'label_dialog_logout': 'Don\'t you need more help?',
           'label_screening_report': 'Screening Report',
           'label_service_date': 'Service Date: ',
           'label_body_temperature': 'Body Temperature',
@@ -469,6 +470,7 @@ class Languages extends Translations {
           'label_cancel': 'বাতিল করুন',
           'label_dialog_call_doctor':
               'আপনি কি নিশ্চিত যে আপনি  ডাক্তারের সাথে কথা বলতে চান?',
+          'label_dialog_logout': 'আপনার কি আর সাহার্যের প্রয়োজন আছে?',
           'label_screening_report': 'স্ক্রিনিং রিপোর্ট',
           'label_service_date': 'সেবা গ্রহনের তারিখঃ ',
           'label_body_temperature': 'শরীরের তাপমাত্রা',
