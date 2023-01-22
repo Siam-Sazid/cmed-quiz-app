@@ -23,6 +23,7 @@ class _CMEDCheckboxState extends State<CMEDCheckbox> {
         const SizedBox(width: 2),
         Checkbox(
           value: widget.isSelected,
+          activeColor: widget.textColor,
           onChanged: (bool? value) {
             setState(() {
               widget.isSelected = value ?? false;

@@ -34,6 +34,8 @@ class LoginController extends IBaseController {
   var isPasswordHidden = true.obs;
   var isEnglishLanguage = true.obs;
 
+  var isTermConditionAccepted = true.obs;
+
   LoginController({required this.loginRepository, this.masterDataRepository});
 
   @override
