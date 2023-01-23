@@ -244,10 +244,10 @@ class HomeController extends ManageFamilyMemberController {
 
 
   showExitDialog() async {
-    CMEDDialogs.showDoubleButtonDialog("label_dialog_logout".tr,
+    CMEDDialogs.showDoubleButtonDialog("label_dialog_exit_app".tr,
       onNegativeButtonClick: () => {
         SystemNavigator.pop(),
-      }
+      },
     );
   }
 }
