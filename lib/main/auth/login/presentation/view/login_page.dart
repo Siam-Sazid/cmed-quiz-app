@@ -2,14 +2,18 @@ import 'package:cmed_user_app_flutter/main/auth/login/presentation/controller/lo
 import 'package:cmed_user_app_flutter/widget/cmed_password_field.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
+import 'package:flutter_html/flutter_html.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:get/get.dart';
 import '../../../../../utils/color_util.dart';
+import '../../../../../utils/url_utils.dart';
+import '../../../../../widget/cmed_checkbox.dart';
 import '../../../../../widget/cmed_text_field.dart';
 import '../../../../../widget/cmed_white_elevated_button.dart';
 import '../../../../home/bindings/home_binding.dart';
 import '../../../../home/presentation/view/home_page.dart';
 import '../../../forgot-password/presentation/view/forgot_password_page.dart';
+import '../../../privacy-policy/presentation/view/privacy_policy_page.dart';
 import '../../../signup/presentation/view/sign_up_page.dart';
 
 class LoginPage extends GetView<LoginController> {
@@ -171,6 +175,43 @@ class LoginPage extends GetView<LoginController> {
                         },
                       ),
                     ),
+
+                    Padding(
+                      padding: const EdgeInsets.fromLTRB(12.0, 0.0, 12.0, 0.0),
+                      child: Row(
+                        children: [
+                          CMEDCheckbox(
+                            controller.isTermConditionAccepted.value,
+                            label: '',
+                            textColor: CMEDColor.primaryColor,
+                            textSize: 16,
+                            onChecked: (checked) {
+                              controller.isTermConditionAccepted.value = checked;
+                            },
+                          ),
+                          Expanded(
+                            child:InkWell(
+                              onTap: () {
+                                UrlUtils.launchURL(UrlUtils.TERM_CONDITION_AND_POLICY_URL);
+                              },
+                              child: Padding(
+                                padding: const EdgeInsets.only(top: 16),
+                                child: Html(
+                                  data: 'label_agree_to_privacy_policy'.tr,
+                                ),
+                              ),
+                            ),
+                              /*child: TextButton(
+                                child: Text('label_agree_to_privacy_policy'.tr),
+                                onPressed: () {
+                                  Get.toNamed(PrivacyPolicyPage.PATH);
+                                },
+                              )*/
+                          )
+                        ],
+                      ),
+                    ),
+
                     const SizedBox(
                       height: 24.0,
                     ),
@@ -184,6 +225,9 @@ class LoginPage extends GetView<LoginController> {
                               Expanded(
                                 child: CMEDWhiteElevatedButton(
                                   'label_login'.tr,
+                                  isEnable: controller
+                                      .isTermConditionAccepted
+                                      .value,
                                   () => {
                                     controller.doLogin(),
 

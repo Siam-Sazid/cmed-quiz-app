@@ -120,6 +120,7 @@ class PersonalProfileController extends IProfileController {
               {
                 userProfile.value = value,
                 _setUpdatedProfileToLocalStorage(value),
+                {CMEDToastUtils.showSuccessToast('message_profile_update_successful'.tr)}
               }
             else
               {CMEDToastUtils.showErrorToast('message_profile_update_fail'.tr)}
