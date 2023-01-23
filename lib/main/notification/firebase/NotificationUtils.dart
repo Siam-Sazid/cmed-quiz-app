@@ -23,9 +23,9 @@ class MessageArguments {
 void processNotification(RemoteMessage message) {
   debugPrint(message.data.toString());
   var measurementNotification = NotificationDTO(
-    title: message.data['title'],
-    description: message.data['message'],
-    type: message.data['type'],
+    title: message.data['TITLE'],
+    description: message.data['BODY'],
+    type: message.data['TRIGGER'],
     titleIconUrl: message.data['imageUrl'],
   );
   var labReportPrescriptionNotification = NotificationDTO(
