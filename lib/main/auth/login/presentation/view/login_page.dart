@@ -190,6 +190,8 @@ class LoginPage extends GetView<LoginController> {
                           padding:
                               const EdgeInsets.fromLTRB(0.0, 0.0, 6.0, 0.0),
                           child: Row(
+                            crossAxisAlignment: CrossAxisAlignment.center,
+                            mainAxisAlignment: MainAxisAlignment.center,
                             children: [
                               CMEDCheckbox(
                                 controller.isTermConditionAccepted.value,
@@ -206,11 +208,8 @@ class LoginPage extends GetView<LoginController> {
                                     UrlUtils.launchURL(
                                         UrlUtils.TERM_CONDITION_AND_POLICY_URL);
                                   },
-                                  child: Padding(
-                                    padding: const EdgeInsets.only(top: 16),
-                                    child: Html(
-                                      data: 'label_agree_to_privacy_policy'.tr,
-                                    ),
+                                  child: Html(
+                                    data: 'label_agree_to_privacy_policy'.tr,
                                   ),
                                 ),
                                 /*child: TextButton(

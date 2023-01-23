@@ -301,7 +301,7 @@ class Languages extends Translations {
           'message_profile_update_successful':
               'Your profile updated successfully.',
           'message_family_member_profile_update_successful':
-              'Your family member\'s profile has been updated successfully',
+              'Your family member\'s profile updated successfully.',
           'message_no_prescription':
               'No prescription yet, call susastho telemedicine for wellness suggestions.',
           'message_no_lab_report':
