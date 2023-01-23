@@ -510,7 +510,7 @@ class HomePage extends GetView<HomeController> {
                                           'label_touch'.tr,
                                           style: const TextStyle(
                                             fontSize: 20.0,
-                                            color: CMEDColor.primaryColor,
+                                            color: CMEDColor.whiteColor,
                                             fontWeight: FontWeight.w600,
                                           ),
                                         ),

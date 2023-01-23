@@ -65,7 +65,7 @@ class PrescriptionDetails extends GetView<PrescriptionDetailsController> {
                         padding: const EdgeInsets.symmetric(vertical: 12.0, horizontal: 12.0),
                         child: CMEDWhiteIconElevatedButton('label_download'.tr, () {
                           controller.download();
-                        }, Icons.calendar_today_outlined))),
+                        }, Icons.file_download_outlined))),
                 Expanded(
                     child: Padding(
                         padding: const EdgeInsets.symmetric(vertical: 4.0, horizontal: 12.0), child: CMEDWhiteIconElevatedButton('label_share'.tr, () => {controller.shareFile()}, Icons.share))),
