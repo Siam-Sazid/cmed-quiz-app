@@ -43,12 +43,15 @@ class _CMEDCheckboxState extends State<CMEDCheckbox> {
               }
             });
           },
-          child: Text(
-            widget.label ??'',
-            style: TextStyle(
-                color: widget.textColor ?? CMEDColor.blackColor,
-                fontSize: widget.textSize ?? 12,
-                fontWeight: FontWeight.normal),
+          child: Visibility(
+            visible: widget.label != null,
+            child: Text(
+              widget.label ??'',
+              style: TextStyle(
+                  color: widget.textColor ?? CMEDColor.blackColor,
+                  fontSize: widget.textSize ?? 12,
+                  fontWeight: FontWeight.normal),
+            ),
           ),
         ),
       ],

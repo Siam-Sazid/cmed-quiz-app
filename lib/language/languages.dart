@@ -78,7 +78,8 @@ class Languages extends Translations {
           'label_save_to_files': 'Save to files...',
           'label_cancel': 'Cancel',
           'label_dialog_call_doctor': 'Are you sure you want to call a doctor?',
-          'label_dialog_logout': 'Don\'t you need more help?',
+          'label_dialog_logout': 'Do you want to logout?',
+          'label_dialog_exit_app': 'Don\'t you need more help?',
           'label_screening_report': 'Screening Report',
           'label_service_date': 'Service Date: ',
           'label_body_temperature': 'Body Temperature',
@@ -151,8 +152,7 @@ class Languages extends Translations {
           'label_change_your_current_password_with_new_one':
               'Change your current password with new one',
           'label_privacy_policy': 'Privacy Policy',
-          'label_subject_to_privacy_policy':
-              'Use of CMED service is subject to the ',
+          'label_agree_to_privacy_policy': '<span style=" font-size:  0.9375em;">I am accepting that, I have read & agreed to the <b style="color:#146F36;">Privacy Policy</b></span>',
           'label_agree_to_the_terms_and_conditions':
               'Agree to the terms & Conditions',
           'label_notification_settings': 'Notification Settings',
@@ -299,9 +299,9 @@ class Languages extends Translations {
           'message_profile_update_fail':
               'Profile update fail. Please check your internet connection and try again later.',
           'message_profile_update_successful':
-              'Your profile update successfully.',
+              'Your profile updated successfully.',
           'message_family_member_profile_update_successful':
-              'Your family \'s profile update successfully.',
+              'Your family member\'s profile has been updated successfully',
           'message_no_prescription':
               'No prescription yet, call susastho telemedicine for wellness suggestions.',
           'message_no_lab_report':
@@ -474,7 +474,8 @@ class Languages extends Translations {
           'label_cancel': 'বাতিল করুন',
           'label_dialog_call_doctor':
               'আপনি কি নিশ্চিত যে আপনি  ডাক্তারের সাথে কথা বলতে চান?',
-          'label_dialog_logout': 'আপনার কি আর সাহার্যের প্রয়োজন আছে?',
+          'label_dialog_logout': 'আপনি লগআউট করতে চান?',
+          'label_dialog_exit_app': 'আপনার কি আর সাহার্যের প্রয়োজন আছে?',
           'label_screening_report': 'স্ক্রিনিং রিপোর্ট',
           'label_service_date': 'সেবা গ্রহনের তারিখঃ ',
           'label_body_temperature': 'শরীরের তাপমাত্রা',
@@ -550,7 +551,7 @@ class Languages extends Translations {
           'label_change_your_current_password_with_new_one':
               ' বর্তমান পাসওয়ার্ড পরিবর্তন করতে নতুন পাসওয়ার্ড  দিন ',
           'label_privacy_policy': 'গোপনীয়তার নীতি',
-          'label_subject_to_privacy_policy': 'CMED সেবা ব্যবহার সাপেক্ষে ',
+          'label_agree_to_privacy_policy': '<span style=" font-size:  0.9375em;">আমি সকল <b style="color:#146F36;">নিয়ম এবং শর্তাবলীতে</b> সম্মতি জ্ঞাপন করছি</span>',
           'label_agree_to_the_terms_and_conditions':
               'আমি সকল নিয়ম এবং শর্তাবলীতে সম্মতি জ্ঞাপন করছি',
           'label_notification_settings': 'নোটিফিকেশন সেটিংস',

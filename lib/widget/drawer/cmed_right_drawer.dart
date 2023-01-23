@@ -215,8 +215,12 @@ class CMEDRightDrawer extends GetView<HomeController> {
                       CMEDDialogs.showDoubleButtonDialog(
                           'label_dont_you_need_more_help'.tr,
                           onNegativeButtonClick: () => {
-                                logout(GetStorage()),
-                              })
+                            Get.back()
+                      },
+                      onPositiveButtonClick: () => {
+                        logout(GetStorage()),
+                      }
+                              )
                     },
                   ),
                   const SizedBox(
