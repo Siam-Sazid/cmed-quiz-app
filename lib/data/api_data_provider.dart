@@ -30,24 +30,17 @@ abstract class IRemoteDataProvider extends GetConnect implements IDataProvider {
   static const KEY_APP_VERSION_CODE = 'x-supported-min-android-cmed-user-app-version';
   static const KEY_IOS_APP_VERSION_CODE = 'x-supported-min-ios-cmed-user-app-version';
 
-  void initDecoder(Decoder? defaultDecoder, {String? accessToken, bool? checkVersionUpdate = false}) {
+  void initDecoder(Decoder? defaultDecoder, {String? accessToken, bool? checkVersionUpdate = false, bool checkResponseStatusCode = false}) {
     httpClient.defaultDecoder = defaultDecoder;
     httpClient.timeout = const Duration(seconds: 20);
     httpClient.baseUrl = Environment.environment?.baseUrl;
-    httpClient.addRequestModifier(requestInterceptor);
-    if ((true ?? false)) {
+
+    httpClient.addRequestModifier(requestModifier);
+
+    if(checkResponseStatusCode) {
       httpClient.addResponseModifier((request, response) {
-        String versionKey = Platform.isIOS ? KEY_IOS_APP_VERSION_CODE : KEY_APP_VERSION_CODE;
         switch (response.statusCode) {
           case ApiConstant.RESPONSE_CODE_OK:
-            if (response.headers != null && (response.headers?.containsKey(versionKey) ?? false)) {
-              int updatedAppVersionCode = int.parse(response.headers![versionKey] ?? '1500');
-              int currentAppVersionCode = 1000;
-              AppInfo.getVersionNumber().then((value) => {
-                currentAppVersionCode = int.parse((value.replaceAll(".", "")).replaceAll(" - production", "")),
-                showVersionUpdateDialog(updatedAppVersionCode, currentAppVersionCode),
-              });
-            }
             return response;
           case ApiConstant.RESPONSE_CODE_BAD_CREDENTIAL:
             throw ErrorMessageException(message: 'message_bad_credential'.tr);
@@ -60,15 +53,30 @@ abstract class IRemoteDataProvider extends GetConnect implements IDataProvider {
           default:
             throw ErrorMessageException(message: 'Error occurred retry');
         }
-
       });
     }
+
+    if ((checkVersionUpdate ?? false)) {
+      httpClient.addResponseModifier((request, response) {
+        String versionKey = Platform.isIOS ? KEY_IOS_APP_VERSION_CODE : KEY_APP_VERSION_CODE;
+        if (response.headers != null && (response.headers?.containsKey(versionKey) ?? false)) {
+          int updatedAppVersionCode = int.parse(response.headers![versionKey] ?? '1500');
+          int currentAppVersionCode = 1000;
+          AppInfo.getVersionNumber().then((value) => {
+            currentAppVersionCode = int.parse((value.replaceAll(".", "")).replaceAll(" - production", "")),
+            showVersionUpdateDialog(updatedAppVersionCode, currentAppVersionCode),
+          });
+        }
+        return response;
+      });
+    }
+
     if (getStorage.read(PrefKey.keyLoggedUserDTO) != null) {
       loggedUserDTO = LoggedUserDTO.fromJson(getStorage.read(PrefKey.keyLoggedUserDTO));
     }
   }
 
-  FutureOr<Request> requestInterceptor(request) async {
+  FutureOr<Request> requestModifier(request) async {
     var connectivityResult = await (Connectivity().checkConnectivity());
     if (connectivityResult == ConnectivityResult.mobile || connectivityResult == ConnectivityResult.wifi) {
       return request;
