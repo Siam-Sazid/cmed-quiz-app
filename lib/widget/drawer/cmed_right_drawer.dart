@@ -183,8 +183,12 @@ class CMEDRightDrawer extends GetView<HomeController> {
                 onClickAction: () => {
                   CMEDDialogs.showDoubleButtonDialog("label_dialog_logout".tr,
                       onNegativeButtonClick: () => {
-                            logout(GetStorage()),
-                          })
+                        Get.back()
+                      },
+                      onPositiveButtonClick: () => {
+                        logout(GetStorage()),
+                      }
+                  )
                 },
               ),
               const SizedBox(height: 60,),
