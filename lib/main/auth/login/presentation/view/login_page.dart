@@ -2,6 +2,7 @@ import 'package:cmed_user_app_flutter/main/auth/login/presentation/controller/lo
 import 'package:cmed_user_app_flutter/widget/cmed_password_field.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
+import 'package:flutter_html/flutter_html.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:get/get.dart';
 import '../../../../../utils/color_util.dart';
@@ -193,30 +194,15 @@ class LoginPage extends GetView<LoginController> {
                               onTap: () {
                                 UrlUtils.launchURL(UrlUtils.TERM_CONDITION_AND_POLICY_URL);
                               },
-                              child: Center(
-                                child: RichText(
-                                  text: TextSpan(
-                                    text:
-                                    'label_subject_to_privacy_policy'.tr,
-                                    style: const TextStyle(
-                                      color: CMEDColor.blackColor,
-                                      fontSize: 16.0,
-                                    ),
-                                    /*defining default style is optional */
-                                    children: <TextSpan>[
-                                      TextSpan(
-                                          text: 'label_privacy_policy'.tr,
-                                          style: const TextStyle(
-                                              fontWeight: FontWeight.bold,
-                                              color: CMEDColor.primaryColor,
-                                              fontSize: 16.0)),
-                                    ],
-                                  ),
+                              child: Padding(
+                                padding: const EdgeInsets.only(top: 16),
+                                child: Html(
+                                  data: 'label_agree_to_privacy_policy'.tr,
                                 ),
                               ),
                             ),
                               /*child: TextButton(
-                                child: Text('You are accepting that you have read and agree to the Privacy Policy'.tr),
+                                child: Text('label_agree_to_privacy_policy'.tr),
                                 onPressed: () {
                                   Get.toNamed(PrivacyPolicyPage.PATH);
                                 },
