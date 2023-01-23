@@ -213,10 +213,14 @@ class CMEDRightDrawer extends GetView<HomeController> {
                     "assets/images/drawer/ic_logout.svg",
                     onClickAction: () => {
                       CMEDDialogs.showDoubleButtonDialog(
-                          'label_dont_you_need_more_help'.tr,
+                          'label_dialog_logout'.tr,
                           onNegativeButtonClick: () => {
-                                logout(GetStorage()),
-                              })
+                            Get.back()
+                      },
+                      onPositiveButtonClick: () => {
+                        logout(GetStorage()),
+                      }
+                              )
                     },
                   ),
                   const SizedBox(
