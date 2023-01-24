@@ -17,7 +17,7 @@ class ScreeningReportHomePage extends GetView<ScreeningReportHomeController> {
         child: Column(
           children: [
             CMEDHeaderWithBack(
-              "Health Screening",
+              'label_health_screening'.tr,
               onClickAction: () => {
                 debugPrint("Family member  from  Health Screening"),
               },
@@ -26,9 +26,9 @@ class ScreeningReportHomePage extends GetView<ScreeningReportHomeController> {
               height: 12,
             ),
             ItemScreeringRecordHome(
-              "Store Health Record",
+              'label_store_health_record'.tr,
               "assets/images/measurement/store_health_records.svg",
-              subTitle: "Manually enter your health data",
+              subTitle: 'label_manually_enter_your_health_data'.tr,
               onClickAction: () => {
                 // debugPrint("ItemHealthRecordHome click"),
                 Get.toNamed(MeasurementSelectedOptionsPage.PATH),
@@ -60,7 +60,7 @@ class ScreeningReportHomePage extends GetView<ScreeningReportHomeController> {
            Obx(() =>  Visibility(
               visible: controller.doctorInfoList.isNotEmpty,
               child: SizedBox(
-                height: 240.0,
+                height: 268.0,
                 child: Obx(
                       () => Padding(
                     padding: const EdgeInsets.all(4.0),

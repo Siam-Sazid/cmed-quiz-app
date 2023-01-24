@@ -11,13 +11,13 @@ class CMEDDropdownItemView extends BaseStatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Container(
-      color: CMEDColor.accentBackgroundColor,
+      color: CMEDColor.textFieldColor,
       height: 46,
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           InkWell(
-            splashColor: CMEDColor.accentBackgroundColor,
+            splashColor: CMEDColor.textFieldColor,
             onTap: () {
               onItemClick();
             },

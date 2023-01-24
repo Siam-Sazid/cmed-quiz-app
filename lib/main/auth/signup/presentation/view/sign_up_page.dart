@@ -61,7 +61,7 @@ class SignUpPage extends GetView<SignUpController> {
                                 height: 16.0,
                               ),
                               Container(
-                                color: CMEDColor.accentBackgroundColor,
+                                color: CMEDColor.textFieldColor,
                                 margin: const EdgeInsets.symmetric(
                                     horizontal: 12.0),
                                 padding: const EdgeInsets.fromLTRB(
@@ -263,7 +263,7 @@ class SignUpPage extends GetView<SignUpController> {
                                 padding: const EdgeInsets.fromLTRB(
                                     8.0, 0.0, 8.0, 0.0),
                                 child: Card(
-                                  color: CMEDColor.accentBackgroundColor,
+                                  color: CMEDColor.textFieldColor,
                                   shape: RoundedRectangleBorder(
                                     borderRadius: BorderRadius.circular(2.0),
                                   ),
@@ -319,7 +319,7 @@ class SignUpPage extends GetView<SignUpController> {
                                 padding: const EdgeInsets.fromLTRB(
                                     8.0, 0.0, 8.0, 0.0),
                                 child: Card(
-                                  color: CMEDColor.accentBackgroundColor,
+                                  color: CMEDColor.textFieldColor,
                                   shape: RoundedRectangleBorder(
                                     borderRadius: BorderRadius.circular(2.0),
                                   ),

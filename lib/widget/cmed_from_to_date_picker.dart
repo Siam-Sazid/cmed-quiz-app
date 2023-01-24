@@ -73,7 +73,7 @@ class _CMEDFromToDatePickerState extends State<CMEDFromToDatePicker> {
               Expanded(
                   flex: 1,
                   child: Card(
-                    color: CMEDColor.datePickerBgColor,
+                    color: CMEDColor.textFieldColor,
                     margin: const EdgeInsets.symmetric(horizontal: 0),
                     shadowColor: CMEDColor.cardShadowColor,
                     shape: RoundedRectangleBorder(
@@ -114,7 +114,7 @@ class _CMEDFromToDatePickerState extends State<CMEDFromToDatePicker> {
               Expanded(
                   flex: 1,
                   child: Card(
-                    color: CMEDColor.datePickerBgColor,
+                    color: CMEDColor.textFieldColor,
                     margin: const EdgeInsets.symmetric(horizontal: 0),
                     shadowColor: CMEDColor.cardShadowColor,
                     shape: RoundedRectangleBorder(

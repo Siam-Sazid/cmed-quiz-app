@@ -90,10 +90,10 @@ class BpInputController extends IBaseController {
 
   String getInputText() {
     String text =
-        "Systolic: ${systolicController.text} ${'input_hint_systolic_bp'.tr} \nDiastolic: ${diastolicController.text} ${'input_hint_systolic_bp'.tr}";
+        "${'label_systolic'.tr}: ${systolicController.text} ${'input_hint_systolic_bp'.tr} \n${'label_diastolic'.tr}: ${diastolicController.text} ${'input_hint_systolic_bp'.tr}";
 
     if (pulseController.text.isNotEmpty) {
-      text += "\nPulse: ${pulseController.text} bpm";
+      text += "\n${'label_pulse'.tr}: ${pulseController.text} bpm";
     }
 
     return text;

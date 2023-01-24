@@ -23,7 +23,7 @@ class BloodGlucoseSelectTimePeriodPage
         child: Column(
           children: [
             CMEDHeaderWithBack(
-              "Blood Glucose",
+              'label_blood_glucose'.tr,
               onClickAction: () =>
               {
                 debugPrint("Family member  from  Blood Pressure"),

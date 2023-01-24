@@ -28,7 +28,7 @@ class BpInputPage extends GetView<BpInputController> {
               child: Column(
                 children: [
                   CMEDHeaderWithBack(
-                    "Blood Pressure",
+                    'label_blood_pressure'.tr,
                     onClickAction: () => {
                       debugPrint("Blood Pressure"),
                     },

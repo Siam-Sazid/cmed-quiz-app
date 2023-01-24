@@ -1,6 +1,7 @@
 import 'package:cmed_user_app_flutter/utils/date_utils.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/svg.dart';
+import 'package:get/get.dart';
 
 import '../../../../utils/color_util.dart';
 import '../../../../utils/text_utils.dart';
@@ -66,8 +67,8 @@ class ItemNotification extends StatelessWidget {
                                     CustomDateUtils.DD_MMM_YYYY_HH_MM_A),
                             style: CMEDTextUtils.itemSubtitleTextStyle),
                         const Spacer(),
-                        const Text('See More',
-                            style: TextStyle(
+                        Text('label_see_more'.tr,
+                            style: const TextStyle(
                                 fontSize: 14,
                                 fontWeight: FontWeight.bold,
                                 color: CMEDColor.primaryColor)),

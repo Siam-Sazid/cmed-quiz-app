@@ -5,6 +5,7 @@ import 'package:cmed_user_app_flutter/widget/cmed_text_field.dart';
 import 'package:cmed_user_app_flutter/widget/no_data_available.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
+import '../../../../utils/color_util.dart';
 import '../../../../utils/text_utils.dart';
 import '../../../../widget/bottomsheet/bottom_sheet_navigator.dart';
 import '../../../../widget/cmed_dropdown_item_view.dart';
@@ -35,7 +36,7 @@ class SearchListPage extends GetView<SearchListController> {
                   child: CMEDTextField(
                     textEditingController: controller.searchTextEditController,
                     'label_search_by_name'.tr,
-                    suffixIcon: const Icon(Icons.search),
+                    suffixIcon:  const Icon(Icons.search,color: CMEDColor.primaryColor),
                     onChanged: (String value) {
                       debugPrint("searchText:: $value");
                       controller.search(value.toLowerCase());

@@ -20,7 +20,7 @@ class HealthRecordHomePage extends GetView<HealthRecordController> {
         child: Column(
           children: [
             CMEDHeaderWithBack(
-              "Health Records",
+              'label_health_records'.tr,
               onClickAction: () => {
                 debugPrint("Family member  from  Health Records"),
               },
@@ -36,7 +36,7 @@ class HealthRecordHomePage extends GetView<HealthRecordController> {
                     shrinkWrap: true,
                     children: [
                       ItemHealthRecordHome(
-                        "My Prescription",
+                        'label_my_prescription'.tr,
                         "assets/images/healthrecord/ic_prescription_rx.svg",
                         onClickAction: () => {
                           debugPrint("ItemMyPrescription click"),
@@ -46,7 +46,7 @@ class HealthRecordHomePage extends GetView<HealthRecordController> {
                         },
                       ),
                       ItemHealthRecordHome(
-                        "My Lab Report",
+                        'label_my_lab_report'.tr,
                         "assets/images/healthrecord/ic_lab_report.svg",
                         onClickAction: () => {
                           debugPrint("ItemMyLabReport click"),
@@ -56,7 +56,7 @@ class HealthRecordHomePage extends GetView<HealthRecordController> {
                         },
                       ),
                       ItemHealthRecordHome(
-                        "Screening Report",
+                        'label_screening_report'.tr,
                         "assets/images/healthrecord/ic_screening_report.svg",
                         onClickAction: () => {
                           debugPrint("ItemScreeningReport click"),
@@ -66,7 +66,7 @@ class HealthRecordHomePage extends GetView<HealthRecordController> {
                         },
                       ),
                       ItemHealthRecordHome(
-                        "My Health",
+                        'label_my_health'.tr,
                         "assets/images/healthrecord/ic_my_health.svg",
                         onClickAction: () => {
                           debugPrint("ItemMyHealth click"),

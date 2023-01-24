@@ -31,7 +31,7 @@ class BmiInputPage extends GetView<BmiInputController> {
               child: Column(
                 children: [
                   CMEDHeaderWithBack(
-                    "BMI",
+                    'label_bmi'.tr,
                     onClickAction: () => {
                       debugPrint("Family member  from  Blood Pressure"),
                     },

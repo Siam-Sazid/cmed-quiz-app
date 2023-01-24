@@ -1,25 +1,26 @@
-<svg width="42" height="42" viewBox="0 0 42 42" fill="none" xmlns="http://www.w3.org/2000/svg">
-<g clip-path="url(#clip0_305_224)" filter="url(#filter0_d_305_224)">
-<path opacity="0.8" d="M21 32C29.8366 32 37 24.8366 37 16C37 7.16344 29.8366 0 21 0C12.1634 0 5 7.16344 5 16C5 24.8366 12.1634 32 21 32Z" fill="#9500C9"/>
-<g clip-path="url(#clip1_305_224)">
-<path d="M17.4444 14.5253V16.4756C16.3813 17.0907 15.6667 18.24 15.6667 19.5556C15.6667 21.52 17.2578 23.1111 19.2222 23.1111C20.5378 23.1111 21.6871 22.3964 22.3022 21.3333H24.2516C23.52 23.4044 21.544 24.8889 19.2222 24.8889C16.2764 24.8889 13.8889 22.5013 13.8889 19.5556C13.8889 17.2329 15.3733 15.2578 17.4444 14.5253V14.5253ZM21 20.4444C19.5271 20.4444 18.3333 19.2507 18.3333 17.7778V14.2222C18.3333 12.7493 19.5271 11.5556 21 11.5556C22.4729 11.5556 23.6667 12.7493 23.6667 14.2222V18.6667H24.9413C25.5173 18.6667 26.0551 18.9458 26.3867 19.4098L26.4658 19.5298L28.8729 23.5431L27.3493 24.4569L24.9404 20.4444H21ZM21 7.11111C22.2267 7.11111 23.2222 8.10667 23.2222 9.33334C23.2222 10.56 22.2267 11.5556 21 11.5556C19.7733 11.5556 18.7778 10.56 18.7778 9.33334C18.7778 8.10667 19.7733 7.11111 21 7.11111Z" fill="white"/>
+<svg width="40" height="40" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g clip-path="url(#clip0_4333_95771)" filter="url(#filter0_d_4333_95771)">
+<path opacity="0.8" d="M20 32C28.8366 32 36 24.8366 36 16C36 7.16344 28.8366 0 20 0C11.1634 0 4 7.16344 4 16C4 24.8366 11.1634 32 20 32Z" fill="#3BAA34"/>
+<g clip-path="url(#clip1_4333_95771)">
+<path d="M16.4444 14.5256V16.4758C15.3813 17.0909 14.6666 18.2402 14.6666 19.5558C14.6666 21.5202 16.2577 23.1113 18.2222 23.1113C19.5377 23.1113 20.6871 22.3967 21.3022 21.3336H23.2515C22.52 23.4047 20.544 24.8891 18.2222 24.8891C15.2764 24.8891 12.8889 22.5016 12.8889 19.5558C12.8889 17.2331 14.3733 15.258 16.4444 14.5256ZM20 20.4447C18.5271 20.4447 17.3333 19.2509 17.3333 17.778V14.2224C17.3333 12.7496 18.5271 11.5558 20 11.5558C21.4729 11.5558 22.6666 12.7496 22.6666 14.2224V18.6669H23.9413C24.5173 18.6669 25.0551 18.946 25.3866 19.41L25.4657 19.53L27.8729 23.5433L26.3493 24.4571L23.9404 20.4447H20ZM20 7.11133C21.2266 7.11133 22.2222 8.10688 22.2222 9.33355C22.2222 10.5602 21.2266 11.5558 20 11.5558C18.7733 11.5558 17.7777 10.5602 17.7777 9.33355C17.7777 8.10688 18.7733 7.11133 20 7.11133Z" fill="white"/>
 </g>
 </g>
 <defs>
-<filter id="filter0_d_305_224" x="0" y="0" width="42" height="42" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+<filter id="filter0_d_4333_95771" x="0" y="0" width="40" height="40" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
 <feFlood flood-opacity="0" result="BackgroundImageFix"/>
 <feColorMatrix in="SourceAlpha" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 127 0" result="hardAlpha"/>
-<feOffset dy="5"/>
-<feGaussianBlur stdDeviation="2.5"/>
-<feColorMatrix type="matrix" values="0 0 0 0 0.870588 0 0 0 0 0.2 0 0 0 0 0.643137 0 0 0 0.15 0"/>
-<feBlend mode="normal" in2="BackgroundImageFix" result="effect1_dropShadow_305_224"/>
-<feBlend mode="normal" in="SourceGraphic" in2="effect1_dropShadow_305_224" result="shape"/>
+<feOffset dy="4"/>
+<feGaussianBlur stdDeviation="2"/>
+<feComposite in2="hardAlpha" operator="out"/>
+<feColorMatrix type="matrix" values="0 0 0 0 0.231373 0 0 0 0 0.666667 0 0 0 0 0.203922 0 0 0 0.1 0"/>
+<feBlend mode="normal" in2="BackgroundImageFix" result="effect1_dropShadow_4333_95771"/>
+<feBlend mode="normal" in="SourceGraphic" in2="effect1_dropShadow_4333_95771" result="shape"/>
 </filter>
-<clipPath id="clip0_305_224">
-<rect width="32" height="32" fill="white" transform="translate(5)"/>
+<clipPath id="clip0_4333_95771">
+<rect width="32" height="32" fill="white" transform="translate(4)"/>
 </clipPath>
-<clipPath id="clip1_305_224">
-<rect width="21.3333" height="21.3333" fill="white" transform="translate(10.3333 5.33334)"/>
+<clipPath id="clip1_4333_95771">
+<rect width="21.3333" height="21.3333" fill="white" transform="translate(9.33331 5.3335)"/>
 </clipPath>
 </defs>
 </svg>

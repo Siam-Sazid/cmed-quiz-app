@@ -70,7 +70,7 @@ class SettingsPage extends GetView<SettingsController> {
                   ),
                   Obx(
                     () => ItemHealthRecordHome(
-                      'App version: ${controller.appVersionCode}',
+                      '${'label_app_version'.tr}: ${controller.appVersionCode}',
                       "assets/images/drawer/ic_app_version.svg",
                     ),
                   )

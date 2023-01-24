@@ -15,8 +15,8 @@ class MyHealthDetails extends GetView<MyHealthDetailsController> {
   static String PATH = '/my_health_details';
 
   List<Color> gradientColors = [
-    const Color(0xff23b6e6),
-    const Color(0xff02d39a),
+    const Color(0xff02eae2),
+    const Color(0xff3bcb35),
   ];
 
   @override
@@ -181,7 +181,7 @@ class MyHealthDetails extends GetView<MyHealthDetailsController> {
                           padding: const EdgeInsets.symmetric(
                               vertical: 4, horizontal: 8),
                           child: Text(
-                            BPAttribute.SYSTOLIC.displayName,
+                            BPAttribute.getDisplayName(BPAttribute.SYSTOLIC),
                             style: CMEDTextUtils.labelTextStyle,
                           ))
                     ],
@@ -206,7 +206,7 @@ class MyHealthDetails extends GetView<MyHealthDetailsController> {
                           padding: const EdgeInsets.symmetric(
                               vertical: 4, horizontal: 8),
                           child: Text(
-                            BPAttribute.DIASTOLIC.displayName,
+                            BPAttribute.getDisplayName(BPAttribute.DIASTOLIC),
                             style: CMEDTextUtils.labelTextStyle,
                           ))
                     ],

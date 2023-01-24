@@ -72,7 +72,7 @@ class ScreeningReportResultDetails
                                   Padding(
                                       padding: const EdgeInsets.all(4),
                                       child: Text(
-                                        "${controller.screeningReport.value.measurementTypeName}",
+                                        controller.screeningReport.value.getMeasurementNameString(),
                                         style: CMEDTextUtils.header1TextStyle,
                                       )),
                                   const Divider(
@@ -114,7 +114,7 @@ class ScreeningReportResultDetails
                                                     height: 20,
                                                     child: Marquee(
                                                       crossAxisAlignment: CrossAxisAlignment.center,
-                                                      text: '${controller.screeningReport.value.result?.status}',
+                                                      text: '${controller.screeningReport.value.getStatus()}',
                                                       blankSpace: 20,
                                                       pauseAfterRound: const Duration(seconds: 2),
                                                     ),
@@ -129,7 +129,7 @@ class ScreeningReportResultDetails
                                             padding: const EdgeInsets.all(8),
                                             child: Text(
                                               controller.screeningReport.value
-                                                      .result?.engAdvice ??
+                                                      .getAdvice() ??
                                                   "",
                                             )),
                                       )
