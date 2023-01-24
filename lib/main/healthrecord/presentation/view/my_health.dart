@@ -37,7 +37,7 @@ class MyHealth extends GetView<MyHealthController> {
                   children: [
                     Expanded(
                       child: Card(
-                        color: CMEDColor.accentBackgroundColor,
+                        color: CMEDColor.textFieldColor.withOpacity(0.7),
                         child: Padding(
                           padding: const EdgeInsets.all(4),
                           child: Column(
@@ -46,7 +46,7 @@ class MyHealth extends GetView<MyHealthController> {
                               Padding(
                                 padding: const EdgeInsets.all(8),
                                 child: Text(
-                                  'Hello, ${controller.selectedUserDTO.value.firstName ?? ''}',
+                                  '${'label_hello'.tr}, ${controller.selectedUserDTO.value.firstName ?? ''}',
                                   style: const TextStyle(
                                     fontSize: 18.0,
                                     color: CMEDColor.primaryColor,
@@ -73,10 +73,10 @@ class MyHealth extends GetView<MyHealthController> {
                                       ],
                                     ),
                                   ),
-                                  const Spacer(),
-                                  SvgPicture.asset(
-                                      "assets/images/healthrecord/img_human_body.svg"),
-                                  const Spacer(),
+                                  Expanded(
+                                    child: SvgPicture.asset(
+                                        "assets/images/healthrecord/img_human_body.svg"),
+                                  ),
                                   Obx(
                                     () => Column(
                                       children: [
@@ -134,7 +134,7 @@ class MyHealth extends GetView<MyHealthController> {
                                       Padding(
                                           padding: const EdgeInsets.all(4),
                                           child: Text(
-                                            controller.height.value,
+                                            controller.getHeight(),
                                             style:
                                                 CMEDTextUtils.header1TextStyle,
                                           )),
@@ -144,18 +144,11 @@ class MyHealth extends GetView<MyHealthController> {
                                           "assets/images/healthrecord/ic_blood_group.svg"),
                                       Padding(
                                           padding: const EdgeInsets.all(4),
-                                          child: Text(
-                                            (controller
-                                                        .selectedUserDTO
-                                                        .value
-                                                        .loggedUserProfile
-                                                        ?.bloodGroupDTO
-                                                        ?.labelEn ??
-                                                    "N/A")
-                                                .replaceAll("Unknown", "N/A"),
+                                          child:Obx(() => Text(
+                                            controller.getBloodGroupFromValue(),
                                             style:
                                                 CMEDTextUtils.header1TextStyle,
-                                          )),
+                                          ),),),
                                       SvgPicture.asset(
                                           width: 24,
                                           height: 24,

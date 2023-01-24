@@ -1,4 +1,6 @@
 import 'package:cmed_user_app_flutter/api/api_constant.dart';
+import 'package:cmed_user_app_flutter/main/healthrecord/domain/dto/measurement_dto.dart';
+import 'package:cmed_user_app_flutter/main/healthrecord/presentation/view/screening_report_ecg_details.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
@@ -37,7 +39,6 @@ class ScreeningReportList extends GetView<ScreeningReportListController> {
                   const EdgeInsets.symmetric(horizontal: 12.0, vertical: 8),
               child: Obx(() => CMEDFromToDatePicker(
                 selectFromDate: controller.fromDate,
-                minFromDate: controller.toDate.value.subtract(const Duration(days: 30)),
                 selectToDate: controller.toDate.value,
                 onSelectFromDate: (data) {
                   DateTime date = data;
@@ -57,8 +58,7 @@ class ScreeningReportList extends GetView<ScreeningReportListController> {
                   controller.pageNo = 0;
                   controller.screeningReportList.clear();
                   controller.toDate.value = CustomDateUtils.getLastTime(date);
-                  controller.fromDate =
-                      CustomDateUtils.getFirstTime(controller.fromDate);
+                  controller.fromDate = CustomDateUtils.getFirstTime(controller.fromDate);
                   controller.getScreeningReports();
                 },
               )),
@@ -103,13 +103,23 @@ class ScreeningReportList extends GetView<ScreeningReportListController> {
                             return ItemScreeningReport(
                               controller.screeningReportList[index],
                               onClickAction: () => {
-                                Get.toNamed(ScreeningReportDetails.PATH,
-                                    arguments: [
-                                      {
-                                        "screeningReport": controller
-                                            .screeningReportList[index]
-                                      }
-                                    ])
+                                if(controller.screeningReportList[index].measurementTypeCodeId == MeasurementType.ECG.value) {
+                                  Get.toNamed(ScreeningReportECGDetails.PATH,
+                                      arguments: [
+                                        {
+                                          "screeningReport": controller
+                                              .screeningReportList[index]
+                                        }
+                                      ])
+                                } else {
+                                  Get.toNamed(ScreeningReportDetails.PATH,
+                                      arguments: [
+                                        {
+                                          "screeningReport": controller
+                                              .screeningReportList[index]
+                                        }
+                                      ])
+                                }
                               },
                             );
                           },
@@ -145,7 +155,7 @@ class ScreeningReportList extends GetView<ScreeningReportListController> {
                         child: CMEDWhiteIconElevatedButton(
                             'label_download'.tr,
                             () => {controller.download()},
-                            Icons.calendar_today_outlined))),
+                            Icons.file_download_outlined))),
                 Expanded(
                     child: Padding(
                   padding: const EdgeInsets.symmetric(

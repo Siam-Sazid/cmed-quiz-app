@@ -240,7 +240,7 @@ class UserProfile {
     nationality = json['nationality'];
     numberOfTeeth = json['number_of_teeth'];
     oldAgePension = json['old_age_pension'];
-    organizationName = json['organization'];
+    organizationName = json['organization_name'];
     passportNumber = json['passport_number'];
     permanentAddressId = json['permanent_address_id'];
     phone = json['phone'];
@@ -353,7 +353,7 @@ class UserProfile {
     data['nationality'] = nationality;
     data['number_of_teeth'] = numberOfTeeth;
     data['old_age_pension'] = oldAgePension;
-    data['organization'] = organizationName;
+    data['organization_name'] = organizationName;
     data['passport_number'] = passportNumber;
     data['permanent_address_id'] = permanentAddressId;
     data['phone'] = phone;

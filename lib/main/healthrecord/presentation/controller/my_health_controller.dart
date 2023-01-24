@@ -6,12 +6,12 @@ import 'package:get/get.dart';
 import '../../../../api/all_url.dart';
 import '../../../../api/api_constant.dart';
 import '../../../../base/base_controller.dart';
+import '../../../../enum/blood_group_enum.dart';
 import '../../../../utils/utils.dart';
 import '../../data/i_my_health_base_repository.dart';
 
 class MyHealthController extends IBaseController {
   var measurementList = [].obs;
-  var height = "".obs;
 
   var bmi = MeasurementDTO().obs;
   var temperature = MeasurementDTO().obs;
@@ -29,8 +29,11 @@ class MyHealthController extends IBaseController {
   @override
   void onInit() {
     super.onInit();
-    height.value = "${Utils.getFeetFromCentimeter(selectedUserDTO.value.loggedUserProfile?.height)}' ${Utils.getInchFromCentimeter(selectedUserDTO.value.loggedUserProfile?.height).toStringAsFixed(2)}''".replaceAll(".00", "");
     getScreeningReports();
+  }
+
+  getHeight() {
+    return "${Utils.getFeetFromCentimeter(selectedUserDTO.value.loggedUserProfile?.height)}' ${Utils.getInchFromCentimeter(selectedUserDTO.value.loggedUserProfile?.height).toStringAsFixed(2)}''".replaceAll(".00", "");
   }
 
   getScreeningReports() {
@@ -62,5 +65,17 @@ class MyHealthController extends IBaseController {
       pulse.value = m.firstWhere((element) => element.measurementTypeCode == MeasurementType.PULSE_RATE.name);
       debugPrint(value.toString());
     });
+  }
+
+  String getBloodGroupFromValue() {
+    if (selectedUserDTO.value.loggedUserProfile?.bloodGroup == null) {
+      return "N/A";
+    }
+    for (BloodGroupEnum b in BloodGroupEnum.values) {
+      if (b.value == selectedUserDTO.value.loggedUserProfile?.bloodGroup) {
+        return b.nameEn;
+      }
+    }
+    return "N/A";
   }
 }

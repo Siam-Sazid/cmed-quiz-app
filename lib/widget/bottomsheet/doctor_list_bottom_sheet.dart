@@ -95,28 +95,24 @@ class _DoctorListBottomSheetState extends State<DoctorListBottomSheet> {
                           height: 160,
                           child: Visibility(
                             visible: widget.doctorList.isNotEmpty,
-                            child: Expanded(
-                              child: Scrollbar(
-                                child: ListView.builder(
-                                  itemCount: widget.doctorList.length,
-                                  itemBuilder: (BuildContext context, int index) {
-                                    return ItemDoctor(widget.doctorList[index], widget.doctorList, (DoctorDTO data) {
-                                      if (data.isSelected != true) {
-                                        widget.header.isSelected = false;
-                                      }else {
-                                        for(DoctorDTO s in widget.doctorList){
-                                          widget.isAllSelected = s.isSelected ?? false;
-                                          if(!widget.isAllSelected)return;
-                                        }
-                                        widget.header.isSelected = widget.isAllSelected;
-                                      }
-                                      setState(() {
-                                        debugPrint("item change");
-                                      });
-                                    });
-                                  },
-                                ),
-                              ),
+                            child: ListView.builder(
+                              itemCount: widget.doctorList.length,
+                              itemBuilder: (BuildContext context, int index) {
+                                return ItemDoctor(widget.doctorList[index], widget.doctorList, (DoctorDTO data) {
+                                  if (data.isSelected != true) {
+                                    widget.header.isSelected = false;
+                                  }else {
+                                    for(DoctorDTO s in widget.doctorList){
+                                      widget.isAllSelected = s.isSelected ?? false;
+                                      if(!widget.isAllSelected)return;
+                                    }
+                                    widget.header.isSelected = widget.isAllSelected;
+                                  }
+                                  setState(() {
+                                    debugPrint("item change");
+                                  });
+                                });
+                              },
                             ),
                           ),
                         )

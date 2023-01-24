@@ -21,7 +21,7 @@ class MeasurementSelectedOptionsPage
         child: Column(
           children: [
             CMEDHeaderWithBack(
-              "Health Screening",
+              'label_health_screening'.tr,
               onClickAction: () => {
                 debugPrint("Family member  from  Health Screening"),
               },
@@ -36,44 +36,39 @@ class MeasurementSelectedOptionsPage
               ),
               children: [
                 ItemMeasurementCard(
-                  'Blood',
+                  'label_blood_pressure'.tr,
                   "assets/images/measurement/bp.svg",
-                  subTitle: 'Pressure',
                   onClickAction: () => {
                     // debugPrint("ItemHealthRecordHome click"),
                     Get.toNamed(BpInputPage.PATH),
                   },
                 ),
                 ItemMeasurementCard(
-                  'Blood',
+                  'label_blood_glucose'.tr,
                   "assets/images/measurement/glucose.svg",
-                  subTitle: 'Glucose',
                   onClickAction: () => {
                     // debugPrint("ItemHealthRecordHome click"),
                     Get.toNamed(BloodGlucoseSelectTimePeriodPage.PATH),
                   },
                 ),
                 ItemMeasurementCard(
-                  'Oxygen',
+                  'label_oxygen_saturation'.tr,
                   "assets/images/measurement/oxygen.svg",
-                  subTitle: 'Saturation',
                   onClickAction: () => {
                     // debugPrint("ItemHealthRecordHome click"),
                     Get.toNamed(OxygenSaturationInputPage.PATH),
                   },
                 ),
                 ItemMeasurementCard(
-                  'Body',
+                  'label_body_temp'.tr,
                   "assets/images/measurement/temp.svg",
-                  subTitle: 'Temp.',
                   onClickAction: () => {
                     // debugPrint("ItemHealthRecordHome click"),
                     Get.toNamed(TempInputPage.PATH),
                   },
                 ),
                 ItemMeasurementCard(
-                    'Body Mass', "assets/images/measurement/bmi.svg",
-                    subTitle: 'Index',
+                    'label_body_mass_index'.tr, "assets/images/measurement/bmi.svg",
                     onClickAction: () => {
                           // debugPrint("ItemHealthRecordHome click"),
                           Get.toNamed(BmiInputPage.PATH),

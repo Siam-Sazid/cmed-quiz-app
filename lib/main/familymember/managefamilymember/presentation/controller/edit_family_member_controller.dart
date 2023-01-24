@@ -144,6 +144,7 @@ class EditFamilyMemberController extends ManageFamilyMemberController {
         }
         getFamilyMember();
         isSuccess.value = true;
+        CMEDToastUtils.showSuccessToast('message_family_member_profile_update_successful'.tr);
       } else {
         isSuccess.value = false;
         CMEDToastUtils.showErrorToast('error_massage_something_wrong'.tr);

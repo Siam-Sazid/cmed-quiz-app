@@ -13,15 +13,16 @@ class ScreeningReportDataProvider extends IScreeningReportRemoteDataProvider {
   }
 
   @override
-  Future<Response<GetMeasurementResponseDTO?>?> receiveData(String path) {
-    var response = getDataWithAuthorization<GetMeasurementResponseDTO?>(path);
+  Future<Response<GetMeasurementResponseDTO?>?> receiveData(String path) async {
+    var response = await getDataWithAuthorization<GetMeasurementResponseDTO?>(path);
     return response;
   }
 
 
   @override
-  Future<Response<MeasurementDTO?>?> sendData( String param, data) {
+  Future<Response<MeasurementDTO?>?> sendData( String param, data) async {
     initDecoder((data) => MeasurementDTO.fromJson(data));
-    return postDataWithAuthorization<MeasurementDTO>(param, data);
+    var response = await postDataWithAuthorization<MeasurementDTO>(param, data);
+    return  response;
   }
 }

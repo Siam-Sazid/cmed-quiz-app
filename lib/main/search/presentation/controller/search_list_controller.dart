@@ -41,15 +41,15 @@ class SearchListController extends BasePaginationController {
     facilityCode.value = argumentData[0];
     imagePath.value = argumentData[1];
     if (facilityCode.value == 'BLOOD_BANK') {
-      title.value = "Blood Bank";
+      title.value = 'label_blood_bank'.tr;
     } else if (facilityCode.value == 'HOSPITAL') {
-      title.value = "Hospital";
+      title.value = 'label_hospital'.tr;
     } else if (facilityCode.value == 'AMBULANCE') {
-      title.value = "Ambulance";
+      title.value = 'label_ambulance'.tr;
     } else if (facilityCode.value == 'HEALTHY_LIFESTYLE') {
-      title.value = "Healthy Life Style";
+      title.value = 'label_healthy_lifestyle'.tr;
     } else if (facilityCode.value == 'SUSASTHO_SEBA_KENDRO') {
-      title.value = "Susastho Seba Kendro";
+      title.value = 'label_susastho_seba_kendro'.tr;
     }
     getDivisionList();
     getAllDistrict();

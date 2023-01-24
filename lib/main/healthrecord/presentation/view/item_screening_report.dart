@@ -2,6 +2,7 @@ import 'package:cmed_user_app_flutter/main/healthrecord/domain/dto/measurement_d
 import 'package:cmed_user_app_flutter/utils/date_utils.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/svg.dart';
+import 'package:get/get.dart';
 
 import '../../../../utils/text_utils.dart';
 
@@ -49,14 +50,14 @@ class ItemScreeningReport extends StatelessWidget {
                     Padding(
                       padding: const EdgeInsets.symmetric(
                           vertical: 2, horizontal: 8),
-                      child: Text('${item.measurementTypeName}',
+                      child: Text(item.getMeasurementNameString(),
                           style: CMEDTextUtils.itemTitleTextStyle),
                     ),
                     Padding(
                       padding: const EdgeInsets.symmetric(
                           vertical: 2, horizontal: 8),
                       child: Text(
-                        item.result?.status ?? '',
+                        item.getStatus() ?? '',
                         style: TextStyle(
                             color: Color(item.getColorCode()),
                             fontSize: 14,
@@ -66,7 +67,7 @@ class ItemScreeningReport extends StatelessWidget {
                     Padding(
                       padding: const EdgeInsets.symmetric(
                           vertical: 2, horizontal: 8),
-                      child: Text('Date: ${CustomDateUtils.format(item.measuredAt)}',
+                      child: Text('${'label_date'.tr}: ${CustomDateUtils.format(item.measuredAt)}',
                           style: CMEDTextUtils.itemSubtitleTextStyle),
                     ),
                   ],

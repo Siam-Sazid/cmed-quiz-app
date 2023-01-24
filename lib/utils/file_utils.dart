@@ -30,8 +30,8 @@ class FileUtils {
       int sizeInBytes = imageFile.lengthSync();
       // double sizeInKb = sizeInBytes / (1024 * 1);
       // if (sizeInKb > 1026) {
-        File compressedFile = await _compressFile(imageFile);
-        onImageSelect(compressedFile);
+      File compressedFile = await _compressFile(imageFile);
+      onImageSelect(compressedFile);
       // } else {
       //   onImageSelect(imageFile);
       // }
@@ -101,19 +101,27 @@ class FileUtils {
     }
 
     final deviceInfo = DeviceInfoPlugin();
-    // final androidInfo = await deviceInfo.androidInfo;
-    // if (Platform.isAndroid && androidInfo.version.sdkInt! <= 28) {
+    final androidInfo = await deviceInfo.androidInfo;
+    if (Platform.isAndroid && androidInfo.version.sdkInt! > 29) {
+      final status = await Permission.mediaLibrary.status;
+      if (status != PermissionStatus.granted) {
+        final result = await Permission.mediaLibrary.request();
+        if (result == PermissionStatus.granted) {
+          return true;
+        }
+      } else {
+        return true;
+      }
+    } else {
       final status = await Permission.storage.status;
       if (status != PermissionStatus.granted) {
         final result = await Permission.storage.request();
         if (result == PermissionStatus.granted) {
           return true;
         }
-      // } else {
-      //   return true;
-      // }
-    } else {
-      return true;
+      } else {
+        return true;
+      }
     }
     return false;
   }

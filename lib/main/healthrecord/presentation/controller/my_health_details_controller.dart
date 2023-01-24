@@ -19,6 +19,7 @@ class MyHealthDetailsController extends IBaseController {
 
   var xMaxValue = 0.0.obs;
   var yMaxValue = 0.0.obs;
+  var lastValue = 0.0.obs;
 
   var screeningReport = MeasurementDTO().obs;
   var isBP = false.obs;
@@ -34,8 +35,8 @@ class MyHealthDetailsController extends IBaseController {
 
   var screeningReportList = [].obs;
 
-  DateTime fromDate = CustomDateUtils.getThisMonthsFirstDate();
-  DateTime toDate = DateTime.now();
+  DateTime fromDate = CustomDateUtils.getFirstTime(CustomDateUtils.getThisMonthsFirstDate());
+  DateTime toDate = CustomDateUtils.getLastTime(DateTime.now());
 
   @override
   void onInit() {
@@ -91,7 +92,7 @@ class MyHealthDetailsController extends IBaseController {
 
       xMaxValue.value = spots1.length.toDouble() - 1;
       var maxY = spots1.map((e) => e.y).toList().reduce(max);
-      yMaxValue.value = maxY + maxY / 10;
+      yMaxValue.value = (maxY + maxY / 10);
       spotData1.value = spots1;
       spotData2.value = spots2;
       debugPrint("value:${spotData1.value}");
@@ -115,8 +116,8 @@ class MyHealthDetailsController extends IBaseController {
 
   double getBottomInterval() {
     var length = spotData1.length;
-    if (length > 4) {
-      return (length /3);
+    if (length > 2) {
+      return (length /1);
     } else {
       return 1.0;
     }

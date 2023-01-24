@@ -10,7 +10,7 @@ class CMEDBirthDatePicker extends StatefulWidget {
   String? hint;
   bool? isShowCurrentDate = false;
   Function? onDateSelect;
-  var selectedDate = DateTime.now().obs;
+  var selectedDate = DateTime.now();
 
   CMEDBirthDatePicker({
     Key? key,
@@ -32,7 +32,7 @@ class _CMEDBirthDatePickerState extends State<CMEDBirthDatePicker> {
   @override
   Widget build(BuildContext context) {
     return Container(
-      color: CMEDColor.accentBackgroundColor,
+      color: CMEDColor.textFieldColor,
       height: 48,
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -93,7 +93,7 @@ class _CMEDBirthDatePickerState extends State<CMEDBirthDatePicker> {
                 }
               }),
               debugPrint("onConfirm$dateTime selectedIndex:$selectedIndex"),
-              widget.selectedDate.value = dateTime,
+              widget.selectedDate = dateTime,
             },
         onChange: (DateTime dateTime, List<int> selectedIndex) => {
               debugPrint("onChange$dateTime selectedIndex:$selectedIndex"),

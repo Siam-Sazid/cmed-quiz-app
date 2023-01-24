@@ -27,8 +27,8 @@ class PrescriptionListController extends BasePaginationController {
   final IPrescriptionBaseRepository repository;
   ImageUploadDownloadRepository? uploadDownloadRepository;
 
-  DateTime fromDate = CustomDateUtils.getThisMonthsFirstDate();
-  DateTime toDate = DateTime.now();
+  DateTime fromDate = CustomDateUtils.getFirstTime(CustomDateUtils.getThisMonthsFirstDate());
+  DateTime toDate = CustomDateUtils.getLastTime(DateTime.now());
 
   late int pageNo= 0;
 
@@ -96,9 +96,12 @@ class PrescriptionListController extends BasePaginationController {
       if (value != null) {
         try {
           LabReportDTO response = LabReportDTO.fromJson(value);
-          var tempList = <PrescriptionAndLabReportBaseDto>[response] + prescriptionList.value;
-          prescriptionList.clear();
-          prescriptionList.addAll(tempList);
+          List<PrescriptionAndLabReportBaseDto> list = [];
+          list.add(response);
+          list.addAll(prescriptionList);
+          prescriptionList.value = list;
+          setDoctorList(list);
+          applyFilter();
         } catch (e) {
           CMEDToastUtils.showErrorToast('message_upload_fail'.tr);
           debugPrint("e:$e");
@@ -117,7 +120,7 @@ class PrescriptionListController extends BasePaginationController {
   }
 
   void applyFilter() {
-    filteredPrescriptionList.value = getFilteredList(prescriptionList.value);
+    filteredPrescriptionList.value = getFilteredList(prescriptionList);
   }
 
   List<PrescriptionAndLabReportBaseDto> getFilteredList(List<PrescriptionAndLabReportBaseDto> list) {

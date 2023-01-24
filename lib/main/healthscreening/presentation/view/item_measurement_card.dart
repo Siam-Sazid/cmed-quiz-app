@@ -47,14 +47,12 @@ class _ItemMeasurementCard extends State<ItemMeasurementCard> {
               const SizedBox(
                 height: 2,
               ),
-              Text(widget.label ?? "",
-                  textAlign: TextAlign.center,
-                  style:
-                      const TextStyle(fontSize: 12, color: CMEDColor.blackColor,fontWeight: FontWeight.bold,)),
-              Text(widget.subTitle ?? "",
-                  textAlign: TextAlign.center,
-                  style:
-                  const TextStyle(fontSize: 12, color: CMEDColor.blackColor,fontWeight: FontWeight.bold,)),
+              Expanded(
+                child: Text(widget.label ?? "",
+                    textAlign: TextAlign.center,
+                    style:
+                        const TextStyle(fontSize: 12, color: CMEDColor.blackColor,fontWeight: FontWeight.bold,)),
+              ),
 
 
           ],

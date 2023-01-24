@@ -23,7 +23,7 @@ class BloodGlucoseSelectTimePeriodPage
         child: Column(
           children: [
             CMEDHeaderWithBack(
-              "Blood Glucose",
+              'label_blood_glucose'.tr,
               onClickAction: () =>
               {
                 debugPrint("Family member  from  Blood Pressure"),
@@ -89,7 +89,7 @@ class BloodGlucoseSelectTimePeriodPage
                       {
                         if(controller
                             .selectedItem.value.id != null) {
-                          Get.toNamed(BloodGlucoseInputPage.PATH,
+                          Get.offNamed(BloodGlucoseInputPage.PATH,
                             arguments: [
                               {
                                 MeasurementConstant

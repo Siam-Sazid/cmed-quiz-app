@@ -74,6 +74,7 @@ class ContactCMEDPage extends GetView<ContactCMEDController> {
                               'hint_write_your_queries'.tr,
                               textEditingController: controller.queryController,
                               maxLines: 5,
+                              maxLength: 512,
                               onSaved: (value) {
                                 controller.message = value;
                               },
@@ -109,11 +110,11 @@ class ContactCMEDPage extends GetView<ContactCMEDController> {
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
                           SvgPicture.asset("assets/images/ic_location.svg"),
-                          const Expanded(
+                          Expanded(
                               child: Padding(
-                                  padding: EdgeInsets.only(left: 8),
+                                  padding: const EdgeInsets.only(left: 8),
                                   child: Text(
-                                      "House# 460, 4Th Floor, Road#31, New DOHS, Mohakhali, Dhaka-1206.")))
+                                      'desc_cmed_address'.tr)))
                         ],
                       ),
                       const SizedBox(

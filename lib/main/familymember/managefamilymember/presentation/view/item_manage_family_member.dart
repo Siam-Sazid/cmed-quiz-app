@@ -82,13 +82,13 @@ class ItemManageFamilyMember extends StatelessWidget {
                   crossAxisAlignment: CrossAxisAlignment.end,
                   mainAxisAlignment: MainAxisAlignment.end,
                   children:  [
-                    Text(familyMember.relationWithHouseholdHeadObj?.labelEn ??'Self',
+                    Text(familyMember.relationWithHouseholdHeadObj?.getLabel() ??'label_self'.tr,
                         style: CMEDTextUtils.listItemSubTitleTextStyle),
                     const SizedBox(
                       height: 4,
                     ),
                     Text(
-                      "Age: ${familyMember.ageInText ?? AgeCalculator.age(DateTime.fromMillisecondsSinceEpoch(familyMember.birthday ?? 0)).years}",
+                      "${'label_age'.tr}: ${familyMember.ageInText ?? AgeCalculator.age(DateTime.fromMillisecondsSinceEpoch(familyMember.birthday ?? 0)).years}",
                       style: CMEDTextUtils.listItemSubTitleTextStyle,
                     ),
 
@@ -98,7 +98,9 @@ class ItemManageFamilyMember extends StatelessWidget {
             ),
             InkWell(
               onTap: () => {
-                Get.toNamed(EditFamilyMemberPage.PATH,arguments: [{FAMILY_MEMBER_ARGUMENT:familyMember}]),
+             if(onClickAction!=null){
+               onClickAction!(familyMember)
+             }
               },
               child: Padding(
                 padding: const EdgeInsets.fromLTRB(0.0,8.0,8.0,8.0),

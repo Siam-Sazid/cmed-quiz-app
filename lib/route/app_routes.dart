@@ -43,6 +43,7 @@ import '../main/auth/forgot-password/presentation/view/forgot_password_page.dart
 import '../main/auth/forgot-password/presentation/view/reset_password_page.dart';
 import '../main/auth/forgot-password/presentation/view/verification_code_page.dart';
 import '../main/auth/login/presentation/view/login_page.dart';
+import '../main/auth/privacy-policy/presentation/view/privacy_policy_page.dart';
 import '../main/auth/signup/bindings/sign_up_binding.dart';
 import '../main/auth/signup/presentation/view/sign_up_page.dart';
 import '../main/contact/bindings/contact_cmed_binding.dart';
@@ -61,10 +62,13 @@ import '../main/faq/presentation/view/faq_list.dart';
 import '../main/healthrecord/bindings/health_record_home_binding.dart';
 import '../main/healthrecord/bindings/lab_report_list_binding.dart';
 import '../main/healthrecord/bindings/my_health_details_binding.dart';
+import '../main/healthrecord/bindings/screening_report_ecg_details_binding.dart';
 import '../main/healthrecord/presentation/view/my_health_details.dart';
 import '../main/healthrecord/presentation/view/prescription_details.dart';
 import '../main/healthrecord/presentation/view/prescription_list.dart';
+import '../main/healthrecord/presentation/view/screening_report_ecg_details.dart';
 import '../main/healthrecord/presentation/view/screening_report_list.dart';
+import '../main/healthrecord/presentation/view/screening_report_result_details.dart';
 import '../main/healthscreening/binding/blood_glucose_select_time_period_binding.dart';
 import '../main/healthscreening/binding/bp_input_binding.dart';
 import '../main/healthscreening/binding/oxygen_saturation_input_binding.dart';
@@ -99,7 +103,7 @@ class AppRoutes {
 
   List<GetPage>? getPages() {
     List<GetPage>? list = [];
-    list.add(GetPage(name: '/', binding:isAuthenticated() ?HomeBinding():LoginBinding(), page: () => isAuthenticated() ? HomePage() : LoginPage()));
+    list.add(GetPage(name: '/', binding:isAuthenticated() ? HomeBinding():LoginBinding(), page: () => isAuthenticated() ? HomePage() : LoginPage()));
     list.add(GetPage(name: HomePage.PATH, binding:HomeBinding(),page: () => HomePage()));
     list.add(GetPage(name: LoginPage.PATH, binding:LoginBinding(),page: () => LoginPage()));
     list.add(GetPage(
@@ -111,7 +115,6 @@ class AppRoutes {
     list.add(GetPage(name: ResetPasswordPage.PATH,binding: ResetPasswordBinding(), page: () => ResetPasswordPage()));
     list.add(GetPage(name: VerificationCodePage.PATH, binding: VerificationCodeBinding(), page: () => VerificationCodePage()));
     list.add(GetPage(name: ChangedPasswordPage.PATH,binding: ChangedPasswordBinding(), page: () => ChangedPasswordPage()));
-    list.add(GetPage(name: HomePage.PATH, binding: HomeBinding(), page: () => HomePage()));
     list.add(GetPage(name: PaymentPage.PATH, page: () => PaymentPage()));
     list.add(GetPage(name: AddFamilyMemberPage.PATH, binding: AddFamilyMemberBinding(), page: () => AddFamilyMemberPage()));
     list.add(GetPage(name: FamilyMemebrOtpVerificationCodePage.PATH, binding: FamilyMemberOtpVerificationCodeBinding(), page: () => FamilyMemebrOtpVerificationCodePage()));
@@ -142,6 +145,8 @@ class AppRoutes {
 
     list.add(GetPage(name: ScreeningReportList.PATH, binding: ScreeningReportListBinding(), page: () => ScreeningReportList()));
     list.add(GetPage(name: ScreeningReportDetails.PATH, binding: ScreeningReportDetailsBinding(), page: () => ScreeningReportDetails()));
+    list.add(GetPage(name: ScreeningReportECGDetails.PATH, binding: ScreeningReportECGDetailsBinding(), page: () => ScreeningReportECGDetails()));
+    list.add(GetPage(name: ScreeningReportResultDetails.PATH, binding: ScreeningReportDetailsBinding(), page: () => ScreeningReportResultDetails()));
 
     list.add(GetPage(name: MyHealth.PATH, binding: MyHealthBinding(), page: () => MyHealth()));
     list.add(GetPage(name: MyHealthDetails.PATH, binding: MyHealthDetailsBinding(), page: () => MyHealthDetails()));
@@ -161,6 +166,9 @@ class AppRoutes {
     list.add(GetPage(name: DeleteAccount.PATH, binding: SettingsBinding(), page: () => DeleteAccount()));
     list.add(GetPage(name: AddressDetailsPage.PATH, binding: AddressDetailsBinding(), page: () => AddressDetailsPage()));
     list.add(GetPage(name: FullImageView.PATH, binding: FullImageBinding(), page: () => FullImageView()));
+
+    //privacy policy
+    list.add(GetPage(name: PrivacyPolicyPage.PATH, page: () => PrivacyPolicyPage()));
 
     return list;
   }

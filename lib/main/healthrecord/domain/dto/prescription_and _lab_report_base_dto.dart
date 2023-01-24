@@ -1,6 +1,7 @@
 import 'package:cmed_user_app_flutter/main/healthrecord/domain/dto/lab_report_dto.dart';
 import 'package:cmed_user_app_flutter/main/healthrecord/domain/dto/prescription_dto.dart';
 import 'package:cmed_user_app_flutter/utils/date_utils.dart';
+import 'package:get/get.dart';
 
 abstract class PrescriptionAndLabReportBaseDto {
 
@@ -36,9 +37,9 @@ abstract class PrescriptionAndLabReportBaseDto {
 
   getPrescribedDate(item) {
     if(getItemType() == VIEW_TYPE_PRESCRIPTION) {
-      return "Prescribed: ${CustomDateUtils.format((item as PrescriptionDTO).createdAt)}";
+      return "${'label_prescribed'.tr}: ${CustomDateUtils.format((item as PrescriptionDTO).createdAt)}";
     } else {
-      return "Uploaded: ${CustomDateUtils.format((item as LabReportDTO).createdAt)}";
+      return "${'label_uploaded'.tr}: ${CustomDateUtils.format((item as LabReportDTO).createdAt)}";
     }
   }
 }

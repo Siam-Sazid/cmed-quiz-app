@@ -13,6 +13,7 @@ class CMEDTextField extends BaseStatelessWidget {
   Function? onSaved;
   Function? onChanged;
   int? maxLines;
+  int? maxLength;
   Function? onValidator;
   TextInputType? keyboardType;
   List<TextInputFormatter>? inputFormatters;
@@ -33,6 +34,7 @@ class CMEDTextField extends BaseStatelessWidget {
     this.isReadOnly,
     this.onChanged,
     this.maxLines,
+    this.maxLength,
   }) : super(key: key);
 
   @override
@@ -55,6 +57,7 @@ class CMEDTextField extends BaseStatelessWidget {
             inputFormatters: inputFormatters,
             textAlignVertical: TextAlignVertical.center,
             maxLines: maxLines,
+            maxLength: maxLength,
             style: const TextStyle(
                 color: CMEDColor.textFieldTextColor, fontSize: 14),
             obscureText: false,
@@ -84,7 +87,7 @@ class CMEDTextField extends BaseStatelessWidget {
                   color: CMEDColor.textFieldHintColor, fontSize: 14),
               prefixIcon: prefixIcon,
               suffixIcon: suffixIcon,
-              fillColor: CMEDColor.accentBackgroundColor,
+              fillColor: CMEDColor.textFieldColor,
               filled: true,
             ),
           )

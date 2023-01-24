@@ -39,6 +39,7 @@ class LabReportDetails extends GetView<LabReportDetailsController> {
                         children: [
                           Expanded(
                             child: Column(
+                              mainAxisAlignment: MainAxisAlignment.start,
                               crossAxisAlignment: CrossAxisAlignment.start,
                               children: [
                                 Padding(
@@ -51,19 +52,21 @@ class LabReportDetails extends GetView<LabReportDetailsController> {
                                   padding: const EdgeInsets.symmetric(
                                       vertical: 4, horizontal: 8),
                                   child: Column(
+                                    crossAxisAlignment: CrossAxisAlignment.start,
+                                    mainAxisAlignment: MainAxisAlignment.start,
                                     children: [
                                       Visibility(
                                         visible: controller.labReport.value.labName != null && controller.labReport.value.labName?.isNotEmpty == true && controller.labReport.value.reportName != null && controller.labReport.value.reportName?.isNotEmpty == true,
                                         child: Text("",
                                             style: CMEDTextUtils
-                                                .itemSubtitleTextStyle),
+                                                .itemSubtitleTextStyle, textAlign: TextAlign.start,),
                                       ),
                                       Text(
                                           CustomDateUtils.format(controller
                                               .labReport.value
                                               .getReportDate()),
                                           style: CMEDTextUtils
-                                              .itemSubtitleTextStyle),
+                                              .itemSubtitleTextStyle, textAlign: TextAlign.start,),
                                     ],
                                   ),
                                 ),
@@ -84,17 +87,19 @@ class LabReportDetails extends GetView<LabReportDetailsController> {
                                     padding: const EdgeInsets.symmetric(
                                         vertical: 4, horizontal: 8),
                                     child: Column(
+                                      mainAxisAlignment: MainAxisAlignment.start,
+                                      crossAxisAlignment: CrossAxisAlignment.start,
                                       children: [
                                         Visibility(
                                           visible: controller.labReport.value.labName != null && controller.labReport.value.labName?.isNotEmpty == true,
                                           child: Text(
                                             "${controller.labReport.value.labName}",
                                             style: CMEDTextUtils
-                                                .itemSubtitleTextStyle),),
+                                                .itemSubtitleTextStyle, textAlign: TextAlign.start,),),
                                         Text(
                                         "${controller.labReport.value.reportName}".replaceAll("null", ""),
                                         style: CMEDTextUtils
-                                            .itemSubtitleTextStyle)
+                                            .itemSubtitleTextStyle, textAlign: TextAlign.start,)
                                       ],
                                     ))
                               ],
@@ -199,7 +204,7 @@ class LabReportDetails extends GetView<LabReportDetailsController> {
                         child: CMEDWhiteIconElevatedButton(
                             'label_download'.tr,
                             () => {controller.downloadFile()},
-                            Icons.calendar_today_outlined))),
+                            Icons.file_download_outlined))),
                 Expanded(
                     child: Padding(
                         padding: const EdgeInsets.symmetric(

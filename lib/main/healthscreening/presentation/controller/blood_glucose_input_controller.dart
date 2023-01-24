@@ -11,7 +11,7 @@ class BloodGlucoseInputController extends IBaseController {
   dynamic argumentData = Get.arguments;
   final ScreeningReportRepository repository;
 
-  var tagId = ''.obs;
+  var tag = MasterDataDTO().obs;
 
   BloodGlucoseInputController({required this.repository});
 
@@ -25,8 +25,8 @@ class BloodGlucoseInputController extends IBaseController {
   void onInit() {
     super.onInit();
     bloodGlucoseEditTextController = TextEditingController();
-    tagId.value = (argumentData[0][MeasurementConstant.GLUCOSE_TIME_PERIOD] as MasterDataDTO).id.toString();
-    debugPrint(tagId.value.toString());
+    tag.value = (argumentData[0][MeasurementConstant.GLUCOSE_TIME_PERIOD] as MasterDataDTO);
+    debugPrint(tag.value.toString());
   }
 
   String? validateGlucoseInput(String value) {
@@ -39,6 +39,15 @@ class BloodGlucoseInputController extends IBaseController {
     }
     return null;
   }
+
+  bool isValidInput() {
+    return screeningReportFormKey.currentState!.validate();
+  }
+
+  String getInputText() {
+    return "${'label_time_period'.tr}: ${tag.value.labelEn} \n${'label_blood_glucose'.tr}: ${bloodGlucoseEditTextController.text} ${'input_hint_glucose'.tr}";
+  }
+
 
   void sendMeasurement() {
     if (isLoading.isTrue) return;
@@ -57,6 +66,9 @@ class BloodGlucoseInputController extends IBaseController {
           BloodGlucoseAttribute.SUGAR.name:
               double.parse(bloodGlucoseEditTextController.value.text),
         });
+
+    var json = measurement.toJson().toString();
+    debugPrint(json);
 
     repository
         .sendData(AllUrl.addMeasurementUrl(), (measurement).toJson())
@@ -77,7 +89,7 @@ class BloodGlucoseInputController extends IBaseController {
   }
 
   num getMaxGlucoseValue() {
-    if (tagId.value == GlucoseTag.OGTT.tagId.toString()) {
+    if (tag.value.id == GlucoseTag.OGTT.tagId) {
       return MeasurementConstant.MAX_GLUCOSE_OGTT;
     } else {
       return MeasurementConstant.MAX_GLUCOSE;
@@ -85,7 +97,7 @@ class BloodGlucoseInputController extends IBaseController {
   }
 
   num getMinGlucoseValue() {
-    if (tagId.value == GlucoseTag.OGTT.tagId.toString()) {
+    if (tag.value.id == GlucoseTag.OGTT.tagId) {
       return MeasurementConstant.MIN_GLUCOSE_OGTT;
     } else {
       return MeasurementConstant.MIN_GLUCOSE;
@@ -93,9 +105,9 @@ class BloodGlucoseInputController extends IBaseController {
   }
 
   String getMeasurementTag() {
-    if (tagId.value == GlucoseTag.OGTT.tagId.toString()) {
+    if (tag.value.id == GlucoseTag.OGTT.tagId) {
       return GlucoseTag.OGTT.name;
-    } else if (tagId.value == GlucoseTag.FASTING.tagId.toString()) {
+    } else if (tag.value.id == GlucoseTag.FASTING.tagId) {
       return GlucoseTag.FASTING.name;
     } else {
       return GlucoseTag.RANDOM.name;

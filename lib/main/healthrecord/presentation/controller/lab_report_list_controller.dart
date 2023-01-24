@@ -28,8 +28,8 @@ class LabReportListController extends BasePaginationController {
 
   ImageUploadDownloadRepository? uploadDownloadRepository;
 
-  DateTime fromDate = CustomDateUtils.getThisMonthsFirstDate();
-  DateTime toDate = DateTime.now();
+  DateTime fromDate = CustomDateUtils.getFirstTime(CustomDateUtils.getThisMonthsFirstDate());
+  DateTime toDate = CustomDateUtils.getLastTime(DateTime.now());
 
   LabReportListController({required this.repository, this.uploadDownloadRepository});
 
@@ -62,9 +62,9 @@ class LabReportListController extends BasePaginationController {
           .then((value) {
         labReportListForPagination.clear();
         labReportListForPagination.value = getSortedList(value);
-        labReportList.addAll(labReportListForPagination.value);
-        setLabTestList(labReportList.value);
-        filteredLabReportList.addAll(getFilteredList(labReportListForPagination.value));
+        labReportList.addAll(labReportListForPagination);
+        setLabTestList(labReportList);
+        filteredLabReportList.addAll(getFilteredList(labReportListForPagination));
         debugPrint("value:$value");
 
       });
@@ -91,6 +91,8 @@ class LabReportListController extends BasePaginationController {
           list.add(response);
           list.addAll(labReportList);
           labReportList.value = list;
+          setLabTestList(labReportList);
+          applyFilter();
         } catch (e) {
           CMEDToastUtils.showErrorToast('message_upload_fail'.tr);
           debugPrint("e:$e");
@@ -105,12 +107,12 @@ class LabReportListController extends BasePaginationController {
 
   List<LabTestDTO> getLabTestList(List<LabReportDTO> list) {
     var labTests = list.where((element) => element.reportName != 'N/A').distinctBy((e) => e.reportName ??  'N/A').map((e) => LabTestDTO(1, e.reportName, e.createdAt, e.uuid)).toList();
-    labTests.sort((a, b) => a.name!.compareTo(b.name ?? ''));
+    labTests.sort((a, b) => (a.name ?? "").compareTo(b.name ?? ''));
     return labTests;
   }
 
   void applyFilter() {
-    filteredLabReportList.value = getFilteredList(labReportList.value);
+    filteredLabReportList.value = getFilteredList(labReportList);
   }
 
   List<LabReportDTO> getFilteredList(List<LabReportDTO> list) {

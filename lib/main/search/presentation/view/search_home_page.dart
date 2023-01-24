@@ -19,7 +19,7 @@ class SearchHomePage
         child: Column(
           children: [
             CMEDHeaderWithBack(
-              "Search",
+              'label_search'.tr,
               onClickAction: () => {
 
               },
@@ -35,16 +35,16 @@ class SearchHomePage
                 ),
                 children: [
                   ItemSearchCard(
-                    'Susastho Seba',
+                    'label_susastho_seba'.tr,
                     "assets/images/search/medicine.svg",
-                    subTitle: 'Kendro',
+                    subTitle: 'label_kendro'.tr,
                     onClickAction: () => {
                       // debugPrint("ItemHealthRecordHome click"),
                       Get.toNamed(SearchListPage.PATH,arguments: [FacilityEnum.SUSASTHO_SEBA_KENDRO.name,"assets/images/search/medicine.svg"]),
                     },
                   ),
                   ItemSearchCard(
-                    'Hospital',
+                    'label_hospital'.tr,
                     "assets/images/search/hospital.svg",
                     onClickAction: () => {
                       // debugPrint("ItemHealthRecordHome click"),
@@ -53,7 +53,7 @@ class SearchHomePage
                     },
                   ),
                   ItemSearchCard(
-                    'Blood Bank',
+                    'label_blood_bank'.tr,
                     "assets/images/search/blood_bank.svg",
                     onClickAction: () => {
                       // debugPrint("ItemHealthRecordHome click"),
@@ -62,9 +62,9 @@ class SearchHomePage
                     },
                   ),
                   ItemSearchCard(
-                    'Healthy',
+                    'label_healthy'.tr,
                     "assets/images/search/life_style.svg",
-                    subTitle: 'Lifestyle',
+                    subTitle: 'label_lifestyle'.tr,
                     onClickAction: () => {
                       // debugPrint("ItemHealthRecordHome click"),
                       Get.toNamed(SearchListPage.PATH,arguments: [FacilityEnum.HEALTHY_LIFESTYLE.name,"assets/images/search/life_style.svg"]),
@@ -72,7 +72,7 @@ class SearchHomePage
                     },
                   ),
                   ItemSearchCard(
-                      'Ambulance',
+                      'label_ambulance'.tr,
                       "assets/images/search/ambulance.svg",
                       onClickAction: () => {
                         // debugPrint("ItemHealthRecordHome click"),
