@@ -23,7 +23,7 @@ abstract class IRemoteDataProvider extends GetConnect implements IDataProvider {
   static const KEY_APP_VERSION_CODE = 'x-supported-min-android-cmed-user-app-version';
   static const KEY_IOS_APP_VERSION_CODE = 'x-supported-min-ios-cmed-user-app-version';
 
-  void initDecoder(Decoder? defaultDecoder, {String? accessToken, bool? checkVersionUpdate = false, bool checkResponseStatusCode = false}) {
+  void initDecoder(Decoder? defaultDecoder, {String? accessToken, bool? checkVersionUpdate = false}) {
     httpClient.defaultDecoder = defaultDecoder;
     httpClient.timeout = const Duration(seconds: 20);
     httpClient.baseUrl = Environment.environment?.baseUrl;
@@ -55,7 +55,7 @@ abstract class IRemoteDataProvider extends GetConnect implements IDataProvider {
     if (connectivityResult == ConnectivityResult.mobile || connectivityResult == ConnectivityResult.wifi) {
       return request;
     } else {
-      throw Exception('message_no_internet'.tr);
+      throw('message_no_internet'.tr);
     }
   }
 
