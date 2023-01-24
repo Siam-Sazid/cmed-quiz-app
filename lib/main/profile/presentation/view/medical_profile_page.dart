@@ -32,9 +32,7 @@ class MedicalProfilePage extends StatelessWidget {
                           children: <Widget>[
                             InkWell(
                               onTap: () => {
-                                CMEDInputDialogs.showAllergiesInputDialog(
-                                     onClickButton: () => {}
-                                 ),
+                                CMEDInputDialogs.showAllergiesInputDialog(),
                               },
                               child: Column(
                                 mainAxisAlignment: MainAxisAlignment.start,
@@ -68,9 +66,7 @@ class MedicalProfilePage extends StatelessWidget {
 
                             InkWell(
                               onTap: () => {
-                                CMEDInputDialogs.showCurrentMedicationInputDialog(
-                                    onClickButton: () => {}
-                                ),
+                                CMEDInputDialogs.showCurrentMedicationInputDialog(),
                               },
                               child: Column(
                                 mainAxisAlignment: MainAxisAlignment.start,
@@ -133,42 +129,6 @@ class MedicalProfilePage extends StatelessWidget {
                                     padding: const EdgeInsets.symmetric(horizontal: 2.0),
                                     child: Text(
                                       "Hypertensive, 3 Years",
-                                      style: CMEDTextUtils.inputTextLabelStyleForProfileValue,
-                                    ),
-                                  ),
-                                ],
-                              ),
-                            ),
-
-                            const SizedBox(
-                              height: 16,
-                            ),
-
-
-                            InkWell(
-                              onTap: () => {
-                                CMEDInputDialogs.showPastMedicationsInputDialog(
-                                    onClickButton: () => {}
-                                ),
-                              },
-                              child: Column(
-                                mainAxisAlignment: MainAxisAlignment.start,
-                                crossAxisAlignment: CrossAxisAlignment.start,
-                                children: [
-                                  Padding(
-                                    padding: const EdgeInsets.symmetric(horizontal: 2.0),
-                                    child: Text(
-                                      'label_past_medications'.tr,
-                                      style: CMEDTextUtils.inputTextLabelStyleForProfileTitle,
-                                    ),
-                                  ),
-                                  const SizedBox(
-                                    height: 4,
-                                  ),
-                                  Padding(
-                                    padding: const EdgeInsets.symmetric(horizontal: 2.0),
-                                    child: Text(
-                                      'no',
                                       style: CMEDTextUtils.inputTextLabelStyleForProfileValue,
                                     ),
                                   ),
@@ -268,9 +228,7 @@ class MedicalProfilePage extends StatelessWidget {
 
                             InkWell(
                               onTap: () => {
-                                CMEDInputDialogs.showSurgeriesInputDialog(
-                                    onClickButton: () => {}
-                                ),
+                                CMEDInputDialogs.showSurgeriesInputDialog(),
                               },
                               child: Column(
                                 mainAxisAlignment: MainAxisAlignment.start,

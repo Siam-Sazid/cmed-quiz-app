@@ -7,6 +7,7 @@ import '../../fileloader/data/image_upload_download_data_provider.dart';
 import '../../fileloader/data/image_upload_download_repository.dart';
 import '../data/profile_data_provider.dart';
 import '../data/profile_repository.dart';
+import '../presentation/controller/medical_profile_controller.dart';
 import '../presentation/controller/personal_profile_controller.dart';
 
 class ProfileTabBinding extends BaseBinding {
@@ -25,5 +26,6 @@ class ProfileTabBinding extends BaseBinding {
 
 
     Get.lazyPut<PersonalProfileController>(() => PersonalProfileController(repository: Get.find<ProfileRepository>(),addressRepository:  Get.find<AddressRepository>(),uploadDownloadRepository:  Get.find<ImageUploadDownloadRepository>()));
+    Get.lazyPut<MedicalProfileController>(() => MedicalProfileController(repository: Get.find<ProfileRepository>()));
   }
 }

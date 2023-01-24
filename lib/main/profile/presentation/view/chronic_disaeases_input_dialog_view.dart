@@ -1,40 +1,18 @@
 import 'package:cmed_user_app_flutter/base/base_stateful_widget.dart';
 import 'package:cmed_user_app_flutter/utils/color_util.dart';
-import 'package:cmed_user_app_flutter/utils/utils.dart';
-import 'package:cmed_user_app_flutter/widget/cmed_text_field.dart';
 import 'package:cmed_user_app_flutter/widget/cmed_white_elevated_button.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter/services.dart';
-import 'package:flutter_svg/svg.dart';
 import 'package:get/get.dart';
-
+import '../../../../enum/yes_no_enum.dart';
 import '../../../../utils/date_utils.dart';
 import '../../../../utils/text_utils.dart';
-import '../../../../utils/toast_utils.dart';
 import '../../../../widget/cmed_birth_date_picker.dart';
 import '../../../../widget/cmed_checkbox.dart';
 import '../../../../widget/cmed_radio_button.dart';
-import '../../../../widget/dialog/cmed_input_dialog.dart';
 import '../../../masterdata/domain/dto/master_data_dto.dart';
+import '../controller/medical_profile_controller.dart';
 
-class ChronicDiseasesInputDialogView extends BaseStatefulWidget {
-  GlobalKey<FormState>? formKey;
-  TextEditingController? textEditingController;
-  Function? onClickButton;
-
-  ChronicDiseasesInputDialogView({
-    Key? key,
-    this.formKey,
-    this.textEditingController,
-    this.onClickButton,
-  }) : super(key: key);
-
-  @override
-  State<ChronicDiseasesInputDialogView> createState() => _ChronicDiseasesInputDialogViewState();
-}
-
-class _ChronicDiseasesInputDialogViewState extends State<ChronicDiseasesInputDialogView> {
-  bool? isMedicineInput;
+class ChronicDiseasesInputDialogView extends GetView<MedicalProfileController> {
 
   @override
   Widget build(BuildContext context) {
@@ -49,7 +27,7 @@ class _ChronicDiseasesInputDialogViewState extends State<ChronicDiseasesInputDia
             mainAxisAlignment: MainAxisAlignment.start,
             children: [
               Form(
-                key: widget.formKey,
+                key: controller.formKey,
                 autovalidateMode: AutovalidateMode.onUserInteraction,
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
@@ -59,7 +37,7 @@ class _ChronicDiseasesInputDialogViewState extends State<ChronicDiseasesInputDia
                       height: 8.0,
                     ),
                     Text(
-                      'Diabetic*',
+                      '${'label_diabetic'.tr}*',
                       style: CMEDTextUtils.inputTextLabelStyleForProfileTitle,
                     ),
                     Row(
@@ -67,44 +45,48 @@ class _ChronicDiseasesInputDialogViewState extends State<ChronicDiseasesInputDia
                       mainAxisAlignment: MainAxisAlignment.start,
                       children: [
                         CMEDRadioButton(
-                          textEditingController:
-                          widget.textEditingController,
-                              (data) {
-                            debugPrint("data:$data");
-                            setState(() {
-                              isMedicineInput = data.value == 1 ?  true : false;
-                            });
-                            //controller.diabetic = data.value;
-                          },
-                          [
-                            MasterDataDTO(labelEn: "Yes", value: 1),
-                            MasterDataDTO(labelEn: "No", value: 0)
-                          ],
-                          isHorizontal: true ,
-                          selectedItemPosition: 1,
+                            (data) {
+                              controller.hasChronicDiabatic = data.value == 1 ?  true : false;
+                              controller.showChronicDiabaticDurationInput.value = controller.hasChronicDiabatic!;
+                            },
+                            [
+                              MasterDataDTO(labelEn: YesNoEnum.YES.labelEn, value: YesNoEnum.YES.value),
+                              MasterDataDTO(labelEn: YesNoEnum.NO.labelEn, value: YesNoEnum.NO.value)
+                            ],
+                            isHorizontal: true,
+                            isSelectDefaultValue: controller.hasChronicDiabatic
                         ),
                       ],
                     ),
-                    Visibility(
-                      visible: isMedicineInput?? false,
-                      child: Padding(
-                        padding: const EdgeInsets.symmetric(vertical: 10),
-                        child: CMEDBirthDatePicker(
-                          hint: CustomDateUtils.format(10102020),
-                          onDateSelect: (DateTime date) {
-                            //controller.birthDate = date;
-                            //controller.ageController.text = "${AgeCalculator.age(date).years}";
-                          },
-                        ),
+                    Obx(() => Visibility(
+                      visible: controller.showChronicDiabaticDurationInput.isTrue,
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Text(
+                            '${'label_duration'.tr}',
+                            style: CMEDTextUtils.inputTextLabelStyleForProfileTitle,
+                          ),
+                          Padding(
+                            padding: const EdgeInsets.symmetric(vertical: 10),
+                            child: CMEDBirthDatePicker(
+                              title: 'label_duration'.tr,
+                              hint: CustomDateUtils.format(10102020),
+                              onDateSelect: (DateTime date) {
+                                controller.chronicDiabaticDurationDateController.text = date.toString();
+                              },
+                            ),
+                          ),
+                        ],
                       ),
-                    ),
+                    )),
 
 
                     const SizedBox(
                       height: 8.0,
                     ),
                     Text(
-                      'Hypertensive',
+                      '${'label_hypertensive'.tr}*',
                       style: CMEDTextUtils.inputTextLabelStyleForProfileTitle,
                     ),
                     Row(
@@ -112,132 +94,47 @@ class _ChronicDiseasesInputDialogViewState extends State<ChronicDiseasesInputDia
                       mainAxisAlignment: MainAxisAlignment.start,
                       children: [
                         CMEDRadioButton(
-                          textEditingController:
-                          widget.textEditingController,
-                              (data) {
-                            debugPrint("data:$data");
-                            setState(() {
-                              isMedicineInput = data.value == 1 ?  true : false;
-                            });
-                            //controller.diabetic = data.value;
-                          },
-                          [
-                            MasterDataDTO(labelEn: "Yes", value: 1),
-                            MasterDataDTO(labelEn: "No", value: 0)
-                          ],
-                          isHorizontal: true ,
-                          selectedItemPosition: 1,
+                                (data) {
+                              controller.hasChronicHypertensive = data.value == 1 ?  true : false;
+                              controller.showChronicHypertensiveDurationInput.value = controller.hasChronicHypertensive!;
+                            },
+                            [
+                              MasterDataDTO(labelEn: YesNoEnum.YES.labelEn, value: YesNoEnum.YES.value),
+                              MasterDataDTO(labelEn: YesNoEnum.NO.labelEn, value: YesNoEnum.NO.value)
+                            ],
+                            isHorizontal: true,
+                            isSelectDefaultValue: controller.hasChronicHypertensive
                         ),
                       ],
                     ),
-                    Visibility(
-                      visible: isMedicineInput?? false,
-                      child: Padding(
-                        padding: const EdgeInsets.symmetric(vertical: 10),
-                        child: CMEDBirthDatePicker(
-                          hint: CustomDateUtils.format(10102020),
-                          onDateSelect: (DateTime date) {
-                            //controller.birthDate = date;
-                            //controller.ageController.text = "${AgeCalculator.age(date).years}";
-                          },
-                        ),
+                    Obx(() => Visibility(
+                      visible: controller.showChronicHypertensiveDurationInput.isTrue,
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Text(
+                            '${'label_duration'.tr}',
+                            style: CMEDTextUtils.inputTextLabelStyleForProfileTitle,
+                          ),
+                          Padding(
+                            padding: const EdgeInsets.symmetric(vertical: 10),
+                            child: CMEDBirthDatePicker(
+                              hint: CustomDateUtils.format(10102020),
+                              onDateSelect: (DateTime date) {
+                                controller.chronicHypertensiveDurationDateController.text = date.toString();
+                              },
+                            ),
+                          ),
+                        ],
                       ),
-                    ),
-
-                    const SizedBox(
-                      height: 8.0,
-                    ),
-                    Text(
-                      'Asthma',
-                      style: CMEDTextUtils.inputTextLabelStyleForProfileTitle,
-                    ),
-                    Row(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      mainAxisAlignment: MainAxisAlignment.start,
-                      children: [
-                        CMEDRadioButton(
-                          textEditingController:
-                          widget.textEditingController,
-                              (data) {
-                            debugPrint("data:$data");
-                            setState(() {
-                              isMedicineInput = data.value == 1 ?  true : false;
-                            });
-                            //controller.diabetic = data.value;
-                          },
-                          [
-                            MasterDataDTO(labelEn: "Yes", value: 1),
-                            MasterDataDTO(labelEn: "No", value: 0)
-                          ],
-                          isHorizontal: true ,
-                          selectedItemPosition: 1,
-                        ),
-                      ],
-                    ),
-                    Visibility(
-                      visible: isMedicineInput?? false,
-                      child: Padding(
-                        padding: const EdgeInsets.symmetric(vertical: 10),
-                        child: CMEDBirthDatePicker(
-                          hint: CustomDateUtils.format(10102020),
-                          onDateSelect: (DateTime date) {
-                            //controller.birthDate = date;
-                            //controller.ageController.text = "${AgeCalculator.age(date).years}";
-                          },
-                        ),
-                      ),
-                    ),
-
-                    const SizedBox(
-                      height: 8.0,
-                    ),
-                    Text(
-                      'COPD',
-                      style: CMEDTextUtils.inputTextLabelStyleForProfileTitle,
-                    ),
-                    Row(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      mainAxisAlignment: MainAxisAlignment.start,
-                      children: [
-                        CMEDRadioButton(
-                          textEditingController:
-                          widget.textEditingController,
-                              (data) {
-                            debugPrint("data:$data");
-                            setState(() {
-                              isMedicineInput = data.value == 1 ?  true : false;
-                            });
-                            //controller.diabetic = data.value;
-                          },
-                          [
-                            MasterDataDTO(labelEn: "Yes", value: 1),
-                            MasterDataDTO(labelEn: "No", value: 0)
-                          ],
-                          isHorizontal: true ,
-                          selectedItemPosition: 1,
-                        ),
-                      ],
-                    ),
-                    Visibility(
-                      visible: isMedicineInput?? false,
-                      child: Padding(
-                        padding: const EdgeInsets.symmetric(vertical: 10),
-                        child: CMEDBirthDatePicker(
-                          hint: CustomDateUtils.format(10102020),
-                          onDateSelect: (DateTime date) {
-                            //controller.birthDate = date;
-                            //controller.ageController.text = "${AgeCalculator.age(date).years}";
-                          },
-                        ),
-                      ),
-                    ),
+                    )),
 
 
                     const SizedBox(
                       height: 8.0,
                     ),
                     Text(
-                      'Kidney Disease',
+                      'label_asthma'.tr,
                       style: CMEDTextUtils.inputTextLabelStyleForProfileTitle,
                     ),
                     Row(
@@ -245,44 +142,47 @@ class _ChronicDiseasesInputDialogViewState extends State<ChronicDiseasesInputDia
                       mainAxisAlignment: MainAxisAlignment.start,
                       children: [
                         CMEDRadioButton(
-                          textEditingController:
-                          widget.textEditingController,
-                              (data) {
-                            debugPrint("data:$data");
-                            setState(() {
-                              isMedicineInput = data.value == 1 ?  true : false;
-                            });
-                            //controller.diabetic = data.value;
-                          },
-                          [
-                            MasterDataDTO(labelEn: "Yes", value: 1),
-                            MasterDataDTO(labelEn: "No", value: 0)
-                          ],
-                          isHorizontal: true ,
-                          selectedItemPosition: 1,
+                                (data) {
+                              controller.hasChronicAsthma = data.value == 1 ?  true : false;
+                              controller.showChronicAsthmaDurationInput.value = controller.hasChronicAsthma!;
+                            },
+                            [
+                              MasterDataDTO(labelEn: YesNoEnum.YES.labelEn, value: YesNoEnum.YES.value),
+                              MasterDataDTO(labelEn: YesNoEnum.NO.labelEn, value: YesNoEnum.NO.value)
+                            ],
+                            isHorizontal: true,
+                            isSelectDefaultValue: controller.hasChronicAsthma
                         ),
                       ],
                     ),
-                    Visibility(
-                      visible: isMedicineInput?? false,
-                      child: Padding(
-                        padding: const EdgeInsets.symmetric(vertical: 10),
-                        child: CMEDBirthDatePicker(
-                          hint: CustomDateUtils.format(10102020),
-                          onDateSelect: (DateTime date) {
-                            //controller.birthDate = date;
-                            //controller.ageController.text = "${AgeCalculator.age(date).years}";
-                          },
-                        ),
+                    Obx(() => Visibility(
+                      visible: controller.showChronicAsthmaDurationInput.isTrue,
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Text(
+                            '${'label_duration'.tr}',
+                            style: CMEDTextUtils.inputTextLabelStyleForProfileTitle,
+                          ),
+                          Padding(
+                            padding: const EdgeInsets.symmetric(vertical: 10),
+                            child: CMEDBirthDatePicker(
+                              hint: CustomDateUtils.format(10102020),
+                              onDateSelect: (DateTime date) {
+                                controller.chronicAsthmaDurationDateController.text = date.toString();
+                              },
+                            ),
+                          ),
+                        ],
                       ),
-                    ),
+                    )),
 
 
                     const SizedBox(
                       height: 8.0,
                     ),
                     Text(
-                      'Heart Disease',
+                      'label_copd'.tr,
                       style: CMEDTextUtils.inputTextLabelStyleForProfileTitle,
                     ),
                     Row(
@@ -290,44 +190,47 @@ class _ChronicDiseasesInputDialogViewState extends State<ChronicDiseasesInputDia
                       mainAxisAlignment: MainAxisAlignment.start,
                       children: [
                         CMEDRadioButton(
-                          textEditingController:
-                          widget.textEditingController,
-                              (data) {
-                            debugPrint("data:$data");
-                            setState(() {
-                              isMedicineInput = data.value == 1 ?  true : false;
-                            });
-                            //controller.diabetic = data.value;
-                          },
-                          [
-                            MasterDataDTO(labelEn: "Yes", value: 1),
-                            MasterDataDTO(labelEn: "No", value: 0)
-                          ],
-                          isHorizontal: true ,
-                          selectedItemPosition: 1,
+                                (data) {
+                              controller.hasChronicCOPD = data.value == 1 ?  true : false;
+                              controller.showChronicCOPDDurationInput.value = controller.hasChronicCOPD!;
+                            },
+                            [
+                              MasterDataDTO(labelEn: YesNoEnum.YES.labelEn, value: YesNoEnum.YES.value),
+                              MasterDataDTO(labelEn: YesNoEnum.NO.labelEn, value: YesNoEnum.NO.value)
+                            ],
+                            isHorizontal: true,
+                            isSelectDefaultValue: controller.hasChronicCOPD
                         ),
                       ],
                     ),
-                    Visibility(
-                      visible: isMedicineInput?? false,
-                      child: Padding(
-                        padding: const EdgeInsets.symmetric(vertical: 10),
-                        child: CMEDBirthDatePicker(
-                          hint: CustomDateUtils.format(10102020),
-                          onDateSelect: (DateTime date) {
-                            //controller.birthDate = date;
-                            //controller.ageController.text = "${AgeCalculator.age(date).years}";
-                          },
-                        ),
+                    Obx(() => Visibility(
+                      visible: controller.showChronicCOPDDurationInput.isTrue,
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Text(
+                            '${'label_duration'.tr}',
+                            style: CMEDTextUtils.inputTextLabelStyleForProfileTitle,
+                          ),
+                          Padding(
+                            padding: const EdgeInsets.symmetric(vertical: 10),
+                            child: CMEDBirthDatePicker(
+                              hint: CustomDateUtils.format(10102020),
+                              onDateSelect: (DateTime date) {
+                                controller.chronicCOPDDurationDateController.text = date.toString();
+                              },
+                            ),
+                          ),
+                        ],
                       ),
-                    ),
+                    )),
 
 
                     const SizedBox(
                       height: 8.0,
                     ),
                     Text(
-                      'Stroke',
+                      'label_kidney_disease'.tr,
                       style: CMEDTextUtils.inputTextLabelStyleForProfileTitle,
                     ),
                     Row(
@@ -335,88 +238,47 @@ class _ChronicDiseasesInputDialogViewState extends State<ChronicDiseasesInputDia
                       mainAxisAlignment: MainAxisAlignment.start,
                       children: [
                         CMEDRadioButton(
-                          textEditingController:
-                          widget.textEditingController,
-                              (data) {
-                            debugPrint("data:$data");
-                            setState(() {
-                              isMedicineInput = data.value == 1 ?  true : false;
-                            });
-                            //controller.diabetic = data.value;
-                          },
-                          [
-                            MasterDataDTO(labelEn: "Yes", value: 1),
-                            MasterDataDTO(labelEn: "No", value: 0)
-                          ],
-                          isHorizontal: true ,
-                          selectedItemPosition: 1,
+                                (data) {
+                              controller.hasChronicKidneyDisease = data.value == 1 ?  true : false;
+                              controller.showChronicKidneyDiseaseDurationInput.value = controller.hasChronicKidneyDisease!;
+                            },
+                            [
+                              MasterDataDTO(labelEn: YesNoEnum.YES.labelEn, value: YesNoEnum.YES.value),
+                              MasterDataDTO(labelEn: YesNoEnum.NO.labelEn, value: YesNoEnum.NO.value)
+                            ],
+                            isHorizontal: true,
+                            isSelectDefaultValue: controller.hasChronicKidneyDisease
                         ),
                       ],
                     ),
-                    Visibility(
-                      visible: isMedicineInput?? false,
-                      child: Padding(
-                        padding: const EdgeInsets.symmetric(vertical: 10),
-                        child: CMEDBirthDatePicker(
-                          hint: CustomDateUtils.format(10102020),
-                          onDateSelect: (DateTime date) {
-                            //controller.birthDate = date;
-                            //controller.ageController.text = "${AgeCalculator.age(date).years}";
-                          },
-                        ),
+                    Obx(() => Visibility(
+                      visible: controller.showChronicKidneyDiseaseDurationInput.isTrue,
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Text(
+                            '${'label_duration'.tr}',
+                            style: CMEDTextUtils.inputTextLabelStyleForProfileTitle,
+                          ),
+                          Padding(
+                            padding: const EdgeInsets.symmetric(vertical: 10),
+                            child: CMEDBirthDatePicker(
+                              hint: CustomDateUtils.format(10102020),
+                              onDateSelect: (DateTime date) {
+                                controller.chronicKidneyDiseaseDurationDateController.text = date.toString();
+                              },
+                            ),
+                          ),
+                        ],
                       ),
-                    ),
-
-                    const SizedBox(
-                      height: 8.0,
-                    ),
-                    Text(
-                      'Cancer',
-                      style: CMEDTextUtils.inputTextLabelStyleForProfileTitle,
-                    ),
-                    Row(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      mainAxisAlignment: MainAxisAlignment.start,
-                      children: [
-                        CMEDRadioButton(
-                          textEditingController:
-                          widget.textEditingController,
-                              (data) {
-                            debugPrint("data:$data");
-                            setState(() {
-                              isMedicineInput = data.value == 1 ?  true : false;
-                            });
-                            //controller.diabetic = data.value;
-                          },
-                          [
-                            MasterDataDTO(labelEn: "Yes", value: 1),
-                            MasterDataDTO(labelEn: "No", value: 0)
-                          ],
-                          isHorizontal: true ,
-                          selectedItemPosition: 1,
-                        ),
-                      ],
-                    ),
-                    Visibility(
-                      visible: isMedicineInput?? false,
-                      child: Padding(
-                        padding: const EdgeInsets.symmetric(vertical: 10),
-                        child: CMEDBirthDatePicker(
-                          hint: CustomDateUtils.format(10102020),
-                          onDateSelect: (DateTime date) {
-                            //controller.birthDate = date;
-                            //controller.ageController.text = "${AgeCalculator.age(date).years}";
-                          },
-                        ),
-                      ),
-                    ),
+                    )),
 
 
                     const SizedBox(
                       height: 8.0,
                     ),
                     Text(
-                      'Disability',
+                      '${'label_heart_disease'.tr}*',
                       style: CMEDTextUtils.inputTextLabelStyleForProfileTitle,
                     ),
                     Row(
@@ -424,26 +286,166 @@ class _ChronicDiseasesInputDialogViewState extends State<ChronicDiseasesInputDia
                       mainAxisAlignment: MainAxisAlignment.start,
                       children: [
                         CMEDRadioButton(
-                          textEditingController:
-                          widget.textEditingController,
-                              (data) {
-                            debugPrint("data:$data");
-                            setState(() {
-                              isMedicineInput = data.value == 1 ?  true : false;
-                            });
-                            //controller.diabetic = data.value;
-                          },
-                          [
-                            MasterDataDTO(labelEn: "Yes", value: 1),
-                            MasterDataDTO(labelEn: "No", value: 0)
-                          ],
-                          isHorizontal: true ,
-                          selectedItemPosition: 1,
+                                (data) {
+                              controller.hasChronicHeartDisease = data.value == 1 ?  true : false;
+                              controller.showChronicHeartDiseaseDurationInput.value = controller.hasChronicHeartDisease!;
+                            },
+                            [
+                              MasterDataDTO(labelEn: YesNoEnum.YES.labelEn, value: YesNoEnum.YES.value),
+                              MasterDataDTO(labelEn: YesNoEnum.NO.labelEn, value: YesNoEnum.NO.value)
+                            ],
+                            isHorizontal: true,
+                            isSelectDefaultValue: controller.hasChronicHeartDisease
                         ),
                       ],
                     ),
-                    Visibility(
-                      visible: isMedicineInput?? false,
+                    Obx(() => Visibility(
+                      visible: controller.showChronicHeartDiseaseDurationInput.isTrue,
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Text(
+                            '${'label_duration'.tr}',
+                            style: CMEDTextUtils.inputTextLabelStyleForProfileTitle,
+                          ),
+                          Padding(
+                            padding: const EdgeInsets.symmetric(vertical: 10),
+                            child: CMEDBirthDatePicker(
+                              hint: CustomDateUtils.format(10102020),
+                              onDateSelect: (DateTime date) {
+                                controller.chronicHeartDiseaseDurationDateController.text = date.toString();
+                              },
+                            ),
+                          ),
+                        ],
+                      ),
+                    )),
+                    
+
+
+                    const SizedBox(
+                      height: 8.0,
+                    ),
+                    Text(
+                      'label_stroke'.tr,
+                      style: CMEDTextUtils.inputTextLabelStyleForProfileTitle,
+                    ),
+                    Row(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      mainAxisAlignment: MainAxisAlignment.start,
+                      children: [
+                        CMEDRadioButton(
+                                (data) {
+                              controller.hasChronicStrke = data.value == 1 ?  true : false;
+                              controller.showChronicStrkeDurationInput.value = controller.hasChronicStrke!;
+                            },
+                            [
+                              MasterDataDTO(labelEn: YesNoEnum.YES.labelEn, value: YesNoEnum.YES.value),
+                              MasterDataDTO(labelEn: YesNoEnum.NO.labelEn, value: YesNoEnum.NO.value)
+                            ],
+                            isHorizontal: true,
+                            isSelectDefaultValue: controller.hasChronicStrke
+                        ),
+                      ],
+                    ),
+                    Obx(() => Visibility(
+                      visible: controller.showChronicStrkeDurationInput.isTrue,
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Text(
+                            '${'label_duration'.tr}',
+                            style: CMEDTextUtils.inputTextLabelStyleForProfileTitle,
+                          ),
+                          Padding(
+                            padding: const EdgeInsets.symmetric(vertical: 10),
+                            child: CMEDBirthDatePicker(
+                              hint: CustomDateUtils.format(10102020),
+                              onDateSelect: (DateTime date) {
+                                controller.chronicStrkeDurationDateController.text = date.toString();
+                              },
+                            ),
+                          ),
+                        ],
+                      ),
+                    )),
+
+
+                    const SizedBox(
+                      height: 8.0,
+                    ),
+                    Text(
+                      '${'label_cancer'.tr}',
+                      style: CMEDTextUtils.inputTextLabelStyleForProfileTitle,
+                    ),
+                    Row(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      mainAxisAlignment: MainAxisAlignment.start,
+                      children: [
+                        CMEDRadioButton(
+                                (data) {
+                              controller.hasChronicCancer = data.value == 1 ?  true : false;
+                              controller.showChronicCancerDurationInput.value = controller.hasChronicCancer!;
+                            },
+                            [
+                              MasterDataDTO(labelEn: YesNoEnum.YES.labelEn, value: YesNoEnum.YES.value),
+                              MasterDataDTO(labelEn: YesNoEnum.NO.labelEn, value: YesNoEnum.NO.value)
+                            ],
+                            isHorizontal: true,
+                            isSelectDefaultValue: controller.hasChronicCancer
+                        ),
+                      ],
+                    ),
+                    Obx(() => Visibility(
+                      visible: controller.showChronicCancerDurationInput.isTrue,
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Text(
+                            '${'label_duration'.tr}',
+                            style: CMEDTextUtils.inputTextLabelStyleForProfileTitle,
+                          ),
+                          Padding(
+                            padding: const EdgeInsets.symmetric(vertical: 10),
+                            child: CMEDBirthDatePicker(
+                              hint: CustomDateUtils.format(10102020),
+                              onDateSelect: (DateTime date) {
+                                controller.chronicCancerDurationDateController.text = date.toString();
+                              },
+                            ),
+                          ),
+                        ],
+                      ),
+                    )),
+
+
+                    const SizedBox(
+                      height: 8.0,
+                    ),
+                    Text(
+                      '${'label_disability'.tr}',
+                      style: CMEDTextUtils.inputTextLabelStyleForProfileTitle,
+                    ),
+                    Row(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      mainAxisAlignment: MainAxisAlignment.start,
+                      children: [
+                        CMEDRadioButton(
+                              (data) {
+                              controller.hasChronicDisability = data.value == 1 ?  true : false;
+                              controller.showChronicDisabilityDurationInput.value = controller.hasChronicDisability!;
+                            },
+                            [
+                              MasterDataDTO(labelEn: YesNoEnum.YES.labelEn, value: YesNoEnum.YES.value),
+                              MasterDataDTO(labelEn: YesNoEnum.NO.labelEn, value: YesNoEnum.NO.value)
+                            ],
+                            isHorizontal: true,
+                            isSelectDefaultValue: controller.hasChronicDisability
+                        ),
+                      ],
+                    ),
+                    Obx(() => Visibility(
+                      visible: controller.showChronicDisabilityDurationInput.isTrue,
                       child: Column(
                         children: [
                           Row(
@@ -552,8 +554,7 @@ class _ChronicDiseasesInputDialogViewState extends State<ChronicDiseasesInputDia
                           ),
                         ],
                       ),
-                    ),
-
+                    )),
                   ],
                 ),
               ),
@@ -569,9 +570,7 @@ class _ChronicDiseasesInputDialogViewState extends State<ChronicDiseasesInputDia
                       padding: const EdgeInsets.symmetric(vertical: 0.0, horizontal: 2.0),
                       child: CMEDWhiteElevatedButton(
                         'label_save'.tr, () => {
-                          if (widget.onClickButton != null){
-                              //Get.back()
-                          },
+
                         },
                       ),
                     ),

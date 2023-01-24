@@ -1,37 +1,16 @@
-import 'package:cmed_user_app_flutter/base/base_stateful_widget.dart';
 import 'package:cmed_user_app_flutter/utils/color_util.dart';
-import 'package:cmed_user_app_flutter/utils/utils.dart';
 import 'package:cmed_user_app_flutter/widget/cmed_text_field.dart';
 import 'package:cmed_user_app_flutter/widget/cmed_white_elevated_button.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter/services.dart';
-import 'package:flutter_svg/svg.dart';
 import 'package:get/get.dart';
 
+import '../../../../enum/yes_no_enum.dart';
 import '../../../../utils/text_utils.dart';
-import '../../../../utils/toast_utils.dart';
 import '../../../../widget/cmed_radio_button.dart';
-import '../../../../widget/dialog/cmed_input_dialog.dart';
 import '../../../masterdata/domain/dto/master_data_dto.dart';
+import '../controller/medical_profile_controller.dart';
 
-class AllergiesInputDialogView extends BaseStatefulWidget {
-  GlobalKey<FormState>? formKey;
-  TextEditingController? textEditingController;
-  Function? onClickButton;
-
-  AllergiesInputDialogView({
-    Key? key,
-    this.formKey,
-    this.textEditingController,
-    this.onClickButton,
-  }) : super(key: key);
-
-  @override
-  State<AllergiesInputDialogView> createState() => _AllergiesInputDialogViewState();
-}
-
-class _AllergiesInputDialogViewState extends State<AllergiesInputDialogView> {
-  bool? isMedicineInput;
+class AllergiesInputDialogView extends GetView<MedicalProfileController> {
 
   @override
   Widget build(BuildContext context) {
@@ -45,7 +24,7 @@ class _AllergiesInputDialogViewState extends State<AllergiesInputDialogView> {
           mainAxisAlignment: MainAxisAlignment.start,
           children: [
             Form(
-              key: widget.formKey,
+              key: controller.formKey,
               autovalidateMode: AutovalidateMode.onUserInteraction,
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
@@ -55,71 +34,61 @@ class _AllergiesInputDialogViewState extends State<AllergiesInputDialogView> {
                     height: 8.0,
                   ),
                   Text(
-                    'Medicine',
+                    'label_medicine'.tr,
                     style: CMEDTextUtils.inputTextLabelStyleForProfileTitle,
                   ),
                   Row(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     mainAxisAlignment: MainAxisAlignment.start,
                     children: [
-                      CMEDRadioButton(
-                        textEditingController:
-                        widget.textEditingController,
-                            (data) {
-                          debugPrint("data:$data");
-                          setState(() {
-                            isMedicineInput = data.value == 1 ?  true : false;
-                          });
-                          //controller.diabetic = data.value;
+                      CMEDRadioButton((data) {
+                          controller.hasAllergiesInMedicine = data.value == 1 ?  true : false;
+                          controller.showAllergiesInMedicineNameInput.value = controller.hasAllergiesInMedicine!;
                         },
                         [
-                          MasterDataDTO(labelEn: "Yes", value: 1),
-                          MasterDataDTO(labelEn: "No", value: 0)
+                          MasterDataDTO(labelEn: YesNoEnum.YES.labelEn, value: YesNoEnum.YES.value),
+                          MasterDataDTO(labelEn: YesNoEnum.NO.labelEn, value: YesNoEnum.NO.value)
                         ],
-                        isHorizontal: true ,
-                        selectedItemPosition: 1,
+                        isHorizontal: true,
+                        isSelectDefaultValue: controller.hasAllergiesInMedicine
                       ),
                     ],
                   ),
-                  Visibility(
-                    visible: isMedicineInput?? false,
+                  Obx(() => Visibility(
+                    visible: controller.showAllergiesInMedicineNameInput.isTrue,
                     child: CMEDTextField(
-                      'Type Name',
-                      textEditingController: widget.textEditingController,
-                      //onValidator: onValidator,
-                      //onSaved: onSaved,
+                      'label_type_name'.tr,
+                      textEditingController: controller.allergiesInMedicineNameController,
+                      onValidator: (value) {
+                        return controller.isRequiredValidator(value!);
+                      },
+                      //onSaved: (value){
+                      //},
                       //keyboardType: keyboardType,
                       //inputFormatters: inputFormatters,
                     ),
-                  ),
+                  )),
 
                   const SizedBox(
                     height: 8.0,
                   ),
                   Text(
-                    'Pollen',
+                    'label_pollen'.tr,
                     style: CMEDTextUtils.inputTextLabelStyleForProfileTitle,
                   ),
                   Row(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     mainAxisAlignment: MainAxisAlignment.start,
                     children: [
-                      CMEDRadioButton(
-                        textEditingController:
-                        widget.textEditingController,
-                            (data) {
-                          debugPrint("data:$data");
-                          setState(() {
-                            isMedicineInput = data.value == 1 ?  true : false;
-                          });
-                          //controller.diabetic = data.value;
+                      CMEDRadioButton((data) {
+                          controller.hasAllergiesInPollen = data.value == 1 ?  true : false;
                         },
                         [
-                          MasterDataDTO(labelEn: "Yes", value: 1),
-                          MasterDataDTO(labelEn: "No", value: 0)
+                          MasterDataDTO(labelEn: YesNoEnum.YES.labelEn, value: YesNoEnum.YES.value),
+                          MasterDataDTO(labelEn: YesNoEnum.NO.labelEn, value: YesNoEnum.NO.value)
                         ],
                         isHorizontal: true ,
-                        selectedItemPosition: 1,
+                        isSelectDefaultValue: controller.hasAllergiesInPollen
                       ),
                     ],
                   ),
@@ -128,97 +97,88 @@ class _AllergiesInputDialogViewState extends State<AllergiesInputDialogView> {
                     height: 8.0,
                   ),
                   Text(
-                    'Dust',
+                    'label_dust'.tr,
                     style: CMEDTextUtils.inputTextLabelStyleForProfileTitle,
                   ),
                   Row(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     mainAxisAlignment: MainAxisAlignment.start,
                     children: [
-                      CMEDRadioButton(
-                        textEditingController:
-                        widget.textEditingController,
-                            (data) {
-                          debugPrint("data:$data");
-                          setState(() {
-                            isMedicineInput = data.value == 1 ?  true : false;
-                          });
-                          //controller.diabetic = data.value;
-                        },
-                        [
-                          MasterDataDTO(labelEn: "Yes", value: 1),
-                          MasterDataDTO(labelEn: "No", value: 0)
-                        ],
-                        isHorizontal: true ,
-                        selectedItemPosition: 1,
+                      CMEDRadioButton((data) {
+                        controller.hasAllergiesInDust = data.value == 1 ?  true : false;
+                      },
+                          [
+                            MasterDataDTO(labelEn: YesNoEnum.YES.labelEn, value: YesNoEnum.YES.value),
+                            MasterDataDTO(labelEn: YesNoEnum.NO.labelEn, value: YesNoEnum.NO.value)
+                          ],
+                          isHorizontal: true ,
+                          isSelectDefaultValue: controller.hasAllergiesInDust
                       ),
                     ],
                   ),
-
 
                   const SizedBox(
                     height: 8.0,
                   ),
                   Text(
-                    'Mites',
+                    'label_mites'.tr,
                     style: CMEDTextUtils.inputTextLabelStyleForProfileTitle,
                   ),
                   Row(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     mainAxisAlignment: MainAxisAlignment.start,
                     children: [
-                      CMEDRadioButton(
-                        textEditingController:
-                        widget.textEditingController,
-                            (data) {
-                          debugPrint("data:$data");
-                          setState(() {
-                            isMedicineInput = data.value == 1 ?  true : false;
-                          });
-                          //controller.diabetic = data.value;
-                        },
-                        [
-                          MasterDataDTO(labelEn: "Yes", value: 1),
-                          MasterDataDTO(labelEn: "No", value: 0)
-                        ],
-                        isHorizontal: true ,
-                        selectedItemPosition: 1,
+                      CMEDRadioButton((data) {
+                        controller.hasAllergiesInMites = data.value == 1 ?  true : false;
+                      },
+                          [
+                            MasterDataDTO(labelEn: YesNoEnum.YES.labelEn, value: YesNoEnum.YES.value),
+                            MasterDataDTO(labelEn: YesNoEnum.NO.labelEn, value: YesNoEnum.NO.value)
+                          ],
+                          isHorizontal: true ,
+                          isSelectDefaultValue: controller.hasAllergiesInMites
                       ),
                     ],
                   ),
-
 
                   const SizedBox(
                     height: 8.0,
                   ),
                   Text(
-                    'Others',
+                    'label_others'.tr,
                     style: CMEDTextUtils.inputTextLabelStyleForProfileTitle,
                   ),
                   Row(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     mainAxisAlignment: MainAxisAlignment.start,
                     children: [
-                      CMEDRadioButton(
-                        textEditingController:
-                        widget.textEditingController,
-                            (data) {
-                          debugPrint("data:$data");
-                          setState(() {
-                            isMedicineInput = data.value == 1 ?  true : false;
-                          });
-                          //controller.diabetic = data.value;
-                        },
-                        [
-                          MasterDataDTO(labelEn: "Yes", value: 1),
-                          MasterDataDTO(labelEn: "No", value: 0)
-                        ],
-                        isHorizontal: true ,
-                        selectedItemPosition: 1,
+                      CMEDRadioButton((data) {
+                        controller.hasAllergiesInOthers = data.value == 1 ?  true : false;
+                        controller.showAllergiesInOthersNameInput.value = controller.hasAllergiesInOthers!;
+                      },
+                          [
+                            MasterDataDTO(labelEn: YesNoEnum.YES.labelEn, value: YesNoEnum.YES.value),
+                            MasterDataDTO(labelEn: YesNoEnum.NO.labelEn, value: YesNoEnum.NO.value)
+                          ],
+                          isHorizontal: true,
+                          isSelectDefaultValue: controller.hasAllergiesInOthers
                       ),
                     ],
                   ),
-
+                  Obx(() => Visibility(
+                    visible: controller.showAllergiesInOthersNameInput.isTrue,
+                    child: CMEDTextField(
+                      'label_type_name'.tr,
+                      textEditingController: controller.allergiesInOthersNameController,
+                      onValidator: (value) {
+                        return controller.isRequiredValidator(value!);
+                      },
+                      //onSaved: (value){
+                      //},
+                      //keyboardType: keyboardType,
+                      //inputFormatters: inputFormatters,
+                    ),
+                  )),
                 ],
               ),
             ),
@@ -230,13 +190,9 @@ class _AllergiesInputDialogViewState extends State<AllergiesInputDialogView> {
                 Expanded(
                   child: Padding(
                     padding: const EdgeInsets.symmetric(vertical: 0.0, horizontal: 2.0),
-                    child: CMEDWhiteElevatedButton(
-                      'label_save'.tr, () => {
-                        if (widget.onClickButton != null){
-                            //Get.back()
-                        },
-                      },
-                    ),
+                    child: CMEDWhiteElevatedButton('label_save'.tr, () => {
+                      controller.updateMedicalProfile()
+                    }),
                   ),
                 ),
               ],
@@ -250,3 +206,7 @@ class _AllergiesInputDialogViewState extends State<AllergiesInputDialogView> {
     );
   }
 }
+
+
+
+

@@ -139,13 +139,10 @@ class CMEDInputDialogs {
   }
 
 
-  static void showAllergiesInputDialog({
-    GlobalKey<FormState>? formKey,
-    TextEditingController? textEditingController,
-    Function? onClickButton,
-  }) {
+  static void showAllergiesInputDialog() {
     showDialog(
       context: Get.context!,
+      barrierDismissible: false,
       builder: (BuildContext context) {
         return AlertDialog(
           backgroundColor: Colors.grey.shade100,
@@ -165,11 +162,7 @@ class CMEDInputDialogs {
                   ],
                 ),
                 Flexible(
-                  child: AllergiesInputDialogView(
-                    formKey: formKey,
-                    textEditingController: textEditingController,
-                    onClickButton: onClickButton,
-                  ),
+                  child: AllergiesInputDialogView(),
                 ),
               ]
           ),
@@ -178,21 +171,16 @@ class CMEDInputDialogs {
     );
   }
 
-
-  static void showCurrentMedicationInputDialog({
-    GlobalKey<FormState>? formKey,
-    TextEditingController? currentMedicationController,
-    Function? onClickButton,
-  }) {
+  static void showCurrentMedicationInputDialog() {
     showDialog(
       context: Get.context!,
+      barrierDismissible: false,
       builder: (BuildContext context) {
         return AlertDialog(
           backgroundColor: Colors.grey.shade100,
           insetPadding: const EdgeInsets.all(16),
           contentPadding: const EdgeInsets.all(8.0),
           content: Column(
-              mainAxisAlignment: MainAxisAlignment.center,
               mainAxisSize: MainAxisSize.min,
               children: [
                 Row(
@@ -206,11 +194,7 @@ class CMEDInputDialogs {
                   ],
                 ),
                 Flexible(
-                  child: CurrentMedicationInputDialogView(
-                    formKey: formKey,
-                    currentMedicationController: currentMedicationController,
-                    onClickButton: onClickButton,
-                  ),
+                  child: CurrentMedicationInputDialogView(),
                 ),
               ]
           ),
@@ -247,11 +231,7 @@ class CMEDInputDialogs {
                   ],
                 ),
                 Flexible(
-                  child: ChronicDiseasesInputDialogView(
-                    formKey: formKey,
-                    textEditingController: textEditingController,
-                    onClickButton: onClickButton,
-                  ),
+                  child: ChronicDiseasesInputDialogView(),
                 ),
               ]
           ),
@@ -260,45 +240,7 @@ class CMEDInputDialogs {
     );
   }
 
-  static void showPastMedicationsInputDialog({
-    GlobalKey<FormState>? formKey,
-    TextEditingController? textEditingController,
-    Function? onClickButton,
-  }) {
-    showDialog(
-      context: Get.context!,
-      builder: (BuildContext context) {
-        return AlertDialog(
-          backgroundColor: Colors.grey.shade100,
-          insetPadding: const EdgeInsets.all(16),
-          contentPadding: const EdgeInsets.all(8.0),
-          content: Column(
-              mainAxisAlignment: MainAxisAlignment.center,
-              mainAxisSize: MainAxisSize.min,
-              children: [
-                Row(
-                  children: [
-                    Expanded(
-                      child: Text('label_past_medications'.tr, textAlign: TextAlign.center, style: const TextStyle(color: CMEDColor.primaryColor, fontSize: 14, fontWeight: FontWeight.w700)),
-                    ),
-                    IconButton(icon: const Icon(Icons.close,), onPressed: () {
-                      Get.back();
-                    },)
-                  ],
-                ),
-                Flexible(
-                  child: PastMedicationsInputDialogView(
-                    formKey: formKey,
-                    textEditingController: textEditingController,
-                    onClickButton: onClickButton,
-                  ),
-                ),
-              ]
-          ),
-        );
-      },
-    );
-  }
+
 
   static void showPregnancyInputDialog({
     GlobalKey<FormState>? formKey,
@@ -387,11 +329,7 @@ class CMEDInputDialogs {
   }
 
 
-  static void showSurgeriesInputDialog({
-    GlobalKey<FormState>? formKey,
-    TextEditingController? textEditingController,
-    Function? onClickButton,
-  }) {
+  static void showSurgeriesInputDialog() {
     showDialog(
       context: Get.context!,
       builder: (BuildContext context) {
@@ -414,11 +352,7 @@ class CMEDInputDialogs {
                   ],
                 ),
                 Flexible(
-                  child: SurgeriesInputDialogView(
-                    formKey: formKey,
-                    textEditingController: textEditingController,
-                    onClickButton: onClickButton,
-                  ),
+                  child: SurgeriesInputDialogView(),
                 ),
               ]
           ),
