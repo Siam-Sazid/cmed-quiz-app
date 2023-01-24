@@ -72,17 +72,18 @@ class LoginController extends IBaseController {
     loginFormKey.currentState!.save();
 
     isLoading.value = true;
-    loginRepository
-        .receiveData(AllUrl.getLoginUrl(
-            nameController.text.trim(), passwordController.text.trim()))
-        .then((value) {
+
+    loginRepository.receiveData(AllUrl.getLoginUrl(nameController.text.trim(), passwordController.text.trim())).then((value) {
       if (value != null) {
         _getMasterData(value);
       } else {
-        CMEDToastUtils.showErrorToast('message_login_fail'.tr);
         isSuccess.value = false;
         isLoading.value = false;
       }
+    }).catchError((errorMessage){
+      isSuccess.value = false;
+      isLoading.value = false;
+      CMEDToastUtils.showErrorToast(errorMessage);
     });
   }
 
@@ -128,7 +129,6 @@ class LoginController extends IBaseController {
         }
         _setPreferenceData(responseDTO);
       } else {
-        CMEDToastUtils.showErrorToast('message_login_fail'.tr);
         isSuccess.value = false;
       }
       isLoading.value = false;
