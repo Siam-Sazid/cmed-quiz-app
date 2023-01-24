@@ -233,7 +233,7 @@ class Languages extends Translations {
           'message_upload_fail': 'Upload fail. Please check your internet connection and try again.',
           'message_profile_update_fail': 'Profile update fail. Please check your internet connection and try again later.',
           'message_profile_update_successful': 'Your profile updated successfully.',
-          'message_family_member_profile_update_successful': 'Your family member\'s profile has been updated successfully',
+          'message_family_member_profile_update_successful': 'Your family member\'s profile updated successfully.',
           'message_no_prescription': 'No prescription yet, call susastho telemedicine for wellness suggestions.',
           'message_no_lab_report': 'No lab report yet, call susastho telemedicine to do lab tests for healthy living.',
           'message_no_measurement': 'No measurement yet, please measure your health vitals to know health risks.',
@@ -272,7 +272,7 @@ class Languages extends Translations {
           'label_delete_info': 'Your account is deactivated now. It will be deleted after 30 days. kindly call us to reactive your account.',
           'message_internal_server_error': 'Internal server error',
           'message_no_internet': 'No internet. Please check your internet connection',
-          'message_bad_credential': 'incorrect User ID or password',
+          'message_bad_credential': 'Incorrect User ID or password',
         },
         'bn_BD': {
           'greeting': 'হ্যালো',

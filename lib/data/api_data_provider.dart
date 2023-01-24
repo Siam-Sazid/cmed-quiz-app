@@ -15,13 +15,6 @@ import '../prefkey/pref_key.dart';
 import '../utils/toast_utils.dart';
 import '../utils/url_utils.dart';
 
-class ErrorMessageException implements Exception {
-  final String message;
-  final StackTrace? stackTrace;
-  ErrorMessageException({required this.message, this.stackTrace,}) {
-    CMEDToastUtils.showErrorToast(message);
-  }
-}
 
 abstract class IRemoteDataProvider extends GetConnect implements IDataProvider {
   GetStorage getStorage = GetStorage();
@@ -36,25 +29,6 @@ abstract class IRemoteDataProvider extends GetConnect implements IDataProvider {
     httpClient.baseUrl = Environment.environment?.baseUrl;
 
     httpClient.addRequestModifier(requestModifier);
-
-    if(checkResponseStatusCode) {
-      httpClient.addResponseModifier((request, response) {
-        switch (response.statusCode) {
-          case ApiConstant.RESPONSE_CODE_OK:
-            return response;
-          case ApiConstant.RESPONSE_CODE_BAD_CREDENTIAL:
-            throw ErrorMessageException(message: 'message_bad_credential'.tr);
-          case ApiConstant.RESPONSE_CODE_FORBIDDEN:
-            throw ErrorMessageException(message: 'Not authorized to access the requested resource');
-          case ApiConstant.RESPONSE_CODE_NOT_FOUND:
-            throw ErrorMessageException(message: 'Not found the requested resource');
-          case ApiConstant.RESPONSE_CODE_INTERNAL_SERVER_ERROR:
-            throw ErrorMessageException(message: 'message_internal_server_error'.tr);
-          default:
-            throw ErrorMessageException(message: 'Error occurred retry');
-        }
-      });
-    }
 
     if ((checkVersionUpdate ?? false)) {
       httpClient.addResponseModifier((request, response) {
@@ -81,7 +55,7 @@ abstract class IRemoteDataProvider extends GetConnect implements IDataProvider {
     if (connectivityResult == ConnectivityResult.mobile || connectivityResult == ConnectivityResult.wifi) {
       return request;
     } else {
-      throw ErrorMessageException(message: 'message_no_internet'.tr);
+      throw Exception('message_no_internet'.tr);
     }
   }
 
