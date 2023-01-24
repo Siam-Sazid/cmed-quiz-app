@@ -61,7 +61,7 @@ class CMEDPasswordField extends StatelessWidget {
                         ? Icons.visibility_off
                         : Icons.visibility,color: CMEDColor.textFieldIconColor,),
                   ),
-                  fillColor: CMEDColor.accentBackgroundColor,
+                  fillColor: CMEDColor.textFieldColor,
                   filled: true))
         ],
       ),

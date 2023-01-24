@@ -24,8 +24,8 @@ class _CMEDDropdownWidgetState extends State<CMEDDropdownWidget> {
 
   @override
   Widget build(BuildContext context) {
-    widget.color ??= CMEDColor.accentBackgroundColor;
-    if (widget.borderColor == null) widget.color = CMEDColor.accentBackgroundColor;
+    widget.color ??= CMEDColor.textFieldColor;
+    if (widget.borderColor == null) widget.color = CMEDColor.textFieldColor;
     return Padding(
       padding: const EdgeInsets.symmetric(vertical: 0.0, horizontal: 12),
       child: Center(
@@ -65,9 +65,9 @@ class _CMEDDropdownWidgetState extends State<CMEDDropdownWidget> {
             buttonDecoration: BoxDecoration(
               borderRadius: BorderRadius.circular(widget.isShowBorder ?? false ? 1 : 0),
               border: Border.all(
-                color: widget.borderColor ?? CMEDColor.accentBackgroundColor,
+                color: widget.borderColor ?? CMEDColor.textFieldColor,
               ),
-              color: widget.color ?? CMEDColor.accentBackgroundColor,
+              color: widget.color ?? CMEDColor.textFieldColor,
             ),
           ),
         ),

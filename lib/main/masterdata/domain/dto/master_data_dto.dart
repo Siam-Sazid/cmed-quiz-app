@@ -1,4 +1,6 @@
 import 'package:cmed_user_app_flutter/base/base_dto.dart';
+import 'package:cmed_user_app_flutter/main/sidemenu/menu_dashboard_page.dart';
+import 'package:cmed_user_app_flutter/prefkey/pref_key.dart';
 
 class MasterDataDTO extends BaseDTO {
   int? id;
@@ -42,4 +44,12 @@ class MasterDataDTO extends BaseDTO {
   }
 
   static List<MasterDataDTO> listFromJson(list) => List<MasterDataDTO>.from(list.map((x) => MasterDataDTO.fromJson(x)));
+
+  getLabel() {
+    if(getStorage.read(PrefKey.keyIsEnglishLanguageSelected)) {
+      return labelEn;
+    } else {
+      return labelBn;
+    }
+  }
 }

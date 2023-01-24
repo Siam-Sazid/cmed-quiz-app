@@ -34,7 +34,7 @@ class ItemMyHealthMeasurement extends StatelessWidget {
                   Padding(
                     padding: const EdgeInsets.symmetric(vertical: 8),
                     child: Text(
-                      item.measurementTypeName ?? '',
+                      item.getMeasurementNameString() ?? '',
                       style: const TextStyle(
                         fontSize: 18.0,
                         color: CMEDColor.primaryColor,
@@ -45,7 +45,7 @@ class ItemMyHealthMeasurement extends StatelessWidget {
                 ],
               ),
               Center(
-                child: SvgPicture.asset("assets/images/healthrecord/img_my_health_measurement_graph.svg"),
+                child: Image.asset("assets/images/healthrecord/img_my_health_measurement_graph.png"),
               ),
               Row(
                 crossAxisAlignment: CrossAxisAlignment.start,
@@ -54,7 +54,7 @@ class ItemMyHealthMeasurement extends StatelessWidget {
                     child: Padding(
                       padding:
                           const EdgeInsets.symmetric(vertical: 8, horizontal: 12),
-                      child: Text(item.result?.status ?? '',
+                      child: Text(item.getStatus() ?? '',
                           style: TextStyle(
                             fontSize: 16.0,
                             color: Color(item.getColorCode()),

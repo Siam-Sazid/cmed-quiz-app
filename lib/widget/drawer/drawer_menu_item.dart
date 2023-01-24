@@ -99,8 +99,7 @@ class _DrawerMenuItemState extends State<DrawerMenuItem> {
                     child: Align(
                       alignment: Alignment.centerRight,
                       child: SvgPicture.asset(
-                          width: 16,
-                          "assets/images/language.svg"),
+                          width: 16, widget.isEnglishLanguage??false? "assets/images/language_on.svg" : "assets/images/language_off.svg"),
                     ),
                   ),
                 ),

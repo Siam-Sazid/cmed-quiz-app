@@ -16,7 +16,7 @@ class PaymentPage extends GetView<PaymentController> {
         child: Column(
           children: [
             CMEDHeaderWithBack(
-              "Payment",
+              'label_payment'.tr,
             ),
             const SizedBox(
               height: 8,
@@ -24,7 +24,7 @@ class PaymentPage extends GetView<PaymentController> {
 
             Padding(
               padding: const EdgeInsets.symmetric(horizontal: 8.0,vertical: 4.0),
-              child: ItemPayment("Ekpay",
+              child: ItemPayment('label_ekpay'.tr,
                 "assets/images/payment/ic_ekpay.png",
                   onClickAction:()=>{
                 UrlUtils.launchURL(UrlUtils.EKPAY_URL),

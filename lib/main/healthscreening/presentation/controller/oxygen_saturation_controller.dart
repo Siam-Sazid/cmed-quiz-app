@@ -42,7 +42,7 @@ class OxygenSaturationController extends IBaseController {
   }
 
   String getInputText() {
-    return "SpO2: ${spo2Controller.text}%";
+    return "${'label_spo2'.tr}: ${spo2Controller.text}%";
   }
 
   void sendMeasurement() {

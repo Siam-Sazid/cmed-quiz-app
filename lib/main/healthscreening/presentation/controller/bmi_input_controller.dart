@@ -4,7 +4,6 @@ import 'package:get/get.dart';
 import '../../../../api/all_url.dart';
 import '../../../../base/base_controller.dart';
 import '../../../../prefkey/pref_key.dart';
-import '../../../../utils/toast_utils.dart';
 import '../../../../utils/utils.dart';
 import '../../../auth/login/domain/dto/user_profile_dto.dart';
 import '../../../healthrecord/data/screening_report_repository.dart';
@@ -16,7 +15,8 @@ class BmiInputController extends IBaseController {
   final ScreeningReportRepository repository;
   final ProfileRepository profileRepository;
 
-  BmiInputController({required this.repository, required this.profileRepository});
+  BmiInputController(
+      {required this.repository, required this.profileRepository});
 
   final GlobalKey<FormState> screeningReportFormKey = GlobalKey<FormState>();
 
@@ -47,9 +47,14 @@ class BmiInputController extends IBaseController {
   initUserProfile(UserProfile? profile) {
     userProfile.value = profile ?? UserProfile();
     if (userProfile.value.height != null && userProfile.value.height! >= 1.0) {
-      heightInFeetEditTextController.text = Utils.getFeetFromCentimeter(userProfile.value.height).toString();
-      heightInInchEditTextController.text =Utils.getInchFromCentimeter(userProfile.value.height).toStringAsFixed(1).toString();
-      heightInCentimeterEditTextController.text = userProfile.value.height.toString();
+      heightInFeetEditTextController.text =
+          Utils.getFeetFromCentimeter(userProfile.value.height).toString();
+      heightInInchEditTextController.text =
+          Utils.getInchFromCentimeter(userProfile.value.height)
+              .toStringAsFixed(1)
+              .toString();
+      heightInCentimeterEditTextController.text =
+          userProfile.value.height.toString();
     }
   }
 
@@ -58,7 +63,7 @@ class BmiInputController extends IBaseController {
       return 'error_message_invalid_range'.tr;
     }
     if (GetUtils.isGreaterThan(
-        double.parse(value), MeasurementConstant.HEIGHT_FEET_MAX) ||
+            double.parse(value), MeasurementConstant.HEIGHT_FEET_MAX) ||
         GetUtils.isLowerThan(
             double.parse(value), MeasurementConstant.HEIGHT_FEET_MIN)) {
       return 'error_message_invalid_range'.tr;
@@ -71,7 +76,7 @@ class BmiInputController extends IBaseController {
       return 'error_message_invalid_range'.tr;
     }
     if (GetUtils.isGreaterThan(
-        double.parse(value), MeasurementConstant.HEIGHT_INCH_MAX) ||
+            double.parse(value), MeasurementConstant.HEIGHT_INCH_MAX) ||
         GetUtils.isLowerThan(
             double.parse(value), MeasurementConstant.HEIGHT_INCH_MIN)) {
       return 'error_message_invalid_range'.tr;
@@ -84,7 +89,7 @@ class BmiInputController extends IBaseController {
       return 'error_message_invalid_range'.tr;
     }
     if (GetUtils.isGreaterThan(
-        double.parse(value), MeasurementConstant.HEIGHT_CENTIMETER_MAX) ||
+            double.parse(value), MeasurementConstant.HEIGHT_CENTIMETER_MAX) ||
         GetUtils.isLowerThan(
             double.parse(value), MeasurementConstant.HEIGHT_CENTIMETER_MIN)) {
       return 'error_message_invalid_range'.tr;
@@ -114,14 +119,14 @@ class BmiInputController extends IBaseController {
 
     if (heightUnit.value == BmiUnit.FEET_INCH.name) {
       height =
-      "Height: ${heightInFeetEditTextController.text}'${heightInInchEditTextController.text}\"";
+          "${'label_height'.tr}: ${heightInFeetEditTextController.text}'${heightInInchEditTextController.text}\"";
     } else {
       height =
-      "Height: ${heightInCentimeterEditTextController.text} ${'hint_input_height_cm'.tr}";
+          "${'label_height'.tr}: ${heightInCentimeterEditTextController.text} ${'hint_input_height_cm'.tr}";
     }
 
     text =
-    "$height \nWeight: ${weightEditTextController.text} ${weightUnit.value}";
+        "$height \n${'label_weight'.tr}: ${weightEditTextController.text} ${weightUnit.value}";
 
     return text;
   }
@@ -154,7 +159,6 @@ class BmiInputController extends IBaseController {
         isSuccess.value = true;
 
         updateProfile();
-
       }
     });
   }
@@ -162,19 +166,23 @@ class BmiInputController extends IBaseController {
   updateProfile() {
     isLoading.value = true;
     userProfile.value.height = getHeightInCentimeter() as double?;
-    profileRepository?.updateProfile(AllUrl.getUpdateProfileUrl(userProfile.value.userId), userProfile.value).then((value) => {
-      isLoading.value = false,
-      if (value != null && value is UserProfile)
-        {
-          userProfile.value = value,
-          _setUpdatedProfileToLocalStorage(value),
-        }
-    });
+    profileRepository
+        .updateProfile(AllUrl.getUpdateProfileUrl(userProfile.value.userId),
+            userProfile.value)
+        .then((value) => {
+              isLoading.value = false,
+              if (value != null)
+                {
+                  userProfile.value = value,
+                  _setUpdatedProfileToLocalStorage(value),
+                }
+            });
   }
 
   _setUpdatedProfileToLocalStorage(UserProfile up) {
     selectedUserDTO.value.loggedUserProfile = up;
-    getStorage.write(PrefKey.keySelectedUserDTO, selectedUserDTO.value.toJson());
+    getStorage.write(
+        PrefKey.keySelectedUserDTO, selectedUserDTO.value.toJson());
     getStorage.write(PrefKey.keySelectedUserProfileDTO, up.toJson());
   }
 
@@ -228,7 +236,7 @@ class BmiInputController extends IBaseController {
       return double.parse(heightInCentimeterEditTextController.value.text);
     } else if (heightInFeetEditTextController.value.text.isNotEmpty) {
       return ((double.parse(heightInFeetEditTextController.value.text) * 12.0) +
-          double.parse(heightInInchEditTextController.value.text)) *
+              double.parse(heightInInchEditTextController.value.text)) *
           2.54;
     } else {
       return 0;

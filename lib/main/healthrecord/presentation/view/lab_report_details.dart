@@ -204,7 +204,7 @@ class LabReportDetails extends GetView<LabReportDetailsController> {
                         child: CMEDWhiteIconElevatedButton(
                             'label_download'.tr,
                             () => {controller.downloadFile()},
-                            Icons.calendar_today_outlined))),
+                            Icons.file_download_outlined))),
                 Expanded(
                     child: Padding(
                         padding: const EdgeInsets.symmetric(

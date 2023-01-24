@@ -82,13 +82,13 @@ class ItemManageFamilyMember extends StatelessWidget {
                   crossAxisAlignment: CrossAxisAlignment.end,
                   mainAxisAlignment: MainAxisAlignment.end,
                   children:  [
-                    Text(familyMember.relationWithHouseholdHeadObj?.labelEn ??'Self',
+                    Text(familyMember.relationWithHouseholdHeadObj?.getLabel() ??'label_self'.tr,
                         style: CMEDTextUtils.listItemSubTitleTextStyle),
                     const SizedBox(
                       height: 4,
                     ),
                     Text(
-                      "Age: ${familyMember.ageInText ?? AgeCalculator.age(DateTime.fromMillisecondsSinceEpoch(familyMember.birthday ?? 0)).years}",
+                      "${'label_age'.tr}: ${familyMember.ageInText ?? AgeCalculator.age(DateTime.fromMillisecondsSinceEpoch(familyMember.birthday ?? 0)).years}",
                       style: CMEDTextUtils.listItemSubTitleTextStyle,
                     ),
 

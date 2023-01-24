@@ -51,7 +51,7 @@ class TempInputController extends IBaseController {
   }
 
   String getInputText() {
-    String text = "Body Temp: ${temperatureEditTextController.text}";
+    String text = "${'label_body_temp'.tr}: ${temperatureEditTextController.text}";
     if(temperatureUnit.value == TemperatureUnit.FAHRENHEIT.name) {
       return "$text°F";
     } else {

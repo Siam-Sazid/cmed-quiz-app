@@ -87,7 +87,7 @@ class CMEDTextField extends BaseStatelessWidget {
                   color: CMEDColor.textFieldHintColor, fontSize: 14),
               prefixIcon: prefixIcon,
               suffixIcon: suffixIcon,
-              fillColor: CMEDColor.accentBackgroundColor,
+              fillColor: CMEDColor.textFieldColor,
               filled: true,
             ),
           )

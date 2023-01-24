@@ -22,7 +22,7 @@ class SearchItemListBottomSheet extends BaseStatelessWidget {
     return SafeArea(
       child: Container(
         width: MediaQuery.of(context).size.width,
-        height:  (MediaQuery.of(context).devicePixelRatio * 180),
+        height:  (MediaQuery.of(context).devicePixelRatio * 220),
         color: CMEDColor.backgroundColor,
         child: Padding(
             padding: const EdgeInsets.all(0.0),
@@ -145,21 +145,26 @@ class SearchItemListBottomSheet extends BaseStatelessWidget {
                             ],
                           ),
                         ),
-                        Padding(
+                        Container(
+                          height: 120,
                           padding: const EdgeInsets.symmetric(horizontal: 16.0, vertical: 0),
-                          child: Row(
-                            mainAxisAlignment: MainAxisAlignment.start,
-                            crossAxisAlignment: CrossAxisAlignment.start,
-                            children: const [
-                              Text(
-                                'N/A',
-                                // item?.phone ?? "",
-                                style: TextStyle(
-                                  color: CMEDColor.blackColor,
-                                  fontSize: 14,
+                          child: SingleChildScrollView(
+                            scrollDirection: Axis.vertical,
+                            child: Row(
+                              mainAxisAlignment: MainAxisAlignment.start,
+                              crossAxisAlignment: CrossAxisAlignment.start,
+                              children: [
+                                Expanded(
+                                  child: Text(
+                                    item?.getBenefits() ?? 'N/A',
+                                    style: const TextStyle(
+                                      color: CMEDColor.blackColor,
+                                      fontSize: 14,
+                                    ),
+                                  ),
                                 ),
-                              ),
-                            ],
+                              ],
+                            ),
                           ),
                         ),
                         const SizedBox(

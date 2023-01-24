@@ -2,6 +2,7 @@ import 'package:cmed_user_app_flutter/main/healthrecord/domain/dto/prescription_
 import 'package:cmed_user_app_flutter/utils/date_utils.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/svg.dart';
+import 'package:get/get.dart';
 
 import '../../../../utils/text_utils.dart';
 
@@ -37,14 +38,14 @@ class ItemPrescription extends StatelessWidget {
                     Padding(
                       padding: const EdgeInsets.symmetric(
                           vertical: 2, horizontal: 8),
-                      child: Text('Referral ID - ${item.getReferralId(item)}',
+                      child: Text("${'label_referral_id'.tr} - ${item.getReferralId(item)}",
                           style: CMEDTextUtils.itemTitleTextStyle),
                     ),
                     Padding(
                       padding: const EdgeInsets.symmetric(
                           vertical: 2, horizontal: 8),
                       child: Text(
-                        'Prescription ID - ${item.getPrescriptionId(item)}',
+                        "${'label_prescription_id'.tr} - ${item.getPrescriptionId(item)}",
                         style: CMEDTextUtils.itemSubtitleTextStyle,
                       ),
                     ),

@@ -155,7 +155,7 @@ class ScreeningReportList extends GetView<ScreeningReportListController> {
                         child: CMEDWhiteIconElevatedButton(
                             'label_download'.tr,
                             () => {controller.download()},
-                            Icons.calendar_today_outlined))),
+                            Icons.file_download_outlined))),
                 Expanded(
                     child: Padding(
                   padding: const EdgeInsets.symmetric(
