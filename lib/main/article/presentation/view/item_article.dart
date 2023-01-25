@@ -1,6 +1,8 @@
 import 'package:cmed_user_app_flutter/base/base_stateless_widget.dart';
 import 'package:cmed_user_app_flutter/main/article/domain/dto/article_dto.dart';
 import 'package:cmed_user_app_flutter/main/article/presentation/view/article_details_page.dart';
+import 'package:cmed_user_app_flutter/main/sidemenu/menu_dashboard_page.dart';
+import 'package:cmed_user_app_flutter/prefkey/pref_key.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import '../../../../utils/color_util.dart';
@@ -39,7 +41,7 @@ class ItemArticle extends BaseStatelessWidget {
                 const SizedBox(
                   height: 8,
                 ),
-                Text(item.name ?? '',
+                Text(getStorage.read(PrefKey.keyIsEnglishLanguageSelected)??true ? item.name ?? '' : item.nameBn ?? '',
                     textAlign: TextAlign.center,
                     style: const TextStyle(
                       fontSize: 12,

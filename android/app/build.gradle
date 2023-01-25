@@ -61,8 +61,8 @@ android {
         minSdkVersion 21
         targetSdkVersion 33
         multiDexEnabled true
-        versionCode 20000
-        versionName '20.0.0.0 - production'
+        versionCode 21000
+        versionName '21.0.0.0 - production'
     }
 
     signingConfigs {
@@ -83,9 +83,9 @@ android {
     buildTypes {
         release {
             signingConfig signingConfigs.release
-//            shrinkResources false
-//            minifyEnabled false
-//            useProguard false
+            shrinkResources true
+            minifyEnabled true
+            proguardFiles getDefaultProguardFile('proguard-android.txt'), 'proguard-rules.pro'
         }
         debug {
             signingConfig signingConfigs.debug

@@ -37,7 +37,7 @@ class MyHealth extends GetView<MyHealthController> {
                   children: [
                     Expanded(
                       child: Card(
-                        color: CMEDColor.accentBackgroundColor,
+                        color: CMEDColor.textFieldColor.withOpacity(0.7),
                         child: Padding(
                           padding: const EdgeInsets.all(4),
                           child: Column(
@@ -46,7 +46,7 @@ class MyHealth extends GetView<MyHealthController> {
                               Padding(
                                 padding: const EdgeInsets.all(8),
                                 child: Text(
-                                  'Hello, ${controller.selectedUserDTO.value.firstName ?? ''}',
+                                  '${'label_hello'.tr}, ${controller.selectedUserDTO.value.firstName ?? ''}',
                                   style: const TextStyle(
                                     fontSize: 18.0,
                                     color: CMEDColor.primaryColor,

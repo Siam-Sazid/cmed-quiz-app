@@ -18,6 +18,7 @@ class FacilityDTO extends BaseDTO {
   String? phone;
   String? email;
   String? image;
+
   String? code;
   int? facilityTypeId;
   String? facilityTypeCode;
@@ -27,6 +28,8 @@ class FacilityDTO extends BaseDTO {
   District? district;
   Upazila? upazila;
   Union? union;
+  List<int>? memberBenefits;
+  List<MemberBenefits>? memberBenefitDto;
   String? description;
   String? contactPersonName;
   String? contactPersonDesignation;
@@ -58,6 +61,8 @@ class FacilityDTO extends BaseDTO {
         this.district,
         this.upazila,
         this.union,
+        this.memberBenefits,
+        this.memberBenefitDto,
         this.description,
         this.contactPersonName,
         this.contactPersonDesignation,
@@ -95,6 +100,13 @@ class FacilityDTO extends BaseDTO {
     upazila =
     json['upazila'] != null ? Upazila.fromJson(json['upazila']) : null;
     union = json['union'] != null ? Union.fromJson(json['union']) : null;
+    memberBenefits = json['member_benefits']?.cast<int>();
+    if (json['member_benefitDto'] != null) {
+      memberBenefitDto = <MemberBenefits>[];
+      json['member_benefitDto'].forEach((v) {
+        memberBenefitDto!.add(MemberBenefits.fromJson(v));
+      });
+    }
     description = json['description'];
     contactPersonName = json['contact_person_name'];
     contactPersonDesignation = json['contact_person_designation'];
@@ -138,6 +150,11 @@ class FacilityDTO extends BaseDTO {
     if (union != null) {
       data['union'] = union!.toJson();
     }
+    data['member_benefits'] = memberBenefits;
+    if (memberBenefitDto != null) {
+      data['member_benefitDto'] =
+          memberBenefitDto!.map((v) => v.toJson()).toList();
+    }
     data['description'] = description;
     data['contact_person_name'] = contactPersonName;
     data['contact_person_designation'] = contactPersonDesignation;
@@ -147,6 +164,60 @@ class FacilityDTO extends BaseDTO {
     data['no_of_o2_cylinder'] = noOfO2Cylinder;
     data['no_of_ventilator'] = noOfVentilator;
     data['available'] = available;
+    return data;
+  }
+
+  String? getBenefits() {
+    var benefits = memberBenefitDto?.map((e) => "\n${e.name}").toString().replaceAll("(", "").replaceAll(")", "").trim() ?? "";
+    if(benefits.isNotEmpty) {
+      return benefits;
+    } else {
+      return null;
+    }
+  }
+}
+
+class MemberBenefits {
+  int? id;
+  String? uuid;
+  int? createdAt;
+  int? lastUpdated;
+  int? createdById;
+  int? updatedById;
+  String? name;
+  String? code;
+
+  MemberBenefits(
+      {this.id,
+        this.uuid,
+        this.createdAt,
+        this.lastUpdated,
+        this.createdById,
+        this.updatedById,
+        this.name,
+        this.code});
+
+  MemberBenefits.fromJson(Map<String, dynamic> json) {
+    id = json['id'];
+    uuid = json['uuid'];
+    createdAt = json['created_at'];
+    lastUpdated = json['last_updated'];
+    createdById = json['created_by_id'];
+    updatedById = json['updated_by_id'];
+    name = json['name'];
+    code = json['code'];
+  }
+
+  Map<String, dynamic> toJson() {
+    final Map<String, dynamic> data = <String, dynamic>{};
+    data['id'] = id;
+    data['uuid'] = uuid;
+    data['created_at'] = createdAt;
+    data['last_updated'] = lastUpdated;
+    data['created_by_id'] = createdById;
+    data['updated_by_id'] = updatedById;
+    data['name'] = name;
+    data['code'] = code;
     return data;
   }
 }

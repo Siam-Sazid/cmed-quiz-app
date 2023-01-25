@@ -28,7 +28,7 @@ class OxygenSaturationInputPage extends GetView<OxygenSaturationController> {
               child: Column(
                 children: [
                   CMEDHeaderWithBack(
-                    "Oxygen Saturation",
+                    'label_oxygen_saturation'.tr,
                     onClickAction: () => {
                       debugPrint("Oxygen Saturation"),
                     },

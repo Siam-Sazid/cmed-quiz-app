@@ -2,14 +2,12 @@
 <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
 <plist version="1.0">
 <dict>
-	<key>FirebaseAppDelegateProxyEnabled</key>
-	<true/>
 	<key>CADisableMinimumFrameDurationOnPhone</key>
 	<true/>
 	<key>CFBundleDevelopmentRegion</key>
 	<string>$(DEVELOPMENT_LANGUAGE)</string>
 	<key>CFBundleDisplayName</key>
-	<string>CMED</string>
+	<string>SuSastho</string>
 	<key>CFBundleExecutable</key>
 	<string>$(EXECUTABLE_NAME)</string>
 	<key>CFBundleIdentifier</key>
@@ -26,6 +24,8 @@
 	<string>????</string>
 	<key>CFBundleVersion</key>
 	<string>$(CURRENT_PROJECT_VERSION)</string>
+	<key>FirebaseAppDelegateProxyEnabled</key>
+	<true/>
 	<key>LSRequiresIPhoneOS</key>
 	<true/>
 	<key>NSAppTransportSecurity</key>
@@ -46,11 +46,11 @@
 		</dict>
 	</dict>
 	<key>NSCameraUsageDescription</key>
-	<string>Please grant camera access to capture your picture using camera. We don&apos;t share this data to any third party.</string>
+	<string>Please grant camera access to capture your picture using camera. We don't share this data to any third party.</string>
 	<key>NSMicrophoneUsageDescription</key>
-	<string>Please grant microphone access. We don&apos;t share this data to any third party.</string>
+	<string>Please grant microphone access. We don't share this data to any third party.</string>
 	<key>NSPhotoLibraryUsageDescription</key>
-	<string>Please grant photo gallery access to select your picture from gallery. We don&apos;t share this data  to any third party.</string>
+	<string>Please grant photo gallery access to select your picture from gallery. We don't share this data  to any third party.</string>
 	<key>UIBackgroundModes</key>
 	<array>
 		<string>processing</string>
@@ -76,5 +76,9 @@
 	<false/>
 	<key>io.flutter.embedded_views_preview</key>
 	<string>yes</string>
+	<key>BGTaskSchedulerPermittedIdentifiers</key>
+    <array>
+        <string>$(PRODUCT_BUNDLE_IDENTIFIER)</string>
+    </array>
 </dict>
 </plist>

@@ -32,6 +32,9 @@ class LoginController extends IBaseController {
   var userId = '';
   var password = '';
   var isPasswordHidden = true.obs;
+  var isEnglishLanguage = true.obs;
+
+  var isTermConditionAccepted = true.obs;
 
   LoginController({required this.loginRepository, this.masterDataRepository});
 
@@ -39,9 +42,9 @@ class LoginController extends IBaseController {
   void onInit() {
     super.onInit();
     nameController =
-        TextEditingController(text: kReleaseMode ? '' : '01783228309');
+        TextEditingController(text: kReleaseMode ? '' : '01682546881');
     passwordController =
-        TextEditingController(text: kReleaseMode ? '' : '01783228309');
+        TextEditingController(text: kReleaseMode ? '' : '01682546881');
   }
 
   bool getDeleteStatus() {
@@ -69,17 +72,18 @@ class LoginController extends IBaseController {
     loginFormKey.currentState!.save();
 
     isLoading.value = true;
-    loginRepository
-        .receiveData(AllUrl.getLoginUrl(
-            nameController.text.trim(), passwordController.text.trim()))
-        .then((value) {
+
+    loginRepository.receiveData(AllUrl.getLoginUrl(nameController.text.trim(), passwordController.text.trim())).then((value) {
       if (value != null) {
         _getMasterData(value);
       } else {
-        CMEDToastUtils.showErrorToast('message_login_fail'.tr);
         isSuccess.value = false;
         isLoading.value = false;
       }
+    }).catchError((errorMessage){
+      isSuccess.value = false;
+      isLoading.value = false;
+      CMEDToastUtils.showErrorToast(errorMessage);
     });
   }
 
@@ -125,7 +129,6 @@ class LoginController extends IBaseController {
         }
         _setPreferenceData(responseDTO);
       } else {
-        CMEDToastUtils.showErrorToast('message_login_fail'.tr);
         isSuccess.value = false;
       }
       isLoading.value = false;
@@ -168,5 +171,11 @@ class LoginController extends IBaseController {
           .getToken()
           .then((value) => tokenHelper.firebaseTokenRegister(value));
     }
+  }
+
+  switchLanguage() {
+    getStorage.write(PrefKey.keyIsEnglishLanguageSelected, !(getStorage.read(PrefKey.keyIsEnglishLanguageSelected) ?? true));
+    Get.updateLocale((getStorage.read(PrefKey.keyIsEnglishLanguageSelected) ?? true) ? const Locale('en', 'US') : const Locale('bn', 'BD'));
+    isEnglishLanguage.value = getStorage.read(PrefKey.keyIsEnglishLanguageSelected) ?? true;
   }
 }

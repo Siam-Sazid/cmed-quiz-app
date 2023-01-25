@@ -218,7 +218,7 @@ class ScreeningReportECGDetailsController extends IBaseController {
 
   String getSuggestions(List<Ecgsymps>? ecgSymptoms) {
     var suggestion = "";
-    ecgSymptoms?.forEach((element) { suggestion += element.suggestion ?? ''; });
+    ecgSymptoms?.forEach((element) { suggestion += (getStorage.read(PrefKey.keyIsEnglishLanguageSelected) ? element.suggestion : element.suggestionBn) ?? ''; });
     return suggestion;
 }
 

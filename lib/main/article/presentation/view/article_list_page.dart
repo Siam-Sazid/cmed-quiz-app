@@ -16,7 +16,7 @@ class ArticleListPage extends GetView<ArticleListController> {
         child: Column(
           children: [
             CMEDHeaderWithBackWithOutUserName(
-              'Article',
+              'label_article'.tr,
             ),
             const SizedBox(
               height: 8,
@@ -62,7 +62,7 @@ class ArticleListPage extends GetView<ArticleListController> {
             Obx(() => Visibility(
                 visible: !controller.isLoading.value && controller.list.isEmpty,
                 child: NoDataView(
-                  message: 'No article available.',
+                  message: 'label_no_article_available'.tr,
                 ))),
           ],
         ),

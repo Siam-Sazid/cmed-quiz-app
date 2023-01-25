@@ -30,7 +30,7 @@ class TempInputPage extends GetView<TempInputController> {
             child: Column(
               children: [
                 CMEDHeaderWithBack(
-                  "Body Temperature",
+                  'label_body_temperature'.tr,
                   onClickAction: () => {
                     debugPrint("Family member  from  Blood Pressure"),
                   },

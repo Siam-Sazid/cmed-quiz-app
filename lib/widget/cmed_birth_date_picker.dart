@@ -32,7 +32,7 @@ class _CMEDBirthDatePickerState extends State<CMEDBirthDatePicker> {
   @override
   Widget build(BuildContext context) {
     return Container(
-      color: CMEDColor.accentBackgroundColor,
+      color: CMEDColor.textFieldColor,
       height: 48,
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,

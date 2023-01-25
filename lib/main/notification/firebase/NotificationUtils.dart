@@ -1,7 +1,6 @@
 import 'dart:convert';
 import 'dart:io';
 
-import 'package:cmed_user_app_flutter/enum/file_upload_enum.dart';
 import 'package:cmed_user_app_flutter/main/notification/domain/dto/notification_dto.dart';
 import 'package:firebase_messaging/firebase_messaging.dart';
 import 'package:flutter/foundation.dart';
@@ -24,9 +23,9 @@ class MessageArguments {
 void processNotification(RemoteMessage message) {
   debugPrint(message.data.toString());
   var measurementNotification = NotificationDTO(
-    title: message.data['title'],
-    description: message.data['message'],
-    type: message.data['type'],
+    title: message.data['TITLE'],
+    description: message.data['BODY'],
+    type: message.data['TRIGGER'],
     titleIconUrl: message.data['imageUrl'],
   );
   var labReportPrescriptionNotification = NotificationDTO(
@@ -98,7 +97,7 @@ Future<void> setupFlutterNotifications() async {
     return;
   }
   channel = const AndroidNotificationChannel(
-    importance: Importance.high,
+    importance: Importance.max,
     'high_importance_channel', // id
     'High Importance Notifications', // title
     description:
@@ -112,6 +111,9 @@ Future<void> setupFlutterNotifications() async {
   /// We use this channel in the `AndroidManifest.xml` file to override the
   /// default FCM channel to enable heads up notifications.
   if (Platform.isAndroid) {
+    flutterLocalNotificationsPlugin.resolvePlatformSpecificImplementation<
+        AndroidFlutterLocalNotificationsPlugin>()?.requestPermission();
+
     await flutterLocalNotificationsPlugin
         .resolvePlatformSpecificImplementation<
             AndroidFlutterLocalNotificationsPlugin>()

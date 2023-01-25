@@ -16,12 +16,14 @@ import 'package:cmed_user_app_flutter/utils/toast_utils.dart';
 import 'package:cmed_user_app_flutter/utils/url_utils.dart';
 import 'package:cmed_user_app_flutter/widget/ads/data/i_ads_repository.dart';
 import 'package:flutter/cupertino.dart';
+import 'package:flutter/services.dart';
 import 'package:get/get.dart';
 import 'package:url_launcher/url_launcher.dart';
 
 import '../../../../api/all_url.dart';
 import '../../../../base/base_repositroy.dart';
 import '../../../../enum/blood_group_enum.dart';
+import '../../../../widget/dialog/cmed_dialog.dart';
 import '../../../familymember/managefamilymember/presentation/controller/manage_family_member_controller.dart';
 import '../../../telemedicine/domain/dto/post_refer_request_dto.dart';
 import '../../../telemedicine/domain/dto/refer_dto.dart';
@@ -41,6 +43,7 @@ class HomeController extends ManageFamilyMemberController {
   var isAssignToMultipleCompany = false.obs;
   var isDoNotAskMeAgain = false.obs;
   var isLoadingAds = false.obs;
+  var isEnglishLanguage = true.obs;
   var isDrawerLogoVisible = false.obs;
 
   final IAdsBaseRepository? adsRepository;
@@ -48,13 +51,12 @@ class HomeController extends ManageFamilyMemberController {
   final ITelemedicineRepository? telemedicineRepository;
   final IProfileRepository? profileRepository;
 
-  HomeController(
-      {required this.repository,
-      this.adsRepository,
-      this.telemedicineRepository,
-      this.profileRepository,
-      this.notificationBaseRepository,
-      familyMemberRepository})
+  HomeController({required this.repository,
+    this.adsRepository,
+    this.telemedicineRepository,
+    this.profileRepository,
+    this.notificationBaseRepository,
+    familyMemberRepository})
       : super(familyMemberRepository: familyMemberRepository);
 
   @override
@@ -65,11 +67,12 @@ class HomeController extends ManageFamilyMemberController {
     getFacilities();
     getCompanies();
     getNotificationCount();
+    isEnglishLanguage.value = getStorage.read(PrefKey.keyIsEnglishLanguageSelected) ?? true;
   }
 
   bool isDoNotAskMeAgainSelected() {
     if (getStorage.read(PrefKey.keyIsDoNotAskAgain) != null) {
-      isDoNotAskMeAgain.value = getStorage.read(PrefKey.keyIsDoNotAskAgain);
+      isDoNotAskMeAgain.value = getStorage.read(PrefKey.keyIsDoNotAskAgain)??false;
     }
     if (isDoNotAskMeAgain.value) {
       savedCompanyDTO.value =
@@ -100,7 +103,7 @@ class HomeController extends ManageFamilyMemberController {
   void getNotificationCount() {
     notificationBaseRepository
         ?.receiveUnseenNotificationCount(AllUrl.getUnseenNotificationCount(
-            currentSelectedUser.value.loggedUserProfile?.userId ?? -1))
+        currentSelectedUser.value.loggedUserProfile?.userId ?? -1))
         .then((value) {
       if (value is UnviewedNotificationDTO) {
         notificationCount.value = (value).unviewed ?? 0;
@@ -116,16 +119,17 @@ class HomeController extends ManageFamilyMemberController {
     }
     telemedicineRepository
         ?.receiveData(AllUrl.getFacilitiesUrl(ReferralEnum.TELEMEDICINE.name,
-            ApiConstant.DEFAULT_PAGE_NUMBER, ApiConstant.SMALL_PAGE_SIZE))
-        .then((value) => {
-              if (value != null && value is List<FacilityDTO>)
-                {
-                  facilityDTO.value = value[0],
-                  getStorage.remove(PrefKey.keyFacilityDTO),
-                  getStorage.write(
-                      PrefKey.keyFacilityDTO, facilityDTO.value.toJson()),
-                },
-            });
+        ApiConstant.DEFAULT_PAGE_NUMBER, ApiConstant.SMALL_PAGE_SIZE))
+        .then((value) =>
+    {
+      if (value != null && value is List<FacilityDTO>)
+        {
+          facilityDTO.value = value[0],
+          getStorage.remove(PrefKey.keyFacilityDTO),
+          getStorage.write(
+              PrefKey.keyFacilityDTO, facilityDTO.value.toJson()),
+        },
+    });
   }
 
   getCompanies() {
@@ -138,17 +142,26 @@ class HomeController extends ManageFamilyMemberController {
     }
     telemedicineRepository
         ?.getCompanies(AllUrl.geCompaniesUrl(
-            loggedUserDTO?.loggedUserProfile?.userId ?? 0))
-        .then((value) => {
-              if (value != null && value is List<CompanyDTO>)
-                {
-                  companyList.clear(),
-                  companyList.value = value.where((element) => ((element.isTelemedicineAllowed ?? false) && !(element.type?.toString().toUpperCase().startsWith("SSK") ?? false))).toList(),
-                  getStorage.remove(PrefKey.keyCompanyList),
-                  getStorage.write(PrefKey.keyCompanyList, jsonEncode(value.where((element) => ((element.isTelemedicineAllowed ?? false) && !(element.type?.toString().toUpperCase().startsWith("SSK") ?? false))).toList())),
-                  _selectCompanyToRefer(companyList),
-                },
-            });
+        loggedUserDTO?.loggedUserProfile?.userId ?? 0))
+        .then((value) =>
+    {
+      if (value != null && value is List<CompanyDTO>)
+        {
+          companyList.clear(),
+          companyList.value =
+              value.where((element) => ((element.isTelemedicineAllowed ??
+                  false) &&
+                  !(element.type?.toString().toUpperCase().startsWith("SSK") ??
+                      false))).toList(),
+          getStorage.remove(PrefKey.keyCompanyList),
+          getStorage.write(PrefKey.keyCompanyList, jsonEncode(
+              value.where((element) => ((element.isTelemedicineAllowed ??
+                  false) &&
+                  !(element.type?.toString().toUpperCase().startsWith("SSK") ??
+                      false))).toList())),
+          _selectCompanyToRefer(companyList),
+        },
+    });
   }
 
   _selectCompanyToRefer(List<CompanyDTO> list) {
@@ -185,19 +198,20 @@ class HomeController extends ManageFamilyMemberController {
     isReferring = true;
     telemedicineRepository
         ?.sendData(AllUrl.sendReferralUrl(),
-            PostReferRequestDTO(_getReferDTO(companyUserId)).toJson())
-        .then((value) => {
-              isReferring = false,
-              if (value != null)
-                {
-                  _makePhoneCall(facilityDTO.value.phone ?? "+8809677221222"),
-                }
-              else
-                {
-                  CMEDToastUtils.showErrorToast(
-                      'error_massage_something_wrong'.tr),
-                }
-            });
+        PostReferRequestDTO(_getReferDTO(companyUserId)).toJson())
+        .then((value) =>
+    {
+      isReferring = false,
+      if (value != null)
+        {
+          _makePhoneCall(facilityDTO.value.phone ?? "+8809677221222"),
+        }
+      else
+        {
+          CMEDToastUtils.showErrorToast(
+              'error_massage_something_wrong'.tr),
+        }
+    });
   }
 
   void callCMED() {
@@ -218,7 +232,7 @@ class HomeController extends ManageFamilyMemberController {
     }
     for (BloodGroupEnum b in BloodGroupEnum.values) {
       if (b.value == currentSelectedUser.value.loggedUserProfile?.bloodGroup) {
-        return b.nameEn;
+        return getStorage.read(PrefKey.keyIsEnglishLanguageSelected)??true ? b.nameEn : b.nameBn;
       }
     }
     return "N/A";
@@ -227,16 +241,32 @@ class HomeController extends ManageFamilyMemberController {
   Future<void> onRefresh() async {
     getNotificationCount();
     getProfile();
-
   }
 
   Future<void> getProfile() async {
-    profileRepository?.receiveData(AllUrl.getProfileByUserIdUrl(selectedUserDTO.value.loggedUserProfile?.userId?.toInt())).then((value) {
+    profileRepository?.receiveData(AllUrl.getProfileByUserIdUrl(
+        selectedUserDTO.value.loggedUserProfile?.userId?.toInt())).then((
+        value) {
       var userProfile = value as UserProfile;
       selectedUserDTO.value.loggedUserProfile = userProfile;
       currentSelectedUser.value.loggedUserProfile = userProfile;
-      getStorage.write(PrefKey.keySelectedUserDTO, selectedUserDTO.value.toJson());
+      getStorage.write(
+          PrefKey.keySelectedUserDTO, selectedUserDTO.value.toJson());
     },
     );
+  }
+
+  showExitDialog() async {
+    CMEDDialogs.showDoubleButtonDialog("label_dialog_exit_app".tr,
+      onNegativeButtonClick: () => {
+        SystemNavigator.pop(),
+      },
+    );
+  }
+
+  switchLanguage() {
+    getStorage.write(PrefKey.keyIsEnglishLanguageSelected, !(getStorage.read(PrefKey.keyIsEnglishLanguageSelected) ?? true));
+    Get.updateLocale((getStorage.read(PrefKey.keyIsEnglishLanguageSelected) ?? true) ? const Locale('en', 'US') : const Locale('bn', 'BD'));
+    isEnglishLanguage.value = getStorage.read(PrefKey.keyIsEnglishLanguageSelected) ?? true;
   }
 }
