@@ -46,7 +46,7 @@ class ChronicDiseasesInputDialogView extends GetView<MedicalProfileController> {
                       children: [
                         CMEDRadioButton(
                             (data) {
-                              controller.hasChronicDiabatic = data.value == 1 ?  true : false;
+                              controller.hasChronicDiabatic = data.value == YesNoEnum.YES.value ?  true : false;
                               controller.showChronicDiabaticDurationInput.value = controller.hasChronicDiabatic!;
                             },
                             [
@@ -68,7 +68,7 @@ class ChronicDiseasesInputDialogView extends GetView<MedicalProfileController> {
                             style: CMEDTextUtils.inputTextLabelStyleForProfileTitle,
                           ),
                           Padding(
-                            padding: const EdgeInsets.symmetric(vertical: 10),
+                            padding: const EdgeInsets.symmetric(vertical: 12),
                             child: CMEDBirthDatePicker(
                               title: 'label_duration'.tr,
                               hint: CustomDateUtils.format(10102020),
@@ -95,7 +95,7 @@ class ChronicDiseasesInputDialogView extends GetView<MedicalProfileController> {
                       children: [
                         CMEDRadioButton(
                                 (data) {
-                              controller.hasChronicHypertensive = data.value == 1 ?  true : false;
+                              controller.hasChronicHypertensive = data.value == YesNoEnum.YES.value ?  true : false;
                               controller.showChronicHypertensiveDurationInput.value = controller.hasChronicHypertensive!;
                             },
                             [
@@ -117,7 +117,7 @@ class ChronicDiseasesInputDialogView extends GetView<MedicalProfileController> {
                             style: CMEDTextUtils.inputTextLabelStyleForProfileTitle,
                           ),
                           Padding(
-                            padding: const EdgeInsets.symmetric(vertical: 10),
+                            padding: const EdgeInsets.symmetric(vertical: 12),
                             child: CMEDBirthDatePicker(
                               hint: CustomDateUtils.format(10102020),
                               onDateSelect: (DateTime date) {
@@ -143,7 +143,7 @@ class ChronicDiseasesInputDialogView extends GetView<MedicalProfileController> {
                       children: [
                         CMEDRadioButton(
                                 (data) {
-                              controller.hasChronicAsthma = data.value == 1 ?  true : false;
+                              controller.hasChronicAsthma = data.value == YesNoEnum.YES.value ?  true : false;
                               controller.showChronicAsthmaDurationInput.value = controller.hasChronicAsthma!;
                             },
                             [
@@ -165,7 +165,7 @@ class ChronicDiseasesInputDialogView extends GetView<MedicalProfileController> {
                             style: CMEDTextUtils.inputTextLabelStyleForProfileTitle,
                           ),
                           Padding(
-                            padding: const EdgeInsets.symmetric(vertical: 10),
+                            padding: const EdgeInsets.symmetric(vertical: 12),
                             child: CMEDBirthDatePicker(
                               hint: CustomDateUtils.format(10102020),
                               onDateSelect: (DateTime date) {
@@ -191,7 +191,7 @@ class ChronicDiseasesInputDialogView extends GetView<MedicalProfileController> {
                       children: [
                         CMEDRadioButton(
                                 (data) {
-                              controller.hasChronicCOPD = data.value == 1 ?  true : false;
+                              controller.hasChronicCOPD = data.value == YesNoEnum.YES.value ?  true : false;
                               controller.showChronicCOPDDurationInput.value = controller.hasChronicCOPD!;
                             },
                             [
@@ -213,7 +213,7 @@ class ChronicDiseasesInputDialogView extends GetView<MedicalProfileController> {
                             style: CMEDTextUtils.inputTextLabelStyleForProfileTitle,
                           ),
                           Padding(
-                            padding: const EdgeInsets.symmetric(vertical: 10),
+                            padding: const EdgeInsets.symmetric(vertical: 12),
                             child: CMEDBirthDatePicker(
                               hint: CustomDateUtils.format(10102020),
                               onDateSelect: (DateTime date) {
@@ -238,8 +238,8 @@ class ChronicDiseasesInputDialogView extends GetView<MedicalProfileController> {
                       mainAxisAlignment: MainAxisAlignment.start,
                       children: [
                         CMEDRadioButton(
-                                (data) {
-                              controller.hasChronicKidneyDisease = data.value == 1 ?  true : false;
+                            (data) {
+                              controller.hasChronicKidneyDisease = data.value == YesNoEnum.YES.value ?  true : false;
                               controller.showChronicKidneyDiseaseDurationInput.value = controller.hasChronicKidneyDisease!;
                             },
                             [
@@ -257,11 +257,11 @@ class ChronicDiseasesInputDialogView extends GetView<MedicalProfileController> {
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
                           Text(
-                            '${'label_duration'.tr}',
+                            'label_duration'.tr,
                             style: CMEDTextUtils.inputTextLabelStyleForProfileTitle,
                           ),
                           Padding(
-                            padding: const EdgeInsets.symmetric(vertical: 10),
+                            padding: const EdgeInsets.symmetric(vertical: 12),
                             child: CMEDBirthDatePicker(
                               hint: CustomDateUtils.format(10102020),
                               onDateSelect: (DateTime date) {
@@ -278,7 +278,7 @@ class ChronicDiseasesInputDialogView extends GetView<MedicalProfileController> {
                       height: 8.0,
                     ),
                     Text(
-                      '${'label_heart_disease'.tr}*',
+                      'label_heart_disease'.tr,
                       style: CMEDTextUtils.inputTextLabelStyleForProfileTitle,
                     ),
                     Row(
@@ -287,7 +287,7 @@ class ChronicDiseasesInputDialogView extends GetView<MedicalProfileController> {
                       children: [
                         CMEDRadioButton(
                                 (data) {
-                              controller.hasChronicHeartDisease = data.value == 1 ?  true : false;
+                              controller.hasChronicHeartDisease = data.value == YesNoEnum.YES.value ?  true : false;
                               controller.showChronicHeartDiseaseDurationInput.value = controller.hasChronicHeartDisease!;
                             },
                             [
@@ -305,11 +305,11 @@ class ChronicDiseasesInputDialogView extends GetView<MedicalProfileController> {
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
                           Text(
-                            '${'label_duration'.tr}',
+                            'label_duration'.tr,
                             style: CMEDTextUtils.inputTextLabelStyleForProfileTitle,
                           ),
                           Padding(
-                            padding: const EdgeInsets.symmetric(vertical: 10),
+                            padding: const EdgeInsets.symmetric(vertical: 12),
                             child: CMEDBirthDatePicker(
                               hint: CustomDateUtils.format(10102020),
                               onDateSelect: (DateTime date) {
@@ -335,8 +335,8 @@ class ChronicDiseasesInputDialogView extends GetView<MedicalProfileController> {
                       mainAxisAlignment: MainAxisAlignment.start,
                       children: [
                         CMEDRadioButton(
-                                (data) {
-                              controller.hasChronicStrke = data.value == 1 ?  true : false;
+                            (data) {
+                              controller.hasChronicStrke = data.value == YesNoEnum.YES.value ?  true : false;
                               controller.showChronicStrkeDurationInput.value = controller.hasChronicStrke!;
                             },
                             [
@@ -354,11 +354,11 @@ class ChronicDiseasesInputDialogView extends GetView<MedicalProfileController> {
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
                           Text(
-                            '${'label_duration'.tr}',
+                            'label_duration'.tr,
                             style: CMEDTextUtils.inputTextLabelStyleForProfileTitle,
                           ),
                           Padding(
-                            padding: const EdgeInsets.symmetric(vertical: 10),
+                            padding: const EdgeInsets.symmetric(vertical: 12),
                             child: CMEDBirthDatePicker(
                               hint: CustomDateUtils.format(10102020),
                               onDateSelect: (DateTime date) {
@@ -375,7 +375,7 @@ class ChronicDiseasesInputDialogView extends GetView<MedicalProfileController> {
                       height: 8.0,
                     ),
                     Text(
-                      '${'label_cancer'.tr}',
+                      'label_cancer'.tr,
                       style: CMEDTextUtils.inputTextLabelStyleForProfileTitle,
                     ),
                     Row(
@@ -383,8 +383,8 @@ class ChronicDiseasesInputDialogView extends GetView<MedicalProfileController> {
                       mainAxisAlignment: MainAxisAlignment.start,
                       children: [
                         CMEDRadioButton(
-                                (data) {
-                              controller.hasChronicCancer = data.value == 1 ?  true : false;
+                            (data) {
+                              controller.hasChronicCancer = data.value == YesNoEnum.YES.value ?  true : false;
                               controller.showChronicCancerDurationInput.value = controller.hasChronicCancer!;
                             },
                             [
@@ -402,11 +402,11 @@ class ChronicDiseasesInputDialogView extends GetView<MedicalProfileController> {
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
                           Text(
-                            '${'label_duration'.tr}',
+                            'label_duration'.tr,
                             style: CMEDTextUtils.inputTextLabelStyleForProfileTitle,
                           ),
                           Padding(
-                            padding: const EdgeInsets.symmetric(vertical: 10),
+                            padding: const EdgeInsets.symmetric(vertical: 12),
                             child: CMEDBirthDatePicker(
                               hint: CustomDateUtils.format(10102020),
                               onDateSelect: (DateTime date) {
@@ -423,7 +423,7 @@ class ChronicDiseasesInputDialogView extends GetView<MedicalProfileController> {
                       height: 8.0,
                     ),
                     Text(
-                      '${'label_disability'.tr}',
+                      'label_disability'.tr,
                       style: CMEDTextUtils.inputTextLabelStyleForProfileTitle,
                     ),
                     Row(
@@ -431,8 +431,8 @@ class ChronicDiseasesInputDialogView extends GetView<MedicalProfileController> {
                       mainAxisAlignment: MainAxisAlignment.start,
                       children: [
                         CMEDRadioButton(
-                              (data) {
-                              controller.hasChronicDisability = data.value == 1 ?  true : false;
+                            (data) {
+                              controller.hasChronicDisability = data.value == YesNoEnum.YES.value ?  true : false;
                               controller.showChronicDisabilityDurationInput.value = controller.hasChronicDisability!;
                             },
                             [

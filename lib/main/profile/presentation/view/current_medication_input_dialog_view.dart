@@ -44,7 +44,7 @@ class CurrentMedicationInputDialogView extends GetView<MedicalProfileController>
                     children: [
                       CMEDRadioButton(
                           (data) {
-                            controller.isCurrentMedication = data.value == 1 ?  true : false;
+                            controller.isCurrentMedication = data.value == YesNoEnum.YES.value ?  true : false;
                             controller.showCurrentMedicationInput.value = controller.isCurrentMedication!;
                           },
                           [
@@ -147,13 +147,13 @@ Widget generateMedicineNameFieldWidget(
             ),
           ),
           Visibility(
-            visible: controller.currentMedicationMedicineNameFieldWidgets.length > 0,
-            child: IconButton(
-                icon: const Icon(Icons.delete, size: 20, color: Colors.red,),
-                onPressed: () {
-                  controller.removeCurrentMedicationItemWidget(uniqueKey);
-                }
-            ),
+            visible: controller.currentMedicationMedicineNameFieldWidgets.isNotEmpty,
+            child: InkWell(
+              child: const Icon(Icons.delete, size: 20, color: Colors.red,),
+              onTap: () {
+                controller.removeCurrentMedicationItemWidget(uniqueKey);
+              },
+            )
           )
         ],
       ),
@@ -171,7 +171,7 @@ Widget generateMedicineNameFieldWidget(
         height: 8.0,
       ),
       Text(
-        'dose'.tr,
+        'label_dose'.tr,
         style: CMEDTextUtils.inputTextLabelStyle,
       ),
       CMEDTextField(
@@ -191,7 +191,7 @@ Widget generateMedicineNameFieldWidget(
         style: CMEDTextUtils.inputTextLabelStyle,
       ),
       Padding(
-        padding: const EdgeInsets.symmetric(vertical: 10),
+        padding: const EdgeInsets.symmetric(vertical: 12),
         child: CMEDBirthDatePicker(
           hint: CustomDateUtils.format(10102020),
           onDateSelect: (DateTime date) {

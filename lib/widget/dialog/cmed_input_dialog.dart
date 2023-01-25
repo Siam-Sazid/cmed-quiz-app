@@ -8,7 +8,6 @@ import '../../main/profile/presentation/view/allergies_input_dialog_view.dart';
 import '../../main/profile/presentation/view/chronic_disaeases_input_dialog_view.dart';
 import '../../main/profile/presentation/view/current_medication_input_dialog_view.dart';
 import '../../main/profile/presentation/view/injuries_input_dialog_view.dart';
-import '../../main/profile/presentation/view/past_medications_input_dialog_view.dart';
 import '../../main/profile/presentation/view/pregnancy_input_dialog_view.dart';
 import '../../main/profile/presentation/view/surgeries_input_dialog_view.dart';
 import '../../utils/color_util.dart';
@@ -203,21 +202,16 @@ class CMEDInputDialogs {
     );
   }
 
-  static void showChronicDiseasesInputDialog({
-    GlobalKey<FormState>? formKey,
-    TextEditingController? textEditingController,
-    Function? onClickButton,
-  }) {
-
+  static void showChronicDiseasesInputDialog() {
     showDialog(
       context: Get.context!,
+      barrierDismissible: false,
       builder: (BuildContext context) {
         return AlertDialog(
           backgroundColor: Colors.grey.shade100,
           insetPadding: const EdgeInsets.all(16),
           contentPadding: const EdgeInsets.all(8.0),
           content: Column(
-              mainAxisAlignment: MainAxisAlignment.center,
               mainAxisSize: MainAxisSize.min,
               children: [
                 Row(
@@ -241,21 +235,16 @@ class CMEDInputDialogs {
   }
 
 
-
-  static void showPregnancyInputDialog({
-    GlobalKey<FormState>? formKey,
-    TextEditingController? textEditingController,
-    Function? onClickButton,
-  }) {
+  static void showPregnancyInputDialog() {
     showDialog(
       context: Get.context!,
+      barrierDismissible: false,
       builder: (BuildContext context) {
         return AlertDialog(
           backgroundColor: Colors.grey.shade100,
           insetPadding: const EdgeInsets.all(16),
           contentPadding: const EdgeInsets.all(8.0),
           content: Column(
-              mainAxisAlignment: MainAxisAlignment.center,
               mainAxisSize: MainAxisSize.min,
               children: [
                 Row(
@@ -269,11 +258,7 @@ class CMEDInputDialogs {
                   ],
                 ),
                 Flexible(
-                  child: PregnancyInputDialogView(
-                    formKey: formKey,
-                    textEditingController: textEditingController,
-                    onClickButton: onClickButton,
-                  ),
+                  child: PregnancyInputDialogView(),
                 ),
               ]
           ),
@@ -283,45 +268,33 @@ class CMEDInputDialogs {
   }
 
 
-  static void showInjuriesInputDialog({
-    GlobalKey<FormState>? formKey,
-    TextEditingController? textEditingController,
-    Function? onClickButton,
-  }) {
+
+  static void showInjuriesInputDialog() {
     showDialog(
       context: Get.context!,
+      barrierDismissible: false,
       builder: (BuildContext context) {
         return AlertDialog(
           backgroundColor: Colors.grey.shade100,
           insetPadding: const EdgeInsets.all(16),
           contentPadding: const EdgeInsets.all(8.0),
-          content: Container(
-            padding: const EdgeInsets.symmetric(horizontal: 2),
-            width: double.maxFinite,
-            color: Colors.grey.shade100,
-            child: Column(
-                mainAxisAlignment: MainAxisAlignment.center,
-                mainAxisSize: MainAxisSize.min,
-                children: [
-                  Row(
-                    children: [
-                      Expanded(
-                        child: Text('label_injuries'.tr, textAlign: TextAlign.center, style: const TextStyle(color: CMEDColor.primaryColor, fontSize: 14, fontWeight: FontWeight.w700)),
-                      ),
-                      IconButton(icon: const Icon(Icons.close,), onPressed: () {
-                        Get.back();
-                      },)
-                    ],
-                  ),
-                  Flexible(
-                    child: InjuriesInputDialogView(
-                      formKey: formKey,
-                      textEditingController: textEditingController,
-                      onClickButton: onClickButton,
+          content: Column(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                Row(
+                  children: [
+                    Expanded(
+                      child: Text('label_injuries'.tr, textAlign: TextAlign.center, style: const TextStyle(color: CMEDColor.primaryColor, fontSize: 14, fontWeight: FontWeight.w700)),
                     ),
-                  ),
-                ]
-            ),
+                    IconButton(icon: const Icon(Icons.close,), onPressed: () {
+                      Get.back();
+                    },)
+                  ],
+                ),
+                Flexible(
+                  child: InjuriesInputDialogView(),
+                ),
+              ]
           ),
         );
       },
@@ -329,16 +302,17 @@ class CMEDInputDialogs {
   }
 
 
+
   static void showSurgeriesInputDialog() {
     showDialog(
       context: Get.context!,
+      barrierDismissible: false,
       builder: (BuildContext context) {
         return AlertDialog(
           backgroundColor: Colors.grey.shade100,
           insetPadding: const EdgeInsets.all(16),
           contentPadding: const EdgeInsets.all(8.0),
           content: Column(
-              mainAxisAlignment: MainAxisAlignment.center,
               mainAxisSize: MainAxisSize.min,
               children: [
                 Row(
@@ -360,5 +334,6 @@ class CMEDInputDialogs {
       },
     );
   }
+
 
 }

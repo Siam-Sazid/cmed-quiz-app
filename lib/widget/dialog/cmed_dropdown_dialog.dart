@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import '../../main/masterdata/domain/dto/master_data_dto.dart';
 import '../../main/masterdata/view/master_data_list.dart';
+import '../../main/profile/presentation/view/smoking_habits_input_dialog_view.dart';
 import '../../utils/color_util.dart';
 import '../../utils/text_utils.dart';
 import '../cmed_white_elevated_button.dart';
@@ -168,5 +169,38 @@ class CMEDDropdownDialog {
             ],
           ),
         ));
+  }
+
+
+  static void showSmokingHabitsDropdownListDialog() {
+    showDialog(
+      context: Get.context!,
+      barrierDismissible: false,
+      builder: (BuildContext context) {
+        return AlertDialog(
+          backgroundColor: Colors.grey.shade100,
+          insetPadding: const EdgeInsets.all(16),
+          contentPadding: const EdgeInsets.all(8.0),
+          content: Column(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                Row(
+                  children: [
+                    Expanded(
+                      child: Text('label_smoking_habits'.tr, textAlign: TextAlign.center, style: const TextStyle(color: CMEDColor.primaryColor, fontSize: 14, fontWeight: FontWeight.w700)),
+                    ),
+                    IconButton(icon: const Icon(Icons.close,), onPressed: () {
+                      Get.back();
+                    },)
+                  ],
+                ),
+                Flexible(
+                  child: SmokingHabitsInputDialogView(),
+                ),
+              ]
+          ),
+        );
+      },
+    );
   }
 }

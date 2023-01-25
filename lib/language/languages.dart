@@ -284,6 +284,17 @@ class Languages extends Translations {
           'label_stroke': 'Stroke',
           'label_cancer': 'Cancer',
           'label_disability': 'Disability',
+          'label_pregnant': 'Pregnant',
+          'label_lmp': 'LMP',
+          'label_edd': 'EDD',
+          'label_previous_injury': 'Previous Injury',
+          'label_injury_date': 'Injury Date',
+          'label_injury_type': 'Injury Type',
+          'label_type_description': 'Type Description',
+          'label_surgery': 'Surgery',
+          'label_surgery_date': 'Surgery Date',
+          'label_name_of_surgery': 'Name of Surgery',
+
 
 
         },
@@ -577,6 +588,11 @@ class Languages extends Translations {
           'label_stroke': 'Stroke',
           'label_cancer': 'Cancer',
           'label_disability': 'Disability',
+          'label_pregnant': 'Pregnant',
+          'label_lmp': 'LMP',
+          'label_edd': 'EDD',
+          'label_previous_injury': 'Previous Injury',
+
 
         },
       };

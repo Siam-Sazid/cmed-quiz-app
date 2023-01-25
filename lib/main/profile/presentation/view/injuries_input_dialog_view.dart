@@ -1,39 +1,17 @@
-import 'package:cmed_user_app_flutter/base/base_stateful_widget.dart';
 import 'package:cmed_user_app_flutter/utils/color_util.dart';
-import 'package:cmed_user_app_flutter/utils/utils.dart';
 import 'package:cmed_user_app_flutter/widget/cmed_text_field.dart';
 import 'package:cmed_user_app_flutter/widget/cmed_white_elevated_button.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter/services.dart';
-import 'package:flutter_svg/svg.dart';
 import 'package:get/get.dart';
-
+import '../../../../enum/yes_no_enum.dart';
 import '../../../../utils/date_utils.dart';
 import '../../../../utils/text_utils.dart';
-import '../../../../utils/toast_utils.dart';
 import '../../../../widget/cmed_birth_date_picker.dart';
 import '../../../../widget/cmed_radio_button.dart';
-import '../../../../widget/dialog/cmed_input_dialog.dart';
 import '../../../masterdata/domain/dto/master_data_dto.dart';
+import '../controller/medical_profile_controller.dart';
 
-class InjuriesInputDialogView extends BaseStatefulWidget {
-  GlobalKey<FormState>? formKey;
-  TextEditingController? textEditingController;
-  Function? onClickButton;
-
-  InjuriesInputDialogView({
-    Key? key,
-    this.formKey,
-    this.textEditingController,
-    this.onClickButton,
-  }) : super(key: key);
-
-  @override
-  State<InjuriesInputDialogView> createState() => _InjuriesInputDialogViewState();
-}
-
-class _InjuriesInputDialogViewState extends State<InjuriesInputDialogView> {
-  bool? isMedicineInput;
+class InjuriesInputDialogView extends GetView<MedicalProfileController> {
 
   @override
   Widget build(BuildContext context) {
@@ -47,7 +25,7 @@ class _InjuriesInputDialogViewState extends State<InjuriesInputDialogView> {
           mainAxisAlignment: MainAxisAlignment.start,
           children: [
             Form(
-              key: widget.formKey,
+              key: controller.formKey,
               autovalidateMode: AutovalidateMode.onUserInteraction,
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
@@ -57,7 +35,7 @@ class _InjuriesInputDialogViewState extends State<InjuriesInputDialogView> {
                     height: 8.0,
                   ),
                   Text(
-                    'Previous Injury?',
+                    'label_previous_injury'.tr,
                     style: CMEDTextUtils.inputTextLabelStyleForProfileTitle,
                   ),
                   Row(
@@ -65,122 +43,59 @@ class _InjuriesInputDialogViewState extends State<InjuriesInputDialogView> {
                     mainAxisAlignment: MainAxisAlignment.start,
                     children: [
                       CMEDRadioButton(
-                        textEditingController:
-                        widget.textEditingController,
-                            (data) {
-                          debugPrint("data:$data");
-                          setState(() {
-                            isMedicineInput = data.value == 1 ?  true : false;
-                          });
-                          //controller.diabetic = data.value;
-                        },
-                        [
-                          MasterDataDTO(labelEn: "Yes", value: 1),
-                          MasterDataDTO(labelEn: "No", value: 0)
-                        ],
-                        isHorizontal: true ,
-                        selectedItemPosition: 1,
+                          (data) {
+                            controller.hasPreviousInjuries = data.value == YesNoEnum.YES.value ?  true : false;
+                            controller.showPreviousInjuriesInput.value = controller.hasPreviousInjuries!;
+                          },
+                          [
+                            MasterDataDTO(labelEn: YesNoEnum.YES.labelEn, value: YesNoEnum.YES.value),
+                            MasterDataDTO(labelEn: YesNoEnum.NO.labelEn, value: YesNoEnum.NO.value)
+                          ],
+                          isHorizontal: true,
+                          isSelectDefaultValue: controller.hasPreviousInjuries
                       ),
                     ],
                   ),
-                  Visibility(
-                    visible: isMedicineInput?? false,
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        const SizedBox(
-                          height: 8.0,
-                        ),
-                        Text(
-                          'Injury Date',
-                          style: CMEDTextUtils.inputTextLabelStyleForProfileTitle,
-                        ),
-                        Padding(
-                          padding: const EdgeInsets.symmetric(vertical: 10),
-                          child: CMEDBirthDatePicker(
-                            hint: CustomDateUtils.format(10102020),
-                            onDateSelect: (DateTime date) {
-                              //controller.birthDate = date;
-                              //controller.ageController.text = "${AgeCalculator.age(date).years}";
-                            },
-                          ),
-                        ),
-
-                        Text(
-                          'Injury Type',
-                          style: CMEDTextUtils.inputTextLabelStyleForProfileTitle,
-                        ),
-                        Row(
-                          crossAxisAlignment: CrossAxisAlignment.start,
-                          mainAxisAlignment: MainAxisAlignment.start,
-                          children: [
-                            CMEDRadioButton(
-                              textEditingController:
-                              widget.textEditingController,
-                                  (data) {
-                                debugPrint("data:$data");
-                                setState(() {
-                                  isMedicineInput = data.value == 1 ?  true : false;
-                                });
-                                //controller.diabetic = data.value;
-                              },
-                              [
-                                MasterDataDTO(labelEn: "Yes", value: 1),
-                                MasterDataDTO(labelEn: "No", value: 0)
-                              ],
-                              isHorizontal: true ,
-                              selectedItemPosition: 1,
-                            ),
-                          ],
-                        ),
-
-                        const SizedBox(
-                          height: 8.0,
-                        ),
-                        Text(
-                          'Description',
-                          style: CMEDTextUtils.inputTextLabelStyleForProfileTitle,
-                        ),
-                        CMEDTextField(
-                          'Type Description',
-                          textEditingController: widget.textEditingController,
-                          //onValidator: onValidator,
-                          //onSaved: onSaved,
-                          //keyboardType: keyboardType,
-                          //inputFormatters: inputFormatters,
-                        ),
-                      ],
-                    ),
-                  ),
-
-                  const SizedBox(
-                    height: 8.0,
-                  ),
-
                 ],
               ),
             ),
+            const SizedBox(
+              height: 16.0,
+            ),
 
+            Obx(()=>
+                Visibility(
+                  visible: controller.showPreviousInjuriesInput.isTrue,
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: controller.previousInjuryFieldWidgets,
+                  ),
+                )
+            ),
+
+            //add more button
             const SizedBox(
               height: 8.0,
             ),
-            Row(
-              children: [
-                Expanded(
-                  child: Padding(
-                    padding: const EdgeInsets.symmetric(vertical: 0.0, horizontal: 0.0),
-                    child: CMEDWhiteElevatedButton(
-                      'Add More', () => {
-                      if (widget.onClickButton != null){
-                        //Get.back()
-                      },
-                    },
-                    ),
+            Obx(()=>
+                Visibility(
+                  visible: controller.showPreviousInjuriesInput.isTrue,
+                  child: Row(
+                    children: [
+                      Expanded(
+                        child: Padding(
+                          padding: const EdgeInsets.symmetric(vertical: 0.0, horizontal: 2.0),
+                          child: CMEDWhiteElevatedButton('Add More', () => {
+                            controller.addPreviousInjuryItemWidget(),
+                          }),
+                        ),
+                      ),
+                    ],
                   ),
                 ),
-              ],
             ),
-            
+
+            //save button
             const SizedBox(
               height: 8.0,
             ),
@@ -190,11 +105,9 @@ class _InjuriesInputDialogViewState extends State<InjuriesInputDialogView> {
                   child: Padding(
                     padding: const EdgeInsets.symmetric(vertical: 0.0, horizontal: 2.0),
                     child: CMEDWhiteElevatedButton(
-                      'label_save'.tr, () => {
-                        if (widget.onClickButton != null){
-                            //Get.back()
-                        },
-                      },
+                        'label_save'.tr, () => {
+
+                    }
                     ),
                   ),
                 ),
@@ -203,9 +116,98 @@ class _InjuriesInputDialogViewState extends State<InjuriesInputDialogView> {
             const SizedBox(
               height: 16.0,
             ),
+
           ],
         ),
       ),
     );
   }
+}
+
+Widget generatePreviousInjuryFieldWidget(
+    TextEditingController previousInjuryDateController,
+    TextEditingController previousInjuryTypeController,
+    TextEditingController previousInjuryDescriptionController,
+    Key uniqueKey,
+    MedicalProfileController controller) {
+
+  return Column(
+    key: uniqueKey,
+    crossAxisAlignment: CrossAxisAlignment.start,
+    children: [
+      const SizedBox(
+        height: 8.0,
+      ),
+      Row(
+        children: [
+          Expanded(
+            child: Text(
+              'label_injury_date'.tr,
+              style: CMEDTextUtils.inputTextLabelStyle,
+            ),
+          ),
+          Visibility(
+            visible: controller.previousInjuryFieldWidgets.isNotEmpty,
+            child: InkWell(
+              child: const Icon(Icons.delete, size: 20, color: Colors.red,),
+              onTap: () {
+                controller.removePreviousInjuryItemWidget(uniqueKey);
+              },
+            )
+          )
+        ],
+      ),
+      Padding(
+        padding: const EdgeInsets.symmetric(vertical: 12),
+        child: CMEDBirthDatePicker(
+          hint: CustomDateUtils.format(10102020),
+          onDateSelect: (DateTime date) {
+            previousInjuryDateController.text = date.toString();
+          },
+        ),
+      ),
+
+      Text(
+        '${'label_injury_type'.tr}*',
+        style: CMEDTextUtils.inputTextLabelStyle,
+      ),
+      Row(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        mainAxisAlignment: MainAxisAlignment.start,
+        children: [
+          CMEDRadioButton(
+              (data) {
+                controller.hasAllergiesInMites = data.value == YesNoEnum.YES.value ?  true : false;
+              },
+              [
+                MasterDataDTO(labelEn: YesNoEnum.YES.labelEn, value: YesNoEnum.YES.value),
+                MasterDataDTO(labelEn: YesNoEnum.NO.labelEn, value: YesNoEnum.NO.value)
+              ],
+              isHorizontal: true,
+              isSelectDefaultValue: previousInjuryTypeController.text == 'true'
+          ),
+        ],
+      ),
+
+
+      const SizedBox(
+        height: 8.0,
+      ),
+      Text(
+        'label_description'.tr,
+        style: CMEDTextUtils.inputTextLabelStyle,
+      ),
+      CMEDTextField(
+        'label_type_description'.tr,
+        textEditingController: previousInjuryDescriptionController,
+        //onValidator: onValidator,
+        //onSaved: onSaved,
+        //keyboardType: keyboardType,
+        //inputFormatters: inputFormatters,
+      ),
+
+      const Divider(height: 1,color: CMEDColor.disableColor,),
+
+    ],
+  );
 }

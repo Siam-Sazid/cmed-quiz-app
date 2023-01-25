@@ -41,8 +41,9 @@ class AllergiesInputDialogView extends GetView<MedicalProfileController> {
                     crossAxisAlignment: CrossAxisAlignment.start,
                     mainAxisAlignment: MainAxisAlignment.start,
                     children: [
-                      CMEDRadioButton((data) {
-                          controller.hasAllergiesInMedicine = data.value == 1 ?  true : false;
+                      CMEDRadioButton(
+                        (data) {
+                          controller.hasAllergiesInMedicine = data.value == YesNoEnum.YES.value ?  true : false;
                           controller.showAllergiesInMedicineNameInput.value = controller.hasAllergiesInMedicine!;
                         },
                         [
@@ -80,8 +81,9 @@ class AllergiesInputDialogView extends GetView<MedicalProfileController> {
                     crossAxisAlignment: CrossAxisAlignment.start,
                     mainAxisAlignment: MainAxisAlignment.start,
                     children: [
-                      CMEDRadioButton((data) {
-                          controller.hasAllergiesInPollen = data.value == 1 ?  true : false;
+                      CMEDRadioButton(
+                        (data) {
+                          controller.hasAllergiesInPollen = data.value == YesNoEnum.YES.value ?  true : false;
                         },
                         [
                           MasterDataDTO(labelEn: YesNoEnum.YES.labelEn, value: YesNoEnum.YES.value),
@@ -104,15 +106,16 @@ class AllergiesInputDialogView extends GetView<MedicalProfileController> {
                     crossAxisAlignment: CrossAxisAlignment.start,
                     mainAxisAlignment: MainAxisAlignment.start,
                     children: [
-                      CMEDRadioButton((data) {
-                        controller.hasAllergiesInDust = data.value == 1 ?  true : false;
-                      },
-                          [
-                            MasterDataDTO(labelEn: YesNoEnum.YES.labelEn, value: YesNoEnum.YES.value),
-                            MasterDataDTO(labelEn: YesNoEnum.NO.labelEn, value: YesNoEnum.NO.value)
-                          ],
-                          isHorizontal: true ,
-                          isSelectDefaultValue: controller.hasAllergiesInDust
+                      CMEDRadioButton(
+                        (data) {
+                          controller.hasAllergiesInDust = data.value == YesNoEnum.YES.value ?  true : false;
+                        },
+                        [
+                          MasterDataDTO(labelEn: YesNoEnum.YES.labelEn, value: YesNoEnum.YES.value),
+                          MasterDataDTO(labelEn: YesNoEnum.NO.labelEn, value: YesNoEnum.NO.value)
+                        ],
+                        isHorizontal: true ,
+                        isSelectDefaultValue: controller.hasAllergiesInDust
                       ),
                     ],
                   ),
@@ -128,15 +131,16 @@ class AllergiesInputDialogView extends GetView<MedicalProfileController> {
                     crossAxisAlignment: CrossAxisAlignment.start,
                     mainAxisAlignment: MainAxisAlignment.start,
                     children: [
-                      CMEDRadioButton((data) {
-                        controller.hasAllergiesInMites = data.value == 1 ?  true : false;
-                      },
-                          [
-                            MasterDataDTO(labelEn: YesNoEnum.YES.labelEn, value: YesNoEnum.YES.value),
-                            MasterDataDTO(labelEn: YesNoEnum.NO.labelEn, value: YesNoEnum.NO.value)
-                          ],
-                          isHorizontal: true ,
-                          isSelectDefaultValue: controller.hasAllergiesInMites
+                      CMEDRadioButton(
+                        (data) {
+                          controller.hasAllergiesInMites = data.value == YesNoEnum.YES.value ?  true : false;
+                        },
+                        [
+                          MasterDataDTO(labelEn: YesNoEnum.YES.labelEn, value: YesNoEnum.YES.value),
+                          MasterDataDTO(labelEn: YesNoEnum.NO.labelEn, value: YesNoEnum.NO.value)
+                        ],
+                        isHorizontal: true ,
+                        isSelectDefaultValue: controller.hasAllergiesInMites
                       ),
                     ],
                   ),
@@ -152,16 +156,17 @@ class AllergiesInputDialogView extends GetView<MedicalProfileController> {
                     crossAxisAlignment: CrossAxisAlignment.start,
                     mainAxisAlignment: MainAxisAlignment.start,
                     children: [
-                      CMEDRadioButton((data) {
-                        controller.hasAllergiesInOthers = data.value == 1 ?  true : false;
-                        controller.showAllergiesInOthersNameInput.value = controller.hasAllergiesInOthers!;
-                      },
-                          [
-                            MasterDataDTO(labelEn: YesNoEnum.YES.labelEn, value: YesNoEnum.YES.value),
-                            MasterDataDTO(labelEn: YesNoEnum.NO.labelEn, value: YesNoEnum.NO.value)
-                          ],
-                          isHorizontal: true,
-                          isSelectDefaultValue: controller.hasAllergiesInOthers
+                      CMEDRadioButton(
+                        (data) {
+                          controller.hasAllergiesInOthers = data.value == YesNoEnum.YES.value ?  true : false;
+                          controller.showAllergiesInOthersNameInput.value = controller.hasAllergiesInOthers!;
+                        },
+                        [
+                          MasterDataDTO(labelEn: YesNoEnum.YES.labelEn, value: YesNoEnum.YES.value),
+                          MasterDataDTO(labelEn: YesNoEnum.NO.labelEn, value: YesNoEnum.NO.value)
+                        ],
+                        isHorizontal: true,
+                        isSelectDefaultValue: controller.hasAllergiesInOthers
                       ),
                     ],
                   ),

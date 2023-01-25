@@ -100,9 +100,7 @@ class MedicalProfilePage extends StatelessWidget {
 
                             InkWell(
                               onTap: () => {
-                                CMEDInputDialogs.showChronicDiseasesInputDialog(
-                                    onClickButton: () => {}
-                                ),
+                                CMEDInputDialogs.showChronicDiseasesInputDialog(),
                               },
                               child: Column(
                                 mainAxisAlignment: MainAxisAlignment.start,
@@ -143,9 +141,7 @@ class MedicalProfilePage extends StatelessWidget {
 
                             InkWell(
                               onTap: () => {
-                                CMEDInputDialogs.showPregnancyInputDialog(
-                                    onClickButton: () => {}
-                                ),
+                                CMEDInputDialogs.showPregnancyInputDialog(),
                               },
                               child: Column(
                                 mainAxisAlignment: MainAxisAlignment.start,
@@ -193,9 +189,7 @@ class MedicalProfilePage extends StatelessWidget {
 
                             InkWell(
                               onTap: () => {
-                                CMEDInputDialogs.showInjuriesInputDialog(
-                                    onClickButton: () => {}
-                                ),
+                                CMEDInputDialogs.showInjuriesInputDialog(),
                               },
                               child: Column(
                                 mainAxisAlignment: MainAxisAlignment.start,

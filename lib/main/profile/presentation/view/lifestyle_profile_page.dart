@@ -34,17 +34,7 @@ class LifeStyleProfilePage extends StatelessWidget {
                            children: <Widget>[
                              InkWell(
                                onTap: () => {
-                                 CMEDDropdownDialog.showDropdownListDialog(
-                                     'label_smoking_habits'.tr,
-                                     [
-                                       MasterDataDTO(labelEn: "Yes", value: 1),
-                                       MasterDataDTO(labelEn: "No", value: 0)
-                                     ],
-                                     MasterDataDTO(labelEn: "No", value: 0),
-                                     onItemSelected: (data) {
-                                       //
-                                     }
-                                 ),
+                                 CMEDDropdownDialog.showSmokingHabitsDropdownListDialog(),
                                },
                                child: Column(
                                  mainAxisAlignment: MainAxisAlignment.start,

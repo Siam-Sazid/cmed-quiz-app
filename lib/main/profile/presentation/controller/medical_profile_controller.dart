@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import '../view/current_medication_input_dialog_view.dart';
+import '../view/injuries_input_dialog_view.dart';
+import '../view/surgeries_input_dialog_view.dart';
 import 'i_profile_controller.dart';
 
 class MedicalProfileController extends IProfileController {
@@ -65,6 +67,27 @@ class MedicalProfileController extends IProfileController {
   bool? hasChronicDisability;
   var showChronicDisabilityDurationInput = false.obs;
 
+  //pregnancy
+  bool? hasPregnancy;
+  var showPregnancyInput = false.obs;
+  late TextEditingController pregnancyLMPDateController;
+  late TextEditingController pregnancyEDDNameController;
+
+  //injuries
+  bool? hasPreviousInjuries;
+  var showPreviousInjuriesInput = false.obs;
+  List<TextEditingController> previousInjuryDateControllers = [];
+  List<TextEditingController> previousInjuryTypeControllers = [];
+  List<TextEditingController> previousInjuryDescriptionControllers = [];
+  var previousInjuryFieldWidgets = RxList<Widget>();
+  
+  //surgeries
+  bool? hasSurgeries;
+  var showSurgeriesInput = false.obs;
+  List<TextEditingController> surgeryDateControllers = [];
+  List<TextEditingController> surgeryNameControllers = [];
+  var surgeryFieldWidgets = RxList<Widget>();
+
 
   MedicalProfileController({repository}) : super(repository);
 
@@ -79,9 +102,20 @@ class MedicalProfileController extends IProfileController {
     super.onClose();
     allergiesInMedicineNameController.dispose();
     allergiesInOthersNameController.dispose();
+
     for (var element in currentMedicationMedicineNameControllers) {element.dispose();}
     for (var element in currentMedicationMedicineDoseTypeControllers) {element.dispose();}
     for (var element in currentMedicationMedicineDoseDateControllers) {element.dispose();}
+
+    pregnancyLMPDateController.dispose();
+    pregnancyEDDNameController.dispose();
+
+    for (var element in previousInjuryDateControllers) {element.dispose();}
+    for (var element in previousInjuryTypeControllers) {element.dispose();}
+    for (var element in previousInjuryDescriptionControllers) {element.dispose();}
+
+    for (var element in surgeryDateControllers) {element.dispose();}
+    for (var element in surgeryNameControllers) {element.dispose();}
   }
 
   initData() {
@@ -96,16 +130,38 @@ class MedicalProfileController extends IProfileController {
     currentMedicationMedicineNameControllers.clear();
     currentMedicationMedicineDoseTypeControllers.clear();
     currentMedicationMedicineDoseDateControllers.clear();
-
-    currentMedicationMedicineNameControllers.add(TextEditingController(text: 'hello'));
-    currentMedicationMedicineDoseTypeControllers.add(TextEditingController());
-    currentMedicationMedicineDoseDateControllers.add(TextEditingController());
-    currentMedicationMedicineNameFieldWidgets.add(generateMedicineNameFieldWidget(currentMedicationMedicineNameControllers.last, currentMedicationMedicineDoseTypeControllers.last, currentMedicationMedicineDoseDateControllers.last, UniqueKey(), this));
+    currentMedicationMedicineNameFieldWidgets.clear();
 
     currentMedicationMedicineNameControllers.add(TextEditingController());
     currentMedicationMedicineDoseTypeControllers.add(TextEditingController());
     currentMedicationMedicineDoseDateControllers.add(TextEditingController());
     currentMedicationMedicineNameFieldWidgets.add(generateMedicineNameFieldWidget(currentMedicationMedicineNameControllers.last, currentMedicationMedicineDoseTypeControllers.last, currentMedicationMedicineDoseDateControllers.last, UniqueKey(), this));
+
+    //pregnancy
+    pregnancyLMPDateController = TextEditingController();
+    pregnancyEDDNameController = TextEditingController();
+
+    //injuries
+    previousInjuryDateControllers.clear();
+    previousInjuryTypeControllers.clear();
+    previousInjuryDescriptionControllers.clear();
+    previousInjuryFieldWidgets.clear();
+
+    previousInjuryDateControllers.add(TextEditingController());
+    previousInjuryTypeControllers.add(TextEditingController());
+    previousInjuryDescriptionControllers.add(TextEditingController());
+    previousInjuryFieldWidgets.add(generatePreviousInjuryFieldWidget(previousInjuryDateControllers.last, previousInjuryTypeControllers.last, previousInjuryDescriptionControllers.last, UniqueKey(), this));
+
+
+    //surgery
+    surgeryDateControllers.clear();
+    surgeryNameControllers.clear();
+    surgeryFieldWidgets.clear();
+
+    surgeryDateControllers.add(TextEditingController());
+    surgeryNameControllers.add(TextEditingController());
+    surgeryFieldWidgets.add(generateSurgeryFieldWidget(surgeryDateControllers.last, surgeryNameControllers.last, UniqueKey(), this));
+
   }
 
   String? isRequiredValidator(String? value) {
@@ -143,6 +199,47 @@ class MedicalProfileController extends IProfileController {
     currentMedicationMedicineNameFieldWidgets.removeAt(index);
     currentMedicationMedicineNameControllers.removeAt(index);
     currentMedicationMedicineDoseTypeControllers.removeAt(index);
-    currentMedicationMedicineDoseDateControllers.removeAt(index);
+    currentMedicationMedicineNameFieldWidgets.removeAt(index);
+  }
+
+
+  addPreviousInjuryItemWidget() {
+    previousInjuryDateControllers.add(TextEditingController());
+    previousInjuryTypeControllers.add(TextEditingController());
+    previousInjuryDescriptionControllers.add(TextEditingController());
+    previousInjuryFieldWidgets.add(generatePreviousInjuryFieldWidget(previousInjuryDateControllers.last, previousInjuryTypeControllers.last, previousInjuryDescriptionControllers.last, UniqueKey(), this));
+  }
+
+  removePreviousInjuryItemWidget(uniqueKey) {
+    int index = 0;
+    for (var element in previousInjuryFieldWidgets) {
+      if(element.key == uniqueKey) {
+        break;
+      }
+      index++;
+    }
+    previousInjuryFieldWidgets.removeAt(index);
+    previousInjuryDateControllers.removeAt(index);
+    previousInjuryTypeControllers.removeAt(index);
+    previousInjuryDescriptionControllers.removeAt(index);
+  }
+
+  addSurgeryItemWidget() {
+    surgeryDateControllers.add(TextEditingController());
+    surgeryNameControllers.add(TextEditingController());
+    surgeryFieldWidgets.add(generateSurgeryFieldWidget(surgeryDateControllers.last, surgeryNameControllers.last, UniqueKey(), this));
+  }
+
+  removeSurgeryItemWidget(uniqueKey) {
+    int index = 0;
+    for (var element in surgeryFieldWidgets) {
+      if(element.key == uniqueKey) {
+        break;
+      }
+      index++;
+    }
+    surgeryDateControllers.removeAt(index);
+    surgeryNameControllers.removeAt(index);
+    surgeryFieldWidgets.removeAt(index);
   }
 }
