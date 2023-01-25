@@ -399,7 +399,6 @@ class Languages extends Translations {
           'label_high': 'High',
           'label_stress': 'Stress',
           'label_further_analysis': 'Further Analysis',
-          'label_delete_info': 'Your account is deactivated now. It will be deleted after 30 days. kindly call us to reactive your account.',
           'message_internal_server_error': 'Internal server error',
           'message_no_internet': 'No Internet: Login Fail. Please check your internet connection',
           'message_bad_credential': 'Incorrect User ID or password',
