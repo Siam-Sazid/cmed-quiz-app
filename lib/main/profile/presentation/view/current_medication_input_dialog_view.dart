@@ -17,108 +17,103 @@ class CurrentMedicationInputDialogView extends GetView<MedicalProfileController>
   Widget build(BuildContext context) {
     return Container(
       color: CMEDColor.whiteColor,
-      padding: const EdgeInsets.symmetric(horizontal: 2),
-      child: SingleChildScrollView(
-        padding: const EdgeInsets.symmetric(horizontal: 4),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          mainAxisAlignment: MainAxisAlignment.start,
-          children: [
-            Form(
-              key: controller.formKey,
-              autovalidateMode: AutovalidateMode.onUserInteraction,
+      padding: const EdgeInsets.symmetric(horizontal: 4),
+      child: ListBody(
+        children: [
+          Form(
+            key: controller.formKey,
+            autovalidateMode: AutovalidateMode.onUserInteraction,
+            child: ListBody(
+              children: [
+                const SizedBox(
+                  height: 8.0,
+                ),
+                Text(
+                  'label_current_medications'.tr,
+                  style: CMEDTextUtils.inputTextLabelStyleForProfileTitle,
+                ),
+                CMEDRadioButton(
+                    (data) {
+                      controller.isCurrentMedication = data.value == YesNoEnum.YES.value ?  true : false;
+                      controller.showCurrentMedicationInput.value = controller.isCurrentMedication!;
+                    },
+                    [
+                      MasterDataDTO(labelEn: YesNoEnum.YES.labelEn, value: YesNoEnum.YES.value),
+                      MasterDataDTO(labelEn: YesNoEnum.NO.labelEn, value: YesNoEnum.NO.value)
+                    ],
+                    isHorizontal: true,
+                    isSelectDefaultValue: controller.isCurrentMedication
+                ),
+              ],
+            ),
+          ),
+          const SizedBox(
+            height: 16.0,
+          ),
+
+          Obx(()=>
+            Visibility(
+              visible: controller.showCurrentMedicationInput.isTrue,
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
-                mainAxisAlignment: MainAxisAlignment.start,
+                children: controller.currentMedicationMedicineNameFieldWidgets,
+              ),
+            )
+          ),
+
+          //add more button
+          const SizedBox(
+            height: 8.0,
+          ),
+          Obx(()=>
+            Visibility(
+              visible: controller.showCurrentMedicationInput.isTrue,
+              child: Row(
                 children: [
-                  const SizedBox(
-                    height: 8.0,
-                  ),
-                  Text(
-                    'label_current_medications'.tr,
-                    style: CMEDTextUtils.inputTextLabelStyleForProfileTitle,
-                  ),
-                  Row(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    mainAxisAlignment: MainAxisAlignment.start,
-                    children: [
-                      CMEDRadioButton(
-                          (data) {
-                            controller.isCurrentMedication = data.value == YesNoEnum.YES.value ?  true : false;
-                            controller.showCurrentMedicationInput.value = controller.isCurrentMedication!;
-                          },
-                          [
-                            MasterDataDTO(labelEn: YesNoEnum.YES.labelEn, value: YesNoEnum.YES.value),
-                            MasterDataDTO(labelEn: YesNoEnum.NO.labelEn, value: YesNoEnum.NO.value)
-                          ],
-                          isHorizontal: true,
-                          isSelectDefaultValue: controller.isCurrentMedication
-                      ),
-                    ],
+                  Expanded(
+                    child: Padding(
+                      padding: const EdgeInsets.symmetric(vertical: 0.0, horizontal: 2.0),
+                      child: CMEDWhiteElevatedButton('Add More', () => {
+                        controller.addCurrentMedicationItemWidget(),
+                      }),
+                    ),
                   ),
                 ],
               ),
             ),
-            const SizedBox(
-              height: 16.0,
-            ),
+          ),
 
-            Obx(()=>
-              Visibility(
-                visible: controller.showCurrentMedicationInput.isTrue,
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: controller.currentMedicationMedicineNameFieldWidgets,
-                ),
-              )
-            ),
+          //save button
+          const SizedBox(
+            height: 8.0,
+          ),
+          Row(
+            children: [
+              Expanded(
+                child: Padding(
+                  padding: const EdgeInsets.symmetric(vertical: 0.0, horizontal: 2.0),
+                  child: CMEDWhiteElevatedButton(
+                    'label_save'.tr, () => {
 
-            //add more button
-            const SizedBox(
-              height: 8.0,
-            ),
-            Obx(()=>
-              Visibility(
-                visible: controller.showCurrentMedicationInput.isTrue,
-                child: Row(
-                  children: [
-                    Expanded(
-                      child: Padding(
-                        padding: const EdgeInsets.symmetric(vertical: 0.0, horizontal: 2.0),
-                        child: CMEDWhiteElevatedButton('Add More', () => {
-                          controller.addCurrentMedicationItemWidget(),
-                        }),
-                      ),
-                    ),
-                  ],
-                ),
-              ),
-            ),
-
-            //save button
-            const SizedBox(
-              height: 8.0,
-            ),
-            Row(
-              children: [
-                Expanded(
-                  child: Padding(
-                    padding: const EdgeInsets.symmetric(vertical: 0.0, horizontal: 2.0),
-                    child: CMEDWhiteElevatedButton(
-                      'label_save'.tr, () => {
-
-                      }
-                    ),
+                    }
                   ),
                 ),
-              ],
-            ),
-            const SizedBox(
-              height: 16.0,
-            ),
+              ),
+              const SizedBox(width: 12,),
+              Expanded(
+                child: CMEDWhiteElevatedButton('label_cancel'.tr, () => {
+                  Get.back()
+                },
+                  buttonTextColor: CMEDColor.colorRed,
+                ),
+              ),
+            ],
+          ),
+          const SizedBox(
+            height: 16.0,
+          ),
 
-          ],
-        ),
+        ],
       ),
     );
   }

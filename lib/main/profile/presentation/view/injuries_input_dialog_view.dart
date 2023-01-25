@@ -17,108 +17,102 @@ class InjuriesInputDialogView extends GetView<MedicalProfileController> {
   Widget build(BuildContext context) {
     return Container(
       color: CMEDColor.whiteColor,
-      padding: const EdgeInsets.symmetric(horizontal: 2),
-      child: SingleChildScrollView(
-        padding: const EdgeInsets.symmetric(horizontal: 4),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          mainAxisAlignment: MainAxisAlignment.start,
-          children: [
-            Form(
-              key: controller.formKey,
-              autovalidateMode: AutovalidateMode.onUserInteraction,
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                mainAxisAlignment: MainAxisAlignment.start,
-                children: [
-                  const SizedBox(
-                    height: 8.0,
-                  ),
-                  Text(
-                    'label_previous_injury'.tr,
-                    style: CMEDTextUtils.inputTextLabelStyleForProfileTitle,
-                  ),
-                  Row(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    mainAxisAlignment: MainAxisAlignment.start,
-                    children: [
-                      CMEDRadioButton(
-                          (data) {
-                            controller.hasPreviousInjuries = data.value == YesNoEnum.YES.value ?  true : false;
-                            controller.showPreviousInjuriesInput.value = controller.hasPreviousInjuries!;
-                          },
-                          [
-                            MasterDataDTO(labelEn: YesNoEnum.YES.labelEn, value: YesNoEnum.YES.value),
-                            MasterDataDTO(labelEn: YesNoEnum.NO.labelEn, value: YesNoEnum.NO.value)
-                          ],
-                          isHorizontal: true,
-                          isSelectDefaultValue: controller.hasPreviousInjuries
-                      ),
-                    ],
-                  ),
-                ],
-              ),
-            ),
-            const SizedBox(
-              height: 16.0,
-            ),
-
-            Obx(()=>
-                Visibility(
-                  visible: controller.showPreviousInjuriesInput.isTrue,
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: controller.previousInjuryFieldWidgets,
-                  ),
-                )
-            ),
-
-            //add more button
-            const SizedBox(
-              height: 8.0,
-            ),
-            Obx(()=>
-                Visibility(
-                  visible: controller.showPreviousInjuriesInput.isTrue,
-                  child: Row(
-                    children: [
-                      Expanded(
-                        child: Padding(
-                          padding: const EdgeInsets.symmetric(vertical: 0.0, horizontal: 2.0),
-                          child: CMEDWhiteElevatedButton('Add More', () => {
-                            controller.addPreviousInjuryItemWidget(),
-                          }),
-                        ),
-                      ),
-                    ],
-                  ),
-                ),
-            ),
-
-            //save button
-            const SizedBox(
-              height: 8.0,
-            ),
-            Row(
+      padding: const EdgeInsets.symmetric(horizontal: 4),
+      child: ListBody(
+        children: [
+          Form(
+            key: controller.formKey,
+            autovalidateMode: AutovalidateMode.onUserInteraction,
+            child: ListBody(
               children: [
-                Expanded(
-                  child: Padding(
-                    padding: const EdgeInsets.symmetric(vertical: 0.0, horizontal: 2.0),
-                    child: CMEDWhiteElevatedButton(
-                        'label_save'.tr, () => {
-
-                    }
-                    ),
-                  ),
+                const SizedBox(
+                  height: 8.0,
+                ),
+                Text(
+                  'label_previous_injury'.tr,
+                  style: CMEDTextUtils.inputTextLabelStyleForProfileTitle,
+                ),
+                CMEDRadioButton(
+                    (data) {
+                      controller.hasPreviousInjuries = data.value == YesNoEnum.YES.value ?  true : false;
+                      controller.showPreviousInjuriesInput.value = controller.hasPreviousInjuries!;
+                    },
+                    [
+                      MasterDataDTO(labelEn: YesNoEnum.YES.labelEn, value: YesNoEnum.YES.value),
+                      MasterDataDTO(labelEn: YesNoEnum.NO.labelEn, value: YesNoEnum.NO.value)
+                    ],
+                    isHorizontal: true,
+                    isSelectDefaultValue: controller.hasPreviousInjuries
                 ),
               ],
             ),
-            const SizedBox(
-              height: 16.0,
-            ),
+          ),
+          const SizedBox(
+            height: 16.0,
+          ),
 
-          ],
-        ),
+          Obx(()=>
+              Visibility(
+                visible: controller.showPreviousInjuriesInput.isTrue,
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: controller.previousInjuryFieldWidgets,
+                ),
+              )
+          ),
+
+          //add more button
+          const SizedBox(
+            height: 8.0,
+          ),
+          Obx(()=>
+              Visibility(
+                visible: controller.showPreviousInjuriesInput.isTrue,
+                child: Row(
+                  children: [
+                    Expanded(
+                      child: Padding(
+                        padding: const EdgeInsets.symmetric(vertical: 0.0, horizontal: 2.0),
+                        child: CMEDWhiteElevatedButton('Add More', () => {
+                          controller.addPreviousInjuryItemWidget(),
+                        }),
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+          ),
+
+          //save button
+          const SizedBox(
+            height: 8.0,
+          ),
+          Row(
+            children: [
+              Expanded(
+                child: Padding(
+                  padding: const EdgeInsets.symmetric(vertical: 0.0, horizontal: 2.0),
+                  child: CMEDWhiteElevatedButton('label_save'.tr, () => {
+
+                    }
+                  ),
+                ),
+              ),
+              const SizedBox(width: 12,),
+              Expanded(
+                child: CMEDWhiteElevatedButton('label_cancel'.tr, () => {
+                  Get.back()
+                },
+                  buttonTextColor: CMEDColor.colorRed,
+                ),
+              ),
+            ],
+          ),
+          const SizedBox(
+            height: 16.0,
+          ),
+
+        ],
       ),
     );
   }
@@ -171,22 +165,16 @@ Widget generatePreviousInjuryFieldWidget(
         '${'label_injury_type'.tr}*',
         style: CMEDTextUtils.inputTextLabelStyle,
       ),
-      Row(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        mainAxisAlignment: MainAxisAlignment.start,
-        children: [
-          CMEDRadioButton(
-              (data) {
-                controller.hasAllergiesInMites = data.value == YesNoEnum.YES.value ?  true : false;
-              },
-              [
-                MasterDataDTO(labelEn: YesNoEnum.YES.labelEn, value: YesNoEnum.YES.value),
-                MasterDataDTO(labelEn: YesNoEnum.NO.labelEn, value: YesNoEnum.NO.value)
-              ],
-              isHorizontal: true,
-              isSelectDefaultValue: previousInjuryTypeController.text == 'true'
-          ),
-        ],
+      CMEDRadioButton(
+          (data) {
+            controller.hasAllergiesInMites = data.value == YesNoEnum.YES.value ?  true : false;
+          },
+          [
+            MasterDataDTO(labelEn: YesNoEnum.YES.labelEn, value: YesNoEnum.YES.value),
+            MasterDataDTO(labelEn: YesNoEnum.NO.labelEn, value: YesNoEnum.NO.value)
+          ],
+          isHorizontal: true,
+          isSelectDefaultValue: previousInjuryTypeController.text == 'true'
       ),
 
 

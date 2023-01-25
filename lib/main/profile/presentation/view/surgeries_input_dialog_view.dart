@@ -38,23 +38,17 @@ class SurgeriesInputDialogView extends GetView<MedicalProfileController> {
                     '${'label_surgery'.tr}*',
                     style: CMEDTextUtils.inputTextLabelStyleForProfileTitle,
                   ),
-                  Row(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    mainAxisAlignment: MainAxisAlignment.start,
-                    children: [
-                      CMEDRadioButton(
-                          (data) {
-                            controller.hasSurgeries = data.value == YesNoEnum.YES.value ?  true : false;
-                            controller.showSurgeriesInput.value = controller.hasSurgeries!;
-                          },
-                          [
-                            MasterDataDTO(labelEn: YesNoEnum.YES.labelEn, value: YesNoEnum.YES.value),
-                            MasterDataDTO(labelEn: YesNoEnum.NO.labelEn, value: YesNoEnum.NO.value)
-                          ],
-                          isHorizontal: true,
-                          isSelectDefaultValue: controller.hasSurgeries
-                      ),
-                    ],
+                  CMEDRadioButton(
+                      (data) {
+                        controller.hasSurgeries = data.value == YesNoEnum.YES.value ?  true : false;
+                        controller.showSurgeriesInput.value = controller.hasSurgeries!;
+                      },
+                      [
+                        MasterDataDTO(labelEn: YesNoEnum.YES.labelEn, value: YesNoEnum.YES.value),
+                        MasterDataDTO(labelEn: YesNoEnum.NO.labelEn, value: YesNoEnum.NO.value)
+                      ],
+                      isHorizontal: true,
+                      isSelectDefaultValue: controller.hasSurgeries
                   ),
                 ],
               ),
@@ -109,6 +103,14 @@ class SurgeriesInputDialogView extends GetView<MedicalProfileController> {
 
                       }
                     ),
+                  ),
+                ),
+                const SizedBox(width: 12,),
+                Expanded(
+                  child: CMEDWhiteElevatedButton('label_cancel'.tr, () => {
+                    Get.back()
+                  },
+                    buttonTextColor: CMEDColor.colorRed,
                   ),
                 ),
               ],

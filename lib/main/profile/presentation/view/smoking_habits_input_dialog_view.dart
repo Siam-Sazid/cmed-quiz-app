@@ -84,6 +84,14 @@ class SmokingHabitsInputDialogView extends GetView<LifeStyleProfileController> {
                     ),
                   ),
                 ),
+                SizedBox(width: 12,),
+                Expanded(
+                  child: CMEDWhiteElevatedButton('label_cancel'.tr, () => {
+                    Get.back()
+                  },
+                    buttonTextColor: CMEDColor.colorRed,
+                  ),
+                ),
               ],
             ),
             const SizedBox(
@@ -121,6 +129,7 @@ Widget SmokingHabitsSelectItem({required String label,required int selectedIndex
               ),
             ),
           ),
+
         ],
       ),
     ),

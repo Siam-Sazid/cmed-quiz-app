@@ -4,6 +4,9 @@ import 'package:cmed_user_app_flutter/widget/cmed_white_elevated_button.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:get/get.dart';
+import '../../enum/yes_no_enum.dart';
+import '../../main/masterdata/domain/dto/master_data_dto.dart';
+import '../../main/profile/presentation/controller/medical_profile_controller.dart';
 import '../../main/profile/presentation/view/allergies_input_dialog_view.dart';
 import '../../main/profile/presentation/view/chronic_disaeases_input_dialog_view.dart';
 import '../../main/profile/presentation/view/current_medication_input_dialog_view.dart';
@@ -13,6 +16,7 @@ import '../../main/profile/presentation/view/surgeries_input_dialog_view.dart';
 import '../../utils/color_util.dart';
 
 import '../../utils/text_utils.dart';
+import '../cmed_radio_button.dart';
 
 class CMEDInputDialogs {
   static void showSingleInputDialog(
@@ -147,23 +151,16 @@ class CMEDInputDialogs {
           backgroundColor: Colors.grey.shade100,
           insetPadding: const EdgeInsets.all(16),
           contentPadding: const EdgeInsets.all(8.0),
-          content: Column(
-              mainAxisSize: MainAxisSize.min,
-              children: [
-                Row(
-                  children: [
-                    Expanded(
-                      child: Text('label_allergies'.tr, textAlign: TextAlign.center, style: const TextStyle(color: CMEDColor.primaryColor, fontSize: 14, fontWeight: FontWeight.w700)),
-                    ),
-                    IconButton(icon: const Icon(Icons.close,), onPressed: () {
-                      Get.back();
-                    },)
-                  ],
-                ),
-                Flexible(
-                  child: AllergiesInputDialogView(),
-                ),
-              ]
+          titlePadding: const EdgeInsets.symmetric(horizontal: 4.0, vertical: 8.0),
+          title: Row(
+            children: [
+              Expanded(
+                child: Text('label_allergies'.tr, textAlign: TextAlign.center, style: const TextStyle(color: CMEDColor.primaryColor, fontSize: 14, fontWeight: FontWeight.w700)),
+              )
+            ],
+          ),
+          content: SingleChildScrollView(
+            child: AllergiesInputDialogView(),
           ),
         );
       },
@@ -179,28 +176,22 @@ class CMEDInputDialogs {
           backgroundColor: Colors.grey.shade100,
           insetPadding: const EdgeInsets.all(16),
           contentPadding: const EdgeInsets.all(8.0),
-          content: Column(
-              mainAxisSize: MainAxisSize.min,
-              children: [
-                Row(
-                  children: [
-                    Expanded(
-                      child: Text('label_current_medications'.tr, textAlign: TextAlign.center, style: const TextStyle(color: CMEDColor.primaryColor, fontSize: 14, fontWeight: FontWeight.w700)),
-                    ),
-                    IconButton(icon: const Icon(Icons.close,), onPressed: () {
-                      Get.back();
-                    },)
-                  ],
-                ),
-                Flexible(
-                  child: CurrentMedicationInputDialogView(),
-                ),
-              ]
+          titlePadding: const EdgeInsets.symmetric(horizontal: 4.0, vertical: 8.0),
+          title: Row(
+            children: [
+              Expanded(
+                child: Text('label_current_medications'.tr, textAlign: TextAlign.center, style: const TextStyle(color: CMEDColor.primaryColor, fontSize: 14, fontWeight: FontWeight.w700)),
+              )
+            ],
+          ),
+          content: SingleChildScrollView(
+            child: CurrentMedicationInputDialogView(),
           ),
         );
       },
     );
   }
+
 
   static void showChronicDiseasesInputDialog() {
     showDialog(
@@ -211,29 +202,21 @@ class CMEDInputDialogs {
           backgroundColor: Colors.grey.shade100,
           insetPadding: const EdgeInsets.all(16),
           contentPadding: const EdgeInsets.all(8.0),
-          content: Column(
-              mainAxisSize: MainAxisSize.min,
-              children: [
-                Row(
-                  children: [
-                    Expanded(
-                      child: Text('label_chronic_diseases'.tr, textAlign: TextAlign.center, style: const TextStyle(color: CMEDColor.primaryColor, fontSize: 14, fontWeight: FontWeight.w700)),
-                    ),
-                    IconButton(icon: const Icon(Icons.close,), onPressed: () {
-                      Get.back();
-                    },)
-                  ],
-                ),
-                Flexible(
-                  child: ChronicDiseasesInputDialogView(),
-                ),
-              ]
+          titlePadding: const EdgeInsets.symmetric(horizontal: 4.0, vertical: 8.0),
+          title: Row(
+            children: [
+              Expanded(
+                  child: Text('label_chronic_diseases'.tr, textAlign: TextAlign.center, style: const TextStyle(color: CMEDColor.primaryColor, fontSize: 14, fontWeight: FontWeight.w700))
+              )
+            ],
+          ),
+          content: SingleChildScrollView(
+            child: ChronicDiseasesInputDialogView(),
           ),
         );
       },
     );
   }
-
 
   static void showPregnancyInputDialog() {
     showDialog(
@@ -244,30 +227,21 @@ class CMEDInputDialogs {
           backgroundColor: Colors.grey.shade100,
           insetPadding: const EdgeInsets.all(16),
           contentPadding: const EdgeInsets.all(8.0),
-          content: Column(
-              mainAxisSize: MainAxisSize.min,
-              children: [
-                Row(
-                  children: [
-                    Expanded(
-                      child: Text('label_pregnancy'.tr, textAlign: TextAlign.center, style: const TextStyle(color: CMEDColor.primaryColor, fontSize: 14, fontWeight: FontWeight.w700)),
-                    ),
-                    IconButton(icon: const Icon(Icons.close,), onPressed: () {
-                      Get.back();
-                    },)
-                  ],
-                ),
-                Flexible(
-                  child: PregnancyInputDialogView(),
-                ),
-              ]
+          titlePadding: const EdgeInsets.symmetric(horizontal: 4.0, vertical: 8.0),
+          title: Row(
+            children: [
+              Expanded(
+                 child: Text('label_pregnancy'.tr, textAlign: TextAlign.center, style: const TextStyle(color: CMEDColor.primaryColor, fontSize: 14, fontWeight: FontWeight.w700))
+              )
+            ],
+          ),
+          content: SingleChildScrollView(
+            child: PregnancyInputDialogView(),
           ),
         );
       },
     );
   }
-
-
 
   static void showInjuriesInputDialog() {
     showDialog(
@@ -278,30 +252,21 @@ class CMEDInputDialogs {
           backgroundColor: Colors.grey.shade100,
           insetPadding: const EdgeInsets.all(16),
           contentPadding: const EdgeInsets.all(8.0),
-          content: Column(
-              mainAxisSize: MainAxisSize.min,
-              children: [
-                Row(
-                  children: [
-                    Expanded(
-                      child: Text('label_injuries'.tr, textAlign: TextAlign.center, style: const TextStyle(color: CMEDColor.primaryColor, fontSize: 14, fontWeight: FontWeight.w700)),
-                    ),
-                    IconButton(icon: const Icon(Icons.close,), onPressed: () {
-                      Get.back();
-                    },)
-                  ],
-                ),
-                Flexible(
-                  child: InjuriesInputDialogView(),
-                ),
-              ]
+          titlePadding: const EdgeInsets.symmetric(horizontal: 4.0, vertical: 8.0),
+          title: Row(
+            children: [
+              Expanded(
+                child: Text('label_injuries'.tr, textAlign: TextAlign.center, style: const TextStyle(color: CMEDColor.primaryColor, fontSize: 14, fontWeight: FontWeight.w700)),
+              ),
+            ],
+          ),
+          content: SingleChildScrollView(
+            child: InjuriesInputDialogView(),
           ),
         );
       },
     );
   }
-
-
 
   static void showSurgeriesInputDialog() {
     showDialog(
@@ -312,28 +277,21 @@ class CMEDInputDialogs {
           backgroundColor: Colors.grey.shade100,
           insetPadding: const EdgeInsets.all(16),
           contentPadding: const EdgeInsets.all(8.0),
-          content: Column(
-              mainAxisSize: MainAxisSize.min,
-              children: [
-                Row(
-                  children: [
-                    Expanded(
-                      child: Text('label_surgeries'.tr, textAlign: TextAlign.center, style: const TextStyle(color: CMEDColor.primaryColor, fontSize: 14, fontWeight: FontWeight.w700)),
-                    ),
-                    IconButton(icon: const Icon(Icons.close,), onPressed: () {
-                      Get.back();
-                    },)
-                  ],
-                ),
-                Flexible(
-                  child: SurgeriesInputDialogView(),
-                ),
-              ]
+          titlePadding: const EdgeInsets.symmetric(horizontal: 4.0, vertical: 8.0),
+          title: Row(
+            children: [
+              Expanded(
+                child: Text('label_surgeries'.tr, textAlign: TextAlign.center, style: const TextStyle(color: CMEDColor.primaryColor, fontSize: 14, fontWeight: FontWeight.w700)),
+              )
+            ],
+          ),
+          content: SingleChildScrollView(
+            child: SurgeriesInputDialogView(),
           ),
         );
       },
     );
   }
 
-
 }
+

@@ -180,18 +180,18 @@ class CMEDDropdownDialog {
         return AlertDialog(
           backgroundColor: Colors.grey.shade100,
           insetPadding: const EdgeInsets.all(16),
-          contentPadding: const EdgeInsets.all(8.0),
+          contentPadding: const EdgeInsets.fromLTRB(8.0, 4.0, 8.0, 8.0),
           content: Column(
               mainAxisSize: MainAxisSize.min,
               children: [
                 Row(
                   children: [
                     Expanded(
-                      child: Text('label_smoking_habits'.tr, textAlign: TextAlign.center, style: const TextStyle(color: CMEDColor.primaryColor, fontSize: 14, fontWeight: FontWeight.w700)),
+                      child: Padding(
+                        padding: const EdgeInsets.all(8.0),
+                        child: Text('label_smoking_habits'.tr, textAlign: TextAlign.center, style: const TextStyle(color: CMEDColor.primaryColor, fontSize: 14, fontWeight: FontWeight.w700)),
+                      ),
                     ),
-                    IconButton(icon: const Icon(Icons.close,), onPressed: () {
-                      Get.back();
-                    },)
                   ],
                 ),
                 Flexible(
