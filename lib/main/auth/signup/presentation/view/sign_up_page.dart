@@ -401,10 +401,6 @@ class SignUpPage extends GetView<SignUpController> {
                                   ],
                                 ),
                               ),
-
-                              const SizedBox(
-                                height: 16.0,
-                              ),
                               Padding(
                                 padding: const EdgeInsets.fromLTRB(12.0, 0.0, 12.0, 0.0),
                                 child: InkWell(
@@ -416,9 +412,6 @@ class SignUpPage extends GetView<SignUpController> {
                                     data: 'label_agree_to_terms_and_conditions'.tr,
                                   ),
                                 ),
-                              ),
-                              const SizedBox(
-                                height: 24.0,
                               ),
                               Padding(
                                 padding: const EdgeInsets.fromLTRB(12.0, 0.0, 12.0, 0.0),

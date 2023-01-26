@@ -153,8 +153,8 @@ class Languages extends Translations {
               'Change your current password with new one',
           'label_privacy_policy': 'Privacy Policy',
           'label_agree_to_privacy_policy': '<span style=" font-size:  0.9375em;">I am accepting that, I have read & agreed to the <b style="color:#146F36;">Privacy Policy</b></span>',
-          'label_agree_to_terms_and_conditions': '<span style=" font-size:  1.05em;">By proceeding, you acknowledge that you have read and agree to the  <b style="color:#146F36;">Terms and Conditions</b></span>',
-          'label_subject_to_privacy_policy': '<span style=" font-size:  1.05em;">Use of CMED service is subject to the  <b style="color:#146F36;">Privacy Policy</b></span>',
+          'label_agree_to_terms_and_conditions': '<span style=" font-size:  0.9375em;">By proceeding, you acknowledge that you have read and agree to the  <b style="color:#146F36;">Terms and Conditions</b></span>',
+          'label_subject_to_privacy_policy': '<span style=" font-size:  0.9375em;">Use of CMED service is subject to the  <b style="color:#146F36;">Privacy Policy</b></span>',
           'label_agree_to_the_terms_and_conditions':
               'Agree to the terms & Conditions',
           'label_notification_settings': 'Notification Settings',
@@ -557,8 +557,8 @@ class Languages extends Translations {
               ' বর্তমান পাসওয়ার্ড পরিবর্তন করতে নতুন পাসওয়ার্ড  দিন ',
           'label_privacy_policy': 'গোপনীয়তার নীতি',
           'label_agree_to_privacy_policy': '<span style=" font-size:  0.9375em;">আমি সকল <b style="color:#146F36;">নিয়ম এবং শর্তাবলীতে</b> সম্মতি জ্ঞাপন করছি</span>',
-          'label_subject_to_privacy_policy': '<span style=" font-size:  1.15em;">সুস্বাস্থ্য সেবা গ্রহন এবং ব্যবহার সাপেক্ষে <b style="color:#146F36;">গোপনীয়তা নীতি</b></span>',
-          'label_agree_to_terms_and_conditions': '<span style=" font-size:  1.15em;">পরবর্তী ধাপে এগিয়ে যেতে, আপনি স্বীকার করেছেন যে আপনি <b style="color:#146F36;">শর্তাবলী</b> পড়েছেন এবং সম্মত জ্ঞাপন করছেন</span>',
+          'label_subject_to_privacy_policy': '<span style=" font-size:  0.9375em;">সুস্বাস্থ্য সেবা গ্রহন এবং ব্যবহার সাপেক্ষে <b style="color:#146F36;">গোপনীয়তা নীতি</b></span>',
+          'label_agree_to_terms_and_conditions': '<span style=" font-size:  0.9375em;">পরবর্তী ধাপে এগিয়ে যেতে, আপনি স্বীকার করেছেন যে আপনি <b style="color:#146F36;">শর্তাবলী</b> পড়েছেন এবং সম্মতি জ্ঞাপন করছেন</span>',
           'label_agree_to_the_terms_and_conditions':
               'আমি সকল নিয়ম এবং শর্তাবলীতে সম্মতি জ্ঞাপন করছি',
           'label_notification_settings': 'নোটিফিকেশন সেটিংস',
