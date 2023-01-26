@@ -399,9 +399,8 @@ class Languages extends Translations {
           'label_high': 'High',
           'label_stress': 'Stress',
           'label_further_analysis': 'Further Analysis',
-          'label_delete_info': 'Your account is deactivated now. It will be deleted after 30 days. kindly call us to reactive your account.',
           'message_internal_server_error': 'Internal server error',
-          'message_no_internet': 'No internet. Please check your internet connection',
+          'message_no_internet': 'No Internet: Login Fail. Please check your internet connection',
           'message_bad_credential': 'Incorrect User ID or password',
         },
         'bn_BD': {
@@ -808,7 +807,7 @@ class Languages extends Translations {
           'label_further_analysis': 'আরও বিশ্লেষণ'
               'Feedback save fail. Please check your internet connection and try again later.',
           'message_internal_server_error': 'অভ্যন্তরীণ সার্ভার ত্রুটি',
-          'message_no_internet': 'ইন্টারনেট সংযোগ নেই। অনুগ্রহ করে আপনার ইন্টারনেট সংযোগ দেখে নিন',
+          'message_no_internet': 'লগ-ইন ব্যর্থ. অনুগ্রহ করে আপনার ইন্টারনেট সংযোগ দেখে নিন',
           'message_bad_credential': 'ভুল ইউজার আইডি পাসওয়ার্ড',
 
         },
