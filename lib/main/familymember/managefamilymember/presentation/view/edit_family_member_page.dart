@@ -148,11 +148,7 @@ class EditFamilyMemberPage extends GetView<EditFamilyMemberController> {
                                     padding: const EdgeInsets.symmetric(vertical: 0.0, horizontal: 12),
                                     child: Text(
                                       'label_phone_num'.tr,
-                                      style: const TextStyle(
-                                        fontSize: 14.0,
-                                        color: CMEDColor.blackColor,
-                                        fontWeight: FontWeight.w500,
-                                      ),
+                                      style: CMEDTextUtils.inputTextLabelStyleForProfileTitle,
                                     ),
                                   ),
                                   Padding(
@@ -177,11 +173,7 @@ class EditFamilyMemberPage extends GetView<EditFamilyMemberController> {
                                     padding: const EdgeInsets.symmetric(vertical: 0.0, horizontal: 12),
                                     child: Text(
                                       'label_first_name_for_edit'.tr,
-                                      style: const TextStyle(
-                                        fontSize: 14.0,
-                                        color: CMEDColor.blackColor,
-                                        fontWeight: FontWeight.w500,
-                                      ),
+                                      style: CMEDTextUtils.inputTextLabelStyleForProfileTitle,
                                     ),
                                   ),
                                   Padding(
@@ -204,11 +196,7 @@ class EditFamilyMemberPage extends GetView<EditFamilyMemberController> {
                                     padding: const EdgeInsets.symmetric(vertical: 0.0, horizontal: 12),
                                     child: Text(
                                       'label_last_name'.tr,
-                                      style: const TextStyle(
-                                        fontSize: 14.0,
-                                        color: CMEDColor.blackColor,
-                                        fontWeight: FontWeight.w500,
-                                      ),
+                                      style: CMEDTextUtils.inputTextLabelStyleForProfileTitle,
                                     ),
                                   ),
                                   Padding(
@@ -231,11 +219,7 @@ class EditFamilyMemberPage extends GetView<EditFamilyMemberController> {
                                     padding: const EdgeInsets.symmetric(vertical: 0.0, horizontal: 12),
                                     child: Text(
                                       'label_email_id'.tr,
-                                      style: const TextStyle(
-                                        fontSize: 14.0,
-                                        color: CMEDColor.blackColor,
-                                        fontWeight: FontWeight.w500,
-                                      ),
+                                      style: CMEDTextUtils.inputTextLabelStyleForProfileTitle,
                                     ),
                                   ),
                                   Padding(
@@ -258,11 +242,7 @@ class EditFamilyMemberPage extends GetView<EditFamilyMemberController> {
                                     padding: const EdgeInsets.symmetric(vertical: 0.0, horizontal: 12),
                                     child: Text(
                                       'label_date_of_birth'.tr,
-                                      style: const TextStyle(
-                                        fontSize: 14.0,
-                                        color: CMEDColor.blackColor,
-                                        fontWeight: FontWeight.w600,
-                                      ),
+                                      style: CMEDTextUtils.inputTextLabelStyleForProfileTitle,
                                     ),
                                   ),
                                   Padding(
@@ -300,11 +280,7 @@ class EditFamilyMemberPage extends GetView<EditFamilyMemberController> {
                                     padding: const EdgeInsets.symmetric(vertical: 0.0, horizontal: 12),
                                     child: Text(
                                       'label_gender'.tr,
-                                      style: const TextStyle(
-                                        fontSize: 14.0,
-                                        color: CMEDColor.blackColor,
-                                        fontWeight: FontWeight.w600,
-                                      ),
+                                      style: CMEDTextUtils.inputTextLabelStyleForProfileTitle,
                                     ),
                                   ),
                                   const SizedBox(
@@ -325,11 +301,7 @@ class EditFamilyMemberPage extends GetView<EditFamilyMemberController> {
                                     padding: const EdgeInsets.symmetric(vertical: 0.0, horizontal: 12),
                                     child: Text(
                                       'label_relationship'.tr,
-                                      style: const TextStyle(
-                                        fontSize: 14.0,
-                                        color: CMEDColor.blackColor,
-                                        fontWeight: FontWeight.w600,
-                                      ),
+                                      style: CMEDTextUtils.inputTextLabelStyleForProfileTitle,
                                     ),
                                   ),
                                   const SizedBox(
