@@ -795,7 +795,7 @@ class Languages extends Translations {
           'label_powered_by': 'পাওয়ার্ড বাই',
           'label_app_version': 'অ্যাপ সংস্করণ',
           'label_dont_you_need_more_help':
-              'আপনার আর কোন সাহায্যের প্রয়োজন আছে?',
+              'আপনার কি আর সাহায্যের প্রয়োজন আছে?',
           'label_average_heart_rate': 'হার্টরেট',
           'label_bradycardia': ' ব্র্যাডিকার্ডিয়া',
           'label_roughly_normal': 'প্রায় স্বাভাবিক',
