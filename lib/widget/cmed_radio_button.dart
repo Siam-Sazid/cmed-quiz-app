@@ -2,7 +2,10 @@ import 'package:cmed_user_app_flutter/main/masterdata/domain/dto/master_data_dto
 import 'package:cmed_user_app_flutter/utils/color_util.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
+import 'package:get_storage/get_storage.dart';
 import 'package:group_radio_button/group_radio_button.dart';
+
+import '../prefkey/pref_key.dart';
 
 class CMEDRadioButton extends StatefulWidget {
   Function onSelectedItem;
@@ -20,6 +23,7 @@ class CMEDRadioButton extends StatefulWidget {
 
 class _CMEDRadioButtonState extends State<CMEDRadioButton> {
   MasterDataDTO? _selectedValue;
+  String label = '';
 
   @override
   Widget build(BuildContext context) {
@@ -32,6 +36,8 @@ class _CMEDRadioButtonState extends State<CMEDRadioButton> {
     } else {
       _selectedValue??=MasterDataDTO(labelEn: '',value: -1);
     }
+
+
 
     return RadioGroup<MasterDataDTO>.builder(
       direction: widget.isHorizontal ?? false ? Axis.horizontal : Axis.vertical,
@@ -47,7 +53,9 @@ class _CMEDRadioButtonState extends State<CMEDRadioButton> {
       items: widget.radioItems,
       textStyle: const TextStyle(fontSize: 14, color: CMEDColor.blackColor),
       itemBuilder: (item) => RadioButtonBuilder(
-        item.labelEn ?? '',
+        (GetStorage().read(PrefKey.keyIsEnglishLanguageSelected) ?? true)
+        ? item.labelEn ?? ''
+        : item.labelBn ?? item.labelEn ?? '',
       ),
       activeColor: CMEDColor.primaryColor,
     );

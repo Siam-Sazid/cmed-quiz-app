@@ -15,7 +15,7 @@ class CMEDTextUtils {
   static var inputTextLabelStyleForProfileTitle = const TextStyle(
     color: CMEDColor.textFieldTextColor,
     fontSize: 14,
-    fontWeight: FontWeight.w600,
+    fontWeight: FontWeight.w700,
   );
   static var inputTextLabelStyleForProfileValue = const TextStyle(
     color: CMEDColor.textFieldTextColor,
