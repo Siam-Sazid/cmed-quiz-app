@@ -428,7 +428,7 @@ class Languages extends Translations {
           'label_prescription_date': 'প্রেসক্রিপশনের তারিখ',
           'hind_prescription_date': 'প্রেসক্রিপশনের তারিখ লিখুন',
           'label_description': 'বিস্তারিত',
-          'label_prescription': 'প্রেস্ক্রিপশন',
+          'label_prescription': 'প্রেসক্রিপশন',
           'report_description': 'রিপোর্টের বিস্তারিত',
           'report_date': 'রিপোর্টের তারিখ',
           'input_label_systolic_bp': 'সিস্টোলিক বিপি লিখুন',

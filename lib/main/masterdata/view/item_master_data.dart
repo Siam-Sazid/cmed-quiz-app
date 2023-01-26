@@ -1,8 +1,10 @@
 import 'package:cmed_user_app_flutter/base/base_stateful_widget.dart';
 import 'package:flutter/material.dart';
 
+import '../../../prefkey/pref_key.dart';
 import '../../../utils/color_util.dart';
 import '../../../utils/text_utils.dart';
+import '../../sidemenu/menu_dashboard_page.dart';
 import '../domain/dto/master_data_dto.dart';
 
 class ItemMasterData extends BaseStatefulWidget {
@@ -45,7 +47,7 @@ class _ItemMasterDataState extends State<ItemMasterData> {
               child: Padding(
                 padding: const EdgeInsets.all(1.0),
                 child: Text(
-                  widget.item.labelEn ?? '',
+                  getStorage.read(PrefKey.keyIsEnglishLanguageSelected)??true ? widget.item.labelEn ?? '' : widget.item.labelBn ?? '',
                   style: CMEDTextUtils.listItemTextStyle,
                   textAlign: TextAlign.center,
                 ),

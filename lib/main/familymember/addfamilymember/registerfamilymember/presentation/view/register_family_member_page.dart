@@ -5,7 +5,9 @@ import 'package:cmed_user_app_flutter/widget/cmed_header_with_back_without_usern
 import 'package:cmed_user_app_flutter/widget/cmed_radio_button.dart';
 import 'package:cmed_user_app_flutter/widget/marquee_widget.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_html/flutter_html.dart';
 import 'package:get/get.dart';
+import '../../../../../../prefkey/pref_key.dart';
 import '../../../../../../utils/color_util.dart';
 import '../../../../../../utils/url_utils.dart';
 import '../../../../../../widget/cmed_checkbox.dart';
@@ -15,6 +17,7 @@ import '../../../../../../widget/cmed_text_field_read_only.dart';
 import '../../../../../../widget/cmed_white_elevated_button.dart';
 import '../../../../../../widget/dialog/cmed_dropdown_dialog.dart';
 import '../../../../../home/presentation/view/home_page.dart';
+import '../../../../../sidemenu/menu_dashboard_page.dart';
 import '../controller/register_family_member_controller.dart';
 
 class RegisterFamilyMemberPage extends GetView<RegisterFamilyMemberController> {
@@ -111,7 +114,7 @@ class RegisterFamilyMemberPage extends GetView<RegisterFamilyMemberController> {
 
                           Obx(() => Padding(
                                 padding: const EdgeInsets.symmetric(horizontal: 12.0),
-                                child: CMEDDropdownItemView(controller.gender.value.labelEn ?? 'label_gender'.tr, () {
+                                child: CMEDDropdownItemView((getStorage.read(PrefKey.keyIsEnglishLanguageSelected)??true ? controller.gender.value.labelEn : controller.gender.value.labelBn) ?? 'label_gender'.tr, () {
                                   CMEDDropdownDialog.showDropdownListDialog('label_gender'.tr, controller.genderList, controller.gender.value, onItemSelected: (MasterDataDTO data) {
                                     controller.gender.value = data;
                                   });
@@ -123,7 +126,7 @@ class RegisterFamilyMemberPage extends GetView<RegisterFamilyMemberController> {
 
                           Obx(() => Padding(
                                 padding: const EdgeInsets.symmetric(horizontal: 12.0),
-                                child: CMEDDropdownItemView(controller.bloodGroup.value.labelEn ?? 'label_blood_group'.tr, () {
+                                child: CMEDDropdownItemView((getStorage.read(PrefKey.keyIsEnglishLanguageSelected)??true ? controller.bloodGroup.value.labelEn : controller.bloodGroup.value.labelBn) ?? 'label_blood_group'.tr, () {
                                   CMEDDropdownDialog.showDropdownListDialog('label_blood_group'.tr, controller.bloodGroupList!, controller.bloodGroup.value, onItemSelected: (MasterDataDTO data) {
                                     controller.bloodGroup.value = data;
                                     debugPrint("value: ${data.value}");
@@ -167,7 +170,7 @@ class RegisterFamilyMemberPage extends GetView<RegisterFamilyMemberController> {
                                         debugPrint("data:$data");
                                         controller.diabetic = data.value;
                                       },
-                                      [MasterDataDTO(labelEn: "Yes", value: 1), MasterDataDTO(labelEn: "No", value: 0)],
+                                      [MasterDataDTO(labelEn: "Yes", labelBn: "হ্যা", value: 1), MasterDataDTO(labelEn: "No", labelBn: "না", value: 0)],
                                       isHorizontal: true,
                                       selectedItemPosition: 1,
                                     ),
@@ -211,7 +214,7 @@ class RegisterFamilyMemberPage extends GetView<RegisterFamilyMemberController> {
                                         debugPrint("data:$data");
                                         controller.hypertensive = data.value;
                                       },
-                                      [MasterDataDTO(labelEn: "Yes", value: 1), MasterDataDTO(labelEn: "No", value: 0)],
+                                      [MasterDataDTO(labelEn: "Yes", labelBn: "হ্যা", value: 1), MasterDataDTO(labelEn: "No", labelBn: "না", value: 0)],
                                       isHorizontal: true,
                                       selectedItemPosition: 1,
                                     ),
@@ -220,70 +223,63 @@ class RegisterFamilyMemberPage extends GetView<RegisterFamilyMemberController> {
                               ),
                             ),
                           ),
-
                           Padding(
-                            padding: const EdgeInsets.fromLTRB(12.0, 0.0, 12.0, 0.0),
-                            child: CMEDCheckbox(
-                              false,
-                              label: 'label_agree_to_term_condition'.tr,
-                              textColor: CMEDColor.primaryColor,
-                              textSize: 16,
-                              onChecked: (checked) {
-                                controller.isTermConditionAccepted.value = checked;
-                              },
+                            padding:
+                            const EdgeInsets.fromLTRB(4.0, 0.0, 8.0, 0.0),
+                            child: Row(
+                              crossAxisAlignment: CrossAxisAlignment.center,
+                              mainAxisAlignment: MainAxisAlignment.center,
+                              children: [
+                                CMEDCheckbox(
+                                  controller.isTermConditionAccepted.value,
+                                  textColor: CMEDColor.primaryColor,
+                                  textSize: 14,
+                                  onChecked: (checked) {
+                                    controller.isTermConditionAccepted.value =
+                                        checked;
+                                  },
+                                ),
+                                Expanded(
+                                  child: InkWell(
+                                    onTap: () {
+                                      UrlUtils.launchURL(
+                                          UrlUtils.TERM_CONDITION_AND_POLICY_URL);
+                                    },
+                                    child: Html(
+                                      data: 'label_agree_to_privacy_policy'.tr,
+                                    ),
+                                  ),
+                                  /*child: TextButton(
+                                child: Text('label_agree_to_privacy_policy'.tr),
+                                onPressed: () {
+                                  Get.toNamed(PrivacyPolicyPage.PATH);
+                                },
+                              )*/
+                                )
+                              ],
                             ),
                           ),
-
-                          const SizedBox(
-                            height: 16.0,
-                          ),
-
-                          InkWell(
-                            onTap: () {
-                              UrlUtils.launchURL(UrlUtils.TERM_CONDITION_AND_POLICY_URL);
-                            },
-                            child: Padding(
-                              padding: const EdgeInsets.fromLTRB(20.0, 0.0, 32.0, 0.0),
-                              child: RichText(
-                                text: const TextSpan(
-                                  text: 'By proceeding, you acknowledge that you have read and agree to the ',
-                                  style: TextStyle(
-                                    color: CMEDColor.blackColor,
-                                    fontSize: 16.0,
-                                  ),
-                                  /*defining default style is optional */
-                                  children: <TextSpan>[
-                                    TextSpan(text: 'Terms and Conditions', style: TextStyle(fontWeight: FontWeight.bold, color: CMEDColor.primaryColor, fontSize: 16.0)),
-                                  ],
-                                ),
+                          Padding(
+                            padding: const EdgeInsets.fromLTRB(12.0, 0.0, 12.0, 0.0),
+                            child: InkWell(
+                              onTap: () {
+                                UrlUtils.launchURL(
+                                    UrlUtils.TERM_CONDITION_AND_POLICY_URL);
+                              },
+                              child: Html(
+                                data: 'label_agree_to_terms_and_conditions'.tr,
                               ),
                             ),
                           ),
-
-                          const SizedBox(
-                            height: 24.0,
-                          ),
-
-                          InkWell(
-                            onTap: () {
-                              UrlUtils.launchURL(UrlUtils.TERM_CONDITION_AND_POLICY_URL);
-                            },
-                            child: Center(
-                              child: Padding(
-                                padding: const EdgeInsets.fromLTRB(20.0, 0.0, 48.0, 0.0),
-                                child: RichText(
-                                  text: const TextSpan(
-                                    text: 'Use of CMED service is subject to the ',
-                                    style: TextStyle(
-                                      color: CMEDColor.blackColor,
-                                      fontSize: 16.0,
-                                    ),
-                                    /*defining default style is optional */
-                                    children: <TextSpan>[
-                                      TextSpan(text: 'Privacy policy', style: TextStyle(fontWeight: FontWeight.bold, color: CMEDColor.primaryColor, fontSize: 16.0)),
-                                    ],
-                                  ),
-                                ),
+                          Padding(
+                            padding: const EdgeInsets.fromLTRB(12.0, 0.0, 12.0, 0.0),
+                            child: InkWell(
+                              onTap: () {
+                                UrlUtils.launchURL(
+                                    UrlUtils.TERM_CONDITION_AND_POLICY_URL);
+                              },
+                              child: Html(
+                                data: 'label_subject_to_privacy_policy'.tr,
                               ),
                             ),
                           ),
@@ -299,7 +295,7 @@ class RegisterFamilyMemberPage extends GetView<RegisterFamilyMemberController> {
                                       children: [
                                         Expanded(
                                           child: CMEDWhiteElevatedButton(
-                                            'Registration',
+                                            'label_register'.tr,
                                             () => {
                                               controller.registerFamilyMember(),
                                             },

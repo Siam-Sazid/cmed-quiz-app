@@ -81,7 +81,7 @@ class RegisterFamilyMemberController extends ManageFamilyMemberController {
   _generateGenderList() {
     try {
       for (GenderEnum g in GenderEnum.values) {
-        genderList.add(MasterDataDTO(value: g.value, labelEn: g.genderFull, isSelected: false));
+        genderList.add(MasterDataDTO(value: g.value, labelEn: g.genderFull, labelBn: g.genderFullBn, isSelected: false));
       }
     } catch (e) {
       debugPrint("e:$e");

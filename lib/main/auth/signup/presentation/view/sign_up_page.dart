@@ -10,6 +10,7 @@ import 'package:flutter_html/flutter_html.dart';
 import 'package:get/get.dart';
 
 import '../../../../../enum/yes_no_enum.dart';
+import '../../../../../prefkey/pref_key.dart';
 import '../../../../../utils/color_util.dart';
 import '../../../../../utils/url_utils.dart';
 import '../../../../../widget/cmed_checkbox.dart';
@@ -19,6 +20,7 @@ import '../../../../../widget/cmed_white_elevated_button.dart';
 import '../../../../../widget/dialog/cmed_dropdown_dialog.dart';
 import '../../../../../widget/marquee_widget.dart';
 import '../../../../familymember/addfamilymember/presentation/view/add_family_member_page.dart';
+import '../../../../sidemenu/menu_dashboard_page.dart';
 import '../../../forgot-password/presentation/view/verification_code_page.dart';
 
 class SignUpPage extends GetView<SignUpController> {
@@ -228,7 +230,7 @@ class SignUpPage extends GetView<SignUpController> {
                                     padding: const EdgeInsets.symmetric(
                                         horizontal: 12.0),
                                     child: CMEDDropdownItemView(
-                                        controller.gender.value.labelEn ??
+                                        (getStorage.read(PrefKey.keyIsEnglishLanguageSelected)??true ? controller.gender.value.labelEn : controller.gender.value.labelBn) ??
                                             'label_gender_required'.tr, () {
                                       CMEDDropdownDialog.showDropdownListDialog(
                                           'label_gender'.tr,
@@ -246,7 +248,7 @@ class SignUpPage extends GetView<SignUpController> {
                                     padding: const EdgeInsets.symmetric(
                                         horizontal: 12.0),
                                     child: CMEDDropdownItemView(
-                                        controller.bloodGroup.value.labelEn ??
+                                        (getStorage.read(PrefKey.keyIsEnglishLanguageSelected)??true ? controller.bloodGroup.value.labelEn : controller.bloodGroup.value.labelBn) ??
                                             'label_blood_group_required'.tr,
                                         () {
                                       CMEDDropdownDialog.showDropdownListDialog(
