@@ -1,5 +1,6 @@
 import 'dart:convert';
 import 'dart:io';
+import 'dart:math';
 
 import 'package:cmed_user_app_flutter/main/notification/domain/dto/notification_dto.dart';
 import 'package:firebase_messaging/firebase_messaging.dart';
@@ -22,34 +23,27 @@ class MessageArguments {
 
 void processNotification(RemoteMessage message) {
   debugPrint(message.data.toString());
-  var measurementNotification = NotificationDTO(
-    title: message.data['TITLE'],
-    description: message.data['BODY'],
-    type: message.data['TRIGGER'],
-    titleIconUrl: message.data['imageUrl'],
-  );
-  var labReportPrescriptionNotification = NotificationDTO(
-    title: message.data['TITLE'],
-    description: message.data['BODY'],
-    type: message.data['TRIGGER'],
-    titleIconUrl: message.data['imageUrl'],
-  );
-  var notification = NotificationDTO(
-    id: int.parse(message.data['PUSH_NOTIFICATION_ID'] ?? '-1'),
-    title: message.data['TITLE'],
-    description: message.data['BODY'],
-    titleIconUrl: message.data['IMAGE_URL'],
-  );
 
-  if (notification.id == -1) {
-    if (labReportPrescriptionNotification.type == "LAB_REPORT_UPLOAD" || labReportPrescriptionNotification.type == "PRESCRIPTION_CREATE") {
-      showFlutterNotification(labReportPrescriptionNotification);
-    } else {
-      showFlutterNotification(measurementNotification);
-    }
+  var notification = NotificationDTO(
+    id: getId(message),
+    title: message.data['TITLE'],
+    description: message.data['BODY'],
+    type: message.data['TRIGGER'],
+    titleIconUrl: message.data['imageUrl'],
+  );
+  showFlutterNotification(notification);
+}
+
+getId(RemoteMessage message) {
+  var id;
+  if(message.data.containsKey('BUNDLE_ID')) {
+    id = message.data['BUNDLE_ID'];
+  } else if(message.data.containsKey('PUSH_NOTIFICATION_ID')) {
+    id = message.data['PUSH_NOTIFICATION_ID'];
   } else {
-    showFlutterNotification(notification);
+    id = Random();
   }
+  return int.parse(id);
 }
 
 Future<String?> networkImageToBase64(String? imageUrl) async {
