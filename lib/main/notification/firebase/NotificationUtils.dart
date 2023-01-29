@@ -38,10 +38,12 @@ getId(RemoteMessage message) {
   var id;
   if(message.data.containsKey('BUNDLE_ID')) {
     id = message.data['BUNDLE_ID'];
+  } else if(message.data.containsKey('PRESCRIPTION_ID')) {
+    id = message.data['PRESCRIPTION_ID'];
   } else if(message.data.containsKey('PUSH_NOTIFICATION_ID')) {
     id = message.data['PUSH_NOTIFICATION_ID'];
   } else {
-    id = Random();
+    id = Random().nextInt(99).toString();
   }
   return int.parse(id);
 }
