@@ -182,9 +182,12 @@ class MeasurementDTO extends BaseDTO {
       List<MeasurementDTO>.from(list.map((x) => MeasurementDTO.fromJson(x)));
 
   getStatus() {
-    if(getStorage.read(PrefKey.keyIsEnglishLanguageSelected)) {
+    if(getStorage.read(PrefKey.keyIsEnglishLanguageSelected) == null) {
       return result?.status;
-    } else {
+    }else if(getStorage.read(PrefKey.keyIsEnglishLanguageSelected)){
+      return result?.status;
+    }
+    else {
       return result?.statusBn;
     }
   }
