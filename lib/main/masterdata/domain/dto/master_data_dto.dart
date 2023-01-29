@@ -46,10 +46,14 @@ class MasterDataDTO extends BaseDTO {
   static List<MasterDataDTO> listFromJson(list) => List<MasterDataDTO>.from(list.map((x) => MasterDataDTO.fromJson(x)));
 
   getLabel() {
-    if(getStorage.read(PrefKey.keyIsEnglishLanguageSelected)) {
+    if(getStorage.read(PrefKey.keyIsEnglishLanguageSelected) == null) {
       return labelEn;
-    } else {
+    } else if(getStorage.read(PrefKey.keyIsEnglishLanguageSelected)){
+      return labelEn;
+    }
+    else {
       return labelBn;
     }
   }
+
 }
