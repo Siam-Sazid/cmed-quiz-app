@@ -172,7 +172,7 @@ class _HeightInputDialogViewState extends State<HeightInputDialogView> {
                                 child: CMEDTextField('input_label_hint_height_inch'.tr,
                                     textEditingController: widget.heightInchController,
                                     keyboardType: TextInputType.number,
-                                    inputFormatters: [FilteringTextInputFormatter.digitsOnly],
+                                    inputFormatters: [FilteringTextInputFormatter.allow(RegExp(r'^\d+\.?\d{0,2}'))],
                                     onSaved: widget.onInchSaved,
                                     onValidator: widget.onInchValidator),
                               ),
