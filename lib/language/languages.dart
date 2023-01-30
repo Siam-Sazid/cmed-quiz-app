@@ -79,7 +79,6 @@ class Languages extends Translations {
           'label_cancel': 'Cancel',
           'label_dialog_call_doctor': 'Are you sure you want to call a doctor?',
           'label_dialog_logout': 'Do you want to logout?',
-          'label_dialog_exit_app': 'Don\'t you need more help?',
           'label_screening_report': 'Screening Report',
           'label_service_date': 'Service Date: ',
           'label_body_temperature': 'Body Temperature',
@@ -100,6 +99,12 @@ class Languages extends Translations {
           'label_last_name_required': 'Last Name*',
           'label_date_of_birth': 'Date of Birth',
           'label_year_month_day': 'Year/ Month/ Day*',
+          'label_year': 'Year',
+          'label_month': 'Month',
+          'label_day': 'Day',
+          'label_y': 'Y',
+          'label_m': 'M',
+          'label_d': 'D',
           'label_gender': 'Gender',
           'label_gender_required': 'Gender*',
           'label_blood_group': 'Blood Group',
@@ -177,6 +182,7 @@ class Languages extends Translations {
           'label_medical': 'Medical',
           'label_life_style': 'LifeStyle',
           'label_relationship': 'Relationship',
+          'error_relationship': 'Please select relationship',
           'label_age': 'Age',
           'label_member': 'Member',
           'label_24_7': '(24/7)',
@@ -384,8 +390,7 @@ class Languages extends Translations {
           'label_appointments': 'Appointments',
           'label_you_will_access_following':
               'You will loose access to everything from your Susastho account, including the following:',
-          'label_once_the_deletion_process_begins':
-              'Once the deletion process begins, you won’t be able to reactive your account or retrieve any data or information.',
+          'label_once_the_deletion_process_begins': 'Once the deletion process begins, you won’t be able to reactive your account or retrieve any data or information.',
           'label_Are_you_sure_delete_your_account':
               'Are you sure? This will permanently delete your CMED account',
           'label_powered_by': 'Powered By',
@@ -480,7 +485,6 @@ class Languages extends Translations {
           'label_dialog_call_doctor':
               'আপনি কি নিশ্চিত যে আপনি  ডাক্তারের সাথে কথা বলতে চান?',
           'label_dialog_logout': 'আপনি লগআউট করতে চান?',
-          'label_dialog_exit_app': 'আপনার কি আর সাহার্যের প্রয়োজন আছে?',
           'label_screening_report': 'স্ক্রিনিং রিপোর্ট',
           'label_service_date': 'সেবা গ্রহনের তারিখঃ ',
           'label_body_temperature': 'শরীরের তাপমাত্রা',
@@ -500,6 +504,12 @@ class Languages extends Translations {
           'label_last_name_required': 'নামের শেষাংশ*',
           'label_date_of_birth': 'জন্ম তারিখ',
           'label_year_month_day': 'বছর/ মাস/ দিন*',
+          'label_year': 'বছর',
+          'label_month': 'মাস',
+          'label_day': 'দিন',
+          'label_y': 'ব',
+          'label_m': 'ম',
+          'label_d': 'দ',
           'label_gender': 'লিঙ্গ',
           'label_gender_required': 'লিঙ্গ*',
           'label_blood_group': 'রক্তের গ্রুপ',
@@ -579,6 +589,7 @@ class Languages extends Translations {
           'label_medical': 'মেডিকেল',
           'label_life_style': 'জীবনধারা',
           'label_relationship': 'সম্পর্ক',
+          'error_relationship': 'সম্পর্ক নির্বাচন করুন।',
           'label_age': 'বয়স',
           'label_member': 'সদস্য',
           'label_24_7': 'করুন (২৪/৭)',
@@ -617,7 +628,7 @@ class Languages extends Translations {
           'label_ambulance': 'অ্যাম্বুল্যান্স',
           'label_store_health_record': 'স্বাস্থ্য তথ্য জমা করুন',
           'label_manually_enter_your_health_data':
-              'মানুয়াললি আপনার স্বাস্থ্য তথ্য প্রদান করুন',
+              'ম্যানুয়ালি আপনার স্বাস্থ্য তথ্য প্রদান করুন',
           'label_referral_id': 'রেফারাল আইডি',
           'label_prescription_id': 'প্রেসক্রিপশন আইডি',
           'label_prescribed': 'প্রেসক্রাইবড্‌',
@@ -655,7 +666,7 @@ class Languages extends Translations {
           'label_food_preference': 'পছন্দনীয় খাদ্য',
           'label_search_by_doctors_name': 'ডাক্তারের নাম দ্বারা সার্চ করুন',
           'label_filter_by_doctors_name': 'ডাক্তারের নাম দ্বারা ফিল্টার করুন',
-          'error_message_empty_field': 'অবশ্যক।',
+          'error_message_empty_field': 'আবশ্যক।',
           'error_message_invalid_data': 'সঠিক তথ্য দিন।',
           'error_message_invalid_email':
               'অনুগ্রহ করে আপনার সঠিক ইমেইল ​​আইডি দিন।',
@@ -791,8 +802,7 @@ class Languages extends Translations {
           'label_appointments': 'অ্যাপয়েন্টমেন্ট',
           'label_you_will_access_following':
               'আপনি আপনার সুস্বাস্থ্য অ্যাকাউন্ট থেকে নিম্নলিখিত তথ্য সহ সবকিছুর অধিকার হারাবেন:',
-          'label_once_the_deletion_process_begins':
-              'একবার ডিলিট প্রক্রিয়া শুরু হলে, আপনি আপনার অ্যাকাউন্ট পুনরায় সচল করতে বা কোনো তথ্য পুনরুদ্ধার করতে পারবেন না।',
+          'label_once_the_deletion_process_begins': 'একবার ডিলিট প্রক্রিয়া শুরু হলে, আপনি আপনার অ্যাকাউন্ট পুনরায় সচল করতে বা কোনো তথ্য পুনরুদ্ধার করতে পারবেন না।',
           'label_Are_you_sure_delete_your_account':
               'আপনি কি নিশ্চিত? এটি স্থায়ীভাবে আপনার সুস্বাস্থ্য অ্যাকাউন্ট ডিলিট করে ফেলবে',
           'label_powered_by': 'পাওয়ার্ড বাই',

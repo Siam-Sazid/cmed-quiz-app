@@ -2,6 +2,7 @@ import 'package:age_calculator/age_calculator.dart';
 import 'package:date_format/date_format.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_cupertino_date_picker_fork/flutter_cupertino_date_picker_fork.dart';
+import 'package:get/get.dart';
 import 'package:intl/intl.dart';
 
 class CustomDateUtils {
@@ -21,16 +22,16 @@ class CustomDateUtils {
     DateTime dateTime = DateTime.fromMillisecondsSinceEpoch(timeInMilliseconds);
 
     var age = "";
-    "${AgeCalculator.age(dateTime).years}Y ${AgeCalculator.age(dateTime).months}M ${AgeCalculator.age(dateTime).days}D";
+    "${AgeCalculator.age(dateTime).years}${'label_y'.tr} ${AgeCalculator.age(dateTime).months}${'label_m'.tr} ${AgeCalculator.age(dateTime).days}${'label_d'.tr}";
 
     if(AgeCalculator.age(dateTime).years > 0) {
-      age += "${AgeCalculator.age(dateTime).years}Y";
+      age += "${AgeCalculator.age(dateTime).years}${'label_y'.tr}";
     }
     if(AgeCalculator.age(dateTime).months > 0) {
-      age += " ${AgeCalculator.age(dateTime).months}M";
+      age += " ${AgeCalculator.age(dateTime).months}${'label_m'.tr}";
     }
     if(AgeCalculator.age(dateTime).days > 0 || age.isEmpty) {
-      age += " ${AgeCalculator.age(dateTime).days}D";
+      age += " ${AgeCalculator.age(dateTime).days}${'label_d'.tr}";
     }
 
     return age.trim();

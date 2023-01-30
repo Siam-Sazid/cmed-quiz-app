@@ -37,6 +37,7 @@ class FamilyMemberRepository extends IFamilyMemberBaseRepository {
   }
 
   logout() async {
+    var language = getStorage.read(PrefKey.keyIsEnglishLanguageSelected);
     getStorage.write(PrefKey.keyIsLoggedIn, false);
     getStorage.write(PrefKey.keyAccessToken, '');
     getStorage.write(PrefKey.keyRefreshToken, '');
@@ -49,9 +50,11 @@ class FamilyMemberRepository extends IFamilyMemberBaseRepository {
     getStorage.remove(PrefKey.keySavedCompanyDTO);
     getStorage.remove(PrefKey.keyIsDoNotAskAgain);
     getStorage.remove(PrefKey.keyIsDarkTheme);
-    await getStorage.erase();
-    Future.delayed(Duration.zero, () async {
-      Get.offAllNamed(LoginPage.PATH);
+    await getStorage.erase().then((value) {
+      getStorage.write(PrefKey.keyIsEnglishLanguageSelected, language);
+      Future.delayed(Duration.zero, () async {
+        Get.offAllNamed(LoginPage.PATH);
+      });
     });
   }
 

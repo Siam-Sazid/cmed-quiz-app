@@ -257,7 +257,7 @@ class HomeController extends ManageFamilyMemberController {
   }
 
   showExitDialog() async {
-    CMEDDialogs.showDoubleButtonDialog("label_dialog_exit_app".tr,
+    CMEDDialogs.showDoubleButtonDialog("label_dont_you_need_more_help".tr,
       onNegativeButtonClick: () => {
         SystemNavigator.pop(),
       },
