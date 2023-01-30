@@ -3,6 +3,8 @@ import 'dart:io';
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:cmed_user_app_flutter/main/masterdata/domain/dto/master_data_dto.dart';
 import 'package:cmed_user_app_flutter/main/profile/presentation/controller/personal_profile_controller.dart';
+import 'package:cmed_user_app_flutter/main/sidemenu/menu_dashboard_page.dart';
+import 'package:cmed_user_app_flutter/prefkey/pref_key.dart';
 import 'package:cmed_user_app_flutter/utils/date_utils.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
@@ -325,7 +327,7 @@ class PersonalProfilePage extends GetView<PersonalProfileController> {
                                       CMEDDropdownDialog.showDropdownListDialog('label_edit_gender'.tr, controller.genderList, controller.genderObject.value, onItemSelected: (data) {
                                         MasterDataDTO masterData = data;
                                         controller.genderObject.value = masterData;
-                                        controller.gender.value = masterData.labelEn ?? '';
+                                        controller.gender.value = getStorage.read(PrefKey.keyIsEnglishLanguageSelected)??true ? masterData.labelEn ?? '' : masterData.labelBn ?? '';
                                         controller.userProfile.value.gender = masterData.value;
                                         controller.userProfile.value.genderDTO = masterData;
                                         controller.updateProfile();

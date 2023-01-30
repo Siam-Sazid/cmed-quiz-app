@@ -1,6 +1,7 @@
 import 'package:cmed_user_app_flutter/main/auth/login/domain/dto/user_profile_dto.dart';
 import 'package:cmed_user_app_flutter/main/masterdata/domain/dto/master_data_dto.dart';
 import 'package:cmed_user_app_flutter/main/profile/data/i_profile_repository.dart';
+import 'package:cmed_user_app_flutter/prefkey/pref_key.dart';
 import 'package:cmed_user_app_flutter/utils/utils.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
@@ -36,11 +37,11 @@ abstract class IProfileController extends IBaseController {
       for (GenderEnum g in GenderEnum.values){
 
         if(g.value == userProfile.value.gender){
-          genderList.add(MasterDataDTO(value: g.value,labelEn: g.genderFull,isSelected: true));
-          gender.value = g.genderFull;
-          genderObject.value = MasterDataDTO(value: g.value,labelEn: g.genderFull);
+          genderList.add(MasterDataDTO(value: g.value,labelEn: g.genderFull, labelBn: g.genderFullBn, isSelected: true));
+          gender.value = getStorage.read(PrefKey.keyIsEnglishLanguageSelected)??true ? g.genderFull??'' : g.genderFullBn??'';
+          genderObject.value = MasterDataDTO(value: g.value,labelEn: g.genderFull, labelBn: g.genderFullBn);
         }else {
-          genderList.add(MasterDataDTO(value: g.value,labelEn: g.genderFull,isSelected: false));
+          genderList.add(MasterDataDTO(value: g.value,labelEn: g.genderFull, labelBn: g.genderFullBn, isSelected: false));
         }
       }
     }catch(e){
