@@ -6,8 +6,10 @@ import 'package:cmed_user_app_flutter/main/home/presentation/view/item_service_c
 import 'package:cmed_user_app_flutter/main/masterdata/domain/dto/master_data_dto.dart';
 import 'package:cmed_user_app_flutter/main/payment/presentation/view/payment_page.dart';
 import 'package:cmed_user_app_flutter/main/search/presentation/view/search_home_page.dart';
+import 'package:cmed_user_app_flutter/main/sidemenu/menu_dashboard_page.dart';
 import 'package:cmed_user_app_flutter/main/telemedicine/domain/dto/company_dto.dart';
 import 'package:cmed_user_app_flutter/utils/url_utils.dart';
+import 'package:cmed_user_app_flutter/utils/utils.dart';
 import 'package:cmed_user_app_flutter/widget/cmed_header_without_back.dart';
 import 'package:cmed_user_app_flutter/widget/drawer/cmed_right_drawer.dart';
 import 'package:flutter/material.dart';
@@ -15,6 +17,7 @@ import 'package:flutter_svg/svg.dart';
 import 'package:get/get.dart';
 import 'package:permission_handler/permission_handler.dart';
 
+import '../../../../prefkey/pref_key.dart';
 import '../../../../utils/color_util.dart';
 import '../../../../utils/date_utils.dart';
 import '../../../../widget/ads/cmed_available_doctor_ads.dart';
@@ -83,9 +86,11 @@ class HomePage extends GetView<HomeController> {
                                       "assets/images/home/ic_gender.svg",
                                       "assets/images/home/circle_for_profile.svg",
                                       subTitle:
-                                          CustomDateUtils.getYearMonthDayFromLong(
+                                          getStorage.read(PrefKey.keyIsEnglishLanguageSelected)??true ? CustomDateUtils.getYearMonthDayFromLong(
                                               controller.currentSelectedUser.value
-                                                  .loggedUserProfile?.birthday),
+                                                  .loggedUserProfile?.birthday) : Utils.getDigitBanglaFromEnglish(CustomDateUtils.getYearMonthDayFromLong(
+                                              controller.currentSelectedUser.value
+                                                  .loggedUserProfile?.birthday)),
                                     ),
                                     ItemHomeHeaderCard(
                                         'label_blood_group'.tr,

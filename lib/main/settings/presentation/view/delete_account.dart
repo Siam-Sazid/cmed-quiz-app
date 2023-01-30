@@ -49,7 +49,7 @@ class DeleteAccount extends GetView<SettingsController> {
                           padding: const EdgeInsets.symmetric(
                               vertical: 8, horizontal: 16),
                           child: Text(
-                            'label_Once_the_deletion_process_begins'.tr,
+                            'label_once_the_deletion_process_begins'.tr,
                             style: const TextStyle(fontWeight: FontWeight.w300),
                           ),
                         ),

@@ -13,6 +13,7 @@ import '../../../../../widget/cmed_text_field_for_number.dart';
 import '../../../../../widget/cmed_white_elevated_button.dart';
 import '../../../../../widget/dialog/cmed_dialog.dart';
 import '../../../../../widget/dialog/cmed_dropdown_dialog.dart';
+import '../../../../masterdata/utils/master_data_constant.dart';
 import '../../../../sidemenu/menu_dashboard_page.dart';
 import '../../otp/bindings/family_member_otp_verification_code_binding.dart';
 import '../../otp/presentation/view/family_member_otp_verification_code_page.dart';
@@ -167,8 +168,8 @@ class AddFamilyMemberPage extends GetView<AddFamilyMemberController> {
                                             () {
                                               if(!controller.isFormValid() || controller.isLoading.isTrue) return;
 
-                                              if(controller.relationDTO.value.value == null){
-                                                CMEDToastUtils.showErrorToast('Please select relationship.');
+                                              if(!controller.isRelationshipSelected()){
+                                                CMEDToastUtils.showErrorToast('error_relationship'.tr);
                                                 return;
                                               }
                                               if (controller.hasCMEDAccount.value == 0){
