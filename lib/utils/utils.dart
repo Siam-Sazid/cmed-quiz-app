@@ -1,3 +1,5 @@
+import 'dart:collection';
+
 import 'package:url_launcher/url_launcher.dart';
 
 class Utils{
@@ -10,6 +12,37 @@ class Utils{
   static const String CMED_PHONE_NUMBER = "+8801742925686";
   static const String CMED_LATITUDE = "23.778878";
   static const String CMED_LONGITUDE = "90.394345";
+
+  static String? getDigitBanglaFromEnglish(String? number) {
+    var englishToBanglaDigitsMap = HashMap<String, String>();
+    englishToBanglaDigitsMap["0"] = "০";
+    englishToBanglaDigitsMap["1"] = "১";
+    englishToBanglaDigitsMap["2"] = "২";
+    englishToBanglaDigitsMap["3"] = "৩";
+    englishToBanglaDigitsMap["4"] = "৪";
+    englishToBanglaDigitsMap["5"] = "৫";
+    englishToBanglaDigitsMap["6"] = "৬";
+    englishToBanglaDigitsMap["7"] = "৭";
+    englishToBanglaDigitsMap["8"] = "৮";
+    englishToBanglaDigitsMap["9"] = "৯";
+
+    if (number == null || number.isEmpty || number == "null") {
+      return number;
+    }
+    var builder = "";
+    try {
+      for (var i = 0; i < number.length; i++) {
+        if (englishToBanglaDigitsMap.containsKey(number[i].toString())) {
+          builder += englishToBanglaDigitsMap[number[i].toString()].toString();
+        } else {
+          builder += number[i];
+        }
+      }
+    } catch (e) {
+    return null;
+    }
+    return builder.toString();
+  }
 
 
 static double getInchFromCentimeter(double? centimeter){
