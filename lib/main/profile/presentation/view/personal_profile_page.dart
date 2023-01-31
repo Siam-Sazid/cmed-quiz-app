@@ -436,7 +436,7 @@ class PersonalProfilePage extends GetView<PersonalProfileController> {
                                         Padding(
                                           padding: const EdgeInsets.symmetric(horizontal: 2.0),
                                           child: Text(
-                                            controller.bloodGroup.value.labelEn ?? 'N/A',
+                                            getStorage.read(PrefKey.keyIsEnglishLanguageSelected)??true ? controller.bloodGroup.value.labelEn ?? '' : controller.bloodGroup.value.labelBn ?? '',
                                             style: CMEDTextUtils.inputTextLabelStyleForProfileValue,
                                           ),
                                         ),
@@ -586,7 +586,7 @@ class PersonalProfilePage extends GetView<PersonalProfileController> {
                                         Padding(
                                           padding: const EdgeInsets.symmetric(horizontal: 2.0),
                                           child: Text(
-                                            controller.occupation.value.labelEn ?? "N/A",
+                                            getStorage.read(PrefKey.keyIsEnglishLanguageSelected)??true ? controller.occupation.value.labelEn ?? '' : controller.occupation.value.labelBn ?? '',
                                             style: CMEDTextUtils.inputTextLabelStyleForProfileValue,
                                           ),
                                         ),

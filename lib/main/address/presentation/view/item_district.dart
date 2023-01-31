@@ -1,5 +1,7 @@
 import 'package:cmed_user_app_flutter/base/base_stateful_widget.dart';
 import 'package:cmed_user_app_flutter/main/address/domain/dto/district_dto.dart';
+import 'package:cmed_user_app_flutter/main/sidemenu/menu_dashboard_page.dart';
+import 'package:cmed_user_app_flutter/prefkey/pref_key.dart';
 import 'package:flutter/material.dart';
 
 import '../../../../utils/color_util.dart';
@@ -45,7 +47,7 @@ class _ItemDistrictState extends State<ItemDistrict> {
               child: Padding(
                 padding: const EdgeInsets.all(1.0),
                 child: Text(
-                  widget.item.nameEn ?? '',
+                  (getStorage.read(PrefKey.keyIsEnglishLanguageSelected)??true ? widget.item.nameEn : widget.item.nameBn) ?? '',
                   style: CMEDTextUtils.listItemTextStyle,
                   textAlign: TextAlign.center,
                 ),

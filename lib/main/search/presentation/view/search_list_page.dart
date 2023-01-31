@@ -1,5 +1,7 @@
 import 'package:cmed_user_app_flutter/main/search/presentation/view/item_search.dart';
+import 'package:cmed_user_app_flutter/main/sidemenu/menu_dashboard_page.dart';
 import 'package:cmed_user_app_flutter/main/telemedicine/domain/dto/facility_dto.dart';
+import 'package:cmed_user_app_flutter/prefkey/pref_key.dart';
 import 'package:cmed_user_app_flutter/widget/cmed_header_with_back_without_username.dart';
 import 'package:cmed_user_app_flutter/widget/cmed_text_field.dart';
 import 'package:cmed_user_app_flutter/widget/no_data_available.dart';
@@ -69,7 +71,7 @@ class SearchListPage extends GetView<SearchListController> {
                 Obx(() =>
                     Expanded(
                       child: CMEDDropdownItemView(
-                          controller.division.value.nameEn ??
+                          (getStorage.read(PrefKey.keyIsEnglishLanguageSelected)??true ? controller.division.value.nameEn : controller.division.value.nameBn) ??
                               'label_all'.tr, () {
                         if (controller.divisionList.isEmpty) {
                           controller.getDivisionList();
@@ -90,7 +92,7 @@ class SearchListPage extends GetView<SearchListController> {
                 Obx(() =>
                     Expanded(
                       child: CMEDDropdownItemView(
-                          controller.district.value.nameEn ??
+                          (getStorage.read(PrefKey.keyIsEnglishLanguageSelected)??true ? controller.district.value.nameEn : controller.district.value.nameBn) ??
                               'label_all'.tr, () {
                         if (controller.districtList.isEmpty) {
                           controller.getDivisionList();

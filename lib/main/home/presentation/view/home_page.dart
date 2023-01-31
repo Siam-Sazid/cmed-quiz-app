@@ -504,15 +504,7 @@ class HomePage extends GetView<HomeController> {
                                     Row(
                                       children: [
                                         Text(
-                                          'label_get_in'.tr,
-                                          style: const TextStyle(
-                                            fontSize: 20.0,
-                                            color: CMEDColor.whiteColor,
-                                            fontWeight: FontWeight.w600,
-                                          ),
-                                        ),
-                                        Text(
-                                          'label_touch'.tr,
+                                          'label_get_in_touch'.tr,
                                           style: const TextStyle(
                                             fontSize: 20.0,
                                             color: CMEDColor.whiteColor,
