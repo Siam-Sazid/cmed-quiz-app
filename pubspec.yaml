@@ -94,7 +94,7 @@ flutter:
   fonts:
     - family: noto
       fonts:
-        - asset: assets/fonts/NotoSerifBengali.ttf
+        - asset: assets/fonts/noto-serif-bengali.ttf
     - family: poppins
       fonts:
         - asset: assets/fonts/poppins/poppins-regular.ttf
