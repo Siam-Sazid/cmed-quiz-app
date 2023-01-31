@@ -78,7 +78,7 @@ class LabReportList extends GetView<LabReportListController> {
               child: Obx(() => CMEDFilteringAndSortOption(
                     SizedBox(
                       width: MediaQuery.of(context).size.width,
-                      height: 420,
+                      height: 440,
                       child: LabTestListBottomSheet(
                         labTestList: controller.labTestList,
                         doneAction: () {
