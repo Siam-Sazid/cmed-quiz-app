@@ -6,6 +6,7 @@ import 'package:get/get.dart';
 import 'package:permission_handler/permission_handler.dart';
 import '../../base/base_stateless_widget.dart';
 import '../../utils/color_util.dart';
+import '../marquee_widget.dart';
 
 class SearchItemListBottomSheet extends BaseStatelessWidget {
   FacilityDTO? item;
@@ -22,7 +23,7 @@ class SearchItemListBottomSheet extends BaseStatelessWidget {
     return SafeArea(
       child: Container(
         width: MediaQuery.of(context).size.width,
-        height:  (MediaQuery.of(context).devicePixelRatio * 220),
+        height:  MediaQuery.of(context).size.height,
         color: CMEDColor.backgroundColor,
         child: Padding(
             padding: const EdgeInsets.all(0.0),
@@ -36,10 +37,14 @@ class SearchItemListBottomSheet extends BaseStatelessWidget {
                     mainAxisAlignment: MainAxisAlignment.spaceBetween,
                     children: [
                       Expanded(
-                        child: Text(
-                          textAlign: TextAlign.center,
-                          item?.nameEn ?? "",
-                          style: const TextStyle(color: CMEDColor.primaryColor, fontSize: 16, fontWeight: FontWeight.bold),
+                        child: MarqueeWidget(
+                          direction: Axis.horizontal,
+                          child: Text(
+                            textAlign: TextAlign.start,
+                            item?.nameEn ?? "",
+                            maxLines: 1,
+                            style: const TextStyle(color: CMEDColor.primaryColor, fontSize: 16, fontWeight: FontWeight.bold),
+                          ),
                         ),
                       ),
                       InkWell(
@@ -55,7 +60,7 @@ class SearchItemListBottomSheet extends BaseStatelessWidget {
                   ),
                 ),
                 Padding(
-                  padding: const EdgeInsets.symmetric(horizontal: 8.0, vertical: 12.0),
+                  padding: const EdgeInsets.symmetric(horizontal: 8.0, vertical: 8.0),
                   child: Card(
                     child: Column(
                       children: [
@@ -146,7 +151,7 @@ class SearchItemListBottomSheet extends BaseStatelessWidget {
                           ),
                         ),
                         Container(
-                          height: 120,
+                          height: 80,
                           padding: const EdgeInsets.symmetric(horizontal: 16.0, vertical: 0),
                           child: SingleChildScrollView(
                             scrollDirection: Axis.vertical,
@@ -168,7 +173,7 @@ class SearchItemListBottomSheet extends BaseStatelessWidget {
                           ),
                         ),
                         const SizedBox(
-                          height: 12,
+                          height: 4,
                         )
                       ],
                     ),
@@ -189,7 +194,7 @@ class SearchItemListBottomSheet extends BaseStatelessWidget {
                   ),
                 ),
                 const SizedBox(
-                  height: 8,
+                  height: 4,
                 ),
               ],
             )),
