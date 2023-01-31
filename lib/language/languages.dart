@@ -348,8 +348,7 @@ class Languages extends Translations {
           'label_session_expire':
               'Your session has been expired. Please logout and login again.',
           'label_find_us_now': 'Find Us now',
-          'label_get_in': 'Get In ',
-          'label_touch': 'Touch',
+          'label_get_in_touch': 'Get In Touch',
           'label_access_to_healthcare':
               'Access to healthcare is a right for everyone, everywhere. That\'s our job to ensure.',
           'label_subscribe_to_our_newsletter': 'Subscribe to Our Newsletter',
@@ -739,7 +738,7 @@ class Languages extends Translations {
           'label_test_name': 'টেষ্টের নাম',
           'label_enter_report_name': 'রিপোর্টের নাম লিখুন',
           'label_lab_hospital_name': 'ল্যাব/হাসপাতালের নাম',
-          'label_enter_lab_hospital_name': 'ল্যাব/হাসপিটালের নাম লিখুন',
+          'label_enter_lab_hospital_name': 'ল্যাব/হাসপাতালের নাম লিখুন',
           'label_date_of_test_completion': 'টেস্ট করানোর তারিখ',
           'label_enter_date': 'তারিখ লিখুন',
           'label_division': 'বিভাগ',
@@ -759,8 +758,7 @@ class Languages extends Translations {
           'label_session_expire':
               'আপনার লগ-ইনের মেয়াদ শেষ হয়ে গেছে। লগ-আউট করে পূনরায় লগ-ইন করুন',
           'label_find_us_now': 'আমাদের খুজে পেতে',
-          'label_get_in': 'যোগাযোগ  ',
-          'label_touch': 'করুন',
+          'label_get_in_touch': 'যোগাযোগ করুন',
           'label_access_to_healthcare':
               'সর্বাবস্থায় ন্যায়সঙ্গত স্বাস্থ্যসেবা সকলের অধিকার, আমরা তা নিশ্চিতে দৃয় প্রতিজ্ঞাবদ্ধ',
           'label_subscribe_to_our_newsletter':

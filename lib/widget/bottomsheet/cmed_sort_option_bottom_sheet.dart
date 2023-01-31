@@ -64,7 +64,7 @@ class CMEDSortOptionBottomSheets extends BaseStatelessWidget {
                 height: 2,
               ),
               const SizedBox(
-                height: 16,
+                height: 8,
               ),
               CMEDRadioButton((data){
                 selectedValue = data;
@@ -78,7 +78,7 @@ class CMEDSortOptionBottomSheets extends BaseStatelessWidget {
                 onClickAction(selectedValue),
               }),
               const SizedBox(
-                height: 24,
+                height: 12,
               ),
             ],
           )
