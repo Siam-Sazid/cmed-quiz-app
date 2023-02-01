@@ -75,7 +75,14 @@ class LoginController extends IBaseController {
 
     loginRepository.receiveData(AllUrl.getLoginUrl(nameController.text.trim(), passwordController.text.trim())).then((value) {
       if (value != null) {
-        _getMasterData(value);
+        LoggedUserDTO? loggedUserDTO = LoggedUserDTO.fromJson(Jwt.parseJwt(value.accessToken ?? ''));
+        if(loggedUserDTO.authorities != null && loggedUserDTO.authorities!.contains('SUSASTHO_TELEMEDICINE')) {
+          _getMasterData(value);
+        } else {
+          isSuccess.value = false;
+          isLoading.value = false;
+          CMEDToastUtils.showErrorToast('message_no_access_to_app'.tr);
+        }
       } else {
         isSuccess.value = false;
         isLoading.value = false;
