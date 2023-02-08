@@ -1,8 +1,5 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-import '../view/current_medication_input_dialog_view.dart';
-import '../view/injuries_input_dialog_view.dart';
-import '../view/surgeries_input_dialog_view.dart';
 import 'i_profile_controller.dart';
 
 class MedicalProfileController extends IProfileController {
@@ -29,7 +26,7 @@ class MedicalProfileController extends IProfileController {
   List<TextEditingController> currentMedicationMedicineNameControllers = [];
   List<TextEditingController> currentMedicationMedicineDoseTypeControllers = [];
   List<TextEditingController> currentMedicationMedicineDoseDateControllers = [];
-  var currentMedicationMedicineNameFieldWidgets = RxList<Widget>();
+  var currentMedicationMedicineNameFieldWidgetList = RxList<bool>();
 
   //Chronic Diseases
   bool? hasChronicDiabatic;
@@ -79,14 +76,14 @@ class MedicalProfileController extends IProfileController {
   List<TextEditingController> previousInjuryDateControllers = [];
   List<TextEditingController> previousInjuryTypeControllers = [];
   List<TextEditingController> previousInjuryDescriptionControllers = [];
-  var previousInjuryFieldWidgets = RxList<Widget>();
+  var previousInjuryFieldWidgetList = RxList<bool>();
   
   //surgeries
   bool? hasSurgeries;
   var showSurgeriesInput = false.obs;
   List<TextEditingController> surgeryDateControllers = [];
   List<TextEditingController> surgeryNameControllers = [];
-  var surgeryFieldWidgets = RxList<Widget>();
+  var surgeryFieldWidgetList = RxList<bool>();
 
 
   MedicalProfileController({repository}) : super(repository);
@@ -130,12 +127,12 @@ class MedicalProfileController extends IProfileController {
     currentMedicationMedicineNameControllers.clear();
     currentMedicationMedicineDoseTypeControllers.clear();
     currentMedicationMedicineDoseDateControllers.clear();
-    currentMedicationMedicineNameFieldWidgets.clear();
+    currentMedicationMedicineNameFieldWidgetList.clear();
 
     currentMedicationMedicineNameControllers.add(TextEditingController());
     currentMedicationMedicineDoseTypeControllers.add(TextEditingController());
     currentMedicationMedicineDoseDateControllers.add(TextEditingController());
-    currentMedicationMedicineNameFieldWidgets.add(generateMedicineNameFieldWidget(currentMedicationMedicineNameControllers.last, currentMedicationMedicineDoseTypeControllers.last, currentMedicationMedicineDoseDateControllers.last, UniqueKey(), this));
+    currentMedicationMedicineNameFieldWidgetList.add(true);
 
     //pregnancy
     pregnancyLMPDateController = TextEditingController();
@@ -145,22 +142,22 @@ class MedicalProfileController extends IProfileController {
     previousInjuryDateControllers.clear();
     previousInjuryTypeControllers.clear();
     previousInjuryDescriptionControllers.clear();
-    previousInjuryFieldWidgets.clear();
+    previousInjuryFieldWidgetList.clear();
 
     previousInjuryDateControllers.add(TextEditingController());
     previousInjuryTypeControllers.add(TextEditingController());
     previousInjuryDescriptionControllers.add(TextEditingController());
-    previousInjuryFieldWidgets.add(generatePreviousInjuryFieldWidget(previousInjuryDateControllers.last, previousInjuryTypeControllers.last, previousInjuryDescriptionControllers.last, UniqueKey(), this));
+    previousInjuryFieldWidgetList.add(true);
 
 
     //surgery
     surgeryDateControllers.clear();
     surgeryNameControllers.clear();
-    surgeryFieldWidgets.clear();
+    surgeryFieldWidgetList.clear();
 
     surgeryDateControllers.add(TextEditingController());
     surgeryNameControllers.add(TextEditingController());
-    surgeryFieldWidgets.add(generateSurgeryFieldWidget(surgeryDateControllers.last, surgeryNameControllers.last, UniqueKey(), this));
+    surgeryFieldWidgetList.add(true);
 
   }
 
@@ -185,21 +182,14 @@ class MedicalProfileController extends IProfileController {
     currentMedicationMedicineNameControllers.add(TextEditingController());
     currentMedicationMedicineDoseTypeControllers.add(TextEditingController());
     currentMedicationMedicineDoseDateControllers.add(TextEditingController());
-    currentMedicationMedicineNameFieldWidgets.add(generateMedicineNameFieldWidget(currentMedicationMedicineNameControllers.last, currentMedicationMedicineDoseTypeControllers.last, currentMedicationMedicineDoseDateControllers.last, UniqueKey(), this));
+    currentMedicationMedicineNameFieldWidgetList.add(true);
   }
 
-  removeCurrentMedicationItemWidget(uniqueKey) {
-    int index = 0;
-    for (var element in currentMedicationMedicineNameFieldWidgets) {
-      if(element.key == uniqueKey) {
-        break;
-      }
-      index++;
-    }
-    currentMedicationMedicineNameFieldWidgets.removeAt(index);
+  removeCurrentMedicationItemWidget(index) {
+    currentMedicationMedicineNameFieldWidgetList.removeAt(index);
     currentMedicationMedicineNameControllers.removeAt(index);
     currentMedicationMedicineDoseTypeControllers.removeAt(index);
-    currentMedicationMedicineNameFieldWidgets.removeAt(index);
+    currentMedicationMedicineNameFieldWidgetList.removeAt(index);
   }
 
 
@@ -207,18 +197,11 @@ class MedicalProfileController extends IProfileController {
     previousInjuryDateControllers.add(TextEditingController());
     previousInjuryTypeControllers.add(TextEditingController());
     previousInjuryDescriptionControllers.add(TextEditingController());
-    previousInjuryFieldWidgets.add(generatePreviousInjuryFieldWidget(previousInjuryDateControllers.last, previousInjuryTypeControllers.last, previousInjuryDescriptionControllers.last, UniqueKey(), this));
+    previousInjuryFieldWidgetList.add(true);
   }
 
-  removePreviousInjuryItemWidget(uniqueKey) {
-    int index = 0;
-    for (var element in previousInjuryFieldWidgets) {
-      if(element.key == uniqueKey) {
-        break;
-      }
-      index++;
-    }
-    previousInjuryFieldWidgets.removeAt(index);
+  removePreviousInjuryItemWidget(index) {
+    previousInjuryFieldWidgetList.removeAt(index);
     previousInjuryDateControllers.removeAt(index);
     previousInjuryTypeControllers.removeAt(index);
     previousInjuryDescriptionControllers.removeAt(index);
@@ -227,19 +210,12 @@ class MedicalProfileController extends IProfileController {
   addSurgeryItemWidget() {
     surgeryDateControllers.add(TextEditingController());
     surgeryNameControllers.add(TextEditingController());
-    surgeryFieldWidgets.add(generateSurgeryFieldWidget(surgeryDateControllers.last, surgeryNameControllers.last, UniqueKey(), this));
+    surgeryFieldWidgetList.add(true);
   }
 
-  removeSurgeryItemWidget(uniqueKey) {
-    int index = 0;
-    for (var element in surgeryFieldWidgets) {
-      if(element.key == uniqueKey) {
-        break;
-      }
-      index++;
-    }
+  removeSurgeryItemWidget(index) {
     surgeryDateControllers.removeAt(index);
     surgeryNameControllers.removeAt(index);
-    surgeryFieldWidgets.removeAt(index);
+    surgeryFieldWidgetList.removeAt(index);
   }
 }

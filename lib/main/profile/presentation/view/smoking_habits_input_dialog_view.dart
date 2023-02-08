@@ -56,18 +56,6 @@ class SmokingHabitsInputDialogView extends GetView<LifeStyleProfileController> {
               height: 16.0,
             ),
 
-            /*Obx(()=>
-              Visibility(
-                visible: controller.showCurrentMedicationInput.isTrue,
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: controller.currentMedicationMedicineNameFieldWidgets,
-                ),
-              )
-            ),*/
-
-
-
             //save button
             const SizedBox(
               height: 8.0,

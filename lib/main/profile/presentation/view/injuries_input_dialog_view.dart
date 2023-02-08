@@ -56,8 +56,11 @@ class InjuriesInputDialogView extends GetView<MedicalProfileController> {
                 visible: controller.showPreviousInjuriesInput.isTrue,
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
-                  children: controller.previousInjuryFieldWidgets,
-                ),
+                  children: List.generate(
+                      controller.previousInjuryFieldWidgetList.length, (index) =>
+                      PreviousInjuryFieldWidgetItem(controller.previousInjuryDateControllers[index], controller.previousInjuryTypeControllers[index], controller.previousInjuryDescriptionControllers[index], index, controller)
+                  ).toList(),
+                )
               )
           ),
 
@@ -118,15 +121,14 @@ class InjuriesInputDialogView extends GetView<MedicalProfileController> {
   }
 }
 
-Widget generatePreviousInjuryFieldWidget(
+Widget PreviousInjuryFieldWidgetItem(
     TextEditingController previousInjuryDateController,
     TextEditingController previousInjuryTypeController,
     TextEditingController previousInjuryDescriptionController,
-    Key uniqueKey,
+    int index,
     MedicalProfileController controller) {
 
   return Column(
-    key: uniqueKey,
     crossAxisAlignment: CrossAxisAlignment.start,
     children: [
       const SizedBox(
@@ -141,11 +143,11 @@ Widget generatePreviousInjuryFieldWidget(
             ),
           ),
           Visibility(
-            visible: controller.previousInjuryFieldWidgets.isNotEmpty,
+            visible: index != 0,
             child: InkWell(
               child: const Icon(Icons.delete, size: 20, color: Colors.red,),
               onTap: () {
-                controller.removePreviousInjuryItemWidget(uniqueKey);
+                controller.removePreviousInjuryItemWidget(index);
               },
             )
           )

@@ -62,7 +62,10 @@ class SurgeriesInputDialogView extends GetView<MedicalProfileController> {
                   visible: controller.showSurgeriesInput.isTrue,
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
-                    children: controller.surgeryFieldWidgets,
+                    children: List.generate(
+                        controller.surgeryFieldWidgetList.length, (index) =>
+                        SurgeryFieldWidgetItem(controller.surgeryDateControllers[index], controller.surgeryNameControllers[index], index, controller)
+                    ).toList(),
                   ),
                 )
             ),
@@ -126,14 +129,13 @@ class SurgeriesInputDialogView extends GetView<MedicalProfileController> {
   }
 }
 
-Widget generateSurgeryFieldWidget(
+Widget SurgeryFieldWidgetItem(
     TextEditingController surgeryDateController,
     TextEditingController surgeryNameController,
-    Key uniqueKey,
+    int index,
     MedicalProfileController controller) {
 
   return Column(
-    key: uniqueKey,
     crossAxisAlignment: CrossAxisAlignment.start,
     children: [
       const SizedBox(
@@ -148,11 +150,11 @@ Widget generateSurgeryFieldWidget(
             ),
           ),
           Visibility(
-              visible: controller.surgeryFieldWidgets.isNotEmpty,
+              visible:index != 0,
               child: InkWell(
                 child: const Icon(Icons.delete, size: 20, color: Colors.red,),
                 onTap: () {
-                  controller.removeSurgeryItemWidget(uniqueKey);
+                  controller.removeSurgeryItemWidget(index);
                 },
               )
           )

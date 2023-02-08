@@ -56,7 +56,10 @@ class CurrentMedicationInputDialogView extends GetView<MedicalProfileController>
               visible: controller.showCurrentMedicationInput.isTrue,
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
-                children: controller.currentMedicationMedicineNameFieldWidgets,
+                children: List.generate(
+                    controller.currentMedicationMedicineNameFieldWidgetList.length, (index) =>
+                    MedicineNameFieldWidgetItem(controller.currentMedicationMedicineNameControllers[index], controller.currentMedicationMedicineDoseTypeControllers[index], controller.currentMedicationMedicineDoseDateControllers[index], index, controller)
+                ).toList(),
               ),
             )
           ),
@@ -119,15 +122,14 @@ class CurrentMedicationInputDialogView extends GetView<MedicalProfileController>
   }
 }
 
-Widget generateMedicineNameFieldWidget(
+Widget MedicineNameFieldWidgetItem(
   TextEditingController medicineNameController,
   TextEditingController medicineDoseTypeController,
   TextEditingController medicineDoseDateController,
-  Key uniqueKey,
+  int index,
   MedicalProfileController controller) {
 
   return Column(
-    key: uniqueKey,
     crossAxisAlignment: CrossAxisAlignment.start,
     children: [
       const SizedBox(
@@ -142,11 +144,11 @@ Widget generateMedicineNameFieldWidget(
             ),
           ),
           Visibility(
-            visible: controller.currentMedicationMedicineNameFieldWidgets.isNotEmpty,
+            visible: index != 0,
             child: InkWell(
               child: const Icon(Icons.delete, size: 20, color: Colors.red,),
               onTap: () {
-                controller.removeCurrentMedicationItemWidget(uniqueKey);
+                controller.removeCurrentMedicationItemWidget(index);
               },
             )
           )
