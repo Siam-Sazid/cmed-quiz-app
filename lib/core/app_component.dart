@@ -8,7 +8,7 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import '../route/app_routes.dart';
 import 'app_provider.dart';
-
+import 'package:google_fonts/google_fonts.dart';
 class AppComponent extends StatefulWidget {
   final CMEDApp? cmedApp;
 
@@ -54,7 +54,7 @@ class AppComponentState extends State<AppComponent> {
       initialRoute: '/',
       initialBinding: routes.isAuthenticated()? HomeBinding():LoginBinding(),
       getPages: routes.getPages(),
-      theme: cmedApp?.getStorage?.read(PrefKey.keyIsDarkTheme)??false ? ThemeData(fontFamily: "poppins"): ThemeData(fontFamily: "poppins") ,
+      theme: cmedApp?.getStorage?.read(PrefKey.keyIsDarkTheme)??false ? ThemeData(fontFamily: "poppins", textTheme: GoogleFonts.notoSansBengaliTextTheme(Theme.of(context).textTheme)): ThemeData(fontFamily: "poppins", textTheme: GoogleFonts.notoSansBengaliTextTheme(Theme.of(context).textTheme)) ,
     );
   }
 }

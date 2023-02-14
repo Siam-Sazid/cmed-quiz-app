@@ -57,6 +57,7 @@ dependencies:
   uuid: 3.0.6
   webview_flutter: ^3.0.4
   connectivity_plus: ^2.3.9
+  google_fonts: ^4.0.1
 
 
 dev_dependencies:
