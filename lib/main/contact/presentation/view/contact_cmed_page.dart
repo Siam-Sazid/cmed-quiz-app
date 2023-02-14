@@ -7,6 +7,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:get/get.dart';
 import '../../../../widget/cmed_header_with_back.dart';
+import '../../../../widget/otp/cmed_simple_header_with_back.dart';
 
 class ContactCMEDPage extends GetView<ContactCMEDController> {
   static String PATH = '/contact_cmed';
@@ -17,7 +18,7 @@ class ContactCMEDPage extends GetView<ContactCMEDController> {
       body: SafeArea(
         child: Column(
           children: [
-            CMEDHeaderWithBack(
+            CMEDSimpleHeaderWithBack(
               'contact_cmed'.tr,
               onClickAction: () => {
 
