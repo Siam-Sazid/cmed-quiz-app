@@ -408,6 +408,7 @@ class Languages extends Translations {
           'message_internal_server_error': 'Internal server error',
           'message_no_internet': 'No Internet: Login Fail. Please check your internet connection',
           'message_bad_credential': 'Incorrect User ID or password',
+          'message_no_access_to_app': 'This number is registered as SuSastho agent, not allowed to use SuSastho user app.',
         },
         'bn_BD': {
           'greeting': 'হ্যালো',
@@ -821,6 +822,7 @@ class Languages extends Translations {
           'message_internal_server_error': 'অভ্যন্তরীণ সার্ভার ত্রুটি',
           'message_no_internet': 'লগ-ইন ব্যর্থ. অনুগ্রহ করে আপনার ইন্টারনেট সংযোগ দেখে নিন',
           'message_bad_credential': 'ভুল ইউজার আইডি পাসওয়ার্ড',
+          'message_no_access_to_app': 'এই নম্বরটি সুস্বাস্থ্য এজেন্ট হিসেবে রেজিষ্টারর্ড, সুস্বাস্থ্য ইউজার অ্যাপ ব্যবহারের অনুমতি নেই।',
 
         },
       };
