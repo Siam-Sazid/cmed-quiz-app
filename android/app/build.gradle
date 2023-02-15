@@ -61,8 +61,8 @@ android {
         minSdkVersion 21
         targetSdkVersion 33
         multiDexEnabled true
-        versionCode 21000
-        versionName '21.0.0.0 - production'
+        versionCode 23000
+        versionName '23.0.0.0 - production'
     }
 
     signingConfigs {

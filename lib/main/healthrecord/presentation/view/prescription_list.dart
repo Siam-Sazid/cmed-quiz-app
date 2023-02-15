@@ -80,7 +80,7 @@ class PrescriptionList extends GetView<PrescriptionListController> {
               child: Obx(() => CMEDFilteringAndSortOption(
                     SizedBox(
                       width: MediaQuery.of(context).size.width,
-                      height: 420,
+                      height: 440,
                       child: DoctorListBottomSheet(
                         doctorList: controller.doctorList,
                         doneAction: () {

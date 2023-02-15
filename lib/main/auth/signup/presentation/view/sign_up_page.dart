@@ -6,8 +6,11 @@ import 'package:cmed_user_app_flutter/widget/cmed_dropdown_item_view.dart';
 import 'package:cmed_user_app_flutter/widget/cmed_password_field.dart';
 import 'package:cmed_user_app_flutter/widget/cmed_radio_button.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_html/flutter_html.dart';
 import 'package:get/get.dart';
 
+import '../../../../../enum/yes_no_enum.dart';
+import '../../../../../prefkey/pref_key.dart';
 import '../../../../../utils/color_util.dart';
 import '../../../../../utils/url_utils.dart';
 import '../../../../../widget/cmed_checkbox.dart';
@@ -17,6 +20,7 @@ import '../../../../../widget/cmed_white_elevated_button.dart';
 import '../../../../../widget/dialog/cmed_dropdown_dialog.dart';
 import '../../../../../widget/marquee_widget.dart';
 import '../../../../familymember/addfamilymember/presentation/view/add_family_member_page.dart';
+import '../../../../sidemenu/menu_dashboard_page.dart';
 import '../../../forgot-password/presentation/view/verification_code_page.dart';
 
 class SignUpPage extends GetView<SignUpController> {
@@ -226,7 +230,7 @@ class SignUpPage extends GetView<SignUpController> {
                                     padding: const EdgeInsets.symmetric(
                                         horizontal: 12.0),
                                     child: CMEDDropdownItemView(
-                                        controller.gender.value.labelEn ??
+                                        (getStorage.read(PrefKey.keyIsEnglishLanguageSelected)??true ? controller.gender.value.labelEn : controller.gender.value.labelBn) ??
                                             'label_gender_required'.tr, () {
                                       CMEDDropdownDialog.showDropdownListDialog(
                                           'label_gender'.tr,
@@ -244,7 +248,7 @@ class SignUpPage extends GetView<SignUpController> {
                                     padding: const EdgeInsets.symmetric(
                                         horizontal: 12.0),
                                     child: CMEDDropdownItemView(
-                                        controller.bloodGroup.value.labelEn ??
+                                        (getStorage.read(PrefKey.keyIsEnglishLanguageSelected)??true ? controller.bloodGroup.value.labelEn : controller.bloodGroup.value.labelBn) ??
                                             'label_blood_group_required'.tr,
                                         () {
                                       CMEDDropdownDialog.showDropdownListDialog(
@@ -298,10 +302,8 @@ class SignUpPage extends GetView<SignUpController> {
                                               controller.diabetic = data.value;
                                             },
                                             [
-                                              MasterDataDTO(
-                                                  labelEn: "Yes", value: 1),
-                                              MasterDataDTO(
-                                                  labelEn: "No", value: 0)
+                                              MasterDataDTO(labelEn: YesNoEnum.YES.labelEn, labelBn: YesNoEnum.YES.labelBn, value: YesNoEnum.YES.value),
+                                              MasterDataDTO(labelEn: YesNoEnum.NO.labelEn, labelBn: YesNoEnum.NO.labelBn, value: YesNoEnum.NO.value)
                                             ],
                                             isHorizontal: true,
                                             selectedItemPosition: 1,
@@ -353,10 +355,8 @@ class SignUpPage extends GetView<SignUpController> {
                                                   data.value;
                                             },
                                             [
-                                              MasterDataDTO(
-                                                  labelEn: "Yes", value: 1),
-                                              MasterDataDTO(
-                                                  labelEn: "No", value: 0)
+                                              MasterDataDTO(labelEn: YesNoEnum.YES.labelEn, labelBn: YesNoEnum.YES.labelBn, value: YesNoEnum.YES.value),
+                                              MasterDataDTO(labelEn: YesNoEnum.NO.labelEn, labelBn: YesNoEnum.NO.labelBn, value: YesNoEnum.NO.value)
                                             ],
                                             isHorizontal: true,
                                             selectedItemPosition: 1,
@@ -368,82 +368,62 @@ class SignUpPage extends GetView<SignUpController> {
                                 ),
                               ),
                               Padding(
-                                padding: const EdgeInsets.fromLTRB(
-                                    12.0, 0.0, 12.0, 0.0),
-                                child: CMEDCheckbox(
-                                  false,
-                                  label: 'label_agree_to_term_condition'.tr,
-                                  textColor: CMEDColor.primaryColor,
-                                  textSize: 16,
-                                  onChecked: (checked) {
-                                    controller.isTermConditionAccepted.value =
-                                        checked;
-                                  },
+                                padding:
+                                const EdgeInsets.fromLTRB(4.0, 0.0, 8.0, 0.0),
+                                child: Row(
+                                  crossAxisAlignment: CrossAxisAlignment.center,
+                                  mainAxisAlignment: MainAxisAlignment.center,
+                                  children: [
+                                    CMEDCheckbox(
+                                      controller.isTermConditionAccepted.value,
+                                      textColor: CMEDColor.primaryColor,
+                                      textSize: 14,
+                                      onChecked: (checked) {
+                                        controller.isTermConditionAccepted.value =
+                                            checked;
+                                      },
+                                    ),
+                                    Expanded(
+                                      child: InkWell(
+                                        onTap: () {
+                                          UrlUtils.launchURL(
+                                              UrlUtils.TERM_CONDITION_AND_POLICY_URL);
+                                        },
+                                        child: Html(
+                                          data: 'label_agree_to_privacy_policy'.tr,
+                                        ),
+                                      ),
+                                      /*child: TextButton(
+                                child: Text('label_agree_to_privacy_policy'.tr),
+                                onPressed: () {
+                                  Get.toNamed(PrivacyPolicyPage.PATH);
+                                },
+                              )*/
+                                    )
+                                  ],
                                 ),
                               ),
-                              const SizedBox(
-                                height: 16.0,
-                              ),
-                              InkWell(
-                                onTap: () {
-                                  UrlUtils.launchURL(
-                                      UrlUtils.TERM_CONDITION_AND_POLICY_URL);
-                                },
-                                child: Padding(
-                                  padding: const EdgeInsets.fromLTRB(
-                                      20.0, 0.0, 32.0, 0.0),
-                                  child: RichText(
-                                    text: const TextSpan(
-                                      text:
-                                          'By proceeding, you acknowledge that you have read and agree to the ',
-                                      style: TextStyle(
-                                        color: CMEDColor.blackColor,
-                                        fontSize: 16.0,
-                                      ),
-                                      /*defining default style is optional */
-                                      children: <TextSpan>[
-                                        TextSpan(
-                                            text: 'Terms and Conditions',
-                                            style: TextStyle(
-                                                fontWeight: FontWeight.bold,
-                                                color: CMEDColor.primaryColor,
-                                                fontSize: 16.0)),
-                                      ],
-                                    ),
+                              Padding(
+                                padding: const EdgeInsets.fromLTRB(12.0, 0.0, 12.0, 0.0),
+                                child: InkWell(
+                                  onTap: () {
+                                    UrlUtils.launchURL(
+                                        UrlUtils.TERM_CONDITION_AND_POLICY_URL);
+                                  },
+                                  child: Html(
+                                    data: 'label_agree_to_terms_and_conditions'.tr,
                                   ),
                                 ),
                               ),
-                              const SizedBox(
-                                height: 24.0,
-                              ),
-                              InkWell(
-                                onTap: () {
-                                  UrlUtils.launchURL(
-                                      UrlUtils.TERM_CONDITION_AND_POLICY_URL);
-                                },
-                                child: Center(
-                                  child: Padding(
-                                    padding: const EdgeInsets.fromLTRB(
-                                        20.0, 0.0, 48.0, 0.0),
-                                    child: RichText(
-                                      text: const TextSpan(
-                                        text:
-                                            'Use of CMED service is subject to the ',
-                                        style: TextStyle(
-                                          color: CMEDColor.blackColor,
-                                          fontSize: 16.0,
-                                        ),
-                                        /*defining default style is optional */
-                                        children: <TextSpan>[
-                                          TextSpan(
-                                              text: 'Privacy policy',
-                                              style: TextStyle(
-                                                  fontWeight: FontWeight.bold,
-                                                  color: CMEDColor.primaryColor,
-                                                  fontSize: 16.0)),
-                                        ],
-                                      ),
-                                    ),
+                              Padding(
+                                padding: const EdgeInsets.fromLTRB(12.0, 0.0, 12.0, 0.0),
+                                child: InkWell(
+                                  onTap: () {
+                                    UrlUtils.launchURL(
+                                        UrlUtils.TERM_CONDITION_AND_POLICY_URL);
+                                  },
+                                  child: Html(
+                                    data: 'label_subject_to_privacy_policy'.tr,
                                   ),
                                 ),
                               ),

@@ -250,6 +250,7 @@ class CMEDRightDrawer extends GetView<HomeController> {
   }
 
   logout(GetStorage? getStorage) async {
+    var language = getStorage?.read(PrefKey.keyIsEnglishLanguageSelected) ?? true;
     FirebaseMessaging.instance.deleteToken();
     getStorage?.write(PrefKey.keyIsLoggedIn, false);
     getStorage?.write(PrefKey.keyAccessToken, '');
@@ -263,11 +264,13 @@ class CMEDRightDrawer extends GetView<HomeController> {
     getStorage?.remove(PrefKey.keySavedCompanyDTO);
     getStorage?.remove(PrefKey.keyIsDoNotAskAgain);
     getStorage?.remove(PrefKey.keyIsDarkTheme);
-    await getStorage?.erase();
+    await getStorage?.erase().then((value) {
+      getStorage.write(PrefKey.keyIsEnglishLanguageSelected, language);
+      Future.delayed(Duration.zero, () async {
+        Get.offAllNamed(LoginPage.PATH);
+      });
+    });
     // getStorage.write(PrefKey.keyLoggedUserDTO, null);
     // getStorage.write(PrefKey.keySelectedUserDTO, null);
-    Future.delayed(Duration.zero, () async {
-      Get.offAllNamed(LoginPage.PATH);
-    });
   }
 }

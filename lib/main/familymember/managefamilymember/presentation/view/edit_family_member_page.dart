@@ -9,6 +9,7 @@ import 'package:flutter/services.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:get/get.dart';
 import 'package:percent_indicator/linear_percent_indicator.dart';
+import '../../../../../prefkey/pref_key.dart';
 import '../../../../../utils/color_util.dart';
 import '../../../../../utils/date_utils.dart';
 import '../../../../../utils/text_utils.dart';
@@ -21,6 +22,7 @@ import '../../../../../widget/dialog/cmed_dropdown_dialog.dart';
 import '../../../../../widget/dialog/cmed_file_upload_download_dialog.dart';
 import '../../../../home/presentation/view/home_page.dart';
 import '../../../../masterdata/domain/dto/master_data_dto.dart';
+import '../../../../sidemenu/menu_dashboard_page.dart';
 import '../controller/edit_family_member_controller.dart';
 
 class EditFamilyMemberPage extends GetView<EditFamilyMemberController> {
@@ -148,11 +150,7 @@ class EditFamilyMemberPage extends GetView<EditFamilyMemberController> {
                                     padding: const EdgeInsets.symmetric(vertical: 0.0, horizontal: 12),
                                     child: Text(
                                       'label_phone_num'.tr,
-                                      style: const TextStyle(
-                                        fontSize: 14.0,
-                                        color: CMEDColor.blackColor,
-                                        fontWeight: FontWeight.w500,
-                                      ),
+                                      style: CMEDTextUtils.inputTextLabelStyleForProfileTitle,
                                     ),
                                   ),
                                   Padding(
@@ -177,11 +175,7 @@ class EditFamilyMemberPage extends GetView<EditFamilyMemberController> {
                                     padding: const EdgeInsets.symmetric(vertical: 0.0, horizontal: 12),
                                     child: Text(
                                       'label_first_name_for_edit'.tr,
-                                      style: const TextStyle(
-                                        fontSize: 14.0,
-                                        color: CMEDColor.blackColor,
-                                        fontWeight: FontWeight.w500,
-                                      ),
+                                      style: CMEDTextUtils.inputTextLabelStyleForProfileTitle,
                                     ),
                                   ),
                                   Padding(
@@ -204,11 +198,7 @@ class EditFamilyMemberPage extends GetView<EditFamilyMemberController> {
                                     padding: const EdgeInsets.symmetric(vertical: 0.0, horizontal: 12),
                                     child: Text(
                                       'label_last_name'.tr,
-                                      style: const TextStyle(
-                                        fontSize: 14.0,
-                                        color: CMEDColor.blackColor,
-                                        fontWeight: FontWeight.w500,
-                                      ),
+                                      style: CMEDTextUtils.inputTextLabelStyleForProfileTitle,
                                     ),
                                   ),
                                   Padding(
@@ -231,11 +221,7 @@ class EditFamilyMemberPage extends GetView<EditFamilyMemberController> {
                                     padding: const EdgeInsets.symmetric(vertical: 0.0, horizontal: 12),
                                     child: Text(
                                       'label_email_id'.tr,
-                                      style: const TextStyle(
-                                        fontSize: 14.0,
-                                        color: CMEDColor.blackColor,
-                                        fontWeight: FontWeight.w500,
-                                      ),
+                                      style: CMEDTextUtils.inputTextLabelStyleForProfileTitle,
                                     ),
                                   ),
                                   Padding(
@@ -258,11 +244,7 @@ class EditFamilyMemberPage extends GetView<EditFamilyMemberController> {
                                     padding: const EdgeInsets.symmetric(vertical: 0.0, horizontal: 12),
                                     child: Text(
                                       'label_date_of_birth'.tr,
-                                      style: const TextStyle(
-                                        fontSize: 14.0,
-                                        color: CMEDColor.blackColor,
-                                        fontWeight: FontWeight.w600,
-                                      ),
+                                      style: CMEDTextUtils.inputTextLabelStyleForProfileTitle,
                                     ),
                                   ),
                                   Padding(
@@ -300,11 +282,7 @@ class EditFamilyMemberPage extends GetView<EditFamilyMemberController> {
                                     padding: const EdgeInsets.symmetric(vertical: 0.0, horizontal: 12),
                                     child: Text(
                                       'label_gender'.tr,
-                                      style: const TextStyle(
-                                        fontSize: 14.0,
-                                        color: CMEDColor.blackColor,
-                                        fontWeight: FontWeight.w600,
-                                      ),
+                                      style: CMEDTextUtils.inputTextLabelStyleForProfileTitle,
                                     ),
                                   ),
                                   const SizedBox(
@@ -312,7 +290,7 @@ class EditFamilyMemberPage extends GetView<EditFamilyMemberController> {
                                   ),
                                   Obx(() => Padding(
                                         padding: const EdgeInsets.symmetric(horizontal: 12.0),
-                                        child: CMEDDropdownItemView(controller.gender.value.labelEn ?? 'label_gender'.tr, () {
+                                        child: CMEDDropdownItemView((getStorage.read(PrefKey.keyIsEnglishLanguageSelected)??true ? controller.gender.value.labelEn : controller.gender.value.labelBn) ?? 'label_gender'.tr, () {
                                           CMEDDropdownDialog.showDropdownListDialog('label_gender'.tr, controller.genderList, controller.gender.value, onItemSelected: (MasterDataDTO data) {
                                             controller.gender.value = data;
                                           });
@@ -325,11 +303,7 @@ class EditFamilyMemberPage extends GetView<EditFamilyMemberController> {
                                     padding: const EdgeInsets.symmetric(vertical: 0.0, horizontal: 12),
                                     child: Text(
                                       'label_relationship'.tr,
-                                      style: const TextStyle(
-                                        fontSize: 14.0,
-                                        color: CMEDColor.blackColor,
-                                        fontWeight: FontWeight.w600,
-                                      ),
+                                      style: CMEDTextUtils.inputTextLabelStyleForProfileTitle,
                                     ),
                                   ),
                                   const SizedBox(
@@ -337,7 +311,7 @@ class EditFamilyMemberPage extends GetView<EditFamilyMemberController> {
                                   ),
                                   Obx(() => Padding(
                                         padding: const EdgeInsets.symmetric(horizontal: 12.0),
-                                        child: CMEDDropdownItemView(controller.relationDTO.value.labelEn ?? 'label_self'.tr, () {
+                                        child: CMEDDropdownItemView((getStorage.read(PrefKey.keyIsEnglishLanguageSelected)??true ? controller.relationDTO.value.labelEn : controller.relationDTO.value.labelBn) ?? 'label_self'.tr, () {
                                           if (controller.relationDTO.value.value == MasterDataTypeConstant.TYPE_RELATION_SELF_VALUE) {
                                             CMEDToastUtils.showErrorToast('Relationship Self can not be changed.');
                                             return;

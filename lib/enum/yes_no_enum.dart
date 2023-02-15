@@ -7,6 +7,4 @@ enum YesNoEnum{
   final String labelEn;
   final String labelBn;
   final int value;
-
-
 }

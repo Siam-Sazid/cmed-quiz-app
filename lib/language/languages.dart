@@ -79,7 +79,6 @@ class Languages extends Translations {
           'label_cancel': 'Cancel',
           'label_dialog_call_doctor': 'Are you sure you want to call a doctor?',
           'label_dialog_logout': 'Do you want to logout?',
-          'label_dialog_exit_app': 'Don\'t you need more help?',
           'label_screening_report': 'Screening Report',
           'label_service_date': 'Service Date: ',
           'label_body_temperature': 'Body Temperature',
@@ -95,11 +94,17 @@ class Languages extends Translations {
           'label_password_only': 'Password',
           'label_confirm_password': 'Confirm Password*',
           'label_first_name': 'First Name*',
-          'label_first_name_for_edit': 'First name',
+          'label_first_name_for_edit': 'First Name',
           'label_last_name': 'Last Name',
           'label_last_name_required': 'Last Name*',
           'label_date_of_birth': 'Date of Birth',
           'label_year_month_day': 'Year/ Month/ Day*',
+          'label_year': 'Year',
+          'label_month': 'Month',
+          'label_day': 'Day',
+          'label_y': 'Y',
+          'label_m': 'M',
+          'label_d': 'D',
           'label_gender': 'Gender',
           'label_gender_required': 'Gender*',
           'label_blood_group': 'Blood Group',
@@ -153,6 +158,8 @@ class Languages extends Translations {
               'Change your current password with new one',
           'label_privacy_policy': 'Privacy Policy',
           'label_agree_to_privacy_policy': '<span style=" font-size:  0.9375em;">I am accepting that, I have read & agreed to the <b style="color:#146F36;">Privacy Policy</b></span>',
+          'label_agree_to_terms_and_conditions': '<span style=" font-size:  0.9375em;">By proceeding, you acknowledge that you have read and agree to the  <b style="color:#146F36;">Terms and Conditions</b></span>',
+          'label_subject_to_privacy_policy': '<span style=" font-size:  0.9375em;">Use of CMED service is subject to the  <b style="color:#146F36;">Privacy Policy</b></span>',
           'label_agree_to_the_terms_and_conditions':
               'Agree to the terms & Conditions',
           'label_notification_settings': 'Notification Settings',
@@ -175,6 +182,7 @@ class Languages extends Translations {
           'label_medical': 'Medical',
           'label_life_style': 'LifeStyle',
           'label_relationship': 'Relationship',
+          'error_relationship': 'Please select relationship',
           'label_age': 'Age',
           'label_member': 'Member',
           'label_24_7': '(24/7)',
@@ -221,7 +229,7 @@ class Languages extends Translations {
           'label_completion_date': 'Completion Date',
           'label_email_id': 'Email ID',
           'label_nid': 'NID',
-          'label_phone_num': 'Phone number',
+          'label_phone_num': 'Phone Number',
           'label_update': 'Update',
           'message_new_apple_app': 'New version is available in apple store.',
           'message_new_android_app':
@@ -340,8 +348,7 @@ class Languages extends Translations {
           'label_session_expire':
               'Your session has been expired. Please logout and login again.',
           'label_find_us_now': 'Find Us now',
-          'label_get_in': 'Get In ',
-          'label_touch': 'Touch',
+          'label_get_in_touch': 'Get In Touch',
           'label_access_to_healthcare':
               'Access to healthcare is a right for everyone, everywhere. That\'s our job to ensure.',
           'label_subscribe_to_our_newsletter': 'Subscribe to Our Newsletter',
@@ -381,8 +388,7 @@ class Languages extends Translations {
           'label_appointments': 'Appointments',
           'label_you_will_access_following':
               'You will loose access to everything from your Susastho account, including the following:',
-          'label_once_the_deletion_process_begins':
-              'Once the deletion process begins, you won’t be able to reactive your account or retrieve any data or information.',
+          'label_once_the_deletion_process_begins': 'Once the deletion process begins, you won’t be able to reactive your account or retrieve any data or information.',
           'label_Are_you_sure_delete_your_account':
               'Are you sure? This will permanently delete your CMED account',
           'label_powered_by': 'Powered By',
@@ -399,7 +405,7 @@ class Languages extends Translations {
           'label_stress': 'Stress',
           'label_further_analysis': 'Further Analysis',
           'message_internal_server_error': 'Internal server error',
-          'message_no_internet': 'No internet. Please check your internet connection',
+          'message_no_internet': 'No Internet: Login Fail. Please check your internet connection',
           'message_bad_credential': 'Incorrect User ID or password',
           'label_type_name': 'Type Name',
           'label_medicine': 'Medicine',
@@ -449,7 +455,7 @@ class Languages extends Translations {
           'label_prescription_date': 'প্রেসক্রিপশনের তারিখ',
           'hind_prescription_date': 'প্রেসক্রিপশনের তারিখ লিখুন',
           'label_description': 'বিস্তারিত',
-          'label_prescription': 'প্রেস্ক্রিপশন',
+          'label_prescription': 'প্রেসক্রিপশন',
           'report_description': 'রিপোর্টের বিস্তারিত',
           'report_date': 'রিপোর্টের তারিখ',
           'input_label_systolic_bp': 'সিস্টোলিক বিপি লিখুন',
@@ -501,7 +507,6 @@ class Languages extends Translations {
           'label_dialog_call_doctor':
               'আপনি কি নিশ্চিত যে আপনি  ডাক্তারের সাথে কথা বলতে চান?',
           'label_dialog_logout': 'আপনি লগআউট করতে চান?',
-          'label_dialog_exit_app': 'আপনার কি আর সাহার্যের প্রয়োজন আছে?',
           'label_screening_report': 'স্ক্রিনিং রিপোর্ট',
           'label_service_date': 'সেবা গ্রহনের তারিখঃ ',
           'label_body_temperature': 'শরীরের তাপমাত্রা',
@@ -521,6 +526,12 @@ class Languages extends Translations {
           'label_last_name_required': 'নামের শেষাংশ*',
           'label_date_of_birth': 'জন্ম তারিখ',
           'label_year_month_day': 'বছর/ মাস/ দিন*',
+          'label_year': 'বছর',
+          'label_month': 'মাস',
+          'label_day': 'দিন',
+          'label_y': 'ব',
+          'label_m': 'ম',
+          'label_d': 'দ',
           'label_gender': 'লিঙ্গ',
           'label_gender_required': 'লিঙ্গ*',
           'label_blood_group': 'রক্তের গ্রুপ',
@@ -578,6 +589,8 @@ class Languages extends Translations {
               ' বর্তমান পাসওয়ার্ড পরিবর্তন করতে নতুন পাসওয়ার্ড  দিন ',
           'label_privacy_policy': 'গোপনীয়তার নীতি',
           'label_agree_to_privacy_policy': '<span style=" font-size:  0.9375em;">আমি সকল <b style="color:#146F36;">নিয়ম এবং শর্তাবলীতে</b> সম্মতি জ্ঞাপন করছি</span>',
+          'label_subject_to_privacy_policy': '<span style=" font-size:  0.9375em;">সুস্বাস্থ্য সেবা গ্রহন এবং ব্যবহার সাপেক্ষে <b style="color:#146F36;">গোপনীয়তা নীতি</b></span>',
+          'label_agree_to_terms_and_conditions': '<span style=" font-size:  0.9375em;">পরবর্তী ধাপে এগিয়ে যেতে, আপনি স্বীকার করেছেন যে আপনি <b style="color:#146F36;">শর্তাবলী</b> পড়েছেন এবং সম্মতি জ্ঞাপন করছেন</span>',
           'label_agree_to_the_terms_and_conditions':
               'আমি সকল নিয়ম এবং শর্তাবলীতে সম্মতি জ্ঞাপন করছি',
           'label_notification_settings': 'নোটিফিকেশন সেটিংস',
@@ -598,6 +611,7 @@ class Languages extends Translations {
           'label_medical': 'মেডিকেল',
           'label_life_style': 'জীবনধারা',
           'label_relationship': 'সম্পর্ক',
+          'error_relationship': 'সম্পর্ক নির্বাচন করুন।',
           'label_age': 'বয়স',
           'label_member': 'সদস্য',
           'label_24_7': 'করুন (২৪/৭)',
@@ -636,7 +650,7 @@ class Languages extends Translations {
           'label_ambulance': 'অ্যাম্বুল্যান্স',
           'label_store_health_record': 'স্বাস্থ্য তথ্য জমা করুন',
           'label_manually_enter_your_health_data':
-              'মানুয়াললি আপনার স্বাস্থ্য তথ্য প্রদান করুন',
+              'ম্যানুয়ালি আপনার স্বাস্থ্য তথ্য প্রদান করুন',
           'label_referral_id': 'রেফারাল আইডি',
           'label_prescription_id': 'প্রেসক্রিপশন আইডি',
           'label_prescribed': 'প্রেসক্রাইবড্‌',
@@ -674,7 +688,7 @@ class Languages extends Translations {
           'label_food_preference': 'পছন্দনীয় খাদ্য',
           'label_search_by_doctors_name': 'ডাক্তারের নাম দ্বারা সার্চ করুন',
           'label_filter_by_doctors_name': 'ডাক্তারের নাম দ্বারা ফিল্টার করুন',
-          'error_message_empty_field': 'অবশ্যক।',
+          'error_message_empty_field': 'আবশ্যক।',
           'error_message_invalid_data': 'সঠিক তথ্য দিন।',
           'error_message_invalid_email':
               'অনুগ্রহ করে আপনার সঠিক ইমেইল ​​আইডি দিন।',
@@ -747,7 +761,7 @@ class Languages extends Translations {
           'label_test_name': 'টেষ্টের নাম',
           'label_enter_report_name': 'রিপোর্টের নাম লিখুন',
           'label_lab_hospital_name': 'ল্যাব/হাসপাতালের নাম',
-          'label_enter_lab_hospital_name': 'ল্যাব/হাসপিটালের নাম লিখুন',
+          'label_enter_lab_hospital_name': 'ল্যাব/হাসপাতালের নাম লিখুন',
           'label_date_of_test_completion': 'টেস্ট করানোর তারিখ',
           'label_enter_date': 'তারিখ লিখুন',
           'label_division': 'বিভাগ',
@@ -767,8 +781,7 @@ class Languages extends Translations {
           'label_session_expire':
               'আপনার লগ-ইনের মেয়াদ শেষ হয়ে গেছে। লগ-আউট করে পূনরায় লগ-ইন করুন',
           'label_find_us_now': 'আমাদের খুজে পেতে',
-          'label_get_in': 'যোগাযোগ  ',
-          'label_touch': 'করুন',
+          'label_get_in_touch': 'যোগাযোগ করুন',
           'label_access_to_healthcare':
               'সর্বাবস্থায় ন্যায়সঙ্গত স্বাস্থ্যসেবা সকলের অধিকার, আমরা তা নিশ্চিতে দৃয় প্রতিজ্ঞাবদ্ধ',
           'label_subscribe_to_our_newsletter':
@@ -810,14 +823,13 @@ class Languages extends Translations {
           'label_appointments': 'অ্যাপয়েন্টমেন্ট',
           'label_you_will_access_following':
               'আপনি আপনার সুস্বাস্থ্য অ্যাকাউন্ট থেকে নিম্নলিখিত তথ্য সহ সবকিছুর অধিকার হারাবেন:',
-          'label_once_the_deletion_process_begins':
-              'একবার ডিলিট প্রক্রিয়া শুরু হলে, আপনি আপনার অ্যাকাউন্ট পুনরায় সচল করতে বা কোনো তথ্য পুনরুদ্ধার করতে পারবেন না।',
+          'label_once_the_deletion_process_begins': 'একবার ডিলিট প্রক্রিয়া শুরু হলে, আপনি আপনার অ্যাকাউন্ট পুনরায় সচল করতে বা কোনো তথ্য পুনরুদ্ধার করতে পারবেন না।',
           'label_Are_you_sure_delete_your_account':
               'আপনি কি নিশ্চিত? এটি স্থায়ীভাবে আপনার সুস্বাস্থ্য অ্যাকাউন্ট ডিলিট করে ফেলবে',
           'label_powered_by': 'পাওয়ার্ড বাই',
           'label_app_version': 'অ্যাপ সংস্করণ',
           'label_dont_you_need_more_help':
-              'আপনার আর কোন সাহায্যের প্রয়োজন আছে?',
+              'আপনার কি আর সাহায্যের প্রয়োজন আছে?',
           'label_average_heart_rate': 'হার্টরেট',
           'label_bradycardia': ' ব্র্যাডিকার্ডিয়া',
           'label_roughly_normal': 'প্রায় স্বাভাবিক',
@@ -830,7 +842,7 @@ class Languages extends Translations {
           'label_further_analysis': 'আরও বিশ্লেষণ'
               'Feedback save fail. Please check your internet connection and try again later.',
           'message_internal_server_error': 'অভ্যন্তরীণ সার্ভার ত্রুটি',
-          'message_no_internet': 'ইন্টারনেট সংযোগ নেই। অনুগ্রহ করে আপনার ইন্টারনেট সংযোগ দেখে নিন',
+          'message_no_internet': 'লগ-ইন ব্যর্থ. অনুগ্রহ করে আপনার ইন্টারনেট সংযোগ দেখে নিন',
           'message_bad_credential': 'ভুল ইউজার আইডি পাসওয়ার্ড',
           'label_pregnant': 'Pregnant',
           'label_lmp': 'LMP',

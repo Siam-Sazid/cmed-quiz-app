@@ -1,5 +1,6 @@
 import 'package:cmed_user_app_flutter/main/familymember/addfamilymember/dto/user_dto.dart';
 import 'package:cmed_user_app_flutter/main/familymember/managefamilymember/presentation/controller/manage_family_member_controller.dart';
+import 'package:cmed_user_app_flutter/main/masterdata/utils/master_data_constant.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:get/get.dart';
 import '../../../../../api/all_url.dart';
@@ -30,6 +31,7 @@ class AddFamilyMemberController extends ManageFamilyMemberController {
   void onInit() {
     super.onInit();
     phoneNumController = TextEditingController();
+
   }
 
   getUser() {
@@ -81,5 +83,9 @@ class AddFamilyMemberController extends ManageFamilyMemberController {
       return 'error_message_invalid_phone'.tr;
     }
     return null;
+  }
+
+  bool isRelationshipSelected() {
+    return relationDTO.value.value == MasterDataTypeConstant.TYPE_RELATION_SELF_VALUE ? false : true;
   }
 }

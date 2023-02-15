@@ -89,10 +89,10 @@ class EditFamilyMemberController extends ManageFamilyMemberController {
       genderList.clear();
       for (GenderEnum g in GenderEnum.values) {
         if (g.value == familyMember.value.gender) {
-          genderList.add(MasterDataDTO(value: g.value, labelEn: g.genderFull, isSelected: true));
-          gender.value = MasterDataDTO(value: g.value, labelEn: g.genderFull);
+          genderList.add(MasterDataDTO(value: g.value, labelEn: g.genderFull, labelBn: g.genderFullBn, isSelected: true));
+          gender.value = MasterDataDTO(value: g.value, labelEn: g.genderFull, labelBn: g.genderFullBn,);
         } else {
-          genderList.add(MasterDataDTO(value: g.value, labelEn: g.genderFull, isSelected: false));
+          genderList.add(MasterDataDTO(value: g.value, labelEn: g.genderFull, labelBn: g.genderFullBn, isSelected: false));
         }
       }
     } catch (e) {

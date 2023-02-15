@@ -11,7 +11,7 @@ class CMEDSortOptionBottomSheets extends BaseStatelessWidget {
   Function onClickAction;
   int? selectedItemPosition;
   late MasterDataDTO  selectedValue;
-  List<MasterDataDTO> items = [MasterDataDTO(labelEn: 'label_most_recent'.tr,value: 0,index: 0,),MasterDataDTO(labelEn: 'label_older'.tr,value: 1,index: 1)];
+  List<MasterDataDTO> items = [MasterDataDTO(labelEn: 'label_most_recent'.tr,labelBn: 'label_most_recent'.tr,value: 0,index: 0,),MasterDataDTO(labelEn: 'label_older'.tr,labelBn: 'label_older'.tr,value: 1,index: 1)];
 
   CMEDSortOptionBottomSheets(this.onClickAction,{this.selectedItemPosition}){
     if(selectedItemPosition!=null){
@@ -64,7 +64,7 @@ class CMEDSortOptionBottomSheets extends BaseStatelessWidget {
                 height: 2,
               ),
               const SizedBox(
-                height: 16,
+                height: 8,
               ),
               CMEDRadioButton((data){
                 selectedValue = data;
@@ -78,7 +78,7 @@ class CMEDSortOptionBottomSheets extends BaseStatelessWidget {
                 onClickAction(selectedValue),
               }),
               const SizedBox(
-                height: 24,
+                height: 12,
               ),
             ],
           )

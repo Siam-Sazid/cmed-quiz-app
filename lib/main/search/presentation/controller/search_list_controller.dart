@@ -60,7 +60,7 @@ class SearchListController extends BasePaginationController {
   getSearchResult() {
     if (isLoading.isTrue) return;
     pageNo = 0;
-    String url = AllUrl.getFacilitiesUrl(facilityCode.value, ApiConstant.DEFAULT_PAGE_NUMBER, ApiConstant.SMALL_PAGE_SIZE);
+    String url = AllUrl.getFacilitiesUrlByType("", facilityCode.value, ApiConstant.DEFAULT_PAGE_NUMBER, ApiConstant.SMALL_PAGE_SIZE);
     if(district.value.id!=null){
        url = AllUrl.getFacilitiesByDistrictUrl(facilityCode.value,district.value.id!, ApiConstant.DEFAULT_PAGE_NUMBER, ApiConstant.SMALL_PAGE_SIZE);
     }else if(division.value.id!=null){
