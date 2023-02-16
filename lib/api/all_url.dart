@@ -30,7 +30,7 @@ class AllUrl {
   }
 
   static String getCustomProfileByUserIdUrl(int userId){
-    return "/api/v6/user/$userId/profiles-custom";
+    return "api/v6/user/$userId/profiles-custom";
   }
 
   static String getSignUpUrl(String token) {

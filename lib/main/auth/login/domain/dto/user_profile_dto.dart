@@ -1,12 +1,4 @@
-import 'package:cmed_user_app_flutter/env/environment.dart';
 import 'package:cmed_user_app_flutter/main/masterdata/domain/dto/master_data_dto.dart';
-
-import 'Comorbidities.dart';
-import 'DrugHistoryList.dart';
-import 'Injuries.dart';
-import 'PatientAllergicHistory.dart';
-import 'PatientPersonalHistory.dart';
-import 'Surgeries.dart';
 
 class UserProfile {
   String? additionalNote;
@@ -91,12 +83,12 @@ class UserProfile {
   bool? vaccineTakenStatus;
   double? weight;
 
-  /*PatientAllergicHistory? patientAllergicHistory;
+  PatientAllergicHistory? patientAllergicHistory;
   PatientPersonalHistory? patientPersonalHistory;
   List<DrugHistoryList>? drugHistoryList;
   List<Comorbidities>? comorbidities;
   List<Injuries>? injuries;
-  List<Surgeries>? surgeries;*/
+  List<Surgeries>? surgeries;
 
   UserProfile({this.additionalNote,
     this.relationWithHouseholdHead,
@@ -178,13 +170,13 @@ class UserProfile {
     this.userId,
     this.uuid,
     this.vaccineTakenStatus,
-    this.weight /*,
-      this.patientAllergicHistory,
-      this.patientPersonalHistory,
-      this.drugHistoryList,
-      this.comorbidities,
-      this.injuries,
-      this.surgeries*/
+    this.weight,
+    this.patientAllergicHistory,
+    this.patientPersonalHistory,
+    this.drugHistoryList,
+    this.comorbidities,
+    this.injuries,
+    this.surgeries
   });
 
   UserProfile.fromJson(Map<String, dynamic> json) {
@@ -293,7 +285,7 @@ class UserProfile {
     weight = json['weight'];
 
 
-    /*patientAllergicHistory = json['patientAllergicHistory'] != null ? PatientAllergicHistory.fromJson(json['patientAllergicHistory']) : null;
+    patientAllergicHistory = json['patientAllergicHistory'] != null ? PatientAllergicHistory.fromJson(json['patientAllergicHistory']) : null;
     patientPersonalHistory = json['patientPersonalHistory'] != null ? PatientPersonalHistory.fromJson(json['patientPersonalHistory']) : null;
     if (json['drugHistoryList'] != null) {
       drugHistoryList = [];
@@ -318,7 +310,7 @@ class UserProfile {
       json['surgeries'].forEach((v) {
         surgeries?.add(Surgeries.fromJson(v));
       });
-    }*/
+    }
   }
 
   Map<String, dynamic> toJson() {
@@ -428,7 +420,7 @@ class UserProfile {
     data['vaccine_taken_status'] = vaccineTakenStatus;
     data['weight'] = weight;
 
-    /*if (patientAllergicHistory != null) {
+    if (patientAllergicHistory != null) {
       data['patientAllergicHistory'] = patientAllergicHistory?.toJson();
     }
     if (patientPersonalHistory != null) {
@@ -445,7 +437,7 @@ class UserProfile {
     }
     if (surgeries != null) {
       data['surgeries'] = surgeries?.map((v) => v.toJson()).toList();
-    }*/
+    }
 
     return data;
   }
@@ -506,3 +498,271 @@ class SymptomsAfterTakenVaccineDTO {
   }
 }
 
+class Comorbidities {
+  Comorbidities({
+    this.existIn,
+    this.comorbidity,});
+
+  Comorbidities.fromJson(dynamic json) {
+    existIn = json['existIn'];
+    comorbidity = json['comorbidity'] != null ? Comorbidity.fromJson(json['comorbidity']) : null;
+  }
+  String? existIn;
+  Comorbidity? comorbidity;
+
+  Map<String, dynamic> toJson() {
+    final map = <String, dynamic>{};
+    map['existIn'] = existIn;
+    if (comorbidity != null) {
+      map['comorbidity'] = comorbidity?.toJson();
+    }
+    return map;
+  }
+
+}
+
+class Comorbidity {
+  Comorbidity({
+    this.name,
+    this.verified,
+    this.id,
+    this.uuid,
+    this.createdAt,
+    this.lastUpdated,});
+
+  Comorbidity.fromJson(dynamic json) {
+    name = json['name'];
+    verified = json['verified'];
+    id = json['id'];
+    uuid = json['uuid'];
+    createdAt = json['created_at'];
+    lastUpdated = json['last_updated'];
+  }
+  String? name;
+  bool? verified;
+  num? id;
+  String? uuid;
+  num? createdAt;
+  num? lastUpdated;
+
+  Map<String, dynamic> toJson() {
+    final map = <String, dynamic>{};
+    map['name'] = name;
+    map['verified'] = verified;
+    map['id'] = id;
+    map['uuid'] = uuid;
+    map['created_at'] = createdAt;
+    map['last_updated'] = lastUpdated;
+    return map;
+  }
+
+}
+
+class DrugHistoryList {
+  DrugHistoryList({
+    this.medicineName,
+    this.strength,
+    this.type,
+    this.dar,
+    this.dosage,
+    this.durationTime,
+    this.durationUnit,
+    this.description,});
+
+  DrugHistoryList.fromJson(dynamic json) {
+    medicineName = json['medicineName'];
+    strength = json['strength'];
+    type = json['type'];
+    dar = json['dar'];
+    dosage = json['dosage'];
+    durationTime = json['durationTime'];
+    durationUnit = json['durationUnit'];
+    description = json['description'];
+  }
+  String? medicineName;
+  String? strength;
+  String? type;
+  String? dar;
+  String? dosage;
+  num? durationTime;
+  String? durationUnit;
+  String? description;
+
+  Map<String, dynamic> toJson() {
+    final map = <String, dynamic>{};
+    map['medicineName'] = medicineName;
+    map['strength'] = strength;
+    map['type'] = type;
+    map['dar'] = dar;
+    map['dosage'] = dosage;
+    map['durationTime'] = durationTime;
+    map['durationUnit'] = durationUnit;
+    map['description'] = description;
+    return map;
+  }
+
+}
+
+class Injuries {
+  Injuries({
+    this.previousInjury,
+    this.description,
+    this.injuryDate,
+    this.injuryTypes,});
+
+  Injuries.fromJson(dynamic json) {
+    previousInjury = json['previousInjury'];
+    description = json['description'];
+    injuryDate = json['injuryDate'];
+    injuryTypes = json['injuryTypes'];
+  }
+  bool? previousInjury;
+  String? description;
+  num? injuryDate;
+  String? injuryTypes;
+
+  Map<String, dynamic> toJson() {
+    final map = <String, dynamic>{};
+    map['previousInjury'] = previousInjury;
+    map['description'] = description;
+    map['injuryDate'] = injuryDate;
+    map['injuryTypes'] = injuryTypes;
+    return map;
+  }
+
+}
+
+class PatientAllergicHistory {
+  PatientAllergicHistory({
+    this.food,
+    this.foodTypeNames,
+    this.medicine,
+    this.medicineTypeNames,
+    this.pollen,
+    this.dust,
+    this.mites,
+    this.other,
+    this.userId,});
+
+  PatientAllergicHistory.fromJson(dynamic json) {
+    food = json['food'];
+    foodTypeNames = json['foodTypeNames'];
+    medicine = json['medicine'];
+    medicineTypeNames = json['medicineTypeNames'];
+    pollen = json['pollen'];
+    dust = json['dust'];
+    mites = json['mites'];
+    other = json['other'];
+    userId = json['userId'];
+  }
+  bool? food;
+  String? foodTypeNames;
+  bool? medicine;
+  String? medicineTypeNames;
+  bool? pollen;
+  bool? dust;
+  bool? mites;
+  String? other;
+  num? userId;
+
+  Map<String, dynamic> toJson() {
+    final map = <String, dynamic>{};
+    map['food'] = food;
+    map['foodTypeNames'] = foodTypeNames;
+    map['medicine'] = medicine;
+    map['medicineTypeNames'] = medicineTypeNames;
+    map['pollen'] = pollen;
+    map['dust'] = dust;
+    map['mites'] = mites;
+    map['other'] = other;
+    map['userId'] = userId;
+    return map;
+  }
+
+}
+
+class PatientPersonalHistory {
+  PatientPersonalHistory({
+    this.activityLevel,
+    this.alcohol,
+    this.alcoholDescriptions,
+    this.alcoholDurationTime,
+    this.alcoholDurationUnit,
+    this.foodPreference,
+    this.other,
+    this.userId,
+    this.smoking,
+    this.smokingDescriptions,
+    this.smokingDurationTime,
+    this.smokingDurationUnit,});
+
+  PatientPersonalHistory.fromJson(dynamic json) {
+    activityLevel = json['activityLevel'];
+    alcohol = json['alcohol'];
+    alcoholDescriptions = json['alcoholDescriptions'];
+    alcoholDurationTime = json['alcoholDurationTime'];
+    alcoholDurationUnit = json['alcoholDurationUnit'];
+    foodPreference = json['foodPreference'];
+    other = json['other'];
+    userId = json['userId'];
+    smoking = json['smoking'];
+    smokingDescriptions = json['smokingDescriptions'];
+    smokingDurationTime = json['smokingDurationTime'];
+    smokingDurationUnit = json['smokingDurationUnit'];
+  }
+  String? activityLevel;
+  bool? alcohol;
+  String? alcoholDescriptions;
+  num? alcoholDurationTime;
+  String? alcoholDurationUnit;
+  String? foodPreference;
+  String? other;
+  num? userId;
+  bool? smoking;
+  String? smokingDescriptions;
+  num? smokingDurationTime;
+  String? smokingDurationUnit;
+
+  Map<String, dynamic> toJson() {
+    final map = <String, dynamic>{};
+    map['activityLevel'] = activityLevel;
+    map['alcohol'] = alcohol;
+    map['alcoholDescriptions'] = alcoholDescriptions;
+    map['alcoholDurationTime'] = alcoholDurationTime;
+    map['alcoholDurationUnit'] = alcoholDurationUnit;
+    map['foodPreference'] = foodPreference;
+    map['other'] = other;
+    map['userId'] = userId;
+    map['smoking'] = smoking;
+    map['smokingDescriptions'] = smokingDescriptions;
+    map['smokingDurationTime'] = smokingDurationTime;
+    map['smokingDurationUnit'] = smokingDurationUnit;
+    return map;
+  }
+
+}
+
+class Surgeries {
+  Surgeries({
+    this.previousSurgery,
+    this.surgeryDate,
+    this.surgeryName,});
+
+  Surgeries.fromJson(dynamic json) {
+    previousSurgery = json['previousSurgery'];
+    surgeryDate = json['surgeryDate'];
+    surgeryName = json['surgeryName'];
+  }
+  bool? previousSurgery;
+  num? surgeryDate;
+  String? surgeryName;
+
+  Map<String, dynamic> toJson() {
+    final map = <String, dynamic>{};
+    map['previousSurgery'] = previousSurgery;
+    map['surgeryDate'] = surgeryDate;
+    map['surgeryName'] = surgeryName;
+    return map;
+  }
+
+}
