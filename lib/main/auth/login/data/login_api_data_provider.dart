@@ -4,6 +4,7 @@ import 'package:cmed_user_app_flutter/main/auth/login/domain/dto/login_response_
 import 'package:cmed_user_app_flutter/main/auth/login/domain/dto/user_profile_dto.dart';
 import 'package:cmed_user_app_flutter/prefkey/pref_key.dart';
 import 'package:get/get.dart';
+import 'package:jwt_decode/jwt_decode.dart';
 import '../domain/dto/user_dto.dart';
 
 class LoginDataProvider extends IRemoteDataProvider {
@@ -19,9 +20,12 @@ class LoginDataProvider extends IRemoteDataProvider {
     final Response<LoginResponseDTO>? response = await getData<LoginResponseDTO>(path);
     if(response != null && response.isOk && response.body?.accessToken!=null){
       getStorage.write(PrefKey.keyAccessToken,response.body?.accessToken);
+      LoggedUserDTO? loggedUserDTO = LoggedUserDTO.fromJson(Jwt.parseJwt(response.body!.accessToken!));
       initDecoder((data) =>  UserProfile.fromJson(data));
-     final Response<UserProfile>? profileResponse = await getDataWithAuthorization<UserProfile>(AllUrl.getProfileUrl());
-     response.body?.loggedUserProfile = profileResponse?.body;
+      final Response<UserProfile>? profileResponse = await getDataWithAuthorization<UserProfile>(AllUrl.getProfileUrl());
+      //final Response<UserProfile>? profileResponse = await getDataWithAuthorization<UserProfile>(AllUrl.getCustomProfileByUserIdUrl(loggedUserDTO.id!));
+
+      response.body?.loggedUserProfile = profileResponse?.body;
     }
    return response;
   }

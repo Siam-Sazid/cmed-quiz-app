@@ -1,6 +1,13 @@
 import 'package:cmed_user_app_flutter/env/environment.dart';
 import 'package:cmed_user_app_flutter/main/masterdata/domain/dto/master_data_dto.dart';
 
+import 'Comorbidities.dart';
+import 'DrugHistoryList.dart';
+import 'Injuries.dart';
+import 'PatientAllergicHistory.dart';
+import 'PatientPersonalHistory.dart';
+import 'Surgeries.dart';
+
 class UserProfile {
   String? additionalNote;
   String? birthCertificateNumber;
@@ -11,8 +18,8 @@ class UserProfile {
   String? companyEmployeeId;
   String? companyJobTitle;
   bool? coronaAffectedStatus;
-  String? dateOfConception;
-  String? dateOfDeath;
+  int? dateOfConception;
+  int? dateOfDeath;
   bool? dead;
   bool? deadDueToCorona;
   bool? diabetic;
@@ -84,88 +91,101 @@ class UserProfile {
   bool? vaccineTakenStatus;
   double? weight;
 
-  UserProfile(
-      {this.additionalNote,
-        this.relationWithHouseholdHead,
-      this.birthCertificateNumber,
-      this.birthPlace,
-      this.birthday,
-      this.bloodGroupDTO,
-      this.bloodGroup,
-      this.companyEmployeeId,
-      this.companyJobTitle,
-      this.coronaAffectedStatus,
-      this.dateOfConception,
-      this.dateOfDeath,
-      this.dead,
-      this.deadDueToCorona,
-      this.diabetic,
-      this.disabilities,
-      this.disable,
-      this.doesGoToProsperitySchool,
-      this.eddDate,
-      this.educationInstitute,
-      this.educationQualification,
-      this.email,
-      this.familyDiabetes,
-      this.familyHyperTension,
-      this.fatherName,
-      this.fatherNameBn,
-      this.firstName,
-      this.firstNameBn,
-      this.freedomFighter,
-      this.gender,
-      this.genderDTO,
-      this.govtOfficial,
-      this.hadStroke,
-      this.hasAsthma,
-      this.hasCancer,
-      this.hasCardiovascularDisease,
-      this.hasCopd,
-      this.hasElectricity,
-      this.hasHealthCard,
-      this.hasKidneyDisease,
-      this.healthCardCost,
-      this.healthCardIssueDate,
-      this.healthCardNumber,
-      this.height,
-      this.hypertensive,
-      this.id,
-      this.isDeadDueToCorona,
-      this.isGovtOfficial,
-      this.isPoor,
-      this.lastName,
-      this.lastNameBn,
-      this.lmpDate,
-      this.maritalStatusDTO,
-      this.maritalStatus,
-      this.motherName,
-      this.motherNameBn,
-      this.nameBn,
-      this.nationalId,
-      this.nationality,
-      this.numberOfTeeth,
-      this.oldAgePension,
-      this.organizationName,
-      this.passportNumber,
-      this.permanentAddressId,
-      this.phone,
-      this.photo,
-      this.poor,
-      this.pregnancyIdentificationDate,
-      this.pregnant,
-      this.presentAddressId,
-      this.primaryOccupation,
-      this.prosperitySchoolCenterNumber,
-      this.relationWithHouseholdHeadObj,
-      this.religion,
-      this.schoolGoingChildren,
-      this.secondaryOccupation,
-      this.symptomsAfterTakenVaccine,
-      this.userId,
-      this.uuid,
-      this.vaccineTakenStatus,
-      this.weight});
+  /*PatientAllergicHistory? patientAllergicHistory;
+  PatientPersonalHistory? patientPersonalHistory;
+  List<DrugHistoryList>? drugHistoryList;
+  List<Comorbidities>? comorbidities;
+  List<Injuries>? injuries;
+  List<Surgeries>? surgeries;*/
+
+  UserProfile({this.additionalNote,
+    this.relationWithHouseholdHead,
+    this.birthCertificateNumber,
+    this.birthPlace,
+    this.birthday,
+    this.bloodGroupDTO,
+    this.bloodGroup,
+    this.companyEmployeeId,
+    this.companyJobTitle,
+    this.coronaAffectedStatus,
+    this.dateOfConception,
+    this.dateOfDeath,
+    this.dead,
+    this.deadDueToCorona,
+    this.diabetic,
+    this.disabilities,
+    this.disable,
+    this.doesGoToProsperitySchool,
+    this.eddDate,
+    this.educationInstitute,
+    this.educationQualification,
+    this.email,
+    this.familyDiabetes,
+    this.familyHyperTension,
+    this.fatherName,
+    this.fatherNameBn,
+    this.firstName,
+    this.firstNameBn,
+    this.freedomFighter,
+    this.gender,
+    this.genderDTO,
+    this.govtOfficial,
+    this.hadStroke,
+    this.hasAsthma,
+    this.hasCancer,
+    this.hasCardiovascularDisease,
+    this.hasCopd,
+    this.hasElectricity,
+    this.hasHealthCard,
+    this.hasKidneyDisease,
+    this.healthCardCost,
+    this.healthCardIssueDate,
+    this.healthCardNumber,
+    this.height,
+    this.hypertensive,
+    this.id,
+    this.isDeadDueToCorona,
+    this.isGovtOfficial,
+    this.isPoor,
+    this.lastName,
+    this.lastNameBn,
+    this.lmpDate,
+    this.maritalStatusDTO,
+    this.maritalStatus,
+    this.motherName,
+    this.motherNameBn,
+    this.nameBn,
+    this.nationalId,
+    this.nationality,
+    this.numberOfTeeth,
+    this.oldAgePension,
+    this.organizationName,
+    this.passportNumber,
+    this.permanentAddressId,
+    this.phone,
+    this.photo,
+    this.poor,
+    this.pregnancyIdentificationDate,
+    this.pregnant,
+    this.presentAddressId,
+    this.primaryOccupation,
+    this.prosperitySchoolCenterNumber,
+    this.relationWithHouseholdHeadObj,
+    this.religion,
+    this.schoolGoingChildren,
+    this.secondaryOccupation,
+    this.symptomsAfterTakenVaccine,
+    this.userId,
+    this.uuid,
+    this.vaccineTakenStatus,
+    this.weight /*,
+      this.patientAllergicHistory,
+      this.patientPersonalHistory,
+      this.drugHistoryList,
+      this.comorbidities,
+      this.injuries,
+      this.surgeries*/
+  });
 
   UserProfile.fromJson(Map<String, dynamic> json) {
     additionalNote = json['additional_note'];
@@ -229,7 +249,7 @@ class UserProfile {
     lastNameBn = json['last_name_bn'];
     lmpDate = json['lmp_date'];
     maritalStatusDTO = json['maritalStatusObj'] != null
-        ?  MasterDataDTO.fromJson(json['maritalStatusObj'])
+        ? MasterDataDTO.fromJson(json['maritalStatusObj'])
         : null;
     maritalStatus = json['marital_status'];
 
@@ -253,10 +273,10 @@ class UserProfile {
     prosperitySchoolCenterNumber = json['prosperity_school_center_number'];
     relationWithHouseholdHead = json['relation_with_household_head'];
     relationWithHouseholdHeadObj =
-        json['relation_with_household_head_obj'] != null
-            ?  MasterDataDTO.fromJson(
-                json['relation_with_household_head_obj'])
-            : null;
+    json['relation_with_household_head_obj'] != null
+        ? MasterDataDTO.fromJson(
+        json['relation_with_household_head_obj'])
+        : null;
     religion = json['religion'];
     schoolGoingChildren = json['school_going_children'];
     secondaryOccupation = json['secondary_occupation'];
@@ -264,13 +284,41 @@ class UserProfile {
       symptomsAfterTakenVaccine = <SymptomsAfterTakenVaccineDTO>[];
       json['symptoms_after_taken_vaccine'].forEach((v) {
         symptomsAfterTakenVaccine!
-            .add( SymptomsAfterTakenVaccineDTO.fromJson(v));
+            .add(SymptomsAfterTakenVaccineDTO.fromJson(v));
       });
     }
     userId = json['user_id'];
     uuid = json['uuid'];
     vaccineTakenStatus = json['vaccine_taken_status'];
     weight = json['weight'];
+
+
+    /*patientAllergicHistory = json['patientAllergicHistory'] != null ? PatientAllergicHistory.fromJson(json['patientAllergicHistory']) : null;
+    patientPersonalHistory = json['patientPersonalHistory'] != null ? PatientPersonalHistory.fromJson(json['patientPersonalHistory']) : null;
+    if (json['drugHistoryList'] != null) {
+      drugHistoryList = [];
+      json['drugHistoryList'].forEach((v) {
+        drugHistoryList?.add(DrugHistoryList.fromJson(v));
+      });
+    }
+    if (json['comorbidity'] != null) {
+      comorbidities = [];
+      json['comorbidity'].forEach((v) {
+        comorbidities?.add(Comorbidities.fromJson(v));
+      });
+    }
+    if (json['injuries'] != null) {
+      injuries = [];
+      json['injuries'].forEach((v) {
+        injuries?.add(Injuries.fromJson(v));
+      });
+    }
+    if (json['surgeries'] != null) {
+      surgeries = [];
+      json['surgeries'].forEach((v) {
+        surgeries?.add(Surgeries.fromJson(v));
+      });
+    }*/
   }
 
   Map<String, dynamic> toJson() {
@@ -379,23 +427,47 @@ class UserProfile {
     data['uuid'] = uuid;
     data['vaccine_taken_status'] = vaccineTakenStatus;
     data['weight'] = weight;
+
+    /*if (patientAllergicHistory != null) {
+      data['patientAllergicHistory'] = patientAllergicHistory?.toJson();
+    }
+    if (patientPersonalHistory != null) {
+      data['patientPersonalHistory'] = patientPersonalHistory?.toJson();
+    }
+    if (drugHistoryList != null) {
+      data['drugHistoryList'] = drugHistoryList?.map((v) => v.toJson()).toList();
+    }
+    if (comorbidities != null) {
+      data['comorbidities'] = comorbidities?.map((v) => v.toJson()).toList();
+    }
+    if (injuries != null) {
+      data['injuries'] = injuries?.map((v) => v.toJson()).toList();
+    }
+    if (surgeries != null) {
+      data['surgeries'] = surgeries?.map((v) => v.toJson()).toList();
+    }*/
+
     return data;
   }
-  String getProfilePhotoUrl(){
-    return photo??'';
+
+  String getProfilePhotoUrl() {
+    return photo ?? '';
     // return "${Environment.environment?.baseUrl}$photo";
     // return "https://ask-mortgage-question.sarojroy.com/files/questions/image-picker-96af9434-ee13-4f50-81bb-2a4521cbd754-46982-00003ca5dcc6c835-630c46872c28b610610174.jpg";
   }
 
-  String getNationalId(){
-    return (nationalId!=null && nationalId!.trim().isNotEmpty )?nationalId!:"N/A";
+  String getNationalId() {
+    return (nationalId != null && nationalId!.trim().isNotEmpty)
+        ? nationalId!
+        : "N/A";
   }
 
-  String getLastName(){
-    return (lastName!=null && lastName!.trim().isNotEmpty )?lastName!:"N/A";
+  String getLastName() {
+    return (lastName != null && lastName!.trim().isNotEmpty)
+        ? lastName!
+        : "N/A";
   }
 }
-
 
 
 class DisabilitiesDTO {
