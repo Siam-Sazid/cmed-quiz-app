@@ -51,5 +51,18 @@ class ProfileRepository extends IProfileRepository{
     }
 
   }
+
+  @override
+  Future<UserProfile?> updateCustomProfile(String path, UserProfile profile) async {
+    try{
+      Response<UserProfile?>? response = await provider.updateProfile(path,profile);
+      if(response == null || response.status.hasError)return null;
+      return response.body;
+    }catch (e){
+      debugPrint("$e");
+      return null;
+    }
+
+  }
   
 }

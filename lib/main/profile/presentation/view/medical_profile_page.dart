@@ -4,7 +4,8 @@ import 'package:get/get.dart';
 import '../../../../utils/color_util.dart';
 import '../../../../utils/text_utils.dart';
 import '../../../../widget/dialog/cmed_input_dialog.dart';
-class MedicalProfilePage extends StatelessWidget {
+import '../controller/medical_profile_controller.dart';
+class MedicalProfilePage extends GetView<MedicalProfileController>  {
   MedicalProfilePage({Key? key}) : super(key: key);
 
   @override
@@ -32,6 +33,7 @@ class MedicalProfilePage extends StatelessWidget {
                           children: <Widget>[
                             InkWell(
                               onTap: () => {
+                                controller.initData(),
                                 CMEDInputDialogs.showAllergiesInputDialog(),
                               },
                               child: Column(
@@ -50,9 +52,13 @@ class MedicalProfilePage extends StatelessWidget {
                                   ),
                                   Padding(
                                     padding: const EdgeInsets.symmetric(horizontal: 2.0),
-                                    child: Text(
-                                      'Nuts',
-                                      style: CMEDTextUtils.inputTextLabelStyleForProfileValue,
+                                    child: Wrap(
+                                      children: [Obx(
+                                        ()=> Text(
+                                          controller.allAllergies.join(', '),
+                                          style: CMEDTextUtils.inputTextLabelStyleForProfileValue,
+                                        ),
+                                      )],
                                     ),
                                   ),
                                 ],

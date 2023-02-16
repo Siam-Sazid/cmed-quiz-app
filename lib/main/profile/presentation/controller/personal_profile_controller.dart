@@ -114,7 +114,7 @@ class PersonalProfileController extends IProfileController {
       userProfile.value.email = emailController.text.trim().isNotEmpty ? emailController.text.trim() : null;
       userProfile.value.nationalId = nationalIdController.text.trim().isNotEmpty ? nationalIdController.text.trim() : null;
       isLoading.value = true;
-      repository?.updateProfile(AllUrl.getUpdateProfileUrl(userProfile.value.userId), userProfile.value).then((value) => {
+      repository?.updateProfile(AllUrl.getCustomProfileByUserIdUrl(userProfile.value.userId!), userProfile.value).then((value) => {
             isLoading.value = false,
             if (value != null && value is UserProfile)
               {

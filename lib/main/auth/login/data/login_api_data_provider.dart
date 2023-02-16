@@ -23,7 +23,7 @@ class LoginDataProvider extends IRemoteDataProvider {
       initDecoder((data) =>  UserProfile.fromJson(data));
       //final Response<UserProfile>? profileResponse = await getDataWithAuthorization<UserProfile>(AllUrl.getProfileUrl());
       LoggedUserDTO? loggedUserDTO = LoggedUserDTO.fromJson(Jwt.parseJwt(response.body!.accessToken!));
-      final Response<UserProfile>? profileResponse = await getDataWithAuthorization<UserProfile>(AllUrl.getCustomProfileByUserIdUrl(loggedUserDTO.id!));
+      final Response<UserProfile>? profileResponse = await getDataWithAuthorization<UserProfile>(AllUrl.getCustomProfileByUserIdUrl(loggedUserDTO.id));
       response.body?.loggedUserProfile = profileResponse?.body;
     }
    return response;

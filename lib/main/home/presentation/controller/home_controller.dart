@@ -244,7 +244,7 @@ class HomeController extends ManageFamilyMemberController {
   }
 
   Future<void> getProfile() async {
-    profileRepository?.receiveData(AllUrl.getProfileByUserIdUrl(
+    profileRepository?.receiveData(AllUrl.getCustomProfileByUserIdUrl(
         selectedUserDTO.value.loggedUserProfile?.userId?.toInt())).then((
         value) {
       var userProfile = value as UserProfile;

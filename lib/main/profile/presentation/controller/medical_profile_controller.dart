@@ -1,5 +1,10 @@
+import 'package:cmed_user_app_flutter/main/auth/login/domain/dto/user_profile_dto.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
+import '../../../../api/all_url.dart';
+import '../../../../prefkey/pref_key.dart';
+import '../../../../utils/toast_utils.dart';
+import '../../../auth/login/domain/dto/user_dto.dart';
 import 'i_profile_controller.dart';
 
 class MedicalProfileController extends IProfileController {
@@ -8,17 +13,20 @@ class MedicalProfileController extends IProfileController {
 
 
   //allergies
-  bool? hasAllergiesInMedicine;
-  var showAllergiesInMedicineNameInput = false.obs;
+  var hasAllergiesInFood = RxnBool();
+  late TextEditingController allergiesInFoodNameController;
+
+  var hasAllergiesInMedicine = RxnBool();
   late TextEditingController allergiesInMedicineNameController;
 
   bool? hasAllergiesInPollen;
   bool? hasAllergiesInDust;
   bool? hasAllergiesInMites;
 
-  bool? hasAllergiesInOthers;
-  var showAllergiesInOthersNameInput = false.obs;
+  var hasAllergiesInOthers = RxnBool();
   late TextEditingController allergiesInOthersNameController;
+  var allAllergies = RxList<String>();
+
 
   //current medication
   bool? isCurrentMedication;
@@ -77,7 +85,7 @@ class MedicalProfileController extends IProfileController {
   List<TextEditingController> previousInjuryTypeControllers = [];
   List<TextEditingController> previousInjuryDescriptionControllers = [];
   var previousInjuryFieldWidgetList = RxList<bool>();
-  
+
   //surgeries
   bool? hasSurgeries;
   var showSurgeriesInput = false.obs;
@@ -117,11 +125,34 @@ class MedicalProfileController extends IProfileController {
 
   initData() {
     //allergies
-    hasAllergiesInMedicine = true;
-    showAllergiesInMedicineNameInput.value = true;
-    allergiesInMedicineNameController = TextEditingController(text: 'Histacin');
-    allergiesInOthersNameController = TextEditingController();
-    hasAllergiesInPollen = null;
+    allAllergies.clear();
+    PatientAllergicHistory? patientAllergicHistory = userProfile.value.patientAllergicHistory;
+    hasAllergiesInFood.value = patientAllergicHistory?.food;
+    allergiesInFoodNameController = TextEditingController(text: patientAllergicHistory?.foodTypeNames);
+    if(hasAllergiesInFood.value??false) allAllergies.add('label_food'.tr);
+
+    hasAllergiesInMedicine.value = patientAllergicHistory?.medicine;
+    allergiesInMedicineNameController = TextEditingController(text: patientAllergicHistory?.medicineTypeNames);
+    if(hasAllergiesInMedicine.value??false) allAllergies.add('label_medicine'.tr);
+
+    hasAllergiesInPollen = patientAllergicHistory?.pollen;
+    if(hasAllergiesInPollen??false) allAllergies.add('label_pollen'.tr);
+
+    hasAllergiesInDust = patientAllergicHistory?.dust;
+    if(hasAllergiesInDust??false) allAllergies.add('label_dust'.tr);
+
+    hasAllergiesInMites = patientAllergicHistory?.mites;
+    if(hasAllergiesInMites??false) allAllergies.add('label_mites'.tr);
+
+    hasAllergiesInOthers.value = patientAllergicHistory?.other != null;
+    allergiesInOthersNameController = TextEditingController(text: patientAllergicHistory?.other);
+    if(hasAllergiesInOthers.value??false) allAllergies.add('label_others'.tr);
+    if(allAllergies.isEmpty) allAllergies.add('no'.tr);
+
+
+
+
+
 
     //current medication
     currentMedicationMedicineNameControllers.clear();
@@ -168,13 +199,20 @@ class MedicalProfileController extends IProfileController {
     return null;
   }
 
-  updateMedicalProfile() {
+  updateMedicalProfile() async {
     if (isLoading.isTrue) return;
     final isValid = formKey.currentState!.validate();
     if (!isValid) return;
     formKey.currentState!.save();
-
-    print(allergiesInMedicineNameController.text);
+    userProfile.value.patientAllergicHistory?.food = hasAllergiesInFood.value;
+    userProfile.value.patientAllergicHistory?.foodTypeNames = hasAllergiesInFood.value == true ? allergiesInFoodNameController.text: null;
+    userProfile.value.patientAllergicHistory?.medicine = hasAllergiesInMedicine.value;
+    userProfile.value.patientAllergicHistory?.medicineTypeNames = hasAllergiesInMedicine.value == true ? allergiesInMedicineNameController.text: null;
+    userProfile.value.patientAllergicHistory?.pollen = hasAllergiesInPollen;
+    userProfile.value.patientAllergicHistory?.dust = hasAllergiesInDust;
+    userProfile.value.patientAllergicHistory?.mites = hasAllergiesInMites;
+    userProfile.value.patientAllergicHistory?.other = hasAllergiesInOthers.value == true ? allergiesInOthersNameController.text: null;
+    updateCustomProfile();
 
   }
 
@@ -191,7 +229,6 @@ class MedicalProfileController extends IProfileController {
     currentMedicationMedicineDoseTypeControllers.removeAt(index);
     currentMedicationMedicineNameFieldWidgetList.removeAt(index);
   }
-
 
   addPreviousInjuryItemWidget() {
     previousInjuryDateControllers.add(TextEditingController());
@@ -217,5 +254,35 @@ class MedicalProfileController extends IProfileController {
     surgeryDateControllers.removeAt(index);
     surgeryNameControllers.removeAt(index);
     surgeryFieldWidgetList.removeAt(index);
+  }
+
+
+  updateCustomProfile() async{
+      isLoading.value = true;
+      repository?.updateProfile(AllUrl.getCustomProfileByUserIdUrl(userProfile.value.userId), userProfile.value).then((value) => {
+        isLoading.value = false,
+        if (value != null && value is UserProfile) {
+          userProfile.value = value,
+          _setUpdatedProfileToLocalStorage(value),
+          {CMEDToastUtils.showSuccessToast('message_profile_update_successful'.tr)},
+          Get.back(),
+        }
+        else {
+          CMEDToastUtils.showErrorToast('message_profile_update_fail'.tr),
+        }
+      });
+      initData();
+  }
+
+  _setUpdatedProfileToLocalStorage(UserProfile up) {
+    LoggedUserDTO loggedUserDTO = LoggedUserDTO();
+    loggedUserDTO.username = selectedUserDTO.value.username;
+    loggedUserDTO.id = up.userId;
+    loggedUserDTO.phone = up.phone;
+    loggedUserDTO.firstName = up.firstName;
+    loggedUserDTO.lastName = up.lastName;
+    loggedUserDTO.loggedUserProfile = up;
+    getStorage.write(PrefKey.keySelectedUserDTO, loggedUserDTO.toJson());
+    getStorage.write(PrefKey.keySelectedUserProfileDTO, up.toJson());
   }
 }
