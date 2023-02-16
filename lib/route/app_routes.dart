@@ -82,6 +82,7 @@ import '../main/healthscreening/presentation/view/temp_input_page.dart';
 import '../main/healthscreening/result/presentation/view/measurement_result_page.dart';
 import '../main/home/bindings/home_binding.dart';
 import '../main/home/presentation/view/home_page.dart';
+import '../main/intro/presentation/view/intro_page.dart';
 import '../main/notification/bindings/notification_list_binding.dart';
 import '../main/payment/presentation/view/payment_page.dart';
 import '../main/profile/binding/personal_profile_binding.dart';
@@ -103,7 +104,8 @@ class AppRoutes {
 
   List<GetPage>? getPages() {
     List<GetPage>? list = [];
-    list.add(GetPage(name: '/', binding:isAuthenticated() ? HomeBinding():LoginBinding(), page: () => isAuthenticated() ? HomePage() : LoginPage()));
+    list.add(GetPage(name: '/', binding:isAuthenticated() ? HomeBinding(): null, page: () => isAuthenticated() ? HomePage() : IntroPage()));
+    // list.add(GetPage(name: '/', binding:isAuthenticated() ? HomeBinding():LoginBinding(), page: () => isAuthenticated() ? HomePage() : LoginPage()));
     list.add(GetPage(name: HomePage.PATH, binding:HomeBinding(),page: () => HomePage()));
     list.add(GetPage(name: LoginPage.PATH, binding:LoginBinding(),page: () => LoginPage()));
     list.add(GetPage(

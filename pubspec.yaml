@@ -40,6 +40,7 @@ dependencies:
   group_radio_button: ^1.2.0
   http_parser: ^4.0.0
   image_picker: ^0.8.0+3
+  introduction_screen: ^3.1.4
   json_serializable: ^6.2.0
   jwt_decode: ^0.3.1
   flutter_linkify: ^5.0.2
