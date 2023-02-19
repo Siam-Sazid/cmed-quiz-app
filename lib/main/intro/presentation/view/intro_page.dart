@@ -32,34 +32,79 @@ class IntroPage extends GetView<IntroController> {
             PageViewModel(
               titleWidget: const Padding(
                 padding: EdgeInsets.only(top: 64.0),
-                child: Text("Call a doctor (24/7)", style: TextStyle(color: CMEDColor.primaryColor, fontSize: 16, fontWeight: FontWeight.bold),),
+                child: Text(
+                  "Call a doctor (24/7)",
+                  style: TextStyle(
+                      color: CMEDColor.primaryColor,
+                      fontSize: 16,
+                      fontWeight: FontWeight.bold),
+                ),
               ),
-              bodyWidget: SvgPicture.asset("assets/images/intro/welcoming_screen1.svg", width: 260,),
+              bodyWidget: SvgPicture.asset(
+                "assets/images/intro/welcoming_screen1.svg",
+                width: 260,
+              ),
             ),
             PageViewModel(
               titleWidget: const Padding(
                 padding: EdgeInsets.only(top: 64.0),
-                child: Text("Health Risk assessment", style: TextStyle(color: CMEDColor.primaryColor, fontSize: 16, fontWeight: FontWeight.bold),),
+                child: Text(
+                  "Health Risk assessment",
+                  style: TextStyle(
+                      color: CMEDColor.primaryColor,
+                      fontSize: 16,
+                      fontWeight: FontWeight.bold),
+                ),
               ),
-              bodyWidget: SvgPicture.asset("assets/images/intro/welcoming_screen2.svg", width: 260,),
+              bodyWidget: SvgPicture.asset(
+                "assets/images/intro/welcoming_screen2.svg",
+                width: 260,
+              ),
             ),
             PageViewModel(
               titleWidget: const Padding(
                 padding: EdgeInsets.only(top: 64.0),
-                child: Text("Personal Health record", style: TextStyle(color: CMEDColor.primaryColor, fontSize: 16, fontWeight: FontWeight.bold),),
+                child: Text(
+                  "Personal Health record",
+                  style: TextStyle(
+                      color: CMEDColor.primaryColor,
+                      fontSize: 16,
+                      fontWeight: FontWeight.bold),
+                ),
               ),
-              bodyWidget: SvgPicture.asset("assets/images/intro/welcoming_screen3.svg", width: 260,),
+              bodyWidget: SvgPicture.asset(
+                "assets/images/intro/welcoming_screen3.svg",
+                width: 260,
+              ),
             ),
           ],
           showSkipButton: true,
           showNextButton: true,
-          dotsDecorator: const DotsDecorator(color: CMEDColor.inactiveColor, activeColor: CMEDColor.textFieldIconColor,),
+          dotsDecorator: const DotsDecorator(
+            color: CMEDColor.inactiveColor,
+            activeColor: CMEDColor.textFieldIconColor,
+          ),
           onSkip: () {
             Get.toNamed(LoginPage.PATH);
           },
-          next: const Text("Next", style: TextStyle(color: CMEDColor.textFieldIconColor, fontSize: 16),),
-          skip: const Text("Skip", style: TextStyle(color: CMEDColor.textFieldIconColor, fontSize: 16,),),
-          done: const Text("Done", style: TextStyle(color: CMEDColor.textFieldIconColor, fontSize: 16,),),
+          next: const Text(
+            "Next",
+            style: TextStyle(color: CMEDColor.textFieldIconColor, fontSize: 16),
+          ),
+          skip: const Text(
+            "Skip",
+            style: TextStyle(
+              color: CMEDColor.textFieldIconColor,
+              fontSize: 16,
+            ),
+          ),
+          done: const Text(
+            "Done",
+            style: TextStyle(
+              color: CMEDColor.textFieldIconColor,
+              fontSize: 16,
+            ),
+          ),
           onDone: () {
             // On button pressed
             getStorage.write(PrefKey.keyIsOnboardComplete, true);
