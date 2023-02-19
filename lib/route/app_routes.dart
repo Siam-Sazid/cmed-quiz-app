@@ -102,10 +102,14 @@ class AppRoutes {
     return (pref.read(PrefKey.keyAccessToken) != null && (pref.read(PrefKey.keyIsLoggedIn) ?? false) && !Jwt.isExpired(pref.read(PrefKey.keyAccessToken) ?? ''));
   }
 
+  bool isOnBoardDone() {
+    return (pref.read(PrefKey.keyIsOnboardComplete) != null && (pref.read(PrefKey.keyIsOnboardComplete) ?? false));
+  }
+
   List<GetPage>? getPages() {
     List<GetPage>? list = [];
-    list.add(GetPage(name: '/', binding:isAuthenticated() ? HomeBinding(): null, page: () => isAuthenticated() ? HomePage() : IntroPage()));
-    // list.add(GetPage(name: '/', binding:isAuthenticated() ? HomeBinding():LoginBinding(), page: () => isAuthenticated() ? HomePage() : LoginPage()));
+    // list.add(GetPage(name: '/', binding:isAuthenticated() ? HomeBinding(): null, page: () => isAuthenticated() ? HomePage() : IntroPage()));
+    list.add(GetPage(name: '/', binding:isAuthenticated() ? HomeBinding():LoginBinding(), page: () => isAuthenticated() ? HomePage() : isOnBoardDone()? LoginPage() : const IntroPage()));
     list.add(GetPage(name: HomePage.PATH, binding:HomeBinding(),page: () => HomePage()));
     list.add(GetPage(name: LoginPage.PATH, binding:LoginBinding(),page: () => LoginPage()));
     list.add(GetPage(
