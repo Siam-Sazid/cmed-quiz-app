@@ -21,15 +21,22 @@ class NotificationDetailsController extends IBaseController {
     // if (clickCount != null && clickCount == 0L)
     var duration = ((DateTime.now().millisecondsSinceEpoch - viewStartTime) / 1000).ceil();
     updateReadDuration(duration);
+    notification.value = NotificationDTO();
     super.onClose();
+  }
+
+  @override
+  void onReady() {
+    var notificationId = argumentData[0][NOTIFICATION_ID];
+    getNotification(notificationId);
+    debugPrint("notificationId:$notificationId");
+    super.onReady();
   }
 
   @override
   void onInit() {
     super.onInit();
-    var notificationId = argumentData[0][NOTIFICATION_ID];
-    getNotification(notificationId);
-    debugPrint("notificationId:$notificationId");
+
   }
 
   getNotification(int notificationId) {

@@ -3,6 +3,7 @@ import 'package:cmed_user_app_flutter/main/address/data/address_repository.dart'
 import 'package:cmed_user_app_flutter/main/telemedicine/domain/dto/facility_dto.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:get/get.dart';
+
 import '../../../../api/all_url.dart';
 import '../../../../api/api_constant.dart';
 import '../../../../utils/toast_utils.dart';
@@ -32,7 +33,8 @@ class SearchListController extends BasePaginationController {
 
   late int pageNo = 0;
 
-  SearchListController({required this.repository,required this.addressRepository});
+  SearchListController(
+      {required this.repository, required this.addressRepository});
 
   @override
   void onInit() {
@@ -54,17 +56,25 @@ class SearchListController extends BasePaginationController {
     getDivisionList();
     getAllDistrict();
     getSearchResult();
-
   }
 
   getSearchResult() {
     if (isLoading.isTrue) return;
     pageNo = 0;
-    String url = AllUrl.getFacilitiesUrlByType("", facilityCode.value, ApiConstant.DEFAULT_PAGE_NUMBER, ApiConstant.SMALL_PAGE_SIZE);
-    if(district.value.id!=null){
-       url = AllUrl.getFacilitiesByDistrictUrl(facilityCode.value,district.value.id!, ApiConstant.DEFAULT_PAGE_NUMBER, ApiConstant.SMALL_PAGE_SIZE);
-    }else if(division.value.id!=null){
-       url = AllUrl.getFacilitiesByDivisionUrl(facilityCode.value,division.value.id!, ApiConstant.DEFAULT_PAGE_NUMBER, ApiConstant.SMALL_PAGE_SIZE);
+    String url = AllUrl.getFacilitiesUrlByType("", facilityCode.value,
+        ApiConstant.DEFAULT_PAGE_NUMBER, ApiConstant.SMALL_PAGE_SIZE);
+    if (district.value.id != null) {
+      url = AllUrl.getFacilitiesByDistrictUrl(
+          facilityCode.value,
+          district.value.id!,
+          ApiConstant.DEFAULT_PAGE_NUMBER,
+          ApiConstant.SMALL_PAGE_SIZE);
+    } else if (division.value.id != null) {
+      url = AllUrl.getFacilitiesByDivisionUrl(
+          facilityCode.value,
+          division.value.id!,
+          ApiConstant.DEFAULT_PAGE_NUMBER,
+          ApiConstant.SMALL_PAGE_SIZE);
     }
 
     isLoading.value = true;
@@ -74,7 +84,7 @@ class SearchListController extends BasePaginationController {
         facilityList.clear();
         facilityList.value = value;
         debugPrint("value:$value");
-      }else {
+      } else {
         facilityList.clear();
         facilityList.value = [];
       }
@@ -86,24 +96,40 @@ class SearchListController extends BasePaginationController {
     if (isLoadMore()) {
       pageNo = pageNo + 1;
 
-      String url = AllUrl.getFacilitiesUrl(facilityCode.value, pageNo, ApiConstant.SMALL_PAGE_SIZE);
-      if(district.value.id!=null){
-        url = AllUrl.getFacilitiesByDistrictUrl(facilityCode.value,district.value.id!, pageNo, ApiConstant.SMALL_PAGE_SIZE);
-      }else if(division.value.id!=null){
-        url = AllUrl.getFacilitiesByDivisionUrl(facilityCode.value,division.value.id!, pageNo, ApiConstant.SMALL_PAGE_SIZE);
+      String url = AllUrl.getFacilitiesUrlByType("",
+          facilityCode.value, pageNo, ApiConstant.SMALL_PAGE_SIZE);
+      if (district.value.id != null) {
+        url = AllUrl.getFacilitiesByDistrictUrl(facilityCode.value,
+            district.value.id!, pageNo, ApiConstant.SMALL_PAGE_SIZE);
+      } else if (division.value.id != null) {
+        url = AllUrl.getFacilitiesByDivisionUrl(facilityCode.value,
+            division.value.id!, pageNo, ApiConstant.SMALL_PAGE_SIZE);
       }
 
-      if(searchTextEditController.text.isNotEmpty) {
-        url = AllUrl.getFacilitiesUrlByType(searchTextEditController.text, facilityCode.value, ApiConstant.DEFAULT_PAGE_NUMBER, ApiConstant.SMALL_PAGE_SIZE);
-        if(district.value.id!=null){
-          url = AllUrl.getFacilitiesByTypeDistrictUrl(searchTextEditController.text, facilityCode.value,district.value.id!, ApiConstant.DEFAULT_PAGE_NUMBER, ApiConstant.SMALL_PAGE_SIZE);
-        }else if(division.value.id!=null){
-          url = AllUrl.getFacilitiesByTypeDivisionUrl(searchTextEditController.text, facilityCode.value,division.value.id!, ApiConstant.DEFAULT_PAGE_NUMBER, ApiConstant.SMALL_PAGE_SIZE);
+      if (searchTextEditController.text.isNotEmpty) {
+        url = AllUrl.getFacilitiesUrlByType(
+            searchTextEditController.text,
+            facilityCode.value,
+            ApiConstant.DEFAULT_PAGE_NUMBER,
+            ApiConstant.SMALL_PAGE_SIZE);
+        if (district.value.id != null) {
+          url = AllUrl.getFacilitiesByTypeDistrictUrl(
+              searchTextEditController.text,
+              facilityCode.value,
+              district.value.id!,
+              ApiConstant.DEFAULT_PAGE_NUMBER,
+              ApiConstant.SMALL_PAGE_SIZE);
+        } else if (division.value.id != null) {
+          url = AllUrl.getFacilitiesByTypeDivisionUrl(
+              searchTextEditController.text,
+              facilityCode.value,
+              division.value.id!,
+              ApiConstant.DEFAULT_PAGE_NUMBER,
+              ApiConstant.SMALL_PAGE_SIZE);
         }
       }
 
-      repository.receiveData(url)
-          .then((value) {
+      repository.receiveData(url).then((value) {
         if (value != null) {
           facilityList.addAll(value);
           debugPrint("value:$value");
@@ -113,61 +139,100 @@ class SearchListController extends BasePaginationController {
   }
 
   bool isLoadingDivision = false;
-  getDivisionList(){
-    if(isLoadingDivision || divisionList.isNotEmpty)return;
-    isLoadingDivision = true;
-    addressRepository.getDivision(AllUrl.getDivisionUrl(ApiConstant.DEFAULT_PAGE_NUMBER, ApiConstant.PAGE_SIZE)).then((value) => {
-      isLoadingDivision = false,
-      if (value != null){
-          divisionList.clear(),
-          if(division.value.id !=null){
-            for(Division d in value){
-              d.isSelected = d.id == division.value.id
-            }
-          },
-          divisionList = value
-      }else
-        {CMEDToastUtils.showErrorToast('Division fetch fail. Please check your internet connection and try again.')}
 
+  getDivisionList() {
+    if (isLoadingDivision || divisionList.isNotEmpty) return;
+    isLoadingDivision = true;
+    addressRepository
+        .getDivision(AllUrl.getDivisionUrl(
+            ApiConstant.DEFAULT_PAGE_NUMBER, ApiConstant.PAGE_SIZE))
+        .then((value) {
+      isLoadingDivision = false;
+      if (value != null) {
+        divisionList.clear();
+        List<Division> list = [
+          Division(
+            id: null,
+            nameBn: 'label_all'.tr,
+            nameEn: 'label_all'.tr,
+          )
+        ];
+        list.addAll(value);
+        if (division.value.id != null) {
+          for (Division d in list) {
+            d.isSelected = d.id == division.value.id;
+          }
+        }
+        divisionList = list;
+        debugPrint(divisionList.map((e) => e.nameBn).toString());
+      } else {
+        CMEDToastUtils.showErrorToast(
+            'Division fetch fail. Please check your internet connection and try again.');
+      }
     });
   }
 
   bool isLoadingDistrict = false;
-  getAllDistrict(){
-    if(isLoadingDistrict || districtList.isNotEmpty)return;
+
+  getAllDistrict() {
+    if (isLoadingDistrict || districtList.isNotEmpty) return;
     isLoadingDistrict = true;
     pageNo = 0;
-    String url = AllUrl.getDistrictUrl( ApiConstant.DEFAULT_PAGE_NUMBER, ApiConstant.PAGE_SIZE_MEDIUM);
-    addressRepository.getDistrict(url).then((value) => {
-      isLoadingDistrict = false,
-      if (value != null){
-        districtList.clear(),
-        if(district.value.id !=null){
-          for(District d in value){
-            d.isSelected = d.id == district.value.id
-          }
-        },
-        districtList = value,
-        filteredDistrictList.clear(),
-        filteredDistrictList.addAll(districtList)
-      }else
-        {
-          CMEDToastUtils.showErrorToast('District fetch fail. Please check your internet connection and try again.')}
+    String url = AllUrl.getDistrictUrl(
+        ApiConstant.DEFAULT_PAGE_NUMBER, ApiConstant.PAGE_SIZE_MEDIUM);
+    addressRepository.getDistrict(url).then((value) {{
+          isLoadingDistrict = false;
+          if (value != null)
+            {
+              districtList.clear();
+              List<District> list = [
+                District(
+                  id: null,
+                  nameBn: 'label_all'.tr,
+                  nameEn: 'label_all'.tr,
+                )
+              ];
+              list.addAll(value);
+              if (district.value.id != null)
+                {
+                  for (District d in list)
+                    {d.isSelected = d.id == district.value.id;}
+                }
+              districtList = list;
+              filteredDistrictList.clear();
+              filteredDistrictList.addAll(districtList);
+            }
+          else
+            {
+              CMEDToastUtils.showErrorToast(
+                  'District fetch fail. Please check your internet connection and try again.');
+            }
+        }
     });
   }
 
   void search(query) {
     if (isLoading.isTrue) return;
     pageNo = 0;
-    String url = AllUrl.getFacilitiesUrlByType(query, facilityCode.value, ApiConstant.DEFAULT_PAGE_NUMBER, ApiConstant.SMALL_PAGE_SIZE);
-    if(district.value.id!=null){
-      url = AllUrl.getFacilitiesByTypeDistrictUrl(query, facilityCode.value,district.value.id!, ApiConstant.DEFAULT_PAGE_NUMBER, ApiConstant.SMALL_PAGE_SIZE);
-    }else if(division.value.id!=null){
-      url = AllUrl.getFacilitiesByTypeDivisionUrl(query, facilityCode.value,division.value.id!, ApiConstant.DEFAULT_PAGE_NUMBER, ApiConstant.SMALL_PAGE_SIZE);
+    String url = AllUrl.getFacilitiesUrlByType(query, facilityCode.value,
+        ApiConstant.DEFAULT_PAGE_NUMBER, ApiConstant.SMALL_PAGE_SIZE);
+    if (district.value.id != null) {
+      url = AllUrl.getFacilitiesByTypeDistrictUrl(
+          query,
+          facilityCode.value,
+          district.value.id!,
+          ApiConstant.DEFAULT_PAGE_NUMBER,
+          ApiConstant.SMALL_PAGE_SIZE);
+    } else if (division.value.id != null) {
+      url = AllUrl.getFacilitiesByTypeDivisionUrl(
+          query,
+          facilityCode.value,
+          division.value.id!,
+          ApiConstant.DEFAULT_PAGE_NUMBER,
+          ApiConstant.SMALL_PAGE_SIZE);
     }
 
-    repository.receiveData(url)
-        .then((value) {
+    repository.receiveData(url).then((value) {
       if (value != null) {
         facilityList.clear();
         facilityList.addAll(value);
@@ -176,10 +241,16 @@ class SearchListController extends BasePaginationController {
     });
   }
 
-  getDistrictListByDivision(){
+  getDistrictListByDivision() {
     if (division.value.id == null && districtList.isEmpty) return;
     filteredDistrictList.clear();
-    filteredDistrictList.addAll(districtList.where((element) => element.divisionId == division.value.id).toList());
+    if (division.value.id == null) {
+      filteredDistrictList.addAll(districtList);
+      return;
+    }
+    filteredDistrictList.addAll(districtList
+        .where((element) => element.divisionId == division.value.id || element.id == null)
+        .toList());
   }
 
   @override

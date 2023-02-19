@@ -132,6 +132,7 @@ class Languages extends Translations {
           'label_write_your_queries': 'Write your queries',
           'hint_write_your_queries': 'Write your queries*',
           'label_send': 'Send',
+          'label_trust_wellness': 'T R U S T . W E L L N E S S',
           'label_call_us': 'Call Us',
           'desc_cmed_address':
               'House# 460, 4th Floor, Road#31, New DOHS, Mohakhali, Dhaka-1206.',
@@ -540,6 +541,7 @@ class Languages extends Translations {
           'label_write_your_queries': 'আপনার প্রশ্ন লিখুন',
           'hint_write_your_queries': 'আপনার প্রশ্ন লিখুন*',
           'label_send': 'সেন্ড করুন',
+          'label_trust_wellness': 'ভালো থাকার ভরসা',
           'label_call_us': 'আমাদের কল করুন',
           'desc_cmed_address':
               'অ্যাপার্টমেন্ট#৪, বাড়ি #৪৬০, ৪র্থ ফ্লোর, রোড #৩১, নিউ ডিওএইচএস, মহাখালী, ঢাকা-১২০৬.',
