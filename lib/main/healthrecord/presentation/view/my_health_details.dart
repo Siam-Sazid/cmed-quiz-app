@@ -3,12 +3,13 @@ import 'package:cmed_user_app_flutter/utils/color_util.dart';
 import 'package:fl_chart/fl_chart.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-import 'package:get_storage/get_storage.dart';
 
 import '../../../../utils/date_utils.dart';
 import '../../../../utils/text_utils.dart';
+import '../../../../widget/cmed_dropdown_view.dart';
 import '../../../../widget/cmed_from_to_date_picker.dart';
 import '../../../../widget/cmed_header_with_back.dart';
+import '../../../masterdata/domain/dto/master_data_dto.dart';
 import '../controller/my_health_details_controller.dart';
 
 class MyHealthDetails extends GetView<MyHealthDetailsController> {
@@ -58,6 +59,31 @@ class MyHealthDetails extends GetView<MyHealthDetailsController> {
                         toDate: CustomDateUtils.getLastTime(date)
                             .millisecondsSinceEpoch);
                   },
+                ),
+              ),
+              const SizedBox(
+                height: 8,
+              ),
+              Visibility(
+                visible: controller.isGLU.isTrue,
+                child: Row(
+                  children: [
+                    Expanded(
+                        child: CMEDDropdownWidget([
+                      MasterDataDTO(labelEn: 'All', id: null),
+                      MasterDataDTO(labelEn: 'Random', id: 9),
+                      MasterDataDTO(labelEn: 'Fasting', id: 10),
+                      MasterDataDTO(labelEn: 'OGTT', id: 11)
+                    ], dropdownTitle: 'All',
+                            onItemSelected: (data) {
+                          var d = data as MasterDataDTO;
+                      controller.getScreeningReports(
+                          fromDate: controller.fromDate.millisecondsSinceEpoch,
+                          toDate: controller.toDate.millisecondsSinceEpoch,
+                          timePeriod: d.id == null ? null : d.labelEn?.toString().toUpperCase()
+                      );
+                    })),
+                  ],
                 ),
               ),
               const SizedBox(
@@ -282,7 +308,8 @@ class MyHealthDetails extends GetView<MyHealthDetailsController> {
       fontSize: 12,
     );
     String text = value.toInt().toString();
-    if (controller.lastValue.value.toInt() - 4 <= value.toInt() && value.toInt() <= controller.lastValue.value.toInt() + 4) {
+    if (controller.lastValue.value.toInt() - 4 <= value.toInt() &&
+        value.toInt() <= controller.lastValue.value.toInt() + 4) {
       text = "";
     }
     controller.lastValue.value = value;
