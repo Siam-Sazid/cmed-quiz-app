@@ -46,11 +46,12 @@ class NotificationDetails extends GetView<NotificationDetailsController> {
                                         child: ClipRRect(
                                             borderRadius:
                                                 BorderRadius.circular(4),
-                                            child: Image.network(controller
+                                            child: Image.network(
+                                                controller
                                                     .notification
                                                     .value
                                                     .bannerUrl ??
-                                                ''))),
+                                                '',))),
                                   ),
                                   Padding(
                                     padding: const EdgeInsets.all(8),
