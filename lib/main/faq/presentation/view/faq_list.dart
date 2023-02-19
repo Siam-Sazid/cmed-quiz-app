@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import '../../../../widget/cmed_header_with_back.dart';
+import '../../../../widget/otp/cmed_simple_header_with_back.dart';
 import '../controller/faq_list_controller.dart';
 import 'item_faq.dart';
 
@@ -13,7 +14,7 @@ class FaqList extends GetView<FaqListController> {
       body: SafeArea(
         child: Column(
           children: [
-            CMEDHeaderWithBack(
+            CMEDSimpleHeaderWithBack(
               'label_faq'.tr,
               onClickAction: () => {
                 debugPrint("Family member  from  Faq"),

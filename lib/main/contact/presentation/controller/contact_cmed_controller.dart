@@ -5,10 +5,12 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
 import '../../../../base/base_controller.dart';
+import '../../../../prefkey/pref_key.dart';
+import '../../data/contact_cmed_repository.dart';
 import '../../domain/dto/feedback_dto.dart';
 
 class ContactCMEDController extends IBaseController {
-  final IBaseRepository repository;
+  final ContactCMEDRepository repository;
   var feedbackDTO = FeedbackDTO();
   final GlobalKey<FormState> formKey = GlobalKey<FormState>();
   late TextEditingController titleController;
@@ -40,8 +42,10 @@ class ContactCMEDController extends IBaseController {
     feedbackDTO.email = contactEmailController.value.text;
     feedbackDTO.message = queryController.value.text;
 
-    repository.sendData(AllUrl.sendFeedbackUrl(), feedbackDTO.toJson()).then((value) => {
-          if (value != null && value is FeedbackDTO){
+
+    if(getStorage.read(PrefKey.keyIsLoggedIn)) {
+      repository.sendData(AllUrl.sendFeedbackUrl(), feedbackDTO.toJson()).then((value) => {
+          if (value != null){
             isSuccess.value = true,
            CMEDToastUtils.showSuccessToast('message_feedback_success'.tr),
             Get.back(),
@@ -52,6 +56,20 @@ class ContactCMEDController extends IBaseController {
           },
          isLoading.value = false
         });
+    } else {
+      repository.sendDataWithoutLogin(AllUrl.sendFeedbackUrl(), feedbackDTO.toJson()).then((value) => {
+          if (value != null){
+            isSuccess.value = true,
+           CMEDToastUtils.showSuccessToast('message_feedback_success'.tr),
+            Get.back(),
+          }
+          else {
+            isSuccess.value = false,
+            CMEDToastUtils.showErrorToast('message_feedback_fail'.tr)
+          },
+         isLoading.value = false
+        });
+    }
   }
 
   String? validateInput(String value) {
