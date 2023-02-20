@@ -31,12 +31,12 @@ class PersonalProfilePage extends GetView<PersonalProfileController> {
       body: SafeArea(
         child: Column(
           children: [
-            CMEDHeaderWithBackWithOutUserName(
+            /*CMEDHeaderWithBackWithOutUserName(
               'label_user_profile'.tr,
             ),
             const SizedBox(
               height: 8,
-            ),
+            ),*/
             Expanded(
               child: SingleChildScrollView(
                 child: Column(

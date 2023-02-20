@@ -33,18 +33,17 @@ class PregnancyInputDialogView extends GetView<MedicalProfileController>  {
                 ),
                 CMEDRadioButton(
                     (data) {
-                      controller.hasPregnancy = data.value == YesNoEnum.YES.value ?  true : false;
-                      controller.showPregnancyInput.value = controller.hasPregnancy!;
+                      controller.hasPregnancy.value = data.value == YesNoEnum.YES.value ?  true : false;
                     },
                     [
                       MasterDataDTO(labelEn: YesNoEnum.YES.labelEn, value: YesNoEnum.YES.value),
                       MasterDataDTO(labelEn: YesNoEnum.NO.labelEn, value: YesNoEnum.NO.value)
                     ],
                     isHorizontal: true,
-                    isSelectDefaultValue: controller.hasPregnancy
+                    selectedItemPosition: controller.hasPregnancy.value == true ? 0 : controller.hasPregnancy.value == false ? 1 : null,
                 ),
                 Obx(() => Visibility(
-                  visible: controller.showPregnancyInput.isTrue,
+                  visible: controller.hasPregnancy.value == true,
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
@@ -58,9 +57,9 @@ class PregnancyInputDialogView extends GetView<MedicalProfileController>  {
                       Padding(
                         padding: const EdgeInsets.symmetric(vertical: 12),
                         child: CMEDBirthDatePicker(
-                          hint: CustomDateUtils.format(10102020),
+                          hint: controller.pregnancyLMPDateController.text.isEmpty ? 'label_select_date'.tr : controller.pregnancyLMPDateController.text,
                           onDateSelect: (DateTime date) {
-                            controller.pregnancyLMPDateController.text = date.toString();
+                            controller.pregnancyLMPDateController.text = CustomDateUtils.format(date.millisecondsSinceEpoch).toString();
                           },
                         ),
                       ),
@@ -72,12 +71,14 @@ class PregnancyInputDialogView extends GetView<MedicalProfileController>  {
                         'label_edd'.tr,
                         style: CMEDTextUtils.inputTextLabelStyleForProfileTitle,
                       ),
-                      CMEDTextField(
-                        'label_type_name'.tr,
-                        textEditingController: controller.pregnancyEDDNameController,
-                        onValidator: (value) {
-                          return controller.isRequiredValidator(value!);
-                        },
+                      Padding(
+                        padding: const EdgeInsets.symmetric(vertical: 12),
+                        child: CMEDBirthDatePicker(
+                          hint: controller.pregnancyEDDDateController.text.isEmpty ? 'label_select_date'.tr : controller.pregnancyEDDDateController.text,
+                          onDateSelect: (DateTime date) {
+                            controller.pregnancyEDDDateController.text = CustomDateUtils.format(date.millisecondsSinceEpoch).toString();
+                          },
+                        ),
                       ),
                     ],
                   ),
@@ -100,7 +101,7 @@ class PregnancyInputDialogView extends GetView<MedicalProfileController>  {
                   padding: const EdgeInsets.symmetric(vertical: 0.0, horizontal: 2.0),
                   child: CMEDWhiteElevatedButton(
                     'label_save'.tr, () => {
-
+                        controller.updatePregnantProfile(),
                     },
                   ),
                 ),

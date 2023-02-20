@@ -5,6 +5,7 @@ import 'package:get/get.dart';
 import '../../../../utils/date_utils.dart';
 import '../../../../utils/text_utils.dart';
 import '../../../../widget/cmed_birth_date_picker.dart';
+import '../../../../widget/cmed_text_field.dart';
 import '../controller/lifestyle_profile_controller.dart';
 
 class SmokingHabitsInputDialogView extends GetView<LifeStyleProfileController> {
@@ -32,22 +33,33 @@ class SmokingHabitsInputDialogView extends GetView<LifeStyleProfileController> {
                       height: 8.0,
                     ),
                     SmokingHabitsSelectItem(label: 'I don’t smoke', selectedIndexId: 0, controller: controller),
-                    SmokingHabitsSelectItem(label: 'I used to, but I’ve quit', selectedIndexId: 1, controller: controller),
+                    SmokingHabitsSelectItem(label: 'I do smoke', selectedIndexId: 1, controller: controller),
                     Visibility(
                       visible: controller.smokingHabitsSelectedItemIndex.value == 1,
                       child: Padding(
                         padding: const EdgeInsets.symmetric(vertical: 12, horizontal: 12),
                         child: CMEDBirthDatePicker(
-                          hint: CustomDateUtils.format(10102020),
+                          hint: controller.smokingQuitDateController.text.isEmpty ? 'label_select_date'.tr : controller.smokingQuitDateController.text ,
                           onDateSelect: (DateTime date) {
-                            controller.smokingQuitDateController.text = date.toString();
+                            controller.smokingQuitDateController.text = CustomDateUtils.format(date.millisecondsSinceEpoch);
                           },
                         ),
                       ),
-
                     ),
-                    SmokingHabitsSelectItem(label: 'Less than 10 sticks per day', selectedIndexId: 2, controller: controller),
-                    SmokingHabitsSelectItem(label: 'More than 10 sticks per day', selectedIndexId: 3, controller: controller),
+                    Visibility(
+                      visible: controller.smokingHabitsSelectedItemIndex.value == 1,
+                      child: Padding(
+                        padding: const EdgeInsets.symmetric(horizontal: 12),
+                        child: CMEDTextField(
+                          'label_others'.tr,
+                          textEditingController: controller.smokingQuitDateOthersController,
+                          //onSaved: (value){
+                          //},
+                          //keyboardType: keyboardType,
+                          //inputFormatters: inputFormatters,
+                        ),
+                      ),
+                    )
                   ],
                 )
               ),
@@ -55,7 +67,9 @@ class SmokingHabitsInputDialogView extends GetView<LifeStyleProfileController> {
             const SizedBox(
               height: 16.0,
             ),
-
+            Obx(() => Visibility(visible: controller.isLoading.value,
+                child: const Center(child: CircularProgressIndicator())
+            )),
             //save button
             const SizedBox(
               height: 8.0,
@@ -67,12 +81,12 @@ class SmokingHabitsInputDialogView extends GetView<LifeStyleProfileController> {
                     padding: const EdgeInsets.symmetric(vertical: 0.0, horizontal: 2.0),
                     child: CMEDWhiteElevatedButton(
                       'label_save'.tr, () => {
-
+                        controller.updateSmokingLifestyleProfile()
                       }
                     ),
                   ),
                 ),
-                SizedBox(width: 12,),
+                const SizedBox(width: 12,),
                 Expanded(
                   child: CMEDWhiteElevatedButton('label_cancel'.tr, () => {
                     Get.back()
@@ -85,7 +99,6 @@ class SmokingHabitsInputDialogView extends GetView<LifeStyleProfileController> {
             const SizedBox(
               height: 16.0,
             ),
-
           ],
         ),
       ),

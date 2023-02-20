@@ -68,7 +68,7 @@ class AllergiesInputDialogView extends GetView<MedicalProfileController> {
                 ),
 
                 CMEDRadioButton(
-                        (data) {
+                    (data) {
                       controller.hasAllergiesInMedicine.value = data.value == YesNoEnum.YES.value ?  true : false;
                     },
                     [
@@ -102,7 +102,7 @@ class AllergiesInputDialogView extends GetView<MedicalProfileController> {
                   style: CMEDTextUtils.inputTextLabelStyleForProfileTitle,
                 ),
                 CMEDRadioButton(
-                        (data) {
+                    (data) {
                       controller.hasAllergiesInPollen = data.value == YesNoEnum.YES.value ?  true : false;
                     },
                     [
@@ -121,7 +121,7 @@ class AllergiesInputDialogView extends GetView<MedicalProfileController> {
                   style: CMEDTextUtils.inputTextLabelStyleForProfileTitle,
                 ),
                 CMEDRadioButton(
-                        (data) {
+                    (data) {
                       controller.hasAllergiesInDust = data.value == YesNoEnum.YES.value ?  true : false;
                     },
                     [
@@ -140,7 +140,7 @@ class AllergiesInputDialogView extends GetView<MedicalProfileController> {
                   style: CMEDTextUtils.inputTextLabelStyleForProfileTitle,
                 ),
                 CMEDRadioButton(
-                        (data) {
+                    (data) {
                       controller.hasAllergiesInMites = data.value == YesNoEnum.YES.value ?  true : false;
                     },
                     [
@@ -159,7 +159,7 @@ class AllergiesInputDialogView extends GetView<MedicalProfileController> {
                   style: CMEDTextUtils.inputTextLabelStyleForProfileTitle,
                 ),
                 CMEDRadioButton(
-                        (data) {
+                    (data) {
                       controller.hasAllergiesInOthers.value = data.value == YesNoEnum.YES.value ?  true : false;
                     },
                     [
@@ -195,7 +195,7 @@ class AllergiesInputDialogView extends GetView<MedicalProfileController> {
                 child: Padding(
                   padding: const EdgeInsets.symmetric(vertical: 0.0, horizontal: 2.0),
                   child: CMEDWhiteElevatedButton('label_save'.tr, () => {
-                    controller.updateMedicalProfile()
+                    controller.updateAllergicProfile()
                   }),
                 ),
               ),

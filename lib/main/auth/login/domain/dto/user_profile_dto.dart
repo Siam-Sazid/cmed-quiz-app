@@ -85,10 +85,10 @@ class UserProfile {
 
   PatientAllergicHistory? patientAllergicHistory;
   PatientPersonalHistory? patientPersonalHistory;
-  List<DrugHistoryList>? drugHistoryList;
+  List<DrugHistory>? drugHistoryList;
   List<Comorbidities>? comorbidities;
-  List<Injuries>? injuries;
-  List<Surgeries>? surgeries;
+  List<Injury>? injuries;
+  List<Surgery>? surgeries;
 
   UserProfile({this.additionalNote,
     this.relationWithHouseholdHead,
@@ -290,25 +290,25 @@ class UserProfile {
     if (json['drugHistoryList'] != null) {
       drugHistoryList = [];
       json['drugHistoryList'].forEach((v) {
-        drugHistoryList?.add(DrugHistoryList.fromJson(v));
+        drugHistoryList?.add(DrugHistory.fromJson(v));
       });
     }
-    if (json['comorbidity'] != null) {
+    if (json['comorbidities'] != null) {
       comorbidities = [];
-      json['comorbidity'].forEach((v) {
+      json['comorbidities'].forEach((v) {
         comorbidities?.add(Comorbidities.fromJson(v));
       });
     }
     if (json['injuries'] != null) {
       injuries = [];
       json['injuries'].forEach((v) {
-        injuries?.add(Injuries.fromJson(v));
+        injuries?.add(Injury.fromJson(v));
       });
     }
     if (json['surgeries'] != null) {
       surgeries = [];
       json['surgeries'].forEach((v) {
-        surgeries?.add(Surgeries.fromJson(v));
+        surgeries?.add(Surgery.fromJson(v));
       });
     }
   }
@@ -507,7 +507,7 @@ class Comorbidities {
     existIn = json['existIn'];
     comorbidity = json['comorbidity'] != null ? Comorbidity.fromJson(json['comorbidity']) : null;
   }
-  String? existIn;
+  int? existIn;
   Comorbidity? comorbidity;
 
   Map<String, dynamic> toJson() {
@@ -558,8 +558,8 @@ class Comorbidity {
 
 }
 
-class DrugHistoryList {
-  DrugHistoryList({
+class DrugHistory {
+  DrugHistory({
     this.medicineName,
     this.strength,
     this.type,
@@ -569,7 +569,7 @@ class DrugHistoryList {
     this.durationUnit,
     this.description,});
 
-  DrugHistoryList.fromJson(dynamic json) {
+  DrugHistory.fromJson(dynamic json) {
     medicineName = json['medicineName'];
     strength = json['strength'];
     type = json['type'];
@@ -584,7 +584,7 @@ class DrugHistoryList {
   String? type;
   String? dar;
   String? dosage;
-  num? durationTime;
+  int? durationTime;
   String? durationUnit;
   String? description;
 
@@ -603,14 +603,14 @@ class DrugHistoryList {
 
 }
 
-class Injuries {
-  Injuries({
+class Injury {
+  Injury({
     this.previousInjury,
     this.description,
     this.injuryDate,
     this.injuryTypes,});
 
-  Injuries.fromJson(dynamic json) {
+  Injury.fromJson(dynamic json) {
     previousInjury = json['previousInjury'];
     description = json['description'];
     injuryDate = json['injuryDate'];
@@ -618,7 +618,7 @@ class Injuries {
   }
   bool? previousInjury;
   String? description;
-  num? injuryDate;
+  int? injuryDate;
   String? injuryTypes;
 
   Map<String, dynamic> toJson() {
@@ -713,14 +713,14 @@ class PatientPersonalHistory {
   String? activityLevel;
   bool? alcohol;
   String? alcoholDescriptions;
-  num? alcoholDurationTime;
+  int? alcoholDurationTime;
   String? alcoholDurationUnit;
   String? foodPreference;
   String? other;
-  num? userId;
+  int? userId;
   bool? smoking;
   String? smokingDescriptions;
-  num? smokingDurationTime;
+  int? smokingDurationTime;
   String? smokingDurationUnit;
 
   Map<String, dynamic> toJson() {
@@ -742,19 +742,19 @@ class PatientPersonalHistory {
 
 }
 
-class Surgeries {
-  Surgeries({
+class Surgery {
+  Surgery({
     this.previousSurgery,
     this.surgeryDate,
     this.surgeryName,});
 
-  Surgeries.fromJson(dynamic json) {
+  Surgery.fromJson(dynamic json) {
     previousSurgery = json['previousSurgery'];
     surgeryDate = json['surgeryDate'];
     surgeryName = json['surgeryName'];
   }
   bool? previousSurgery;
-  num? surgeryDate;
+  int? surgeryDate;
   String? surgeryName;
 
   Map<String, dynamic> toJson() {

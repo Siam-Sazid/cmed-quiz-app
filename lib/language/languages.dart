@@ -435,6 +435,7 @@ class Languages extends Translations {
           'label_surgery': 'Surgery',
           'label_surgery_date': 'Surgery Date',
           'label_name_of_surgery': 'Name of Surgery',
+          'select_start_date': 'Select Start Date',
         },
         'bn_BD': {
           'greeting': 'হ্যালো',

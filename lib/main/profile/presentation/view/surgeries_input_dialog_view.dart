@@ -3,6 +3,7 @@ import 'package:cmed_user_app_flutter/widget/cmed_text_field.dart';
 import 'package:cmed_user_app_flutter/widget/cmed_white_elevated_button.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
+import 'package:get_storage/get_storage.dart';
 import '../../../../enum/yes_no_enum.dart';
 import '../../../../utils/date_utils.dart';
 import '../../../../utils/text_utils.dart';
@@ -35,21 +36,21 @@ class SurgeriesInputDialogView extends GetView<MedicalProfileController> {
                     height: 8.0,
                   ),
                   Text(
-                    '${'label_surgery'.tr}*',
+                    '${'label_surgery'.tr}?',
                     style: CMEDTextUtils.inputTextLabelStyleForProfileTitle,
                   ),
                   CMEDRadioButton(
                       (data) {
-                        controller.hasSurgeries = data.value == YesNoEnum.YES.value ?  true : false;
-                        controller.showSurgeriesInput.value = controller.hasSurgeries!;
+                        controller.hasSurgeries.value = data.value == YesNoEnum.YES.value ?  true : false;
                       },
                       [
                         MasterDataDTO(labelEn: YesNoEnum.YES.labelEn, value: YesNoEnum.YES.value),
                         MasterDataDTO(labelEn: YesNoEnum.NO.labelEn, value: YesNoEnum.NO.value)
                       ],
                       isHorizontal: true,
-                      isSelectDefaultValue: controller.hasSurgeries
+                      selectedItemPosition: controller.hasSurgeries.value == true ? 0 : controller.hasSurgeries.value == false ? 1 : null,
                   ),
+
                 ],
               ),
             ),
@@ -59,7 +60,7 @@ class SurgeriesInputDialogView extends GetView<MedicalProfileController> {
 
             Obx(()=>
                 Visibility(
-                  visible: controller.showSurgeriesInput.isTrue,
+                  visible: controller.hasSurgeries.value == true,
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: List.generate(
@@ -76,7 +77,7 @@ class SurgeriesInputDialogView extends GetView<MedicalProfileController> {
             ),
             Obx(()=>
                 Visibility(
-                  visible: controller.showSurgeriesInput.isTrue,
+                  visible: controller.hasSurgeries.value == true,
                   child: Row(
                     children: [
                       Expanded(
@@ -103,7 +104,7 @@ class SurgeriesInputDialogView extends GetView<MedicalProfileController> {
                     padding: const EdgeInsets.symmetric(vertical: 0.0, horizontal: 2.0),
                     child: CMEDWhiteElevatedButton(
                       'label_save'.tr, () => {
-
+                      controller.updateSurgeryProfile()
                       }
                     ),
                   ),
@@ -145,7 +146,7 @@ Widget SurgeryFieldWidgetItem(
         children: [
           Expanded(
             child: Text(
-              'label_surgery_date'.tr,
+              '${'label_surgery_date'.tr}*',
               style: CMEDTextUtils.inputTextLabelStyle,
             ),
           ),
@@ -163,9 +164,9 @@ Widget SurgeryFieldWidgetItem(
       Padding(
         padding: const EdgeInsets.symmetric(vertical: 12),
         child: CMEDBirthDatePicker(
-          hint: CustomDateUtils.format(10102020),
+          hint: surgeryDateController.text.isEmpty ? 'label_select_date'.tr : surgeryDateController.text,
           onDateSelect: (DateTime date) {
-            surgeryDateController.text = date.toString();
+            surgeryDateController.text = CustomDateUtils.format(date.millisecondsSinceEpoch);
           },
         ),
       ),

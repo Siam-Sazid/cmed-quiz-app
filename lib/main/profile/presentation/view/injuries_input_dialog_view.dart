@@ -3,6 +3,8 @@ import 'package:cmed_user_app_flutter/widget/cmed_text_field.dart';
 import 'package:cmed_user_app_flutter/widget/cmed_white_elevated_button.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
+import 'package:get_storage/get_storage.dart';
+import '../../../../enum/injury_type_enum.dart';
 import '../../../../enum/yes_no_enum.dart';
 import '../../../../utils/date_utils.dart';
 import '../../../../utils/text_utils.dart';
@@ -34,15 +36,14 @@ class InjuriesInputDialogView extends GetView<MedicalProfileController> {
                 ),
                 CMEDRadioButton(
                     (data) {
-                      controller.hasPreviousInjuries = data.value == YesNoEnum.YES.value ?  true : false;
-                      controller.showPreviousInjuriesInput.value = controller.hasPreviousInjuries!;
+                      controller.hasPreviousInjuries.value = data.value == YesNoEnum.YES.value ?  true : false;
                     },
                     [
                       MasterDataDTO(labelEn: YesNoEnum.YES.labelEn, value: YesNoEnum.YES.value),
                       MasterDataDTO(labelEn: YesNoEnum.NO.labelEn, value: YesNoEnum.NO.value)
                     ],
                     isHorizontal: true,
-                    isSelectDefaultValue: controller.hasPreviousInjuries
+                    selectedItemPosition: controller.hasPreviousInjuries.value == true ? 0 : controller.hasPreviousInjuries.value == false ? 1 : null,
                 ),
               ],
             ),
@@ -53,7 +54,7 @@ class InjuriesInputDialogView extends GetView<MedicalProfileController> {
 
           Obx(()=>
               Visibility(
-                visible: controller.showPreviousInjuriesInput.isTrue,
+                visible: controller.hasPreviousInjuries.value == true,
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: List.generate(
@@ -70,7 +71,7 @@ class InjuriesInputDialogView extends GetView<MedicalProfileController> {
           ),
           Obx(()=>
               Visibility(
-                visible: controller.showPreviousInjuriesInput.isTrue,
+                visible: controller.hasPreviousInjuries.value == true,
                 child: Row(
                   children: [
                     Expanded(
@@ -96,7 +97,7 @@ class InjuriesInputDialogView extends GetView<MedicalProfileController> {
                 child: Padding(
                   padding: const EdgeInsets.symmetric(vertical: 0.0, horizontal: 2.0),
                   child: CMEDWhiteElevatedButton('label_save'.tr, () => {
-
+                    controller.updateInjuryProfile()
                     }
                   ),
                 ),
@@ -138,7 +139,7 @@ Widget PreviousInjuryFieldWidgetItem(
         children: [
           Expanded(
             child: Text(
-              'label_injury_date'.tr,
+              '${'label_injury_date'.tr}*',
               style: CMEDTextUtils.inputTextLabelStyle,
             ),
           ),
@@ -156,27 +157,28 @@ Widget PreviousInjuryFieldWidgetItem(
       Padding(
         padding: const EdgeInsets.symmetric(vertical: 12),
         child: CMEDBirthDatePicker(
-          hint: CustomDateUtils.format(10102020),
+          hint: previousInjuryDateController.text.isEmpty ? 'label_select_date'.tr : previousInjuryDateController.text,
           onDateSelect: (DateTime date) {
-            previousInjuryDateController.text = date.toString();
+            previousInjuryDateController.text = CustomDateUtils.format(date.millisecondsSinceEpoch);
           },
         ),
       ),
 
       Text(
-        '${'label_injury_type'.tr}*',
+        '${'label_injury_type'.tr}?*',
         style: CMEDTextUtils.inputTextLabelStyle,
       ),
       CMEDRadioButton(
           (data) {
-            controller.hasAllergiesInMites = data.value == YesNoEnum.YES.value ?  true : false;
+            previousInjuryTypeController.text = data.value == 0 ? InjuryTypeEnum.PHYSICAL.name : InjuryTypeEnum.CHEMICAL.name;
           },
           [
-            MasterDataDTO(labelEn: YesNoEnum.YES.labelEn, value: YesNoEnum.YES.value),
-            MasterDataDTO(labelEn: YesNoEnum.NO.labelEn, value: YesNoEnum.NO.value)
+            MasterDataDTO(labelEn: InjuryTypeEnum.PHYSICAL.labelEn, value: InjuryTypeEnum.PHYSICAL.value),
+            MasterDataDTO(labelEn: InjuryTypeEnum.CHEMICAL.labelEn, value: InjuryTypeEnum.CHEMICAL.value)
           ],
           isHorizontal: true,
-          isSelectDefaultValue: previousInjuryTypeController.text == 'true'
+          selectedItemPosition: previousInjuryTypeController.text == InjuryTypeEnum.PHYSICAL.name ? 0 : previousInjuryTypeController.text == InjuryTypeEnum.CHEMICAL.name ? 1 : null,
+          key: UniqueKey(),
       ),
 
 

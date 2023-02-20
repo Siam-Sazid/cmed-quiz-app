@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import '../../main/masterdata/domain/dto/master_data_dto.dart';
 import '../../main/masterdata/view/master_data_list.dart';
+import '../../main/profile/presentation/view/alcohol_consumption_input_dialog_view.dart';
 import '../../main/profile/presentation/view/smoking_habits_input_dialog_view.dart';
 import '../../utils/color_util.dart';
 import '../../utils/text_utils.dart';
@@ -101,7 +102,7 @@ class CMEDDropdownDialog {
         titlePadding: const EdgeInsets.symmetric(horizontal: 8.0, vertical: 8.0),
         titleStyle: const TextStyle(color: CMEDColor.primaryColor, fontSize: 14, fontWeight: FontWeight.w700),
         content: Container(
-          height: items.length < 5 ? 200 : 300,
+          height: items.length < 5 ? 220 : 300,
           width: Get.width,
           color: CMEDColor.whiteColor,
           child: Column(
@@ -196,6 +197,39 @@ class CMEDDropdownDialog {
                 ),
                 Flexible(
                   child: SmokingHabitsInputDialogView(),
+                ),
+              ]
+          ),
+        );
+      },
+    );
+  }
+
+
+  static void showAlcoholConsumptionDropdownListDialog() {
+    showDialog(
+      context: Get.context!,
+      barrierDismissible: false,
+      builder: (BuildContext context) {
+        return AlertDialog(
+          backgroundColor: Colors.grey.shade100,
+          insetPadding: const EdgeInsets.all(16),
+          contentPadding: const EdgeInsets.fromLTRB(8.0, 4.0, 8.0, 8.0),
+          content: Column(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                Row(
+                  children: [
+                    Expanded(
+                      child: Padding(
+                        padding: const EdgeInsets.all(8.0),
+                        child: Text('label_alcohol_consumption'.tr, textAlign: TextAlign.center, style: const TextStyle(color: CMEDColor.primaryColor, fontSize: 14, fontWeight: FontWeight.w700)),
+                      ),
+                    ),
+                  ],
+                ),
+                Flexible(
+                  child: AlcoholConsumptionInputDialogView(),
                 ),
               ]
           ),

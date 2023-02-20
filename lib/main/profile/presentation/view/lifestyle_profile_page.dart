@@ -1,12 +1,14 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
+import '../../../../enum/activity_level_enum.dart';
+import '../../../../enum/food_preference_enum.dart';
 import '../../../../utils/color_util.dart';
 import '../../../../utils/text_utils.dart';
 import '../../../../widget/dialog/cmed_dropdown_dialog.dart';
-import '../../../../widget/dialog/cmed_input_dialog.dart';
 import '../../../masterdata/domain/dto/master_data_dto.dart';
-class LifeStyleProfilePage extends StatelessWidget {
+import '../controller/lifestyle_profile_controller.dart';
+class LifeStyleProfilePage extends GetView<LifeStyleProfileController> {
    LifeStyleProfilePage({Key? key}) : super(key: key);
 
    @override
@@ -34,6 +36,7 @@ class LifeStyleProfilePage extends StatelessWidget {
                            children: <Widget>[
                              InkWell(
                                onTap: () => {
+                                 controller.initData(),
                                  CMEDDropdownDialog.showSmokingHabitsDropdownListDialog(),
                                },
                                child: Column(
@@ -52,10 +55,10 @@ class LifeStyleProfilePage extends StatelessWidget {
                                    ),
                                    Padding(
                                      padding: const EdgeInsets.symmetric(horizontal: 2.0),
-                                     child: Text(
-                                       'Yes',
+                                     child: Obx(()=>Text(
+                                       controller.smocking.value,
                                        style: CMEDTextUtils.inputTextLabelStyleForProfileValue,
-                                     ),
+                                     )),
                                    ),
                                  ],
                                ),
@@ -66,17 +69,8 @@ class LifeStyleProfilePage extends StatelessWidget {
                              ),
                              InkWell(
                                onTap: () => {
-                                 CMEDDropdownDialog.showDropdownListDialog(
-                                     'label_alcohol_consumption'.tr,
-                                     [
-                                       MasterDataDTO(labelEn: "Yes", value: 1),
-                                       MasterDataDTO(labelEn: "No", value: 0)
-                                     ],
-                                     MasterDataDTO(labelEn: "No", value: 0),
-                                     onItemSelected: (data) {
-                                       //
-                                     }
-                                 ),
+                                 controller.initData(),
+                                 CMEDDropdownDialog.showAlcoholConsumptionDropdownListDialog(),
                                },
                                child: Column(
                                  mainAxisAlignment: MainAxisAlignment.start,
@@ -94,10 +88,10 @@ class LifeStyleProfilePage extends StatelessWidget {
                                    ),
                                    Padding(
                                      padding: const EdgeInsets.symmetric(horizontal: 2.0),
-                                     child: Text(
-                                       'Yes',
+                                     child: Obx(()=>Text(
+                                       controller.alcoholConsumption.value,
                                        style: CMEDTextUtils.inputTextLabelStyleForProfileValue,
-                                     ),
+                                     )),
                                    ),
                                  ],
                                ),
@@ -107,17 +101,15 @@ class LifeStyleProfilePage extends StatelessWidget {
                              const SizedBox(
                                height: 16,
                              ),
-                             InkWell(
+                             Obx(()=>InkWell(
                                onTap: () => {
                                  CMEDDropdownDialog.showDropdownListDialog(
                                      'label_activity_level'.tr,
-                                     [
-                                       MasterDataDTO(labelEn: "Yes", value: 1),
-                                       MasterDataDTO(labelEn: "No", value: 0)
-                                     ],
-                                     MasterDataDTO(labelEn: "No", value: 0),
+                                     controller.activityLevelList,
+                                     controller.selecteedActivityLevel.value,
                                      onItemSelected: (data) {
-                                       //
+                                       controller.selecteedActivityLevel.value = data;
+                                       if(data != null) controller.updateActivityLevelProfile();
                                      }
                                  ),
                                },
@@ -138,28 +130,26 @@ class LifeStyleProfilePage extends StatelessWidget {
                                    Padding(
                                      padding: const EdgeInsets.symmetric(horizontal: 2.0),
                                      child: Text(
-                                       'Yes',
+                                       controller.selecteedActivityLevel.value.labelEn??"N/A",
                                        style: CMEDTextUtils.inputTextLabelStyleForProfileValue,
                                      ),
                                    ),
                                  ],
                                ),
-                             ),
+                             )),
 
                              const SizedBox(
                                height: 16,
                              ),
-                             InkWell(
+                             Obx(()=>InkWell(
                                onTap: () => {
                                  CMEDDropdownDialog.showDropdownListDialog(
                                      'label_food_preference'.tr,
-                                     [
-                                       MasterDataDTO(labelEn: "Yes", value: 1),
-                                       MasterDataDTO(labelEn: "No", value: 0)
-                                     ],
-                                     MasterDataDTO(labelEn: "No", value: 0),
+                                     controller.foodPreferenceList,
+                                     controller.selecteedFoodPreference.value,
                                      onItemSelected: (data) {
-                                       //
+                                       controller.selecteedFoodPreference.value = data;
+                                       if(data != null) controller.updateFoodPreferenceProfile();
                                      }
                                  ),
                                },
@@ -180,13 +170,13 @@ class LifeStyleProfilePage extends StatelessWidget {
                                    Padding(
                                      padding: const EdgeInsets.symmetric(horizontal: 2.0),
                                      child: Text(
-                                       'Yes',
+                                       controller.selecteedFoodPreference.value.labelEn??"N/A",
                                        style: CMEDTextUtils.inputTextLabelStyleForProfileValue,
                                      ),
                                    ),
                                  ],
                                ),
-                             ),
+                             )),
                            ],
                          ),
                        ],

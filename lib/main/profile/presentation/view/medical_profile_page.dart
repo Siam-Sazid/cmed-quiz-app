@@ -72,6 +72,7 @@ class MedicalProfilePage extends GetView<MedicalProfileController>  {
 
                             InkWell(
                               onTap: () => {
+                                controller.initData(),
                                 CMEDInputDialogs.showCurrentMedicationInputDialog(),
                               },
                               child: Column(
@@ -90,9 +91,11 @@ class MedicalProfilePage extends GetView<MedicalProfileController>  {
                                   ),
                                   Padding(
                                     padding: const EdgeInsets.symmetric(horizontal: 2.0),
-                                    child: Text(
-                                      'Napa, 1+0+1, 15 Days',
-                                      style: CMEDTextUtils.inputTextLabelStyleForProfileValue,
+                                    child: Obx(
+                                      ()=> Text(
+                                        controller.allCurrentMedication.join('\n'),
+                                        style: CMEDTextUtils.inputTextLabelStyleForProfileValue,
+                                      ),
                                     ),
                                   ),
                                 ],
@@ -106,6 +109,7 @@ class MedicalProfilePage extends GetView<MedicalProfileController>  {
 
                             InkWell(
                               onTap: () => {
+                                controller.initData(),
                                 CMEDInputDialogs.showChronicDiseasesInputDialog(),
                               },
                               child: Column(
@@ -124,16 +128,11 @@ class MedicalProfilePage extends GetView<MedicalProfileController>  {
                                   ),
                                   Padding(
                                     padding: const EdgeInsets.symmetric(horizontal: 2.0),
-                                    child: Text(
-                                      "Diabetic, 2 Years",
-                                      style: CMEDTextUtils.inputTextLabelStyleForProfileValue,
-                                    ),
-                                  ),
-                                  Padding(
-                                    padding: const EdgeInsets.symmetric(horizontal: 2.0),
-                                    child: Text(
-                                      "Hypertensive, 3 Years",
-                                      style: CMEDTextUtils.inputTextLabelStyleForProfileValue,
+                                    child: Obx(
+                                          ()=> Text(
+                                        controller.allChronicDiseases.join('\n'),
+                                        style: CMEDTextUtils.inputTextLabelStyleForProfileValue,
+                                      ),
                                     ),
                                   ),
                                 ],
@@ -147,9 +146,10 @@ class MedicalProfilePage extends GetView<MedicalProfileController>  {
 
                             InkWell(
                               onTap: () => {
+                                controller.initData(),
                                 CMEDInputDialogs.showPregnancyInputDialog(),
                               },
-                              child: Column(
+                              child: Obx(()=>Column(
                                 mainAxisAlignment: MainAxisAlignment.start,
                                 crossAxisAlignment: CrossAxisAlignment.start,
                                 children: [
@@ -166,26 +166,32 @@ class MedicalProfilePage extends GetView<MedicalProfileController>  {
                                   Padding(
                                     padding: const EdgeInsets.symmetric(horizontal: 2.0),
                                     child: Text(
-                                      "Yes",
+                                      controller.hasPregnancy.value == true ? 'yes'.tr : 'no'.tr,
                                       style: CMEDTextUtils.inputTextLabelStyleForProfileValue,
                                     ),
                                   ),
-                                  Padding(
-                                    padding: const EdgeInsets.symmetric(horizontal: 2.0),
-                                    child: Text(
-                                      "LMP - 27 Mar 2022",
-                                      style: CMEDTextUtils.inputTextLabelStyleForProfileValue,
-                                    ),
+                                  Visibility(
+                                      visible: controller.hasPregnancy.value == true,
+                                      child: Padding(
+                                        padding: const EdgeInsets.symmetric(horizontal: 2.0),
+                                        child: Text(
+                                          'LMP: ${controller.pregnancyEDDDateController.text}',
+                                          style: CMEDTextUtils.inputTextLabelStyleForProfileValue,
+                                        ),
+                                      ),
                                   ),
-                                  Padding(
-                                    padding: const EdgeInsets.symmetric(horizontal: 2.0),
-                                    child: Text(
-                                      "EDD - 2 Feb 2023",
-                                      style: CMEDTextUtils.inputTextLabelStyleForProfileValue,
-                                    ),
-                                  ),
+                                  Visibility(
+                                    visible: controller.hasPregnancy.value == true,
+                                    child: Padding(
+                                      padding: const EdgeInsets.symmetric(horizontal: 2.0),
+                                      child: Text(
+                                        'EDD: ${controller.pregnancyEDDDateController.text}',
+                                        style: CMEDTextUtils.inputTextLabelStyleForProfileValue,
+                                      ),
+                                    )
+                                  )
                                 ],
-                              ),
+                              ))
                             ),
 
                             const SizedBox(
@@ -195,6 +201,7 @@ class MedicalProfilePage extends GetView<MedicalProfileController>  {
 
                             InkWell(
                               onTap: () => {
+                                controller.initData(),
                                 CMEDInputDialogs.showInjuriesInputDialog(),
                               },
                               child: Column(
@@ -213,9 +220,22 @@ class MedicalProfilePage extends GetView<MedicalProfileController>  {
                                   ),
                                   Padding(
                                     padding: const EdgeInsets.symmetric(horizontal: 2.0),
-                                    child: Text(
-                                      'No',
-                                      style: CMEDTextUtils.inputTextLabelStyleForProfileValue,
+                                    child: Column(
+                                      crossAxisAlignment: CrossAxisAlignment.start,
+                                      children: [
+                                        Obx(
+                                            ()=> Text(
+                                            controller.allInjuries.isEmpty ? 'no'.tr : 'yes'.tr,
+                                            style: CMEDTextUtils.inputTextLabelStyleForProfileValue,
+                                          ),
+                                        ),
+                                        Obx(
+                                          ()=> Text(
+                                          controller.allInjuries.join('\n'),
+                                          style: CMEDTextUtils.inputTextLabelStyleForProfileValue,
+                                          ),
+                                        )
+                                      ],
                                     ),
                                   ),
                                 ],
@@ -228,6 +248,7 @@ class MedicalProfilePage extends GetView<MedicalProfileController>  {
 
                             InkWell(
                               onTap: () => {
+                                controller.initData(),
                                 CMEDInputDialogs.showSurgeriesInputDialog(),
                               },
                               child: Column(
@@ -246,15 +267,26 @@ class MedicalProfilePage extends GetView<MedicalProfileController>  {
                                   ),
                                   Padding(
                                     padding: const EdgeInsets.symmetric(horizontal: 2.0),
-                                    child: Text(
-                                      'No',
-                                      style: CMEDTextUtils.inputTextLabelStyleForProfileValue,
+                                    child: Column(
+                                      crossAxisAlignment: CrossAxisAlignment.start,
+                                      children: [
+                                        Obx(
+                                              ()=> Text(
+                                            controller.allSurgeries.isEmpty ? 'no'.tr : 'yes'.tr,
+                                            style: CMEDTextUtils.inputTextLabelStyleForProfileValue,
+                                          ),
+                                        ),
+                                        Obx(()=> Text(
+                                            controller.allSurgeries.join('\n'),
+                                            style: CMEDTextUtils.inputTextLabelStyleForProfileValue,
+                                          ),
+                                        )
+                                      ],
                                     ),
                                   ),
                                 ],
                               ),
                             ),
-
 
                             const SizedBox(
                               height: 16,

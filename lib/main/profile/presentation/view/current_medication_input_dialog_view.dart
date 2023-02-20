@@ -3,6 +3,7 @@ import 'package:cmed_user_app_flutter/widget/cmed_text_field.dart';
 import 'package:cmed_user_app_flutter/widget/cmed_white_elevated_button.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
+import 'package:get_storage/get_storage.dart';
 import '../../../../enum/yes_no_enum.dart';
 import '../../../../utils/date_utils.dart';
 import '../../../../utils/text_utils.dart';
@@ -34,15 +35,14 @@ class CurrentMedicationInputDialogView extends GetView<MedicalProfileController>
                 ),
                 CMEDRadioButton(
                     (data) {
-                      controller.isCurrentMedication = data.value == YesNoEnum.YES.value ?  true : false;
-                      controller.showCurrentMedicationInput.value = controller.isCurrentMedication!;
+                      controller.isCurrentMedication.value = data.value == YesNoEnum.YES.value ?  true : false;
                     },
                     [
                       MasterDataDTO(labelEn: YesNoEnum.YES.labelEn, value: YesNoEnum.YES.value),
                       MasterDataDTO(labelEn: YesNoEnum.NO.labelEn, value: YesNoEnum.NO.value)
                     ],
                     isHorizontal: true,
-                    isSelectDefaultValue: controller.isCurrentMedication
+                    selectedItemPosition: controller.isCurrentMedication.value == true ? 0 : controller.isCurrentMedication.value == false ? 1 : null,
                 ),
               ],
             ),
@@ -53,7 +53,7 @@ class CurrentMedicationInputDialogView extends GetView<MedicalProfileController>
 
           Obx(()=>
             Visibility(
-              visible: controller.showCurrentMedicationInput.isTrue,
+              visible: controller.isCurrentMedication.value == true,
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: List.generate(
@@ -70,7 +70,7 @@ class CurrentMedicationInputDialogView extends GetView<MedicalProfileController>
           ),
           Obx(()=>
             Visibility(
-              visible: controller.showCurrentMedicationInput.isTrue,
+              visible: controller.isCurrentMedication.value == true,
               child: Row(
                 children: [
                   Expanded(
@@ -97,7 +97,7 @@ class CurrentMedicationInputDialogView extends GetView<MedicalProfileController>
                   padding: const EdgeInsets.symmetric(vertical: 0.0, horizontal: 2.0),
                   child: CMEDWhiteElevatedButton(
                     'label_save'.tr, () => {
-
+                        controller.updateCurrentMedicationProfile(),
                     }
                   ),
                 ),
@@ -190,11 +190,9 @@ Widget MedicineNameFieldWidgetItem(
       Padding(
         padding: const EdgeInsets.symmetric(vertical: 12),
         child: CMEDBirthDatePicker(
-          hint: CustomDateUtils.format(10102020),
+          hint: medicineDoseDateController.text.isEmpty ? 'select_start_date'.tr : medicineDoseDateController.text,
           onDateSelect: (DateTime date) {
-            //controller.birthDate = date;
-            //controller.ageController.text = "${AgeCalculator.age(date).years}";
-            medicineDoseDateController.text = date.toString();
+            medicineDoseDateController.text = CustomDateUtils.format(date.millisecondsSinceEpoch);
           },
         ),
       ),
