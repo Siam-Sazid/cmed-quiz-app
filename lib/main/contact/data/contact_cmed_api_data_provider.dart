@@ -20,7 +20,12 @@ class ContactCMEDDataProvider extends IRemoteDataProvider {
     initDecoder((data) => FeedbackDTO.fromJson(data));
     Response<FeedbackDTO?>? response = await postDataWithAuthorization<FeedbackDTO>(path, body);
     return response;
+  }
 
+  Future <Response<FeedbackDTO?>?>sendDataWithoutLogin(String path,body) async {
+    initDecoder((data) => FeedbackDTO.fromJson(data));
+    Response<FeedbackDTO?>? response = await postData<FeedbackDTO>(path, body);
+    return response;
   }
 
 }

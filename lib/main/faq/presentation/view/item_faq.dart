@@ -1,8 +1,10 @@
+import 'package:cmed_user_app_flutter/prefkey/pref_key.dart';
 import 'package:cmed_user_app_flutter/utils/color_util.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/svg.dart';
 
 import '../../../../utils/text_utils.dart';
+import '../../../sidemenu/menu_dashboard_page.dart';
 import '../../domain/dto/faq_dto.dart';
 
 class ItemFaq extends StatelessWidget {
@@ -40,14 +42,14 @@ class ItemFaq extends StatelessWidget {
                     Padding(
                       padding: const EdgeInsets.symmetric(
                           vertical: 2, horizontal: 8),
-                      child: Text('${item.question}',
+                      child: Text('${getStorage.read(PrefKey.keyIsEnglishLanguageSelected) ? item.questionEn : item.questionBn}',
                           style: CMEDTextUtils.itemTitleTextStyle),
                     ),
                     Padding(
                       padding: const EdgeInsets.symmetric(
                           vertical: 2, horizontal: 8),
                       child: Text(
-                        '${item.answer}',
+                        '${getStorage.read(PrefKey.keyIsEnglishLanguageSelected) ? item.answerEn : item.answerBn}',
                         style: CMEDTextUtils.itemSubtitleTextStyle,
                         maxLines: 8,
                       ),

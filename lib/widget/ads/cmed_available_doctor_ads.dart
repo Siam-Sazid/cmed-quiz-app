@@ -70,6 +70,18 @@ class AvailableDoctorAds extends StatelessWidget {
                     style:
                     const TextStyle(fontSize: 14, color: CMEDColor.blackColor,fontWeight: FontWeight.w600,)),
                 const SizedBox(
+                  height: 4,
+                ),
+                Visibility(
+                  visible: item.degree != null,
+                  child: Text(
+                      item.degree ?? "",
+                      overflow: TextOverflow.ellipsis,
+                      maxLines: 1,
+                      style:
+                      const TextStyle(fontSize: 10, color: CMEDColor.blackColor)),
+                ),
+                const SizedBox(
                   height: 2,
                 ),
                 Text(item.training

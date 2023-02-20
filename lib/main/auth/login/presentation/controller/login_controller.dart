@@ -42,9 +42,9 @@ class LoginController extends IBaseController {
   void onInit() {
     super.onInit();
     nameController =
-        TextEditingController(text: kReleaseMode ? '' : '01682546881');
+        TextEditingController(text: kReleaseMode ? '' : '01914154717');
     passwordController =
-        TextEditingController(text: kReleaseMode ? '' : '01682546881');
+        TextEditingController(text: kReleaseMode ? '' : '01914154717');
   }
 
   bool getDeleteStatus() {
@@ -75,7 +75,14 @@ class LoginController extends IBaseController {
 
     loginRepository.receiveData(AllUrl.getLoginUrl(nameController.text.trim(), passwordController.text.trim())).then((value) {
       if (value != null) {
-        _getMasterData(value);
+        LoggedUserDTO? loggedUserDTO = LoggedUserDTO.fromJson(Jwt.parseJwt(value.accessToken ?? ''));
+        if(loggedUserDTO.authorities != null && loggedUserDTO.authorities!.contains('SUSASTHO_TELEMEDICINE')) {
+          _getMasterData(value);
+        } else {
+          isSuccess.value = false;
+          isLoading.value = false;
+          CMEDToastUtils.showErrorToast('message_no_access_to_app'.tr);
+        }
       } else {
         isSuccess.value = false;
         isLoading.value = false;

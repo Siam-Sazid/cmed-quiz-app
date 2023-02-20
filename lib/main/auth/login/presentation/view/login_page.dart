@@ -11,6 +11,8 @@ import '../../../../../utils/url_utils.dart';
 import '../../../../../widget/cmed_checkbox.dart';
 import '../../../../../widget/cmed_text_field.dart';
 import '../../../../../widget/cmed_white_elevated_button.dart';
+import '../../../../contact/presentation/view/contact_cmed_page.dart';
+import '../../../../faq/presentation/view/faq_list.dart';
 import '../../../../home/presentation/view/home_page.dart';
 import '../../../forgot-password/presentation/view/forgot_password_page.dart';
 import '../../../signup/presentation/view/sign_up_page.dart';
@@ -37,10 +39,10 @@ class LoginPage extends GetView<LoginController> {
                     fit: BoxFit.cover,
                   ),
                 ),
-                child: Form(
-                  key: controller.loginFormKey,
-                  autovalidateMode: AutovalidateMode.onUserInteraction,
-                  child: SingleChildScrollView(
+                child: SingleChildScrollView(
+                  child: Form(
+                    key: controller.loginFormKey,
+                    autovalidateMode: AutovalidateMode.onUserInteraction,
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.center,
                       mainAxisAlignment: MainAxisAlignment.start,
@@ -94,7 +96,7 @@ class LoginPage extends GetView<LoginController> {
                           ),
                         ),
                         const SizedBox(
-                          height: 48.0,
+                          height: 24.0,
                         ),
                         Row(
                           children: [
@@ -224,7 +226,7 @@ class LoginPage extends GetView<LoginController> {
                         ),
 
                         const SizedBox(
-                          height: 36.0,
+                          height: 16.0,
                         ),
                         Padding(
                           padding: const EdgeInsets.symmetric(
@@ -284,7 +286,7 @@ class LoginPage extends GetView<LoginController> {
                         //       TextStyle(color: CMEDColor.primaryColor, fontSize: 14.0),
                         // ),
                         const SizedBox(
-                          height: 24.0,
+                          height: 20.0,
                         ),
                         Row(
                           mainAxisAlignment: MainAxisAlignment.center,
@@ -351,28 +353,45 @@ class LoginPage extends GetView<LoginController> {
                               )),
                         ),
 
-                        Visibility(
-                          visible: false,
-                          child: Stack(
-                            children: const [
-                              Padding(
-                                padding: EdgeInsets.only(right: 12.0),
-                                child: Align(
-                                  // alignment: Alignment.bottomRight,
-                                  alignment: AlignmentDirectional.topEnd,
-                                  child: Text("FAQ",
-                                      style: TextStyle(
+                        const SizedBox(height: 16,),
+
+                        Container(
+                          alignment: Alignment.bottomCenter,
+                          height: 160,
+                          decoration: const BoxDecoration(
+                            image: DecorationImage(
+                              image: AssetImage("assets/images/login_bottom.png"),
+                              fit: BoxFit.cover,
+                            ),
+                          ),
+                          child: Row(
+                            children: [
+                              InkWell(
+                                onTap: () {
+                                  Get.toNamed(
+                                    ContactCMEDPage.PATH,
+                                  );
+                                },
+                                child: Padding(
+                                  padding: const EdgeInsets.all(12.0),
+                                  child: Text('label_contact_us'.tr,
+                                      style: const TextStyle(
                                           color: CMEDColor.whiteColor,
                                           fontSize: 14,
                                           fontWeight: FontWeight.bold)),
                                 ),
                               ),
-                              Padding(
-                                padding: EdgeInsets.only(left: 12.0),
-                                child: Align(
-                                  alignment: Alignment.bottomLeft,
-                                  child: Text("Contact us",
-                                      style: TextStyle(
+                              const Spacer(),
+                              InkWell(
+                                onTap: () {
+                                  Get.toNamed(
+                                    FaqList.PATH,
+                                  );
+                                },
+                                child: Padding(
+                                  padding: const EdgeInsets.all(12.0),
+                                  child: Text('label_faq'.tr,
+                                      style: const TextStyle(
                                           color: CMEDColor.whiteColor,
                                           fontSize: 14,
                                           fontWeight: FontWeight.bold)),

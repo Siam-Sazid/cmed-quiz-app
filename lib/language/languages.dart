@@ -124,6 +124,7 @@ class Languages extends Translations {
           'label_notifications': 'Notifications',
           'label_notification': 'Notification',
           'contact_cmed': 'Contact CMED',
+          'label_contact_us': 'Contact us',
           'label_title': 'Title',
           'label_mandatory_title': 'Title*',
           'title_contact_number_email': 'Contact number/ Email*',
@@ -131,6 +132,7 @@ class Languages extends Translations {
           'label_write_your_queries': 'Write your queries',
           'hint_write_your_queries': 'Write your queries*',
           'label_send': 'Send',
+          'label_trust_wellness': 'T R U S T . W E L L N E S S',
           'label_call_us': 'Call Us',
           'desc_cmed_address':
               'House# 460, 4th Floor, Road#31, New DOHS, Mohakhali, Dhaka-1206.',
@@ -408,6 +410,7 @@ class Languages extends Translations {
           'message_internal_server_error': 'Internal server error',
           'message_no_internet': 'No Internet: Login Fail. Please check your internet connection',
           'message_bad_credential': 'Incorrect User ID or password',
+          'message_no_access_to_app': 'This number is registered as SuSastho agent, not allowed to use SuSastho user app.',
         },
         'bn_BD': {
           'greeting': 'হ্যালো',
@@ -530,6 +533,7 @@ class Languages extends Translations {
           'label_notifications': 'ঘোষণা',
           'label_notification': 'ঘোষণা',
           'contact_cmed': 'সিমেডের সাথে যোগাযোগ করুন',
+          'label_contact_us': 'যোগাযোগ করুন',
           'label_title': 'শিরোনাম',
           'label_mandatory_title': 'শিরোনাম*',
           'title_contact_number_email': 'যোগাযোগের নম্বর/ ইমেইল*',
@@ -537,6 +541,7 @@ class Languages extends Translations {
           'label_write_your_queries': 'আপনার প্রশ্ন লিখুন',
           'hint_write_your_queries': 'আপনার প্রশ্ন লিখুন*',
           'label_send': 'সেন্ড করুন',
+          'label_trust_wellness': 'ভালো থাকার ভরসা',
           'label_call_us': 'আমাদের কল করুন',
           'desc_cmed_address':
               'অ্যাপার্টমেন্ট#৪, বাড়ি #৪৬০, ৪র্থ ফ্লোর, রোড #৩১, নিউ ডিওএইচএস, মহাখালী, ঢাকা-১২০৬.',
@@ -821,6 +826,7 @@ class Languages extends Translations {
           'message_internal_server_error': 'অভ্যন্তরীণ সার্ভার ত্রুটি',
           'message_no_internet': 'লগ-ইন ব্যর্থ. অনুগ্রহ করে আপনার ইন্টারনেট সংযোগ দেখে নিন',
           'message_bad_credential': 'ভুল ইউজার আইডি পাসওয়ার্ড',
+          'message_no_access_to_app': 'এই নম্বরটি সুস্বাস্থ্য এজেন্ট হিসেবে রেজিষ্টারর্ড, সুস্বাস্থ্য ইউজার অ্যাপ ব্যবহারের অনুমতি নেই।',
 
         },
       };
