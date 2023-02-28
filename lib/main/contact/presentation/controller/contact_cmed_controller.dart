@@ -37,7 +37,7 @@ class ContactCMEDController extends IBaseController {
     final isValid = formKey.currentState?.validate() ?? false;
     if (!isValid) return;
     formKey.currentState?.save();
-    feedbackDTO.feedbackFrom = selectedUserDTO.value.loggedUserProfile?.userId??0;
+    feedbackDTO.feedbackFrom = selectedUserDTO.value.loggedUserProfile?.userId;
     feedbackDTO.title = titleController.value.text;
     feedbackDTO.email = contactEmailController.value.text;
     feedbackDTO.message = queryController.value.text;
