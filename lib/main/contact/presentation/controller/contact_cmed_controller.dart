@@ -43,7 +43,7 @@ class ContactCMEDController extends IBaseController {
     feedbackDTO.message = queryController.value.text;
 
 
-    if(getStorage.read(PrefKey.keyIsLoggedIn)) {
+    if(getStorage.read(PrefKey.keyIsLoggedIn) == true) {
       repository.sendData(AllUrl.sendFeedbackUrl(), feedbackDTO.toJson()).then((value) => {
           if (value != null){
             isSuccess.value = true,
