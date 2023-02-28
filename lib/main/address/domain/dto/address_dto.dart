@@ -115,6 +115,6 @@ class AddressDetails {
     if (division?.nameEn != null) divisionName = '${division?.nameEn}';
 
     String? address = "$unionName $thanaName $districtName $divisionName";
-    return address;
+    return address.trim();
   }
 }

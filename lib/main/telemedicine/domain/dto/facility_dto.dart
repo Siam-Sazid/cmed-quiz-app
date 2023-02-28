@@ -168,9 +168,12 @@ class FacilityDTO extends BaseDTO {
   }
 
   String? getBenefits() {
-    var benefits = memberBenefitDto?.map((e) => "\n${e.name}").toString().replaceAll("(", "").replaceAll(")", "").replaceAll(",", "").trim() ?? "";
-    if(benefits.isNotEmpty) {
-      return benefits;
+    var benefits = "";
+    for(var b in memberBenefitDto!) {
+      benefits = "$benefits\n${b.name}";
+    }
+    if(benefits.toString().isNotEmpty) {
+      return benefits.toString().replaceAll(",", "").trim() ?? "";
     } else {
       return null;
     }
