@@ -544,7 +544,7 @@ class Languages extends Translations {
           'label_trust_wellness': 'ভালো থাকার ভরসা',
           'label_call_us': 'আমাদের কল করুন',
           'desc_cmed_address':
-              'অ্যাপার্টমেন্ট#৪, বাড়ি #৪৬০, ৪র্থ ফ্লোর, রোড #৩১, নিউ ডিওএইচএস, মহাখালী, ঢাকা-১২০৬.',
+              'বাড়ি #৪৬০, ৪র্থ ফ্লোর, রোড #৩১, নিউ ডিওএইচএস, মহাখালী, ঢাকা-১২০৬.',
           'label_faq': 'সচরাচর জিজ্ঞাসা',
           'label_input_your_phone_number_or_emil_id':
               'আপনার মোবাইল নম্বর বা ইমেল আইডি লিখুন',
