@@ -821,8 +821,7 @@ class Languages extends Translations {
           'label_low': 'কম',
           'label_high': 'উচ্চ',
           'label_stress': 'স্ট্রেস',
-          'label_further_analysis': 'আরও বিশ্লেষণ'
-              'Feedback save fail. Please check your internet connection and try again later.',
+          'label_further_analysis': 'আরও বিশ্লেষণ',
           'message_internal_server_error': 'অভ্যন্তরীণ সার্ভার ত্রুটি',
           'message_no_internet': 'লগ-ইন ব্যর্থ. অনুগ্রহ করে আপনার ইন্টারনেট সংযোগ দেখে নিন',
           'message_bad_credential': 'ভুল ইউজার আইডি পাসওয়ার্ড',
