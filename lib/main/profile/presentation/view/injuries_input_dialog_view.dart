@@ -39,8 +39,8 @@ class InjuriesInputDialogView extends GetView<MedicalProfileController> {
                       controller.hasPreviousInjuries.value = data.value == YesNoEnum.YES.value ?  true : false;
                     },
                     [
-                      MasterDataDTO(labelEn: YesNoEnum.YES.labelEn, value: YesNoEnum.YES.value),
-                      MasterDataDTO(labelEn: YesNoEnum.NO.labelEn, value: YesNoEnum.NO.value)
+                      MasterDataDTO(labelEn: YesNoEnum.YES.labelEn,labelBn: YesNoEnum.YES.labelBn, value: YesNoEnum.YES.value),
+                      MasterDataDTO(labelEn: YesNoEnum.NO.labelEn, labelBn: YesNoEnum.NO.labelBn, value: YesNoEnum.NO.value)
                     ],
                     isHorizontal: true,
                     selectedItemPosition: controller.hasPreviousInjuries.value == true ? 0 : controller.hasPreviousInjuries.value == false ? 1 : null,
@@ -77,7 +77,7 @@ class InjuriesInputDialogView extends GetView<MedicalProfileController> {
                     Expanded(
                       child: Padding(
                         padding: const EdgeInsets.symmetric(vertical: 0.0, horizontal: 2.0),
-                        child: CMEDWhiteElevatedButton('Add More', () => {
+                        child: CMEDWhiteElevatedButton('label_add_more'.tr, () => {
                           controller.addPreviousInjuryItemWidget(),
                         }),
                       ),
@@ -91,6 +91,9 @@ class InjuriesInputDialogView extends GetView<MedicalProfileController> {
           const SizedBox(
             height: 8.0,
           ),
+          Obx(() => Visibility(visible: controller.isLoading.value,
+              child: const Center(child: CircularProgressIndicator())
+          )),
           Row(
             children: [
               Expanded(

@@ -40,8 +40,8 @@ class ChronicDiseasesInputDialogView extends GetView<MedicalProfileController> {
                         controller.hasChronicDiabatic.value = data.value == YesNoEnum.YES.value ?  true : false;
                       },
                       [
-                        MasterDataDTO(labelEn: YesNoEnum.YES.labelEn, value: YesNoEnum.YES.value),
-                        MasterDataDTO(labelEn: YesNoEnum.NO.labelEn, value: YesNoEnum.NO.value)
+                        MasterDataDTO(labelEn: YesNoEnum.YES.labelEn,labelBn: YesNoEnum.YES.labelBn, value: YesNoEnum.YES.value),
+                        MasterDataDTO(labelEn: YesNoEnum.NO.labelEn, labelBn: YesNoEnum.NO.labelBn, value: YesNoEnum.NO.value)
                       ],
                       isHorizontal: true,
                       selectedItemPosition: controller.hasChronicDiabatic.value == true ? 0 : controller.hasChronicDiabatic.value == false ? 1 : null,
@@ -81,8 +81,8 @@ class ChronicDiseasesInputDialogView extends GetView<MedicalProfileController> {
                         controller.hasChronicHypertensive.value = data.value == YesNoEnum.YES.value ?  true : false;
                       },
                       [
-                        MasterDataDTO(labelEn: YesNoEnum.YES.labelEn, value: YesNoEnum.YES.value),
-                        MasterDataDTO(labelEn: YesNoEnum.NO.labelEn, value: YesNoEnum.NO.value)
+                        MasterDataDTO(labelEn: YesNoEnum.YES.labelEn,labelBn: YesNoEnum.YES.labelBn, value: YesNoEnum.YES.value),
+                        MasterDataDTO(labelEn: YesNoEnum.NO.labelEn, labelBn: YesNoEnum.NO.labelBn, value: YesNoEnum.NO.value)
                       ],
                       isHorizontal: true,
                       selectedItemPosition: controller.hasChronicHypertensive.value == true ? 0 : controller.hasChronicHypertensive.value == false ? 1 : null,
@@ -122,8 +122,8 @@ class ChronicDiseasesInputDialogView extends GetView<MedicalProfileController> {
                         controller.hasChronicAsthma.value = data.value == YesNoEnum.YES.value ?  true : false;
                       },
                       [
-                        MasterDataDTO(labelEn: YesNoEnum.YES.labelEn, value: YesNoEnum.YES.value),
-                        MasterDataDTO(labelEn: YesNoEnum.NO.labelEn, value: YesNoEnum.NO.value)
+                        MasterDataDTO(labelEn: YesNoEnum.YES.labelEn,labelBn: YesNoEnum.YES.labelBn, value: YesNoEnum.YES.value),
+                        MasterDataDTO(labelEn: YesNoEnum.NO.labelEn, labelBn: YesNoEnum.NO.labelBn, value: YesNoEnum.NO.value)
                       ],
                       isHorizontal: true,
                       selectedItemPosition: controller.hasChronicAsthma.value == true ? 0 : controller.hasChronicAsthma.value == false ? 1 : null,
@@ -134,7 +134,7 @@ class ChronicDiseasesInputDialogView extends GetView<MedicalProfileController> {
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
                         Text(
-                          'label_duration'.tr,
+                          '${'label_duration'.tr}*',
                           style: CMEDTextUtils.inputTextLabelStyleForProfileTitle,
                         ),
                         Padding(
@@ -163,8 +163,8 @@ class ChronicDiseasesInputDialogView extends GetView<MedicalProfileController> {
                         controller.hasChronicCOPD.value = data.value == YesNoEnum.YES.value ?  true : false;
                       },
                       [
-                        MasterDataDTO(labelEn: YesNoEnum.YES.labelEn, value: YesNoEnum.YES.value),
-                        MasterDataDTO(labelEn: YesNoEnum.NO.labelEn, value: YesNoEnum.NO.value)
+                        MasterDataDTO(labelEn: YesNoEnum.YES.labelEn,labelBn: YesNoEnum.YES.labelBn, value: YesNoEnum.YES.value),
+                        MasterDataDTO(labelEn: YesNoEnum.NO.labelEn, labelBn: YesNoEnum.NO.labelBn, value: YesNoEnum.NO.value)
                       ],
                       isHorizontal: true,
                     selectedItemPosition: controller.hasChronicCOPD.value == true ? 0 : controller.hasChronicCOPD.value == false ? 1 : null,
@@ -175,7 +175,7 @@ class ChronicDiseasesInputDialogView extends GetView<MedicalProfileController> {
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
                         Text(
-                          'label_duration'.tr,
+                          '${'label_duration'.tr}*',
                           style: CMEDTextUtils.inputTextLabelStyleForProfileTitle,
                         ),
                         Padding(
@@ -204,8 +204,8 @@ class ChronicDiseasesInputDialogView extends GetView<MedicalProfileController> {
                         controller.hasChronicKidneyDisease.value = data.value == YesNoEnum.YES.value ?  true : false;
                       },
                       [
-                        MasterDataDTO(labelEn: YesNoEnum.YES.labelEn, value: YesNoEnum.YES.value),
-                        MasterDataDTO(labelEn: YesNoEnum.NO.labelEn, value: YesNoEnum.NO.value)
+                        MasterDataDTO(labelEn: YesNoEnum.YES.labelEn,labelBn: YesNoEnum.YES.labelBn, value: YesNoEnum.YES.value),
+                        MasterDataDTO(labelEn: YesNoEnum.NO.labelEn, labelBn: YesNoEnum.NO.labelBn, value: YesNoEnum.NO.value)
                       ],
                       isHorizontal: true,
                     selectedItemPosition: controller.hasChronicKidneyDisease.value == true ? 0 : controller.hasChronicKidneyDisease.value == false ? 1 : null,
@@ -216,7 +216,7 @@ class ChronicDiseasesInputDialogView extends GetView<MedicalProfileController> {
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
                         Text(
-                          'label_duration'.tr,
+                          '${'label_duration'.tr}*',
                           style: CMEDTextUtils.inputTextLabelStyleForProfileTitle,
                         ),
                         Padding(
@@ -245,8 +245,8 @@ class ChronicDiseasesInputDialogView extends GetView<MedicalProfileController> {
                         controller.hasChronicHeartDisease.value = data.value == YesNoEnum.YES.value ?  true : false;
                       },
                       [
-                        MasterDataDTO(labelEn: YesNoEnum.YES.labelEn, value: YesNoEnum.YES.value),
-                        MasterDataDTO(labelEn: YesNoEnum.NO.labelEn, value: YesNoEnum.NO.value)
+                        MasterDataDTO(labelEn: YesNoEnum.YES.labelEn,labelBn: YesNoEnum.YES.labelBn, value: YesNoEnum.YES.value),
+                        MasterDataDTO(labelEn: YesNoEnum.NO.labelEn, labelBn: YesNoEnum.NO.labelBn, value: YesNoEnum.NO.value)
                       ],
                       isHorizontal: true,
                       selectedItemPosition: controller.hasChronicHeartDisease.value == true ? 0 : controller.hasChronicHeartDisease.value == false ? 1 : null,
@@ -257,7 +257,7 @@ class ChronicDiseasesInputDialogView extends GetView<MedicalProfileController> {
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
                         Text(
-                          'label_duration'.tr,
+                          '${'label_duration'.tr}*',
                           style: CMEDTextUtils.inputTextLabelStyleForProfileTitle,
                         ),
                         Padding(
@@ -287,8 +287,8 @@ class ChronicDiseasesInputDialogView extends GetView<MedicalProfileController> {
                         controller.hasChronicStroke.value = data.value == YesNoEnum.YES.value ?  true : false;
                       },
                       [
-                        MasterDataDTO(labelEn: YesNoEnum.YES.labelEn, value: YesNoEnum.YES.value),
-                        MasterDataDTO(labelEn: YesNoEnum.NO.labelEn, value: YesNoEnum.NO.value)
+                        MasterDataDTO(labelEn: YesNoEnum.YES.labelEn,labelBn: YesNoEnum.YES.labelBn, value: YesNoEnum.YES.value),
+                        MasterDataDTO(labelEn: YesNoEnum.NO.labelEn, labelBn: YesNoEnum.NO.labelBn, value: YesNoEnum.NO.value)
                       ],
                       isHorizontal: true,
                       selectedItemPosition: controller.hasChronicStroke.value == true ? 0 : controller.hasChronicStroke.value == false ? 1 : null,
@@ -299,7 +299,7 @@ class ChronicDiseasesInputDialogView extends GetView<MedicalProfileController> {
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
                         Text(
-                          'label_duration'.tr,
+                          '${'label_duration'.tr}*',
                           style: CMEDTextUtils.inputTextLabelStyleForProfileTitle,
                         ),
                         Padding(
@@ -328,8 +328,8 @@ class ChronicDiseasesInputDialogView extends GetView<MedicalProfileController> {
                         controller.hasChronicCancer.value = data.value == YesNoEnum.YES.value ?  true : false;
                       },
                       [
-                        MasterDataDTO(labelEn: YesNoEnum.YES.labelEn, value: YesNoEnum.YES.value),
-                        MasterDataDTO(labelEn: YesNoEnum.NO.labelEn, value: YesNoEnum.NO.value)
+                        MasterDataDTO(labelEn: YesNoEnum.YES.labelEn,labelBn: YesNoEnum.YES.labelBn, value: YesNoEnum.YES.value),
+                        MasterDataDTO(labelEn: YesNoEnum.NO.labelEn, labelBn: YesNoEnum.NO.labelBn, value: YesNoEnum.NO.value)
                       ],
                       isHorizontal: true,
                       selectedItemPosition: controller.hasChronicCancer.value == true ? 0 : controller.hasChronicCancer.value == false ? 1 : null,
@@ -340,7 +340,7 @@ class ChronicDiseasesInputDialogView extends GetView<MedicalProfileController> {
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
                         Text(
-                          'label_duration'.tr,
+                          '${'label_duration'.tr}*',
                           style: CMEDTextUtils.inputTextLabelStyleForProfileTitle,
                         ),
                         Padding(
@@ -369,8 +369,8 @@ class ChronicDiseasesInputDialogView extends GetView<MedicalProfileController> {
                         controller.hasChronicDisability.value = data.value == YesNoEnum.YES.value ?  true : false;
                       },
                       [
-                        MasterDataDTO(labelEn: YesNoEnum.YES.labelEn, value: YesNoEnum.YES.value),
-                        MasterDataDTO(labelEn: YesNoEnum.NO.labelEn, value: YesNoEnum.NO.value)
+                        MasterDataDTO(labelEn: YesNoEnum.YES.labelEn,labelBn: YesNoEnum.YES.labelBn, value: YesNoEnum.YES.value),
+                        MasterDataDTO(labelEn: YesNoEnum.NO.labelEn, labelBn: YesNoEnum.NO.labelBn, value: YesNoEnum.NO.value)
                       ],
                       isHorizontal: true,
                       selectedItemPosition: controller.hasChronicDisability.value == true ? 0 : controller.hasChronicDisability.value == false ? 1 : null,
@@ -521,7 +521,7 @@ class ChronicDiseasesInputDialogView extends GetView<MedicalProfileController> {
                             crossAxisAlignment: CrossAxisAlignment.start,
                             children: [
                               Text(
-                                'label_duration'.tr,
+                                '${'label_duration'.tr}*',
                                 style: CMEDTextUtils.inputTextLabelStyleForProfileTitle,
                               ),
                               Padding(
@@ -547,6 +547,9 @@ class ChronicDiseasesInputDialogView extends GetView<MedicalProfileController> {
             const SizedBox(
               height: 16.0,
             ),
+            Obx(() => Visibility(visible: controller.isLoading.value,
+                child: const Center(child: CircularProgressIndicator())
+            )),
             Row(
               children: [
                 Expanded(

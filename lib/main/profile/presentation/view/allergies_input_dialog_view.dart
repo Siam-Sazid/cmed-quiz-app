@@ -37,8 +37,8 @@ class AllergiesInputDialogView extends GetView<MedicalProfileController> {
                     controller.hasAllergiesInFood.value = data.value == YesNoEnum.YES.value ?  true : false;
                   },
                   [
-                    MasterDataDTO(labelEn: YesNoEnum.YES.labelEn, value: YesNoEnum.YES.value),
-                    MasterDataDTO(labelEn: YesNoEnum.NO.labelEn, value: YesNoEnum.NO.value)
+                    MasterDataDTO(labelEn: YesNoEnum.YES.labelEn,labelBn: YesNoEnum.YES.labelBn, value: YesNoEnum.YES.value),
+                    MasterDataDTO(labelEn: YesNoEnum.NO.labelEn, labelBn: YesNoEnum.NO.labelBn, value: YesNoEnum.NO.value)
                   ],
                   isHorizontal: true,
                   selectedItemPosition: controller.hasAllergiesInFood.value == true ? 0 : controller.hasAllergiesInFood.value == false ? 1 : null,
@@ -72,8 +72,8 @@ class AllergiesInputDialogView extends GetView<MedicalProfileController> {
                       controller.hasAllergiesInMedicine.value = data.value == YesNoEnum.YES.value ?  true : false;
                     },
                     [
-                      MasterDataDTO(labelEn: YesNoEnum.YES.labelEn, value: YesNoEnum.YES.value),
-                      MasterDataDTO(labelEn: YesNoEnum.NO.labelEn, value: YesNoEnum.NO.value)
+                      MasterDataDTO(labelEn: YesNoEnum.YES.labelEn,labelBn: YesNoEnum.YES.labelBn, value: YesNoEnum.YES.value),
+                      MasterDataDTO(labelEn: YesNoEnum.NO.labelEn, labelBn: YesNoEnum.NO.labelBn, value: YesNoEnum.NO.value)
                     ],
                     isHorizontal: true,
                     selectedItemPosition: controller.hasAllergiesInMedicine.value == true ? 0 : controller.hasAllergiesInMedicine.value == false ? 1 : null,
@@ -106,8 +106,8 @@ class AllergiesInputDialogView extends GetView<MedicalProfileController> {
                       controller.hasAllergiesInPollen = data.value == YesNoEnum.YES.value ?  true : false;
                     },
                     [
-                      MasterDataDTO(labelEn: YesNoEnum.YES.labelEn, value: YesNoEnum.YES.value),
-                      MasterDataDTO(labelEn: YesNoEnum.NO.labelEn, value: YesNoEnum.NO.value)
+                      MasterDataDTO(labelEn: YesNoEnum.YES.labelEn,labelBn: YesNoEnum.YES.labelBn, value: YesNoEnum.YES.value),
+                      MasterDataDTO(labelEn: YesNoEnum.NO.labelEn, labelBn: YesNoEnum.NO.labelBn, value: YesNoEnum.NO.value)
                     ],
                     isHorizontal: true ,
                     selectedItemPosition: controller.hasAllergiesInPollen == true ? 0 : controller.hasAllergiesInPollen == false ? 1 : null,
@@ -125,8 +125,8 @@ class AllergiesInputDialogView extends GetView<MedicalProfileController> {
                       controller.hasAllergiesInDust = data.value == YesNoEnum.YES.value ?  true : false;
                     },
                     [
-                      MasterDataDTO(labelEn: YesNoEnum.YES.labelEn, value: YesNoEnum.YES.value),
-                      MasterDataDTO(labelEn: YesNoEnum.NO.labelEn, value: YesNoEnum.NO.value)
+                      MasterDataDTO(labelEn: YesNoEnum.YES.labelEn,labelBn: YesNoEnum.YES.labelBn, value: YesNoEnum.YES.value),
+                      MasterDataDTO(labelEn: YesNoEnum.NO.labelEn, labelBn: YesNoEnum.NO.labelBn, value: YesNoEnum.NO.value)
                     ],
                     isHorizontal: true ,
                     selectedItemPosition: controller.hasAllergiesInDust == true ? 0 : controller.hasAllergiesInDust == false ? 1 : null,
@@ -144,8 +144,8 @@ class AllergiesInputDialogView extends GetView<MedicalProfileController> {
                       controller.hasAllergiesInMites = data.value == YesNoEnum.YES.value ?  true : false;
                     },
                     [
-                      MasterDataDTO(labelEn: YesNoEnum.YES.labelEn, value: YesNoEnum.YES.value),
-                      MasterDataDTO(labelEn: YesNoEnum.NO.labelEn, value: YesNoEnum.NO.value)
+                      MasterDataDTO(labelEn: YesNoEnum.YES.labelEn,labelBn: YesNoEnum.YES.labelBn, value: YesNoEnum.YES.value),
+                      MasterDataDTO(labelEn: YesNoEnum.NO.labelEn, labelBn: YesNoEnum.NO.labelBn, value: YesNoEnum.NO.value)
                     ],
                     isHorizontal: true ,
                     selectedItemPosition: controller.hasAllergiesInMites == true ? 0 : controller.hasAllergiesInMites == false ? 1 : null,
@@ -163,8 +163,8 @@ class AllergiesInputDialogView extends GetView<MedicalProfileController> {
                       controller.hasAllergiesInOthers.value = data.value == YesNoEnum.YES.value ?  true : false;
                     },
                     [
-                      MasterDataDTO(labelEn: YesNoEnum.YES.labelEn, value: YesNoEnum.YES.value),
-                      MasterDataDTO(labelEn: YesNoEnum.NO.labelEn, value: YesNoEnum.NO.value)
+                      MasterDataDTO(labelEn: YesNoEnum.YES.labelEn,labelBn: YesNoEnum.YES.labelBn, value: YesNoEnum.YES.value),
+                      MasterDataDTO(labelEn: YesNoEnum.NO.labelEn, labelBn: YesNoEnum.NO.labelBn, value: YesNoEnum.NO.value)
                     ],
                     isHorizontal: true,
                     selectedItemPosition: controller.hasAllergiesInOthers.value == true ? 0 : controller.hasAllergiesInOthers.value == false ? 1 : null,
@@ -189,6 +189,9 @@ class AllergiesInputDialogView extends GetView<MedicalProfileController> {
           const SizedBox(
             height: 16.0,
           ),
+          Obx(() => Visibility(visible: controller.isLoading.value,
+              child: const Center(child: CircularProgressIndicator())
+          )),
           Row(
             children: [
               Expanded(

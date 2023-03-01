@@ -3,7 +3,6 @@ import 'package:cmed_user_app_flutter/widget/cmed_text_field.dart';
 import 'package:cmed_user_app_flutter/widget/cmed_white_elevated_button.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-import 'package:get_storage/get_storage.dart';
 import '../../../../enum/yes_no_enum.dart';
 import '../../../../utils/date_utils.dart';
 import '../../../../utils/text_utils.dart';
@@ -38,8 +37,8 @@ class CurrentMedicationInputDialogView extends GetView<MedicalProfileController>
                       controller.isCurrentMedication.value = data.value == YesNoEnum.YES.value ?  true : false;
                     },
                     [
-                      MasterDataDTO(labelEn: YesNoEnum.YES.labelEn, value: YesNoEnum.YES.value),
-                      MasterDataDTO(labelEn: YesNoEnum.NO.labelEn, value: YesNoEnum.NO.value)
+                      MasterDataDTO(labelEn: YesNoEnum.YES.labelEn,labelBn: YesNoEnum.YES.labelBn, value: YesNoEnum.YES.value),
+                      MasterDataDTO(labelEn: YesNoEnum.NO.labelEn, labelBn: YesNoEnum.NO.labelBn, value: YesNoEnum.NO.value)
                     ],
                     isHorizontal: true,
                     selectedItemPosition: controller.isCurrentMedication.value == true ? 0 : controller.isCurrentMedication.value == false ? 1 : null,
@@ -76,7 +75,7 @@ class CurrentMedicationInputDialogView extends GetView<MedicalProfileController>
                   Expanded(
                     child: Padding(
                       padding: const EdgeInsets.symmetric(vertical: 0.0, horizontal: 2.0),
-                      child: CMEDWhiteElevatedButton('Add More', () => {
+                      child: CMEDWhiteElevatedButton('label_add_more'.tr, () => {
                         controller.addCurrentMedicationItemWidget(),
                       }),
                     ),
@@ -90,6 +89,9 @@ class CurrentMedicationInputDialogView extends GetView<MedicalProfileController>
           const SizedBox(
             height: 8.0,
           ),
+          Obx(() => Visibility(visible: controller.isLoading.value,
+              child: const Center(child: CircularProgressIndicator())
+          )),
           Row(
             children: [
               Expanded(
@@ -172,7 +174,7 @@ Widget MedicineNameFieldWidgetItem(
         style: CMEDTextUtils.inputTextLabelStyle,
       ),
       CMEDTextField(
-        'type_dose'.tr,
+        'label_type_dose'.tr,
         textEditingController: medicineDoseTypeController,
         //onValidator: onValidator,
         //onSaved: onSaved,
@@ -190,7 +192,7 @@ Widget MedicineNameFieldWidgetItem(
       Padding(
         padding: const EdgeInsets.symmetric(vertical: 12),
         child: CMEDBirthDatePicker(
-          hint: medicineDoseDateController.text.isEmpty ? 'select_start_date'.tr : medicineDoseDateController.text,
+          hint: medicineDoseDateController.text.isEmpty ? 'label_start_date'.tr : medicineDoseDateController.text,
           onDateSelect: (DateTime date) {
             medicineDoseDateController.text = CustomDateUtils.format(date.millisecondsSinceEpoch);
           },

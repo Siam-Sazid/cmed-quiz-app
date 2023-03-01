@@ -52,14 +52,12 @@ class MedicalProfilePage extends GetView<MedicalProfileController>  {
                                   ),
                                   Padding(
                                     padding: const EdgeInsets.symmetric(horizontal: 2.0),
-                                    child: Wrap(
-                                      children: [Obx(
-                                        ()=> Text(
-                                          controller.allAllergies.join(', '),
-                                          style: CMEDTextUtils.inputTextLabelStyleForProfileValue,
-                                        ),
+                                    child: Obx(()=>Wrap(
+                                      children: [Text(
+                                        controller.allAllergies.join(', '),
+                                        style: CMEDTextUtils.inputTextLabelStyleForProfileValue,
                                       )],
-                                    ),
+                                    )),
                                   ),
                                 ],
                               ),
@@ -175,7 +173,7 @@ class MedicalProfilePage extends GetView<MedicalProfileController>  {
                                       child: Padding(
                                         padding: const EdgeInsets.symmetric(horizontal: 2.0),
                                         child: Text(
-                                          'LMP: ${controller.pregnancyEDDDateController.text}',
+                                          'label_lmp: ${controller.pregnancyEDDDateController.text}',
                                           style: CMEDTextUtils.inputTextLabelStyleForProfileValue,
                                         ),
                                       ),
@@ -185,7 +183,7 @@ class MedicalProfilePage extends GetView<MedicalProfileController>  {
                                     child: Padding(
                                       padding: const EdgeInsets.symmetric(horizontal: 2.0),
                                       child: Text(
-                                        'EDD: ${controller.pregnancyEDDDateController.text}',
+                                        'label_edd: ${controller.pregnancyEDDDateController.text}',
                                         style: CMEDTextUtils.inputTextLabelStyleForProfileValue,
                                       ),
                                     )

@@ -86,7 +86,7 @@ class UserProfile {
   PatientAllergicHistory? patientAllergicHistory;
   PatientPersonalHistory? patientPersonalHistory;
   List<DrugHistory>? drugHistoryList;
-  List<Comorbidities>? comorbidities;
+  List<ComorbidityList>? comorbidityList;
   List<Injury>? injuries;
   List<Surgery>? surgeries;
 
@@ -174,7 +174,7 @@ class UserProfile {
     this.patientAllergicHistory,
     this.patientPersonalHistory,
     this.drugHistoryList,
-    this.comorbidities,
+    this.comorbidityList,
     this.injuries,
     this.surgeries
   });
@@ -293,10 +293,10 @@ class UserProfile {
         drugHistoryList?.add(DrugHistory.fromJson(v));
       });
     }
-    if (json['comorbidities'] != null) {
-      comorbidities = [];
-      json['comorbidities'].forEach((v) {
-        comorbidities?.add(Comorbidities.fromJson(v));
+    if (json['comorbidityList'] != null) {
+      comorbidityList = [];
+      json['comorbidityList'].forEach((v) {
+        comorbidityList?.add(ComorbidityList.fromJson(v));
       });
     }
     if (json['injuries'] != null) {
@@ -429,8 +429,8 @@ class UserProfile {
     if (drugHistoryList != null) {
       data['drugHistoryList'] = drugHistoryList?.map((v) => v.toJson()).toList();
     }
-    if (comorbidities != null) {
-      data['comorbidities'] = comorbidities?.map((v) => v.toJson()).toList();
+    if (comorbidityList != null) {
+      data['comorbidityList'] = comorbidityList?.map((v) => v.toJson()).toList();
     }
     if (injuries != null) {
       data['injuries'] = injuries?.map((v) => v.toJson()).toList();
@@ -498,12 +498,12 @@ class SymptomsAfterTakenVaccineDTO {
   }
 }
 
-class Comorbidities {
-  Comorbidities({
+class ComorbidityList {
+  ComorbidityList({
     this.existIn,
     this.comorbidity,});
 
-  Comorbidities.fromJson(dynamic json) {
+  ComorbidityList.fromJson(dynamic json) {
     existIn = json['existIn'];
     comorbidity = json['comorbidity'] != null ? Comorbidity.fromJson(json['comorbidity']) : null;
   }

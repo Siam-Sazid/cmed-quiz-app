@@ -1,9 +1,9 @@
 enum ActivityLevelEnum{
   N_BY_A("N/A", "N/A", 0),
-  VERY_HIGH("Very High", "Very High", 1),
-  HIGH("High", "High", 2),
-  NORMAL("Normal", "Normal", 3),
-  LOW("low", "low", 4);
+  VERY_HIGH("Very High", "অতি উচ্চ", 1),
+  HIGH("High", "উচ্চ", 2),
+  NORMAL("Normal", "স্বাভাবিক", 3),
+  LOW("low", "কম", 4);
 
   const ActivityLevelEnum(this.labelEn, this.labelBn, this.value);
 

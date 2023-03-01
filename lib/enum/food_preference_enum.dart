@@ -1,8 +1,8 @@
 enum FoodPreferenceEnum{
   N_BY_A("N/A", "N/A", 0),
-  VEGETARIAN("Vegetarian", "Vegetarian", 1),
-  NON_VEGETARIAN("Non-vegetarian", "Non-vegetarian", 2),
-  VEGAN("Vegan", "Vegan", 3);
+  VEGETARIAN("Vegetarian", "নিরামিষাশী", 1),
+  NON_VEGETARIAN("Non-vegetarian", "আমিষাশী", 2),
+  VEGAN("Vegan", "ভেগান", 3);
 
   const FoodPreferenceEnum(this.labelEn, this.labelBn, this.value);
 

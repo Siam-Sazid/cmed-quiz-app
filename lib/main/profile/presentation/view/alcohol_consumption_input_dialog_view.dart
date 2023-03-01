@@ -32,14 +32,14 @@ class AlcoholConsumptionInputDialogView extends GetView<LifeStyleProfileControll
                     const SizedBox(
                       height: 8.0,
                     ),
-                    AlcoholConsumptionSelectItem(label: 'Non-drinker', selectedIndexId: 0, controller: controller),
-                    AlcoholConsumptionSelectItem(label: 'Drinker', selectedIndexId: 1, controller: controller),
+                    AlcoholConsumptionSelectItem(label: 'label_non_drinker'.tr, selectedIndexId: 0, controller: controller),
+                    AlcoholConsumptionSelectItem(label: 'label_drinker'.tr, selectedIndexId: 1, controller: controller),
                     Visibility(
                       visible: controller.alcoholConsumptionSelectedItemIndex.value == 1,
                       child: Padding(
                         padding: const EdgeInsets.symmetric(vertical: 12, horizontal: 12),
                         child: CMEDBirthDatePicker(
-                          hint: controller.alcoholConsumptionDateController.text.isEmpty ? 'label_select_date'.tr : controller.alcoholConsumptionDateController.text ,
+                          hint: controller.alcoholConsumptionDateController.text.isEmpty ? 'label_start_date'.tr : controller.alcoholConsumptionDateController.text ,
                           onDateSelect: (DateTime date) {
                             controller.alcoholConsumptionDateController.text = CustomDateUtils.format(date.millisecondsSinceEpoch);
                           },

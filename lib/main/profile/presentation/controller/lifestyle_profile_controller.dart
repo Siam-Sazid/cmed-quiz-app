@@ -17,6 +17,8 @@ class LifeStyleProfileController extends IProfileController {
 
   final GlobalKey<FormState> formKey = GlobalKey<FormState>();
 
+  late UserProfile userProfileCopy;
+
   var smokingHabitsSelectedItemIndex = (-1).obs;
   TextEditingController smokingQuitDateController = TextEditingController();
   TextEditingController smokingQuitDateOthersController = TextEditingController();
@@ -28,17 +30,17 @@ class LifeStyleProfileController extends IProfileController {
   var alcoholConsumption = "N/A".obs;
 
   List<MasterDataDTO> activityLevelList = [
-    MasterDataDTO(labelEn: ActivityLevelEnum.VERY_HIGH.labelEn, value: ActivityLevelEnum.VERY_HIGH.value),
-    MasterDataDTO(labelEn: ActivityLevelEnum.HIGH.labelEn, value: ActivityLevelEnum.HIGH.value),
-    MasterDataDTO(labelEn: ActivityLevelEnum.NORMAL.labelEn, value: ActivityLevelEnum.NORMAL.value),
-    MasterDataDTO(labelEn: ActivityLevelEnum.LOW.labelEn, value: ActivityLevelEnum.LOW.value),
+    MasterDataDTO(labelEn: ActivityLevelEnum.VERY_HIGH.labelEn, labelBn: ActivityLevelEnum.VERY_HIGH.labelBn, value: ActivityLevelEnum.VERY_HIGH.value),
+    MasterDataDTO(labelEn: ActivityLevelEnum.HIGH.labelEn,labelBn: ActivityLevelEnum.HIGH.labelBn, value: ActivityLevelEnum.HIGH.value),
+    MasterDataDTO(labelEn: ActivityLevelEnum.NORMAL.labelEn,labelBn: ActivityLevelEnum.NORMAL.labelBn, value: ActivityLevelEnum.NORMAL.value),
+    MasterDataDTO(labelEn: ActivityLevelEnum.LOW.labelEn,labelBn: ActivityLevelEnum.LOW.labelBn, value: ActivityLevelEnum.LOW.value),
   ];
   var selecteedActivityLevel = MasterDataDTO().obs;
 
   List<MasterDataDTO> foodPreferenceList = [
-    MasterDataDTO(labelEn: FoodPreferenceEnum.VEGETARIAN.labelEn, value: FoodPreferenceEnum.VEGETARIAN.value),
-    MasterDataDTO(labelEn: FoodPreferenceEnum.NON_VEGETARIAN.labelEn, value: FoodPreferenceEnum.NON_VEGETARIAN.value),
-    MasterDataDTO(labelEn: FoodPreferenceEnum.VEGAN.labelEn, value: FoodPreferenceEnum.VEGAN.value),
+    MasterDataDTO(labelEn: FoodPreferenceEnum.VEGETARIAN.labelEn,labelBn: FoodPreferenceEnum.VEGETARIAN.labelBn, value: FoodPreferenceEnum.VEGETARIAN.value),
+    MasterDataDTO(labelEn: FoodPreferenceEnum.NON_VEGETARIAN.labelEn,labelBn: FoodPreferenceEnum.NON_VEGETARIAN.labelBn, value: FoodPreferenceEnum.NON_VEGETARIAN.value),
+    MasterDataDTO(labelEn: FoodPreferenceEnum.VEGAN.labelEn,labelBn: FoodPreferenceEnum.VEGAN.labelBn, value: FoodPreferenceEnum.VEGAN.value),
   ];
   var selecteedFoodPreference = MasterDataDTO().obs;
 
@@ -50,6 +52,7 @@ class LifeStyleProfileController extends IProfileController {
   @override
   void onInit() {
     super.onInit();
+    userProfileCopy = userProfile.value;
     initData();
 
   }
@@ -65,7 +68,7 @@ class LifeStyleProfileController extends IProfileController {
   }
 
   initData() {
-    PatientPersonalHistory? patientPersonalHistory = userProfile.value.patientPersonalHistory;
+    PatientPersonalHistory? patientPersonalHistory = userProfileCopy.patientPersonalHistory;
     smokingHabitsSelectedItemIndex.value = patientPersonalHistory?.smoking == true ? 1 : patientPersonalHistory?.smoking == false ? 0 : -1;
     if(patientPersonalHistory?.smoking == true) {
       smokingQuitDateController = TextEditingController(text: CustomDateUtils.format(DateTime.now().subtract(Duration(days: patientPersonalHistory?.smokingDurationTime??0)).millisecondsSinceEpoch));
@@ -111,10 +114,10 @@ class LifeStyleProfileController extends IProfileController {
 
   updateSmokingLifestyleProfile() {
     if(smokingInputValidator()) {
-      userProfile.value.patientPersonalHistory?.smoking = smokingHabitsSelectedItemIndex.value == 1;
-      userProfile.value.patientPersonalHistory?.smokingDurationUnit = "DAY";
-      userProfile.value.patientPersonalHistory?.smokingDurationTime = DateTime.now().difference(DateFormat(CustomDateUtils.DD_MMM_YYYY).parse(smokingQuitDateController.text)).inDays;
-      userProfile.value.patientPersonalHistory?.smokingDescriptions = smokingHabitsSelectedItemIndex.value == 1 ? smokingQuitDateOthersController.text : null;
+      userProfileCopy.patientPersonalHistory?.smoking = smokingHabitsSelectedItemIndex.value == 1;
+      userProfileCopy.patientPersonalHistory?.smokingDurationUnit = "DAY";
+      userProfileCopy.patientPersonalHistory?.smokingDurationTime = DateTime.now().difference(DateFormat(CustomDateUtils.DD_MMM_YYYY).parse(smokingQuitDateController.text)).inDays;
+      userProfileCopy.patientPersonalHistory?.smokingDescriptions = smokingHabitsSelectedItemIndex.value == 1 ? smokingQuitDateOthersController.text : null;
 
       updateCustomProfile();
     }
@@ -122,31 +125,31 @@ class LifeStyleProfileController extends IProfileController {
 
   updateAlcoholConsumptionLifestyleProfile() {
     if(alcoholConsumptionInputValidator()) {
-      userProfile.value.patientPersonalHistory?.alcohol = alcoholConsumptionSelectedItemIndex.value == 1;
-      userProfile.value.patientPersonalHistory?.alcoholDurationUnit = "DAY";
-      userProfile.value.patientPersonalHistory?.alcoholDurationTime = DateTime.now().difference(DateFormat(CustomDateUtils.DD_MMM_YYYY).parse(alcoholConsumptionDateController.text)).inDays;
-      userProfile.value.patientPersonalHistory?.alcoholDescriptions = alcoholConsumptionSelectedItemIndex.value == 1 ? alcoholConsumptionDateOthersController.text : null;
+      userProfileCopy.patientPersonalHistory?.alcohol = alcoholConsumptionSelectedItemIndex.value == 1;
+      userProfileCopy.patientPersonalHistory?.alcoholDurationUnit = "DAY";
+      userProfileCopy.patientPersonalHistory?.alcoholDurationTime = DateTime.now().difference(DateFormat(CustomDateUtils.DD_MMM_YYYY).parse(alcoholConsumptionDateController.text)).inDays;
+      userProfileCopy.patientPersonalHistory?.alcoholDescriptions = alcoholConsumptionSelectedItemIndex.value == 1 ? alcoholConsumptionDateOthersController.text : null;
 
       updateCustomProfile();
     }
   }
 
   updateActivityLevelProfile() {
-      userProfile.value.patientPersonalHistory?.activityLevel = ActivityLevelEnum.getEnumByValue(selecteedActivityLevel.value.value).name;
+      userProfileCopy.patientPersonalHistory?.activityLevel = ActivityLevelEnum.getEnumByValue(selecteedActivityLevel.value.value).name;
       updateCustomProfile(canBack: false);
   }
 
   updateFoodPreferenceProfile() {
-    userProfile.value.patientPersonalHistory?.foodPreference = FoodPreferenceEnum.getEnumByValue(selecteedFoodPreference.value.value).name;
+    userProfileCopy.patientPersonalHistory?.foodPreference = FoodPreferenceEnum.getEnumByValue(selecteedFoodPreference.value.value).name;
     updateCustomProfile(canBack: false);
   }
 
   updateCustomProfile({bool canBack = true}) async {
     isLoading.value = true;
-    repository?.updateProfile(AllUrl.getCustomProfileByUserIdUrl(userProfile.value.userId), userProfile.value).then((value) => {
+    repository?.updateProfile(AllUrl.getCustomProfileByUserIdUrl(userProfileCopy.userId), userProfileCopy).then((value) => {
       isLoading.value = false,
       if (value != null && value is UserProfile) {
-        userProfile.value = value,
+        userProfileCopy = value,
         _setUpdatedProfileToLocalStorage(value),
         {CMEDToastUtils.showSuccessToast('message_profile_update_successful'.tr)},
         if(canBack) Get.back(),

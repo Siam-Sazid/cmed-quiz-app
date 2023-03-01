@@ -36,8 +36,8 @@ class PregnancyInputDialogView extends GetView<MedicalProfileController>  {
                       controller.hasPregnancy.value = data.value == YesNoEnum.YES.value ?  true : false;
                     },
                     [
-                      MasterDataDTO(labelEn: YesNoEnum.YES.labelEn, value: YesNoEnum.YES.value),
-                      MasterDataDTO(labelEn: YesNoEnum.NO.labelEn, value: YesNoEnum.NO.value)
+                      MasterDataDTO(labelEn: YesNoEnum.YES.labelEn,labelBn: YesNoEnum.YES.labelBn, value: YesNoEnum.YES.value),
+                      MasterDataDTO(labelEn: YesNoEnum.NO.labelEn, labelBn: YesNoEnum.NO.labelBn, value: YesNoEnum.NO.value)
                     ],
                     isHorizontal: true,
                     selectedItemPosition: controller.hasPregnancy.value == true ? 0 : controller.hasPregnancy.value == false ? 1 : null,
@@ -94,6 +94,9 @@ class PregnancyInputDialogView extends GetView<MedicalProfileController>  {
           const SizedBox(
             height: 16.0,
           ),
+          Obx(() => Visibility(visible: controller.isLoading.value,
+              child: const Center(child: CircularProgressIndicator())
+          )),
           Row(
             children: [
               Expanded(

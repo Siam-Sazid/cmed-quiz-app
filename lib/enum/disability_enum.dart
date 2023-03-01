@@ -1,16 +1,15 @@
 enum DisabilityEnum{
-  VISION("Vision", "Vision", 0),
-  HEARING("Hearing", "Hearing", 0),
-  SPEECH("Speech", "Speech", 0),
-  PHYSICAL_DISABILITY("Physical Disability", "Physical Disability", 0),
-  MENTAL("Mental", "Mental", 0),
-  AUTISM("Autism", "Autism", 0),
-  PARALYSIS("Paralysis", "Paralysis", 0),
-  OTHER("Other", "Other", 0);
+  VISION("Vision", "দৃষ্টি প্রতিবন্ধী"),
+  HEARING("Hearing", "শ্রবন প্রতিবন্ধী"),
+  SPEECH("Speech", "বাক প্রতিবন্ধী"),
+  PHYSICAL_DISABILITY("Physical Disability", "শারীরিক প্রতিবন্ধী"),
+  MENTAL("Mental", "মানসিক প্রতিবন্ধী"),
+  AUTISM("Autism", "অটিজম"),
+  PARALYSIS("Paralysis", "প্যারালাইজড"),
+  OTHER("Other", "অন্যান্য");
 
-  const DisabilityEnum(this.labelEn, this.labelBn, this.value);
+  const DisabilityEnum(this.labelEn, this.labelBn);
 
   final String labelEn;
   final String labelBn;
-  final int value;
 }

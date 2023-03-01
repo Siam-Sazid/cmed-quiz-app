@@ -32,8 +32,8 @@ class SmokingHabitsInputDialogView extends GetView<LifeStyleProfileController> {
                     const SizedBox(
                       height: 8.0,
                     ),
-                    SmokingHabitsSelectItem(label: 'I don’t smoke', selectedIndexId: 0, controller: controller),
-                    SmokingHabitsSelectItem(label: 'I do smoke', selectedIndexId: 1, controller: controller),
+                    SmokingHabitsSelectItem(label: 'label_i_do_not_smoke'.tr, selectedIndexId: 0, controller: controller),
+                    SmokingHabitsSelectItem(label: 'label_i_do_smoke'.tr, selectedIndexId: 1, controller: controller),
                     Visibility(
                       visible: controller.smokingHabitsSelectedItemIndex.value == 1,
                       child: Padding(
