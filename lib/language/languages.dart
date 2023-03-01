@@ -411,6 +411,15 @@ class Languages extends Translations {
           'message_no_internet': 'No Internet: Login Fail. Please check your internet connection',
           'message_bad_credential': 'Incorrect User ID or password',
           'message_no_access_to_app': 'This number is registered as SuSastho agent, not allowed to use SuSastho user app.',
+
+          'message_division_fetch_failed': 'Division fetch fail. Please check your internet connection and try again.',
+          'message_district_fetch_failed': 'District fetch fail. Please check your internet connection and try again.',
+          'message_upazila_thana_fetch_failed': 'Upazila/Thana fetch fail. Please check your internet connection and try again.',
+          'message_union_ward_fetch_failed': 'Union/Ward fetch fail. Please check your internet connection and try again.',
+          'message_address_update_successful': 'Address update successful.',
+          'message_address_update_failed': 'Address update fail. Please check your internet connection and try again.',
+          'message_address_add_failed': 'Address add fail. Please check your internet connection and try again.',
+          'message_address_add_successful': 'Address add successful.',
         },
         'bn_BD': {
           'greeting': 'হ্যালো',
@@ -836,15 +845,6 @@ class Languages extends Translations {
           'message_address_update_failed': 'ঠিকানা আপডেট ব্যর্থ হয়েছে। আপনার ইন্টারনেট সংযোগ পরীক্ষা করুন এবং আবার চেষ্টা করুন.',
           'message_address_add_failed': 'ঠিকানা যোগ করা ব্যর্থ হয়েছে। আপনার ইন্টারনেট সংযোগ পরীক্ষা করুন এবং আবার চেষ্টা করুন।',
           'message_address_add_successful': 'ঠিকানা যোগ সফল হয়েছে।',
-
-          'message_division_fetch_failed': 'Division fetch fail. Please check your internet connection and try again.',
-          'message_district_fetch_failed': 'District fetch fail. Please check your internet connection and try again.',
-          'message_upazila_thana_fetch_failed': 'Upazila/Thana fetch fail. Please check your internet connection and try again.',
-          'message_union_ward_fetch_failed': 'Union/Ward fetch fail. Please check your internet connection and try again.',
-          'message_address_update_successful': 'Address update successful.',
-          'message_address_update_failed': 'Address update fail. Please check your internet connection and try again.',
-          'message_address_add_failed': 'Address add fail. Please check your internet connection and try again.',
-          'message_address_add_successful': 'Address add successful.',
 
         },
       };
