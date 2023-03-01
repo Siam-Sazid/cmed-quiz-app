@@ -6,10 +6,13 @@ import 'package:cmed_user_app_flutter/widget/cmed_text_field.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:get/get.dart';
+
+import '../../../../prefkey/pref_key.dart';
 import '../../../../utils/text_utils.dart';
 import '../../../../widget/cmed_dropdown_item_view.dart';
 import '../../../../widget/cmed_header_with_back_without_username.dart';
 import '../../../../widget/cmed_white_elevated_button.dart';
+import '../../../sidemenu/menu_dashboard_page.dart';
 import '../dialog/address_dialog.dart';
 
 class AddressDetailsPage extends GetView<AddressDetailsController> {
@@ -42,14 +45,24 @@ class AddressDetailsPage extends GetView<AddressDetailsController> {
                         ),
                         Text(
                           'label_division'.tr,
-                          style: CMEDTextUtils.inputTextLabelStyleForProfileTitle,
+                          style:
+                              CMEDTextUtils.inputTextLabelStyleForProfileTitle,
                         ),
                         const SizedBox(
                           height: 4,
                         ),
                         Obx(
-                          () => CMEDDropdownItemView(controller.division.value.nameEn ?? 'label_select'.tr, () {
-                            AddressDialogs.showDivisionDropdownListDialog(controller.divisionList, controller.division.value, onItemSelected: (data) {
+                          () => CMEDDropdownItemView(
+                              (getStorage.read(PrefKey
+                                              .keyIsEnglishLanguageSelected) ??
+                                          true
+                                      ? controller.division.value.nameEn
+                                      : controller.division.value.nameBn) ??
+                                  'label_select'.tr, () {
+                            AddressDialogs.showDivisionDropdownListDialog(
+                                controller.divisionList,
+                                controller.division.value,
+                                onItemSelected: (data) {
                               controller.division.value = data;
                               controller.district.value = District();
                               controller.thana.value = Upazila();
@@ -71,13 +84,25 @@ class AddressDetailsPage extends GetView<AddressDetailsController> {
                                   ),
                                   Text(
                                     'label_district'.tr,
-                                    style: CMEDTextUtils.inputTextLabelStyleForProfileTitle,
+                                    style: CMEDTextUtils
+                                        .inputTextLabelStyleForProfileTitle,
                                   ),
                                   const SizedBox(
                                     height: 4,
                                   ),
-                                  CMEDDropdownItemView(controller.district.value.nameEn ?? 'label_select'.tr, () {
-                                    AddressDialogs.showDistrictDropdownListDialog(controller.districtList, controller.district.value, onItemSelected: (data) {
+                                  CMEDDropdownItemView(
+                                      (getStorage.read(PrefKey
+                                                      .keyIsEnglishLanguageSelected) ??
+                                                  true
+                                              ? controller.district.value.nameEn
+                                              : controller
+                                                  .district.value.nameBn) ??
+                                          'label_select'.tr, () {
+                                    AddressDialogs
+                                        .showDistrictDropdownListDialog(
+                                            controller.districtList,
+                                            controller.district.value,
+                                            onItemSelected: (data) {
                                       controller.district.value = data;
                                       controller.thana.value = Upazila();
                                       controller.union.value = Union();
@@ -101,13 +126,23 @@ class AddressDetailsPage extends GetView<AddressDetailsController> {
                                 ),
                                 Text(
                                   'label_upazila'.tr,
-                                  style: CMEDTextUtils.inputTextLabelStyleForProfileTitle,
+                                  style: CMEDTextUtils
+                                      .inputTextLabelStyleForProfileTitle,
                                 ),
                                 const SizedBox(
                                   height: 4,
                                 ),
-                                CMEDDropdownItemView(controller.thana.value.nameEn ?? 'label_select'.tr, () {
-                                  AddressDialogs.showThanaDropdownListDialog(controller.upazilaList, controller.thana.value, onItemSelected: (data) {
+                                CMEDDropdownItemView(
+                                    (getStorage.read(PrefKey
+                                                    .keyIsEnglishLanguageSelected) ??
+                                                true
+                                            ? controller.thana.value.nameEn
+                                            : controller.thana.value.nameBn) ??
+                                        'label_select'.tr, () {
+                                  AddressDialogs.showThanaDropdownListDialog(
+                                      controller.upazilaList,
+                                      controller.thana.value,
+                                      onItemSelected: (data) {
                                     controller.thana.value = data;
                                     controller.union.value = Union();
                                     controller.getUnionByThana();
@@ -129,13 +164,23 @@ class AddressDetailsPage extends GetView<AddressDetailsController> {
                                 ),
                                 Text(
                                   'label_union_ward'.tr,
-                                  style: CMEDTextUtils.inputTextLabelStyleForProfileTitle,
+                                  style: CMEDTextUtils
+                                      .inputTextLabelStyleForProfileTitle,
                                 ),
                                 const SizedBox(
                                   height: 4,
                                 ),
-                                CMEDDropdownItemView(controller.union.value.nameEn ?? 'label_select'.tr, () {
-                                  AddressDialogs.showUnionDropdownListDialog(controller.unionList, controller.union.value, onItemSelected: (data) {
+                                CMEDDropdownItemView(
+                                    (getStorage.read(PrefKey
+                                                    .keyIsEnglishLanguageSelected) ??
+                                                true
+                                            ? controller.union.value.nameEn
+                                            : controller.union.value.nameBn) ??
+                                        'label_select'.tr, () {
+                                  AddressDialogs.showUnionDropdownListDialog(
+                                      controller.unionList,
+                                      controller.union.value,
+                                      onItemSelected: (data) {
                                     controller.union.value = data;
                                   });
                                 }),
@@ -155,12 +200,17 @@ class AddressDetailsPage extends GetView<AddressDetailsController> {
                                 ),
                                 Text(
                                   'label_details'.tr,
-                                  style: CMEDTextUtils.inputTextLabelStyleForProfileTitle,
+                                  style: CMEDTextUtils
+                                      .inputTextLabelStyleForProfileTitle,
                                 ),
                                 CMEDTextField(
-                                  controller.address.value.address ?? 'label_details'.tr,
-                                  textEditingController: controller.detailsAddressController,
-                                  inputFormatters: [LengthLimitingTextInputFormatter(100)],
+                                  controller.address.value.address ??
+                                      'label_details'.tr,
+                                  textEditingController:
+                                      controller.detailsAddressController,
+                                  inputFormatters: [
+                                    LengthLimitingTextInputFormatter(100)
+                                  ],
                                   onSaved: (value) {},
                                   onValidator: (value) {},
                                 ),
@@ -178,7 +228,8 @@ class AddressDetailsPage extends GetView<AddressDetailsController> {
               () => Visibility(
                 visible: controller.union.value.id != null,
                 child: Padding(
-                  padding: const EdgeInsets.symmetric(vertical: 8.0, horizontal: 32.0),
+                  padding: const EdgeInsets.symmetric(
+                      vertical: 8.0, horizontal: 32.0),
                   child: Stack(
                     children: [
                       Obx(
@@ -186,15 +237,25 @@ class AddressDetailsPage extends GetView<AddressDetailsController> {
                           children: [
                             Expanded(
                               child: CMEDWhiteElevatedButton(
-                                controller.address.value.id != null ? 'label_update'.tr : 'label_save'.tr,
-                                () => {if (controller.address.value.id != null) controller.updateAddress() else controller.addAddress()},
+                                controller.address.value.id != null
+                                    ? 'label_update'.tr
+                                    : 'label_save'.tr,
+                                () => {
+                                  if (controller.address.value.id != null)
+                                    controller.updateAddress()
+                                  else
+                                    controller.addAddress()
+                                },
                               ),
                             ),
                           ],
                         ),
                       ),
                       Obx(
-                        () => Visibility(visible: controller.isLoading.value, child: const Center(child: CircularProgressIndicator())),
+                        () => Visibility(
+                            visible: controller.isLoading.value,
+                            child: const Center(
+                                child: CircularProgressIndicator())),
                       ),
                     ],
                   ),
