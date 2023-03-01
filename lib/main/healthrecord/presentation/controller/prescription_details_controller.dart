@@ -106,15 +106,15 @@ class PrescriptionDetailsController extends IBaseController {
   }
 
   String _getFileName() {
-    var split = prescription.value.patientName?.split(" ");
+    var n = prescription.value.patientName?.replaceAll("MD", "").replaceAll("Md", "");
+    var split = n?.split(" ");
     var name = split?[0];
-    if((split?.length??0)  >= 2) {
+    if((split?.length??0)  >= 2 && (split?[1].length??0) <= 4) {
       name = "${name}_${split?[1]}";
     }
-    return "prescription_${prescription.value.id}_${name?.replaceAll('.', '')}_${CustomDateUtils.format(prescription.value.createdAt, format: CustomDateUtils.DD_MM_YYYY).replaceAll(" ", "_")}.pdf"
+    return "${(name?.length??0) > 10 ? "p_" : "prescription_" }${prescription.value.id}_${name?.replaceAll('.', '')}_${CustomDateUtils.format(prescription.value.createdAt, format: CustomDateUtils.DD_MM_YYYY).replaceAll(" ", "_")}.pdf"
         .replaceAll('null', '')
         .replaceAll("__", "_");
-    ;
   }
 
   @pragma('vm:entry-point')
