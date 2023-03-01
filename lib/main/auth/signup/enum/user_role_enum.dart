@@ -1,0 +1,1 @@
+enum UserRoleEnum { ACCESS_USER_RESOURCES}
