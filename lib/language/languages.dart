@@ -411,6 +411,15 @@ class Languages extends Translations {
           'message_no_internet': 'No Internet: Login Fail. Please check your internet connection',
           'message_bad_credential': 'Incorrect User ID or password',
           'message_no_access_to_app': 'This number is registered as SuSastho agent, not allowed to use SuSastho user app.',
+
+          'message_division_fetch_failed': 'Division fetch fail. Please check your internet connection and try again.',
+          'message_district_fetch_failed': 'District fetch fail. Please check your internet connection and try again.',
+          'message_upazila_thana_fetch_failed': 'Upazila/Thana fetch fail. Please check your internet connection and try again.',
+          'message_union_ward_fetch_failed': 'Union/Ward fetch fail. Please check your internet connection and try again.',
+          'message_address_update_successful': 'Address update successful.',
+          'message_address_update_failed': 'Address update fail. Please check your internet connection and try again.',
+          'message_address_add_failed': 'Address add fail. Please check your internet connection and try again.',
+          'message_address_add_successful': 'Address add successful.',
         },
         'bn_BD': {
           'greeting': 'হ্যালো',
@@ -826,6 +835,15 @@ class Languages extends Translations {
           'message_no_internet': 'লগ-ইন ব্যর্থ. অনুগ্রহ করে আপনার ইন্টারনেট সংযোগ দেখে নিন',
           'message_bad_credential': 'ভুল ইউজার আইডি পাসওয়ার্ড',
           'message_no_access_to_app': 'এই নম্বরটি সুস্বাস্থ্য এজেন্ট হিসেবে রেজিষ্টারর্ড, সুস্বাস্থ্য ইউজার অ্যাপ ব্যবহারের অনুমতি নেই।',
+
+          'message_division_fetch_failed': 'বিভাগ আনতে ব্যর্থ হয়েছে। আপনার ইন্টারনেট সংযোগ পরীক্ষা করুন এবং আবার চেষ্টা করুন.',
+          'message_district_fetch_failed': 'জেলা আনতে ব্যর্থ হয়েছে। আপনার ইন্টারনেট সংযোগ পরীক্ষা করুন এবং আবার চেষ্টা করুন.',
+          'message_upazila_thana_fetch_failed': 'উপজেলা/থানা আনতে ব্যর্থ হয়েছে। আপনার ইন্টারনেট সংযোগ পরীক্ষা করুন এবং আবার চেষ্টা করুন.',
+          'message_union_ward_fetch_failed': 'ইউনিয়ন/ওয়ার্ড আনতে ব্যর্থ হয়েছে। আপনার ইন্টারনেট সংযোগ পরীক্ষা করুন এবং আবার চেষ্টা করুন.',
+          'message_address_update_successful': 'ঠিকানা আপডেট সফল হয়েছে।',
+          'message_address_update_failed': 'ঠিকানা আপডেট ব্যর্থ হয়েছে। আপনার ইন্টারনেট সংযোগ পরীক্ষা করুন এবং আবার চেষ্টা করুন.',
+          'message_address_add_failed': 'ঠিকানা যোগ করা ব্যর্থ হয়েছে। আপনার ইন্টারনেট সংযোগ পরীক্ষা করুন এবং আবার চেষ্টা করুন।',
+          'message_address_add_successful': 'ঠিকানা যোগ সফল হয়েছে।',
 
         },
       };

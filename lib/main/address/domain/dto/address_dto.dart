@@ -2,7 +2,9 @@ import 'package:cmed_user_app_flutter/main/address/domain/dto/district_dto.dart'
 import 'package:cmed_user_app_flutter/main/address/domain/dto/division_dto.dart';
 import 'package:cmed_user_app_flutter/main/address/domain/dto/union_dto.dart';
 import 'package:cmed_user_app_flutter/main/address/domain/dto/upazila_dto.dart';
-import 'package:get/get.dart';
+
+import '../../../../prefkey/pref_key.dart';
+import '../../../sidemenu/menu_dashboard_page.dart';
 
 class Address {
   int? id;
@@ -46,7 +48,9 @@ class Address {
     createdById = json['created_by_id'];
     updatedById = json['updated_by_id'];
     address = json['address'];
-    addressDetails = json['address_details'] != null ? AddressDetails.fromJson(json['address_details']) : null;
+    addressDetails = json['address_details'] != null
+        ? AddressDetails.fromJson(json['address_details'])
+        : null;
     divisionId = json['division_id'];
     districtId = json['district_id'];
     upazilaId = json['upazila_id'];
@@ -86,9 +90,12 @@ class AddressDetails {
   AddressDetails({this.division, this.district, this.upazila, this.union});
 
   AddressDetails.fromJson(Map<String, dynamic> json) {
-    division = json['division'] != null ? Division.fromJson(json['division']) : null;
-    district = json['district'] != null ? District.fromJson(json['district']) : null;
-    upazila = json['upazila'] != null ? Upazila.fromJson(json['upazila']) : null;
+    division =
+        json['division'] != null ? Division.fromJson(json['division']) : null;
+    district =
+        json['district'] != null ? District.fromJson(json['district']) : null;
+    upazila =
+        json['upazila'] != null ? Upazila.fromJson(json['upazila']) : null;
     union = json['union'] != null ? Union.fromJson(json['union']) : null;
   }
 
@@ -102,19 +109,15 @@ class AddressDetails {
   }
 
   String? getShowAbleAddress() {
-    String? unionName = '';
-    if (union?.nameEn != null) unionName = '${union?.nameEn},';
+    String? unionName = '${getStorage.read(PrefKey.keyIsEnglishLanguageSelected) ?? true ? union?.nameEn : union?.nameBn},';
 
-    String? thanaName = '';
-    if (upazila?.nameEn != null) thanaName = '${upazila?.nameEn},';
+    String? thanaName = '${getStorage.read(PrefKey.keyIsEnglishLanguageSelected) ?? true ? upazila?.nameEn : upazila?.nameBn},';
 
-    String? districtName = '';
-    if (district?.nameEn != null) districtName = '${district?.nameEn},';
+    String? districtName = '${getStorage.read(PrefKey.keyIsEnglishLanguageSelected) ?? true ? district?.nameEn : district?.nameBn},';
 
-    String? divisionName = '';
-    if (division?.nameEn != null) divisionName = '${division?.nameEn}';
+    String? divisionName = '${getStorage.read(PrefKey.keyIsEnglishLanguageSelected) ?? true ? division?.nameEn : division?.nameBn}';
 
-    String? address = "$unionName $thanaName $districtName $divisionName";
+    String? address = "$unionName $thanaName $districtName $divisionName".replaceAll("null", "").replaceAll(", ,", ",").trim();
     return address.trim();
   }
 }
