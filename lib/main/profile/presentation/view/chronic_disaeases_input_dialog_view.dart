@@ -387,8 +387,7 @@ class ChronicDiseasesInputDialogView extends GetView<MedicalProfileController> {
                             Flexible(
                               child: CMEDCheckbox(
                                 controller.allDisabilities.contains(DisabilityEnum.VISION.labelEn),
-                                label: (GetStorage().read(PrefKey.keyIsEnglishLanguageSelected)??true) ? DisabilityEnum.AUTISM.labelEn : DisabilityEnum.AUTISM.labelBn,
-                                label: DisabilityEnum.VISION.labelEn,
+                                label: (GetStorage().read(PrefKey.keyIsEnglishLanguageSelected)??true) ? DisabilityEnum.VISION.labelEn : DisabilityEnum.VISION.labelBn,
                                 textColor: CMEDColor.primaryColor,
                                 textSize: 16,
                                 onChecked: (checked) {
