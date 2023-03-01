@@ -18,6 +18,7 @@ class CMEDColor {
   static const backgroundColor = Color(0xFFF8FAFA);
   static const accentBackgroundColor = Color(0xFFD6FAD5);
   static const textFieldIconColor = Color(0xFF3BAA34);
+  static const inactiveColor = Color(0xFF95C992);
   static const textFieldHintColor = Color(0xFF808080);
   static const textFieldTextColor = Color(0xFF1F1F1F);
   static const colorGreen = Color(0xFF00C853);

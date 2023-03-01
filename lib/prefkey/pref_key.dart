@@ -13,4 +13,5 @@ class PrefKey{
   static const String keyFacilityDTO = "facility_dto";
   static const String keySavedCompanyDTO = "saved_company_dto";
   static const String keyIsDoNotAskAgain = "do_not_ask_again";
+  static const String keyIsOnboardComplete = "is_onboard_complete";
 }

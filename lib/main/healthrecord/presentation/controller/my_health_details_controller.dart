@@ -23,6 +23,7 @@ class MyHealthDetailsController extends IBaseController {
 
   var screeningReport = MeasurementDTO().obs;
   var isBP = false.obs;
+  var isGLU = false.obs;
   var isNoDataAvailable = false.obs;
 
   var spotData1 = <FlSpot>[].obs;
@@ -35,22 +36,23 @@ class MyHealthDetailsController extends IBaseController {
 
   var screeningReportList = [].obs;
 
-  DateTime fromDate = CustomDateUtils.getFirstTime(CustomDateUtils.getThisMonthsFirstDate());
+  DateTime fromDate =
+      CustomDateUtils.getFirstTime(CustomDateUtils.getThisMonthsFirstDate());
   DateTime toDate = CustomDateUtils.getLastTime(DateTime.now());
 
   @override
   void onInit() {
     screeningReport.value = argumentData[0]['screeningReport'];
     debugPrint(screeningReport.value.toString());
-    isBP.value =
-        screeningReport.value.measurementTypeCode == MeasurementType.BP.name;
+    isBP.value = screeningReport.value.measurementTypeCode == MeasurementType.BP.name;
+    isGLU.value = screeningReport.value.measurementTypeCode == MeasurementType.BLOOD_SUGAR.name;
     super.onInit();
     getScreeningReports(
         fromDate: fromDate.millisecondsSinceEpoch,
         toDate: toDate.millisecondsSinceEpoch);
   }
 
-  getScreeningReports({fromDate, toDate}) {
+  getScreeningReports({fromDate, toDate, String? timePeriod}) {
     if (isLoading.isTrue) return;
     isLoading.value = true;
     screeningReportRepository
@@ -64,8 +66,14 @@ class MyHealthDetailsController extends IBaseController {
         .then((value) {
       screeningReportList.clear();
       screeningReportList.value = value;
+      if (timePeriod != null) {
+        screeningReportList.value = screeningReportList
+            .where(
+                (p) => (p as MeasurementDTO).tag?.toUpperCase() == timePeriod)
+            .toList();
+      }
 
-      if(screeningReportList.isEmpty) {
+      if (screeningReportList.isEmpty) {
         isLoading.value = false;
         isNoDataAvailable.value = true;
         return;
@@ -78,15 +86,15 @@ class MyHealthDetailsController extends IBaseController {
       spotDates.clear();
 
       if (isBP.isTrue) {
-        for (var i = value.length - 1; i >= 0; i--) {
-          spots1.add(FlSpot(i.toDouble(), value[i].getValueY1()));
-          spots2.add(FlSpot(i.toDouble(), value[i].getValueY2()));
-          spotDates.addAll({i: (value[i] as MeasurementDTO).measuredAt ?? 0});
+        for (var i = screeningReportList.length - 1; i >= 0; i--) {
+          spots1.add(FlSpot(i.toDouble(), screeningReportList[i].getValueY1()));
+          spots2.add(FlSpot(i.toDouble(), screeningReportList[i].getValueY2()));
+          spotDates.addAll({i: (screeningReportList[i] as MeasurementDTO).measuredAt ?? 0});
         }
       } else {
-        for (var i = value.length - 1; i >= 0; i--) {
-          spots1.add(FlSpot(i.toDouble(), value[i].getValueY1()));
-          spotDates.addAll({i: (value[i] as MeasurementDTO).measuredAt ?? 0});
+        for (var i = screeningReportList.length - 1; i >= 0; i--) {
+          spots1.add(FlSpot(i.toDouble(), screeningReportList[i].getValueY1()));
+          spotDates.addAll({i: (screeningReportList[i] as MeasurementDTO).measuredAt ?? 0});
         }
       }
 
@@ -117,7 +125,7 @@ class MyHealthDetailsController extends IBaseController {
   double getBottomInterval() {
     var length = spotData1.length;
     if (length > 2) {
-      return (length /1);
+      return (length / 1);
     } else {
       return 1.0;
     }
