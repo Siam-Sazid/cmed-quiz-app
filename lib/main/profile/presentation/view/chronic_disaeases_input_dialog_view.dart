@@ -3,14 +3,17 @@ import 'package:cmed_user_app_flutter/utils/color_util.dart';
 import 'package:cmed_user_app_flutter/widget/cmed_white_elevated_button.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
+import 'package:get_storage/get_storage.dart';
 import '../../../../enum/disability_enum.dart';
 import '../../../../enum/yes_no_enum.dart';
+import '../../../../prefkey/pref_key.dart';
 import '../../../../utils/date_utils.dart';
 import '../../../../utils/text_utils.dart';
 import '../../../../widget/cmed_birth_date_picker.dart';
 import '../../../../widget/cmed_checkbox.dart';
 import '../../../../widget/cmed_radio_button.dart';
 import '../../../masterdata/domain/dto/master_data_dto.dart';
+import '../../../sidemenu/menu_dashboard_page.dart';
 import '../controller/medical_profile_controller.dart';
 
 class ChronicDiseasesInputDialogView extends GetView<MedicalProfileController> {
@@ -384,6 +387,7 @@ class ChronicDiseasesInputDialogView extends GetView<MedicalProfileController> {
                             Flexible(
                               child: CMEDCheckbox(
                                 controller.allDisabilities.contains(DisabilityEnum.VISION.labelEn),
+                                label: (GetStorage().read(PrefKey.keyIsEnglishLanguageSelected)??true) ? DisabilityEnum.AUTISM.labelEn : DisabilityEnum.AUTISM.labelBn,
                                 label: DisabilityEnum.VISION.labelEn,
                                 textColor: CMEDColor.primaryColor,
                                 textSize: 16,
@@ -399,7 +403,7 @@ class ChronicDiseasesInputDialogView extends GetView<MedicalProfileController> {
                             Flexible(
                               child: CMEDCheckbox(
                                 controller.allDisabilities.contains(DisabilityEnum.HEARING.labelEn),
-                                label: DisabilityEnum.HEARING.labelEn,
+                                label: (GetStorage().read(PrefKey.keyIsEnglishLanguageSelected)??true) ? DisabilityEnum.HEARING.labelEn : DisabilityEnum.HEARING.labelBn,
                                 textColor: CMEDColor.primaryColor,
                                 textSize: 16,
                                 onChecked: (checked) {
@@ -418,7 +422,7 @@ class ChronicDiseasesInputDialogView extends GetView<MedicalProfileController> {
                             Flexible(
                               child: CMEDCheckbox(
                                 controller.allDisabilities.contains(DisabilityEnum.SPEECH.labelEn),
-                                label: DisabilityEnum.SPEECH.labelEn,
+                                label: (GetStorage().read(PrefKey.keyIsEnglishLanguageSelected)??true) ? DisabilityEnum.SPEECH.labelEn : DisabilityEnum.SPEECH.labelBn,
                                 textColor: CMEDColor.primaryColor,
                                 textSize: 16,
                                 onChecked: (checked) {
@@ -433,7 +437,7 @@ class ChronicDiseasesInputDialogView extends GetView<MedicalProfileController> {
                             Flexible(
                               child: CMEDCheckbox(
                                 controller.allDisabilities.contains(DisabilityEnum.PHYSICAL_DISABILITY.labelEn),
-                                label: DisabilityEnum.PHYSICAL_DISABILITY.labelEn.replaceAll(" ", "\n"),
+                                label: (GetStorage().read(PrefKey.keyIsEnglishLanguageSelected)??true) ? DisabilityEnum.PHYSICAL_DISABILITY.labelEn.replaceAll(" ", "\n") : DisabilityEnum.PHYSICAL_DISABILITY.labelBn.replaceAll(" ", "\n"),
                                 textColor: CMEDColor.primaryColor,
                                 textSize: 16,
                                 onChecked: (checked) {
@@ -452,7 +456,7 @@ class ChronicDiseasesInputDialogView extends GetView<MedicalProfileController> {
                             Flexible(
                               child: CMEDCheckbox(
                                 controller.allDisabilities.contains(DisabilityEnum.MENTAL.labelEn),
-                                label: DisabilityEnum.MENTAL.labelEn,
+                                label: (GetStorage().read(PrefKey.keyIsEnglishLanguageSelected)??true) ? DisabilityEnum.MENTAL.labelEn : DisabilityEnum.MENTAL.labelBn,
                                 textColor: CMEDColor.primaryColor,
                                 textSize: 16,
                                 onChecked: (checked) {
@@ -467,7 +471,7 @@ class ChronicDiseasesInputDialogView extends GetView<MedicalProfileController> {
                             Flexible(
                               child: CMEDCheckbox(
                                 controller.allDisabilities.contains(DisabilityEnum.AUTISM.labelEn),
-                                label: DisabilityEnum.AUTISM.labelEn,
+                                label: (GetStorage().read(PrefKey.keyIsEnglishLanguageSelected)??true) ? DisabilityEnum.AUTISM.labelEn : DisabilityEnum.AUTISM.labelBn,
                                 textColor: CMEDColor.primaryColor,
                                 textSize: 16,
                                 onChecked: (checked) {
@@ -486,7 +490,7 @@ class ChronicDiseasesInputDialogView extends GetView<MedicalProfileController> {
                             Flexible(
                               child: CMEDCheckbox(
                                 controller.allDisabilities.contains(DisabilityEnum.PARALYSIS.labelEn),
-                                label: DisabilityEnum.PARALYSIS.labelEn,
+                                label: (GetStorage().read(PrefKey.keyIsEnglishLanguageSelected)??true) ? DisabilityEnum.PARALYSIS.labelEn : DisabilityEnum.PARALYSIS.labelBn,
                                 textColor: CMEDColor.primaryColor,
                                 textSize: 16,
                                 onChecked: (checked) {
@@ -501,7 +505,7 @@ class ChronicDiseasesInputDialogView extends GetView<MedicalProfileController> {
                             Flexible(
                               child: CMEDCheckbox(
                                 controller.allDisabilities.contains(DisabilityEnum.OTHER.labelEn),
-                                label: DisabilityEnum.OTHER.labelEn,
+                                label: (GetStorage().read(PrefKey.keyIsEnglishLanguageSelected)??true) ? DisabilityEnum.OTHER.labelEn : DisabilityEnum.OTHER.labelBn,
                                 textColor: CMEDColor.primaryColor,
                                 textSize: 16,
                                 onChecked: (checked) {
