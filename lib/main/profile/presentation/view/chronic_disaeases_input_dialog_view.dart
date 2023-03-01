@@ -389,12 +389,14 @@ class ChronicDiseasesInputDialogView extends GetView<MedicalProfileController> {
                                 controller.allDisabilities.contains(DisabilityEnum.VISION.labelEn),
                                 label: (GetStorage().read(PrefKey.keyIsEnglishLanguageSelected)??true) ? DisabilityEnum.VISION.labelEn : DisabilityEnum.VISION.labelBn,
                                 textColor: CMEDColor.primaryColor,
-                                textSize: 16,
+                                textSize: 14,
                                 onChecked: (checked) {
                                   if(checked) {
                                     controller.allDisabilities.add(DisabilityEnum.VISION.labelEn);
+                                    print(controller.allDisabilities.toString());
                                   } else {
-                                    controller.allDisabilities.remove(DisabilityEnum.VISION.labelEn);
+                                    controller.allDisabilities.removeWhere((item) => item == DisabilityEnum.VISION.labelEn);
+                                    print(controller.allDisabilities.toString());
                                   }
                                 },
                               ),
@@ -404,12 +406,12 @@ class ChronicDiseasesInputDialogView extends GetView<MedicalProfileController> {
                                 controller.allDisabilities.contains(DisabilityEnum.HEARING.labelEn),
                                 label: (GetStorage().read(PrefKey.keyIsEnglishLanguageSelected)??true) ? DisabilityEnum.HEARING.labelEn : DisabilityEnum.HEARING.labelBn,
                                 textColor: CMEDColor.primaryColor,
-                                textSize: 16,
+                                textSize: 14,
                                 onChecked: (checked) {
                                   if(checked) {
                                     controller.allDisabilities.add(DisabilityEnum.HEARING.labelEn);
                                   } else {
-                                    controller.allDisabilities.remove(DisabilityEnum.HEARING.labelEn);
+                                    controller.allDisabilities.removeWhere((item) => item == DisabilityEnum.HEARING.labelEn);
                                   }
                                 },
                               ),
@@ -423,12 +425,12 @@ class ChronicDiseasesInputDialogView extends GetView<MedicalProfileController> {
                                 controller.allDisabilities.contains(DisabilityEnum.SPEECH.labelEn),
                                 label: (GetStorage().read(PrefKey.keyIsEnglishLanguageSelected)??true) ? DisabilityEnum.SPEECH.labelEn : DisabilityEnum.SPEECH.labelBn,
                                 textColor: CMEDColor.primaryColor,
-                                textSize: 16,
+                                textSize: 14,
                                 onChecked: (checked) {
                                   if(checked) {
                                     controller.allDisabilities.add(DisabilityEnum.SPEECH.labelEn);
                                   } else {
-                                    controller.allDisabilities.remove(DisabilityEnum.SPEECH.labelEn);
+                                    controller.allDisabilities.removeWhere((item) => item == DisabilityEnum.SPEECH.labelEn);
                                   }
                                 },
                               ),
@@ -438,12 +440,12 @@ class ChronicDiseasesInputDialogView extends GetView<MedicalProfileController> {
                                 controller.allDisabilities.contains(DisabilityEnum.PHYSICAL_DISABILITY.labelEn),
                                 label: (GetStorage().read(PrefKey.keyIsEnglishLanguageSelected)??true) ? DisabilityEnum.PHYSICAL_DISABILITY.labelEn.replaceAll(" ", "\n") : DisabilityEnum.PHYSICAL_DISABILITY.labelBn.replaceAll(" ", "\n"),
                                 textColor: CMEDColor.primaryColor,
-                                textSize: 16,
+                                textSize: 14,
                                 onChecked: (checked) {
                                   if(checked) {
                                     controller.allDisabilities.add(DisabilityEnum.PHYSICAL_DISABILITY.labelEn);
                                   } else {
-                                    controller.allDisabilities.remove(DisabilityEnum.PHYSICAL_DISABILITY.labelEn);
+                                    controller.allDisabilities.removeWhere((item) => item == DisabilityEnum.PHYSICAL_DISABILITY.labelEn);
                                   }
                                 },
                               ),
@@ -457,12 +459,12 @@ class ChronicDiseasesInputDialogView extends GetView<MedicalProfileController> {
                                 controller.allDisabilities.contains(DisabilityEnum.MENTAL.labelEn),
                                 label: (GetStorage().read(PrefKey.keyIsEnglishLanguageSelected)??true) ? DisabilityEnum.MENTAL.labelEn : DisabilityEnum.MENTAL.labelBn,
                                 textColor: CMEDColor.primaryColor,
-                                textSize: 16,
+                                textSize: 14,
                                 onChecked: (checked) {
                                   if(checked) {
                                     controller.allDisabilities.add(DisabilityEnum.MENTAL.labelEn);
                                   } else {
-                                    controller.allDisabilities.remove(DisabilityEnum.MENTAL.labelEn);
+                                    controller.allDisabilities.removeWhere((item) => item == DisabilityEnum.MENTAL.labelEn);
                                   }
                                 },
                               ),
@@ -472,12 +474,12 @@ class ChronicDiseasesInputDialogView extends GetView<MedicalProfileController> {
                                 controller.allDisabilities.contains(DisabilityEnum.AUTISM.labelEn),
                                 label: (GetStorage().read(PrefKey.keyIsEnglishLanguageSelected)??true) ? DisabilityEnum.AUTISM.labelEn : DisabilityEnum.AUTISM.labelBn,
                                 textColor: CMEDColor.primaryColor,
-                                textSize: 16,
+                                textSize: 14,
                                 onChecked: (checked) {
                                   if(checked) {
                                     controller.allDisabilities.add(DisabilityEnum.AUTISM.labelEn);
                                   } else {
-                                    controller.allDisabilities.remove(DisabilityEnum.AUTISM.labelEn);
+                                    controller.allDisabilities.removeWhere((item) => item == DisabilityEnum.AUTISM.labelEn);
                                   }
                                 },
                               ),
@@ -491,12 +493,12 @@ class ChronicDiseasesInputDialogView extends GetView<MedicalProfileController> {
                                 controller.allDisabilities.contains(DisabilityEnum.PARALYSIS.labelEn),
                                 label: (GetStorage().read(PrefKey.keyIsEnglishLanguageSelected)??true) ? DisabilityEnum.PARALYSIS.labelEn : DisabilityEnum.PARALYSIS.labelBn,
                                 textColor: CMEDColor.primaryColor,
-                                textSize: 16,
+                                textSize: 14,
                                 onChecked: (checked) {
                                   if(checked) {
                                     controller.allDisabilities.add(DisabilityEnum.PARALYSIS.labelEn);
                                   } else {
-                                    controller.allDisabilities.remove(DisabilityEnum.PARALYSIS.labelEn);
+                                    controller.allDisabilities.removeWhere((item) => item == DisabilityEnum.PARALYSIS.labelEn);
                                   }
                                 },
                               ),
@@ -506,12 +508,12 @@ class ChronicDiseasesInputDialogView extends GetView<MedicalProfileController> {
                                 controller.allDisabilities.contains(DisabilityEnum.OTHER.labelEn),
                                 label: (GetStorage().read(PrefKey.keyIsEnglishLanguageSelected)??true) ? DisabilityEnum.OTHER.labelEn : DisabilityEnum.OTHER.labelBn,
                                 textColor: CMEDColor.primaryColor,
-                                textSize: 16,
+                                textSize: 14,
                                 onChecked: (checked) {
                                   if(checked) {
                                     controller.allDisabilities.add(DisabilityEnum.OTHER.labelEn);
                                   } else {
-                                    controller.allDisabilities.remove(DisabilityEnum.OTHER.labelEn);
+                                    controller.allDisabilities.removeWhere((item) => item == DisabilityEnum.OTHER.labelEn);
                                   }
                                 },
                               ),
