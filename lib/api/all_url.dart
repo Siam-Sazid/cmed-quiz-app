@@ -29,6 +29,10 @@ class AllUrl {
     return "api/v6/user/$id/profiles";
   }
 
+  static String getCustomProfileByUserIdUrl(int? userId){
+    return "api/v6/user/$userId/profiles-custom";
+  }
+
   static String getSignUpUrl(String token) {
     return "api/v6/register?token=$token";
   }

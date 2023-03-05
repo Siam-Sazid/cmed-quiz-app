@@ -1,9 +1,14 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
+import '../../../../enum/activity_level_enum.dart';
+import '../../../../enum/food_preference_enum.dart';
 import '../../../../utils/color_util.dart';
 import '../../../../utils/text_utils.dart';
-class LifeStyleProfilePage extends StatelessWidget {
+import '../../../../widget/dialog/cmed_dropdown_dialog.dart';
+import '../../../masterdata/domain/dto/master_data_dto.dart';
+import '../controller/lifestyle_profile_controller.dart';
+class LifeStyleProfilePage extends GetView<LifeStyleProfileController> {
    LifeStyleProfilePage({Key? key}) : super(key: key);
 
    @override
@@ -28,88 +33,150 @@ class LifeStyleProfilePage extends StatelessWidget {
                          Column(
                            crossAxisAlignment: CrossAxisAlignment.start,
                            mainAxisAlignment: MainAxisAlignment.start,
-
                            children: <Widget>[
-                             Padding(
-                               padding: const EdgeInsets.symmetric(horizontal: 2.0),
-                               child: Text(
-                                 'label_smoking_habits'.tr,
-                                 style: CMEDTextUtils.inputTextLabelStyleForProfileTitle,
+                             InkWell(
+                               onTap: () => {
+                                 controller.initData(),
+                                 CMEDDropdownDialog.showSmokingHabitsDropdownListDialog(),
+                               },
+                               child: Column(
+                                 mainAxisAlignment: MainAxisAlignment.start,
+                                 crossAxisAlignment: CrossAxisAlignment.start,
+                                 children: [
+                                   Padding(
+                                     padding: const EdgeInsets.symmetric(horizontal: 2.0),
+                                     child: Text(
+                                       'label_smoking_habits'.tr,
+                                       style: CMEDTextUtils.inputTextLabelStyleForProfileTitle,
+                                     ),
+                                   ),
+                                   const SizedBox(
+                                     height: 4,
+                                   ),
+                                   Padding(
+                                     padding: const EdgeInsets.symmetric(horizontal: 2.0),
+                                     child: Obx(()=>Text(
+                                       controller.smocking.value,
+                                       style: CMEDTextUtils.inputTextLabelStyleForProfileValue,
+                                     )),
+                                   ),
+                                 ],
                                ),
                              ),
+
                              const SizedBox(
-                               height: 4,
+                               height: 16,
                              ),
-                             Padding(
-                               padding: const EdgeInsets.symmetric(horizontal: 2.0),
-                               child: Text(
-                                 "Yes",
-                                 style: CMEDTextUtils.inputTextLabelStyleForProfileValue,
+                             InkWell(
+                               onTap: () => {
+                                 controller.initData(),
+                                 CMEDDropdownDialog.showAlcoholConsumptionDropdownListDialog(),
+                               },
+                               child: Column(
+                                 mainAxisAlignment: MainAxisAlignment.start,
+                                 crossAxisAlignment: CrossAxisAlignment.start,
+                                 children: [
+                                   Padding(
+                                     padding: const EdgeInsets.symmetric(horizontal: 2.0),
+                                     child: Text(
+                                       'label_alcohol_consumption'.tr,
+                                       style: CMEDTextUtils.inputTextLabelStyleForProfileTitle,
+                                     ),
+                                   ),
+                                   const SizedBox(
+                                     height: 4,
+                                   ),
+                                   Padding(
+                                     padding: const EdgeInsets.symmetric(horizontal: 2.0),
+                                     child: Obx(()=>Text(
+                                       controller.alcoholConsumption.value,
+                                       style: CMEDTextUtils.inputTextLabelStyleForProfileValue,
+                                     )),
+                                   ),
+                                 ],
                                ),
                              ),
+
+
                              const SizedBox(
-                               height: 8,
+                               height: 16,
                              ),
-                             Padding(
-                               padding: const EdgeInsets.symmetric(horizontal: 2.0),
-                               child: Text(
-                                 'label_alcohol_consumption'.tr,
-                                 style: CMEDTextUtils.inputTextLabelStyleForProfileTitle,
+                             Obx(()=>InkWell(
+                               onTap: () => {
+                                 CMEDDropdownDialog.showDropdownListDialog(
+                                     'label_activity_level'.tr,
+                                     controller.activityLevelList,
+                                     controller.selecteedActivityLevel.value,
+                                     onItemSelected: (data) {
+                                       controller.selecteedActivityLevel.value = data;
+                                       if(data != null) controller.updateActivityLevelProfile();
+                                     }
+                                 ),
+                               },
+                               child: Column(
+                                 mainAxisAlignment: MainAxisAlignment.start,
+                                 crossAxisAlignment: CrossAxisAlignment.start,
+                                 children: [
+                                   Padding(
+                                     padding: const EdgeInsets.symmetric(horizontal: 2.0),
+                                     child: Text(
+                                       'label_activity_level'.tr,
+                                       style: CMEDTextUtils.inputTextLabelStyleForProfileTitle,
+                                     ),
+                                   ),
+                                   const SizedBox(
+                                     height: 4,
+                                   ),
+                                   Padding(
+                                     padding: const EdgeInsets.symmetric(horizontal: 2.0),
+                                     child: Text(
+                                       controller.selecteedActivityLevel.value.labelEn??"N/A",
+                                       style: CMEDTextUtils.inputTextLabelStyleForProfileValue,
+                                     ),
+                                   ),
+                                 ],
                                ),
-                             ),
+                             )),
+
                              const SizedBox(
-                               height: 4,
+                               height: 16,
                              ),
-                             Padding(
-                               padding: const EdgeInsets.symmetric(horizontal: 2.0),
-                               child: Text(
-                                 "Yes",
-                                 style: CMEDTextUtils.inputTextLabelStyleForProfileValue,
+                             Obx(()=>InkWell(
+                               onTap: () => {
+                                 CMEDDropdownDialog.showDropdownListDialog(
+                                     'label_food_preference'.tr,
+                                     controller.foodPreferenceList,
+                                     controller.selecteedFoodPreference.value,
+                                     onItemSelected: (data) {
+                                       controller.selecteedFoodPreference.value = data;
+                                       if(data != null) controller.updateFoodPreferenceProfile();
+                                     }
+                                 ),
+                               },
+                               child: Column(
+                                 mainAxisAlignment: MainAxisAlignment.start,
+                                 crossAxisAlignment: CrossAxisAlignment.start,
+                                 children: [
+                                   Padding(
+                                     padding: const EdgeInsets.symmetric(horizontal: 2.0),
+                                     child: Text(
+                                       'label_food_preference'.tr,
+                                       style: CMEDTextUtils.inputTextLabelStyleForProfileTitle,
+                                     ),
+                                   ),
+                                   const SizedBox(
+                                     height: 4,
+                                   ),
+                                   Padding(
+                                     padding: const EdgeInsets.symmetric(horizontal: 2.0),
+                                     child: Text(
+                                       controller.selecteedFoodPreference.value.labelEn??"N/A",
+                                       style: CMEDTextUtils.inputTextLabelStyleForProfileValue,
+                                     ),
+                                   ),
+                                 ],
                                ),
-                             ),
-                             const SizedBox(
-                               height: 8,
-                             ),
-                             Padding(
-                               padding: const EdgeInsets.symmetric(horizontal: 2.0),
-                               child: Text(
-                                 'label_activity_level'.tr,
-                                 style: CMEDTextUtils.inputTextLabelStyleForProfileTitle,
-                               ),
-                             ),
-                             const SizedBox(
-                               height: 4,
-                             ),
-                             Padding(
-                               padding: const EdgeInsets.symmetric(horizontal: 2.0),
-                               child: Text(
-                                 "Low",
-                                 style: CMEDTextUtils.inputTextLabelStyleForProfileValue,
-                               ),
-                             ),
-                             const SizedBox(
-                               height: 8,
-                             ),
-                             Padding(
-                               padding: const EdgeInsets.symmetric(horizontal: 2.0),
-                               child: Text(
-                                 'label_food_preference'.tr,
-                                 style: CMEDTextUtils.inputTextLabelStyleForProfileTitle,
-                               ),
-                             ),
-                             const SizedBox(
-                               height: 4,
-                             ),
-                             Padding(
-                               padding: const EdgeInsets.symmetric(horizontal: 2.0),
-                               child: Text(
-                                 "Non-vegetarian",
-                                 style: CMEDTextUtils.inputTextLabelStyleForProfileValue,
-                               ),
-                             ),
-                             const SizedBox(
-                               height: 6,
-                             ),
+                             )),
                            ],
                          ),
                        ],
@@ -117,6 +184,10 @@ class LifeStyleProfilePage extends StatelessWidget {
                    ),
                  ),
                ),
+
+               Obx(() => Visibility(visible: controller.isLoading.value,
+                   child: const Center(child: CircularProgressIndicator())
+               )),
 
              ],
            ),
