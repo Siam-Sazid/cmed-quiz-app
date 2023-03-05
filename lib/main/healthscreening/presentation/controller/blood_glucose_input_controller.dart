@@ -1,4 +1,5 @@
 import 'package:cmed_user_app_flutter/main/masterdata/domain/dto/master_data_dto.dart';
+import 'package:cmed_user_app_flutter/prefkey/pref_key.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import '../../../../api/all_url.dart';
@@ -45,7 +46,7 @@ class BloodGlucoseInputController extends IBaseController {
   }
 
   String getInputText() {
-    return "${'label_time_period'.tr}: ${tag.value.labelEn} \n${'label_blood_glucose'.tr}: ${bloodGlucoseEditTextController.text} ${'input_hint_glucose'.tr}";
+    return "${'label_time_period'.tr}: ${getStorage.read(PrefKey.keyIsEnglishLanguageSelected) == true ? tag.value.labelEn : tag.value.labelBn} \n${'label_blood_glucose'.tr}: ${bloodGlucoseEditTextController.text} ${'input_hint_glucose'.tr}";
   }
 
 

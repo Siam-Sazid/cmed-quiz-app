@@ -19,6 +19,7 @@ import 'package:jwt_decode/jwt_decode.dart';
 import '../../../../../prefkey/pref_key.dart';
 import '../../../../../utils/toast_utils.dart';
 import '../../../../masterdata/utils/master_data_constant.dart';
+import '../../../signup/enum/user_role_enum.dart';
 import '../../domain/dto/user_dto.dart';
 
 class LoginController extends IBaseController {
@@ -76,7 +77,7 @@ class LoginController extends IBaseController {
     loginRepository.receiveData(AllUrl.getLoginUrl(nameController.text.trim(), passwordController.text.trim())).then((value) {
       if (value != null) {
         LoggedUserDTO? loggedUserDTO = LoggedUserDTO.fromJson(Jwt.parseJwt(value.accessToken ?? ''));
-        if(loggedUserDTO.authorities != null && loggedUserDTO.authorities!.contains('SUSASTHO_TELEMEDICINE')) {
+        if(loggedUserDTO.authorities != null && loggedUserDTO.authorities!.contains(UserRoleEnum.ACCESS_USER_RESOURCES.name)) {
           _getMasterData(value);
         } else {
           isSuccess.value = false;

@@ -1,5 +1,6 @@
 import 'package:cmed_user_app_flutter/main/healthscreening/presentation/controller/blood_glucose_select_time_period_controller.dart';
 import 'package:cmed_user_app_flutter/main/masterdata/domain/dto/master_data_dto.dart';
+import 'package:cmed_user_app_flutter/utils/date_utils.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
@@ -24,8 +25,7 @@ class BloodGlucoseSelectTimePeriodPage
           children: [
             CMEDHeaderWithBack(
               'label_blood_glucose'.tr,
-              onClickAction: () =>
-              {
+              onClickAction: () => {
                 debugPrint("Family member  from  Blood Pressure"),
               },
             ),
@@ -59,14 +59,11 @@ class BloodGlucoseSelectTimePeriodPage
                       Row(
                         children: [
                           Expanded(
-                              child: CMEDDropdownWidget([
-                                MasterDataDTO(labelEn: 'Random', id: 9),
-                                MasterDataDTO(labelEn: 'Fasting', id: 10),
-                                MasterDataDTO(labelEn: 'OGTT', id: 11)
-                              ], dropdownTitle: 'label_select_time_period'.tr,
+                              child: CMEDDropdownWidget(getTimePeriods(),
+                                  dropdownTitle: 'label_select_time_period'.tr,
                                   onItemSelected: (data) {
-                                    controller.selectedItem.value = data;
-                                  })),
+                            controller.selectedItem.value = data;
+                          })),
                         ],
                       ),
                       const SizedBox(
@@ -79,26 +76,27 @@ class BloodGlucoseSelectTimePeriodPage
             ),
             Padding(
               padding:
-              const EdgeInsets.symmetric(vertical: 8.0, horizontal: 12.0),
+                  const EdgeInsets.symmetric(vertical: 8.0, horizontal: 12.0),
               child: Row(
                 children: [
                   Expanded(
                     child: CMEDWhiteElevatedButton(
                       'label_next'.tr,
-                          () =>
-                      {
-                        if(controller
-                            .selectedItem.value.id != null) {
-                          Get.offNamed(BloodGlucoseInputPage.PATH,
-                            arguments: [
-                              {
-                                MeasurementConstant
-                                    .GLUCOSE_TIME_PERIOD: controller
-                                    .selectedItem.value
-                              }
-                            ]),} else
+                      () => {
+                        if (controller.selectedItem.value.id != null)
                           {
-                            CMEDToastUtils.showErrorToast('error_select_time_period'.tr)
+                            Get.offNamed(BloodGlucoseInputPage.PATH,
+                                arguments: [
+                                  {
+                                    MeasurementConstant.GLUCOSE_TIME_PERIOD:
+                                        controller.selectedItem.value
+                                  }
+                                ]),
+                          }
+                        else
+                          {
+                            CMEDToastUtils.showErrorToast(
+                                'error_select_time_period'.tr)
                           }
                       },
                     ),
@@ -110,5 +108,20 @@ class BloodGlucoseSelectTimePeriodPage
         ),
       ),
     );
+  }
+
+  getTimePeriods() {
+    if (int.parse((CustomDateUtils.getYearFromLong(
+                controller.selectedUserDTO.value.loggedUserProfile?.birthday)
+            .replaceAll("Y", ""))) >
+        18) {
+      return [
+        MasterDataDTO(labelEn: 'Random', labelBn: 'যেকোনো সময়', id: 9),
+        MasterDataDTO(labelEn: 'Fasting', labelBn: 'খালি পেটে', id: 10),
+        MasterDataDTO(labelEn: 'OGTT', labelBn: 'ওজিটিটি', id: 11)
+      ];
+    } else {
+      return [MasterDataDTO(labelEn: 'Random', labelBn: 'যেকোনো সময়', id: 9)];
+    }
   }
 }

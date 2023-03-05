@@ -411,6 +411,16 @@ class Languages extends Translations {
           'message_no_internet': 'No Internet: Login Fail. Please check your internet connection',
           'message_bad_credential': 'Incorrect User ID or password',
           'message_no_access_to_app': 'This number is registered as SuSastho agent, not allowed to use SuSastho user app.',
+
+          'message_division_fetch_failed': 'Division fetch fail. Please check your internet connection and try again.',
+          'message_district_fetch_failed': 'District fetch fail. Please check your internet connection and try again.',
+          'message_upazila_thana_fetch_failed': 'Upazila/Thana fetch fail. Please check your internet connection and try again.',
+          'message_union_ward_fetch_failed': 'Union/Ward fetch fail. Please check your internet connection and try again.',
+          'message_address_update_successful': 'Address update successful.',
+          'message_address_update_failed': 'Address update fail. Please check your internet connection and try again.',
+          'message_address_add_failed': 'Address add fail. Please check your internet connection and try again.',
+          'message_address_add_successful': 'Address add successful.',
+          'label_x_will_be_added_as_family_member': 'will be added as a family member.',
         },
         'bn_BD': {
           'greeting': 'হ্যালো',
@@ -530,8 +540,8 @@ class Languages extends Translations {
               '(স্বাস্থ্য সেবা প্রদানের জন্য নিচের তালিকা থেকে সদস্য নির্বাচন করুন)',
           'label_manage_family_member': 'পরিবারের সদস্যদের তথ্য পরিবর্তন করুন',
           'label_add_new_member': 'নতুন সদস্য যোগ করুন',
-          'label_notifications': 'ঘোষণা',
-          'label_notification': 'ঘোষণা',
+          'label_notifications': 'নোটিফিকেশন',
+          'label_notification': 'নোটিফিকেশন',
           'contact_cmed': 'সিমেডের সাথে যোগাযোগ করুন',
           'label_contact_us': 'যোগাযোগ করুন',
           'label_title': 'শিরোনাম',
@@ -544,7 +554,7 @@ class Languages extends Translations {
           'label_trust_wellness': 'ভালো থাকার ভরসা',
           'label_call_us': 'আমাদের কল করুন',
           'desc_cmed_address':
-              'অ্যাপার্টমেন্ট#৪, বাড়ি #৪৬০, ৪র্থ ফ্লোর, রোড #৩১, নিউ ডিওএইচএস, মহাখালী, ঢাকা-১২০৬.',
+              'বাড়ি #৪৬০, ৪র্থ ফ্লোর, রোড #৩১, নিউ ডিওএইচএস, মহাখালী, ঢাকা-১২০৬.',
           'label_faq': 'সচরাচর জিজ্ঞাসা',
           'label_input_your_phone_number_or_emil_id':
               'আপনার মোবাইল নম্বর বা ইমেল আইডি লিখুন',
@@ -622,7 +632,7 @@ class Languages extends Translations {
           'label_susastho_seba_kendro': 'সুস্বাস্থ্য সেবা কেন্দ্র',
           'label_kendro': 'কেন্দ্র',
           'label_family': 'পরিবারের',
-          'label_article': 'অনুচ্ছেদ',
+          'label_article': 'আর্টিকেল',
           'label_no_article_available': 'কোনো অনুচ্ছেদ উপলব্ধ নেই।',
           'label_hospital': 'হাসপাতাল',
           'label_blood_bank': 'ব্লাড ব্যাংক',
@@ -635,7 +645,7 @@ class Languages extends Translations {
               'ম্যানুয়ালি আপনার স্বাস্থ্য তথ্য প্রদান করুন',
           'label_referral_id': 'রেফারাল আইডি',
           'label_prescription_id': 'প্রেসক্রিপশন আইডি',
-          'label_prescribed': 'প্রেসক্রাইবড্‌',
+          'label_prescribed': 'প্রেসক্রাইব্‌ড‌',
           'label_uploaded': 'আপলোড',
           'label_completion_date': 'কমপ্লিশন তারিখ',
           'label_email_id': 'ইমেইল আইডি',
@@ -733,7 +743,7 @@ class Languages extends Translations {
               'কোন স্বাস্থ্য পরিমাপ নেই, স্বাস্থ্যের ঝুঁকি সম্পর্কে জানতে ডিভাইসের মাধ্যমে স্বাস্থ্য পরিমাপ করুন',
           'message_no_facility':
               'কোনো ফেসিলিটি পাওয়া যায়নি, অনুগ্রহ করে আপনার ইন্টারনেট সংযোগ দেখে নিন এবং পুনরায় চেষ্টা করুন',
-          'message_no_notification': 'এই মুহুর্তে কোন ঘোষনা নেই।',
+          'message_no_notification': 'এই মুহুর্তে কোন নোটিফিকেশন নেই।',
           'message_feedback_success':
               'অপনার মতামতের জন্য ধন্যবাদ। আমরা আপনার মতামত পর্যালোচনা করব এবং শীঘ্রই আপনার সাথে যোগাযোগ করবো',
           'message_feedback_fail':
@@ -762,10 +772,10 @@ class Languages extends Translations {
           'label_are_you_hypertensive': 'আপনার কি উচ্চ রক্তচাপ আছে?*',
           'label_session_expire':
               'আপনার লগ-ইনের মেয়াদ শেষ হয়ে গেছে। লগ-আউট করে পূনরায় লগ-ইন করুন',
-          'label_find_us_now': 'আমাদের খুজে পেতে',
+          'label_find_us_now': 'আমাদের খুঁজে পেতে',
           'label_get_in_touch': 'যোগাযোগ করুন',
           'label_access_to_healthcare':
-              'সর্বাবস্থায় ন্যায়সঙ্গত স্বাস্থ্যসেবা সকলের অধিকার, আমরা তা নিশ্চিতে দৃয় প্রতিজ্ঞাবদ্ধ',
+              'সর্বাবস্থায় ন্যায়সঙ্গত স্বাস্থ্যসেবা সকলের অধিকার, আমরা তা নিশ্চিতে দৃঢ় প্রতিজ্ঞাবদ্ধ',
           'label_subscribe_to_our_newsletter':
               'আমাদের নিউজলেটার সাবস্ক্রাইব করুন',
           'label_e_mail_us': 'আমাদের ইমেইল করুন',
@@ -821,12 +831,21 @@ class Languages extends Translations {
           'label_low': 'কম',
           'label_high': 'উচ্চ',
           'label_stress': 'স্ট্রেস',
-          'label_further_analysis': 'আরও বিশ্লেষণ'
-              'Feedback save fail. Please check your internet connection and try again later.',
+          'label_further_analysis': 'আরও বিশ্লেষণ',
           'message_internal_server_error': 'অভ্যন্তরীণ সার্ভার ত্রুটি',
           'message_no_internet': 'লগ-ইন ব্যর্থ. অনুগ্রহ করে আপনার ইন্টারনেট সংযোগ দেখে নিন',
           'message_bad_credential': 'ভুল ইউজার আইডি পাসওয়ার্ড',
           'message_no_access_to_app': 'এই নম্বরটি সুস্বাস্থ্য এজেন্ট হিসেবে রেজিষ্টারর্ড, সুস্বাস্থ্য ইউজার অ্যাপ ব্যবহারের অনুমতি নেই।',
+
+          'message_division_fetch_failed': 'বিভাগ আনতে ব্যর্থ হয়েছে। আপনার ইন্টারনেট সংযোগ পরীক্ষা করুন এবং আবার চেষ্টা করুন.',
+          'message_district_fetch_failed': 'জেলা আনতে ব্যর্থ হয়েছে। আপনার ইন্টারনেট সংযোগ পরীক্ষা করুন এবং আবার চেষ্টা করুন.',
+          'message_upazila_thana_fetch_failed': 'উপজেলা/থানা আনতে ব্যর্থ হয়েছে। আপনার ইন্টারনেট সংযোগ পরীক্ষা করুন এবং আবার চেষ্টা করুন.',
+          'message_union_ward_fetch_failed': 'ইউনিয়ন/ওয়ার্ড আনতে ব্যর্থ হয়েছে। আপনার ইন্টারনেট সংযোগ পরীক্ষা করুন এবং আবার চেষ্টা করুন.',
+          'message_address_update_successful': 'ঠিকানা আপডেট সফল হয়েছে।',
+          'message_address_update_failed': 'ঠিকানা আপডেট ব্যর্থ হয়েছে। আপনার ইন্টারনেট সংযোগ পরীক্ষা করুন এবং আবার চেষ্টা করুন.',
+          'message_address_add_failed': 'ঠিকানা যোগ করা ব্যর্থ হয়েছে। আপনার ইন্টারনেট সংযোগ পরীক্ষা করুন এবং আবার চেষ্টা করুন।',
+          'message_address_add_successful': 'ঠিকানা যোগ সফল হয়েছে।',
+          'label_x_will_be_added_as_family_member': 'কে আপনার পরিবারের সদস্য হিসেবে যোগ করা হবে।',
 
         },
       };

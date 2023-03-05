@@ -3,6 +3,7 @@ import 'package:cmed_user_app_flutter/utils/color_util.dart';
 import 'package:fl_chart/fl_chart.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
+import 'package:get_storage/get_storage.dart';
 
 import '../../../../utils/date_utils.dart';
 import '../../../../utils/text_utils.dart';
@@ -48,7 +49,8 @@ class MyHealthDetails extends GetView<MyHealthDetailsController> {
                     controller.fromDate = data;
                     controller.getScreeningReports(
                         fromDate: date.millisecondsSinceEpoch,
-                        toDate: controller.toDate.millisecondsSinceEpoch);
+                        toDate: controller.toDate.millisecondsSinceEpoch,
+                        timePeriod: controller.tag.value);
                   },
                   onSelectToDate: (data) {
                     DateTime date = data;
@@ -57,7 +59,8 @@ class MyHealthDetails extends GetView<MyHealthDetailsController> {
                     controller.getScreeningReports(
                         fromDate: controller.fromDate.millisecondsSinceEpoch,
                         toDate: CustomDateUtils.getLastTime(date)
-                            .millisecondsSinceEpoch);
+                            .millisecondsSinceEpoch,
+                        timePeriod: controller.tag.value);
                   },
                 ),
               ),
@@ -70,11 +73,11 @@ class MyHealthDetails extends GetView<MyHealthDetailsController> {
                   children: [
                     Expanded(
                         child: CMEDDropdownWidget([
-                      MasterDataDTO(labelEn: 'All', id: null),
-                      MasterDataDTO(labelEn: 'Random', id: 9),
-                      MasterDataDTO(labelEn: 'Fasting', id: 10),
-                      MasterDataDTO(labelEn: 'OGTT', id: 11)
-                    ], dropdownTitle: 'All',
+                      MasterDataDTO(labelEn: 'All', labelBn: 'সকল', id: null),
+                          MasterDataDTO(labelEn: 'Random', labelBn: 'যেকোনো সময়', id: 9),
+                          MasterDataDTO(labelEn: 'Fasting', labelBn: 'খালি পেটে', id: 10),
+                          MasterDataDTO(labelEn: 'OGTT', labelBn: 'ওজিটিটি', id: 11)
+                        ], dropdownTitle: 'label_all'.tr,
                             onItemSelected: (data) {
                           var d = data as MasterDataDTO;
                       controller.getScreeningReports(

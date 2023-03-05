@@ -10,6 +10,8 @@ class FaqDetailsController extends IBaseController {
   var notification = FaqDTO(
           -1,
           'Faq Question',
+          'Faq Question',
+          'Faq Answer',
           'Faq Answer',)
       .obs;
 
