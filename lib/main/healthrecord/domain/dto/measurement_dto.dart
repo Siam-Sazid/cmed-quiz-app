@@ -10,7 +10,6 @@ import '../../../../common/dto/location_dto.dart';
 class MeasurementDTO extends BaseDTO {
   Map<String, dynamic>? inputs;
   List<Ecgsymps>? ecgsymps;
-  String? meta;
   int? outcome;
   int? id;
   String? uuid;
@@ -47,7 +46,6 @@ class MeasurementDTO extends BaseDTO {
   MeasurementDTO(
       {this.inputs,
         this.ecgsymps,
-      this.meta,
       this.outcome,
       this.id,
       this.uuid,
@@ -89,7 +87,6 @@ class MeasurementDTO extends BaseDTO {
         ecgsymps!.add(Ecgsymps.fromJson(v));
       });
     }
-    meta = json['meta'];
     outcome = json['outcome'];
     id = json['id'];
     uuid = json['uuid'];
@@ -135,7 +132,6 @@ class MeasurementDTO extends BaseDTO {
     if (ecgsymps != null) {
       data['ecgsymps'] = ecgsymps!.map((v) => v.toJson()).toList();
     }
-    data['meta'] = meta;
     data['outcome'] = outcome;
     data['id'] = id;
     data['uuid'] = uuid;
