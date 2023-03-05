@@ -76,15 +76,4 @@ abstract class IProfileController extends IBaseController {
     });
   }
 
-  _setUpdatedProfileToLocalStorage(UserProfile up) {
-    LoggedUserDTO loggedUserDTO = LoggedUserDTO();
-    loggedUserDTO.username = selectedUserDTO.value.username;
-    loggedUserDTO.id = up.userId;
-    loggedUserDTO.phone = up.phone;
-    loggedUserDTO.firstName = up.firstName;
-    loggedUserDTO.lastName = up.lastName;
-    loggedUserDTO.loggedUserProfile = up;
-    getStorage.write(PrefKey.keySelectedUserDTO, loggedUserDTO.toJson());
-    getStorage.write(PrefKey.keySelectedUserProfileDTO, up.toJson());
-  }
 }
