@@ -66,14 +66,6 @@ abstract class IProfileController extends IBaseController {
   void convertCentimeterToFeetInch(){
     height.value = "${Utils.getFeetFromCentimeter(userProfile.value.height)} ft. ${Utils.getInchFromCentimeter(userProfile.value.height).toStringAsFixed(1)} in.".replaceAll(".0", "");
   }
-
-  Future<void> getCustomProfile(UserProfile? up) async {
-    await repository?.receiveData(AllUrl.getCustomProfileByUserIdUrl(up?.userId?.toInt())).then((value) {
-      if (value != null && value is UserProfile) {
-        _setUpdatedProfileToLocalStorage(value);
-        print(value);
-      }
-    });
-  }
+  
 
 }
