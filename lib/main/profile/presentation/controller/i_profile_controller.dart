@@ -9,6 +9,7 @@ import 'package:get/get.dart';
 import '../../../../api/all_url.dart';
 import '../../../../base/base_controller.dart';
 import '../../../../enum/gender_enum.dart';
+import '../../../auth/login/domain/dto/user_dto.dart';
 
 abstract class IProfileController extends IBaseController {
   var userProfile = UserProfile().obs;
@@ -30,11 +31,11 @@ abstract class IProfileController extends IBaseController {
     initUserProfile(selectedUserDTO.value.loggedUserProfile);
   }
 
-
-
   initUserProfile(UserProfile? profile) async {
     await repository?.receiveData(AllUrl.getCustomProfileByUserIdUrl(profile?.userId?.toInt())).then((value) {
-      profile =  value;
+      if (value != null && value is UserProfile) {
+        profile = value;
+      }
     });
     genderList.clear();
     userProfile.value = profile ?? UserProfile();
@@ -64,5 +65,26 @@ abstract class IProfileController extends IBaseController {
 
   void convertCentimeterToFeetInch(){
     height.value = "${Utils.getFeetFromCentimeter(userProfile.value.height)} ft. ${Utils.getInchFromCentimeter(userProfile.value.height).toStringAsFixed(1)} in.".replaceAll(".0", "");
+  }
+
+  Future<void> getCustomProfile(UserProfile? up) async {
+    await repository?.receiveData(AllUrl.getCustomProfileByUserIdUrl(up?.userId?.toInt())).then((value) {
+      if (value != null && value is UserProfile) {
+        _setUpdatedProfileToLocalStorage(value);
+        print(value);
+      }
+    });
+  }
+
+  _setUpdatedProfileToLocalStorage(UserProfile up) {
+    LoggedUserDTO loggedUserDTO = LoggedUserDTO();
+    loggedUserDTO.username = selectedUserDTO.value.username;
+    loggedUserDTO.id = up.userId;
+    loggedUserDTO.phone = up.phone;
+    loggedUserDTO.firstName = up.firstName;
+    loggedUserDTO.lastName = up.lastName;
+    loggedUserDTO.loggedUserProfile = up;
+    getStorage.write(PrefKey.keySelectedUserDTO, loggedUserDTO.toJson());
+    getStorage.write(PrefKey.keySelectedUserProfileDTO, up.toJson());
   }
 }
