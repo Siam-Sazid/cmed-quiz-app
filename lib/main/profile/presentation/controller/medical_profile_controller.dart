@@ -449,10 +449,12 @@ class MedicalProfileController extends IProfileController {
   }
 
   bool currentMedicationInputValidator() {
-    for (var element in currentMedicationMedicineNameControllers) {
-      if(element.text.isEmpty) {
-        CMEDToastUtils.showErrorToast('error_answer_all_required_question'.tr);
-        return false;
+    if(isCurrentMedication.value == true) {
+      for (var element in currentMedicationMedicineNameControllers) {
+        if(element.text.isEmpty) {
+          CMEDToastUtils.showErrorToast('error_answer_all_required_question'.tr);
+          return false;
+        }
       }
     }
     return true;
@@ -480,26 +482,32 @@ class MedicalProfileController extends IProfileController {
   }
 
   bool injuryInputValidator() {
-    for (var element in previousInjuryDateControllers) {
-      if(element.text.isEmpty) {
-        CMEDToastUtils.showErrorToast('error_answer_all_required_question'.tr);
-        return false;
+    if(hasPreviousInjuries.value == true) {
+      for (var element in previousInjuryDateControllers) {
+        if(element.text.isEmpty) {
+          CMEDToastUtils.showErrorToast('error_answer_all_required_question'.tr);
+          return false;
+        }
+      }
+      for (var element in previousInjuryTypeControllers) {
+        if(element.text.isEmpty) {
+          CMEDToastUtils.showErrorToast('required type'.tr);
+          return false;
+        }
       }
     }
-    for (var element in previousInjuryTypeControllers) {
-      if(element.text.isEmpty) {
-        CMEDToastUtils.showErrorToast('required type'.tr);
-        return false;
-      }
-    }
+
     return true;
   }
 
   bool surgeryInputValidator() {
-    for (var element in surgeryDateControllers) {
-      if(element.text.isEmpty) {
-        CMEDToastUtils.showErrorToast('error_answer_all_required_question'.tr);
-        return false;
+    if(hasSurgeries.value == true) {
+      for (var element in surgeryDateControllers) {
+        if (element.text.isEmpty) {
+          CMEDToastUtils.showErrorToast(
+              'error_answer_all_required_question'.tr);
+          return false;
+        }
       }
     }
     return true;

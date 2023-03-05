@@ -6,6 +6,7 @@ import 'package:cmed_user_app_flutter/utils/utils.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
+import '../../../../api/all_url.dart';
 import '../../../../base/base_controller.dart';
 import '../../../../enum/gender_enum.dart';
 
@@ -29,7 +30,12 @@ abstract class IProfileController extends IBaseController {
     initUserProfile(selectedUserDTO.value.loggedUserProfile);
   }
 
-  initUserProfile(UserProfile? profile) {
+
+
+  initUserProfile(UserProfile? profile) async {
+    await repository?.receiveData(AllUrl.getCustomProfileByUserIdUrl(profile?.userId?.toInt())).then((value) {
+      profile =  value;
+    });
     genderList.clear();
     userProfile.value = profile ?? UserProfile();
     birthDate.value = userProfile.value.birthday??0;
