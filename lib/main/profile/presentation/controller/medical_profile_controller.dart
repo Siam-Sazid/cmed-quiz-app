@@ -436,7 +436,7 @@ class MedicalProfileController extends IProfileController {
     } else if(hasChronicDisability.value == true && (chronicDisabilityDurationDateController.text.isEmpty || chronicDisabilityDurationDateController.text == 'N/A')) {
       errorMesage = 'error_answer_all_required_question'.tr;
     } else if(hasChronicDisability.value == true && allDisabilities.isEmpty) {
-      errorMesage = 'error_select_disibility'.tr;
+      errorMesage = 'error_select_disability'.tr;
     }
 
     if(errorMesage.isEmpty) {
