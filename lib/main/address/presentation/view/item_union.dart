@@ -1,7 +1,9 @@
 import 'package:cmed_user_app_flutter/base/base_stateful_widget.dart';
 import 'package:cmed_user_app_flutter/main/address/domain/dto/union_dto.dart';
 import 'package:flutter/material.dart';
+import 'package:get_storage/get_storage.dart';
 
+import '../../../../prefkey/pref_key.dart';
 import '../../../../utils/color_util.dart';
 import '../../../../utils/text_utils.dart';
 
@@ -42,7 +44,9 @@ class _ItemUnionState extends State<ItemUnion> {
               child: Padding(
                 padding: const EdgeInsets.all(1.0),
                 child: Text(
-                  widget.item.nameEn ?? '',
+                  (GetStorage().read(PrefKey.keyIsEnglishLanguageSelected) ?? true
+                      ? widget.item.nameEn
+                      : widget.item.nameBn) ?? '',
                   style: CMEDTextUtils.listItemTextStyle,
                   textAlign: TextAlign.center,
                 ),
