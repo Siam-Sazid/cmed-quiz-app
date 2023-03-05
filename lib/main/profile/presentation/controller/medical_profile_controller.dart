@@ -351,7 +351,12 @@ class MedicalProfileController extends IProfileController {
         currentMedicationMedicineDoseTypeControllers.add(TextEditingController(text: element.type));
         currentMedicationMedicineDoseDateControllers.add(TextEditingController(text: CustomDateUtils.format(DateTime.now().subtract(Duration(days: element.durationTime??0)).millisecondsSinceEpoch)));
         currentMedicationMedicineNameFieldWidgetList.add(true);
-        allCurrentMedication.add('${element.medicineName}; ${element.dosage??"_"}; ${element.durationTime} days');
+        if(element.durationTime != null) {
+          allCurrentMedication.add('${element.medicineName}; ${element.dosage??"_"}; ${element.durationTime} days');
+        } else {
+          allCurrentMedication.add('${element.medicineName}; ${element.dosage??"_"}');
+        }
+
       }
     }
     if(allCurrentMedication.isEmpty) allCurrentMedication.add('no'.tr);
@@ -528,15 +533,17 @@ class MedicalProfileController extends IProfileController {
   updateAllergicProfile() async {
     if(allergyInputValidator()) {
       formKey.currentState!.save();
-      userProfileCopy.patientAllergicHistory?.food = hasAllergiesInFood.value;
-      userProfileCopy.patientAllergicHistory?.foodTypeNames = hasAllergiesInFood.value == true ? allergiesInFoodNameController.text: null;
-      userProfileCopy.patientAllergicHistory?.medicine = hasAllergiesInMedicine.value;
-      userProfileCopy.patientAllergicHistory?.medicineTypeNames = hasAllergiesInMedicine.value == true ? allergiesInMedicineNameController.text: null;
-      userProfileCopy.patientAllergicHistory?.pollen = hasAllergiesInPollen;
-      userProfileCopy.patientAllergicHistory?.dust = hasAllergiesInDust;
-      userProfileCopy.patientAllergicHistory?.mites = hasAllergiesInMites;
-      userProfileCopy.patientAllergicHistory?.other = hasAllergiesInOthers.value == true ? allergiesInOthersNameController.text: null;
+      var patientAllergicHistory = PatientAllergicHistory();
+      patientAllergicHistory.food = hasAllergiesInFood.value;
+      patientAllergicHistory.foodTypeNames = hasAllergiesInFood.value == true ? allergiesInFoodNameController.text: null;
+      patientAllergicHistory.medicine = hasAllergiesInMedicine.value;
+      patientAllergicHistory.medicineTypeNames = hasAllergiesInMedicine.value == true ? allergiesInMedicineNameController.text: null;
+      patientAllergicHistory.pollen = hasAllergiesInPollen;
+      patientAllergicHistory.dust = hasAllergiesInDust;
+      patientAllergicHistory.mites = hasAllergiesInMites;
+      patientAllergicHistory.other = hasAllergiesInOthers.value == true ? allergiesInOthersNameController.text: null;
 
+      userProfileCopy.patientAllergicHistory = patientAllergicHistory;
       updateCustomProfile();
     }
   }
@@ -692,7 +699,12 @@ class MedicalProfileController extends IProfileController {
       } else {
         userProfileCopy.drugHistoryList = [];
         for (var i = 0; i < currentMedicationMedicineNameFieldWidgetList.length; i++) {
-          var drugHistory = DrugHistory(medicineName: currentMedicationMedicineNameControllers[i].text, dosage: currentMedicationMedicineDoseTypeControllers[i].text, durationUnit: "DAY", durationTime: DateTime.now().difference(DateFormat(CustomDateUtils.DD_MMM_YYYY).parse(currentMedicationMedicineDoseDateControllers[i].text)).inDays);
+          var drugHistory;
+          if(currentMedicationMedicineDoseDateControllers[i].text.isNotEmpty) {
+            drugHistory = DrugHistory(medicineName: currentMedicationMedicineNameControllers[i].text, dosage: currentMedicationMedicineDoseTypeControllers[i].text, durationUnit: "DAY", durationTime: DateTime.now().difference(DateFormat(CustomDateUtils.DD_MMM_YYYY).parse(currentMedicationMedicineDoseDateControllers[i].text)).inDays);
+          } else {
+            drugHistory = DrugHistory(medicineName: currentMedicationMedicineNameControllers[i].text, dosage: currentMedicationMedicineDoseTypeControllers[i].text);
+          }
           userProfileCopy.drugHistoryList?.add(drugHistory);
         }
       }
@@ -780,10 +792,12 @@ class MedicalProfileController extends IProfileController {
 
   updateCustomProfile() async{
       isLoading.value = true;
+      userProfileCopy.email = null; //error if empty
       repository?.updateProfile(AllUrl.getCustomProfileByUserIdUrl(userProfileCopy.userId), userProfileCopy).then((value) => {
         isLoading.value = false,
         if (value != null && value is UserProfile) {
           userProfileCopy = value,
+          userProfile.value = value,
           _setUpdatedProfileToLocalStorage(value),
           {CMEDToastUtils.showSuccessToast('message_profile_update_successful'.tr)},
           Get.back(),

@@ -157,10 +157,12 @@ class LifeStyleProfileController extends IProfileController {
 
   updateCustomProfile({bool canBack = true}) async {
     isLoading.value = true;
+    userProfileCopy.email = null; //error if empty
     repository?.updateProfile(AllUrl.getCustomProfileByUserIdUrl(userProfileCopy.userId), userProfileCopy).then((value) => {
       isLoading.value = false,
       if (value != null && value is UserProfile) {
         userProfileCopy = value,
+        userProfile.value = value,
         _setUpdatedProfileToLocalStorage(value),
         {CMEDToastUtils.showSuccessToast('message_profile_update_successful'.tr)},
         if(canBack) Get.back(),
