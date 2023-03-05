@@ -213,12 +213,17 @@ class _PrescriptionUploadBottomSheet
                               children: [
                                 InkWell(
                                   onTap: () {
-                                    FileUtils.takePhoto(ImageSource.gallery,
-                                        (File data) {
+                                    // FileUtils.takePhoto(ImageSource.gallery, (File data) {
+                                    //   selectedFile = data;
+                                    //   setState(() {
+                                    //     debugPrint("selectedFile from gallery:${selectedFile?.path}");
+                                    //   });
+                                    // });
+
+                                    FileUtils.takeFile(sizeLimitInMB: 10, onFileSelect: (File data) {
                                       selectedFile = data;
                                       setState(() {
-                                        debugPrint(
-                                            "selectedFile from gallery:${selectedFile?.path}");
+                                        debugPrint("selectedFile from gallery:${selectedFile?.path}");
                                       });
                                     });
                                   },
@@ -257,10 +262,10 @@ class _PrescriptionUploadBottomSheet
                                     child: Card(
                                       child: Padding(
                                         padding: const EdgeInsets.all(4.0),
-                                        child: Image.file(
+                                        child: selectedFile != null && FileUtils.isImage(selectedFile!) ? Image.file(
                                           selectedFile ?? File(''),
                                           height: 56,
-                                        ),
+                                        ): const Icon(Icons.file_copy_rounded),
                                       ),
                                     )),
                               ],
