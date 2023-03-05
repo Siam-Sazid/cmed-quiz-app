@@ -1,7 +1,9 @@
 import 'dart:io';
 
 import 'package:android_path_provider/android_path_provider.dart';
+import 'package:cmed_user_app_flutter/utils/toast_utils.dart';
 import 'package:device_info_plus/device_info_plus.dart';
+import 'package:file_picker/file_picker.dart';
 import 'package:flutter_native_image/flutter_native_image.dart';
 import 'package:http_parser/http_parser.dart';
 import 'package:image_picker/image_picker.dart';
@@ -37,6 +39,44 @@ class FileUtils {
       // }
     }
   }
+
+  static void takeFile({List<String>? allowedExtensions, required double sizeLimitInMB, required Function onFileSelect}) async {
+    FilePickerResult? pickedFile = await FilePicker.platform.pickFiles(
+      type: FileType.custom, allowedExtensions: allowedExtensions??['jpg', 'png','jpeg', 'pdf']
+    );
+
+    if (pickedFile != null) {
+      File file = File(pickedFile.files.single.path!);
+
+      int sizeInBytes = file.lengthSync();
+      double sizeInMb = sizeInBytes / (1024 * 1024);
+      print(sizeInMb);
+      if (sizeInMb <= sizeLimitInMB){
+        onFileSelect(file) ;
+      }
+    }
+  }
+
+  static bool isImage(File f) {
+    String? mime = lookupMimeType(f.path);
+    String? fileType;
+    String? mimeType;
+    try {
+      if (mime != null) {
+        fileType = mime.split("/")[0];
+        mimeType = mime.split("/")[1];
+      }
+      if (mimeType == null || fileType == null) {
+        return false;
+      } else {
+        return fileType == "image";
+      }
+    } catch (e) {
+      return false;
+    }
+  }
+
+
 
   static Future<File> _compressFile(File file) async {
     try {
