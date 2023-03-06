@@ -254,6 +254,7 @@ class CMEDRightDrawer extends GetView<HomeController> {
     FirebaseMessaging.instance.deleteToken();
     getStorage?.write(PrefKey.keyIsLoggedIn, false);
     getStorage?.write(PrefKey.keyAccessToken, '');
+    getStorage?.write(PrefKey.keyFamilyMemberList, null);
     getStorage?.write(PrefKey.keyRefreshToken, '');
     getStorage?.remove(PrefKey.keyLoggedUserDTO);
     getStorage?.remove(PrefKey.keySelectedUserProfileDTO);
