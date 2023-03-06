@@ -3,7 +3,6 @@ import 'dart:io';
 import 'package:cmed_user_app_flutter/base/base_stateful_widget.dart';
 import 'package:cmed_user_app_flutter/utils/toast_utils.dart';
 import 'package:cmed_user_app_flutter/widget/cmed_text_field.dart';
-
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/svg.dart';
@@ -13,7 +12,6 @@ import 'package:image_picker/image_picker.dart';
 
 import '../../enum/file_upload_enum.dart';
 import '../../main/fileloader/domain/lab_report_prescriptionn_upload_request_dto.dart';
-import '../../main/healthrecord/domain/dto/lab_report_dto.dart';
 import '../../utils/color_util.dart';
 import '../../utils/date_utils.dart';
 import '../../utils/file_utils.dart';
@@ -29,7 +27,8 @@ class LabReportUploadBottomSheet extends BaseStatefulWidget {
   }) : super(key: key);
 
   @override
-  State<LabReportUploadBottomSheet> createState() => _LabReportUploadBottomSheet();
+  State<LabReportUploadBottomSheet> createState() =>
+      _LabReportUploadBottomSheet();
 }
 
 class _LabReportUploadBottomSheet extends State<LabReportUploadBottomSheet> {
@@ -44,7 +43,7 @@ class _LabReportUploadBottomSheet extends State<LabReportUploadBottomSheet> {
   @override
   Widget build(BuildContext context) {
     return GestureDetector(
-      onTap: (){
+      onTap: () {
         FocusScope.of(context).requestFocus(FocusNode());
       },
       child: Container(
@@ -60,11 +59,14 @@ class _LabReportUploadBottomSheet extends State<LabReportUploadBottomSheet> {
               child: Row(
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 children: [
-                   Expanded(
+                  Expanded(
                     child: Text(
                       textAlign: TextAlign.center,
                       'label_description'.tr,
-                      style: const TextStyle(color: CMEDColor.primaryColor, fontSize: 16, fontWeight: FontWeight.bold),
+                      style: const TextStyle(
+                          color: CMEDColor.primaryColor,
+                          fontSize: 16,
+                          fontWeight: FontWeight.bold),
                     ),
                   ),
                   InkWell(
@@ -88,7 +90,8 @@ class _LabReportUploadBottomSheet extends State<LabReportUploadBottomSheet> {
                 autovalidateMode: AutovalidateMode.onUserInteraction,
                 child: SingleChildScrollView(
                   child: Padding(
-                    padding: const EdgeInsets.symmetric(horizontal: 8.0, vertical: 12.0),
+                    padding: const EdgeInsets.symmetric(
+                        horizontal: 8.0, vertical: 12.0),
                     child: Card(
                       child: Column(
                         children: [
@@ -96,7 +99,8 @@ class _LabReportUploadBottomSheet extends State<LabReportUploadBottomSheet> {
                             height: 12,
                           ),
                           Padding(
-                            padding: const EdgeInsets.symmetric(horizontal: 16.0, vertical: 0.0),
+                            padding: const EdgeInsets.symmetric(
+                                horizontal: 16.0, vertical: 0.0),
                             child: Row(
                               mainAxisAlignment: MainAxisAlignment.start,
                               crossAxisAlignment: CrossAxisAlignment.start,
@@ -104,13 +108,17 @@ class _LabReportUploadBottomSheet extends State<LabReportUploadBottomSheet> {
                                 Text(
                                   'label_test_name'.tr,
                                   textAlign: TextAlign.center,
-                                  style: const TextStyle(color: CMEDColor.blackColor, fontSize: 14, fontWeight: FontWeight.w500),
+                                  style: const TextStyle(
+                                      color: CMEDColor.blackColor,
+                                      fontSize: 14,
+                                      fontWeight: FontWeight.w500),
                                 ),
                               ],
                             ),
                           ),
                           Padding(
-                            padding: const EdgeInsets.symmetric(horizontal: 16.0, vertical: 0.0),
+                            padding: const EdgeInsets.symmetric(
+                                horizontal: 16.0, vertical: 0.0),
                             child: CMEDTextField(
                               textEditingController: testNameController,
                               'label_enter_report_name'.tr,
@@ -123,20 +131,25 @@ class _LabReportUploadBottomSheet extends State<LabReportUploadBottomSheet> {
                             ),
                           ),
                           Padding(
-                            padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 0.0),
+                            padding: const EdgeInsets.symmetric(
+                                horizontal: 16, vertical: 0.0),
                             child: Row(
                               mainAxisAlignment: MainAxisAlignment.start,
                               crossAxisAlignment: CrossAxisAlignment.start,
                               children: [
                                 Text(
                                   'label_lab_hospital_name'.tr,
-                                  style: const TextStyle(color: CMEDColor.blackColor, fontSize: 14, fontWeight: FontWeight.w500),
+                                  style: const TextStyle(
+                                      color: CMEDColor.blackColor,
+                                      fontSize: 14,
+                                      fontWeight: FontWeight.w500),
                                 ),
                               ],
                             ),
                           ),
                           Padding(
-                            padding: const EdgeInsets.symmetric(horizontal: 16.0, vertical: 0.0),
+                            padding: const EdgeInsets.symmetric(
+                                horizontal: 16.0, vertical: 0.0),
                             child: CMEDTextField(
                               textEditingController: labNameController,
                               'label_enter_lab_hospital_name'.tr,
@@ -149,14 +162,18 @@ class _LabReportUploadBottomSheet extends State<LabReportUploadBottomSheet> {
                             ),
                           ),
                           Padding(
-                            padding: const EdgeInsets.symmetric(horizontal: 16.0, vertical: 2.0),
+                            padding: const EdgeInsets.symmetric(
+                                horizontal: 16.0, vertical: 2.0),
                             child: Row(
                               mainAxisAlignment: MainAxisAlignment.start,
                               crossAxisAlignment: CrossAxisAlignment.start,
                               children: [
                                 Text(
                                   'label_date_of_test_completion'.tr,
-                                  style: const TextStyle(color: CMEDColor.blackColor, fontSize: 14, fontWeight: FontWeight.w500),
+                                  style: const TextStyle(
+                                      color: CMEDColor.blackColor,
+                                      fontSize: 14,
+                                      fontWeight: FontWeight.w500),
                                 ),
                               ],
                             ),
@@ -165,10 +182,13 @@ class _LabReportUploadBottomSheet extends State<LabReportUploadBottomSheet> {
                             height: 4,
                           ),
                           Padding(
-                            padding: const EdgeInsets.symmetric(horizontal: 16.0, vertical: 0.0),
+                            padding: const EdgeInsets.symmetric(
+                                horizontal: 16.0, vertical: 0.0),
                             child: CMEDBirthDatePicker(
-                              title: CustomDateUtils.format(selectedDate.value.millisecondsSinceEpoch),
-                              hint: CustomDateUtils.format(selectedDate.value.millisecondsSinceEpoch),
+                              title: CustomDateUtils.format(
+                                  selectedDate.value.millisecondsSinceEpoch),
+                              hint: CustomDateUtils.format(
+                                  selectedDate.value.millisecondsSinceEpoch),
                               isShowCurrentDate: true,
                               onDateSelect: (DateTime date) {
                                 selectedDate.value = date;
@@ -180,19 +200,30 @@ class _LabReportUploadBottomSheet extends State<LabReportUploadBottomSheet> {
                             height: 12,
                           ),
                           Padding(
-                            padding: const EdgeInsets.symmetric(horizontal: 16.0, vertical: 0),
+                            padding: const EdgeInsets.symmetric(
+                                horizontal: 16.0, vertical: 0),
                             child: Row(
                               mainAxisAlignment: MainAxisAlignment.center,
                               crossAxisAlignment: CrossAxisAlignment.center,
                               children: [
                                 InkWell(
                                   onTap: () {
-                                    FileUtils.takePhoto(ImageSource.gallery, (File data) {
-                                      selectedFile = data;
-                                      setState(() {
-                                        debugPrint("selectedFile from gallery:${selectedFile?.path}");
-                                      });
-                                    });
+                                    // FileUtils.takePhoto(ImageSource.gallery, (File data) {
+                                    //   selectedFile = data;
+                                    //   setState(() {
+                                    //     debugPrint("selectedFile from gallery:${selectedFile?.path}");
+                                    //   });
+                                    // });
+
+                                    FileUtils.takeFile(
+                                        sizeLimitInMB: 10,
+                                        onFileSelect: (File data) {
+                                          selectedFile = data;
+                                          setState(() {
+                                            debugPrint(
+                                                "selectedFile from gallery:${selectedFile?.path}");
+                                          });
+                                        });
                                   },
                                   child: SvgPicture.asset(
                                     width: 48.0,
@@ -204,10 +235,12 @@ class _LabReportUploadBottomSheet extends State<LabReportUploadBottomSheet> {
                                 ),
                                 InkWell(
                                   onTap: () {
-                                    FileUtils.takePhoto(ImageSource.camera, (File data) {
+                                    FileUtils.takePhoto(ImageSource.camera,
+                                        (File data) {
                                       selectedFile = data;
                                       setState(() {
-                                        debugPrint("selectedFile from camera:${selectedFile?.path}");
+                                        debugPrint(
+                                            "selectedFile from camera:${selectedFile?.path}");
                                       });
                                     });
                                   },
@@ -227,10 +260,14 @@ class _LabReportUploadBottomSheet extends State<LabReportUploadBottomSheet> {
                                     child: Card(
                                       child: Padding(
                                         padding: const EdgeInsets.all(4.0),
-                                        child: Image.file(
-                                          selectedFile ?? File(''),
-                                          height: 56,
-                                        ),
+                                        child: selectedFile != null &&
+                                                FileUtils.isImage(selectedFile!)
+                                            ? Image.file(
+                                                selectedFile ?? File(''),
+                                                height: 56,
+                                              )
+                                            : const Icon(
+                                                Icons.file_copy_rounded),
                                       ),
                                     )),
                               ],
@@ -252,7 +289,8 @@ class _LabReportUploadBottomSheet extends State<LabReportUploadBottomSheet> {
             Visibility(
               visible: true,
               child: Padding(
-                padding: const EdgeInsets.symmetric(vertical: 12.0, horizontal: 12.0),
+                padding: const EdgeInsets.symmetric(
+                    vertical: 12.0, horizontal: 12.0),
                 child: Row(
                   children: [
                     Expanded(
@@ -262,11 +300,12 @@ class _LabReportUploadBottomSheet extends State<LabReportUploadBottomSheet> {
                           final isValid = formKey.currentState!.validate();
                           if (!isValid) return;
                           formKey.currentState!.save();
-                          if(selectedFile==null){
-                            CMEDToastUtils.showErrorToast('label_select_file'.tr);
+                          if (selectedFile == null) {
+                            CMEDToastUtils.showErrorToast(
+                                'label_select_file'.tr);
                             return;
                           }
-                          if(widget.onUploadClick!=null){
+                          if (widget.onUploadClick != null) {
                             widget.onUploadClick!(getFormData());
                           }
                           Get.back();
@@ -286,22 +325,19 @@ class _LabReportUploadBottomSheet extends State<LabReportUploadBottomSheet> {
     );
   }
 
-
-
   LabReportPrescriptionUploadRequestDTO? getFormData() {
     if (selectedFile == null) return null;
     return LabReportPrescriptionUploadRequestDTO(
         file: selectedFile,
-        name:  FileUtils.getFileNameFromFile(selectedFile),
+        name: FileUtils.getFileNameFromFile(selectedFile),
         reportName: testNameController.value.text,
         labName: labNameController.value.text,
         reportDate: selectedDate.value.millisecondsSinceEpoch,
         fileType: FileUploadEnum.LAB_REPORT.name);
   }
 
-
   String? validateField(String? value) {
-    if(value == null) return 'error_message_empty_field'.tr;
+    if (value == null) return 'error_message_empty_field'.tr;
     if (value.trim().isEmpty) {
       return 'error_message_empty_field'.tr;
     }
