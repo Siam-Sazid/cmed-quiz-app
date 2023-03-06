@@ -118,7 +118,6 @@ class AddressDetails {
     String? divisionName = '${getStorage.read(PrefKey.keyIsEnglishLanguageSelected) ?? true ? division?.nameEn : division?.nameBn}';
 
     String? address = "$unionName $thanaName $districtName $divisionName".replaceAll("null,", "").replaceAll(", ,", ",").trim();
-
     return address.trim();
   }
 }

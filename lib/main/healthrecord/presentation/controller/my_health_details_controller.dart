@@ -30,6 +30,8 @@ class MyHealthDetailsController extends IBaseController {
   var spotData2 = <FlSpot>[].obs;
   var spotDates = <int, int>{}.obs;
 
+  var tag = "".obs;
+
   final IScreeningReportBaseRepository screeningReportRepository;
 
   MyHealthDetailsController(this.repository, this.screeningReportRepository);
@@ -55,6 +57,7 @@ class MyHealthDetailsController extends IBaseController {
   getScreeningReports({fromDate, toDate, String? timePeriod}) {
     if (isLoading.isTrue) return;
     isLoading.value = true;
+    tag.value = timePeriod ?? "";
     screeningReportRepository
         .receiveData(AllUrl.getMeasurementsByTypeUrl(
             selectedUserDTO.value.loggedUserProfile?.userId ?? 0,
@@ -66,7 +69,7 @@ class MyHealthDetailsController extends IBaseController {
         .then((value) {
       screeningReportList.clear();
       screeningReportList.value = value;
-      if (timePeriod != null) {
+      if (timePeriod != null && timePeriod.isNotEmpty) {
         screeningReportList.value = screeningReportList
             .where(
                 (p) => (p as MeasurementDTO).tag?.toUpperCase() == timePeriod)

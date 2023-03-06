@@ -173,7 +173,7 @@ class HomeController extends ManageFamilyMemberController {
       companyDropdownList.clear();
       for (CompanyDTO c in list) {
         companyDropdownList
-            .add(MasterDataDTO(value: c.companyUserId, labelEn: c.companyName));
+            .add(MasterDataDTO(value: c.companyUserId, labelEn: c.companyName, labelBn: c.companyName));
       }
     }
   }

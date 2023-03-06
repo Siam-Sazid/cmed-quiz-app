@@ -3,6 +3,9 @@ import 'package:cmed_user_app_flutter/utils/color_util.dart';
 import 'package:dropdown_button2/dropdown_button2.dart';
 import 'package:flutter/material.dart';
 
+import '../main/sidemenu/menu_dashboard_page.dart';
+import '../prefkey/pref_key.dart';
+
 class CMEDDropdownWidget extends StatefulWidget {
   final String? dropdownTitle;
   final List<MasterDataDTO> items;
@@ -39,7 +42,7 @@ class _CMEDDropdownWidgetState extends State<CMEDDropdownWidget> {
                 .map((item) => DropdownMenuItem<MasterDataDTO>(
                       value: item,
                       child: Text(
-                        item.labelEn ?? '',
+                        getStorage.read(PrefKey.keyIsEnglishLanguageSelected)??true ? item.labelEn ?? '' : item.labelBn ?? '',
                         style: const TextStyle(
                           fontSize: 14,
                         ),
