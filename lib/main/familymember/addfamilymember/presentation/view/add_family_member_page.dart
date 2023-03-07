@@ -186,6 +186,7 @@ class AddFamilyMemberPage extends GetView<AddFamilyMemberController> {
                                   )),
                               Obx(() {
                                 if (controller.isUserFound.value && controller.hasCMEDAccount.value == 1) {
+                                  controller.isUserFound.value = false;
                                   Future.delayed(Duration.zero, () async {
                                     CMEDDialogs.showDoubleButtonDialog('${controller.memberName.toString()} ${'label_x_will_be_added_as_family_member'.tr}',
                                         centerImageUrl: 'assets/images/familymember/ic_family.svg', onPositiveButtonClick: () => {controller.getFamilyMemberOTP()});
