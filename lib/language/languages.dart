@@ -421,6 +421,8 @@ class Languages extends Translations {
           'message_address_add_failed': 'Address add fail. Please check your internet connection and try again.',
           'message_address_add_successful': 'Address add successful.',
           'label_x_will_be_added_as_family_member': 'will be added as a family member.',
+
+          'sorry_this_feature_is_not_available_for_you': 'Sorry, this feature is not available for you',
         },
         'bn_BD': {
           'greeting': 'হ্যালো',
@@ -846,6 +848,8 @@ class Languages extends Translations {
           'message_address_add_failed': 'ঠিকানা যোগ করা ব্যর্থ হয়েছে। আপনার ইন্টারনেট সংযোগ পরীক্ষা করুন এবং আবার চেষ্টা করুন।',
           'message_address_add_successful': 'ঠিকানা যোগ সফল হয়েছে।',
           'label_x_will_be_added_as_family_member': 'কে আপনার পরিবারের সদস্য হিসেবে যোগ করা হবে।',
+
+          'sorry_this_feature_is_not_available_for_you': 'দুঃখিত, এই সেবাটি আপনার জন্য উপলব্ধ নয় ৷',
 
         },
       };
