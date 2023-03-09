@@ -3,10 +3,12 @@ import 'dart:io';
 import 'dart:math';
 
 import 'package:cmed_user_app_flutter/main/notification/domain/dto/notification_dto.dart';
+import 'package:cmed_user_app_flutter/main/notification/presentation/view/notification_details.dart' as n;
 import 'package:firebase_messaging/firebase_messaging.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_local_notifications/flutter_local_notifications.dart';
+import 'package:get/get.dart';
 import 'package:http/http.dart' as http;
 
 /// Message route arguments.
@@ -32,6 +34,21 @@ void processNotification(RemoteMessage message) {
     titleIconUrl: message.data['imageUrl'],
   );
   showFlutterNotification(notification);
+}
+
+void handleRedirection(RemoteMessage message) {
+  debugPrint(message.data.toString());
+
+  var notification = NotificationDTO(
+    id: getId(message),
+    title: message.data['TITLE'],
+    description: message.data['BODY'],
+    type: message.data['TRIGGER'],
+    titleIconUrl: message.data['imageUrl'],
+  );
+
+  Get.toNamed(n.NotificationDetails.PATH);
+
 }
 
 getId(RemoteMessage message) {
