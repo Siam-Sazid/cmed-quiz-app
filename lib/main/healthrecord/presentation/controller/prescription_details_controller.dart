@@ -26,6 +26,7 @@ class PrescriptionDetailsController extends IBaseController {
   var noDataAvailable = false.obs;
 
   late String _localPath;
+  int fileCount = 0;
   final ReceivePort _port = ReceivePort();
 
   final IPrescriptionBaseRepository repository;
@@ -60,7 +61,18 @@ class PrescriptionDetailsController extends IBaseController {
     if (!hasExisted) {
       await savedDir.create();
     }
+    getCount();
     getFile();
+  }
+
+  void getCount() {
+    var file = File("$_localPath/${_getFileName()}");
+    if (file.existsSync()) {
+      fileCount++;
+      getCount();
+    } else {
+      return;
+    }
   }
 
   Future<void> getFile() async {
@@ -106,15 +118,23 @@ class PrescriptionDetailsController extends IBaseController {
   }
 
   String _getFileName() {
-    var n = prescription.value.patientName?.replaceAll("MD", "").replaceAll("Md", "");
+    var n = prescription.value.patientName
+        ?.replaceAll("MD", "")
+        .replaceAll("Md", "");
     var split = n?.split(" ");
     var name = split?[0];
-    if((split?.length??0)  >= 2 && (split?[1].length??0) <= 4) {
+    if ((split?.length ?? 0) >= 2 && (split?[1].length ?? 0) <= 4) {
       name = "${name}_${split?[1]}";
     }
-    return "${(name?.length??0) > 10 ? "p_" : "prescription_" }${prescription.value.id}_${name?.replaceAll('.', '')}_${CustomDateUtils.format(prescription.value.createdAt, format: CustomDateUtils.DD_MM_YYYY).replaceAll(" ", "_")}.pdf"
-        .replaceAll('null', '')
-        .replaceAll("__", "_");
+    if (fileCount > 0) {
+      return "${(name?.length ?? 0) > 10 ? "p_" : "prescription_"}${prescription.value.id}_${name?.replaceAll('.', '')}_${CustomDateUtils.format(prescription.value.createdAt, format: CustomDateUtils.DD_MM_YYYY).replaceAll(" ", "_")}($fileCount).pdf"
+          .replaceAll('null', '')
+          .replaceAll("__", "_");
+    } else {
+      return "${(name?.length ?? 0) > 10 ? "p_" : "prescription_"}${prescription.value.id}_${name?.replaceAll('.', '')}_${CustomDateUtils.format(prescription.value.createdAt, format: CustomDateUtils.DD_MM_YYYY).replaceAll(" ", "_")}.pdf"
+          .replaceAll('null', '')
+          .replaceAll("__", "_");
+    }
   }
 
   @pragma('vm:entry-point')
