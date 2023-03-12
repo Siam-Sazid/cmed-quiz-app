@@ -54,6 +54,7 @@
         android:requestLegacyExternalStorage="true"
         android:icon="@mipmap/ic_launcher_round"
         android:roundIcon="@mipmap/ic_launcher_round"
+        android:allowBackup="false"
         android:label="SuSastho"
         android:name="${applicationName}">
         <activity
