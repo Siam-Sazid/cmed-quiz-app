@@ -133,4 +133,25 @@ class MyHealthDetailsController extends IBaseController {
       return 1.0;
     }
   }
+
+  getTouchData(LineBarSpot spot) {
+    var measurement = screeningReportList.reversed.toList()[spot.spotIndex] as MeasurementDTO;
+    if(isBP.isTrue) {
+      return "${measurement.getValue1()}/${measurement.getValue2()}\n${CustomDateUtils.format(measurement.measuredAt ?? 0, format: CustomDateUtils.DD_MMM_YYYY_HH_MM_A)}";
+    } else {
+      return "${spot.y}\n${CustomDateUtils.format(measurement.measuredAt ?? 0, format: CustomDateUtils.DD_MMM_YYYY_HH_MM_A)}";
+    }
+  }
+
+  getDotColor(int index) {
+
+    var measurement = screeningReportList.reversed.toList()[index] as MeasurementDTO;
+
+    if(measurement.result?.colorCode != null) {
+      return Color(int.parse("0xff${measurement.result?.colorCode?.replaceAll("#", "")}"));
+    } else {
+      return null;
+    }
+
+  }
 }

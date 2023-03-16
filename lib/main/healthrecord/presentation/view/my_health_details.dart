@@ -102,6 +102,11 @@ class MyHealthDetails extends GetView<MyHealthDetailsController> {
                     child: Obx(() => Visibility(
                           visible: controller.isNoDataAvailable.isFalse,
                           child: LineChart(LineChartData(
+                            lineTouchData: LineTouchData(touchTooltipData: LineTouchTooltipData(getTooltipItems: (touchedSpots){
+                              return touchedSpots.map((touchedSpot) {
+                                return LineTooltipItem('${controller.getTouchData(touchedSpot)}', const TextStyle(color: Colors.amber));
+                              }).toList();
+                            })),
                             gridData: FlGridData(
                               show: true,
                               getDrawingHorizontalLine: (value) {
@@ -139,6 +144,14 @@ class MyHealthDetails extends GetView<MyHealthDetailsController> {
                                 barWidth: 2,
                                 isStrokeCapRound: true,
                                 dotData: FlDotData(
+                                  getDotPainter: (spot, percent, barData, index){
+                                    return FlDotCirclePainter(
+                                      radius: 5.5,
+                                      color: controller.getDotColor(index) ?? gradientColors[0],
+                                      strokeWidth: 2,
+                                      strokeColor: Colors.white,
+                                    );
+                                  },
                                   show: true,
                                 ),
                                 belowBarData: controller.isBP.isTrue
@@ -162,6 +175,14 @@ class MyHealthDetails extends GetView<MyHealthDetailsController> {
                                 barWidth: 2,
                                 isStrokeCapRound: true,
                                 dotData: FlDotData(
+                                  getDotPainter: (spot, percent, barData, index){
+                                    return FlDotCirclePainter(
+                                      radius: 5.5,
+                                      color: controller.getDotColor(index) ?? gradientColors[0],
+                                      strokeWidth: 2,
+                                      strokeColor: Colors.white,
+                                    );
+                                  },
                                   show: true,
                                 ),
                                 belowBarData: BarAreaData(
@@ -170,6 +191,7 @@ class MyHealthDetails extends GetView<MyHealthDetailsController> {
                                   color: const Color(0x00aa4cfc),
                                 ),
                                 spots: controller.spotData2,
+
                               )
                             ],
                             minX: 0,
