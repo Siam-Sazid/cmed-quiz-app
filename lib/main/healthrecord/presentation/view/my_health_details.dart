@@ -3,7 +3,6 @@ import 'package:cmed_user_app_flutter/utils/color_util.dart';
 import 'package:fl_chart/fl_chart.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-import 'package:get_storage/get_storage.dart';
 
 import '../../../../utils/date_utils.dart';
 import '../../../../utils/text_utils.dart';
@@ -74,17 +73,19 @@ class MyHealthDetails extends GetView<MyHealthDetailsController> {
                     Expanded(
                         child: CMEDDropdownWidget([
                       MasterDataDTO(labelEn: 'All', labelBn: 'সকল', id: null),
-                          MasterDataDTO(labelEn: 'Random', labelBn: 'যেকোনো সময়', id: 9),
-                          MasterDataDTO(labelEn: 'Fasting', labelBn: 'খালি পেটে', id: 10),
-                          MasterDataDTO(labelEn: 'OGTT', labelBn: 'ওজিটিটি', id: 11)
-                        ], dropdownTitle: 'label_all'.tr,
-                            onItemSelected: (data) {
-                          var d = data as MasterDataDTO;
+                      MasterDataDTO(
+                          labelEn: 'Random', labelBn: 'যেকোনো সময়', id: 9),
+                      MasterDataDTO(
+                          labelEn: 'Fasting', labelBn: 'খালি পেটে', id: 10),
+                      MasterDataDTO(labelEn: 'OGTT', labelBn: 'ওজিটিটি', id: 11)
+                    ], dropdownTitle: 'label_all'.tr, onItemSelected: (data) {
+                      var d = data as MasterDataDTO;
                       controller.getScreeningReports(
                           fromDate: controller.fromDate.millisecondsSinceEpoch,
                           toDate: controller.toDate.millisecondsSinceEpoch,
-                          timePeriod: d.id == null ? null : d.labelEn?.toString().toUpperCase()
-                      );
+                          timePeriod: d.id == null
+                              ? null
+                              : d.labelEn?.toString().toUpperCase());
                     })),
                   ],
                 ),
@@ -102,9 +103,18 @@ class MyHealthDetails extends GetView<MyHealthDetailsController> {
                     child: Obx(() => Visibility(
                           visible: controller.isNoDataAvailable.isFalse,
                           child: LineChart(LineChartData(
-                            lineTouchData: LineTouchData(touchTooltipData: LineTouchTooltipData(getTooltipItems: (touchedSpots){
+                            lineTouchData: LineTouchData(touchTooltipData:
+                                LineTouchTooltipData(
+                                    getTooltipItems: (touchedSpots) {
                               return touchedSpots.map((touchedSpot) {
-                                return LineTooltipItem('${controller.getTouchData(touchedSpot)}', const TextStyle(color: Colors.amber));
+                                if (controller.isBP.isTrue &&
+                                    touchedSpot.barIndex == 1) {
+                                  return null;
+                                } else {
+                                  return LineTooltipItem(
+                                      '${controller.getTouchData(touchedSpot)}',
+                                      const TextStyle(color: Colors.amber));
+                                }
                               }).toList();
                             })),
                             gridData: FlGridData(
@@ -144,10 +154,12 @@ class MyHealthDetails extends GetView<MyHealthDetailsController> {
                                 barWidth: 2,
                                 isStrokeCapRound: true,
                                 dotData: FlDotData(
-                                  getDotPainter: (spot, percent, barData, index){
+                                  getDotPainter:
+                                      (spot, percent, barData, index) {
                                     return FlDotCirclePainter(
                                       radius: 5.5,
-                                      color: controller.getDotColor(index) ?? gradientColors[0],
+                                      color: controller.getDotColor(index) ??
+                                          gradientColors[0],
                                       strokeWidth: 2,
                                       strokeColor: Colors.white,
                                     );
@@ -175,10 +187,12 @@ class MyHealthDetails extends GetView<MyHealthDetailsController> {
                                 barWidth: 2,
                                 isStrokeCapRound: true,
                                 dotData: FlDotData(
-                                  getDotPainter: (spot, percent, barData, index){
+                                  getDotPainter:
+                                      (spot, percent, barData, index) {
                                     return FlDotCirclePainter(
                                       radius: 5.5,
-                                      color: controller.getDotColor(index) ?? gradientColors[0],
+                                      color: controller.getDotColor(index) ??
+                                          gradientColors[0],
                                       strokeWidth: 2,
                                       strokeColor: Colors.white,
                                     );
@@ -191,7 +205,6 @@ class MyHealthDetails extends GetView<MyHealthDetailsController> {
                                   color: const Color(0x00aa4cfc),
                                 ),
                                 spots: controller.spotData2,
-
                               )
                             ],
                             minX: 0,
