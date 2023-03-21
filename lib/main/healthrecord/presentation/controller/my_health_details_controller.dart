@@ -148,9 +148,9 @@ class MyHealthDetailsController extends IBaseController {
   getTouchData(LineBarSpot spot) {
     var measurement = screeningReportList.reversed.toList()[spot.spotIndex] as MeasurementDTO;
     if(isBP.isTrue) {
-      return "${measurement.getValue1()}/${measurement.getValue2()}\n${measurement.result?.status}\n${CustomDateUtils.format(measurement.measuredAt ?? 0, format: CustomDateUtils.DD_MMM_YYYY_n_HH_MM_A)}";
+      return "${measurement.getValue1()}/${measurement.getValue2()}\n${CustomDateUtils.format(measurement.measuredAt ?? 0, format: CustomDateUtils.DD_MMM_YYYY_n_HH_MM_A)}";
     } else {
-      return "${spot.y}\n${measurement.result?.status}\n${CustomDateUtils.format(measurement.measuredAt ?? 0, format: CustomDateUtils.DD_MMM_YYYY_n_HH_MM_A)}";
+      return "${spot.y}\n${CustomDateUtils.format(measurement.measuredAt ?? 0, format: CustomDateUtils.DD_MMM_YYYY_n_HH_MM_A)}";
     }
   }
 
