@@ -11,6 +11,7 @@ import '../../../../widget/cmed_from_to_date_picker.dart';
 import '../../../../widget/cmed_header_with_back.dart';
 import '../../../masterdata/domain/dto/master_data_dto.dart';
 import '../controller/my_health_details_controller.dart';
+import 'item_indicator.dart';
 
 class MyHealthDetails extends GetView<MyHealthDetailsController> {
   static String PATH = '/my_health_details';
@@ -113,7 +114,8 @@ class MyHealthDetails extends GetView<MyHealthDetailsController> {
                                 } else {
                                   return LineTooltipItem(
                                       '${controller.getTouchData(touchedSpot)}',
-                                      const TextStyle(color: Colors.amber));
+                                      CMEDTextUtils.labelTextStyle
+                                          .copyWith(color: Colors.amber));
                                 }
                               }).toList();
                             })),
@@ -305,6 +307,106 @@ class MyHealthDetails extends GetView<MyHealthDetailsController> {
                   ),
                 ),
               ),
+              Card(
+                child: Padding(
+                  padding: const EdgeInsets.only(
+                      top: 8.0, left: 8.0, right: 8.0, bottom: 16.0),
+                  child: Row(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Expanded(
+                          child: Column(
+                        children: [
+                          Visibility(
+                              visible: controller.isSPO2.isTrue ||
+                                  controller.isTEMP.isTrue,
+                              child: ItemIndicator(
+                                  'label_very_low'.tr, CMEDColor.colorVeryLow)),
+                          Visibility(
+                              visible: controller.isBP.isTrue ||
+                                  controller.isGLU.isTrue ||
+                                  controller.isSPO2.isTrue ||
+                                  controller.isPULSE.isTrue ||
+                                  controller.isTEMP.isTrue,
+                              child: ItemIndicator(
+                                  'label_low'.tr, CMEDColor.colorLow)),
+                          Visibility(
+                              visible: controller.isBMI.isTrue,
+                              child: ItemIndicator(
+                                  'label_underweight'.tr, CMEDColor.colorLow)),
+                          Visibility(
+                              visible: controller.isMUAC.isFalse,
+                              child: ItemIndicator(
+                                  'label_normal'.tr, CMEDColor.colorNormal)),
+                          Visibility(
+                              visible: controller.isBP.isTrue,
+                              child: ItemIndicator('label_high_normal'.tr,
+                                  CMEDColor.colorHighNormal)),
+                        ],
+                      )),
+                      Expanded(
+                          child: Column(
+                        children: [
+                          Visibility(
+                              visible: controller.isGLU.isTrue,
+                              child: ItemIndicator(
+                                  'label_pre_diabetic'.tr, CMEDColor.colorLow)),
+                          Visibility(
+                              visible: controller.isBMI.isTrue,
+                              child: ItemIndicator('label_overweight'.tr,
+                                  CMEDColor.colorModerate)),
+                          Visibility(
+                              visible: controller.isGLU.isTrue,
+                              child: ItemIndicator('label_diabetic'.tr,
+                                  CMEDColor.colorModerate)),
+                          Visibility(
+                              visible: controller.isBMI.isTrue,
+                              child: ItemIndicator(
+                                  'label_obese'.tr, CMEDColor.colorModerate)),
+                          Visibility(
+                              visible: controller.isBMI.isTrue,
+                              child: ItemIndicator('label_highly_obese'.tr,
+                                  CMEDColor.colorSevere)),
+                          Visibility(
+                              visible: controller.isTEMP.isTrue,
+                              child: ItemIndicator(
+                                  'label_high'.tr, CMEDColor.colorLow)),
+                          Visibility(
+                              visible: controller.isBP.isTrue,
+                              child: ItemIndicator(
+                                  'label_mild'.tr, CMEDColor.colorMild)),
+                          Visibility(
+                              visible: controller.isBP.isTrue,
+                              child: ItemIndicator('label_moderate'.tr,
+                                  CMEDColor.colorModerate)),
+                          Visibility(
+                              visible: controller.isPULSE.isTrue,
+                              child: ItemIndicator('label_high'.tr,
+                                  CMEDColor.colorModerate, gradient: CMEDColor.yellowRedGradient,)),
+                          Visibility(
+                              visible: controller.isBP.isTrue,
+                              child: ItemIndicator(
+                                  'label_severe'.tr, CMEDColor.colorSevere)),
+                          Visibility(
+                              visible: controller.isTEMP.isTrue,
+                              child: ItemIndicator('label_very_high'.tr,
+                                  CMEDColor.colorModerate)),
+                          Visibility(
+                              visible: controller.isMUAC.isTrue,
+                              child: ItemIndicator(
+                                  'label_severe_acute_malnutrition'.tr,
+                                  CMEDColor.colorModerate)),
+                          Visibility(
+                              visible: controller.isMUAC.isTrue,
+                              child: ItemIndicator(
+                                  'label_moderate_acute_malnutrition'.tr,
+                                  CMEDColor.colorPreCondition)),
+                        ],
+                      )),
+                    ],
+                  ),
+                ),
+              )
             ],
           ),
         ),

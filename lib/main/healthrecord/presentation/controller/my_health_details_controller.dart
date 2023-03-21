@@ -24,6 +24,11 @@ class MyHealthDetailsController extends IBaseController {
   var screeningReport = MeasurementDTO().obs;
   var isBP = false.obs;
   var isGLU = false.obs;
+  var isBMI = false.obs;
+  var isTEMP = false.obs;
+  var isSPO2 = false.obs;
+  var isPULSE = false.obs;
+  var isMUAC = false.obs;
   var isNoDataAvailable = false.obs;
 
   var spotData1 = <FlSpot>[].obs;
@@ -48,6 +53,12 @@ class MyHealthDetailsController extends IBaseController {
     debugPrint(screeningReport.value.toString());
     isBP.value = screeningReport.value.measurementTypeCode == MeasurementType.BP.name;
     isGLU.value = screeningReport.value.measurementTypeCode == MeasurementType.BLOOD_SUGAR.name;
+    isBMI.value = screeningReport.value.measurementTypeCode == MeasurementType.BMI.name;
+    isTEMP.value = screeningReport.value.measurementTypeCode == MeasurementType.TEMP.name;
+    isSPO2.value = screeningReport.value.measurementTypeCode == MeasurementType.SpO2.name;
+    isPULSE.value = screeningReport.value.measurementTypeCode == MeasurementType.PULSE_RATE.name;
+    isMUAC.value = screeningReport.value.measurementTypeCode == MeasurementType.MUAC.name;
+
     super.onInit();
     getScreeningReports(
         fromDate: fromDate.millisecondsSinceEpoch,
@@ -137,9 +148,9 @@ class MyHealthDetailsController extends IBaseController {
   getTouchData(LineBarSpot spot) {
     var measurement = screeningReportList.reversed.toList()[spot.spotIndex] as MeasurementDTO;
     if(isBP.isTrue) {
-      return "${measurement.getValue1()}/${measurement.getValue2()}\n${CustomDateUtils.format(measurement.measuredAt ?? 0, format: CustomDateUtils.DD_MMM_YYYY_HH_MM_A)}";
+      return "${measurement.getValue1()}/${measurement.getValue2()}\n${measurement.result?.status}\n${CustomDateUtils.format(measurement.measuredAt ?? 0, format: CustomDateUtils.DD_MMM_YYYY_n_HH_MM_A)}";
     } else {
-      return "${spot.y}\n${CustomDateUtils.format(measurement.measuredAt ?? 0, format: CustomDateUtils.DD_MMM_YYYY_HH_MM_A)}";
+      return "${spot.y}\n${measurement.result?.status}\n${CustomDateUtils.format(measurement.measuredAt ?? 0, format: CustomDateUtils.DD_MMM_YYYY_n_HH_MM_A)}";
     }
   }
 
