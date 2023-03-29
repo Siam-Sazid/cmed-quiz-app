@@ -30,4 +30,23 @@ class CMEDColor {
 
   static const colorSystolic = colorYellow;
   static const colorDiastolic = Color(0xffaa4cfc);
+
+  static const colorVeryLow = Color(0xffF13546);
+  static const colorLow = Color(0xffffd100);
+  static const colorNormal = Color(0xff00c853);
+  static const colorHighNormal = Color(0xff75dd75);
+  static const colorMild = Color(0xfff13546);
+  static const colorModerate = Color(0xfff13546);
+  static const colorSevere = Color(0xff922525);
+  static const colorPreCondition = Color(0xffffd100);
+
+
+  static const Gradient yellowRedGradient = LinearGradient(
+  colors: [
+    Color(0xffffd100),
+    Color(0xffF13546),
+  ],
+  begin: Alignment.centerLeft,
+  end: Alignment.centerRight,
+  );
 }
