@@ -127,7 +127,7 @@ class LifeStyleProfileController extends IProfileController {
     if(smokingInputValidator()) {
       userProfileCopy.patientPersonalHistory?.smoking = smokingHabitsSelectedItemIndex.value == 1;
       userProfileCopy.patientPersonalHistory?.smokingDurationUnit = "DAY";
-      userProfileCopy.patientPersonalHistory?.smokingDurationTime = DateTime.now().difference(DateFormat(CustomDateUtils.DD_MMM_YYYY).parse(smokingQuitDateController.text)).inDays;
+      userProfileCopy.patientPersonalHistory?.smokingDurationTime = smokingHabitsSelectedItemIndex.value == 1 ? DateTime.now().difference(DateFormat(CustomDateUtils.DD_MMM_YYYY).parse(smokingQuitDateController.text)).inDays: null;
       userProfileCopy.patientPersonalHistory?.smokingDescriptions = smokingHabitsSelectedItemIndex.value == 1 ? smokingQuitDateOthersController.text : null;
 
       updateCustomProfile();
@@ -138,7 +138,7 @@ class LifeStyleProfileController extends IProfileController {
     if(alcoholConsumptionInputValidator()) {
       userProfileCopy.patientPersonalHistory?.alcohol = alcoholConsumptionSelectedItemIndex.value == 1;
       userProfileCopy.patientPersonalHistory?.alcoholDurationUnit = "DAY";
-      userProfileCopy.patientPersonalHistory?.alcoholDurationTime = DateTime.now().difference(DateFormat(CustomDateUtils.DD_MMM_YYYY).parse(alcoholConsumptionDateController.text)).inDays;
+      userProfileCopy.patientPersonalHistory?.alcoholDurationTime = alcoholConsumptionSelectedItemIndex.value == 1 ? DateTime.now().difference(DateFormat(CustomDateUtils.DD_MMM_YYYY).parse(alcoholConsumptionDateController.text)).inDays: null;
       userProfileCopy.patientPersonalHistory?.alcoholDescriptions = alcoholConsumptionSelectedItemIndex.value == 1 ? alcoholConsumptionDateOthersController.text : null;
 
       updateCustomProfile();

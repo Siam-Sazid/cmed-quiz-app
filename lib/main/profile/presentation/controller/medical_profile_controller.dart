@@ -165,7 +165,7 @@ class MedicalProfileController extends IProfileController {
     hasAllergiesInMites = patientAllergicHistory?.mites;
     if(hasAllergiesInMites??false) allAllergies.add('label_mites'.tr);
 
-    hasAllergiesInOthers.value = patientAllergicHistory?.other != null;
+    hasAllergiesInOthers.value = patientAllergicHistory != null ? patientAllergicHistory.other != null : null;
     if(hasAllergiesInOthers.value??false) {
       allergiesInOthersNameController = TextEditingController(text: patientAllergicHistory?.other);
       allAllergies.add('label_others'.tr);
