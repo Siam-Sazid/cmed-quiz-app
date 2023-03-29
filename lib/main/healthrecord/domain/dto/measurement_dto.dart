@@ -4,6 +4,7 @@ import 'package:cmed_user_app_flutter/prefkey/pref_key.dart';
 import 'package:cmed_user_app_flutter/utils/utils.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
+
 import '../../../../base/base_dto.dart';
 import '../../../../common/dto/location_dto.dart';
 
@@ -45,7 +46,7 @@ class MeasurementDTO extends BaseDTO {
 
   MeasurementDTO(
       {this.inputs,
-        this.ecgsymps,
+      this.ecgsymps,
       this.outcome,
       this.id,
       this.uuid,
@@ -178,12 +179,11 @@ class MeasurementDTO extends BaseDTO {
       List<MeasurementDTO>.from(list.map((x) => MeasurementDTO.fromJson(x)));
 
   getStatus() {
-    if(getStorage.read(PrefKey.keyIsEnglishLanguageSelected) == null) {
+    if (getStorage.read(PrefKey.keyIsEnglishLanguageSelected) == null) {
       return result?.status;
-    }else if(getStorage.read(PrefKey.keyIsEnglishLanguageSelected)){
+    } else if (getStorage.read(PrefKey.keyIsEnglishLanguageSelected)) {
       return result?.status;
-    }
-    else {
+    } else {
       return result?.statusBn;
     }
   }
@@ -195,14 +195,16 @@ class MeasurementDTO extends BaseDTO {
           '${inputs![BPAttribute.SYSTOLIC.name]}/${inputs![BPAttribute.DIASTOLIC.name]} mmHg'
               .replaceAll(".0", "");
     } else if (measurementTypeCodeId == MeasurementType.BMI.value) {
-      value = '${result?.value?.toStringAsFixed(result?.value?.truncateToDouble() == result?.value ? 0 : 2) ?? ""} kg/m\u00B2';
+      value =
+          '${result?.value?.toStringAsFixed(result?.value?.truncateToDouble() == result?.value ? 0 : 2) ?? ""} kg/m\u00B2';
     } else if (measurementTypeCodeId == MeasurementType.BLOOD_SUGAR.value) {
       value = '${inputs![BloodGlucoseAttribute.SUGAR.name]} mmol/L';
     } else if (measurementTypeCodeId == MeasurementType.TEMP.value) {
       value = '${inputs![TemperatureAttribute.TEMP.name]}\u2109';
     } else if (measurementTypeCodeId == MeasurementType.PULSE_RATE.value) {
       value = '${inputs![PulseAttribute.PULSE_RATE.name]} bpm';
-    } else if (measurementTypeCodeId == MeasurementType.RESPIRATION_RATE.value) {
+    } else if (measurementTypeCodeId ==
+        MeasurementType.RESPIRATION_RATE.value) {
       value = '${inputs!["RESPIRATION_RATE"]}'.replaceAll(".0", "");
     } else if (measurementTypeCodeId == MeasurementType.ECG.value) {
     } else if (measurementTypeCodeId == MeasurementType.SpO2.value) {
@@ -225,14 +227,15 @@ class MeasurementDTO extends BaseDTO {
     if (measurementTypeCodeId == MeasurementType.BP.value) {
       value = 'label_blood_pressure'.tr;
     } else if (measurementTypeCodeId == MeasurementType.BMI.value) {
-      value ='label_bmi'.tr;
+      value = 'label_bmi'.tr;
     } else if (measurementTypeCodeId == MeasurementType.BLOOD_SUGAR.value) {
       value = 'label_blood_glucose'.tr;
     } else if (measurementTypeCodeId == MeasurementType.TEMP.value) {
       value = 'label_temperature'.tr;
     } else if (measurementTypeCodeId == MeasurementType.PULSE_RATE.value) {
       value = 'label_pulse_rate'.tr;
-    } else if (measurementTypeCodeId == MeasurementType.RESPIRATION_RATE.value) {
+    } else if (measurementTypeCodeId ==
+        MeasurementType.RESPIRATION_RATE.value) {
       value = 'label_respiration_rate'.tr;
     } else if (measurementTypeCodeId == MeasurementType.ECG.value) {
       value = 'label_ecg'.tr;
@@ -244,7 +247,9 @@ class MeasurementDTO extends BaseDTO {
       value = 'label_hfa'.tr;
     } else if (measurementTypeCodeId == MeasurementType.WFA.value) {
       value = 'label_wfa'.tr;
-    } else if (measurementTypeCodeId == MeasurementType.CORONA_COVID19_V2.value || measurementTypeCodeId == MeasurementType.COVID19.value) {
+    } else if (measurementTypeCodeId ==
+            MeasurementType.CORONA_COVID19_V2.value ||
+        measurementTypeCodeId == MeasurementType.COVID19.value) {
       value = 'label_covid'.tr;
     } else {
       value = measurementTypeName ?? "";
@@ -255,8 +260,9 @@ class MeasurementDTO extends BaseDTO {
   String getMeasurementValueString() {
     String value = "";
     if (measurementTypeCodeId == MeasurementType.BP.value) {
-      value = '${inputs![BPAttribute.SYSTOLIC.name]}/${inputs![BPAttribute.DIASTOLIC.name]}'
-          .replaceAll(".0", "");
+      value =
+          '${inputs![BPAttribute.SYSTOLIC.name]}/${inputs![BPAttribute.DIASTOLIC.name]}'
+              .replaceAll(".0", "");
     } else if (measurementTypeCodeId == MeasurementType.BMI.value) {
       value = result?.value?.toStringAsFixed(
               result?.value?.truncateToDouble() == result?.value ? 0 : 2) ??
@@ -354,6 +360,7 @@ class MeasurementDTO extends BaseDTO {
     }
     return value;
   }
+
   String getShortMyHealthName() {
     String value = '';
     if (measurementTypeCodeId == MeasurementType.BP.value) {
@@ -410,7 +417,10 @@ class MeasurementDTO extends BaseDTO {
                   : 2) ??
           "";
     } else if (measurementTypeCodeId == MeasurementType.BMI.value) {
-      value ="${Utils.getFeetFromCentimeter(inputs![BmiAttribute.HEIGHT.name])}' ${Utils.getInchFromCentimeter(inputs![BmiAttribute.HEIGHT.name]).toStringAsFixed(1)}''".replaceAll(".00", "").replaceAll(".0", "");
+      value =
+          "${Utils.getFeetFromCentimeter(inputs![BmiAttribute.HEIGHT.name])}' ${Utils.getInchFromCentimeter(inputs![BmiAttribute.HEIGHT.name]).toStringAsFixed(1)}''"
+              .replaceAll(".00", "")
+              .replaceAll(".0", "");
     } else if (measurementTypeCodeId == MeasurementType.SpO2.value) {
       value = inputs![SPO2Attribute.SPO2.name]?.toStringAsFixed(
               inputs![SPO2Attribute.SPO2.name]?.truncateToDouble() ==
@@ -448,7 +458,8 @@ class MeasurementDTO extends BaseDTO {
     String? value;
     if (measurementTypeCodeId == MeasurementType.BP.value) {
       value = inputs![BPAttribute.DIASTOLIC.name]?.toStringAsFixed(
-              inputs![BPAttribute.DIASTOLIC.name]?.truncateToDouble() == inputs![BPAttribute.DIASTOLIC.name]
+              inputs![BPAttribute.DIASTOLIC.name]?.truncateToDouble() ==
+                      inputs![BPAttribute.DIASTOLIC.name]
                   ? 0
                   : 2) ??
           "";
@@ -477,10 +488,16 @@ class MeasurementDTO extends BaseDTO {
   String? getValue3() {
     String? value;
     if (measurementTypeCodeId == MeasurementType.BP.value) {
-      value = inputs![BPAttribute.PULSE.name]?.toStringAsFixed(inputs![BPAttribute.PULSE.name]?.truncateToDouble() == inputs![BPAttribute.PULSE.name] ? 0 : 2) ?? "";
+      value = inputs![BPAttribute.PULSE.name]?.toStringAsFixed(
+              inputs![BPAttribute.PULSE.name]?.truncateToDouble() ==
+                      inputs![BPAttribute.PULSE.name]
+                  ? 0
+                  : 2) ??
+          "";
     } else if (measurementTypeCodeId == MeasurementType.BMI.value) {
       value = inputs![BmiAttribute.WEIGHT.name]?.toStringAsFixed(
-              inputs![BmiAttribute.WEIGHT.name]?.truncateToDouble() == inputs![BmiAttribute.WEIGHT.name]
+              inputs![BmiAttribute.WEIGHT.name]?.truncateToDouble() ==
+                      inputs![BmiAttribute.WEIGHT.name]
                   ? 0
                   : 2) ??
           "";
@@ -566,11 +583,44 @@ class MeasurementDTO extends BaseDTO {
     return path;
   }
 
+  getAdviceAndSuggestion() {
+    return "${getAdvice()}\n${getSuggestion()}";
+  }
+
   getAdvice() {
-    if(getStorage.read(PrefKey.keyIsEnglishLanguageSelected)) {
+    if (getStorage.read(PrefKey.keyIsEnglishLanguageSelected)) {
       return result?.engAdvice;
     } else {
       return result?.bnAdvice;
+    }
+  }
+
+  getSuggestion() {
+    if (getStorage.read(PrefKey.keyIsEnglishLanguageSelected)) {
+      return getSuggestionEn(result?.suggestion ?? "");
+    } else {
+      return result?.suggestionBn;
+    }
+  }
+
+  getSuggestionEn(String suggestion) {
+    if (suggestion.contains("ওজন বাড়াতে হবে")) {
+      return (suggestion
+              .replaceAll("আপনাকে কমপক্ষে", "You have to increase ")
+              .replaceAll("আপনাকে", "You have to increase ")
+              .replaceAll("ওজন বাড়াতে হবে", " weight.")
+              .replaceAll("kg", " kg")
+              .replaceAll("।", ""))
+          .trim();
+    } else if (suggestion.contains("ওজন কমাতে হবে")) {
+      return (suggestion
+              .replaceAll("আপনাকে কমপক্ষে", "You have to reduce ")
+              .replaceAll("আপনাকে", "You have to reduce ")
+              .replaceAll("ওজন কমাতে হবে", " weight.")
+              .replaceAll("kg", " kg"))
+          .trim();
+    } else {
+      return suggestion;
     }
   }
 }
@@ -663,7 +713,7 @@ enum BPAttribute {
   final String displayNameBn;
 
   static getDisplayName(BPAttribute attribute) {
-    if(getStorage.read(PrefKey.keyIsEnglishLanguageSelected)) {
+    if (getStorage.read(PrefKey.keyIsEnglishLanguageSelected)) {
       return attribute.displayNameEn;
     } else {
       return attribute.displayNameBn;
@@ -693,7 +743,7 @@ enum BmiAttribute {
   final String displayNameBn;
 
   static getDisplayName(BmiAttribute attribute) {
-    if(getStorage.read(PrefKey.keyIsEnglishLanguageSelected)) {
+    if (getStorage.read(PrefKey.keyIsEnglishLanguageSelected)) {
       return attribute.displayNameEn;
     } else {
       return attribute.displayNameBn;
@@ -739,13 +789,13 @@ class Ecgsymps {
 
   Ecgsymps(
       {this.name,
-        this.sympNameBn,
-        this.suggestion,
-        this.suggestionBn,
-        this.sympDesc,
-        this.sympDescBn,
-        this.colorCode,
-        this.sympcode});
+      this.sympNameBn,
+      this.suggestion,
+      this.suggestionBn,
+      this.sympDesc,
+      this.sympDescBn,
+      this.colorCode,
+      this.sympcode});
 
   Ecgsymps.fromJson(Map<String, dynamic> json) {
     name = json['name'];

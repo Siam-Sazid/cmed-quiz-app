@@ -129,7 +129,7 @@ class ScreeningReportResultDetails
                                             padding: const EdgeInsets.all(8),
                                             child: Text(
                                               controller.screeningReport.value
-                                                      .getAdvice() ??
+                                                      .getAdviceAndSuggestion() ??
                                                   "",
                                             )),
                                       )
