@@ -4,19 +4,16 @@ import 'package:cmed_user_app_flutter/widget/cmed_white_elevated_button.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:get/get.dart';
-import '../../enum/yes_no_enum.dart';
-import '../../main/masterdata/domain/dto/master_data_dto.dart';
-import '../../main/profile/presentation/controller/medical_profile_controller.dart';
-import '../../main/profile/presentation/view/allergies_input_dialog_view.dart';
-import '../../main/profile/presentation/view/chronic_disaeases_input_dialog_view.dart';
-import '../../main/profile/presentation/view/current_medication_input_dialog_view.dart';
-import '../../main/profile/presentation/view/injuries_input_dialog_view.dart';
-import '../../main/profile/presentation/view/pregnancy_input_dialog_view.dart';
-import '../../main/profile/presentation/view/surgeries_input_dialog_view.dart';
+import '../../main/profile/presentation/allergies_input_dialog_view.dart';
+import '../../main/profile/presentation/chronic_disaeases_input_dialog_view.dart';
+import '../../main/profile/presentation/current_medication_input_dialog_view.dart';
+import '../../main/profile/presentation/injuries_input_dialog_view.dart';
+import '../../main/profile/presentation/pregnancy_input_dialog_view.dart';
+import '../../main/profile/presentation/surgeries_input_dialog_view.dart';
 import '../../utils/color_util.dart';
 
 import '../../utils/text_utils.dart';
-import '../cmed_radio_button.dart';
+
 
 class CMEDInputDialogs {
   static void showSingleInputDialog(

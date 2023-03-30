@@ -11,7 +11,6 @@ import 'package:flutter/services.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:get/get.dart';
 import 'package:percent_indicator/linear_percent_indicator.dart';
-
 import '../../../../utils/color_util.dart';
 import '../../../../utils/text_utils.dart';
 import '../../../../widget/dialog/cmed_dropdown_dialog.dart';
@@ -31,7 +30,7 @@ class PersonalProfilePage extends GetView<PersonalProfileController> {
       body: SafeArea(
         child: Column(
           children: [
-            /*CMEDHeaderWithBackWithOutUserName(
+           /* CMEDHeaderWithBackWithOutUserName(
               'label_user_profile'.tr,
             ),
             const SizedBox(

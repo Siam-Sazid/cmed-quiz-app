@@ -471,6 +471,7 @@ class Languages extends Translations {
           'error_answer_all_required_question': 'please, answer all required questions*',
           'error_select_disability' : 'Please, select disability',
           'label_add_more': 'Add More',
+          'error_select_disibility' : 'Please, select disibility',
         },
         'bn_BD': {
           'greeting': 'হ্যালো',
@@ -947,7 +948,7 @@ class Languages extends Translations {
           'error_answer_all_required_question': 'সকল বাধ্যতামূলক প্রশ্নের* উত্তর দিন',
           'error_select_disability': 'ডিজিবিলিটি সিলেক্ট করুন',
           'label_add_more': 'আরো যোগ করুন',
-
+          'error_select_disibility': 'ডিজিবিলিটি সিলেক্ট করুন',
         },
       };
 }

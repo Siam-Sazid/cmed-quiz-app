@@ -52,9 +52,22 @@ class LifeStyleProfileController extends IProfileController {
   @override
   void onInit() {
     super.onInit();
-    userProfileCopy = userProfile.value;
-    initData();
-
+    int? userId = selectedUserDTO.value.loggedUserProfile?.userId;
+    isLoading.value = true;
+    repository?.receiveData(AllUrl.getCustomProfileByUserIdUrl(userId)).then((value) {
+      if(value != null){
+        userProfileCopy = value;
+        userProfile.value = value;
+        initData();
+        isLoading.value = false;
+      } else {
+        userProfileCopy = UserProfile();
+        userProfile.value = UserProfile();
+        initData();
+        isLoading.value = true;
+        CMEDToastUtils.showErrorToast('message_no_internet'.tr);
+      }
+    });
   }
 
   @override
@@ -116,7 +129,7 @@ class LifeStyleProfileController extends IProfileController {
     if(smokingInputValidator()) {
       userProfileCopy.patientPersonalHistory?.smoking = smokingHabitsSelectedItemIndex.value == 1;
       userProfileCopy.patientPersonalHistory?.smokingDurationUnit = "DAY";
-      userProfileCopy.patientPersonalHistory?.smokingDurationTime = DateTime.now().difference(DateFormat(CustomDateUtils.DD_MMM_YYYY).parse(smokingQuitDateController.text)).inDays;
+      userProfileCopy.patientPersonalHistory?.smokingDurationTime = smokingHabitsSelectedItemIndex.value == 1 ? DateTime.now().difference(DateFormat(CustomDateUtils.DD_MMM_YYYY).parse(smokingQuitDateController.text)).inDays: null;
       userProfileCopy.patientPersonalHistory?.smokingDescriptions = smokingHabitsSelectedItemIndex.value == 1 ? smokingQuitDateOthersController.text : null;
 
       updateCustomProfile();
@@ -127,7 +140,7 @@ class LifeStyleProfileController extends IProfileController {
     if(alcoholConsumptionInputValidator()) {
       userProfileCopy.patientPersonalHistory?.alcohol = alcoholConsumptionSelectedItemIndex.value == 1;
       userProfileCopy.patientPersonalHistory?.alcoholDurationUnit = "DAY";
-      userProfileCopy.patientPersonalHistory?.alcoholDurationTime = DateTime.now().difference(DateFormat(CustomDateUtils.DD_MMM_YYYY).parse(alcoholConsumptionDateController.text)).inDays;
+      userProfileCopy.patientPersonalHistory?.alcoholDurationTime = alcoholConsumptionSelectedItemIndex.value == 1 ? DateTime.now().difference(DateFormat(CustomDateUtils.DD_MMM_YYYY).parse(alcoholConsumptionDateController.text)).inDays: null;
       userProfileCopy.patientPersonalHistory?.alcoholDescriptions = alcoholConsumptionSelectedItemIndex.value == 1 ? alcoholConsumptionDateOthersController.text : null;
 
       updateCustomProfile();
@@ -146,10 +159,12 @@ class LifeStyleProfileController extends IProfileController {
 
   updateCustomProfile({bool canBack = true}) async {
     isLoading.value = true;
+    userProfileCopy.email = null; //error if empty
     repository?.updateProfile(AllUrl.getCustomProfileByUserIdUrl(userProfileCopy.userId), userProfileCopy).then((value) => {
       isLoading.value = false,
       if (value != null && value is UserProfile) {
         userProfileCopy = value,
+        userProfile.value = value,
         _setUpdatedProfileToLocalStorage(value),
         {CMEDToastUtils.showSuccessToast('message_profile_update_successful'.tr)},
         if(canBack) Get.back(),
