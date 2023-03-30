@@ -26,6 +26,11 @@ class CMEDTextUtils {
       fontSize: 12,
       fontWeight: FontWeight.w400);
 
+  static var noDataTextStyle = const TextStyle(
+      color: CMEDColor.textFieldTextColor,
+      fontSize: 13,
+      fontWeight: FontWeight.w400);
+
   static var extraSmallTextStyle = const TextStyle(
       color: CMEDColor.textFieldTextColor,
       fontSize: 9,
