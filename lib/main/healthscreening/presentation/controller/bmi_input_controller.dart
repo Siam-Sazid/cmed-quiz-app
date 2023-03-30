@@ -167,7 +167,7 @@ class BmiInputController extends IBaseController {
     isLoading.value = true;
     userProfile.value.height = getHeightInCentimeter() as double?;
     profileRepository
-        .updateProfile(AllUrl.getUpdateProfileUrl(userProfile.value.userId),
+        .updateProfile(AllUrl.getCustomProfileByUserIdUrl(userProfile.value.userId),
             userProfile.value)
         .then((value) => {
               isLoading.value = false,

@@ -1,4 +1,3 @@
-import 'package:cmed_user_app_flutter/env/environment.dart';
 import 'package:cmed_user_app_flutter/main/masterdata/domain/dto/master_data_dto.dart';
 
 class UserProfile {
@@ -11,8 +10,8 @@ class UserProfile {
   String? companyEmployeeId;
   String? companyJobTitle;
   bool? coronaAffectedStatus;
-  String? dateOfConception;
-  String? dateOfDeath;
+  int? dateOfConception;
+  int? dateOfDeath;
   bool? dead;
   bool? deadDueToCorona;
   bool? diabetic;
@@ -84,88 +83,101 @@ class UserProfile {
   bool? vaccineTakenStatus;
   double? weight;
 
-  UserProfile(
-      {this.additionalNote,
-        this.relationWithHouseholdHead,
-      this.birthCertificateNumber,
-      this.birthPlace,
-      this.birthday,
-      this.bloodGroupDTO,
-      this.bloodGroup,
-      this.companyEmployeeId,
-      this.companyJobTitle,
-      this.coronaAffectedStatus,
-      this.dateOfConception,
-      this.dateOfDeath,
-      this.dead,
-      this.deadDueToCorona,
-      this.diabetic,
-      this.disabilities,
-      this.disable,
-      this.doesGoToProsperitySchool,
-      this.eddDate,
-      this.educationInstitute,
-      this.educationQualification,
-      this.email,
-      this.familyDiabetes,
-      this.familyHyperTension,
-      this.fatherName,
-      this.fatherNameBn,
-      this.firstName,
-      this.firstNameBn,
-      this.freedomFighter,
-      this.gender,
-      this.genderDTO,
-      this.govtOfficial,
-      this.hadStroke,
-      this.hasAsthma,
-      this.hasCancer,
-      this.hasCardiovascularDisease,
-      this.hasCopd,
-      this.hasElectricity,
-      this.hasHealthCard,
-      this.hasKidneyDisease,
-      this.healthCardCost,
-      this.healthCardIssueDate,
-      this.healthCardNumber,
-      this.height,
-      this.hypertensive,
-      this.id,
-      this.isDeadDueToCorona,
-      this.isGovtOfficial,
-      this.isPoor,
-      this.lastName,
-      this.lastNameBn,
-      this.lmpDate,
-      this.maritalStatusDTO,
-      this.maritalStatus,
-      this.motherName,
-      this.motherNameBn,
-      this.nameBn,
-      this.nationalId,
-      this.nationality,
-      this.numberOfTeeth,
-      this.oldAgePension,
-      this.organizationName,
-      this.passportNumber,
-      this.permanentAddressId,
-      this.phone,
-      this.photo,
-      this.poor,
-      this.pregnancyIdentificationDate,
-      this.pregnant,
-      this.presentAddressId,
-      this.primaryOccupation,
-      this.prosperitySchoolCenterNumber,
-      this.relationWithHouseholdHeadObj,
-      this.religion,
-      this.schoolGoingChildren,
-      this.secondaryOccupation,
-      this.symptomsAfterTakenVaccine,
-      this.userId,
-      this.uuid,
-      this.vaccineTakenStatus,
-      this.weight});
+  PatientAllergicHistory? patientAllergicHistory;
+  PatientPersonalHistory? patientPersonalHistory;
+  List<DrugHistory>? drugHistoryList;
+  List<ComorbidityList>? comorbidityList;
+  List<Injury>? injuries;
+  List<Surgery>? surgeries;
+
+  UserProfile({this.additionalNote,
+    this.relationWithHouseholdHead,
+    this.birthCertificateNumber,
+    this.birthPlace,
+    this.birthday,
+    this.bloodGroupDTO,
+    this.bloodGroup,
+    this.companyEmployeeId,
+    this.companyJobTitle,
+    this.coronaAffectedStatus,
+    this.dateOfConception,
+    this.dateOfDeath,
+    this.dead,
+    this.deadDueToCorona,
+    this.diabetic,
+    this.disabilities,
+    this.disable,
+    this.doesGoToProsperitySchool,
+    this.eddDate,
+    this.educationInstitute,
+    this.educationQualification,
+    this.email,
+    this.familyDiabetes,
+    this.familyHyperTension,
+    this.fatherName,
+    this.fatherNameBn,
+    this.firstName,
+    this.firstNameBn,
+    this.freedomFighter,
+    this.gender,
+    this.genderDTO,
+    this.govtOfficial,
+    this.hadStroke,
+    this.hasAsthma,
+    this.hasCancer,
+    this.hasCardiovascularDisease,
+    this.hasCopd,
+    this.hasElectricity,
+    this.hasHealthCard,
+    this.hasKidneyDisease,
+    this.healthCardCost,
+    this.healthCardIssueDate,
+    this.healthCardNumber,
+    this.height,
+    this.hypertensive,
+    this.id,
+    this.isDeadDueToCorona,
+    this.isGovtOfficial,
+    this.isPoor,
+    this.lastName,
+    this.lastNameBn,
+    this.lmpDate,
+    this.maritalStatusDTO,
+    this.maritalStatus,
+    this.motherName,
+    this.motherNameBn,
+    this.nameBn,
+    this.nationalId,
+    this.nationality,
+    this.numberOfTeeth,
+    this.oldAgePension,
+    this.organizationName,
+    this.passportNumber,
+    this.permanentAddressId,
+    this.phone,
+    this.photo,
+    this.poor,
+    this.pregnancyIdentificationDate,
+    this.pregnant,
+    this.presentAddressId,
+    this.primaryOccupation,
+    this.prosperitySchoolCenterNumber,
+    this.relationWithHouseholdHeadObj,
+    this.religion,
+    this.schoolGoingChildren,
+    this.secondaryOccupation,
+    this.symptomsAfterTakenVaccine,
+    this.userId,
+    this.uuid,
+    this.vaccineTakenStatus,
+    this.weight,
+    this.patientAllergicHistory,
+    this.patientPersonalHistory,
+    this.drugHistoryList,
+    this.comorbidityList,
+    this.injuries,
+    this.surgeries
+  });
 
   UserProfile.fromJson(Map<String, dynamic> json) {
     additionalNote = json['additional_note'];
@@ -229,7 +241,7 @@ class UserProfile {
     lastNameBn = json['last_name_bn'];
     lmpDate = json['lmp_date'];
     maritalStatusDTO = json['maritalStatusObj'] != null
-        ?  MasterDataDTO.fromJson(json['maritalStatusObj'])
+        ? MasterDataDTO.fromJson(json['maritalStatusObj'])
         : null;
     maritalStatus = json['marital_status'];
 
@@ -253,10 +265,10 @@ class UserProfile {
     prosperitySchoolCenterNumber = json['prosperity_school_center_number'];
     relationWithHouseholdHead = json['relation_with_household_head'];
     relationWithHouseholdHeadObj =
-        json['relation_with_household_head_obj'] != null
-            ?  MasterDataDTO.fromJson(
-                json['relation_with_household_head_obj'])
-            : null;
+    json['relation_with_household_head_obj'] != null
+        ? MasterDataDTO.fromJson(
+        json['relation_with_household_head_obj'])
+        : null;
     religion = json['religion'];
     schoolGoingChildren = json['school_going_children'];
     secondaryOccupation = json['secondary_occupation'];
@@ -264,13 +276,41 @@ class UserProfile {
       symptomsAfterTakenVaccine = <SymptomsAfterTakenVaccineDTO>[];
       json['symptoms_after_taken_vaccine'].forEach((v) {
         symptomsAfterTakenVaccine!
-            .add( SymptomsAfterTakenVaccineDTO.fromJson(v));
+            .add(SymptomsAfterTakenVaccineDTO.fromJson(v));
       });
     }
     userId = json['user_id'];
     uuid = json['uuid'];
     vaccineTakenStatus = json['vaccine_taken_status'];
     weight = json['weight'];
+
+
+    patientAllergicHistory = json['patientAllergicHistory'] != null ? PatientAllergicHistory.fromJson(json['patientAllergicHistory']) : null;
+    patientPersonalHistory = json['patientPersonalHistory'] != null ? PatientPersonalHistory.fromJson(json['patientPersonalHistory']) : null;
+    if (json['drugHistoryList'] != null) {
+      drugHistoryList = [];
+      json['drugHistoryList'].forEach((v) {
+        drugHistoryList?.add(DrugHistory.fromJson(v));
+      });
+    }
+    if (json['comorbidityList'] != null) {
+      comorbidityList = [];
+      json['comorbidityList'].forEach((v) {
+        comorbidityList?.add(ComorbidityList.fromJson(v));
+      });
+    }
+    if (json['injuries'] != null) {
+      injuries = [];
+      json['injuries'].forEach((v) {
+        injuries?.add(Injury.fromJson(v));
+      });
+    }
+    if (json['surgeries'] != null) {
+      surgeries = [];
+      json['surgeries'].forEach((v) {
+        surgeries?.add(Surgery.fromJson(v));
+      });
+    }
   }
 
   Map<String, dynamic> toJson() {
@@ -379,23 +419,47 @@ class UserProfile {
     data['uuid'] = uuid;
     data['vaccine_taken_status'] = vaccineTakenStatus;
     data['weight'] = weight;
+
+    if (patientAllergicHistory != null) {
+      data['patientAllergicHistory'] = patientAllergicHistory?.toJson();
+    }
+    if (patientPersonalHistory != null) {
+      data['patientPersonalHistory'] = patientPersonalHistory?.toJson();
+    }
+    if (drugHistoryList != null) {
+      data['drugHistoryList'] = drugHistoryList?.map((v) => v.toJson()).toList();
+    }
+    if (comorbidityList != null) {
+      data['comorbidityList'] = comorbidityList?.map((v) => v.toJson()).toList();
+    }
+    if (injuries != null) {
+      data['injuries'] = injuries?.map((v) => v.toJson()).toList();
+    }
+    if (surgeries != null) {
+      data['surgeries'] = surgeries?.map((v) => v.toJson()).toList();
+    }
+
     return data;
   }
-  String getProfilePhotoUrl(){
-    return photo??'';
+
+  String getProfilePhotoUrl() {
+    return photo ?? '';
     // return "${Environment.environment?.baseUrl}$photo";
     // return "https://ask-mortgage-question.sarojroy.com/files/questions/image-picker-96af9434-ee13-4f50-81bb-2a4521cbd754-46982-00003ca5dcc6c835-630c46872c28b610610174.jpg";
   }
 
-  String getNationalId(){
-    return (nationalId!=null && nationalId!.trim().isNotEmpty )?nationalId!:"N/A";
+  String getNationalId() {
+    return (nationalId != null && nationalId!.trim().isNotEmpty)
+        ? nationalId!
+        : "N/A";
   }
 
-  String getLastName(){
-    return (lastName!=null && lastName!.trim().isNotEmpty )?lastName!:"N/A";
+  String getLastName() {
+    return (lastName != null && lastName!.trim().isNotEmpty)
+        ? lastName!
+        : "N/A";
   }
 }
-
 
 
 class DisabilitiesDTO {
@@ -434,3 +498,271 @@ class SymptomsAfterTakenVaccineDTO {
   }
 }
 
+class ComorbidityList {
+  ComorbidityList({
+    this.existIn,
+    this.comorbidity,});
+
+  ComorbidityList.fromJson(dynamic json) {
+    existIn = json['existIn'];
+    comorbidity = json['comorbidity'] != null ? Comorbidity.fromJson(json['comorbidity']) : null;
+  }
+  int? existIn;
+  Comorbidity? comorbidity;
+
+  Map<String, dynamic> toJson() {
+    final map = <String, dynamic>{};
+    map['existIn'] = existIn;
+    if (comorbidity != null) {
+      map['comorbidity'] = comorbidity?.toJson();
+    }
+    return map;
+  }
+
+}
+
+class Comorbidity {
+  Comorbidity({
+    this.name,
+    this.verified,
+    this.id,
+    this.uuid,
+    this.createdAt,
+    this.lastUpdated,});
+
+  Comorbidity.fromJson(dynamic json) {
+    name = json['name'];
+    verified = json['verified'];
+    id = json['id'];
+    uuid = json['uuid'];
+    createdAt = json['created_at'];
+    lastUpdated = json['last_updated'];
+  }
+  String? name;
+  bool? verified;
+  num? id;
+  String? uuid;
+  num? createdAt;
+  num? lastUpdated;
+
+  Map<String, dynamic> toJson() {
+    final map = <String, dynamic>{};
+    map['name'] = name;
+    map['verified'] = verified;
+    map['id'] = id;
+    map['uuid'] = uuid;
+    map['created_at'] = createdAt;
+    map['last_updated'] = lastUpdated;
+    return map;
+  }
+
+}
+
+class DrugHistory {
+  DrugHistory({
+    this.medicineName,
+    this.strength,
+    this.type,
+    this.dar,
+    this.dosage,
+    this.durationTime,
+    this.durationUnit,
+    this.description,});
+
+  DrugHistory.fromJson(dynamic json) {
+    medicineName = json['medicineName'];
+    strength = json['strength'];
+    type = json['type'];
+    dar = json['dar'];
+    dosage = json['dosage'];
+    durationTime = json['durationTime'];
+    durationUnit = json['durationUnit'];
+    description = json['description'];
+  }
+  String? medicineName;
+  String? strength;
+  String? type;
+  String? dar;
+  String? dosage;
+  int? durationTime;
+  String? durationUnit;
+  String? description;
+
+  Map<String, dynamic> toJson() {
+    final map = <String, dynamic>{};
+    map['medicineName'] = medicineName;
+    map['strength'] = strength;
+    map['type'] = type;
+    map['dar'] = dar;
+    map['dosage'] = dosage;
+    map['durationTime'] = durationTime;
+    map['durationUnit'] = durationUnit;
+    map['description'] = description;
+    return map;
+  }
+
+}
+
+class Injury {
+  Injury({
+    this.previousInjury,
+    this.description,
+    this.injuryDate,
+    this.injuryTypes,});
+
+  Injury.fromJson(dynamic json) {
+    previousInjury = json['previousInjury'];
+    description = json['description'];
+    injuryDate = json['injuryDate'];
+    injuryTypes = json['injuryTypes'];
+  }
+  bool? previousInjury;
+  String? description;
+  int? injuryDate;
+  String? injuryTypes;
+
+  Map<String, dynamic> toJson() {
+    final map = <String, dynamic>{};
+    map['previousInjury'] = previousInjury;
+    map['description'] = description;
+    map['injuryDate'] = injuryDate;
+    map['injuryTypes'] = injuryTypes;
+    return map;
+  }
+
+}
+
+class PatientAllergicHistory {
+  PatientAllergicHistory({
+    this.food,
+    this.foodTypeNames,
+    this.medicine,
+    this.medicineTypeNames,
+    this.pollen,
+    this.dust,
+    this.mites,
+    this.other,
+    this.userId,});
+
+  PatientAllergicHistory.fromJson(dynamic json) {
+    food = json['food'];
+    foodTypeNames = json['foodTypeNames'];
+    medicine = json['medicine'];
+    medicineTypeNames = json['medicineTypeNames'];
+    pollen = json['pollen'];
+    dust = json['dust'];
+    mites = json['mites'];
+    other = json['other'];
+    userId = json['userId'];
+  }
+  bool? food;
+  String? foodTypeNames;
+  bool? medicine;
+  String? medicineTypeNames;
+  bool? pollen;
+  bool? dust;
+  bool? mites;
+  String? other;
+  num? userId;
+
+  Map<String, dynamic> toJson() {
+    final map = <String, dynamic>{};
+    map['food'] = food;
+    map['foodTypeNames'] = foodTypeNames;
+    map['medicine'] = medicine;
+    map['medicineTypeNames'] = medicineTypeNames;
+    map['pollen'] = pollen;
+    map['dust'] = dust;
+    map['mites'] = mites;
+    map['other'] = other;
+    map['userId'] = userId;
+    return map;
+  }
+
+}
+
+class PatientPersonalHistory {
+  PatientPersonalHistory({
+    this.activityLevel,
+    this.alcohol,
+    this.alcoholDescriptions,
+    this.alcoholDurationTime,
+    this.alcoholDurationUnit,
+    this.foodPreference,
+    this.other,
+    this.userId,
+    this.smoking,
+    this.smokingDescriptions,
+    this.smokingDurationTime,
+    this.smokingDurationUnit,});
+
+  PatientPersonalHistory.fromJson(dynamic json) {
+    activityLevel = json['activityLevel'];
+    alcohol = json['alcohol'];
+    alcoholDescriptions = json['alcoholDescriptions'];
+    alcoholDurationTime = json['alcoholDurationTime'];
+    alcoholDurationUnit = json['alcoholDurationUnit'];
+    foodPreference = json['foodPreference'];
+    other = json['other'];
+    userId = json['userId'];
+    smoking = json['smoking'];
+    smokingDescriptions = json['smokingDescriptions'];
+    smokingDurationTime = json['smokingDurationTime'];
+    smokingDurationUnit = json['smokingDurationUnit'];
+  }
+  String? activityLevel;
+  bool? alcohol;
+  String? alcoholDescriptions;
+  int? alcoholDurationTime;
+  String? alcoholDurationUnit;
+  String? foodPreference;
+  String? other;
+  int? userId;
+  bool? smoking;
+  String? smokingDescriptions;
+  int? smokingDurationTime;
+  String? smokingDurationUnit;
+
+  Map<String, dynamic> toJson() {
+    final map = <String, dynamic>{};
+    map['activityLevel'] = activityLevel;
+    map['alcohol'] = alcohol;
+    map['alcoholDescriptions'] = alcoholDescriptions;
+    map['alcoholDurationTime'] = alcoholDurationTime;
+    map['alcoholDurationUnit'] = alcoholDurationUnit;
+    map['foodPreference'] = foodPreference;
+    map['other'] = other;
+    map['userId'] = userId;
+    map['smoking'] = smoking;
+    map['smokingDescriptions'] = smokingDescriptions;
+    map['smokingDurationTime'] = smokingDurationTime;
+    map['smokingDurationUnit'] = smokingDurationUnit;
+    return map;
+  }
+
+}
+
+class Surgery {
+  Surgery({
+    this.previousSurgery,
+    this.surgeryDate,
+    this.surgeryName,});
+
+  Surgery.fromJson(dynamic json) {
+    previousSurgery = json['previousSurgery'];
+    surgeryDate = json['surgeryDate'];
+    surgeryName = json['surgeryName'];
+  }
+  bool? previousSurgery;
+  int? surgeryDate;
+  String? surgeryName;
+
+  Map<String, dynamic> toJson() {
+    final map = <String, dynamic>{};
+    map['previousSurgery'] = previousSurgery;
+    map['surgeryDate'] = surgeryDate;
+    map['surgeryName'] = surgeryName;
+    return map;
+  }
+
+}
