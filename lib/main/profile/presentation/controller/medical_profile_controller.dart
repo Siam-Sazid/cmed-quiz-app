@@ -107,12 +107,14 @@ class MedicalProfileController extends IProfileController {
         userProfileCopy = value;
         userProfile.value = value;
         initData();
+        isLoading.value = false;
       } else {
         userProfileCopy = UserProfile();
         userProfile.value = UserProfile();
         initData();
+        isLoading.value = false;
+        CMEDToastUtils.showErrorToast('message_no_internet'.tr);
       }
-      isLoading.value = false;
     });
   }
 
