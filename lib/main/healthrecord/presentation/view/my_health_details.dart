@@ -11,6 +11,7 @@ import '../../../../widget/cmed_from_to_date_picker.dart';
 import '../../../../widget/cmed_header_with_back.dart';
 import '../../../masterdata/domain/dto/master_data_dto.dart';
 import '../controller/my_health_details_controller.dart';
+import 'item_indicator.dart';
 
 class MyHealthDetails extends GetView<MyHealthDetailsController> {
   static String PATH = '/my_health_details';
@@ -48,7 +49,8 @@ class MyHealthDetails extends GetView<MyHealthDetailsController> {
                     controller.fromDate = data;
                     controller.getScreeningReports(
                         fromDate: date.millisecondsSinceEpoch,
-                        toDate: controller.toDate.millisecondsSinceEpoch);
+                        toDate: controller.toDate.millisecondsSinceEpoch,
+                        timePeriod: controller.tag.value);
                   },
                   onSelectToDate: (data) {
                     DateTime date = data;
@@ -57,7 +59,8 @@ class MyHealthDetails extends GetView<MyHealthDetailsController> {
                     controller.getScreeningReports(
                         fromDate: controller.fromDate.millisecondsSinceEpoch,
                         toDate: CustomDateUtils.getLastTime(date)
-                            .millisecondsSinceEpoch);
+                            .millisecondsSinceEpoch,
+                        timePeriod: controller.tag.value);
                   },
                 ),
               ),
@@ -70,18 +73,20 @@ class MyHealthDetails extends GetView<MyHealthDetailsController> {
                   children: [
                     Expanded(
                         child: CMEDDropdownWidget([
-                      MasterDataDTO(labelEn: 'All', id: null),
-                      MasterDataDTO(labelEn: 'Random', id: 9),
-                      MasterDataDTO(labelEn: 'Fasting', id: 10),
-                      MasterDataDTO(labelEn: 'OGTT', id: 11)
-                    ], dropdownTitle: 'All',
-                            onItemSelected: (data) {
-                          var d = data as MasterDataDTO;
+                      MasterDataDTO(labelEn: 'All', labelBn: 'সকল', id: null),
+                      MasterDataDTO(
+                          labelEn: 'Random', labelBn: 'যেকোনো সময়', id: 9),
+                      MasterDataDTO(
+                          labelEn: 'Fasting', labelBn: 'খালি পেটে', id: 10),
+                      MasterDataDTO(labelEn: 'OGTT', labelBn: 'ওজিটিটি', id: 11)
+                    ], dropdownTitle: 'label_all'.tr, onItemSelected: (data) {
+                      var d = data as MasterDataDTO;
                       controller.getScreeningReports(
                           fromDate: controller.fromDate.millisecondsSinceEpoch,
                           toDate: controller.toDate.millisecondsSinceEpoch,
-                          timePeriod: d.id == null ? null : d.labelEn?.toString().toUpperCase()
-                      );
+                          timePeriod: d.id == null
+                              ? null
+                              : d.labelEn?.toString().toUpperCase());
                     })),
                   ],
                 ),
@@ -99,6 +104,21 @@ class MyHealthDetails extends GetView<MyHealthDetailsController> {
                     child: Obx(() => Visibility(
                           visible: controller.isNoDataAvailable.isFalse,
                           child: LineChart(LineChartData(
+                            lineTouchData: LineTouchData(touchTooltipData:
+                                LineTouchTooltipData(
+                                    getTooltipItems: (touchedSpots) {
+                              return touchedSpots.map((touchedSpot) {
+                                if (controller.isBP.isTrue &&
+                                    touchedSpot.barIndex == 1) {
+                                  return null;
+                                } else {
+                                  return LineTooltipItem(
+                                      '${controller.getTouchData(touchedSpot)}',
+                                      CMEDTextUtils.labelTextStyle
+                                          .copyWith(color: Colors.amber));
+                                }
+                              }).toList();
+                            })),
                             gridData: FlGridData(
                               show: true,
                               getDrawingHorizontalLine: (value) {
@@ -136,6 +156,16 @@ class MyHealthDetails extends GetView<MyHealthDetailsController> {
                                 barWidth: 2,
                                 isStrokeCapRound: true,
                                 dotData: FlDotData(
+                                  getDotPainter:
+                                      (spot, percent, barData, index) {
+                                    return FlDotCirclePainter(
+                                      radius: 5.5,
+                                      color: controller.getDotColor(index) ??
+                                          gradientColors[0],
+                                      strokeWidth: 2,
+                                      strokeColor: Colors.white,
+                                    );
+                                  },
                                   show: true,
                                 ),
                                 belowBarData: controller.isBP.isTrue
@@ -159,6 +189,16 @@ class MyHealthDetails extends GetView<MyHealthDetailsController> {
                                 barWidth: 2,
                                 isStrokeCapRound: true,
                                 dotData: FlDotData(
+                                  getDotPainter:
+                                      (spot, percent, barData, index) {
+                                    return FlDotCirclePainter(
+                                      radius: 5.5,
+                                      color: controller.getDotColor(index) ??
+                                          gradientColors[0],
+                                      strokeWidth: 2,
+                                      strokeColor: Colors.white,
+                                    );
+                                  },
                                   show: true,
                                 ),
                                 belowBarData: BarAreaData(
@@ -267,6 +307,106 @@ class MyHealthDetails extends GetView<MyHealthDetailsController> {
                   ),
                 ),
               ),
+              Card(
+                child: Padding(
+                  padding: const EdgeInsets.only(
+                      top: 8.0, left: 8.0, right: 8.0, bottom: 16.0),
+                  child: Row(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Expanded(
+                          child: Column(
+                        children: [
+                          Visibility(
+                              visible: controller.isSPO2.isTrue ||
+                                  controller.isTEMP.isTrue,
+                              child: ItemIndicator(
+                                  'label_very_low'.tr, CMEDColor.colorVeryLow)),
+                          Visibility(
+                              visible: controller.isBP.isTrue ||
+                                  controller.isGLU.isTrue ||
+                                  controller.isSPO2.isTrue ||
+                                  controller.isPULSE.isTrue ||
+                                  controller.isTEMP.isTrue,
+                              child: ItemIndicator(
+                                  'label_low'.tr, CMEDColor.colorLow)),
+                          Visibility(
+                              visible: controller.isBMI.isTrue,
+                              child: ItemIndicator(
+                                  'label_underweight'.tr, CMEDColor.colorLow)),
+                          Visibility(
+                              visible: controller.isMUAC.isFalse,
+                              child: ItemIndicator(
+                                  'label_normal'.tr, CMEDColor.colorNormal)),
+                          Visibility(
+                              visible: controller.isBP.isTrue,
+                              child: ItemIndicator('label_high_normal'.tr,
+                                  CMEDColor.colorHighNormal)),
+                        ],
+                      )),
+                      Expanded(
+                          child: Column(
+                        children: [
+                          Visibility(
+                              visible: controller.isGLU.isTrue,
+                              child: ItemIndicator(
+                                  'label_pre_diabetic'.tr, CMEDColor.colorLow)),
+                          Visibility(
+                              visible: controller.isBMI.isTrue,
+                              child: ItemIndicator('label_overweight'.tr,
+                                  CMEDColor.colorModerate)),
+                          Visibility(
+                              visible: controller.isGLU.isTrue,
+                              child: ItemIndicator('label_diabetic'.tr,
+                                  CMEDColor.colorModerate)),
+                          Visibility(
+                              visible: controller.isBMI.isTrue,
+                              child: ItemIndicator(
+                                  'label_obese'.tr, CMEDColor.colorModerate)),
+                          Visibility(
+                              visible: controller.isBMI.isTrue,
+                              child: ItemIndicator('label_highly_obese'.tr,
+                                  CMEDColor.colorSevere)),
+                          Visibility(
+                              visible: controller.isTEMP.isTrue,
+                              child: ItemIndicator(
+                                  'label_high'.tr, CMEDColor.colorLow)),
+                          Visibility(
+                              visible: controller.isBP.isTrue,
+                              child: ItemIndicator(
+                                  'label_mild'.tr, CMEDColor.colorMild)),
+                          Visibility(
+                              visible: controller.isBP.isTrue,
+                              child: ItemIndicator('label_moderate'.tr,
+                                  CMEDColor.colorModerate)),
+                          Visibility(
+                              visible: controller.isPULSE.isTrue,
+                              child: ItemIndicator('label_high'.tr,
+                                  CMEDColor.colorModerate, gradient: CMEDColor.yellowRedGradient,)),
+                          Visibility(
+                              visible: controller.isBP.isTrue,
+                              child: ItemIndicator(
+                                  'label_severe'.tr, CMEDColor.colorSevere)),
+                          Visibility(
+                              visible: controller.isTEMP.isTrue,
+                              child: ItemIndicator('label_very_high'.tr,
+                                  CMEDColor.colorModerate)),
+                          Visibility(
+                              visible: controller.isMUAC.isTrue,
+                              child: ItemIndicator(
+                                  'label_severe_acute_malnutrition'.tr,
+                                  CMEDColor.colorModerate)),
+                          Visibility(
+                              visible: controller.isMUAC.isTrue,
+                              child: ItemIndicator(
+                                  'label_moderate_acute_malnutrition'.tr,
+                                  CMEDColor.colorPreCondition)),
+                        ],
+                      )),
+                    ],
+                  ),
+                ),
+              )
             ],
           ),
         ),

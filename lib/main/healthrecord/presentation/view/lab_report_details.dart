@@ -3,6 +3,7 @@ import 'dart:io';
 import 'package:cmed_user_app_flutter/utils/color_util.dart';
 import 'package:cmed_user_app_flutter/utils/date_utils.dart';
 import 'package:cmed_user_app_flutter/utils/text_utils.dart';
+import 'package:cmed_user_app_flutter/widget/marquee_widget.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_pdfview/flutter_pdfview.dart';
 import 'package:get/get.dart';
@@ -61,6 +62,12 @@ class LabReportDetails extends GetView<LabReportDetailsController> {
                                             style: CMEDTextUtils
                                                 .itemSubtitleTextStyle, textAlign: TextAlign.start,),
                                       ),
+                                      Visibility(
+                                        visible: controller.labReport.value.doctorName != null && controller.labReport.value.doctorName?.isNotEmpty == true,
+                                        child: Text("",
+                                            style: CMEDTextUtils
+                                                .itemSubtitleTextStyle, textAlign: TextAlign.start,),
+                                      ),
                                       Text(
                                           CustomDateUtils.format(controller
                                               .labReport.value
@@ -76,6 +83,7 @@ class LabReportDetails extends GetView<LabReportDetailsController> {
                           Expanded(
                             child: Column(
                               crossAxisAlignment: CrossAxisAlignment.start,
+                              mainAxisAlignment: MainAxisAlignment.start,
                               children: [
                                 Padding(
                                     padding: const EdgeInsets.symmetric(
@@ -92,14 +100,24 @@ class LabReportDetails extends GetView<LabReportDetailsController> {
                                       children: [
                                         Visibility(
                                           visible: controller.labReport.value.labName != null && controller.labReport.value.labName?.isNotEmpty == true,
-                                          child: Text(
-                                            "${controller.labReport.value.labName}",
-                                            style: CMEDTextUtils
-                                                .itemSubtitleTextStyle, textAlign: TextAlign.start,),),
+                                          child: MarqueeWidget(
+                                            child: Text(
+                                              "${controller.labReport.value.labName}",
+                                              maxLines: 1,
+                                              style: CMEDTextUtils
+                                                  .itemSubtitleTextStyle, textAlign: TextAlign.start,),
+                                          ),),
                                         Text(
                                         "${controller.labReport.value.reportName}".replaceAll("null", ""),
                                         style: CMEDTextUtils
-                                            .itemSubtitleTextStyle, textAlign: TextAlign.start,)
+                                            .itemSubtitleTextStyle, textAlign: TextAlign.start,),
+                                        Visibility(
+                                          visible: controller.labReport.value.doctorName != null && controller.labReport.value.doctorName?.isNotEmpty == true,
+                                          child: Text(
+                                            "${controller.labReport.value.doctorName}",
+                                            maxLines: 1,
+                                            style: CMEDTextUtils
+                                                .itemSubtitleTextStyle, textAlign: TextAlign.start,),),
                                       ],
                                     ))
                               ],

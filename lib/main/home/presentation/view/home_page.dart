@@ -825,7 +825,7 @@ class HomePage extends GetView<HomeController> {
       }
     } else {
       CMEDDialogs.showSingleButtonDialog(
-        "Sorry, this feature is not available for you.",
+        'sorry_this_feature_is_not_available_for_you'.tr,
         centerImageUrl: 'assets/images/img_customer_service.svg',
       );
     }

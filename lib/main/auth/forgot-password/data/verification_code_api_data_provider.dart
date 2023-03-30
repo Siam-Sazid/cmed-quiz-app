@@ -2,6 +2,7 @@ import 'package:cmed_user_app_flutter/api/api_constant.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:get/get.dart';
 import 'package:get/get_connect/connect.dart';
+import 'package:jwt_decode/jwt_decode.dart';
 import '../../../../api/all_url.dart';
 import '../../../../data/api_data_provider.dart';
 import '../../../../prefkey/pref_key.dart';
@@ -35,7 +36,8 @@ class VerificationCodeDataProvider extends IRemoteDataProvider {
       if(response != null && response.isOk && response.body?.accessToken!=null){
         getStorage.write(PrefKey.keyAccessToken,response.body?.accessToken);
         initDecoder((data) =>  UserProfile.fromJson(data));
-        final Response<UserProfile>? profileResponse = await getDataWithAuthorization<UserProfile>(AllUrl.getProfileUrl());
+        LoggedUserDTO? loggedUserDTO = LoggedUserDTO.fromJson(Jwt.parseJwt(response.body!.accessToken!));
+        final Response<UserProfile>? profileResponse = await getDataWithAuthorization<UserProfile>(AllUrl.getCustomProfileByUserIdUrl(loggedUserDTO.id));
         response.body?.loggedUserProfile = profileResponse?.body;
         response.body?.reasonCode = response.statusCode;
         CMEDToastUtils.showSuccessToast('title_sign_up_success'.tr);

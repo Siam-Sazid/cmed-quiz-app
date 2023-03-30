@@ -39,7 +39,7 @@ class SettingsController extends IBaseController {
       companyList.value = List<CompanyDTO>.from(cList.map((model) => CompanyDTO.fromJson(model)));
       companyDropdownList.clear();
       for (CompanyDTO c in companyList) {
-        companyDropdownList.add(MasterDataDTO(value: c.companyUserId, labelEn: c.companyName));
+        companyDropdownList.add(MasterDataDTO(value: c.companyUserId, labelEn: c.companyName, labelBn: c.companyName));
       }
     }
   }

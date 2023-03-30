@@ -142,23 +142,15 @@ class HomeController extends ManageFamilyMemberController {
     }
     telemedicineRepository
         ?.getCompanies(AllUrl.geCompaniesUrl(
-        loggedUserDTO?.loggedUserProfile?.userId ?? 0))
+        LoggedUserDTO.fromJson(getStorage.read(PrefKey.keyLoggedUserDTO)).loggedUserProfile?.userId ?? 0))
         .then((value) =>
     {
       if (value != null && value is List<CompanyDTO>)
         {
           companyList.clear(),
-          companyList.value =
-              value.where((element) => ((element.isTelemedicineAllowed ??
-                  false) &&
-                  !(element.type?.toString().toUpperCase().startsWith("SSK") ??
-                      false))).toList(),
+          companyList.value = value.where((element) => ((element.isTelemedicineAllowed ?? false) && !(element.type?.toString().toUpperCase().startsWith("SSK") ?? false))).toList(),
           getStorage.remove(PrefKey.keyCompanyList),
-          getStorage.write(PrefKey.keyCompanyList, jsonEncode(
-              value.where((element) => ((element.isTelemedicineAllowed ??
-                  false) &&
-                  !(element.type?.toString().toUpperCase().startsWith("SSK") ??
-                      false))).toList())),
+          getStorage.write(PrefKey.keyCompanyList, jsonEncode(value.where((element) => ((element.isTelemedicineAllowed ?? false) && !(element.type?.toString().toUpperCase().startsWith("SSK") ?? false))).toList())),
           _selectCompanyToRefer(companyList),
         },
     });
@@ -173,7 +165,7 @@ class HomeController extends ManageFamilyMemberController {
       companyDropdownList.clear();
       for (CompanyDTO c in list) {
         companyDropdownList
-            .add(MasterDataDTO(value: c.companyUserId, labelEn: c.companyName));
+            .add(MasterDataDTO(value: c.companyUserId, labelEn: c.companyName, labelBn: c.companyName));
       }
     }
   }
@@ -244,7 +236,7 @@ class HomeController extends ManageFamilyMemberController {
   }
 
   Future<void> getProfile() async {
-    profileRepository?.receiveData(AllUrl.getProfileByUserIdUrl(
+    profileRepository?.receiveData(AllUrl.getCustomProfileByUserIdUrl(
         selectedUserDTO.value.loggedUserProfile?.userId?.toInt())).then((
         value) {
       var userProfile = value as UserProfile;

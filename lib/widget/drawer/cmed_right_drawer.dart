@@ -2,7 +2,6 @@ import 'package:cached_network_image/cached_network_image.dart';
 import 'package:cmed_user_app_flutter/main/auth/login/presentation/view/login_page.dart';
 import 'package:cmed_user_app_flutter/main/contact/presentation/view/contact_cmed_page.dart';
 import 'package:cmed_user_app_flutter/main/faq/presentation/view/faq_list.dart';
-import 'package:cmed_user_app_flutter/main/profile/presentation/view/personal_profile_page.dart';
 import 'package:cmed_user_app_flutter/main/settings/presentation/view/settings_page.dart';
 import 'package:cmed_user_app_flutter/utils/color_util.dart';
 import 'package:cmed_user_app_flutter/utils/utils.dart';
@@ -92,7 +91,6 @@ class CMEDRightDrawer extends GetView<HomeController> {
                             onTap: () {
                               // this will be profile page
                               Get.toNamed(
-                                //PersonalProfilePage.PATH,
                                 ProfileTabHolderPage.PATH,
                               );
                             },
@@ -256,13 +254,19 @@ class CMEDRightDrawer extends GetView<HomeController> {
     FirebaseMessaging.instance.deleteToken();
     getStorage?.write(PrefKey.keyIsLoggedIn, false);
     getStorage?.write(PrefKey.keyAccessToken, '');
-    getStorage?.write(PrefKey.keyRefreshToken, '');
-    getStorage?.remove(PrefKey.keyLoggedUserDTO);
-    getStorage?.remove(PrefKey.keySelectedUserProfileDTO);
-    getStorage?.remove(PrefKey.keySelectedUserDTO);
+    getStorage?.write(PrefKey.keyFamilyMemberList, null);
     getStorage?.remove(PrefKey.keyFamilyMemberList);
+    getStorage?.write(PrefKey.keyRefreshToken, '');
+    getStorage?.write(PrefKey.keyLoggedUserDTO, null);
+    getStorage?.remove(PrefKey.keyLoggedUserDTO);
+    getStorage?.write(PrefKey.keySelectedUserProfileDTO, null);
+    getStorage?.remove(PrefKey.keySelectedUserProfileDTO);
+    getStorage?.write(PrefKey.keySelectedUserDTO, null);
+    getStorage?.remove(PrefKey.keySelectedUserDTO);
+    getStorage?.write(PrefKey.keyCompanyList, null);
     getStorage?.remove(PrefKey.keyCompanyList);
     getStorage?.remove(PrefKey.keyFacilityDTO);
+    getStorage?.write(PrefKey.keySavedCompanyDTO, null);
     getStorage?.remove(PrefKey.keySavedCompanyDTO);
     getStorage?.remove(PrefKey.keyIsDoNotAskAgain);
     getStorage?.remove(PrefKey.keyIsDarkTheme);
