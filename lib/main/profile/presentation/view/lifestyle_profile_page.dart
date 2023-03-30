@@ -36,8 +36,10 @@ class LifeStyleProfilePage extends GetView<LifeStyleProfileController> {
                            children: <Widget>[
                              InkWell(
                                onTap: () => {
-                                 controller.initData(),
-                                 CMEDDropdownDialog.showSmokingHabitsDropdownListDialog(),
+                                 if(!controller.isLoading.value){
+                                   controller.initData(),
+                                   CMEDDropdownDialog.showSmokingHabitsDropdownListDialog(),
+                                 }
                                },
                                child: Column(
                                  mainAxisAlignment: MainAxisAlignment.start,
@@ -103,15 +105,19 @@ class LifeStyleProfilePage extends GetView<LifeStyleProfileController> {
                              ),
                              Obx(()=>InkWell(
                                onTap: () => {
-                                 CMEDDropdownDialog.showDropdownListDialog(
-                                     'label_activity_level'.tr,
-                                     controller.activityLevelList,
-                                     controller.selecteedActivityLevel.value,
-                                     onItemSelected: (data) {
-                                       controller.selecteedActivityLevel.value = data;
-                                       if(data != null) controller.updateActivityLevelProfile();
-                                     }
-                                 ),
+                                 if(!controller.isLoading.value){
+                                   controller.initData(),
+                                   CMEDDropdownDialog.showDropdownListDialog(
+                                       'label_activity_level'.tr,
+                                       controller.activityLevelList,
+                                       controller.selecteedActivityLevel.value,
+                                       onItemSelected: (data) {
+                                         controller.selecteedActivityLevel.value = data;
+                                         if(data != null) controller.updateActivityLevelProfile();
+                                       }
+                                   ),
+                                 }
+
                                },
                                child: Column(
                                  mainAxisAlignment: MainAxisAlignment.start,
@@ -143,15 +149,18 @@ class LifeStyleProfilePage extends GetView<LifeStyleProfileController> {
                              ),
                              Obx(()=>InkWell(
                                onTap: () => {
-                                 CMEDDropdownDialog.showDropdownListDialog(
-                                     'label_food_preference'.tr,
-                                     controller.foodPreferenceList,
-                                     controller.selecteedFoodPreference.value,
-                                     onItemSelected: (data) {
-                                       controller.selecteedFoodPreference.value = data;
-                                       if(data != null) controller.updateFoodPreferenceProfile();
-                                     }
-                                 ),
+                                 if(!controller.isLoading.value){
+                                   controller.initData(),
+                                   CMEDDropdownDialog.showDropdownListDialog(
+                                       'label_food_preference'.tr,
+                                       controller.foodPreferenceList,
+                                       controller.selecteedFoodPreference.value,
+                                       onItemSelected: (data) {
+                                         controller.selecteedFoodPreference.value = data;
+                                         if(data != null) controller.updateFoodPreferenceProfile();
+                                       }
+                                   ),
+                                 }
                                },
                                child: Column(
                                  mainAxisAlignment: MainAxisAlignment.start,

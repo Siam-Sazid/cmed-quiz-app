@@ -33,8 +33,10 @@ class MedicalProfilePage extends GetView<MedicalProfileController>  {
                           children: <Widget>[
                             InkWell(
                               onTap: () => {
-                                controller.initData(),
-                                CMEDInputDialogs.showAllergiesInputDialog(),
+                                if(!controller.isLoading.value){
+                                  controller.initData(),
+                                  CMEDInputDialogs.showAllergiesInputDialog(),
+                                }
                               },
                               child: Column(
                                 mainAxisAlignment: MainAxisAlignment.start,
@@ -70,8 +72,10 @@ class MedicalProfilePage extends GetView<MedicalProfileController>  {
 
                             InkWell(
                               onTap: () => {
-                                controller.initData(),
-                                CMEDInputDialogs.showCurrentMedicationInputDialog(),
+                                if(!controller.isLoading.value){
+                                  controller.initData(),
+                                  CMEDInputDialogs.showCurrentMedicationInputDialog(),
+                                }
                               },
                               child: Column(
                                 mainAxisAlignment: MainAxisAlignment.start,
@@ -107,8 +111,10 @@ class MedicalProfilePage extends GetView<MedicalProfileController>  {
 
                             InkWell(
                               onTap: () => {
-                                controller.initData(),
-                                CMEDInputDialogs.showChronicDiseasesInputDialog(),
+                                if(!controller.isLoading.value){
+                                  controller.initData(),
+                                  CMEDInputDialogs.showChronicDiseasesInputDialog(),
+                                }
                               },
                               child: Column(
                                 mainAxisAlignment: MainAxisAlignment.start,
@@ -144,8 +150,10 @@ class MedicalProfilePage extends GetView<MedicalProfileController>  {
 
                             InkWell(
                               onTap: () => {
-                                controller.initData(),
-                                CMEDInputDialogs.showPregnancyInputDialog(),
+                                if(!controller.isLoading.value){
+                                  controller.initData(),
+                                  CMEDInputDialogs.showPregnancyInputDialog(),
+                                }
                               },
                               child: Obx(()=>Column(
                                 mainAxisAlignment: MainAxisAlignment.start,
@@ -199,8 +207,10 @@ class MedicalProfilePage extends GetView<MedicalProfileController>  {
 
                             InkWell(
                               onTap: () => {
-                                controller.initData(),
-                                CMEDInputDialogs.showInjuriesInputDialog(),
+                                if(!controller.isLoading.value){
+                                  controller.initData(),
+                                  CMEDInputDialogs.showInjuriesInputDialog(),
+                                }
                               },
                               child: Column(
                                 mainAxisAlignment: MainAxisAlignment.start,
@@ -246,8 +256,10 @@ class MedicalProfilePage extends GetView<MedicalProfileController>  {
 
                             InkWell(
                               onTap: () => {
-                                controller.initData(),
-                                CMEDInputDialogs.showSurgeriesInputDialog(),
+                                if(!controller.isLoading.value){
+                                  controller.initData(),
+                                  CMEDInputDialogs.showSurgeriesInputDialog(),
+                                }
                               },
                               child: Column(
                                 mainAxisAlignment: MainAxisAlignment.start,
