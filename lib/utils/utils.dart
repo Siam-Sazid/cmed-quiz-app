@@ -1,5 +1,7 @@
 import 'dart:collection';
+import 'dart:io';
 
+import 'package:cmed_user_app_flutter/enum/platform_name_enum.dart';
 import 'package:url_launcher/url_launcher.dart';
 
 class Utils{
@@ -42,6 +44,16 @@ class Utils{
     return null;
     }
     return builder.toString();
+  }
+
+  static String? getPlatformName() {
+    if(Platform.isAndroid) {
+      return PlatformNameEnum.ANDROID.name;
+    } else if(Platform.isIOS) {
+      return PlatformNameEnum.IOS.name;
+    } else {
+      return null;
+    }
   }
 
 
