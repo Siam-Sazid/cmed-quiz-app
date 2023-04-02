@@ -110,7 +110,7 @@ class SearchListController extends BasePaginationController {
         url = AllUrl.getFacilitiesUrlByType(
             searchTextEditController.text,
             facilityCode.value,
-            ApiConstant.DEFAULT_PAGE_NUMBER,
+            pageNo,
             ApiConstant.SMALL_PAGE_SIZE);
         if (district.value.id != null) {
           url = AllUrl.getFacilitiesByTypeDistrictUrl(
