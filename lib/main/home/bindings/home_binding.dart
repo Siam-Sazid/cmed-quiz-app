@@ -6,6 +6,8 @@ import 'package:cmed_user_app_flutter/main/home/presentation/controller/home_con
 import 'package:cmed_user_app_flutter/main/notification/data/notification_api_data_provider.dart';
 import 'package:cmed_user_app_flutter/main/notification/data/notification_repository.dart';
 import 'package:cmed_user_app_flutter/main/telemedicine/data/telemedicine_repository.dart';
+import 'package:cmed_user_app_flutter/main/useractivity/domain/data/user_activity_api_data_provider.dart';
+import 'package:cmed_user_app_flutter/main/useractivity/domain/data/user_activity_repository.dart';
 import 'package:cmed_user_app_flutter/widget/ads/data/ads_repository.dart';
 import 'package:get/get.dart';
 import '../../../base/base_binding.dart';
@@ -36,6 +38,9 @@ class HomeBinding extends BaseBinding {
     Get.put(ProfileDataProvider());
     Get.put(ProfileRepository(Get.find<ProfileDataProvider>()));
 
+    Get.put(UserActivityDataProvider());
+    Get.put(UserActivityRepository(Get.find<UserActivityDataProvider>()));
+
     Get.put(HomeController(
       repository: Get.find<HomeRepository>(),
       adsRepository: Get.find<AdsRepository>(),
@@ -43,6 +48,7 @@ class HomeBinding extends BaseBinding {
       familyMemberRepository: Get.find<FamilyMemberRepository>(),
       telemedicineRepository: Get.find<TelemedicineRepository>(),
       profileRepository: Get.find<ProfileRepository>(),
+      userActivityRepository: Get.find<UserActivityRepository>(),
     ));
   }
 }

@@ -2,6 +2,7 @@ import 'dart:convert';
 
 import 'package:cmed_user_app_flutter/api/all_url.dart';
 import 'package:cmed_user_app_flutter/base/base_controller.dart';
+import 'package:cmed_user_app_flutter/base/base_repositroy.dart';
 import 'package:cmed_user_app_flutter/enum/gender_enum.dart';
 import 'package:cmed_user_app_flutter/main/auth/login/data/login_repository.dart';
 import 'package:cmed_user_app_flutter/main/auth/login/domain/dto/login_response_dto.dart';
@@ -9,6 +10,7 @@ import 'package:cmed_user_app_flutter/main/masterdata/data/master_data_repositor
 import 'package:cmed_user_app_flutter/main/masterdata/domain/dto/master_data_dto.dart';
 import 'package:cmed_user_app_flutter/main/notification/firebase/FirebaseTokenHelper.dart';
 import 'package:cmed_user_app_flutter/main/settings/presentation/view/delete_account.dart';
+import 'package:cmed_user_app_flutter/main/telemedicine/data/i_telemedicine_repository.dart';
 import 'package:firebase_messaging/firebase_messaging.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
@@ -18,13 +20,18 @@ import 'package:jwt_decode/jwt_decode.dart';
 
 import '../../../../../prefkey/pref_key.dart';
 import '../../../../../utils/toast_utils.dart';
+import '../../../../../utils/utils.dart';
 import '../../../../masterdata/utils/master_data_constant.dart';
+import '../../../../telemedicine/domain/dto/company_dto.dart';
+import '../../../../useractivity/domain/dto/user_activity.dart';
 import '../../../signup/enum/user_role_enum.dart';
 import '../../domain/dto/user_dto.dart';
 
 class LoginController extends IBaseController {
   final LoginRepository loginRepository;
   final MasterDataRepository? masterDataRepository;
+  final ITelemedicineRepository? telemedicineRepository;
+  final IBaseRepository? userActivityRepository;
 
   final GlobalKey<FormState> loginFormKey = GlobalKey<FormState>();
   late TextEditingController nameController;
@@ -37,7 +44,11 @@ class LoginController extends IBaseController {
 
   var isTermConditionAccepted = true.obs;
 
-  LoginController({required this.loginRepository, this.masterDataRepository});
+  LoginController(
+      {required this.loginRepository,
+      this.masterDataRepository,
+      this.telemedicineRepository,
+      this.userActivityRepository});
 
   @override
   void onInit() {
@@ -74,10 +85,16 @@ class LoginController extends IBaseController {
 
     isLoading.value = true;
 
-    loginRepository.receiveData(AllUrl.getLoginUrl(nameController.text.trim(), passwordController.text.trim())).then((value) {
+    loginRepository
+        .receiveData(AllUrl.getLoginUrl(
+            nameController.text.trim(), passwordController.text.trim()))
+        .then((value) {
       if (value != null) {
-        LoggedUserDTO? loggedUserDTO = LoggedUserDTO.fromJson(Jwt.parseJwt(value.accessToken ?? ''));
-        if(loggedUserDTO.authorities != null && loggedUserDTO.authorities!.contains(UserRoleEnum.ACCESS_USER_RESOURCES.name)) {
+        LoggedUserDTO? loggedUserDTO =
+            LoggedUserDTO.fromJson(Jwt.parseJwt(value.accessToken ?? ''));
+        if (loggedUserDTO.authorities != null &&
+            loggedUserDTO.authorities!
+                .contains(UserRoleEnum.ACCESS_USER_RESOURCES.name)) {
           _getMasterData(value);
         } else {
           isSuccess.value = false;
@@ -88,7 +105,7 @@ class LoginController extends IBaseController {
         isSuccess.value = false;
         isLoading.value = false;
       }
-    }).catchError((errorMessage){
+    }).catchError((errorMessage) {
       isSuccess.value = false;
       isLoading.value = false;
       CMEDToastUtils.showErrorToast(errorMessage);
@@ -157,6 +174,7 @@ class LoginController extends IBaseController {
           responseDTO.loggedUserProfile?.toJson());
     }
     _setFirebaseToken();
+    sendUserActivity(responseDTO.loggedUserProfile?.userId);
     Future.delayed(const Duration(milliseconds: 500), () async {
       isSuccess.value = true;
     });
@@ -182,8 +200,43 @@ class LoginController extends IBaseController {
   }
 
   switchLanguage() {
-    getStorage.write(PrefKey.keyIsEnglishLanguageSelected, !(getStorage.read(PrefKey.keyIsEnglishLanguageSelected) ?? true));
-    Get.updateLocale((getStorage.read(PrefKey.keyIsEnglishLanguageSelected) ?? true) ? const Locale('en', 'US') : const Locale('bn', 'BD'));
-    isEnglishLanguage.value = getStorage.read(PrefKey.keyIsEnglishLanguageSelected) ?? true;
+    getStorage.write(PrefKey.keyIsEnglishLanguageSelected,
+        !(getStorage.read(PrefKey.keyIsEnglishLanguageSelected) ?? true));
+    Get.updateLocale(
+        (getStorage.read(PrefKey.keyIsEnglishLanguageSelected) ?? true)
+            ? const Locale('en', 'US')
+            : const Locale('bn', 'BD'));
+    isEnglishLanguage.value =
+        getStorage.read(PrefKey.keyIsEnglishLanguageSelected) ?? true;
+  }
+
+  sendUserActivity(userId) {
+    telemedicineRepository
+        ?.getCompanies(AllUrl.geCompaniesUrl(
+            LoggedUserDTO.fromJson(getStorage.read(PrefKey.keyLoggedUserDTO))
+                    .loggedUserProfile
+                    ?.userId ??
+                0))
+        .then((value) => {
+              if (value != null && value is List<CompanyDTO>)
+                {
+                  userActivityRepository
+                      ?.sendData(
+                          AllUrl.sendUserActivityUrl(userId),
+                          (UserActivity(
+                                  appUserId: userId,
+                                  companyId: value
+                                      .where((element) =>
+                                          element.companyId != null)
+                                      .map((e) => e.companyId!)
+                                      .toList(),
+                                  isUsedApp: false,
+                                  platform: Utils.getPlatformName()))
+                              .toJson())
+                      .then((value) {
+                    debugPrint(value?.toJson().toString());
+                  })
+                },
+            });
   }
 }

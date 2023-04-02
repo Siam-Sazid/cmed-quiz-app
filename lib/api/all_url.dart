@@ -336,6 +336,14 @@ class AllUrl {
 
   /// Facility Url ends here
 
+  /// UserActivity Url starts here
+
+  static String sendUserActivityUrl(int? userId) {
+    return "api/v1/user-activity?appUserId=$userId";
+  }
+
+  /// UserActivity Url ends here
+
   static String geCompaniesUrl(int? userId) {
     return "api/v6/employees/by/$userId";
   }

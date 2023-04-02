@@ -2,6 +2,10 @@ import 'package:cmed_user_app_flutter/main/auth/login/presentation/controller/lo
 import 'package:cmed_user_app_flutter/main/familymember/data/family_member_data_provider.dart';
 import 'package:cmed_user_app_flutter/main/masterdata/data/master_data_provider.dart';
 import 'package:cmed_user_app_flutter/main/masterdata/data/master_data_repository.dart';
+import 'package:cmed_user_app_flutter/main/telemedicine/data/telemedicine_data_provider.dart';
+import 'package:cmed_user_app_flutter/main/telemedicine/data/telemedicine_repository.dart';
+import 'package:cmed_user_app_flutter/main/useractivity/domain/data/user_activity_api_data_provider.dart';
+import 'package:cmed_user_app_flutter/main/useractivity/domain/data/user_activity_repository.dart';
 import 'package:get/get.dart';
 
 import '../../../../base/base_binding.dart';
@@ -23,7 +27,12 @@ class LoginBinding extends BaseBinding {
     Get.put(MasterDataProvider());
     Get.put(MasterDataRepository(Get.find<MasterDataProvider>()));
 
+    Get.put(UserActivityDataProvider());
+    Get.put(UserActivityRepository(Get.find<UserActivityDataProvider>()));
 
-    Get.put(LoginController(loginRepository: Get.find<LoginRepository>(),masterDataRepository:Get.find<MasterDataRepository>()));
+    Get.put(TelemedicineDataProvider());
+    Get.put(TelemedicineRepository(Get.find<TelemedicineDataProvider>()));
+
+    Get.put(LoginController(loginRepository: Get.find<LoginRepository>(),masterDataRepository:Get.find<MasterDataRepository>(),userActivityRepository:Get.find<UserActivityRepository>(),telemedicineRepository:Get.find<TelemedicineRepository>()));
   }
 }
