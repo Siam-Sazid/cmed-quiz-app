@@ -1,3 +1,4 @@
+import 'package:cmed_user_app_flutter/widget/marquee_widget.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:get/get.dart';
@@ -38,8 +39,11 @@ class ItemLabReport extends StatelessWidget {
                     Padding(
                       padding: const EdgeInsets.symmetric(
                           vertical: 2, horizontal: 8),
-                      child: Text("${(item.reportName == null || item.reportName?.isEmpty == true) ? "N/A" : item.reportName}",
-                          style: CMEDTextUtils.itemTitleTextStyle),
+                      child: MarqueeWidget(
+                        direction: Axis.horizontal,
+                        child: Text("${(item.reportName == null || item.reportName?.isEmpty == true) ? "N/A" : item.reportName}",
+                            style: CMEDTextUtils.itemTitleTextStyle, maxLines: 1,),
+                      ),
                     ),
                     Padding(
                       padding: const EdgeInsets.symmetric(

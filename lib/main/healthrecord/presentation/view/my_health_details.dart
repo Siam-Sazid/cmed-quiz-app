@@ -354,7 +354,7 @@ class MyHealthDetails extends GetView<MyHealthDetailsController> {
                           Visibility(
                               visible: controller.isBMI.isTrue,
                               child: ItemIndicator('label_overweight'.tr,
-                                  CMEDColor.colorModerate)),
+                                  CMEDColor.colorPreCondition)),
                           Visibility(
                               visible: controller.isGLU.isTrue,
                               child: ItemIndicator('label_diabetic'.tr,
