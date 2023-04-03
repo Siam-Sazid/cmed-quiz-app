@@ -94,9 +94,12 @@ class MedicalProfilePage extends GetView<MedicalProfileController>  {
                                   Padding(
                                     padding: const EdgeInsets.symmetric(horizontal: 2.0),
                                     child: Obx(
-                                      ()=> Text(
-                                        controller.allCurrentMedication.join('\n'),
-                                        style: CMEDTextUtils.inputTextLabelStyleForProfileValue,
+                                      ()=> Container(
+                                        width: Get.width-70,
+                                        child: Text(
+                                          controller.allCurrentMedication.join('\n'),
+                                          style: CMEDTextUtils.inputTextLabelStyleForProfileValue,
+                                        ),
                                       ),
                                     ),
                                   ),
@@ -148,56 +151,61 @@ class MedicalProfilePage extends GetView<MedicalProfileController>  {
                             ),
 
 
-                            InkWell(
-                              onTap: () => {
-                                if(!controller.isLoading.value){
-                                  controller.initData(),
-                                  CMEDInputDialogs.showPregnancyInputDialog(),
-                                }
-                              },
-                              child: Obx(()=>Column(
-                                mainAxisAlignment: MainAxisAlignment.start,
-                                crossAxisAlignment: CrossAxisAlignment.start,
-                                children: [
-                                  Padding(
-                                    padding: const EdgeInsets.symmetric(horizontal: 2.0),
-                                    child: Text(
-                                      'label_pregnancy'.tr,
-                                      style: CMEDTextUtils.inputTextLabelStyleForProfileTitle,
-                                    ),
-                                  ),
-                                  const SizedBox(
-                                    height: 4,
-                                  ),
-                                  Padding(
-                                    padding: const EdgeInsets.symmetric(horizontal: 2.0),
-                                    child: Text(
-                                      controller.hasPregnancy.value == true ? 'yes'.tr : 'no'.tr,
-                                      style: CMEDTextUtils.inputTextLabelStyleForProfileValue,
-                                    ),
-                                  ),
-                                  Visibility(
-                                      visible: controller.hasPregnancy.value == true,
-                                      child: Padding(
+                            Obx(()=>
+                              Visibility(
+                                visible: controller.genderId.value == 2,
+                                child: InkWell(
+                                  onTap: () => {
+                                    if(!controller.isLoading.value){
+                                      controller.initData(),
+                                      CMEDInputDialogs.showPregnancyInputDialog(),
+                                    }
+                                  },
+                                  child: Obx(()=>Column(
+                                    mainAxisAlignment: MainAxisAlignment.start,
+                                    crossAxisAlignment: CrossAxisAlignment.start,
+                                    children: [
+                                      Padding(
                                         padding: const EdgeInsets.symmetric(horizontal: 2.0),
                                         child: Text(
-                                          'label_lmp: ${controller.pregnancyEDDDateController.text}',
+                                          'label_pregnancy'.tr,
+                                          style: CMEDTextUtils.inputTextLabelStyleForProfileTitle,
+                                        ),
+                                      ),
+                                      const SizedBox(
+                                        height: 4,
+                                      ),
+                                      Padding(
+                                        padding: const EdgeInsets.symmetric(horizontal: 2.0),
+                                        child: Text(
+                                          controller.hasPregnancy.value == true ? 'yes'.tr : 'no'.tr,
                                           style: CMEDTextUtils.inputTextLabelStyleForProfileValue,
                                         ),
                                       ),
-                                  ),
-                                  Visibility(
-                                    visible: controller.hasPregnancy.value == true,
-                                    child: Padding(
-                                      padding: const EdgeInsets.symmetric(horizontal: 2.0),
-                                      child: Text(
-                                        'label_edd: ${controller.pregnancyEDDDateController.text}',
-                                        style: CMEDTextUtils.inputTextLabelStyleForProfileValue,
+                                      Visibility(
+                                          visible: controller.hasPregnancy.value == true,
+                                          child: Padding(
+                                            padding: const EdgeInsets.symmetric(horizontal: 2.0),
+                                            child: Text(
+                                              '${'label_lmp'.tr}: ${controller.allPregnancy[0]}',
+                                              style: CMEDTextUtils.inputTextLabelStyleForProfileValue,
+                                            ),
+                                          ),
                                       ),
-                                    )
-                                  )
-                                ],
-                              ))
+                                      Visibility(
+                                        visible: controller.hasPregnancy.value == true,
+                                        child: Padding(
+                                          padding: const EdgeInsets.symmetric(horizontal: 2.0),
+                                          child: Text(
+                                            '${'label_edd'.tr}: ${controller.allPregnancy[1]}',
+                                            style: CMEDTextUtils.inputTextLabelStyleForProfileValue,
+                                          ),
+                                        )
+                                      )
+                                    ],
+                                  ))
+                                ),
+                              )
                             ),
 
                             const SizedBox(
@@ -238,9 +246,12 @@ class MedicalProfilePage extends GetView<MedicalProfileController>  {
                                           ),
                                         ),
                                         Obx(
-                                          ()=> Text(
-                                          controller.allInjuries.join('\n'),
-                                          style: CMEDTextUtils.inputTextLabelStyleForProfileValue,
+                                          ()=> Container(
+                                            width: Get.width-70,
+                                            child: Text(
+                                            controller.allInjuries.join('\n'),
+                                            style: CMEDTextUtils.inputTextLabelStyleForProfileValue,
+                                            ),
                                           ),
                                         )
                                       ],
@@ -286,10 +297,13 @@ class MedicalProfilePage extends GetView<MedicalProfileController>  {
                                             style: CMEDTextUtils.inputTextLabelStyleForProfileValue,
                                           ),
                                         ),
-                                        Obx(()=> Text(
-                                            controller.allSurgeries.join('\n'),
-                                            style: CMEDTextUtils.inputTextLabelStyleForProfileValue,
-                                          ),
+                                        Obx(()=> Container(
+                                          width: Get.width-70,
+                                          child: Text(
+                                              controller.allSurgeries.join('\n'),
+                                              style: CMEDTextUtils.inputTextLabelStyleForProfileValue,
+                                            ),
+                                        ),
                                         )
                                       ],
                                     ),
