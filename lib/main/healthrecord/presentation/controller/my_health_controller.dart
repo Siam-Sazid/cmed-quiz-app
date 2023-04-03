@@ -52,7 +52,7 @@ class MyHealthController extends IBaseController {
               element.measurementTypeCode == MeasurementType.BMI.name ||
               element.measurementTypeCode == MeasurementType.TEMP.name ||
               element.measurementTypeCode == MeasurementType.BP.name ||
-              element.measurementTypeCode == MeasurementType.SpO2.name ||
+              element.measurementTypeCode == MeasurementType.SpO2.name.toUpperCase() ||
               element.measurementTypeCode == MeasurementType.BLOOD_SUGAR.name ||
               element.measurementTypeCode == MeasurementType.PULSE_RATE.name)
           .toList();

@@ -55,7 +55,7 @@ class MyHealthDetailsController extends IBaseController {
     isGLU.value = screeningReport.value.measurementTypeCode == MeasurementType.BLOOD_SUGAR.name;
     isBMI.value = screeningReport.value.measurementTypeCode == MeasurementType.BMI.name;
     isTEMP.value = screeningReport.value.measurementTypeCode == MeasurementType.TEMP.name;
-    isSPO2.value = screeningReport.value.measurementTypeCode == MeasurementType.SpO2.name;
+    isSPO2.value = screeningReport.value.measurementTypeCode == MeasurementType.SpO2.name.toUpperCase();
     isPULSE.value = screeningReport.value.measurementTypeCode == MeasurementType.PULSE_RATE.name;
     isMUAC.value = screeningReport.value.measurementTypeCode == MeasurementType.MUAC.name;
 
@@ -114,7 +114,7 @@ class MyHealthDetailsController extends IBaseController {
 
       xMaxValue.value = spots1.length.toDouble() - 1;
       var maxY = spots1.map((e) => e.y).toList().reduce(max);
-      yMaxValue.value = (maxY + maxY / 10);
+      yMaxValue.value = screeningReport.value.measurementTypeCode == MeasurementType.SpO2.name.toUpperCase() ? 100 : (maxY + maxY / 10);
       spotData1.value = spots1;
       spotData2.value = spots2;
       debugPrint("value:${spotData1.value}");
@@ -127,7 +127,8 @@ class MyHealthDetailsController extends IBaseController {
     if (screeningReport.value.measurementTypeCode == MeasurementType.BP.name) {
       return 40.0;
     } else if (screeningReport.value.measurementTypeCode ==
-            MeasurementType.PULSE_RATE.name ||
+            MeasurementType.PULSE_RATE.name ||screeningReport.value.measurementTypeCode ==
+            MeasurementType.SpO2.name.toUpperCase() ||
         screeningReport.value.measurementTypeCode ==
             MeasurementType.TEMP.name) {
       return 30.0;
@@ -150,7 +151,7 @@ class MyHealthDetailsController extends IBaseController {
     if(isBP.isTrue) {
       return "${measurement.getValue1()}/${measurement.getValue2()}\n${CustomDateUtils.format(measurement.measuredAt ?? 0, format: CustomDateUtils.DD_MMM_YYYY_n_HH_MM_A)}";
     } else {
-      return "${spot.y}\n${CustomDateUtils.format(measurement.measuredAt ?? 0, format: CustomDateUtils.DD_MMM_YYYY_n_HH_MM_A)}";
+      return "${spot.y}/${measurement.result?.status}\n${CustomDateUtils.format(measurement.measuredAt ?? 0, format: CustomDateUtils.DD_MMM_YYYY_n_HH_MM_A)}";
     }
   }
 
