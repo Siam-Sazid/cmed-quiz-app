@@ -148,8 +148,8 @@ class PrescriptionDetailsController extends IBaseController {
       'task ($id) is in status ($status) and process ($progress)',
     );
 
-    IsolateNameServer.lookupPortByName('downloader_send_port')
-        ?.send([id, status, progress]);
+    final SendPort? send = IsolateNameServer.lookupPortByName(downloadPortName);
+    send?.send([id, status.value, progress]);
   }
 
   @override
@@ -161,7 +161,7 @@ class PrescriptionDetailsController extends IBaseController {
   void _bindBackgroundIsolate() {
     final isSuccess = IsolateNameServer.registerPortWithName(
       _port.sendPort,
-      'downloader_send_port',
+      downloadPortName,
     );
     if (!isSuccess) {
       _unbindBackgroundIsolate();
@@ -169,39 +169,49 @@ class PrescriptionDetailsController extends IBaseController {
       return;
     }
     _port.listen((dynamic data) {
-      final taskId = (data as List<dynamic>)[0] as String;
-      final status = data[1] as DownloadTaskStatus;
-      final progress = data[2] as int;
+        final taskId = (data as List<dynamic>)[0] as String;
+        final status = data[1];
+        final progress = data[2] as int;
 
-      print(
-        'Callback on UI isolate: '
-        'task ($taskId) is in status ($status) and process ($progress)',
-      );
-      if (status.value == DownloadTaskStatus.complete.value &&
-          progress == 100) {
-        filePath.value = "$_localPath/${_getFileName()}";
-        isLoading.value = false;
-        noDataAvailable.value = true;
-        noDataAvailable.value = false;
-        if (isDownload.value) {
-          if (Platform.isIOS) {
-            Share.shareFiles(['$filePath'], subject: 'label_save_to_files'.tr);
-          } else {
-            Fluttertoast.showToast(
-                msg: 'msg_download_complete'.tr,
-                backgroundColor: CMEDColor.colorGreen,
-                toastLength: Toast.LENGTH_LONG);
+        print(
+          'Callback on UI isolate: '
+          'task ($taskId) is in status ($status) and process ($progress)',
+        );
+        if (status == DownloadTaskStatus.complete.value &&
+            progress == 100) {
+          filePath.value = "$_localPath/${_getFileName()}";
+          isLoading.value = false;
+          noDataAvailable.value = true;
+          noDataAvailable.value = false;
+          if (isDownload.value) {
+            if (Platform.isIOS) {
+              Share.shareFiles(['$filePath'],
+                  subject: 'label_save_to_files'.tr);
+            } else {
+              Fluttertoast.showToast(
+                  msg: 'msg_download_complete'.tr,
+                  backgroundColor: CMEDColor.colorGreen,
+                  toastLength: Toast.LENGTH_LONG);
+            }
+            isDownload.value = false;
           }
-          isDownload.value = false;
+        } else if (status == DownloadTaskStatus.failed.value) {
+          isLoading.value = false;
+          noDataAvailable.value = true;
         }
-      } else if (status.value == DownloadTaskStatus.failed.value) {
-        isLoading.value = false;
-        noDataAvailable.value = true;
-      }
-    });
+      },
+      onDone: () {
+        print("port listen done");
+      },
+      onError: (error) {
+        print("port error : $error");
+      },
+    );
   }
 
   void _unbindBackgroundIsolate() {
-    IsolateNameServer.removePortNameMapping('downloader_send_port');
+    IsolateNameServer.removePortNameMapping(downloadPortName);
   }
+
+  static const downloadPortName = "downloader_send_port";
 }
