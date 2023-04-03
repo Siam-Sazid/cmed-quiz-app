@@ -367,7 +367,7 @@ class MedicalProfileController extends IProfileController {
     if(allCurrentMedication.isEmpty) allCurrentMedication.add('no'.tr);
 
     //pregnancy
-    allSurgeries.clear();
+    allPregnancy.clear();
     hasPregnancy.value = userProfileCopy.pregnant;
     if(hasPregnancy.value??false) {
       pregnancyLMPDateController = TextEditingController(text: CustomDateUtils.format(userProfileCopy.lmpDate));
