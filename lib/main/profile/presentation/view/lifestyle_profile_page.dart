@@ -3,10 +3,12 @@ import 'package:get/get.dart';
 
 import '../../../../enum/activity_level_enum.dart';
 import '../../../../enum/food_preference_enum.dart';
+import '../../../../prefkey/pref_key.dart';
 import '../../../../utils/color_util.dart';
 import '../../../../utils/text_utils.dart';
 import '../../../../widget/dialog/cmed_dropdown_dialog.dart';
 import '../../../masterdata/domain/dto/master_data_dto.dart';
+import '../../../sidemenu/menu_dashboard_page.dart';
 import '../controller/lifestyle_profile_controller.dart';
 class LifeStyleProfilePage extends GetView<LifeStyleProfileController> {
    LifeStyleProfilePage({Key? key}) : super(key: key);
@@ -136,7 +138,7 @@ class LifeStyleProfilePage extends GetView<LifeStyleProfileController> {
                                    Padding(
                                      padding: const EdgeInsets.symmetric(horizontal: 2.0),
                                      child: Text(
-                                       controller.selecteedActivityLevel.value.labelEn??"N/A",
+                                       getStorage.read(PrefKey.keyIsEnglishLanguageSelected)??true ? controller.selecteedActivityLevel.value.labelEn??"N/A": controller.selecteedActivityLevel.value.labelBn??"N/A",
                                        style: CMEDTextUtils.inputTextLabelStyleForProfileValue,
                                      ),
                                    ),
@@ -179,7 +181,7 @@ class LifeStyleProfilePage extends GetView<LifeStyleProfileController> {
                                    Padding(
                                      padding: const EdgeInsets.symmetric(horizontal: 2.0),
                                      child: Text(
-                                       controller.selecteedFoodPreference.value.labelEn??"N/A",
+                                       getStorage.read(PrefKey.keyIsEnglishLanguageSelected)??true ? controller.selecteedFoodPreference.value.labelEn??"N/A" :controller.selecteedFoodPreference.value.labelBn??"N/A",
                                        style: CMEDTextUtils.inputTextLabelStyleForProfileValue,
                                      ),
                                    ),

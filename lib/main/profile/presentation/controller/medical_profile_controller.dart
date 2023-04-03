@@ -15,6 +15,7 @@ class MedicalProfileController extends IProfileController {
   final GlobalKey<FormState> formKey = GlobalKey<FormState>();
 
   late UserProfile userProfileCopy;
+  var genderId = 0.obs;
   //allergies
   var hasAllergiesInFood = RxnBool();
   TextEditingController allergiesInFoodNameController= TextEditingController();
@@ -77,7 +78,8 @@ class MedicalProfileController extends IProfileController {
   //pregnancy
   var hasPregnancy = RxnBool();
   TextEditingController pregnancyLMPDateController = TextEditingController();
-  TextEditingController pregnancyEDDDateController= TextEditingController();
+  TextEditingController pregnancyEDDDateController = TextEditingController();
+  var allPregnancy = RxList<String>();
 
   //injuries
   var hasPreviousInjuries = RxnBool();
@@ -106,6 +108,7 @@ class MedicalProfileController extends IProfileController {
       if(value != null){
         userProfileCopy = value;
         userProfile.value = value;
+        genderId.value = userProfile.value.gender??0;
         initData();
         isLoading.value = false;
       } else {
@@ -364,6 +367,7 @@ class MedicalProfileController extends IProfileController {
     if(allCurrentMedication.isEmpty) allCurrentMedication.add('no'.tr);
 
     //pregnancy
+    allPregnancy.clear();
     hasPregnancy.value = userProfileCopy.pregnant;
     if(hasPregnancy.value??false) {
       pregnancyLMPDateController = TextEditingController(text: CustomDateUtils.format(userProfileCopy.lmpDate));
@@ -372,6 +376,8 @@ class MedicalProfileController extends IProfileController {
       pregnancyLMPDateController = TextEditingController();
       pregnancyEDDDateController = TextEditingController();
     }
+    allPregnancy.add(pregnancyLMPDateController.text);
+    allPregnancy.add(pregnancyEDDDateController.text);
 
     //injuries
     allInjuries.clear();
