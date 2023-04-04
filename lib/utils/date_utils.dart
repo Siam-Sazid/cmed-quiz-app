@@ -86,7 +86,9 @@ class CustomDateUtils {
   static String getDateSubtractedFromTimeByUnit({String? unit, int time = 0}) {
     var now = DateTime.now();
     String timeInMillisecond = CustomDateUtils.format(DateTime(now.year, now.month, now.day-time).millisecondsSinceEpoch);
-    if(unit == "MONTH") {
+    if(unit == "WEEK") {
+      timeInMillisecond = CustomDateUtils.format(DateTime(now.year, now.month, now.day-time*7).millisecondsSinceEpoch);
+    } else if(unit == "MONTH") {
       timeInMillisecond = CustomDateUtils.format(DateTime(now.year, now.month-time, now.day).millisecondsSinceEpoch);
     } else if(unit == "YEAR") {
       timeInMillisecond = CustomDateUtils.format(DateTime(now.year-time, now.month - time, now.day).millisecondsSinceEpoch);
