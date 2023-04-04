@@ -944,7 +944,7 @@ class Languages extends Translations {
           'label_i_do_not_smoke': 'আমি ধূমপান করি না',
           'label_i_do_smoke': 'আমি ধূমপান করি',
           'label_drinker': 'ড্রিঙ্কার',
-          'label_non-drinker':'নন-ড্রিঙ্কার',
+          'label_non_drinker':'নন-ড্রিঙ্কার',
           'error_answer_all_required_question': 'সকল বাধ্যতামূলক প্রশ্নের* উত্তর দিন',
           'error_select_disability': 'ডিজিবিলিটি সিলেক্ট করুন',
           'label_add_more': 'আরো যোগ করুন',
