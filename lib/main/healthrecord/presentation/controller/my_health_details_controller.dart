@@ -151,7 +151,7 @@ class MyHealthDetailsController extends IBaseController {
     if(isBP.isTrue) {
       return "${measurement.getValue1()}/${measurement.getValue2()}\n${CustomDateUtils.format(measurement.measuredAt ?? 0, format: CustomDateUtils.DD_MMM_YYYY_n_HH_MM_A)}";
     } else {
-      return "${spot.y}/${measurement.result?.status}\n${CustomDateUtils.format(measurement.measuredAt ?? 0, format: CustomDateUtils.DD_MMM_YYYY_n_HH_MM_A)}";
+      return "${spot.y}\n${CustomDateUtils.format(measurement.measuredAt ?? 0, format: CustomDateUtils.DD_MMM_YYYY_n_HH_MM_A)}";
     }
   }
 
