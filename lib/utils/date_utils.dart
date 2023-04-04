@@ -82,4 +82,15 @@ class CustomDateUtils {
   static DateTime getThisMonthsFirstDate() {
     return DateTime.now().subtract(Duration(days: DateTime.now().day - 1));
   }
+
+  static String getDateSubtractedFromTimeByUnit({String? unit, int time = 0}) {
+    var now = DateTime.now();
+    String timeInMillisecond = CustomDateUtils.format(DateTime(now.year, now.month, now.day-time).millisecondsSinceEpoch);
+    if(unit == "MONTH") {
+      timeInMillisecond = CustomDateUtils.format(DateTime(now.year, now.month-time, now.day).millisecondsSinceEpoch);
+    } else if(unit == "YEAR") {
+      timeInMillisecond = CustomDateUtils.format(DateTime(now.year-time, now.month - time, now.day).millisecondsSinceEpoch);
+    }
+    return timeInMillisecond;
+  }
 }

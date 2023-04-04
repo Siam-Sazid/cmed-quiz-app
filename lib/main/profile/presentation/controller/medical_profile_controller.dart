@@ -323,18 +323,7 @@ class MedicalProfileController extends IProfileController {
     disabilities?.forEach((element) {
       allDisabilities.add(element.name!);
     });
-
-
-
-
-
     if(allChronicDiseases.isEmpty) allChronicDiseases.add('no'.tr);
-
-
-
-
-
-
 
     //current medication
     allCurrentMedication.clear();
