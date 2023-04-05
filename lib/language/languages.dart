@@ -400,6 +400,7 @@ class Languages extends Translations {
           'label_average_heart_rate': 'Average heart rate',
           'label_bradycardia': 'Bradycardia',
           'label_roughly_normal': 'Roughly Normal',
+          'label_almost_normal': 'Almost Normal',
           'label_tachycardia': 'Tachycardia',
           'label_breathe_rate': 'Breathe rate',
           'label_high': 'High',
@@ -901,7 +902,7 @@ class Languages extends Translations {
 
           'label_very_low': 'মাত্রাতিরিক্ত কম',
           'label_low': 'কম',
-          'label_normal': 'প্রায় স্বাভাবিক',
+          'label_normal': 'স্বাভাবিক',
           'label_high_normal': 'উচ্চ স্বাভাবিক',
           'label_mild': 'মৃদু উচ্চ',
           'label_moderate': 'মাঝারি উচ্চ',

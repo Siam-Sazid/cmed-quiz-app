@@ -342,6 +342,10 @@ class MyHealthDetails extends GetView<MyHealthDetailsController> {
                               visible: controller.isBP.isTrue,
                               child: ItemIndicator('label_high_normal'.tr,
                                   CMEDColor.colorHighNormal)),
+                          Visibility(
+                              visible: controller.isBMI.isTrue,
+                              child: ItemIndicator('label_overweight'.tr,
+                                  CMEDColor.colorPreCondition)),
                         ],
                       )),
                       Expanded(
@@ -351,10 +355,6 @@ class MyHealthDetails extends GetView<MyHealthDetailsController> {
                               visible: controller.isGLU.isTrue,
                               child: ItemIndicator(
                                   'label_pre_diabetic'.tr, CMEDColor.colorLow)),
-                          Visibility(
-                              visible: controller.isBMI.isTrue,
-                              child: ItemIndicator('label_overweight'.tr,
-                                  CMEDColor.colorPreCondition)),
                           Visibility(
                               visible: controller.isGLU.isTrue,
                               child: ItemIndicator('label_diabetic'.tr,
@@ -381,8 +381,11 @@ class MyHealthDetails extends GetView<MyHealthDetailsController> {
                                   CMEDColor.colorModerate)),
                           Visibility(
                               visible: controller.isPULSE.isTrue,
-                              child: ItemIndicator('label_high'.tr,
-                                  CMEDColor.colorModerate, gradient: CMEDColor.yellowRedGradient,)),
+                              child: ItemIndicator(
+                                'label_high'.tr,
+                                CMEDColor.colorModerate,
+                                gradient: CMEDColor.yellowRedGradient,
+                              )),
                           Visibility(
                               visible: controller.isBP.isTrue,
                               child: ItemIndicator(
