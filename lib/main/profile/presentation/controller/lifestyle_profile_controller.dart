@@ -1,4 +1,5 @@
 import 'package:cmed_user_app_flutter/main/auth/login/domain/dto/user_profile_dto.dart';
+import 'package:cmed_user_app_flutter/main/profile/presentation/controller/personal_profile_controller.dart';
 import 'package:flutter/material.dart';
 import 'package:cmed_user_app_flutter/main/profile/presentation/controller/i_profile_controller.dart';
 import 'package:get/get.dart';
@@ -182,6 +183,7 @@ class LifeStyleProfileController extends IProfileController {
       }
     });
     initData();
+    Get.find<PersonalProfileController>().initData();
   }
 
   _setUpdatedProfileToLocalStorage(UserProfile up) {
