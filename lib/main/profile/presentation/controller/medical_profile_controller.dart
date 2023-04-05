@@ -41,35 +41,35 @@ class MedicalProfileController extends IProfileController {
   var allCurrentMedication = RxList<String>();
 
   //Chronic Diseases
-  var hasChronicDiabatic = RxnBool();
+  var hasChronicDiabatic = false.obs;
   TextEditingController chronicDiabaticDurationDateController = TextEditingController();
 
-  var hasChronicHypertensive = RxnBool();
+  var hasChronicHypertensive = false.obs;
   TextEditingController chronicHypertensiveDurationDateController = TextEditingController();
 
 
-  var hasChronicAsthma = RxnBool();
+  var hasChronicAsthma = false.obs;
   TextEditingController chronicAsthmaDurationDateController = TextEditingController();
 
 
-  var hasChronicCOPD = RxnBool();
+  var hasChronicCOPD = false.obs;
   TextEditingController chronicCOPDDurationDateController = TextEditingController();
 
-  var hasChronicKidneyDisease = RxnBool();
+  var hasChronicKidneyDisease = false.obs;
   TextEditingController chronicKidneyDiseaseDurationDateController = TextEditingController();
 
 
-  var hasChronicHeartDisease = RxnBool();
+  var hasChronicHeartDisease = false.obs;
   TextEditingController chronicHeartDiseaseDurationDateController = TextEditingController();
 
-  var hasChronicStroke = RxnBool();
+  var hasChronicStroke = false.obs;
   TextEditingController chronicStrokeDurationDateController = TextEditingController();
 
 
-  var hasChronicCancer = RxnBool();
+  var hasChronicCancer = false.obs;
   TextEditingController chronicCancerDurationDateController = TextEditingController();
 
-  var hasChronicDisability = RxnBool();
+  var hasChronicDisability = false.obs;
   TextEditingController chronicDisabilityDurationDateController = TextEditingController();
 
   List<String> allDisabilities = [];
@@ -193,7 +193,7 @@ class MedicalProfileController extends IProfileController {
         hasChronicDiabatic.value = true;
         if(comorbidiyDM.existIn != null) {
           chronicDiabaticDurationDateController = TextEditingController(text: CustomDateUtils.format(comorbidiyDM.existIn));
-          allChronicDiseases.add('${'label_diabetic'.tr}; ${CustomDateUtils.getYearFromLong(comorbidiyDM.existIn)} Years');
+          allChronicDiseases.add('${'label_diabetic'.tr}; ${CustomDateUtils.getYearOrMonthOrDayFromLong(comorbidiyDM.existIn)}');
         } else {
           allChronicDiseases.add('${'label_diabetic'.tr}; N/A');
         }
@@ -207,7 +207,7 @@ class MedicalProfileController extends IProfileController {
         hasChronicHypertensive.value = true;
         if(comorbidiyHTN.existIn != null) {
           chronicHypertensiveDurationDateController = TextEditingController(text: CustomDateUtils.format(comorbidiyHTN.existIn));
-          allChronicDiseases.add('${'label_hypertensive'.tr}; ${CustomDateUtils.getYearFromLong(comorbidiyHTN.existIn)} Years');
+          allChronicDiseases.add('${'label_hypertensive'.tr}; ${CustomDateUtils.getYearOrMonthOrDayFromLong(comorbidiyHTN.existIn)}');
         } else {
           allChronicDiseases.add('${'label_hypertensive'.tr}; N/A');
         }
@@ -220,7 +220,7 @@ class MedicalProfileController extends IProfileController {
         hasChronicAsthma.value = true;
         if(comorbidiyAsthma.existIn != null) {
           chronicAsthmaDurationDateController = TextEditingController(text: CustomDateUtils.format(comorbidiyAsthma.existIn));
-          allChronicDiseases.add('${'label_asthma'.tr}; ${CustomDateUtils.getYearFromLong(comorbidiyAsthma.existIn)} Years');
+          allChronicDiseases.add('${'label_asthma'.tr}; ${CustomDateUtils.getYearOrMonthOrDayFromLong(comorbidiyAsthma.existIn)}');
         } else {
           allChronicDiseases.add('${'label_asthma'.tr}; N/A');
         }
@@ -233,7 +233,7 @@ class MedicalProfileController extends IProfileController {
         hasChronicCOPD.value = true;
         if(comorbidiyCOPD.existIn != null) {
           chronicCOPDDurationDateController = TextEditingController(text: CustomDateUtils.format(comorbidiyCOPD.existIn));
-          allChronicDiseases.add('${'label_copd'.tr}; ${CustomDateUtils.getYearFromLong(comorbidiyCOPD.existIn)} Years');
+          allChronicDiseases.add('${'label_copd'.tr}; ${CustomDateUtils.getYearOrMonthOrDayFromLong(comorbidiyCOPD.existIn)}');
         } else {
           allChronicDiseases.add('${'label_copd'.tr}; N/A');
         }
@@ -246,7 +246,7 @@ class MedicalProfileController extends IProfileController {
         hasChronicKidneyDisease.value = true;
         if(comorbidiyKidneyDisease.existIn != null) {
           chronicKidneyDiseaseDurationDateController = TextEditingController(text: CustomDateUtils.format(comorbidiyKidneyDisease.existIn));
-          allChronicDiseases.add('${'label_kidney_disease'.tr}; ${CustomDateUtils.getYearFromLong(comorbidiyKidneyDisease.existIn)} Years');
+          allChronicDiseases.add('${'label_kidney_disease'.tr}; ${CustomDateUtils.getYearOrMonthOrDayFromLong(comorbidiyKidneyDisease.existIn)}');
         } else {
           allChronicDiseases.add('${'label_kidney_disease'.tr}; N/A');
         }
@@ -259,7 +259,7 @@ class MedicalProfileController extends IProfileController {
         hasChronicHeartDisease.value = true;
         if(comorbidiyHeartDisease.existIn != null) {
           chronicHeartDiseaseDurationDateController = TextEditingController(text: CustomDateUtils.format(comorbidiyHeartDisease.existIn));
-          allChronicDiseases.add('${'label_kidney_disease'.tr}; ${CustomDateUtils.getYearFromLong(comorbidiyHeartDisease.existIn)} Years');
+          allChronicDiseases.add('${'label_kidney_disease'.tr}; ${CustomDateUtils.getYearOrMonthOrDayFromLong(comorbidiyHeartDisease.existIn)}');
         } else {
           allChronicDiseases.add('${'label_kidney_disease'.tr}; N/A');
         }
@@ -273,7 +273,7 @@ class MedicalProfileController extends IProfileController {
         hasChronicHeartDisease.value = true;
         if(comorbidiyHeartDisease.existIn != null) {
           chronicHeartDiseaseDurationDateController = TextEditingController(text: CustomDateUtils.format(comorbidiyHeartDisease.existIn));
-          allChronicDiseases.add('${'label_heart_disease'.tr}; ${CustomDateUtils.getYearFromLong(comorbidiyHeartDisease.existIn)} Years');
+          allChronicDiseases.add('${'label_heart_disease'.tr}; ${CustomDateUtils.getYearOrMonthOrDayFromLong(comorbidiyHeartDisease.existIn)}');
         } else {
           allChronicDiseases.add('${'label_heart_disease'.tr}; N/A');
         }
@@ -286,7 +286,7 @@ class MedicalProfileController extends IProfileController {
         hasChronicStroke.value = true;
         if(comorbidiyStroke.existIn != null) {
           chronicStrokeDurationDateController = TextEditingController(text: CustomDateUtils.format(comorbidiyStroke.existIn));
-          allChronicDiseases.add('${'label_stroke'.tr}; ${CustomDateUtils.getYearFromLong(comorbidiyStroke.existIn)} Years');
+          allChronicDiseases.add('${'label_stroke'.tr}; ${CustomDateUtils.getYearOrMonthOrDayFromLong(comorbidiyStroke.existIn)}');
         } else {
           allChronicDiseases.add('${'label_stroke'.tr}; N/A');
         }
@@ -299,7 +299,7 @@ class MedicalProfileController extends IProfileController {
         hasChronicCancer.value = true;
         if(comorbidiyCancer.existIn != null) {
           chronicCancerDurationDateController = TextEditingController(text: CustomDateUtils.format(comorbidiyCancer.existIn));
-          allChronicDiseases.add('${'label_cancer'.tr}; ${CustomDateUtils.getYearFromLong(comorbidiyCancer.existIn)} Years');
+          allChronicDiseases.add('${'label_cancer'.tr}; ${CustomDateUtils.getYearOrMonthOrDayFromLong(comorbidiyCancer.existIn)}');
         } else {
           allChronicDiseases.add('${'label_cancer'.tr}; N/A');
         }
@@ -313,7 +313,7 @@ class MedicalProfileController extends IProfileController {
         hasChronicDisability.value = true;
         if(comorbidiyDisability.existIn != null) {
           chronicDisabilityDurationDateController = TextEditingController(text: CustomDateUtils.format(comorbidiyDisability.existIn));
-          allChronicDiseases.add('${'label_disability'.tr}; ${CustomDateUtils.getYearFromLong(comorbidiyDisability.existIn)} Years');
+          allChronicDiseases.add('${'label_disability'.tr}; ${CustomDateUtils.getYearOrMonthOrDayFromLong(comorbidiyDisability.existIn)}');
         } else {
           allChronicDiseases.add('${'label_disability'.tr}; N/A');
         }
@@ -425,11 +425,7 @@ class MedicalProfileController extends IProfileController {
   bool chronicDiseasesInputValidator() {
     allDisabilities = allDisabilities.toSet().toList();
     var errorMesage = '';
-    if(hasChronicDiabatic.value == null) {
-      errorMesage = 'error_answer_all_required_question'.tr;
-    } else if(hasChronicDiabatic.value == true && (chronicDiabaticDurationDateController.text.isEmpty || chronicDiabaticDurationDateController.text == 'N/A')) {
-      errorMesage = 'error_answer_all_required_question'.tr;
-    } else if(hasChronicHypertensive.value == null) {
+    if(hasChronicDiabatic.value == true && (chronicDiabaticDurationDateController.text.isEmpty || chronicDiabaticDurationDateController.text == 'N/A')) {
       errorMesage = 'error_answer_all_required_question'.tr;
     } else if(hasChronicHypertensive.value == true && (chronicHypertensiveDurationDateController.text.isEmpty || chronicHypertensiveDurationDateController.text == 'N/A')) {
       errorMesage = 'error_answer_all_required_question'.tr;
