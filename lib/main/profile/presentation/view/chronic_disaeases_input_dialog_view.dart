@@ -1,20 +1,19 @@
-import 'package:cmed_user_app_flutter/base/base_stateful_widget.dart';
 import 'package:cmed_user_app_flutter/utils/color_util.dart';
 import 'package:cmed_user_app_flutter/widget/cmed_white_elevated_button.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:get_storage/get_storage.dart';
-import '../../../../enum/disability_enum.dart';
-import '../../../../enum/yes_no_enum.dart';
-import '../../../../prefkey/pref_key.dart';
-import '../../../../utils/date_utils.dart';
-import '../../../../utils/text_utils.dart';
-import '../../../../widget/cmed_birth_date_picker.dart';
-import '../../../../widget/cmed_checkbox.dart';
-import '../../../../widget/cmed_radio_button.dart';
+import '../../../../../enum/disability_enum.dart';
+import '../../../../../enum/yes_no_enum.dart';
+import '../../../../../prefkey/pref_key.dart';
+import '../../../../../utils/date_utils.dart';
+import '../../../../../utils/text_utils.dart';
+import '../../../../../widget/cmed_birth_date_picker.dart';
+import '../../../../../widget/cmed_checkbox.dart';
+import '../../../../../widget/cmed_radio_button.dart';
 import '../../../masterdata/domain/dto/master_data_dto.dart';
-import '../../../sidemenu/menu_dashboard_page.dart';
 import '../controller/medical_profile_controller.dart';
+
 
 class ChronicDiseasesInputDialogView extends GetView<MedicalProfileController> {
 

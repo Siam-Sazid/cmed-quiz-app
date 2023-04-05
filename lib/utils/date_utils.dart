@@ -95,4 +95,19 @@ class CustomDateUtils {
     }
     return date;
   }
+
+  static String getYearOrMonthOrDayFromLong(int? timeInMilliseconds) {
+    if(timeInMilliseconds == null) return 'N/A';
+    DateTime dateTime = DateTime.fromMillisecondsSinceEpoch(timeInMilliseconds);
+    int years = AgeCalculator.age(dateTime).years;
+    int months = AgeCalculator.age(dateTime).months;
+    int days = AgeCalculator.age(dateTime).days;
+    if(years == 0) {
+      if(months == 0) {
+        return "$days days";
+      }
+      return "$months months";
+    }
+    return "$years years";
+  }
 }

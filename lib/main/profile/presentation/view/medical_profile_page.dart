@@ -151,9 +151,9 @@ class MedicalProfilePage extends GetView<MedicalProfileController>  {
                             ),
 
 
-                            Obx(()=>
-                              Visibility(
-                                visible: controller.genderId.value == 2,
+
+                            Visibility(
+                                visible: false,
                                 child: InkWell(
                                   onTap: () => {
                                     if(!controller.isLoading.value){
@@ -205,8 +205,8 @@ class MedicalProfilePage extends GetView<MedicalProfileController>  {
                                     ],
                                   ))
                                 ),
-                              )
-                            ),
+                              ),
+
 
                             const SizedBox(
                               height: 16,
