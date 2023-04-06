@@ -359,6 +359,6 @@ class PersonalProfileController extends IProfileController {
     heightFtController.dispose();
     heightCentimeterController.dispose();
     heightInchController.dispose();
-    heightFtController.dispose();
+    //heightFtController.dispose();
   }
 }
