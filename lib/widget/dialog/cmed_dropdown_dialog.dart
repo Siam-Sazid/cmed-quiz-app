@@ -1,3 +1,5 @@
+import 'dart:ffi';
+
 import 'package:cmed_user_app_flutter/widget/cmed_dropdown_view.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
@@ -89,8 +91,9 @@ class CMEDDropdownDialog {
     MasterDataDTO currentItem, {
     Function? onItemSelected,
     String? labelText,
+    bool sorting = true,
   }) {
-    if(items.isNotEmpty){
+    if(items.isNotEmpty && sorting){
       items.sort((a, b) => (a.labelEn??'').compareTo((b.labelEn ??'')));
     }
     MasterDataDTO? selectedItem = currentItem;

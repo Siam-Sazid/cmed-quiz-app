@@ -87,7 +87,7 @@ class LifeStyleProfileController extends IProfileController {
     if(patientPersonalHistory != null) {
       smokingHabitsSelectedItemIndex.value = patientPersonalHistory.smoking == true ? 1 : patientPersonalHistory.smoking == false ? 0 : -1;
       if(patientPersonalHistory.smoking == true) {
-        smokingQuitDateController = TextEditingController(text: CustomDateUtils.getDateSubtractedFromTimeByUnit(unit: patientPersonalHistory.smokingDurationUnit, time: patientPersonalHistory.smokingDurationTime??0));
+        smokingQuitDateController = TextEditingController(text: CustomDateUtils.getFormattedDateSubtractedFromTimeByUnit(unit: patientPersonalHistory.smokingDurationUnit, time: patientPersonalHistory.smokingDurationTime??0));
         smokingQuitDateOthersController = TextEditingController(text:  patientPersonalHistory.smokingDescriptions);
         smocking.value = 'yes'.tr;
       } else {
@@ -98,7 +98,7 @@ class LifeStyleProfileController extends IProfileController {
 
       alcoholConsumptionSelectedItemIndex.value = patientPersonalHistory.alcohol == true ? 1 : patientPersonalHistory.alcohol == false ? 0 : -1;
       if(patientPersonalHistory.alcohol == true) {
-        alcoholConsumptionDateController = TextEditingController(text: CustomDateUtils.getDateSubtractedFromTimeByUnit(unit: patientPersonalHistory.alcoholDurationUnit, time: patientPersonalHistory.alcoholDurationTime??0));
+        alcoholConsumptionDateController = TextEditingController(text: CustomDateUtils.getFormattedDateSubtractedFromTimeByUnit(unit: patientPersonalHistory.alcoholDurationUnit, time: patientPersonalHistory.alcoholDurationTime??0));
         alcoholConsumptionDateOthersController = TextEditingController(text:  patientPersonalHistory.alcoholDescriptions);
         alcoholConsumption.value = 'yes'.tr;
       } else {

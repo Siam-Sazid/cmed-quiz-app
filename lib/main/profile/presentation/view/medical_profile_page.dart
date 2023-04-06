@@ -239,12 +239,13 @@ class MedicalProfilePage extends GetView<MedicalProfileController>  {
                                     child: Column(
                                       crossAxisAlignment: CrossAxisAlignment.start,
                                       children: [
-                                        Obx(
-                                            ()=> Text(
-                                            controller.allInjuries.isEmpty ? 'no'.tr : 'yes'.tr,
-                                            style: CMEDTextUtils.inputTextLabelStyleForProfileValue,
+                                        Obx(()=> Visibility(
+                                          visible: controller.allInjuries.isEmpty,
+                                          child: Text(
+                                              controller.allInjuries.isEmpty ? 'no'.tr : 'yes'.tr,
+                                              style: CMEDTextUtils.inputTextLabelStyleForProfileValue,
                                           ),
-                                        ),
+                                        )),
                                         Obx(
                                           ()=> Container(
                                             width: Get.width-70,
@@ -291,10 +292,12 @@ class MedicalProfilePage extends GetView<MedicalProfileController>  {
                                     child: Column(
                                       crossAxisAlignment: CrossAxisAlignment.start,
                                       children: [
-                                        Obx(
-                                              ()=> Text(
-                                            controller.allSurgeries.isEmpty ? 'no'.tr : 'yes'.tr,
-                                            style: CMEDTextUtils.inputTextLabelStyleForProfileValue,
+                                        Obx(()=> Visibility(
+                                          visible: controller.allSurgeries.isEmpty,
+                                          child: Text(
+                                              controller.allSurgeries.isEmpty ? 'no'.tr : 'yes'.tr,
+                                              style: CMEDTextUtils.inputTextLabelStyleForProfileValue,
+                                            )
                                           ),
                                         ),
                                         Obx(()=> Container(

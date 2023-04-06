@@ -14,65 +14,98 @@ class CustomDateUtils {
   static const String MMM_YYYY = 'MMM yyyy';
 
   static String format(int? timeInMilliseconds, {String format = DD_MMM_YYYY}) {
-    if(timeInMilliseconds == null) return 'N/A';
-   return DateFormat(format).format(DateTime.fromMillisecondsSinceEpoch(timeInMilliseconds));
+    if (timeInMilliseconds == null) return 'N/A';
+    return DateFormat(format).format(
+        DateTime.fromMillisecondsSinceEpoch(timeInMilliseconds));
   }
 
   static String getYearMonthDayFromLong(int? timeInMilliseconds) {
-    if(timeInMilliseconds == null) return 'N/A';
+    if (timeInMilliseconds == null) return 'N/A';
     DateTime dateTime = DateTime.fromMillisecondsSinceEpoch(timeInMilliseconds);
 
     var age = "";
-    "${AgeCalculator.age(dateTime).years}${'label_y'.tr} ${AgeCalculator.age(dateTime).months}${'label_m'.tr} ${AgeCalculator.age(dateTime).days}${'label_d'.tr}";
+    "${AgeCalculator
+        .age(dateTime)
+        .years}${'label_y'.tr} ${AgeCalculator
+        .age(dateTime)
+        .months}${'label_m'.tr} ${AgeCalculator
+        .age(dateTime)
+        .days}${'label_d'.tr}";
 
-    if(AgeCalculator.age(dateTime).years > 0) {
-      age += "${AgeCalculator.age(dateTime).years}${'label_y'.tr}";
+    if (AgeCalculator
+        .age(dateTime)
+        .years > 0) {
+      age += "${AgeCalculator
+          .age(dateTime)
+          .years}${'label_y'.tr}";
     }
-    if(AgeCalculator.age(dateTime).months > 0) {
-      age += " ${AgeCalculator.age(dateTime).months}${'label_m'.tr}";
+    if (AgeCalculator
+        .age(dateTime)
+        .months > 0) {
+      age += " ${AgeCalculator
+          .age(dateTime)
+          .months}${'label_m'.tr}";
     }
-    if(AgeCalculator.age(dateTime).days > 0 || age.isEmpty) {
-      age += " ${AgeCalculator.age(dateTime).days}${'label_d'.tr}";
+    if (AgeCalculator
+        .age(dateTime)
+        .days > 0 || age.isEmpty) {
+      age += " ${AgeCalculator
+          .age(dateTime)
+          .days}${'label_d'.tr}";
     }
 
     return age.trim();
   }
 
   static String getYearFromLong(int? timeInMilliseconds) {
-    if(timeInMilliseconds == null) return 'N/A';
+    if (timeInMilliseconds == null) return 'N/A';
     DateTime dateTime = DateTime.fromMillisecondsSinceEpoch(timeInMilliseconds);
-    return "${AgeCalculator.age(dateTime).years}";
+    return "${AgeCalculator
+        .age(dateTime)
+        .years}";
   }
 
- static openDatePicker(BuildContext context,Function onConfirm,{DateTime ? maxDateTime,DateTime ? minDateTime,DateTime ? initialDateTime,Function? onDateChange,}) {
+  static openDatePicker(BuildContext context, Function onConfirm,
+      {DateTime ? maxDateTime, DateTime ? minDateTime, DateTime ? initialDateTime, Function? onDateChange,}) {
     return DatePicker.showDatePicker(context,
         pickerTheme: const DateTimePickerTheme(showTitle: true),
         onMonthChangeStartWithFirstDate: true,
-        onClose: () => {
+        onClose: () =>
+        {
           debugPrint("onClose"),
         },
-        onCancel: () => {
+        onCancel: () =>
+        {
           debugPrint("onCancel"),
         },
-        onConfirm: (DateTime dateTime, List<int> selectedIndex) => {
+        onConfirm: (DateTime dateTime, List<int> selectedIndex) =>
+        {
           onConfirm(dateTime),
           debugPrint("onConfirm$dateTime selectedIndex:$selectedIndex"),
         },
-        onChange: (DateTime dateTime, List<int> selectedIndex) => {
+        onChange: (DateTime dateTime, List<int> selectedIndex) =>
+        {
           debugPrint("onChange$dateTime selectedIndex:$selectedIndex"),
         },
         minDateTime: minDateTime ?? DateTime(1910),
-        maxDateTime: maxDateTime ??  DateTime.now(),
+        maxDateTime: maxDateTime ?? DateTime.now(),
         initialDateTime: initialDateTime ?? DateTime.now(),
         pickerMode: DateTimePickerMode.date);
   }
-    static String getFormattedDate(DateTime dateTime){
-    return formatDate(dateTime, [dd, ' ', M, ' ', yyyy]);
 
+  static String getFormattedDate(DateTime dateTime) {
+    return formatDate(dateTime, [dd, ' ', M, ' ', yyyy]);
   }
 
   static DateTime getLastTime(DateTime date) {
-    return DateTime(date.year, date.month, date.day, 23, 59, 59, 999);
+    return DateTime(
+        date.year,
+        date.month,
+        date.day,
+        23,
+        59,
+        59,
+        999);
   }
 
   static DateTime getFirstTime(DateTime date) {
@@ -80,34 +113,55 @@ class CustomDateUtils {
   }
 
   static DateTime getThisMonthsFirstDate() {
-    return DateTime.now().subtract(Duration(days: DateTime.now().day - 1));
+    return DateTime.now().subtract(Duration(days: DateTime
+        .now()
+        .day - 1));
   }
 
-  static String getDateSubtractedFromTimeByUnit({String? unit, int time = 0}) {
+  static DateTime getDateTimeSubtractedFromTimeByUnit(
+      {String? unit, int time = 0}) {
     var now = DateTime.now();
-    String date = CustomDateUtils.format(DateTime(now.year, now.month, now.day-time).millisecondsSinceEpoch);
-    if(unit == "WEEK") {
-      date = CustomDateUtils.format(DateTime(now.year, now.month, now.day-time*7).millisecondsSinceEpoch);
-    } else if(unit == "MONTH") {
-      date = CustomDateUtils.format(DateTime(now.year, now.month-time, now.day).millisecondsSinceEpoch);
-    } else if(unit == "YEAR") {
-      date = CustomDateUtils.format(DateTime(now.year-time, now.month - time, now.day).millisecondsSinceEpoch);
+    DateTime date = DateTime(now.year, now.month, now.day - time);
+    if (unit == "WEEK") {
+      date = DateTime(now.year, now.month, now.day - time * 7);
+    } else if (unit == "MONTH") {
+      date = DateTime(now.year, now.month - time, now.day);
+    } else if (unit == "YEAR") {
+      date = DateTime(now.year - time, now.month - time, now.day);
     }
     return date;
   }
 
-  static String getYearOrMonthOrDayFromLong(int? timeInMilliseconds) {
-    if(timeInMilliseconds == null) return 'N/A';
-    DateTime dateTime = DateTime.fromMillisecondsSinceEpoch(timeInMilliseconds);
-    int years = AgeCalculator.age(dateTime).years;
-    int months = AgeCalculator.age(dateTime).months;
-    int days = AgeCalculator.age(dateTime).days;
-    if(years == 0) {
-      if(months == 0) {
+  static String getFormattedDateSubtractedFromTimeByUnit(
+      {String? unit, int time = 0}) {
+    DateTime date = getDateTimeSubtractedFromTimeByUnit(unit: unit, time: time);
+    return CustomDateUtils.format(date.millisecondsSinceEpoch);
+  }
+
+  static String getYearOrMonthOrDayFromDateTime(DateTime? dateTime) {
+    if (dateTime == null) return 'N/A';
+    int years = AgeCalculator
+        .age(dateTime)
+        .years;
+    int months = AgeCalculator
+        .age(dateTime)
+        .months;
+    int days = AgeCalculator
+        .age(dateTime)
+        .days;
+    if (years == 0) {
+      if (months == 0) {
         return "$days days";
       }
       return "$months months";
     }
     return "$years years";
   }
+
+  static String getYearOrMonthOrDayFromLong(int? timeInMilliseconds) {
+    if (timeInMilliseconds == null) return 'N/A';
+    DateTime dateTime = DateTime.fromMillisecondsSinceEpoch(timeInMilliseconds);
+    return getYearOrMonthOrDayFromDateTime(dateTime);
+  }
 }
+

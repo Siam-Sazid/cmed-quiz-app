@@ -116,7 +116,8 @@ class LifeStyleProfilePage extends GetView<LifeStyleProfileController> {
                                        onItemSelected: (data) {
                                          controller.selecteedActivityLevel.value = data;
                                          if(data != null) controller.updateActivityLevelProfile();
-                                       }
+                                       },
+                                       sorting: false
                                    ),
                                  }
 
