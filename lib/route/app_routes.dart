@@ -85,7 +85,6 @@ import '../main/home/presentation/view/home_page.dart';
 import '../main/intro/presentation/view/intro_page.dart';
 import '../main/notification/bindings/notification_list_binding.dart';
 import '../main/payment/presentation/view/payment_page.dart';
-import '../main/profile/binding/personal_profile_binding.dart';
 import '../main/profile/binding/profile_tab_holder_binding.dart';
 import '../main/profile/presentation/view/profile_tab_holder.dart';
 import '../main/search/binding/search_list_binding.dart';
@@ -166,8 +165,6 @@ class AppRoutes {
 
     list.add(GetPage(name: SettingsPage.PATH, binding: SettingsBinding(), page: () => SettingsPage()));
     list.add(GetPage(name: ProfileTabHolderPage.PATH, binding: ProfileTabBinding(), page: () => ProfileTabHolderPage()));
-
-    list.add(GetPage(name: PersonalProfilePage.PATH, binding: PersonalProfileBinding(), page: () => PersonalProfilePage()));
 
     list.add(GetPage(name: DeleteAccount.PATH, binding: SettingsBinding(), page: () => DeleteAccount()));
     list.add(GetPage(name: AddressDetailsPage.PATH, binding: AddressDetailsBinding(), page: () => AddressDetailsPage()));
