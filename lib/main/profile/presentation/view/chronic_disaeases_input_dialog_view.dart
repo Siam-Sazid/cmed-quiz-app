@@ -198,7 +198,7 @@ class ChronicDiseasesInputDialogView extends GetView<MedicalProfileController> {
                     height: 8.0,
                   ),
                   Text(
-                    'label_kidney_disease'.tr,
+                    'label_chronic_kidney_disease'.tr,
                     style: CMEDTextUtils.inputTextLabelStyleForProfileTitle,
                   ),
                   CMEDRadioButton(

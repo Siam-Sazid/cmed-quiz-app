@@ -347,7 +347,7 @@ class MedicalProfileController extends IProfileController {
         currentMedicationMedicineDoseDateControllers.add(TextEditingController(text: CustomDateUtils.format(DateTime.now().subtract(Duration(days: element.durationTime??0)).millisecondsSinceEpoch)));
         currentMedicationMedicineNameFieldWidgetList.add(true);
         if(element.durationTime != null) {
-          allCurrentMedication.add('${element.medicineName}; ${element.dosage??"_"}; ${element.durationTime} days');
+          allCurrentMedication.add('${element.medicineName}; ${element.dosage??"_"}; ${CustomDateUtils.getYearOrMonthOrDayFromDateTime(CustomDateUtils.getDateTimeSubtractedFromTimeByUnit(unit: element.durationUnit, time: element.durationTime??0))}');
         } else {
           allCurrentMedication.add('${element.medicineName}; ${element.dosage??"_"}');
         }
