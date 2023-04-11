@@ -15,7 +15,7 @@ class UrlUtils {
   static String CMED_YOUTUBE = 'https://youtube.com/cmedhealth';
   static String CMED_MAP_URL = "https://goo.gl/maps/2wbnpbmAuCsFucZC9";
   static String CMED_PHONE = "01742925686";
-  static String CMED_EMAIL = "cmed@cmedhealth.com";
+  static String CMED_EMAIL = "info@cmedhealth.com";
 
   static void launchURL(String url) async {
     if (await canLaunch(url)) {
