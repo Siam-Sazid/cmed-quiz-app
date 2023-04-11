@@ -26,7 +26,8 @@ class ScreeningReportDetailsController extends IBaseController {
   var isDownload = false.obs;
 
   late String _localPath;
-  String _fileName = "";
+  var _currentFileName = "screening_reports";
+  int fileCount = 0;
   final ReceivePort _port = ReceivePort();
 
   final IScreeningReportBaseRepository repository;
@@ -38,7 +39,6 @@ class ScreeningReportDetailsController extends IBaseController {
     super.onInit();
     screeningReport.value = argumentData[0]['screeningReport'];
     debugPrint(screeningReport.value.toString());
-    _fileName = _getFileName();
     _bindBackgroundIsolate();
     FlutterDownloader.registerCallback(downloadCallback, step: 1);
     _prepare();
@@ -71,7 +71,7 @@ class ScreeningReportDetailsController extends IBaseController {
       savedDir: _localPath,
       requiresStorageNotLow: false,
       saveInPublicStorage: isDownload.value,
-      fileName: _fileName,
+      fileName: _getFileName(),
       showNotification: isDownload.value,
       // show download progress in status bar (for Android)
       openFileFromNotification: isDownload.value,
@@ -101,8 +101,43 @@ class ScreeningReportDetailsController extends IBaseController {
     _downloadFile();
   }
 
+  // String _getFileName() {
+  //   return "${'label_screening_report'.tr}-${selectedUserDTO.value.firstName}-${CustomDateUtils.format(screeningReport.value.measuredAt, format: CustomDateUtils.DD_MM_YYYY)}_${DateTime.now().millisecondsSinceEpoch}.pdf";
+  // }
+
+  void getCount() {
+    var file = File("$_localPath/${_getFileName()}");
+    if (file.existsSync()) {
+      fileCount++;
+      getCount();
+    } else {
+      return;
+    }
+  }
+
   String _getFileName() {
-    return "${'label_screening_report'.tr}-${selectedUserDTO.value.firstName}-${CustomDateUtils.format(screeningReport.value.measuredAt, format: CustomDateUtils.DD_MM_YYYY)}_${DateTime.now().millisecondsSinceEpoch}.pdf";
+    var fileName = "";
+    var n = selectedUserDTO.value.firstName
+        ?.replaceAll("MD", "")
+        .replaceAll("Md", "");
+    var split = n?.split(" ");
+    var name = split?[0];
+    if ((split?.length ?? 0) >= 2 && (split?[1].length ?? 0) <= 4) {
+      name = "${name}_${split?[1]}";
+    }
+    if (fileCount > 0) {
+      fileName = "${(name?.length ?? 0) > 10 ? "scr_rpt_" : "screening_report_"}-${selectedUserDTO.value.firstName}-${CustomDateUtils.format(screeningReport.value.measuredAt, format: CustomDateUtils.DD_MM_YYYY)}($fileCount).pdf"
+          .replaceAll('null', '')
+          .replaceAll("__", "_");
+    } else {
+      fileName = "${(name?.length ?? 0) > 10 ? "scr_rpt_" : "screening_report_"}-${selectedUserDTO.value.firstName}-${CustomDateUtils.format(screeningReport.value.measuredAt, format: CustomDateUtils.DD_MM_YYYY)}.pdf"
+          .replaceAll('null', '')
+          .replaceAll("__", "_");
+    }
+
+    _currentFileName = fileName;
+
+    return fileName;
   }
 
   @pragma('vm:entry-point')
@@ -117,7 +152,7 @@ class ScreeningReportDetailsController extends IBaseController {
     );
 
     IsolateNameServer.lookupPortByName('downloader_send_port')
-        ?.send([id, status, progress]);
+        ?.send([id, status.value, progress]);
   }
 
   @override
@@ -138,20 +173,20 @@ class ScreeningReportDetailsController extends IBaseController {
     }
     _port.listen((dynamic data) {
       final taskId = (data as List<dynamic>)[0] as String;
-      final status = data[1] as DownloadTaskStatus;
+      final status = data[1];
       final progress = data[2] as int;
 
       debugPrint(
         'Callback on UI isolate: '
         'task ($taskId) is in status ($status) and process ($progress)',
       );
-      if (status.value == DownloadTaskStatus.complete.value &&
+      if (status == DownloadTaskStatus.complete.value &&
           progress == 100) {
         isLoading.value = false;
         if (isDownload.value) {
           if (Platform.isIOS) {
             Share.shareFiles(
-              ['$_localPath/$_fileName'],subject: 'label_save_to_files'.tr
+              ['$_localPath/$_currentFileName'],subject: 'label_save_to_files'.tr
             );
           } else {
             Fluttertoast.showToast(
@@ -160,10 +195,10 @@ class ScreeningReportDetailsController extends IBaseController {
                 toastLength: Toast.LENGTH_LONG);
           }
           isDownload.value = false;
-          debugPrint("PATH: ${'$_localPath/$_fileName'}");
+          debugPrint("PATH: ${'$_localPath/$_currentFileName'}");
         } else {
           Share.shareFiles(
-            ['$_localPath/$_fileName'],
+            ['$_localPath/$_currentFileName'],
           );
         }
       } else if (status.value == DownloadTaskStatus.failed.value) {
