@@ -18,23 +18,23 @@ class MedicalProfileController extends IProfileController {
   late UserProfile userProfileCopy;
   var genderId = 0.obs;
   //allergies
-  var hasAllergiesInFood = RxnBool();
+  var hasAllergiesInFood = false.obs;
   TextEditingController allergiesInFoodNameController= TextEditingController();
 
-  var hasAllergiesInMedicine = RxnBool();
+  var hasAllergiesInMedicine = false.obs;
   TextEditingController allergiesInMedicineNameController= TextEditingController();
 
-  bool? hasAllergiesInPollen;
-  bool? hasAllergiesInDust;
-  bool? hasAllergiesInMites;
+  bool hasAllergiesInPollen = false;
+  bool hasAllergiesInDust = false;
+  bool hasAllergiesInMites = false;
 
-  var hasAllergiesInOthers = RxnBool();
+  var hasAllergiesInOthers = false.obs;
   TextEditingController allergiesInOthersNameController= TextEditingController();
   var allAllergies = RxList<String>();
 
 
   //current medication
-  var isCurrentMedication = RxnBool();
+  var isCurrentMedication = false.obs;
   List<TextEditingController> currentMedicationMedicineNameControllers = [];
   List<TextEditingController> currentMedicationMedicineDoseTypeControllers = [];
   List<TextEditingController> currentMedicationMedicineDoseDateControllers = [];
@@ -47,7 +47,6 @@ class MedicalProfileController extends IProfileController {
 
   var hasChronicHypertensive = false.obs;
   TextEditingController chronicHypertensiveDurationDateController = TextEditingController();
-
 
   var hasChronicAsthma = false.obs;
   TextEditingController chronicAsthmaDurationDateController = TextEditingController();
@@ -77,13 +76,13 @@ class MedicalProfileController extends IProfileController {
   var allChronicDiseases = RxList<String>();
 
   //pregnancy
-  var hasPregnancy = RxnBool();
+  var hasPregnancy = false.obs;
   TextEditingController pregnancyLMPDateController = TextEditingController();
   TextEditingController pregnancyEDDDateController = TextEditingController();
   var allPregnancy = RxList<String>();
 
   //injuries
-  var hasPreviousInjuries = RxnBool();
+  var hasPreviousInjuries = false.obs;
   List<TextEditingController> previousInjuryDateControllers = [];
   List<TextEditingController> previousInjuryTypeControllers = [];
   List<TextEditingController> previousInjuryDescriptionControllers = [];
@@ -91,7 +90,7 @@ class MedicalProfileController extends IProfileController {
   var allInjuries = RxList<String>();
 
   //surgeries
-  var hasSurgeries = RxnBool();
+  var hasSurgeries = false.obs;
   List<TextEditingController> surgeryDateControllers = [];
   List<TextEditingController> surgeryNameControllers = [];
   var surgeryFieldWidgetList = RxList<bool>();
@@ -146,40 +145,40 @@ class MedicalProfileController extends IProfileController {
     //allergies
     allAllergies.clear();
     PatientAllergicHistory? patientAllergicHistory = userProfileCopy.patientAllergicHistory;
-    hasAllergiesInFood.value = patientAllergicHistory?.food;
-    if(hasAllergiesInFood.value??false){
+    hasAllergiesInFood.value = patientAllergicHistory?.food??false;
+    if(hasAllergiesInFood.value){
       allergiesInFoodNameController = TextEditingController(text: patientAllergicHistory?.foodTypeNames);
       allAllergies.add('label_food'.tr);
     } else {
       allergiesInFoodNameController = TextEditingController();
     }
 
-    hasAllergiesInMedicine.value = patientAllergicHistory?.medicine;
-    if(hasAllergiesInMedicine.value??false) {
+    hasAllergiesInMedicine.value = patientAllergicHistory?.medicine??false;
+    if(hasAllergiesInMedicine.value) {
       allergiesInMedicineNameController = TextEditingController(text: patientAllergicHistory?.medicineTypeNames);
       allAllergies.add('label_medicine'.tr);
     } else {
       allergiesInMedicineNameController = TextEditingController();
     }
 
-    hasAllergiesInPollen = patientAllergicHistory?.pollen;
-    if(hasAllergiesInPollen??false) allAllergies.add('label_pollen'.tr);
+    hasAllergiesInPollen = patientAllergicHistory?.pollen??false;
+    if(hasAllergiesInPollen) allAllergies.add('label_pollen'.tr);
 
-    hasAllergiesInDust = patientAllergicHistory?.dust;
-    if(hasAllergiesInDust??false) allAllergies.add('label_dust'.tr);
+    hasAllergiesInDust = patientAllergicHistory?.dust??false;
+    if(hasAllergiesInDust) allAllergies.add('label_dust'.tr);
 
-    hasAllergiesInMites = patientAllergicHistory?.mites;
-    if(hasAllergiesInMites??false) allAllergies.add('label_mites'.tr);
+    hasAllergiesInMites = patientAllergicHistory?.mites??false;
+    if(hasAllergiesInMites) allAllergies.add('label_mites'.tr);
 
-    hasAllergiesInOthers.value = patientAllergicHistory != null ? patientAllergicHistory.other != null : null;
-    if(hasAllergiesInOthers.value??false) {
+    hasAllergiesInOthers.value = patientAllergicHistory?.other != null ? true : false;
+    if(hasAllergiesInOthers.value) {
       allergiesInOthersNameController = TextEditingController(text: patientAllergicHistory?.other);
       allAllergies.add('label_others'.tr);
     } else {
       allergiesInOthersNameController = TextEditingController();
     }
 
-    if(allAllergies.isEmpty) allAllergies.add('no'.tr);
+    if(allAllergies.isEmpty) allAllergies.add('N/A');
 
 
     //chronic diseases
@@ -320,6 +319,8 @@ class MedicalProfileController extends IProfileController {
         }
       }
     } catch(e) {}
+    if(allChronicDiseases.isEmpty) allChronicDiseases.add('N/A');
+
 
     disabilities?.forEach((element) {
       allDisabilities.add(element.name!);
@@ -354,12 +355,12 @@ class MedicalProfileController extends IProfileController {
 
       }
     }
-    if(allCurrentMedication.isEmpty) allCurrentMedication.add('no'.tr);
+    if(allCurrentMedication.isEmpty) allCurrentMedication.add('N/A');
 
     //pregnancy
     allPregnancy.clear();
-    hasPregnancy.value = userProfileCopy.pregnant;
-    if(hasPregnancy.value??false) {
+    hasPregnancy.value = userProfileCopy.pregnant??false;
+    if(hasPregnancy.value) {
       pregnancyLMPDateController = TextEditingController(text: CustomDateUtils.format(userProfileCopy.lmpDate));
       pregnancyEDDDateController = TextEditingController(text: CustomDateUtils.format(userProfileCopy.eddDate));
     } else {
@@ -393,6 +394,8 @@ class MedicalProfileController extends IProfileController {
       }
     }
 
+    if(allInjuries.isEmpty) allInjuries.add('N/A');
+
 
     //surgery
     allSurgeries.clear();
@@ -414,7 +417,10 @@ class MedicalProfileController extends IProfileController {
         allSurgeries.add('${surgeryDateControllers.last.text}; ${surgeryNameControllers.last.text}');
       }
     }
+
+    if(allSurgeries.isEmpty) allSurgeries.add('N/A');
   }
+
 
   String? isRequiredValidator(String? value) {
     if (value == null || value.isEmpty) {
@@ -480,7 +486,7 @@ class MedicalProfileController extends IProfileController {
   }
 
   bool pregnantInputValidator() {
-    if(hasPregnancy.value??false){
+    if(hasPregnancy.value){
       if(pregnancyLMPDateController.text.isEmpty || pregnancyLMPDateController.text == 'N/A') {
         CMEDToastUtils.showErrorToast('error_answer_all_required_question'.tr);
         return false;
@@ -675,7 +681,7 @@ class MedicalProfileController extends IProfileController {
     if(pregnantInputValidator()) {
       formKey.currentState!.save();
       userProfileCopy.pregnant = hasPregnancy.value;
-      if(hasPregnancy.value??false) {
+      if(hasPregnancy.value) {
         userProfileCopy.lmpDate = DateFormat(CustomDateUtils.DD_MMM_YYYY).parse(pregnancyLMPDateController.text).millisecondsSinceEpoch;
         userProfileCopy.eddDate = DateFormat(CustomDateUtils.DD_MMM_YYYY).parse(pregnancyEDDDateController.text).millisecondsSinceEpoch;
       } else {

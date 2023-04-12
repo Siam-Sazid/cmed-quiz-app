@@ -153,65 +153,59 @@ class MedicalProfilePage extends GetView<MedicalProfileController>  {
 
 
                             Visibility(
-                                visible: false,
-                                child: InkWell(
-                                  onTap: () => {
-                                    if(!controller.isLoading.value){
-                                      controller.initData(),
-                                      CMEDInputDialogs.showPregnancyInputDialog(),
-                                    }
-                                  },
-                                  child: Obx(()=>Column(
-                                    mainAxisAlignment: MainAxisAlignment.start,
-                                    crossAxisAlignment: CrossAxisAlignment.start,
-                                    children: [
-                                      Padding(
-                                        padding: const EdgeInsets.symmetric(horizontal: 2.0),
-                                        child: Text(
-                                          'label_pregnancy'.tr,
-                                          style: CMEDTextUtils.inputTextLabelStyleForProfileTitle,
-                                        ),
+                              visible: false,
+                              child: InkWell(
+                                onTap: () => {
+                                  if(!controller.isLoading.value){
+                                    controller.initData(),
+                                    CMEDInputDialogs.showPregnancyInputDialog(),
+                                  }
+                                },
+                                child: Obx(()=>Column(
+                                  mainAxisAlignment: MainAxisAlignment.start,
+                                  crossAxisAlignment: CrossAxisAlignment.start,
+                                  children: [
+                                    Padding(
+                                      padding: const EdgeInsets.symmetric(horizontal: 2.0),
+                                      child: Text(
+                                        'label_pregnancy'.tr,
+                                        style: CMEDTextUtils.inputTextLabelStyleForProfileTitle,
                                       ),
-                                      const SizedBox(
-                                        height: 4,
+                                    ),
+                                    const SizedBox(
+                                      height: 4,
+                                    ),
+                                    Padding(
+                                      padding: const EdgeInsets.symmetric(horizontal: 2.0),
+                                      child: Text(
+                                        controller.hasPregnancy.value == true ? 'yes'.tr : 'no'.tr,
+                                        style: CMEDTextUtils.inputTextLabelStyleForProfileValue,
                                       ),
-                                      Padding(
-                                        padding: const EdgeInsets.symmetric(horizontal: 2.0),
-                                        child: Text(
-                                          controller.hasPregnancy.value == true ? 'yes'.tr : 'no'.tr,
-                                          style: CMEDTextUtils.inputTextLabelStyleForProfileValue,
-                                        ),
-                                      ),
-                                      Visibility(
-                                          visible: controller.hasPregnancy.value == true,
-                                          child: Padding(
-                                            padding: const EdgeInsets.symmetric(horizontal: 2.0),
-                                            child: Text(
-                                              '${'label_lmp'.tr}: ${controller.allPregnancy[0]}',
-                                              style: CMEDTextUtils.inputTextLabelStyleForProfileValue,
-                                            ),
-                                          ),
-                                      ),
-                                      Visibility(
+                                    ),
+                                    Visibility(
                                         visible: controller.hasPregnancy.value == true,
                                         child: Padding(
                                           padding: const EdgeInsets.symmetric(horizontal: 2.0),
                                           child: Text(
-                                            '${'label_edd'.tr}: ${controller.allPregnancy[1]}',
+                                            '${'label_lmp'.tr}: ${controller.allPregnancy[0]}',
                                             style: CMEDTextUtils.inputTextLabelStyleForProfileValue,
                                           ),
-                                        )
+                                        ),
+                                    ),
+                                    Visibility(
+                                      visible: controller.hasPregnancy.value == true,
+                                      child: Padding(
+                                        padding: const EdgeInsets.symmetric(horizontal: 2.0),
+                                        child: Text(
+                                          '${'label_edd'.tr}: ${controller.allPregnancy[1]}',
+                                          style: CMEDTextUtils.inputTextLabelStyleForProfileValue,
+                                        ),
                                       )
-                                    ],
-                                  ))
-                                ),
+                                    )
+                                  ],
+                                ))
                               ),
-
-
-                            const SizedBox(
-                              height: 16,
                             ),
-
 
                             InkWell(
                               onTap: () => {
@@ -239,13 +233,6 @@ class MedicalProfilePage extends GetView<MedicalProfileController>  {
                                     child: Column(
                                       crossAxisAlignment: CrossAxisAlignment.start,
                                       children: [
-                                        Obx(()=> Visibility(
-                                          visible: controller.allInjuries.isEmpty,
-                                          child: Text(
-                                              controller.allInjuries.isEmpty ? 'no'.tr : 'yes'.tr,
-                                              style: CMEDTextUtils.inputTextLabelStyleForProfileValue,
-                                          ),
-                                        )),
                                         Obx(
                                           ()=> Container(
                                             width: Get.width-70,
@@ -292,14 +279,6 @@ class MedicalProfilePage extends GetView<MedicalProfileController>  {
                                     child: Column(
                                       crossAxisAlignment: CrossAxisAlignment.start,
                                       children: [
-                                        Obx(()=> Visibility(
-                                          visible: controller.allSurgeries.isEmpty,
-                                          child: Text(
-                                              controller.allSurgeries.isEmpty ? 'no'.tr : 'yes'.tr,
-                                              style: CMEDTextUtils.inputTextLabelStyleForProfileValue,
-                                            )
-                                          ),
-                                        ),
                                         Obx(()=> Container(
                                           width: Get.width-70,
                                           child: Text(

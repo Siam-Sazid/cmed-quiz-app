@@ -151,6 +151,9 @@ class CustomDateUtils {
         .days;
     if (years == 0) {
       if (months == 0) {
+        if(days > 6 && days < 31) {
+          return "${(days/7).floor()} weeks";
+        }
         return "$days days";
       }
       return "$months months";
