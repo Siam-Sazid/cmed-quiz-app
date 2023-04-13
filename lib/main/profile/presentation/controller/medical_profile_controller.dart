@@ -344,7 +344,7 @@ class MedicalProfileController extends IProfileController {
       isCurrentMedication.value = true;
       for (var element in drugHistoryList) {
         currentMedicationMedicineNameControllers.add(TextEditingController(text: element.medicineName));
-        currentMedicationMedicineDoseTypeControllers.add(TextEditingController(text: element.type));
+        currentMedicationMedicineDoseTypeControllers.add(TextEditingController(text: element.dosage));
         currentMedicationMedicineDoseDateControllers.add(TextEditingController(text: CustomDateUtils.format(DateTime.now().subtract(Duration(days: element.durationTime??0)).millisecondsSinceEpoch)));
         currentMedicationMedicineNameFieldWidgetList.add(true);
         if(element.durationTime != null) {
@@ -700,7 +700,7 @@ class MedicalProfileController extends IProfileController {
         userProfileCopy.drugHistoryList = [];
         for (var i = 0; i < currentMedicationMedicineNameFieldWidgetList.length; i++) {
           var drugHistory;
-          if(currentMedicationMedicineDoseDateControllers[i].text.isNotEmpty) {
+          if(currentMedicationMedicineNameControllers[i].text.isNotEmpty) {
             drugHistory = DrugHistory(medicineName: currentMedicationMedicineNameControllers[i].text, dosage: currentMedicationMedicineDoseTypeControllers[i].text, durationUnit: "DAY", durationTime: DateTime.now().difference(DateFormat(CustomDateUtils.DD_MMM_YYYY).parse(currentMedicationMedicineDoseDateControllers[i].text)).inDays);
           } else {
             drugHistory = DrugHistory(medicineName: currentMedicationMedicineNameControllers[i].text, dosage: currentMedicationMedicineDoseTypeControllers[i].text);

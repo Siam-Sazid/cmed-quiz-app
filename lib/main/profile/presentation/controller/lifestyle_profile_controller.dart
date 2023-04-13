@@ -46,9 +46,6 @@ class LifeStyleProfileController extends IProfileController {
   ];
   var selecteedFoodPreference = MasterDataDTO().obs;
 
-
-
-
   LifeStyleProfileController({repository}) : super(repository);
 
   @override
