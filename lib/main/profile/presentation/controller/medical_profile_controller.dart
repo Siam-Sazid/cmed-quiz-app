@@ -2,6 +2,7 @@ import 'package:cmed_user_app_flutter/main/auth/login/domain/dto/user_profile_dt
 import 'package:cmed_user_app_flutter/main/profile/presentation/controller/personal_profile_controller.dart';
 import 'package:cmed_user_app_flutter/utils/date_utils.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:get/get.dart';
 import 'package:intl/intl.dart';
 import '../../../../api/all_url.dart';
@@ -10,6 +11,8 @@ import '../../../../prefkey/pref_key.dart';
 import '../../../../utils/toast_utils.dart';
 import '../../../auth/login/domain/dto/user_dto.dart';
 import 'i_profile_controller.dart';
+import 'dart:async';
+import 'dart:convert';
 
 class MedicalProfileController extends IProfileController {
 
@@ -178,7 +181,11 @@ class MedicalProfileController extends IProfileController {
       allergiesInOthersNameController = TextEditingController();
     }
 
-    if(allAllergies.isEmpty) allAllergies.add('N/A');
+    if(patientAllergicHistory == null) {
+      allAllergies.add('N/A');
+    } else if(allAllergies.isEmpty) {
+      allAllergies.add('no'.tr);
+    }
 
 
     //chronic diseases
@@ -319,7 +326,12 @@ class MedicalProfileController extends IProfileController {
         }
       }
     } catch(e) {}
-    if(allChronicDiseases.isEmpty) allChronicDiseases.add('N/A');
+
+    if(comorbidityList == null) {
+      allChronicDiseases.add('N/A');
+    } else if(allChronicDiseases.isEmpty) {
+      allChronicDiseases.add('no'.tr);
+    }
 
 
     disabilities?.forEach((element) {
@@ -355,7 +367,13 @@ class MedicalProfileController extends IProfileController {
 
       }
     }
-    if(allCurrentMedication.isEmpty) allCurrentMedication.add('N/A');
+
+    if(drugHistoryList == null) {
+      allCurrentMedication.add('N/A');
+    } else if(allCurrentMedication.isEmpty) {
+      allCurrentMedication.add('no'.tr);
+    }
+
 
     //pregnancy
     allPregnancy.clear();
@@ -394,7 +412,12 @@ class MedicalProfileController extends IProfileController {
       }
     }
 
-    if(allInjuries.isEmpty) allInjuries.add('N/A');
+    if(injuries == null) {
+      allInjuries.add('N/A');
+    } else if(allInjuries.isEmpty) {
+      allInjuries.add('no'.tr);
+    }
+
 
 
     //surgery
@@ -418,7 +441,12 @@ class MedicalProfileController extends IProfileController {
       }
     }
 
-    if(allSurgeries.isEmpty) allSurgeries.add('N/A');
+    if(surgeries == null) {
+      allSurgeries.add('N/A');
+    } else if(allSurgeries.isEmpty) {
+      allSurgeries.add('no'.tr);
+    }
+
   }
 
 

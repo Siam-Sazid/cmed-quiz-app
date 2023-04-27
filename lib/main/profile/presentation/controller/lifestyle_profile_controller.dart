@@ -1,7 +1,10 @@
+import 'dart:convert';
+
 import 'package:cmed_user_app_flutter/main/auth/login/domain/dto/user_profile_dto.dart';
 import 'package:cmed_user_app_flutter/main/profile/presentation/controller/personal_profile_controller.dart';
 import 'package:flutter/material.dart';
 import 'package:cmed_user_app_flutter/main/profile/presentation/controller/i_profile_controller.dart';
+import 'package:flutter/services.dart';
 import 'package:get/get.dart';
 import 'package:intl/intl.dart';
 
@@ -91,6 +94,9 @@ class LifeStyleProfileController extends IProfileController {
         smokingQuitDateController = TextEditingController();
         smokingQuitDateOthersController = TextEditingController();
         smocking.value = 'no'.tr;
+        if(patientPersonalHistory.smoking == null) {
+          smocking.value = 'N/A';
+        }
       }
 
       alcoholConsumptionSelectedItemIndex.value = patientPersonalHistory.alcohol == true ? 1 : patientPersonalHistory.alcohol == false ? 0 : -1;
@@ -102,6 +108,9 @@ class LifeStyleProfileController extends IProfileController {
         alcoholConsumptionDateController = TextEditingController();
         alcoholConsumptionDateOthersController = TextEditingController();
         alcoholConsumption.value = 'no'.tr;
+        if(patientPersonalHistory.alcohol == null) {
+          alcoholConsumption.value = 'N/A';
+        }
       }
 
       selecteedActivityLevel.value = MasterDataDTO(labelEn: ActivityLevelEnum.getEnumByName(patientPersonalHistory.activityLevel).labelEn, labelBn: ActivityLevelEnum.getEnumByName(patientPersonalHistory.activityLevel).labelBn, value: ActivityLevelEnum.getEnumByName(patientPersonalHistory.activityLevel).value);
