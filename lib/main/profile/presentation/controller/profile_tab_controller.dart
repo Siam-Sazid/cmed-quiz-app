@@ -6,6 +6,8 @@ import 'package:cmed_user_app_flutter/main/profile/presentation/view/medical_pro
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
+import '../../../../prefkey/pref_key.dart';
+import '../../../auth/login/domain/dto/user_dto.dart';
 import 'medical_profile_controller.dart';
 
 
@@ -16,6 +18,13 @@ class ProfileTabController extends IProfileController  with SingleGetTickerProvi
   @override
   void onInit() {
     tabController = TabController(vsync: this, length: 3);
+    tabController.addListener((){
+      if(tabController.index == 1) {
+        Get.find<MedicalProfileController>().getCustomProfileDataFromRemote();
+      }else if(tabController.index == 2) {
+        Get.find<LifeStyleProfileController>().getCustomProfileDataFromRemote();
+      }
+    });
     super.onInit();
   }
 

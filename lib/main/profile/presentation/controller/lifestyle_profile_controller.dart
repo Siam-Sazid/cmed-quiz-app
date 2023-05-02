@@ -21,7 +21,10 @@ class LifeStyleProfileController extends IProfileController {
 
   final GlobalKey<FormState> formKey = GlobalKey<FormState>();
 
-  late UserProfile userProfileCopy;
+  int? loggedUuserId;
+  var userProfile = UserProfile().obs;
+  var userProfileCopy = UserProfile();
+
   var patientPersonalHistory;
 
   var smokingHabitsSelectedItemIndex = (-1).obs;
@@ -54,18 +57,19 @@ class LifeStyleProfileController extends IProfileController {
   @override
   void onInit() {
     super.onInit();
-    int? userId = selectedUserDTO.value.loggedUserProfile?.userId;
+    loggedUuserId = selectedUserDTO.value.loggedUserProfile?.userId;
+    getCustomProfileDataFromRemote();
+  }
+
+  void getCustomProfileDataFromRemote() {
     isLoading.value = true;
-    repository?.receiveData(AllUrl.getCustomProfileByUserIdUrl(userId)).then((value) {
+    repository?.receiveData(AllUrl.getCustomProfileByUserIdUrl(loggedUuserId)).then((value) {
       if(value != null){
-        userProfileCopy = value;
+        _setUpdatedProfileToLocalStorage(value);
         userProfile.value = value;
         initData();
         isLoading.value = false;
       } else {
-        userProfileCopy = UserProfile();
-        userProfile.value = UserProfile();
-        initData();
         isLoading.value = true;
         CMEDToastUtils.showErrorToast('message_no_internet'.tr);
       }
@@ -83,6 +87,8 @@ class LifeStyleProfileController extends IProfileController {
   }
 
   initData() {
+    userProfileCopy = userProfile.value;
+    //smoking
     patientPersonalHistory = userProfileCopy.patientPersonalHistory;
     if(patientPersonalHistory != null) {
       smokingHabitsSelectedItemIndex.value = patientPersonalHistory.smoking == true ? 1 : patientPersonalHistory.smoking == false ? 0 : -1;

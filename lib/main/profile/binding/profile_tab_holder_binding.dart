@@ -25,9 +25,9 @@ class ProfileTabBinding extends BaseBinding {
     Get.put(ImageUploadDownloadDataProvider());
     Get.put(ImageUploadDownloadRepository(Get.find<ImageUploadDownloadDataProvider>()));
 
+    Get.put(PersonalProfileController(repository: Get.find<ProfileRepository>(),addressRepository:  Get.find<AddressRepository>(),uploadDownloadRepository:  Get.find<ImageUploadDownloadRepository>()));
+    Get.put(MedicalProfileController(repository: Get.find<ProfileRepository>()));
+    Get.put(LifeStyleProfileController(repository: Get.find<ProfileRepository>()));
 
-    Get.lazyPut<PersonalProfileController>(() => PersonalProfileController(repository: Get.find<ProfileRepository>(),addressRepository:  Get.find<AddressRepository>(),uploadDownloadRepository:  Get.find<ImageUploadDownloadRepository>()));
-    Get.lazyPut<MedicalProfileController>(() => MedicalProfileController(repository: Get.find<ProfileRepository>()));
-    Get.lazyPut<LifeStyleProfileController>(() => LifeStyleProfileController(repository: Get.find<ProfileRepository>()));
   }
 }
