@@ -116,6 +116,7 @@ class MedicalProfileController extends IProfileController {
     isLoading.value = true;
     repository?.receiveData(AllUrl.getCustomProfileByUserIdUrl(loggedUuserId)).then((value) {
       if(value != null){
+        _setUpdatedProfileToLocalStorage(value);
         userProfile.value = value;
         genderId.value = userProfile.value.gender??0;
         initData();
