@@ -127,6 +127,13 @@ class MedicalProfileController extends IProfileController {
     });
   }
 
+  void getCustomProfileDataFromLocal() async{
+    if(!isLoading.value) {
+      userProfile.value = UserProfile.fromJson(getStorage.read(PrefKey.keySelectedUserProfileDTO));
+      initData();
+    }
+  }
+
   @override
   void onClose() {
     super.onClose();

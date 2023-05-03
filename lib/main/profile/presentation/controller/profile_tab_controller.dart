@@ -20,9 +20,9 @@ class ProfileTabController extends IProfileController  with SingleGetTickerProvi
     tabController = TabController(vsync: this, length: 3);
     tabController.addListener((){
       if(tabController.index == 1) {
-        Get.find<MedicalProfileController>().getCustomProfileDataFromRemote();
+        Get.find<MedicalProfileController>().getCustomProfileDataFromLocal();
       }else if(tabController.index == 2) {
-        Get.find<LifeStyleProfileController>().getCustomProfileDataFromRemote();
+        Get.find<LifeStyleProfileController>().getCustomProfileDataFromLocal();
       }
     });
     super.onInit();

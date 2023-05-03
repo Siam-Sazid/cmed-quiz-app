@@ -76,6 +76,13 @@ class LifeStyleProfileController extends IProfileController {
     });
   }
 
+  void getCustomProfileDataFromLocal() {
+    if(!isLoading.value) {
+      userProfile.value = UserProfile.fromJson(getStorage.read(PrefKey.keySelectedUserProfileDTO));
+      initData();
+    }
+  }
+
   @override
   void onClose() {
     super.onClose();
