@@ -18,7 +18,10 @@ class MedicalProfileController extends IProfileController {
 
   final GlobalKey<FormState> formKey = GlobalKey<FormState>();
 
-  late UserProfile userProfileCopy;
+  int? loggedUuserId;
+  var userProfile = UserProfile().obs;
+  var userProfileCopy = UserProfile();
+
   var genderId = 0.obs;
   //allergies
   var hasAllergiesInFood = false.obs;
@@ -105,23 +108,31 @@ class MedicalProfileController extends IProfileController {
   @override
   void onInit() {
     super.onInit();
-    int? userId = selectedUserDTO.value.loggedUserProfile?.userId;
+    loggedUuserId = selectedUserDTO.value.loggedUserProfile?.userId;
+    getCustomProfileDataFromRemote();
+  }
+
+  void getCustomProfileDataFromRemote() {
     isLoading.value = true;
-    repository?.receiveData(AllUrl.getCustomProfileByUserIdUrl(userId)).then((value) {
+    repository?.receiveData(AllUrl.getCustomProfileByUserIdUrl(loggedUuserId)).then((value) {
       if(value != null){
-        userProfileCopy = value;
+        _setUpdatedProfileToLocalStorage(value);
         userProfile.value = value;
         genderId.value = userProfile.value.gender??0;
         initData();
         isLoading.value = false;
       } else {
-        userProfileCopy = UserProfile();
-        userProfile.value = UserProfile();
-        initData();
         isLoading.value = true;
         CMEDToastUtils.showErrorToast('message_no_internet'.tr);
       }
     });
+  }
+
+  void getCustomProfileDataFromLocal() async{
+    if(!isLoading.value) {
+      userProfile.value = UserProfile.fromJson(getStorage.read(PrefKey.keySelectedUserProfileDTO));
+      initData();
+    }
   }
 
   @override
@@ -357,11 +368,12 @@ class MedicalProfileController extends IProfileController {
       for (var element in drugHistoryList) {
         currentMedicationMedicineNameControllers.add(TextEditingController(text: element.medicineName));
         currentMedicationMedicineDoseTypeControllers.add(TextEditingController(text: element.dosage));
-        currentMedicationMedicineDoseDateControllers.add(TextEditingController(text: CustomDateUtils.format(DateTime.now().subtract(Duration(days: element.durationTime??0)).millisecondsSinceEpoch)));
         currentMedicationMedicineNameFieldWidgetList.add(true);
         if(element.durationTime != null) {
+          currentMedicationMedicineDoseDateControllers.add(TextEditingController(text: CustomDateUtils.format(DateTime.now().subtract(Duration(days: element.durationTime??0)).millisecondsSinceEpoch)));
           allCurrentMedication.add('${element.medicineName}; ${element.dosage??"_"}; ${CustomDateUtils.getYearOrMonthOrDayFromDateTime(CustomDateUtils.getDateTimeSubtractedFromTimeByUnit(unit: element.durationUnit, time: element.durationTime??0))}');
         } else {
+          currentMedicationMedicineDoseDateControllers.add(TextEditingController());
           allCurrentMedication.add('${element.medicineName}; ${element.dosage??"_"}');
         }
 
@@ -728,7 +740,7 @@ class MedicalProfileController extends IProfileController {
         userProfileCopy.drugHistoryList = [];
         for (var i = 0; i < currentMedicationMedicineNameFieldWidgetList.length; i++) {
           var drugHistory;
-          if(currentMedicationMedicineNameControllers[i].text.isNotEmpty) {
+          if(currentMedicationMedicineDoseDateControllers[i].text.isNotEmpty) {
             drugHistory = DrugHistory(medicineName: currentMedicationMedicineNameControllers[i].text, dosage: currentMedicationMedicineDoseTypeControllers[i].text, durationUnit: "DAY", durationTime: DateTime.now().difference(DateFormat(CustomDateUtils.DD_MMM_YYYY).parse(currentMedicationMedicineDoseDateControllers[i].text)).inDays);
           } else {
             drugHistory = DrugHistory(medicineName: currentMedicationMedicineNameControllers[i].text, dosage: currentMedicationMedicineDoseTypeControllers[i].text);
@@ -850,4 +862,6 @@ class MedicalProfileController extends IProfileController {
     getStorage.write(PrefKey.keySelectedUserDTO, loggedUserDTO.toJson());
     getStorage.write(PrefKey.keySelectedUserProfileDTO, up.toJson());
   }
+
+
 }
