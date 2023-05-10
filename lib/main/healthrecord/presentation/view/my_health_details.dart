@@ -333,7 +333,7 @@ class MyHealthDetails extends GetView<MyHealthDetailsController> {
                           Visibility(
                               visible: controller.isBMI.isTrue,
                               child: ItemIndicator(
-                                  'label_underweight'.tr, CMEDColor.colorLow)),
+                                  'label_underweight'.tr, CMEDColor.underweight)),
                           Visibility(
                               visible: controller.isMUAC.isFalse,
                               child: ItemIndicator(

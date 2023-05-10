@@ -27,7 +27,7 @@ class AdsRepository implements IAdsBaseRepository {
           {
             for (DoctorInfoDTO i in items){
               i.designation = DesignationEnum.getEnumValueByName(i.designation);
-              i.experience = "${CustomDateUtils.getYearFromLong(i.careerStartDate)} years experience overall";
+              i.experience = "${CustomDateUtils.getYearFromLong(i.careerStartDate)} years experience";
             }
           }
         return items;

@@ -31,6 +31,7 @@ class CMEDColor {
   static const colorSystolic = colorYellow;
   static const colorDiastolic = Color(0xffaa4cfc);
 
+  static const underweight = Color(0xffADD8E6);
   static const colorVeryLow = Color(0xffF13546);
   static const colorLow = Color(0xffffd100);
   static const colorNormal = Color(0xff00c853);
