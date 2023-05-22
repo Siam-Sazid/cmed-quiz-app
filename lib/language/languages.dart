@@ -222,6 +222,7 @@ class Languages extends Translations {
           'label_healthy_lifestyle': 'Healthy Life Style',
           'label_ambulance': 'Ambulance',
           'label_store_health_record': 'Store Health Record',
+          'label_measure_health_vitals': 'Measure Health Vitals',
           'label_manually_enter_your_health_data':
               'Manually enter your health data',
           'label_referral_id': 'Referral ID',
@@ -474,6 +475,7 @@ class Languages extends Translations {
           'error_select_disability' : 'Please, select disability',
           'label_add_more': 'Add More',
           'error_select_disibility' : 'Please, select disibility',
+          'label_connecting_device' : 'Connecting Device',
         },
         'bn_BD': {
           'greeting': 'হ্যালো',
@@ -694,6 +696,7 @@ class Languages extends Translations {
           'label_healthy': 'স্বাস্থ্যকর',
           'label_ambulance': 'অ্যাম্বুল্যান্স',
           'label_store_health_record': 'স্বাস্থ্য তথ্য জমা করুন',
+          'label_measure_health_vitals': 'স্বাস্থ্য তথ্য রেকর্ড করুন ',
           'label_manually_enter_your_health_data':
               'ম্যানুয়ালি আপনার স্বাস্থ্য তথ্য প্রদান করুন',
           'label_referral_id': 'রেফারাল আইডি',
@@ -952,6 +955,7 @@ class Languages extends Translations {
           'error_select_disability': 'ডিজিবিলিটি সিলেক্ট করুন',
           'label_add_more': 'আরো যোগ করুন',
           'error_select_disibility': 'ডিজিবিলিটি সিলেক্ট করুন',
+          'label_connecting_device' : 'কানেক্ট ডিভাইস',
         },
       };
 }

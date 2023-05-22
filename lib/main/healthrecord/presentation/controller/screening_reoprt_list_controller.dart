@@ -21,7 +21,7 @@ import '../../../../utils/color_util.dart';
 import '../../../../utils/date_utils.dart';
 import '../../../../utils/file_utils.dart';
 import '../../../fileloader/data/image_upload_download_repository.dart';
-import '../../../healthscreening/domain/dto/screening_report_dto.dart';
+import '../../../healthscreening/manual/domain/dto/screening_report_dto.dart';
 
 class ScreeningReportListController extends BasePaginationController {
   var screeningReportList = [].obs;

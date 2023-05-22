@@ -91,6 +91,7 @@ flutter:
      - assets/images/screening/
      - assets/images/common/
      - assets/images/intro/
+     - assets/images/device/
 
   #   - images/a_dot_burr.jpeg
   #   - images/a_dot_ham.jpeg
