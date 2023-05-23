@@ -1,4 +1,5 @@
 
+import 'package:cmed_user_app_flutter/main/healthscreening/auto/presentation/view/bmi_auto_input_page.dart';
 import 'package:cmed_user_app_flutter/main/healthscreening/auto/presentation/view/bp_device_connection_page.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
@@ -64,6 +65,7 @@ class MeasurementSelectedOptionsDevicePage
                     'label_body_mass_index'.tr, "assets/images/measurement/bmi.svg",
                     onClickAction: () => {
                           // debugPrint("ItemHealthRecordHome click"),
+                      Get.toNamed(BMIAutoInputPage.PATH),
                         }),
               ],
             ),
