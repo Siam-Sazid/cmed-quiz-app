@@ -11,7 +11,7 @@ build:
   image: ubuntu:latest
   before_script:
     - apt-get update
-    - apt-get install -y curl git zip unzip xz-utils libglu1-mesa
+    - apt-get install -y curl git zip unzip xz-utils libglu1-mesa openjdk-11-jdk
     - curl -sL https://deb.nodesource.com/setup_14.x | bash -
     - apt-get install -y nodejs
     - npm install -g firebase-tools@latest
@@ -19,12 +19,6 @@ build:
     - tar xf /tmp/flutter.tar.xz -C /opt
     - git config --global --add safe.directory /opt/flutter
     - export PATH="$FLUTTER_PATH:$PATH"
-    - curl -o /tmp/sdk-tools.zip https://dl.google.com/android/repository/sdk-tools-linux-6858069.zip
-    - unzip -q /tmp/sdk-tools.zip -d /opt/android-sdk
-    - export ANDROID_SDK_ROOT=/opt/android-sdk
-    - export PATH="$ANDROID_SDK_ROOT/cmdline-tools/latest/bin:$ANDROID_SDK_ROOT/tools:$ANDROID_SDK_ROOT/platform-tools:$PATH"
-    - yes | sdkmanager --licenses
-    - sdkmanager "platform-tools" "platforms;android-29"
   script:
     - |
       echo "Flutter Version:"
@@ -42,7 +36,7 @@ deploy:
   image: ubuntu:latest
   before_script:
     - apt-get update
-    - apt-get install -y curl git zip unzip xz-utils libglu1-mesa
+    - apt-get install -y curl git zip unzip xz-utils libglu1-mesa openjdk-11-jdk
     - curl -sL https://deb.nodesource.com/setup_14.x | bash -
     - apt-get install -y nodejs
     - npm install -g firebase-tools@latest
@@ -50,12 +44,6 @@ deploy:
     - tar xf /tmp/flutter.tar.xz -C /opt
     - git config --global --add safe.directory /opt/flutter
     - export PATH="$FLUTTER_PATH:$PATH"
-    - curl -o /tmp/sdk-tools.zip https://dl.google.com/android/repository/sdk-tools-linux-6858069.zip
-    - unzip -q /tmp/sdk-tools.zip -d /opt/android-sdk
-    - export ANDROID_SDK_ROOT=/opt/android-sdk
-    - export PATH="$ANDROID_SDK_ROOT/cmdline-tools/latest/bin:$ANDROID_SDK_ROOT/tools:$ANDROID_SDK_ROOT/platform-tools:$PATH"
-    - yes | sdkmanager --licenses
-    - sdkmanager "platform-tools" "platforms;android-29"
   script:
     - |
       echo "Flutter Version:"
