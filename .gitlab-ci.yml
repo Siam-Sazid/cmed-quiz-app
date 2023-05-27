@@ -4,7 +4,6 @@ stages:
 
 variables:
   FLUTTER_PATH: "/opt/flutter/bin"
-  BUILD_DIR: "builds"
   APK_FILENAME: "susastho-app.apk"
 
 build:
@@ -27,16 +26,10 @@ build:
       echo "Dart Version:"
       dart --version
       echo "Building APK..."
-      DATE=$(date +'%d-%m-%Y')
-      FOLDER_NAME="$BUILD_DIR/$DATE"
-      FILE_NAME="$FOLDER_NAME/$APK_FILENAME"
-      mkdir -p "$FOLDER_NAME"
-      cd app
-      flutter build apk --release --target=lib/env/main_staging.dart --output-dir="$FOLDER_NAME"
-      mv "$FOLDER_NAME/app-release.apk" "$FILE_NAME"
+      flutter build apk --release
   artifacts:
     paths:
-      - $BUILD_DIR/
+      - build/app/outputs/flutter-apk/$APK_FILENAME
 
 deploy:
   stage: deploy
@@ -58,7 +51,6 @@ deploy:
       echo "Dart Version:"
       dart --version
       echo "Building APK..."
-      cd app
-      flutter build apk --release --target=lib/env/main_staging.dart
+      flutter build apk --release
   only:
     - ci-cd
