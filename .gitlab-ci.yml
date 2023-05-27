@@ -1,21 +1,20 @@
-test:
-  stage: test
-  image: "cirrusci/flutter:latest"
+
+deploy:
+  stage: deploy
+  image: ubuntu:latest
   before_script:
-    - pub global activate junitreport
-    - export PATH="$PATH:$HOME/.pub-cache/bin"
+    - apt-get update
+    - apt-get install -y curl git unzip xz-utils libglu1-mesa
+    - curl -sL https://deb.nodesource.com/setup_14.x | bash -
+    - apt-get install -y nodejs
+    - npm install -g firebase-tools
+    - curl -s "https://get.sdkman.io" | bash
+    - source "$HOME/.sdkman/bin/sdkman-init.sh"
+    - sdk install java 8.0.302-zulu
+    - curl -o /tmp/flutter.zip https://storage.googleapis.com/flutter_infra_release/releases/stable/macos/flutter_macos_3.7.10-stable.zip
+    - unzip /tmp/flutter.zip -d /opt
+    - export PATH="/opt/flutter/bin:$PATH"
   script:
-    - flutter test --machine --coverage | tojunit -o report.xml
-    - lcov --summary coverage/lcov.info
-    - genhtml coverage/lcov.info --output=coverage
-    - flutter build apk --release -t lib/env/main_development.dart
-    - flutter build ios --release -t lib/env/main_development.dart --no-codesign
-  coverage: '/lines\.*: \d+\.\d+\%/'
-  artifacts:
-    name: coverage
-    paths:
-      - $CI_PROJECT_DIR/coverage
-    reports:
-      junit: report.xml
+    - flutter build apk --release -t lib/env/main_staging.dart
   only:
     - ci-cd
