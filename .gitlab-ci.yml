@@ -11,8 +11,8 @@ before_script:
 build_android:
   stage: build
   script:
-    - curl -sSLO https://storage.googleapis.com/flutter_infra/releases/stable/linux/flutter_linux_2.8.1-stable.tar.xz
-    - tar xf flutter_linux_2.8.1-stable.tar.xz
+    - curl -sSLO https://storage.googleapis.com/flutter_infra/releases/stable/linux/flutter_linux_2.8.1-stable.tar.gz
+    - tar xf flutter_linux_2.8.1-stable.tar.gz
     - export PATH="$PATH:$PWD/flutter/bin"
     - flutter doctor
     - flutter pub get
