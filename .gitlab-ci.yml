@@ -11,7 +11,7 @@ build:
     - curl -sL https://deb.nodesource.com/setup_14.x | bash -
     - apt-get install -y nodejs
     - npm install -g firebase-tools
-    - curl -o /tmp/flutter.tar.xz https://storage.googleapis.com/flutter_infra_release/releases/stable/linux/flutter_linux_3.7.10-stable.tar.xz
+    - curl -o /tmp/flutter.tar.xz https://storage.googleapis.com/flutter_infra_release/releases/stable/linux/flutter_linux_3.3.7-stable.tar.xz
     - tar xf /tmp/flutter.tar.xz -C /opt
     - export PATH="/opt/flutter/bin:$PATH"
   script:
@@ -35,7 +35,7 @@ deploy:
     - curl -sL https://deb.nodesource.com/setup_14.x | bash -
     - apt-get install -y nodejs
     - npm install -g firebase-tools
-    - curl -o /tmp/flutter.tar.xz https://storage.googleapis.com/flutter_infra_release/releases/stable/linux/flutter_linux_3.7.10-stable.tar.xz
+    - curl -o /tmp/flutter.tar.xz https://storage.googleapis.com/flutter_infra_release/releases/stable/linux/flutter_linux_3.3.7-stable.tar.xz
     - tar xf /tmp/flutter.tar.xz -C /opt
     - export PATH="/opt/flutter/bin:$PATH"
   script:
