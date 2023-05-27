@@ -17,21 +17,20 @@ before_script:
   - git config --global --add safe.directory /opt/flutter
   - export PATH="$FLUTTER_PATH:$PATH"
   - apt-get install -y wget tar unzip lib32stdc++6
-  - wget -q https://dl.google.com/android/repository/commandlinetools-linux-6858069_latest.zip -O /tmp/sdk-tools.zip
-  - mkdir -p /opt/android-sdk/cmdline-tools
-  - unzip -q /tmp/sdk-tools.zip -d /opt/android-sdk/cmdline-tools
-  - mv /opt/android-sdk/cmdline-tools/cmdline-tools /opt/android-sdk/cmdline-tools/latest
+  - wget -q https://dl.google.com/android/repository/commandlinetools-linux-7302050_latest.zip -O /tmp/sdk-tools.zip
+  - unzip -q /tmp/sdk-tools.zip -d /opt/android-sdk
+  - mv /opt/android-sdk/cmdline-tools /opt/android-sdk/latest
   - export ANDROID_SDK_ROOT="/opt/android-sdk"
-  - export PATH="$ANDROID_SDK_ROOT/cmdline-tools/latest/bin:$ANDROID_SDK_ROOT/platform-tools:$PATH"
-  - yes | sdkmanager --licenses
-  - sdkmanager "platforms;android-30" "build-tools;30.0.3" "extras;android;m2repository"
+  - export PATH="$ANDROID_SDK_ROOT/latest/bin:$ANDROID_SDK_ROOT/platform-tools:$PATH"
+  - yes | /opt/android-sdk/latest/bin/sdkmanager --licenses
+  - /opt/android-sdk/latest/bin/sdkmanager "platforms;android-30" "build-tools;30.0.3" "extras;android;m2repository"
 
 build:
   stage: build
   image: ubuntu:latest
   before_script:
     - echo "Accepting Android SDK licenses..."
-    - yes | sdkmanager --licenses
+    - yes | /opt/android-sdk/latest/bin/sdkmanager --licenses
   script:
     - |
       echo "Flutter Version:"
