@@ -3,48 +3,38 @@ stages:
   - deploy
 
 variables:
+  FLUTTER_SDK_URL: "https://storage.googleapis.com/flutter_infra_release/releases/stable/macos/flutter_macos_3.3.7-stable.zip"
   FLUTTER_PATH: "/opt/flutter/bin"
-  APK_FILENAME: "susastho-app.apk"
+  IPA_FILENAME: "susastho-app.ipa"
 
 before_script:
   - apt-get update
-  - apt-get install -y curl git zip unzip xz-utils libglu1-mesa openjdk-11-jdk
+  - apt-get install -y curl git unzip xz-utils libglu1-mesa
   - curl -sL https://deb.nodesource.com/setup_14.x | bash -
   - apt-get install -y nodejs
   - npm install -g firebase-tools@latest
-  - curl -o /tmp/flutter.tar.xz https://storage.googleapis.com/flutter_infra_release/releases/stable/linux/flutter_linux_3.3.7-stable.tar.xz
-  - tar xf /tmp/flutter.tar.xz -C /opt
+  - curl -o /tmp/flutter.zip $FLUTTER_SDK_URL
+  - unzip -q /tmp/flutter.zip -d /opt
   - git config --global --add safe.directory /opt/flutter
   - export PATH="$FLUTTER_PATH:$PATH"
-  - apt-get install -y wget tar unzip lib32stdc++6
-  - wget -q https://dl.google.com/android/repository/commandlinetools-linux-7302050_latest.zip -O /tmp/sdk-tools.zip
-  - unzip -q /tmp/sdk-tools.zip -d /opt/android-sdk
-  - mv /opt/android-sdk/cmdline-tools /opt/android-sdk/latest
-  - export ANDROID_SDK_ROOT="/opt/android-sdk"
-  - export PATH="$ANDROID_SDK_ROOT/latest/bin:$ANDROID_SDK_ROOT/platform-tools:$PATH"
-  - yes | /opt/android-sdk/latest/bin/sdkmanager --licenses
-  - /opt/android-sdk/latest/bin/sdkmanager "platforms;android-30" "build-tools;30.0.3" "extras;android;m2repository"
 
 build:
   stage: build
-  image: ubuntu:latest
-  before_script:
-    - echo "Accepting Android SDK licenses..."
-    - yes | /opt/android-sdk/latest/bin/sdkmanager --licenses
+  image: macos:latest
   script:
     - |
       echo "Flutter Version:"
       flutter --version
       echo "Dart Version:"
       dart --version
-      echo "Building APK..."
-      flutter build apk --release -t lib/env/main_staging.dart
+      echo "Building iOS app..."
+      flutter build ios --release --no-codesign
   artifacts:
     paths:
-      - build/app/outputs/flutter-apk/$APK_FILENAME
+      - build/ios/iphoneos/$IPA_FILENAME
 
 deploy:
   stage: deploy
   script:
-    - echo "Deploying APK..."
+    - echo "Deploying iOS app..."
     # Add your deployment commands here
