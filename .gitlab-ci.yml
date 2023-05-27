@@ -13,9 +13,7 @@ build:
     - npm install -g firebase-tools
     - curl -o /tmp/flutter.zip https://storage.googleapis.com/flutter_infra_release/releases/stable/macos/flutter_macos_3.7.10-stable.zip
     - unzip /tmp/flutter.zip -d /opt
-    - curl -o /tmp/dart-sdk.zip https://storage.googleapis.com/dart-archive/channels/stable/release/latest/sdk/dartsdk-linux-x64-release.zip
-    - unzip /tmp/dart-sdk.zip -d /opt
-    - export PATH="/opt/flutter/bin:/opt/dart-sdk/bin:$PATH"
+    - export PATH="/opt/flutter/bin:$PATH"
   script:
     - |
       DATE=$(date +'%d-%m-%Y')
@@ -39,9 +37,7 @@ deploy:
     - npm install -g firebase-tools
     - curl -o /tmp/flutter.zip https://storage.googleapis.com/flutter_infra_release/releases/stable/macos/flutter_macos_3.7.10-stable.zip
     - unzip /tmp/flutter.zip -d /opt
-    - curl -o /tmp/dart-sdk.zip https://storage.googleapis.com/dart-archive/channels/stable/release/latest/sdk/dartsdk-linux-x64-release.zip
-    - unzip /tmp/dart-sdk.zip -d /opt
-    - export PATH="/opt/flutter/bin:/opt/dart-sdk/bin:$PATH"
+    - export PATH="/opt/flutter/bin:$PATH"
   script:
     - flutter build apk --release -t lib/env/main_staging.dart
   only:
