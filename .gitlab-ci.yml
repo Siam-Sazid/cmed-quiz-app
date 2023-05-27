@@ -1,0 +1,44 @@
+image: flutter:latest
+
+variables:
+  FIREBASE_TOKEN: "$FIREBASE_TOKEN"
+  BUILD_NAME: "$(date +'%d-%m-%Y')-susastho-app"
+
+before_script:
+  - flutter pub get
+
+build_android:
+  stage: build
+  script:
+    - flutter build apk --release -t lib/env/main_development.dart
+  artifacts:
+    paths:
+      - build/app/outputs/flutter-apk/app-release.apk
+    name: "$BUILD_NAME.apk"
+
+build_ios:
+  stage: build
+  script:
+    - flutter build ios --release -t lib/env/main_development.dart --no-codesign
+  artifacts:
+    paths:
+      - build/ios/ipa/*.ipa
+    name: "$BUILD_NAME.ipa"
+
+distribute_android:
+  stage: deploy  # Updated stage name
+  script:
+    - flutter pub global activate firebase_tools
+    - firebase login:ci --token "$FIREBASE_TOKEN"
+    - firebase appdistribution:distribute $BUILD_NAME.apk
+  only:
+    - ci-cd
+
+distribute_ios:
+  stage: deploy
+  script:
+    - flutter pub global activate firebase_tools
+    - firebase login:ci --token "$FIREBASE_TOKEN"
+    - firebase appdistribution:distribute $BUILD_NAME.ipa
+  only:
+    - ci-cd
