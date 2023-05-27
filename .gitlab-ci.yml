@@ -11,7 +11,7 @@ before_script:
 build_android:
   stage: build
   script:
-    - curl -sSLO https://storage.googleapis.com/flutter_infra/releases/stable/linux/flutter_linux_2.8.1-stable.tar.xz
+    - curl -sSLO https://storage.googleapis.com/flutter_infra_release/releases/stable/linux/flutter_linux_3.10.2-stable.tar.xz
     - tar xf flutter_linux_2.8.1-stable.tar.xz -C /opt
     - export PATH="/opt/flutter/bin:$PATH"
     - flutter doctor
@@ -25,7 +25,7 @@ build_android:
 build_ios:
   stage: build
   script:
-    - curl -sSLO https://storage.googleapis.com/flutter_infra/releases/stable/macos/flutter_macos_2.8.1-stable.zip
+    - curl -sSLO https://storage.googleapis.com/flutter_infra_release/releases/stable/macos/flutter_macos_3.10.2-stable.zip
     - unzip flutter_macos_2.8.1-stable.zip -d /opt
     - export PATH="/opt/flutter/bin:$PATH"
     - flutter doctor
