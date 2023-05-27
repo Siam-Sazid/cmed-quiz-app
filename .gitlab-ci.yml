@@ -19,6 +19,12 @@ build:
     - tar xf /tmp/flutter.tar.xz -C /opt
     - git config --global --add safe.directory /opt/flutter
     - export PATH="$FLUTTER_PATH:$PATH"
+    - curl -o /tmp/sdk-tools.zip https://dl.google.com/android/repository/sdk-tools-linux-6858069.zip
+    - unzip -q /tmp/sdk-tools.zip -d /opt/android-sdk
+    - export ANDROID_SDK_ROOT=/opt/android-sdk
+    - export PATH="$ANDROID_SDK_ROOT/cmdline-tools/latest/bin:$ANDROID_SDK_ROOT/tools:$ANDROID_SDK_ROOT/platform-tools:$PATH"
+    - yes | sdkmanager --licenses
+    - sdkmanager "platform-tools" "platforms;android-29"
   script:
     - |
       echo "Flutter Version:"
@@ -26,7 +32,7 @@ build:
       echo "Dart Version:"
       dart --version
       echo "Building APK..."
-      flutter build apk --release
+      flutter build apk --release -t lib/env/main_staging.dart
   artifacts:
     paths:
       - build/app/outputs/flutter-apk/$APK_FILENAME
@@ -44,6 +50,12 @@ deploy:
     - tar xf /tmp/flutter.tar.xz -C /opt
     - git config --global --add safe.directory /opt/flutter
     - export PATH="$FLUTTER_PATH:$PATH"
+    - curl -o /tmp/sdk-tools.zip https://dl.google.com/android/repository/sdk-tools-linux-6858069.zip
+    - unzip -q /tmp/sdk-tools.zip -d /opt/android-sdk
+    - export ANDROID_SDK_ROOT=/opt/android-sdk
+    - export PATH="$ANDROID_SDK_ROOT/cmdline-tools/latest/bin:$ANDROID_SDK_ROOT/tools:$ANDROID_SDK_ROOT/platform-tools:$PATH"
+    - yes | sdkmanager --licenses
+    - sdkmanager "platform-tools" "platforms;android-29"
   script:
     - |
       echo "Flutter Version:"
@@ -51,6 +63,6 @@ deploy:
       echo "Dart Version:"
       dart --version
       echo "Building APK..."
-      flutter build apk --release
+      flutter build apk --release -t lib/env/main_staging.dart
   only:
     - ci-cd
