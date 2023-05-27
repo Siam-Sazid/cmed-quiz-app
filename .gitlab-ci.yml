@@ -10,12 +10,17 @@ build:
     - apt-get install -y curl git zip unzip xz-utils libglu1-mesa
     - curl -sL https://deb.nodesource.com/setup_14.x | bash -
     - apt-get install -y nodejs
-    - npm install -g firebase-tools
+    - npm install -g firebase-tools@latest
     - curl -o /tmp/flutter.tar.xz https://storage.googleapis.com/flutter_infra_release/releases/stable/linux/flutter_linux_3.3.7-stable.tar.xz
     - tar xf /tmp/flutter.tar.xz -C /opt
     - export PATH="/opt/flutter/bin:$PATH"
   script:
     - |
+      echo "Flutter Version:"
+      flutter --version
+      echo "Dart Version:"
+      dart --version
+      echo "Building APK..."
       DATE=$(date +'%d-%m-%Y')
       FOLDER_NAME="builds/$DATE"
       FILE_NAME="$FOLDER_NAME/susastho-app.apk"
@@ -34,11 +39,17 @@ deploy:
     - apt-get install -y curl git zip unzip xz-utils libglu1-mesa
     - curl -sL https://deb.nodesource.com/setup_14.x | bash -
     - apt-get install -y nodejs
-    - npm install -g firebase-tools
+    - npm install -g firebase-tools@latest
     - curl -o /tmp/flutter.tar.xz https://storage.googleapis.com/flutter_infra_release/releases/stable/linux/flutter_linux_3.3.7-stable.tar.xz
     - tar xf /tmp/flutter.tar.xz -C /opt
     - export PATH="/opt/flutter/bin:$PATH"
   script:
-    - flutter build apk --release -t lib/env/main_staging.dart
+    - |
+      echo "Flutter Version:"
+      flutter --version
+      echo "Dart Version:"
+      dart --version
+      echo "Building APK..."
+      flutter build apk --release -t lib/env/main_staging.dart
   only:
     - ci-cd
