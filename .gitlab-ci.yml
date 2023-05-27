@@ -1,55 +1,21 @@
-image: ubuntu:latest
-
-variables:
-  FIREBASE_TOKEN: "$FIREBASE_TOKEN"
-  BUILD_NAME: "$(date +'%d-%m-%Y')-susastho-app"
-
-before_script:
-  - apt-get update -y
-  - apt-get install -y curl git unzip xz-utils libglu1-mesa
-
-build_android:
-  stage: build
+test:
+  stage: test
+  image: "cirrusci/flutter:1.22.5"
+  before_script:
+    - pub global activate junitreport
+    - export PATH="$PATH:$HOME/.pub-cache/bin"
   script:
-    - curl -sSLO https://storage.googleapis.com/flutter_infra_release/releases/stable/linux/flutter_linux_3.7.10-stable.tar.xz
-    - tar xf flutter_linux_3.7.10-stable.tar.xz -C /opt
-    - export PATH="/opt/flutter/bin:$PATH"
-    - flutter doctor
-    - flutter pub get
+    - flutter test --machine --coverage | tojunit -o report.xml
+    - lcov --summary coverage/lcov.info
+    - genhtml coverage/lcov.info --output=coverage
     - flutter build apk --release -t lib/env/main_development.dart
-  artifacts:
-    paths:
-      - build/app/outputs/flutter-apk/app-release.apk
-    name: "$BUILD_NAME.apk"
-
-build_ios:
-  stage: build
-  script:
-    - curl -sSLO https://storage.googleapis.com/flutter_infra_release/releases/stable/macos/flutter_macos_3.7.10-stable.zip
-    - unzip flutter_macos_3.7.10-stable.zip -d /opt
-    - export PATH="/opt/flutter/bin:$PATH"
-    - flutter doctor
-    - flutter pub get
     - flutter build ios --release -t lib/env/main_development.dart --no-codesign
+  coverage: '/lines\.*: \d+\.\d+\%/'
   artifacts:
+    name: coverage
     paths:
-      - build/ios/ipa/*.ipa
-    name: "$BUILD_NAME.ipa"
-
-distribute_android:
-  stage: deploy
-  script:
-    - flutter pub global activate firebase_tools
-    - firebase login:ci --token "$FIREBASE_TOKEN"
-    - firebase appdistribution:distribute $BUILD_NAME.apk
-  only:
-    - ci-cd
-
-distribute_ios:
-  stage: deploy
-  script:
-    - flutter pub global activate firebase_tools
-    - firebase login:ci --token "$FIREBASE_TOKEN"
-    - firebase appdistribution:distribute $BUILD_NAME.ipa
+      - $CI_PROJECT_DIR/coverage
+    reports:
+      junit: report.xml
   only:
     - ci-cd
