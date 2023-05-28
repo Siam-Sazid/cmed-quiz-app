@@ -11,6 +11,10 @@ dependencies:
   android_path_provider: ^0.3.0
   avatar_glow: ^2.0.2
   cached_network_image: ^3.2.1
+  cmed_health_flutter_devices_lib:
+    git:
+      url: https://gitlab.com/mibnealam/cmed_health_flutter_devices_lib
+      ref: stable
   cupertino_icons: ^1.0.2
   date_format: ^2.0.6
   device_info_plus: ^4.1.2
@@ -23,7 +27,7 @@ dependencies:
   flutter:
     sdk: flutter
   flutter_cupertino_date_picker_fork: ^1.0.6
-  flutter_downloader: ^1.10.2
+  flutter_downloader: ^1.10.4
   flutter_html: ^3.0.0-alpha.3
   flutter_local_notifications: ^13.0.0
   flutter_native_image: 0.0.6+1

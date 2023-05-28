@@ -476,6 +476,13 @@ class Languages extends Translations {
           'label_add_more': 'Add More',
           'error_select_disibility' : 'Please, select disibility',
           'label_connecting_device' : 'Connecting Device',
+          'label_connect' : 'Connect',
+          'label_searching' : 'Searching',
+          'label_start' : 'Start',
+          'label_connecting' : 'Connecting',
+          'label_disconnected' : 'Disconnected',
+          'label_device_not_found' : 'Device not found',
+          'error_device' : 'An error occurred. Please try again.',
         },
         'bn_BD': {
           'greeting': 'হ্যালো',
@@ -956,6 +963,14 @@ class Languages extends Translations {
           'label_add_more': 'আরো যোগ করুন',
           'error_select_disibility': 'ডিজিবিলিটি সিলেক্ট করুন',
           'label_connecting_device' : 'কানেক্ট ডিভাইস',
+
+          'label_connect' : 'কানেক্ট',
+          'label_searching' : 'Searching',
+          'label_start' : 'Start',
+          'label_connecting' : 'Connecting',
+          'label_disconnected' : 'Disconnected',
+          'label_device_not_found' : 'Device not found',
+          'error_device' : 'An error occurred. Please try again.',
         },
       };
 }

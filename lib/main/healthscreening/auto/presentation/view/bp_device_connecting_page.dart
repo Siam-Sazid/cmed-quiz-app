@@ -1,13 +1,8 @@
 import 'package:cmed_user_app_flutter/main/healthscreening/auto/presentation/controller/bp_device_connection_controller.dart';
-import 'package:cmed_user_app_flutter/utils/toast_utils.dart';
 import 'package:cmed_user_app_flutter/widget/cmed_header_with_back_without_username.dart';
-import 'package:cmed_user_app_flutter/widget/cmed_white_elevated_button.dart';
 import 'package:cmed_user_app_flutter/widget/device/cmed_measurement_running_message.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter_svg/flutter_svg.dart';
 import 'package:get/get.dart';
-
-import '../../../../../utils/color_util.dart';
 
 class BpDeviceConnectingPage extends GetView<BpDeviceConnectionController> {
   static String PATH = '/bp_device_connecting_page';
@@ -29,14 +24,13 @@ class BpDeviceConnectingPage extends GetView<BpDeviceConnectionController> {
             ),
             Expanded(
                 child: Column(
-                  mainAxisAlignment: MainAxisAlignment.end,
-                  children: [
-                    CMEDMeasurementRunningMessage(onClickAction: ()=>{
-                      CMEDToastUtils.showSuccessToast('success')
-                    },)
-                  ],
+              mainAxisAlignment: MainAxisAlignment.end,
+              children: [
+                CMEDMeasurementRunningMessage(
+                  'AnimatedRotation'
                 )
-            )
+              ],
+            ))
           ],
         ),
       ),

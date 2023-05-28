@@ -9,8 +9,8 @@ class BloodGlucoseDeviceConnectionController extends IBaseController{
   var pressFlag = 1.obs;
   var stepTitle = "Step 1 Connect the glucometer".obs;
   var stepSubTitle = "Connect your glucometer to device".obs;
-  Rx<IconData?>? iconTopLeft = Icons.shopping_bag.obs;
-  Rx<IconData?>? iconBotRight = Icons.shopping_basket.obs;
+  Rx<IconData> iconTopLeft = Icons.shopping_bag.obs;
+  Rx<IconData> iconBotRight = Icons.shopping_basket.obs;
   Rx<IconData?>? iconCenter = Icons.abc.obs;
   var isVisible = false.obs;
   final IBaseRepository repository;

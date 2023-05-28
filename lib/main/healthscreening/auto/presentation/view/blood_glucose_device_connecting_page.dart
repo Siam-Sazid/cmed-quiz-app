@@ -31,9 +31,7 @@ class BloodGlucoseDeviceConnectingPage extends GetView<BpDeviceConnectionControl
                 child: Column(
                   mainAxisAlignment: MainAxisAlignment.end,
                   children: [
-                    CMEDMeasurementRunningMessage(onClickAction: ()=>{
-                      CMEDToastUtils.showSuccessToast('success')
-                    },)
+                    CMEDMeasurementRunningMessage('AnimatedRotation')
                   ],
                 )
             )

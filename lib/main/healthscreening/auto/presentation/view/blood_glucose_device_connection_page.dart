@@ -12,7 +12,8 @@ import 'package:get_storage/get_storage.dart';
 import '../../../../../utils/color_util.dart';
 import 'blood_glucose_device_connecting_page.dart';
 
-class BloodGlucoseDeviceConnectionPage extends GetView<BloodGlucoseDeviceConnectionController> {
+class BloodGlucoseDeviceConnectionPage
+    extends GetView<BloodGlucoseDeviceConnectionController> {
   static String PATH = '/blood_glucose_device_connection_page';
 
   @override
@@ -37,7 +38,8 @@ class BloodGlucoseDeviceConnectionPage extends GetView<BloodGlucoseDeviceConnect
                     child: Center(
                       child: InkWell(
                         onTap: () => {
-                          controller.isVisible.value = !controller.isVisible.value
+                          controller.isVisible.value =
+                              !controller.isVisible.value
                         },
                         child: SvgPicture.asset(
                             "assets/images/device/bg_connect_bluetooth.svg",
@@ -57,11 +59,16 @@ class BloodGlucoseDeviceConnectionPage extends GetView<BloodGlucoseDeviceConnect
                             padding: const EdgeInsets.all(12.0),
                             child: SvgPicture.asset(
                                 "assets/images/device/bg_connect_bg_device.svg",
-                                semanticsLabel: "label"
+                                semanticsLabel: "label"),
+                          ),
+                          Obx(
+                            () => CMEDDeviceConnectionView(
+                                controller.stepTitle.value,
+                                controller.stepSubTitle.value,
+                              const Icon(Icons.bluetooth, color: CMEDColor.textFieldIconColor,),
+                            indicatorIcon: controller.iconTopLeft.value,
                             ),
                           ),
-                          Obx(() =>CMEDDeviceConnectionView(controller.stepTitle.value,controller.stepSubTitle.value,
-                              controller.iconTopLeft?.value,controller.iconBotRight?.value,controller.iconCenter?.value),),
                           Row(
                             children: [
                               Expanded(
@@ -69,11 +76,11 @@ class BloodGlucoseDeviceConnectionPage extends GetView<BloodGlucoseDeviceConnect
                                   padding: const EdgeInsets.all(16.0),
                                   child: CMEDWhiteElevatedButton(
                                       "Start",
-                                          () => {
-                                        Get.toNamed(
-                                            BloodGlucoseDeviceConnectingPage.PATH
-                                        )
-                                      }),
+                                      () => {
+                                            Get.toNamed(
+                                                BloodGlucoseDeviceConnectingPage
+                                                    .PATH)
+                                          }),
                                 ),
                               ),
                             ],
@@ -84,37 +91,33 @@ class BloodGlucoseDeviceConnectionPage extends GetView<BloodGlucoseDeviceConnect
                   ),
                 )),
             InkWell(
-              child: Padding(
-                  padding: EdgeInsets.all(20),
-                  child: Text('Change')
-              ),
-              onTap: (){
-
+              child:
+                  const Padding(padding: EdgeInsets.all(20), child: Text('Change')),
+              onTap: () {
                 controller.pressFlag.value++;
                 debugPrint("flag ${controller.pressFlag.value}");
-                if(controller.pressFlag.value==2){
+                if (controller.pressFlag.value == 2) {
                   controller.stepTitle.value = "Step 1 Connect the glucometer";
                   controller.stepSubTitle.value = "Device Connected";
-                  controller.iconTopLeft?.value = null;
-                  controller.iconBotRight?.value = null;
+                  controller.iconTopLeft.value = Icons.abc;
+                  controller.iconBotRight.value = Icons.abc;
                   controller.iconCenter?.value = Icons.access_alarm;
-                }
-                else if(controller.pressFlag.value==3){
+                } else if (controller.pressFlag.value == 3) {
                   controller.stepTitle.value = "Step 2 - Insert test strip";
-                  controller.stepSubTitle.value = "If it's not responding, remove and reinsert";
-                  controller.iconTopLeft?.value = Icons.safety_check;
-                  controller.iconBotRight?.value = Icons.dangerous;
+                  controller.stepSubTitle.value =
+                      "If it's not responding, remove and reinsert";
+                  controller.iconTopLeft.value = Icons.safety_check;
+                  controller.iconBotRight.value = Icons.dangerous;
                   controller.iconCenter?.value = null;
                 }
 
-            /*    else if(controller.pressFlag.value==4){
+                /*    else if(controller.pressFlag.value==4){
                   controller.stepTitle.value = "Step 2 - Insert test strip";
                   controller.stepSubTitle.value = "Strip Found";
                   controller.iconTopLeft.value = null;
                   controller.iconBotRight.value = null;
                   controller.iconCenter.value = Icons.face_2_rounded;
                 }*/
-
               },
             ),
             //AnimatedContainer(duration:Duration(milliseconds : 30000),decoration: BoxDecoration(),)

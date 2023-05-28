@@ -54,11 +54,11 @@ class OxygenSaturationDeviceConnectionPage extends GetView<OxygenSaturationDevic
                           Padding(
                             padding: const EdgeInsets.all(12.0),
                             child: SvgPicture.asset(
-                                "assets/images/device/bg_device_blutooth_connected.svg",
+                                "assets/images/device/bg_device_bluetooth_connected.svg",
                                 semanticsLabel: "label"
                             ),
                           ),
-                          CMEDDeviceConnectionView('Wear the cuffs properly', 'Your device is connected and ready to use', Icons.check_circle,Icons.bluetooth,null),
+                          CMEDDeviceConnectionView('Wear the cuffs properly', 'Your device is connected and ready to use',Icon(Icons.bluetooth, color: CMEDColor.textFieldIconColor,)),
                           Row(
                             children: [
                               Expanded(

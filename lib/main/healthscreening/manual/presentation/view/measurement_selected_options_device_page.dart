@@ -26,7 +26,7 @@ class MeasurementSelectedOptionsDevicePage
         child: Column(
           children: [
             CMEDHeaderWithBack(
-              'label_connecting_device'.tr,
+              'label_health_screening'.tr,
               onClickAction: () => {
                 debugPrint("Family member  from  Health Screening"),
               },
