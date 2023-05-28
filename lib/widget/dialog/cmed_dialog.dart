@@ -66,7 +66,7 @@ class CMEDDialogs {
         ));
   }
 
-  static void showSingleButtonDialog(String titleText, {String? positiveButtonText, String? centerImageUrl, Function? onButtonClick, bool? cancelable = true, bool? isGoBack = true}) {
+  static void showSingleButtonDialog(String titleText, {String? positiveButtonText, String? centerImageUrl, Function? onButtonClick, bool? cancelable = true, bool? isGoBack = true, buttonBgColor = Colors.green}) {
     Get.defaultDialog(
         title: titleText,
         barrierDismissible: cancelable ?? true,
@@ -93,7 +93,7 @@ class CMEDDialogs {
                     if(isGoBack ?? true) Get.back(),
                     if (onButtonClick != null) onButtonClick(),
                   },
-                  buttonBgColor: Colors.green,
+                  buttonBgColor: buttonBgColor,
                   fontSize: 14,
                   fontWeight: FontWeight.bold,
                   height: 42,

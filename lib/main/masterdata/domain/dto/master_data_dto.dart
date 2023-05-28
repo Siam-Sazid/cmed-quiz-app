@@ -13,9 +13,10 @@ class MasterDataDTO extends BaseDTO {
   int? value;
   int? index;
   int? gender;
+  String? extra;
   bool? isSelected;
 
-  MasterDataDTO({this.id, this.uuid, this.createdAt, this.lastUpdated, this.labelEn, this.labelBn, this.type, this.value, this.index, this.gender, this.isSelected});
+  MasterDataDTO({this.id, this.uuid, this.createdAt, this.lastUpdated, this.labelEn, this.labelBn, this.type, this.value, this.index, this.gender, this.extra, this.isSelected});
 
   MasterDataDTO.fromJson(Map<String, dynamic> json) {
     id = json['id'];

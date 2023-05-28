@@ -87,7 +87,15 @@ class LoginController extends IBaseController {
 
     loginRepository
         .receiveData(AllUrl.getLoginUrl(
-            nameController.text.trim(), passwordController.text.trim()))
+            //nameController.text.trim(), passwordController.text.trim()))
+            //'01810000141', '123456')) //ssk agent
+            //'ssk_agent15', '123456')) // ssk agent
+            //'01274837370', '01274837370')) // ssk member
+            //'cmedguestagent1', '123456')) dhc agent
+            //'01879819914', '01879819914')) dhc with telemedicine(having company)
+            '01914154717', '01914154717')) //arman vai.
+            //'01914154717', '01914154717')) //arman vai.
+            //'01200008857', '123456')) //sskagent15
         .then((value) {
       if (value != null) {
         LoggedUserDTO? loggedUserDTO =

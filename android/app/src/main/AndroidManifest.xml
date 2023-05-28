@@ -51,10 +51,11 @@
     </queries>
 
     <application
+        tools:replace="android:label"
         android:requestLegacyExternalStorage="true"
         android:icon="@mipmap/ic_launcher_round"
         android:roundIcon="@mipmap/ic_launcher_round"
-        android:allowBackup="false"
+        android:allowBackup="true"
         android:label="SuSastho"
         android:name="${applicationName}">
         <activity

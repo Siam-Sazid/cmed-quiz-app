@@ -340,15 +340,26 @@ class HomePage extends GetView<HomeController> {
                                       crossAxisCount: 3,
                                     ),
                                     children: [
-                                      ItemServiceCard(
-                                        'label_call_a_doctor'.tr,
-                                        "assets/images/home/home_call_a_doctor.svg",
-                                        subTitle: 'label_24_7'.tr,
-                                        onClickAction: () => {
-                                          controller.getFacilities(),
-                                          controller.getCompanies(),
-                                          requestCallPermission(),
-                                        },
+                                      Stack(
+                                        children: [
+                                          ItemServiceCard(
+                                            'label_call_a_doctor'.tr,
+                                            "assets/images/home/home_call_a_doctor.svg",
+                                            subTitle: 'label_24_7'.tr,
+                                            onClickAction: () => {
+                                              controller.callDoctor(),
+                                              //controller.getFacilities(),
+                                              //controller.getCompanies(),
+                                              //requestCallPermission(),
+                                            },
+                                          ),
+                                          Obx(() {
+                                            return Visibility(
+                                                visible: controller.isPaymentProcessing.value,
+                                                child: const Center(child: CircularProgressIndicator())
+                                            );
+                                          }),
+                                        ],
                                       ),
                                       ItemServiceCard(
                                         'label_health'.tr,
@@ -786,50 +797,6 @@ class HomePage extends GetView<HomeController> {
     );
   }
 
-  Future<void> requestCallPermission() async {
-    final status = await Permission.phone.request();
-    if (GetPlatform.isIOS || status == PermissionStatus.granted) {
-      CMEDDialogs.showDoubleButtonDialog('label_dialog_call_doctor'.tr,
-          centerImageUrl: 'assets/images/img_customer_service.svg',
-          onPositiveButtonClick: () => {
-                if (controller.isDoNotAskMeAgainSelected() &&
-                    controller.isEligibleForTelemedicine.value)
-                  {
-                    controller.referToTelemedicine(
-                        controller.savedCompanyDTO.value.companyUserId ?? 0)
-                  }
-                else
-                  {
-                    _referToTelemedicine(),
-                  }
-              });
-    }
-  }
-
-  _referToTelemedicine() {
-    if (controller.isEligibleForTelemedicine.value) {
-      if (controller.isAssignToMultipleCompany.value) {
-        CMEDBottomSheetNavigator.openCompanySelectionBottomSheet((data) {
-          MasterDataDTO selectedItem = data;
-          controller.selectedCompanyDTO.value = CompanyDTO(
-              companyUserId: selectedItem.value,
-              companyName: selectedItem.labelEn,
-              isTelemedicineAllowed: true);
-
-          controller.referToTelemedicine(
-              controller.selectedCompanyDTO.value.companyUserId ?? 0);
-        }, controller.companyDropdownList);
-      } else {
-        controller.referToTelemedicine(
-            controller.selectedCompanyDTO.value.companyUserId ?? 0);
-      }
-    } else {
-      CMEDDialogs.showSingleButtonDialog(
-        'sorry_this_feature_is_not_available_for_you'.tr,
-        centerImageUrl: 'assets/images/img_customer_service.svg',
-      );
-    }
-  }
 
   void showFamilyMemberList(Function onItemSelect) {
     CMEDBottomSheetNavigator.openFamilyMemberListBottomSheet(

@@ -1,4 +1,5 @@
 import 'dart:convert';
+import 'dart:math';
 
 import 'package:cmed_user_app_flutter/api/api_constant.dart';
 import 'package:cmed_user_app_flutter/enum/referral_enum.dart';
@@ -17,18 +18,31 @@ import 'package:cmed_user_app_flutter/utils/toast_utils.dart';
 import 'package:cmed_user_app_flutter/utils/url_utils.dart';
 import 'package:cmed_user_app_flutter/widget/ads/data/i_ads_repository.dart';
 import 'package:flutter/cupertino.dart';
+import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:get/get.dart';
+import 'package:get_storage/get_storage.dart';
+import 'package:permission_handler/permission_handler.dart';
 import 'package:url_launcher/url_launcher.dart';
 
 import '../../../../api/all_url.dart';
 import '../../../../base/base_repositroy.dart';
 import '../../../../enum/blood_group_enum.dart';
+import '../../../../enum/status_code_enum.dart';
 import '../../../../utils/utils.dart';
+import '../../../../widget/bottomsheet/bottom_sheet_navigator.dart';
 import '../../../../widget/dialog/cmed_dialog.dart';
+import '../../../../widget/dialog/cmed_input_dialog.dart';
 import '../../../familymember/managefamilymember/presentation/controller/manage_family_member_controller.dart';
+import '../../../telemedicine/domain/dto/AgentDetailsDto.dart';
+import '../../../telemedicine/domain/dto/bkash_make_payment_response_dto.dart';
+import '../../../telemedicine/domain/dto/bkash_payment_complete_response_dto.dart';
+import '../../../telemedicine/domain/dto/cancel_agreement_dto.dart';
 import '../../../telemedicine/domain/dto/post_refer_request_dto.dart';
 import '../../../telemedicine/domain/dto/refer_dto.dart';
+import '../../../telemedicine/presentation/view/bkash_agreement_dialog.dart';
+import '../../../telemedicine/presentation/view/bkash_make_payment_webview_dialog.dart';
+import '../view/home_page.dart';
 
 class HomeController extends ManageFamilyMemberController {
   var doctorInfoList = [].obs;
@@ -39,14 +53,21 @@ class HomeController extends ManageFamilyMemberController {
   var companyList = <CompanyDTO>[].obs;
   var selectedCompanyDTO = CompanyDTO().obs;
   var savedCompanyDTO = CompanyDTO().obs;
+  var agentDetailsDto = AgentDetailsDto().obs;
   var companyDropdownList = <MasterDataDTO>[].obs;
-
-  var isEligibleForTelemedicine = false.obs;
+  
   var isAssignToMultipleCompany = false.obs;
   var isDoNotAskMeAgain = false.obs;
   var isLoadingAds = false.obs;
   var isEnglishLanguage = true.obs;
   var isDrawerLogoVisible = false.obs;
+
+  var isCompanyListEmpty = false.obs;
+  var isPaymentProcessing = false.obs;
+  var isEditBkashAgreement = false.obs;
+  var telemedicineFeatureType = "";
+  bool isReferring = true;
+  int selectedReferralUserId = 0;
 
   final IAdsBaseRepository? adsRepository;
   final IBaseRepository repository;
@@ -154,18 +175,12 @@ class HomeController extends ManageFamilyMemberController {
                     ?.userId ??
                 0))
         .then((value) => {
-              if (value != null && value is List<CompanyDTO>)
-                {
+              if (value != null && value is List<CompanyDTO>){
                   companyList.clear(),
-                  companyList.value = value
-                      .where((element) =>
-                          ((element.isTelemedicineAllowed ?? false) &&
-                              !(element.type
-                                      ?.toString()
-                                      .toUpperCase()
-                                      .startsWith("SSK") ??
-                                  false)))
-                      .toList(),
+                  companyList.value = value.where(
+                    (element) =>
+                    (element.isTelemedicineAllowed ?? false)
+                  ).toList(),
                   getStorage.remove(PrefKey.keyCompanyList),
                   getStorage.write(
                       PrefKey.keyCompanyList,
@@ -184,7 +199,7 @@ class HomeController extends ManageFamilyMemberController {
   }
 
   _selectCompanyToRefer(List<CompanyDTO> list) {
-    isEligibleForTelemedicine.value = list.isNotEmpty;
+    isCompanyListEmpty.value = list.isEmpty;
     isAssignToMultipleCompany.value = list.length > 1;
     if (!isAssignToMultipleCompany.value) {
       selectedCompanyDTO.value = list.isNotEmpty ? list[0] : CompanyDTO();
@@ -194,7 +209,8 @@ class HomeController extends ManageFamilyMemberController {
         companyDropdownList.add(MasterDataDTO(
             value: c.companyUserId,
             labelEn: c.companyName,
-            labelBn: c.companyName));
+            labelBn: c.companyName,
+            extra: c.type));
       }
     }
   }
@@ -210,40 +226,6 @@ class HomeController extends ManageFamilyMemberController {
     dto.referStatus = ReferralEnum.WAITING.name;
     dto.appName = "USER_APP";
     return dto;
-  }
-
-  bool isReferring = false;
-
-  referToTelemedicine(int companyUserId) {
-    if (isReferring) return;
-    isReferring = true;
-    telemedicineRepository
-        ?.sendData(AllUrl.sendReferralUrl(),
-            PostReferRequestDTO(_getReferDTO(companyUserId)).toJson())
-        .then((value) => {
-              isReferring = false,
-              if (value != null)
-                {
-                  _makePhoneCall(facilityDTO.value.phone ?? "+8809677221222"),
-                }
-              else
-                {
-                  CMEDToastUtils.showErrorToast(
-                      'error_massage_something_wrong'.tr),
-                }
-            });
-  }
-
-  void callCMED() {
-    _makePhoneCall(UrlUtils.CMED_PHONE);
-  }
-
-  Future<void> _makePhoneCall(String phoneNumber) async {
-    final Uri launchUri = Uri(
-      scheme: 'tel',
-      path: phoneNumber,
-    );
-    await launch(launchUri.toString());
   }
 
   String getBloodGroupFromValue() {
@@ -334,4 +316,210 @@ class HomeController extends ManageFamilyMemberController {
       return null;
     }
   }
+
+  //1.
+  callDoctor() async {
+    getFacilities();
+    getCompanies();
+    if(!isPaymentProcessing.value) {
+      showRequestCallDialog();
+    }
+  }
+  //2.
+  showRequestCallDialog() async {
+    CMEDDialogs.showDoubleButtonDialog('label_dialog_call_doctor'.tr,
+        centerImageUrl: 'assets/images/img_customer_service.svg',
+        onPositiveButtonClick: () {
+          if(isCompanyListEmpty.value) {
+            telemedicineFeatureType = "USER_REFERRAL";
+            selectedReferralUserId = currentSelectedUser.value.id ?? 0;
+            getPaymentAggrementAndRequestCall();
+          } else {
+            if (isDoNotAskMeAgainSelected()) {
+              referToTelemedicineByCompanyUser(savedCompanyDTO.value);
+            } else {
+              selectCompanyToReferToTelemedicine();
+            }
+          }
+        }
+    );
+  }
+
+  //2.1
+  getPaymentAggrementAndRequestCall() {
+    isEditBkashAgreement.value = false;
+    isPaymentProcessing.value = true;
+    telemedicineRepository?.getPaymentAgreementDetails(AllUrl.getPaymentAgreementDetailsUrl()).then((value) => {
+      isPaymentProcessing.value = false,
+      print('getPaymentAgreementDetails'),
+      print(jsonEncode(value)),
+      agentDetailsDto.value = value??AgentDetailsDto(),
+      if (value != null && value is AgentDetailsDto) {
+        if(value.agreementId == null || value.agreementId == "") {
+          setBkashPaymentAgreement(),
+        } else {
+          CMEDInputDialogs.showPaymentMethodDailog(),
+        }
+      } else {
+        CMEDToastUtils.showErrorToast('error_massage_something_wrong'.tr),
+      }
+    });
+  }
+  //2.2
+  selectCompanyToReferToTelemedicine() {
+    if (isAssignToMultipleCompany.value) {
+      CMEDBottomSheetNavigator.openCompanySelectionBottomSheet(
+              (data) {
+            MasterDataDTO selectedItem = data;
+            selectedCompanyDTO.value = CompanyDTO(
+                companyUserId: selectedItem.value,
+                companyName: selectedItem.labelEn,
+                type: selectedItem.extra,
+                isTelemedicineAllowed: true
+            );
+            referToTelemedicineByCompanyUser(selectedCompanyDTO.value);
+          },
+          companyDropdownList
+      );
+    } else {
+      referToTelemedicineByCompanyUser(selectedCompanyDTO.value);
+    }
+  }
+  //2.3
+  referToTelemedicineByCompanyUser(CompanyDTO selectedCompany) {
+    var companyUserId = selectedCompany.companyUserId ?? 0;
+    if(selectedCompany.type?.toString().toUpperCase().startsWith("SSK") ?? false) {
+      telemedicineFeatureType = "SSK_REFERRAL";
+      selectedReferralUserId = companyUserId;
+      getPaymentAggrementAndRequestCall();
+    } else {
+      telemedicineFeatureType = "DHC_REFERRAL";
+      referToTelemedicineByUserId(companyUserId);
+    }
+  }
+  //2.4
+  referToTelemedicineByUserId(int companyUserId) {
+    CMEDToastUtils.showSuccessToast('message_telemedicine_refer_successful'.tr);
+    if (isReferring) return;
+    isReferring = true;
+    telemedicineRepository?.sendData(AllUrl.sendReferralUrl(), PostReferRequestDTO(_getReferDTO(companyUserId)).toJson()).then((value) => {
+      isReferring = false,
+      if (value != null){
+        CMEDToastUtils.showSuccessToast('message_telemedicine_refer_successful'.tr),
+        //makePhoneCall(facilityDTO.value.phone ?? "+8809677221222"),
+      }
+      else {
+        CMEDToastUtils.showErrorToast('error_massage_something_wrong'.tr),
+      }
+    });
+  }
+  //2,5
+  makePhoneCall(String phoneNumber) async {
+    final Uri launchUri = Uri(
+      scheme: 'tel',
+      path: phoneNumber,
+    );
+    await launch(launchUri.toString());
+  }
+
+  //2.1.1.
+  setBkashPaymentAgreement() {
+    Navigator.of(Get.overlayContext!).push(
+      BkashAgreementDialog(
+        onNegativeAgreeClick: (){
+          Get.back();//cancel aggrement dialog
+          isPaymentProcessing.value = false;
+        },
+        onPositiveAgreeClick: () {
+          isPaymentProcessing.value = true;
+          telemedicineRepository?.makeBkashPayment(AllUrl.getMakePaymentWithBkashUrl(agentId: agentDetailsDto.value.id.toString(), beneficiaryId: agentDetailsDto.value.id.toString(), featureType: telemedicineFeatureType, merchantInvoiceNumber: Random().nextInt(90000) + 10000)).then((value) => {
+            isPaymentProcessing.value = false,
+            print('setBkashPaymentAgreement'),
+            print(jsonEncode(value)),
+            if (value != null && value is BkashMakePaymentResponseDto) {
+              isPaymentProcessing.value = false,
+              Get.back(),//cancel aggrement dialog
+              Navigator.of(Get.overlayContext!).push(
+                BkashMakePaymentWebviewDialog(
+                  webUrl: value.bkashURL!,
+                  onComplete: (BkashPaymentCompleteResponseDto response) {
+                    if(response.statusCode == PaymentStatusEnum.PAYMENT_SUCCESS.code) {
+                      agentDetailsDto.value.agreementId = response.agreementID!;
+                      agentDetailsDto.value.agreementPhoneNumber =  response.payerReference!;
+                      CMEDInputDialogs.showPaymentMethodDailog();
+                    }
+                  }
+                )
+              )
+            } else {
+              Get.back(),
+              CMEDDialogs.showSingleButtonDialog('error_massage_something_wrong'.tr, buttonBgColor: Colors.red),
+            }
+          });
+        }
+      )
+    );
+  }
+  //2.1.2.
+  makeBkashPaymentAndCallDoctor() {
+    isPaymentProcessing.value = true;
+    telemedicineRepository?.makeBkashPayment(AllUrl.getMakePaymentWithBkashUrl(agentId: agentDetailsDto.value.id.toString(), beneficiaryId: agentDetailsDto.value.id.toString(), featureType: telemedicineFeatureType, merchantInvoiceNumber: Random().nextInt(90000) + 10000)).then((value) => {
+      isPaymentProcessing.value = false,
+      print('makeBkashPaymentAndCallDoctor'),
+      print(jsonEncode(value)),
+      if (value != null && value is BkashMakePaymentResponseDto) {
+        if(value.cmedStatusCode == ReferralStatusEnum.REFERRAL_SUCCESSFUL.code) {
+          Get.back(), //remove current dialog
+          Navigator.of(Get.overlayContext!).push(
+              BkashMakePaymentWebviewDialog(
+                  webUrl: value.bkashURL!,
+                  onComplete: (BkashPaymentCompleteResponseDto response) {
+                    if(response.statusCode == PaymentStatusEnum.PAYMENT_SUCCESS.code) {
+                      print('make call');
+                      referToTelemedicineByUserId(selectedReferralUserId);
+                    } else if(response.statusCode == PaymentStatusEnum.PAYMENT_FAILED.code) {
+                      CMEDDialogs.showSingleButtonDialog(response.statusMessage!, buttonBgColor: Colors.red);
+                    } else {
+                      CMEDToastUtils.showErrorToast(response.statusMessage??'error_massage_something_wrong'.tr);
+                    }
+                  }
+              )
+          )
+        } else if(value.cmedStatusCode == ReferralStatusEnum.REFERRAL_FAILED.code) {
+          CMEDDialogs.showSingleButtonDialog(value.cmedStatusMessage!, onButtonClick: ()=>{Get.back()}),
+        } else {
+          CMEDDialogs.showSingleButtonDialog(value.cmedStatusMessage!, buttonBgColor: Colors.red, onButtonClick: ()=>{Get.back()}),
+        }
+      } else {
+        CMEDToastUtils.showErrorToast('error_massage_something_wrong'.tr),
+      }
+    });
+  }
+  //3.
+  cancelBkashAgreement() {
+    isPaymentProcessing.value = true;
+    telemedicineRepository?.cancelBkashAgreement(AllUrl.getCancelAgreementWithBkashUrl(agentId: agentDetailsDto.value.id?.toInt(), agreementId: agentDetailsDto.value.agreementId)).then((value) => {
+      isPaymentProcessing.value = false,
+      isEditBkashAgreement.value = false,
+      print('cancelBkashAgreement'),
+      print(jsonEncode(value)),
+      if (value != null && value is CancelAgreementDto) {
+        if(value.statusCode == PaymentStatusEnum.PAYMENT_SUCCESS.code) {
+          agentDetailsDto.value.agreementId = null,
+          agentDetailsDto.value.agreementPhoneNumber = null,
+          CMEDToastUtils.showSuccessToast('label_payment_method_remove_successful'.tr),
+        } else {
+          CMEDToastUtils.showErrorToast('error_massage_something_wrong'.tr),
+        }
+      } else {
+        CMEDToastUtils.showErrorToast('error_massage_something_wrong'.tr),
+      }
+    });
+  }
+
+  callCMED() {
+    makePhoneCall(UrlUtils.CMED_PHONE);
+  }
+
+
 }

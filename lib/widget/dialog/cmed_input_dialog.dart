@@ -10,6 +10,8 @@ import '../../main/profile/presentation/view/current_medication_input_dialog_vie
 import '../../main/profile/presentation/view/injuries_input_dialog_view.dart';
 import '../../main/profile/presentation/view/pregnancy_input_dialog_view.dart';
 import '../../main/profile/presentation/view/surgeries_input_dialog_view.dart';
+import '../../main/telemedicine/domain/dto/AgentDetailsDto.dart';
+import '../../main/telemedicine/presentation/view/payment_method_dialog.dart';
 import '../../utils/color_util.dart';
 
 import '../../utils/text_utils.dart';
@@ -284,6 +286,31 @@ class CMEDInputDialogs {
           ),
           content: SingleChildScrollView(
             child: SurgeriesInputDialogView(),
+          ),
+        );
+      },
+    );
+  }
+
+  static void showPaymentMethodDailog({Function? onPaymentComplete}) {
+    showDialog(
+      context: Get.context!,
+      barrierDismissible: false,
+      builder: (BuildContext context) {
+        return AlertDialog(
+          backgroundColor: Colors.grey.shade100,
+          insetPadding: const EdgeInsets.all(16),
+          contentPadding: const EdgeInsets.all(8.0),
+          titlePadding: const EdgeInsets.symmetric(horizontal: 4.0, vertical: 8.0),
+          title: Row(
+            children: [
+              Expanded(
+                  child: Text('label_review_and_payment'.tr, textAlign: TextAlign.center, style: const TextStyle(color: CMEDColor.primaryColor, fontSize: 14, fontWeight: FontWeight.w700))
+              )
+            ],
+          ),
+          content: SingleChildScrollView(
+            child: PaymentMethodDialogView(onPaymentComplete: onPaymentComplete),
           ),
         );
       },

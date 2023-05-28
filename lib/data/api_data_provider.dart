@@ -73,7 +73,8 @@ abstract class IRemoteDataProvider extends GetConnect implements IDataProvider {
   }
 
   Map<String, String> _getAuthorization({String? contentType = 'application/json'}) {
-    return {"Authorization": "Bearer ${getStorage.read(PrefKey.keyAccessToken) ?? ''}", 'Content-type': contentType ?? 'application/json', 'Accept': 'application/json'};
+    //return {"Authorization": "Bearer ${getStorage.read(PrefKey.keyAccessToken) ?? ''}", 'Content-type': contentType ?? 'application/json', 'Accept': 'application/json'};
+    return {"Authorization": "Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJhdWQiOlsib2F1dGgyLXJlc291cmNlIl0sInBob25lIjoiMDEyMDAwMDg4NTciLCJ1c2VyX25hbWUiOiJzc2tfYWdlbnQxNSIsInNjb3BlIjpbInJlYWQiLCJ3cml0ZSIsInRydXN0Il0sImxhc3RfbmFtZSI6bnVsbCwiaWQiOjQxODU4ODksImV4cCI6MTY4NjkzMTAwMywiZmlyc3RfbmFtZSI6IlNTSyBBZ2VudCAxNSIsImF1dGhvcml0aWVzIjpbIkFDQ0VTU19VU0VSX1JFU09VUkNFUyIsIkFDQ0VTU19BR0VOVF9BUFAiLCJBQ0NFU1NfU1NLX0FHRU5UX0FQUCIsIk1FQVNVUkVfVVNFUl9WSVRBTFMiXSwianRpIjoiNGE4ZWY2YjgtNDM3OC00N2Q0LWEyZjMtMTA3MTRkMjcxY2NjIiwiY2xpZW50X2lkIjoiY2xpZW50X2lkIiwidXNlcm5hbWUiOiJzc2tfYWdlbnQxNSJ9.NsaUTYPXV_x1W3AWicXnOlR6V6a_R8ncMDYYLXTsf7w", 'Content-type': contentType ?? 'application/json', 'Accept': 'application/json'};
   }
 
   getData<T>(url) {
