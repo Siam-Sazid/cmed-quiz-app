@@ -1,6 +1,10 @@
 
+import 'package:cmed_user_app_flutter/main/healthscreening/auto/binding/blood_glucose_auto_select_time_period_binding.dart';
+import 'package:cmed_user_app_flutter/main/healthscreening/auto/presentation/view/blood_glucose_auto_input_page.dart';
+import 'package:cmed_user_app_flutter/main/healthscreening/auto/presentation/view/blood_glucose_auto_select_time_period_page.dart';
 import 'package:cmed_user_app_flutter/main/healthscreening/auto/presentation/view/bmi_auto_input_page.dart';
 import 'package:cmed_user_app_flutter/main/healthscreening/auto/presentation/view/bp_device_connection_page.dart';
+import 'package:cmed_user_app_flutter/main/healthscreening/auto/presentation/view/oxygen_saturation_device_connection_page.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
@@ -40,7 +44,7 @@ class MeasurementSelectedOptionsDevicePage
                   'label_blood_pressure'.tr,
                   "assets/images/measurement/bp.svg",
                   onClickAction: () => {
-                    // debugPrint("ItemHealthRecordHome click"),
+                     debugPrint("ItemHealthRecordHome click"),
                     Get.toNamed(BpDeviceConnectionPage.PATH),
                   },
                 ),
@@ -48,6 +52,7 @@ class MeasurementSelectedOptionsDevicePage
                   'label_blood_glucose'.tr,
                   "assets/images/measurement/glucose.svg",
                   onClickAction: () => {
+                    Get.toNamed(BloodGlucoseAutoSelectTimePeriodPage.PATH)
                     // debugPrint("ItemHealthRecordHome click"),
 
                   },
@@ -56,6 +61,7 @@ class MeasurementSelectedOptionsDevicePage
                   'label_oxygen_saturation'.tr,
                   "assets/images/measurement/oxygen.svg",
                   onClickAction: () => {
+                    Get.toNamed(OxygenSaturationDeviceConnectionPage.PATH)
                     // debugPrint("ItemHealthRecordHome click"),
 
                   },

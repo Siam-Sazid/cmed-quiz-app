@@ -1,14 +1,16 @@
 import 'package:cmed_user_app_flutter/base/base_stateless_widget.dart';
 import 'package:flutter/material.dart';
+import 'package:get/get.dart';
 import '../../utils/color_util.dart';
 
 class CMEDDeviceConnectionView extends BaseStatelessWidget {
   final String title;
   final String description;
-  final IconData iconTopLeft;
-  final IconData iconBotRight;
+   IconData? iconTopLeft;
+   IconData? iconBotRight;
+   IconData? iconCenter;
 
-  CMEDDeviceConnectionView(this.title,this.description,this.iconTopLeft,this.iconBotRight);
+  CMEDDeviceConnectionView(this.title,this.description,this.iconTopLeft,this.iconBotRight,this.iconCenter);
 
 
   @override
@@ -59,28 +61,48 @@ class CMEDDeviceConnectionView extends BaseStatelessWidget {
                               width: 60,
                               child: Padding(
                                 padding: const EdgeInsets.all(4.0),
-                                child: Column(
+                                child: Stack(
                                   children: [
-                                    Row(
-                                      children:[
-                                        Icon(
-                                          iconTopLeft,
-                                          color: CMEDColor
-                                              .textFieldIconColor,
-                                        )
-                                      ],
+                                    Visibility(
+                                    visible: iconCenter==Icons.abc,
+                                      child: Column(
+                                        children: [
+                                          Row(
+                                            children:[
+                                              Icon(
+                                                iconTopLeft??Icons.abc,
+                                                color: CMEDColor
+                                                    .textFieldIconColor,
+                                                size: 40,
+                                              )
+                                            ],
+                                          ),
+                                          Row(
+                                            mainAxisAlignment:
+                                            MainAxisAlignment.end,
+                                            children: [
+                                              Icon(
+                                                iconBotRight??Icons.abc,
+                                                color: CMEDColor
+                                                    .textFieldIconColor,
+                                                size: 40,
+                                              )
+                                            ],
+                                          )
+                                        ],
+                                      ),
                                     ),
-                                    Row(
-                                      mainAxisAlignment:
-                                      MainAxisAlignment.end,
-                                      children: [
-                                        Icon(
-                                          iconBotRight,
-                                          color: CMEDColor
-                                              .textFieldIconColor,
-                                          size: 40,
-                                        )
-                                      ],
+                                    Visibility(
+                                    visible: iconCenter!=null,
+                                      child: Positioned.fill(
+                                          child: Expanded(
+                                              child: Icon(
+                                                iconCenter??Icons.abc,
+                                                color: CMEDColor
+                                                    .textFieldIconColor,
+                                              )
+                                          )
+                                      ),
                                     )
                                   ],
                                 ),

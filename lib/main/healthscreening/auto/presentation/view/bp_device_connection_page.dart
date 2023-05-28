@@ -57,7 +57,7 @@ class BpDeviceConnectionPage extends GetView<BpDeviceConnectionController> {
                                 semanticsLabel: "label"
                             ),
                           ),
-                          CMEDDeviceConnectionView('Wear the cuffs properly', 'Your device is connected and ready to use', Icons.check_circle,Icons.bluetooth),
+                          CMEDDeviceConnectionView('Wear the cuffs properly', 'Your device is connected and ready to use', Icons.check_circle,Icons.bluetooth,null),
                           Row(
                             children: [
                               Expanded(
