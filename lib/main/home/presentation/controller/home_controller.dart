@@ -1,6 +1,6 @@
 import 'dart:convert';
+import 'dart:io';
 import 'dart:math';
-
 import 'package:cmed_user_app_flutter/api/api_constant.dart';
 import 'package:cmed_user_app_flutter/enum/referral_enum.dart';
 import 'package:cmed_user_app_flutter/main/auth/login/domain/dto/user_dto.dart';
@@ -17,12 +17,10 @@ import 'package:cmed_user_app_flutter/prefkey/pref_key.dart';
 import 'package:cmed_user_app_flutter/utils/toast_utils.dart';
 import 'package:cmed_user_app_flutter/utils/url_utils.dart';
 import 'package:cmed_user_app_flutter/widget/ads/data/i_ads_repository.dart';
-import 'package:flutter/cupertino.dart';
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:get/get.dart';
-import 'package:get_storage/get_storage.dart';
-import 'package:permission_handler/permission_handler.dart';
 import 'package:url_launcher/url_launcher.dart';
 
 import '../../../../api/all_url.dart';
@@ -42,7 +40,7 @@ import '../../../telemedicine/domain/dto/post_refer_request_dto.dart';
 import '../../../telemedicine/domain/dto/refer_dto.dart';
 import '../../../telemedicine/presentation/view/bkash_agreement_dialog.dart';
 import '../../../telemedicine/presentation/view/bkash_make_payment_webview_dialog.dart';
-import '../view/home_page.dart';
+import 'package:cmed_jitsi/jitsi_meet.dart';
 
 class HomeController extends ManageFamilyMemberController {
   var doctorInfoList = [].obs;
@@ -400,6 +398,7 @@ class HomeController extends ManageFamilyMemberController {
   //2.4
   referToTelemedicineByUserId(int companyUserId) {
     CMEDToastUtils.showSuccessToast('message_telemedicine_refer_successful'.tr);
+    joiningMeeting();
     if (isReferring) return;
     isReferring = true;
     telemedicineRepository?.sendData(AllUrl.sendReferralUrl(), PostReferRequestDTO(_getReferDTO(companyUserId)).toJson()).then((value) => {
@@ -521,5 +520,118 @@ class HomeController extends ManageFamilyMemberController {
     makePhoneCall(UrlUtils.CMED_PHONE);
   }
 
+  joiningMeeting() async {
+    final featureFlags = {
+      FeatureFlagEnum.ADD_PEOPLE_ENABLED: false,
+      FeatureFlagEnum.ANDROID_SCREENSHARING_ENABLED: false,
+      FeatureFlagEnum.AUDIO_FOCUS_DISABLED: false,
+      FeatureFlagEnum.AUDIO_MUTE_BUTTON_ENABLED: true,
+      FeatureFlagEnum.AUDIO_ONLY_BUTTON_ENABLED: false,
+      FeatureFlagEnum.CALENDAR_ENABLED: false,
+      FeatureFlagEnum.CAR_MODE_ENABLED: false,
+      FeatureFlagEnum.CLOSE_CAPTIONS_ENABLED: false,
+      FeatureFlagEnum.CONFERENCE_TIMER_ENABLED: true,
+      FeatureFlagEnum.CHAT_ENABLED: true,
+      FeatureFlagEnum.FILMSTRIP_ENABLED: false,
+      FeatureFlagEnum.FULLSCREEN_ENABLED: true,
+      FeatureFlagEnum.HELP_BUTTON_ENABLED: false,
+      FeatureFlagEnum.INVITE_ENABLED: false,
+      FeatureFlagEnum.IOS_RECORDING_ENABLED: false,
+      FeatureFlagEnum.IOS_SCREENSHARING_ENABLED: false,
+      FeatureFlagEnum.SPEAKERSTATS_ENABLED: false,
+      FeatureFlagEnum.KICK_OUT_ENABLED: false,
+      FeatureFlagEnum.LIVE_STREAMING_ENABLED: false,
+      FeatureFlagEnum.LOBBY_MODE_ENABLED: false,
+      FeatureFlagEnum.MEETING_NAME_ENABLED: false,
+      FeatureFlagEnum.MEETING_PASSWORD_ENABLED: false,
+      FeatureFlagEnum.NOTIFICATIONS_ENABLED: false,
+      FeatureFlagEnum.OVERFLOW_MENU_ENABLED: true,
+      FeatureFlagEnum.PIP_ENABLED: true,
+      FeatureFlagEnum.PREJOIN_PAGE_ENABLED: false,
+      FeatureFlagEnum.RAISE_HAND_ENABLED: false,
+      FeatureFlagEnum.REACTIONS_ENABLED: false,
+      FeatureFlagEnum.RECORDING_ENABLED: false,
+      FeatureFlagEnum.REPLACE_PARTICIPANT: false,
+      FeatureFlagEnum.RESOLUTION: FeatureFlagVideoResolution.MD_RESOLUTION,
+      FeatureFlagEnum.SECURITY_OPTIONS_ENABLED: false,
+      FeatureFlagEnum.SERVER_URL_CHANGE_ENABLED: false,
+      FeatureFlagEnum.SETTINGS_ENABLED: false,
+      FeatureFlagEnum.TILE_VIEW_ENABLED: true,
+      FeatureFlagEnum.TOOLBOX_ALWAYS_VISIBLE: true,
+      FeatureFlagEnum.TOOLBOX_ENABLED: true,
+      FeatureFlagEnum.VIDEO_MUTE_BUTTON_ENABLED: true,
+      FeatureFlagEnum.VIDEO_SHARE_BUTTON_ENABLED: false,
+      FeatureFlagEnum.WELCOME_PAGE_ENABLED: false,
+    };
+    if (!kIsWeb && Platform.isAndroid) {
+      featureFlags[FeatureFlagEnum.CALL_INTEGRATION_ENABLED] = false;
+    }
+    // Define meetings options here
+    final options = JitsiMeetingOptions(
+      room: 'test1',
+      serverURL: null,
+      subject: '',
+      userDisplayName: currentSelectedUser.value.loggedUserProfile?.firstName,
+      userEmail: currentSelectedUser.value.loggedUserProfile?.phone,
+      audioOnly: false,
+      audioMuted: false,
+      videoMuted: false,
+      featureFlags: featureFlags,
+      token: null,
+    );
+
+    await JitsiMeet.joinMeeting(
+      options,
+      listener: JitsiMeetingListener(
+          onOpened: () {
+            debugPrint("JitsiMeetingListener - onOpened");
+          },
+          onClosed: () {
+            debugPrint("JitsiMeetingListener - onClosed");
+          },
+          onError: (error) {
+            debugPrint("JitsiMeetingListener - onError: error: $error");
+          },
+          onConferenceWillJoin: (url) {
+            debugPrint(
+                "JitsiMeetingListener - onConferenceWillJoin: url: $url");
+          },
+          onConferenceJoined: (url) {
+            debugPrint("JitsiMeetingListener - onConferenceJoined: url:$url");
+          },
+          onConferenceTerminated: (url, error) {
+            debugPrint(
+                "JitsiMeetingListener - onConferenceTerminated: url: $url, error: $error");
+          },
+          onParticipantLeft: (participantId) {
+            debugPrint(
+                "JitsiMeetingListener - onParticipantLeft: $participantId");
+          },
+          onParticipantJoined: (email, name, role, participantId) {
+            debugPrint("JitsiMeetingListener - onParticipantJoined: "
+                "email: $email, name: $name, role: $role, "
+                "participantId: $participantId");
+          },
+          onAudioMutedChanged: (muted) {
+            debugPrint(
+                "JitsiMeetingListener - onAudioMutedChanged: muted: $muted");
+          },
+          onVideoMutedChanged: (muted) {
+            debugPrint(
+                "JitsiMeetingListener - onVideoMutedChanged: muted: $muted");
+          },
+          onScreenShareToggled: (participantId, isSharing) {
+            debugPrint("JitsiMeetingListener - onScreenShareToggled: "
+                "participantId: $participantId, isSharing: $isSharing");
+          },
+          genericListeners: [
+            JitsiGenericListener(
+                eventName: 'readyToClose',
+                callback: (dynamic message) {
+                  debugPrint("JitsiMeetingListener - readyToClose callback");
+                }),
+          ]),
+    );
+  }
 
 }

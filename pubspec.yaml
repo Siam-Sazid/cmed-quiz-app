@@ -61,6 +61,11 @@ dependencies:
   connectivity_plus: ^2.3.9
   google_fonts: ^4.0.1
 
+  cmed_jitsi:
+    git:
+      url: https://gitlab.com/ToufiqurTushar/cmed_jitsi
+      ref: main
+
 dev_dependencies:
   flutter_test:
     sdk: flutter
