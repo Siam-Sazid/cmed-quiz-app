@@ -62,7 +62,7 @@ android {
         targetSdkVersion 33
         multiDexEnabled true
         versionCode 26000
-        versionName '26.0.0.0 - staging'
+        versionName '26.0.0.0 - production'
     }
 
     signingConfigs {

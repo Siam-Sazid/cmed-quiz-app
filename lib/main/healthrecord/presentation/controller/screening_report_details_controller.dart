@@ -143,7 +143,7 @@ class ScreeningReportDetailsController extends IBaseController {
   @pragma('vm:entry-point')
   static void downloadCallback(
     String id,
-    DownloadTaskStatus status,
+    int status,
     int progress,
   ) {
     print(
@@ -152,7 +152,7 @@ class ScreeningReportDetailsController extends IBaseController {
     );
 
     IsolateNameServer.lookupPortByName('downloader_send_port')
-        ?.send([id, status.value, progress]);
+        ?.send([id, status, progress]);
   }
 
   @override

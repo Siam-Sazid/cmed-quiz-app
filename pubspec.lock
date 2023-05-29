@@ -145,15 +145,15 @@ packages:
       url: "https://pub.dev"
     source: hosted
     version: "1.1.1"
-  cmed_jitsi:
+  cmed_health_flutter_devices_lib:
     dependency: "direct main"
     description:
       path: "."
-      ref: main
-      resolved-ref: "4d7db4c6a80b5463bf322f8e6d5fb20c6ab95643"
-      url: "https://gitlab.com/ToufiqurTushar/cmed_jitsi"
+      ref: stable
+      resolved-ref: "9c7a2d89cceaf304985087164e4661e85e2a3475"
+      url: "https://gitlab.com/mibnealam/cmed_health_flutter_devices_lib"
     source: git
-    version: "1.0.0"
+    version: "1.0.0+1"
   collection:
     dependency: transitive
     description:
@@ -442,6 +442,14 @@ packages:
       url: "https://pub.dev"
     source: hosted
     version: "3.5.1"
+  fixnum:
+    dependency: transitive
+    description:
+      name: fixnum
+      sha256: "25517a4deb0c03aa0f32fd12db525856438902d9c16536311e76cdc57b31d7d1"
+      url: "https://pub.dev"
+    source: hosted
+    version: "1.1.0"
   fl_chart:
     dependency: "direct main"
     description:
@@ -455,6 +463,14 @@ packages:
     description: flutter
     source: sdk
     version: "0.0.0"
+  flutter_blue_plus:
+    dependency: transitive
+    description:
+      name: flutter_blue_plus
+      sha256: a977e90b7f9dcece90a95a287f8843e3b9028a61199c41bc279832c096d31d43
+      url: "https://pub.dev"
+    source: hosted
+    version: "1.5.2"
   flutter_blurhash:
     dependency: transitive
     description:
@@ -793,15 +809,6 @@ packages:
       url: "https://pub.dev"
     source: hosted
     version: "1.0.4"
-  jitsi_meet_platform:
-    dependency: transitive
-    description:
-      path: "."
-      ref: main
-      resolved-ref: "33d03552d01100dc94a9146afc9ee92bd282db80"
-      url: "https://gitlab.com/ToufiqurTushar/jitsi_meet_platform"
-    source: git
-    version: "1.0.0"
   js:
     dependency: transitive
     description:
@@ -1186,6 +1193,14 @@ packages:
       url: "https://pub.dev"
     source: hosted
     version: "4.2.4"
+  protobuf:
+    dependency: transitive
+    description:
+      name: protobuf
+      sha256: "01dd9bd0fa02548bf2ceee13545d4a0ec6046459d847b6b061d8a27237108a08"
+      url: "https://pub.dev"
+    source: hosted
+    version: "2.1.0"
   pub_semver:
     dependency: transitive
     description:

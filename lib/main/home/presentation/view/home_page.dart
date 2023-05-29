@@ -1,6 +1,5 @@
 import 'package:cmed_user_app_flutter/main/article/presentation/view/article_list_page.dart';
 import 'package:cmed_user_app_flutter/main/healthrecord/presentation/view/health_record_home_page.dart';
-import 'package:cmed_user_app_flutter/main/healthscreening/presentation/view/screening_report_home_page.dart';
 import 'package:cmed_user_app_flutter/main/home/presentation/controller/home_controller.dart';
 import 'package:cmed_user_app_flutter/main/home/presentation/view/item_service_card.dart';
 import 'package:cmed_user_app_flutter/main/masterdata/domain/dto/master_data_dto.dart';
@@ -24,6 +23,7 @@ import '../../../../widget/ads/cmed_available_doctor_ads.dart';
 import '../../../../widget/bottomsheet/bottom_sheet_navigator.dart';
 import '../../../../widget/dialog/cmed_dialog.dart';
 import '../../../familymember/domain/dto/family_member_dto.dart';
+import '../../../healthscreening/manual/presentation/view/screening_report_home_page.dart';
 import 'item_home_header_card.dart';
 
 class HomePage extends GetView<HomeController> {

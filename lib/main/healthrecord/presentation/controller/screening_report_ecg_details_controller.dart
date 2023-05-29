@@ -123,7 +123,7 @@ class ScreeningReportECGDetailsController extends IBaseController {
   @pragma('vm:entry-point')
   static void downloadCallback(
     String id,
-    DownloadTaskStatus status,
+    int status,
     int progress,
   ) {
     print(

@@ -22,6 +22,7 @@ class CMEDColor {
   static const textFieldHintColor = Color(0xFF808080);
   static const textFieldTextColor = Color(0xFF1F1F1F);
   static const colorGreen = Color(0xFF00C853);
+  static const colorGreenLight = Color(0xFF9BE68F);
   static const colorRed = Color(0xFFF5061F);
   static const colorRedText = Color(0xFFF63C4B);
   static const colorYellow = Color(0xFFF9B326);
