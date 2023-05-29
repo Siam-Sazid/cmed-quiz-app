@@ -1,13 +1,10 @@
 import 'package:cmed_user_app_flutter/main/healthscreening/auto/presentation/controller/blood_glucose_device_connection_controller.dart';
-import 'package:cmed_user_app_flutter/main/healthscreening/auto/presentation/controller/bp_device_connection_controller.dart';
-import 'package:cmed_user_app_flutter/main/healthscreening/auto/presentation/view/bp_device_connecting_page.dart';
 import 'package:cmed_user_app_flutter/widget/cmed_header_with_back_without_username.dart';
 import 'package:cmed_user_app_flutter/widget/cmed_white_elevated_button.dart';
 import 'package:cmed_user_app_flutter/widget/device/cmed_device_connection_view.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:get/get.dart';
-import 'package:get_storage/get_storage.dart';
 
 import '../../../../../utils/color_util.dart';
 import 'blood_glucose_device_connecting_page.dart';
@@ -63,10 +60,13 @@ class BloodGlucoseDeviceConnectionPage
                           ),
                           Obx(
                             () => CMEDDeviceConnectionView(
-                                controller.stepTitle.value,
-                                controller.stepSubTitle.value,
-                              const Icon(Icons.bluetooth, color: CMEDColor.textFieldIconColor,),
-                            indicatorIcon: controller.iconTopLeft.value,
+                              controller.stepTitle.value,
+                              controller.stepSubTitle.value,
+                              const Icon(
+                                Icons.bluetooth,
+                                color: CMEDColor.textFieldIconColor,
+                              ),
+                              indicatorIcon: controller.iconTopLeft.value,
                             ),
                           ),
                           Row(
@@ -91,8 +91,8 @@ class BloodGlucoseDeviceConnectionPage
                   ),
                 )),
             InkWell(
-              child:
-                  const Padding(padding: EdgeInsets.all(20), child: Text('Change')),
+              child: const Padding(
+                  padding: EdgeInsets.all(20), child: Text('Change')),
               onTap: () {
                 controller.pressFlag.value++;
                 debugPrint("flag ${controller.pressFlag.value}");

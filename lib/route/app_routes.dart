@@ -25,7 +25,6 @@ import 'package:cmed_user_app_flutter/main/healthscreening/auto/binding/oxygeb_s
 import 'package:cmed_user_app_flutter/main/healthscreening/auto/presentation/view/blood_glucose_auto_input_page.dart';
 import 'package:cmed_user_app_flutter/main/healthscreening/auto/presentation/view/blood_glucose_auto_select_time_period_page.dart';
 import 'package:cmed_user_app_flutter/main/healthscreening/auto/presentation/view/blood_glucose_device_connection_page.dart';
-import 'package:cmed_user_app_flutter/main/healthscreening/auto/presentation/view/bp_device_connecting_page.dart';
 import 'package:cmed_user_app_flutter/main/healthscreening/auto/presentation/view/bp_device_connection_page.dart';
 import 'package:cmed_user_app_flutter/main/healthscreening/auto/presentation/view/oxygen_saturation_device_connection_page.dart';
 import 'package:cmed_user_app_flutter/main/image/full_image_binding.dart';
@@ -77,7 +76,6 @@ import '../main/healthrecord/presentation/view/screening_report_ecg_details.dart
 import '../main/healthrecord/presentation/view/screening_report_list.dart';
 import '../main/healthrecord/presentation/view/screening_report_result_details.dart';
 import '../main/healthscreening/auto/binding/blood_glucose_auto_input_binding.dart';
-import '../main/healthscreening/auto/binding/bp_device_connecting_binding.dart';
 import '../main/healthscreening/auto/presentation/view/blood_glucose_device_connecting_page.dart';
 import '../main/healthscreening/auto/presentation/view/bmi_auto_input_page.dart';
 import '../main/healthscreening/manual/binding/blood_glucose_input_binding.dart';
@@ -149,7 +147,6 @@ class AppRoutes {
     list.add(GetPage(name: MeasurementSelectedOptionsDevicePage.PATH, page: () => MeasurementSelectedOptionsDevicePage()));
     list.add(GetPage(name: BpDeviceConnectionPage.PATH,binding: BpDeviceConnectionBinding(), page: () => BpDeviceConnectionPage()));
     list.add(GetPage(name: BMIAutoInputPage.PATH,binding: BMIAutoInputBinding(), page: () => BMIAutoInputPage()));
-    list.add(GetPage(name: BpDeviceConnectingPage.PATH,binding: BpDeviceConnectingBinding(), page: () => BpDeviceConnectingPage()));
     list.add(GetPage(name: BpInputPage.PATH, binding: BpInputBinding(), page: () => BpInputPage()));
     list.add(GetPage(name: BloodGlucoseSelectTimePeriodPage.PATH, binding: BloodGlucoseSelectTimePeriodBinding(), page: () => BloodGlucoseSelectTimePeriodPage()));
     list.add(GetPage(name: BloodGlucoseInputPage.PATH, binding: BloodGlucoseInputBinding(), page: () => BloodGlucoseInputPage()));
