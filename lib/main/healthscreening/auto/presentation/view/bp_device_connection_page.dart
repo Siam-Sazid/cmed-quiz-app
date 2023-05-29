@@ -1,6 +1,7 @@
 import 'package:cmed_user_app_flutter/main/healthscreening/auto/presentation/controller/bp_device_connection_controller.dart';
 import 'package:cmed_user_app_flutter/main/healthscreening/auto/screen_enum.dart';
 import 'package:cmed_user_app_flutter/utils/color_util.dart';
+import 'package:cmed_user_app_flutter/utils/text_utils.dart';
 import 'package:cmed_user_app_flutter/widget/cmed_header_with_back_without_username.dart';
 import 'package:cmed_user_app_flutter/widget/cmed_white_elevated_button.dart';
 import 'package:cmed_user_app_flutter/widget/device/cmed_device_connection_view.dart';
@@ -113,7 +114,7 @@ class BpDeviceConnectionPage extends GetView<BpDeviceConnectionController> {
                                 controller.pressure.value,
                                 style: const TextStyle(
                                     color: CMEDColor.colorDarkGreen,
-                                    fontSize: 36,
+                                    fontSize: 48,
                                     fontWeight: FontWeight.bold),
                               ),
                             )),
@@ -134,15 +135,7 @@ class BpDeviceConnectionPage extends GetView<BpDeviceConnectionController> {
                           Column(
                             children: [
                               Expanded(
-                                  child: Center(
-                                    child: Text(
-                                      controller.pressure.value,
-                                      style: const TextStyle(
-                                          color: CMEDColor.colorDarkGreen,
-                                          fontSize: 36,
-                                          fontWeight: FontWeight.bold),
-                                    ),
-                                  )),
+                                  child: Container()),
                               Padding(
                                 padding: const EdgeInsets.all(8.0),
                                 child: CMEDMeasurementRunningMessage(
@@ -171,6 +164,7 @@ class BpDeviceConnectionPage extends GetView<BpDeviceConnectionController> {
                                       'label_measurement_store_warning'
                                           .tr,
                                       textAlign: TextAlign.center,
+                                      style: CMEDTextUtils.alertTitleTextStyle,
                                     ),
                                     const SizedBox(
                                       height: 8,
