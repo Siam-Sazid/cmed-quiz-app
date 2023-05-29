@@ -2,6 +2,9 @@ import 'package:cmed_user_app_flutter/main/telemedicine/data/i_telemedicine_data
 import 'package:cmed_user_app_flutter/main/telemedicine/domain/dto/get_facility_response_dto.dart';
 import 'package:get/get.dart';
 import '../domain/dto/AgentDetailsDto.dart';
+import '../domain/dto/refer_status_dto.dart';
+import '../domain/dto/post_refer_request_dto.dart';
+import '../domain/dto/refer_dto.dart';
 import '../domain/dto/bkash_make_payment_response_dto.dart';
 import '../domain/dto/cancel_agreement_dto.dart';
 import '../domain/dto/company_dto.dart';
@@ -37,6 +40,13 @@ class TelemedicineDataProvider extends ITelemedicineDataProvider {
     initDecoder((data) => BkashMakePaymentResponseDto.fromJson(data));
     return await postDataWithAuthorization<BkashMakePaymentResponseDto>(path, {});
   }
+
+  @override
+  Future<Response<ReferStatusDto?>> getReferStatus(String path) async {
+    initDecoder((data) => ReferStatusDto.fromJson(data));
+    return await getDataWithAuthorization<ReferStatusDto?>(path);
+  }
+
 
   @override
   Future<Response<GetFacilityResponseDTO?>?> receiveData(String path) async {

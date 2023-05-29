@@ -1,6 +1,8 @@
 import 'dart:convert';
 import 'dart:io';
 import 'dart:math';
+
+import 'package:cmed_jitsi/jitsi_meet.dart';
 import 'package:cmed_user_app_flutter/api/api_constant.dart';
 import 'package:cmed_user_app_flutter/enum/referral_enum.dart';
 import 'package:cmed_user_app_flutter/main/auth/login/domain/dto/user_dto.dart';
@@ -17,7 +19,6 @@ import 'package:cmed_user_app_flutter/prefkey/pref_key.dart';
 import 'package:cmed_user_app_flutter/utils/toast_utils.dart';
 import 'package:cmed_user_app_flutter/utils/url_utils.dart';
 import 'package:cmed_user_app_flutter/widget/ads/data/i_ads_repository.dart';
-import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:get/get.dart';
@@ -26,6 +27,7 @@ import 'package:url_launcher/url_launcher.dart';
 import '../../../../api/all_url.dart';
 import '../../../../base/base_repositroy.dart';
 import '../../../../enum/blood_group_enum.dart';
+import '../../../../enum/call_type_enum.dart';
 import '../../../../enum/status_code_enum.dart';
 import '../../../../utils/utils.dart';
 import '../../../../widget/bottomsheet/bottom_sheet_navigator.dart';
@@ -33,6 +35,7 @@ import '../../../../widget/dialog/cmed_dialog.dart';
 import '../../../../widget/dialog/cmed_input_dialog.dart';
 import '../../../familymember/managefamilymember/presentation/controller/manage_family_member_controller.dart';
 import '../../../telemedicine/domain/dto/AgentDetailsDto.dart';
+import '../../../telemedicine/domain/dto/refer_status_dto.dart';
 import '../../../telemedicine/domain/dto/bkash_make_payment_response_dto.dart';
 import '../../../telemedicine/domain/dto/bkash_payment_complete_response_dto.dart';
 import '../../../telemedicine/domain/dto/cancel_agreement_dto.dart';
@@ -40,7 +43,7 @@ import '../../../telemedicine/domain/dto/post_refer_request_dto.dart';
 import '../../../telemedicine/domain/dto/refer_dto.dart';
 import '../../../telemedicine/presentation/view/bkash_agreement_dialog.dart';
 import '../../../telemedicine/presentation/view/bkash_make_payment_webview_dialog.dart';
-import 'package:cmed_jitsi/jitsi_meet.dart';
+
 
 class HomeController extends ManageFamilyMemberController {
   var doctorInfoList = [].obs;
@@ -61,11 +64,14 @@ class HomeController extends ManageFamilyMemberController {
   var isDrawerLogoVisible = false.obs;
 
   var isCompanyListEmpty = false.obs;
+  var isCallingADoctor = false.obs;
   var isPaymentProcessing = false.obs;
   var isEditBkashAgreement = false.obs;
   var telemedicineFeatureType = "";
-  bool isReferring = true;
+  bool isReferring = false;
   int selectedReferralUserId = 0;
+  final isSelectedCallTypeAudio = Rxn<bool>();
+  var isVideoCallRunning = false;
 
   final IAdsBaseRepository? adsRepository;
   final IBaseRepository repository;
@@ -213,7 +219,7 @@ class HomeController extends ManageFamilyMemberController {
     }
   }
 
-  ReferDTO _getReferDTO(int companyUserId) {
+  ReferDTO _getReferDTO({required int companyUserId, required  String callType,required String meetingLink}) {
     ReferDTO dto = ReferDTO();
     dto.createdById = companyUserId;
     dto.facilityId = facilityDTO.value.id;
@@ -223,6 +229,11 @@ class HomeController extends ManageFamilyMemberController {
     dto.reason = ReferralEnum.OTHER.name;
     dto.referStatus = ReferralEnum.WAITING.name;
     dto.appName = "USER_APP";
+    dto.callType = callType;
+    if(callType ==  CallTypeEnum.VIDEO.name) {
+      dto.meetingLink = meetingLink;
+    }
+
     return dto;
   }
 
@@ -317,16 +328,28 @@ class HomeController extends ManageFamilyMemberController {
 
   //1.
   callDoctor() async {
-    getFacilities();
-    getCompanies();
-    if(!isPaymentProcessing.value) {
-      showRequestCallDialog();
-    }
+    isCallingADoctor.value = true;
+    telemedicineRepository?.getReferStatus(AllUrl.getReferStatusUrl(userId: currentSelectedUser.value.id)).then((value) => {
+      print(jsonEncode(value)),
+      isCallingADoctor.value = false,
+      if (value != null && value is ReferStatusDto) {
+        if(value.data?.callType == CallTypeEnum.VIDEO.name) {
+          makeVideoCall(currentSelectedUser.value.loggedUserProfile),
+        } else {
+          CMEDToastUtils.showErrorToast('message_telemedicine_refer_pending'.tr),
+        }
+      } else {
+        getFacilities(),
+        getCompanies(),
+        if(!isPaymentProcessing.value) {
+          showRequestCallDialog(),
+        }
+      }
+    });
   }
   //2.
   showRequestCallDialog() async {
-    CMEDDialogs.showDoubleButtonDialog('label_dialog_call_doctor'.tr,
-        centerImageUrl: 'assets/images/img_customer_service.svg',
+    CMEDInputDialogs.showChooseCallTypeDailog(
         onPositiveButtonClick: () {
           if(isCompanyListEmpty.value) {
             telemedicineFeatureType = "USER_REFERRAL";
@@ -345,7 +368,6 @@ class HomeController extends ManageFamilyMemberController {
 
   //2.1
   getPaymentAggrementAndRequestCall() {
-    isEditBkashAgreement.value = false;
     isPaymentProcessing.value = true;
     telemedicineRepository?.getPaymentAgreementDetails(AllUrl.getPaymentAgreementDetailsUrl()).then((value) => {
       isPaymentProcessing.value = false,
@@ -397,15 +419,17 @@ class HomeController extends ManageFamilyMemberController {
   }
   //2.4
   referToTelemedicineByUserId(int companyUserId) {
-    CMEDToastUtils.showSuccessToast('message_telemedicine_refer_successful'.tr);
-    joiningMeeting();
     if (isReferring) return;
     isReferring = true;
-    telemedicineRepository?.sendData(AllUrl.sendReferralUrl(), PostReferRequestDTO(_getReferDTO(companyUserId)).toJson()).then((value) => {
+    telemedicineRepository?.sendData(AllUrl.sendReferralUrl(), PostReferRequestDTO(_getReferDTO(companyUserId: companyUserId, callType: isSelectedCallTypeAudio.value == true ? CallTypeEnum.AUDIO.name : CallTypeEnum.VIDEO.name, meetingLink: "https://meet.jit.si/${currentSelectedUser.value.loggedUserProfile?.uuid??"8809677221222"}")).toJson()).then((value) => {
       isReferring = false,
+      print(jsonEncode(value)),
       if (value != null){
-        CMEDToastUtils.showSuccessToast('message_telemedicine_refer_successful'.tr),
-        //makePhoneCall(facilityDTO.value.phone ?? "+8809677221222"),
+        if(isSelectedCallTypeAudio.value == false) {
+          makeVideoCall(currentSelectedUser.value.loggedUserProfile),
+        } else {
+          CMEDToastUtils.showSuccessToast('message_telemedicine_refer_successful'.tr),
+        }
       }
       else {
         CMEDToastUtils.showErrorToast('error_massage_something_wrong'.tr),
@@ -478,6 +502,7 @@ class HomeController extends ManageFamilyMemberController {
                       referToTelemedicineByUserId(selectedReferralUserId);
                     } else if(response.statusCode == PaymentStatusEnum.PAYMENT_FAILED.code) {
                       CMEDDialogs.showSingleButtonDialog(response.statusMessage!, buttonBgColor: Colors.red);
+                      referToTelemedicineByUserId(selectedReferralUserId);
                     } else {
                       CMEDToastUtils.showErrorToast(response.statusMessage??'error_massage_something_wrong'.tr);
                     }
@@ -499,7 +524,6 @@ class HomeController extends ManageFamilyMemberController {
     isPaymentProcessing.value = true;
     telemedicineRepository?.cancelBkashAgreement(AllUrl.getCancelAgreementWithBkashUrl(agentId: agentDetailsDto.value.id?.toInt(), agreementId: agentDetailsDto.value.agreementId)).then((value) => {
       isPaymentProcessing.value = false,
-      isEditBkashAgreement.value = false,
       print('cancelBkashAgreement'),
       print(jsonEncode(value)),
       if (value != null && value is CancelAgreementDto) {
@@ -520,7 +544,7 @@ class HomeController extends ManageFamilyMemberController {
     makePhoneCall(UrlUtils.CMED_PHONE);
   }
 
-  joiningMeeting() async {
+  Future makeVideoCall(UserProfile? loggedUserProfile) async{
     final featureFlags = {
       FeatureFlagEnum.ADD_PEOPLE_ENABLED: false,
       FeatureFlagEnum.ANDROID_SCREENSHARING_ENABLED: false,
@@ -531,8 +555,8 @@ class HomeController extends ManageFamilyMemberController {
       FeatureFlagEnum.CAR_MODE_ENABLED: false,
       FeatureFlagEnum.CLOSE_CAPTIONS_ENABLED: false,
       FeatureFlagEnum.CONFERENCE_TIMER_ENABLED: true,
-      FeatureFlagEnum.CHAT_ENABLED: true,
-      FeatureFlagEnum.FILMSTRIP_ENABLED: false,
+      FeatureFlagEnum.CHAT_ENABLED: false,
+      FeatureFlagEnum.FILMSTRIP_ENABLED: true,
       FeatureFlagEnum.FULLSCREEN_ENABLED: true,
       FeatureFlagEnum.HELP_BUTTON_ENABLED: false,
       FeatureFlagEnum.INVITE_ENABLED: false,
@@ -545,8 +569,8 @@ class HomeController extends ManageFamilyMemberController {
       FeatureFlagEnum.MEETING_NAME_ENABLED: false,
       FeatureFlagEnum.MEETING_PASSWORD_ENABLED: false,
       FeatureFlagEnum.NOTIFICATIONS_ENABLED: false,
-      FeatureFlagEnum.OVERFLOW_MENU_ENABLED: true,
-      FeatureFlagEnum.PIP_ENABLED: true,
+      FeatureFlagEnum.OVERFLOW_MENU_ENABLED: false,
+      FeatureFlagEnum.PIP_ENABLED: false,
       FeatureFlagEnum.PREJOIN_PAGE_ENABLED: false,
       FeatureFlagEnum.RAISE_HAND_ENABLED: false,
       FeatureFlagEnum.REACTIONS_ENABLED: false,
@@ -557,81 +581,49 @@ class HomeController extends ManageFamilyMemberController {
       FeatureFlagEnum.SERVER_URL_CHANGE_ENABLED: false,
       FeatureFlagEnum.SETTINGS_ENABLED: false,
       FeatureFlagEnum.TILE_VIEW_ENABLED: true,
-      FeatureFlagEnum.TOOLBOX_ALWAYS_VISIBLE: true,
+      FeatureFlagEnum.TOOLBOX_ALWAYS_VISIBLE: false,
       FeatureFlagEnum.TOOLBOX_ENABLED: true,
       FeatureFlagEnum.VIDEO_MUTE_BUTTON_ENABLED: true,
       FeatureFlagEnum.VIDEO_SHARE_BUTTON_ENABLED: false,
       FeatureFlagEnum.WELCOME_PAGE_ENABLED: false,
     };
-    if (!kIsWeb && Platform.isAndroid) {
+
+    if (Platform.isAndroid) {
       featureFlags[FeatureFlagEnum.CALL_INTEGRATION_ENABLED] = false;
     }
     // Define meetings options here
     final options = JitsiMeetingOptions(
-      room: 'test1',
-      serverURL: null,
-      subject: '',
-      userDisplayName: currentSelectedUser.value.loggedUserProfile?.firstName,
-      userEmail: currentSelectedUser.value.loggedUserProfile?.phone,
-      audioOnly: false,
-      audioMuted: false,
-      videoMuted: false,
-      featureFlags: featureFlags,
-      token: null,
+        room: loggedUserProfile?.uuid??"8809677221222",
+        serverURL: null,
+        subject: "Patient: ${loggedUserProfile?.firstName??"Unknown"}",
+        userAvatarURL: loggedUserProfile?.photo,
+        userDisplayName: loggedUserProfile?.firstName,
+        userEmail: loggedUserProfile?.phone,
+        audioOnly: false,
+        audioMuted: false,
+        videoMuted: false,
+        featureFlags: featureFlags,
+        token: null,
+        configOverrides: {
+          "hideParticipantsStats":  false,
+          "participantsPane":  false,
+          "enable-auto-owner":  false
+        }
     );
 
     await JitsiMeet.joinMeeting(
       options,
       listener: JitsiMeetingListener(
-          onOpened: () {
-            debugPrint("JitsiMeetingListener - onOpened");
-          },
-          onClosed: () {
-            debugPrint("JitsiMeetingListener - onClosed");
-          },
-          onError: (error) {
-            debugPrint("JitsiMeetingListener - onError: error: $error");
-          },
-          onConferenceWillJoin: (url) {
-            debugPrint(
-                "JitsiMeetingListener - onConferenceWillJoin: url: $url");
-          },
-          onConferenceJoined: (url) {
-            debugPrint("JitsiMeetingListener - onConferenceJoined: url:$url");
-          },
-          onConferenceTerminated: (url, error) {
-            debugPrint(
-                "JitsiMeetingListener - onConferenceTerminated: url: $url, error: $error");
-          },
-          onParticipantLeft: (participantId) {
-            debugPrint(
-                "JitsiMeetingListener - onParticipantLeft: $participantId");
-          },
-          onParticipantJoined: (email, name, role, participantId) {
-            debugPrint("JitsiMeetingListener - onParticipantJoined: "
-                "email: $email, name: $name, role: $role, "
-                "participantId: $participantId");
-          },
-          onAudioMutedChanged: (muted) {
-            debugPrint(
-                "JitsiMeetingListener - onAudioMutedChanged: muted: $muted");
-          },
-          onVideoMutedChanged: (muted) {
-            debugPrint(
-                "JitsiMeetingListener - onVideoMutedChanged: muted: $muted");
-          },
-          onScreenShareToggled: (participantId, isSharing) {
-            debugPrint("JitsiMeetingListener - onScreenShareToggled: "
-                "participantId: $participantId, isSharing: $isSharing");
-          },
-          genericListeners: [
-            JitsiGenericListener(
-                eventName: 'readyToClose',
-                callback: (dynamic message) {
-                  debugPrint("JitsiMeetingListener - readyToClose callback");
-                }),
-          ]),
+        onClosed: () {
+          debugPrint("JitsiMeetingListener - onClosed");
+        },
+        onConferenceJoined: (url) {
+          debugPrint("JitsiMeetingListener - onConferenceJoined: url:$url");
+        },
+        onConferenceTerminated: (url, error) {
+          debugPrint("JitsiMeetingListener - onConferenceTerminated: url: $url, error: $error");
+        }
+      ),
     );
   }
-
 }

@@ -10,7 +10,7 @@ import '../../manual/data/screening_report_home_repository.dart';
 class BpDeviceConnectionBinding extends BaseBinding{
   @override
   void dependencies() {
-    Get.lazyPut<BpDeviceConnectionController>(() => BpDeviceConnectionController(repository: Get.find<ScreeningReportHomeRepository>(),  adsRepository: Get.find<AdsRepository>()));
+    //Get.lazyPut<BpDeviceConnectionController>(() => BpDeviceConnectionController(repository: Get.find<ScreeningReportHomeRepository>(),  adsRepository: Get.find<AdsRepository>()));
   }
 
 }

@@ -33,12 +33,17 @@ class AllUrl {
     return "api/v6/user/$userId/profiles-custom";
   }
 
+  static String getReferStatusUrl({int? userId}){
+    return "api/v1/refer-status/${userId}";
+  }
+
   static String getPaymentAgreementDetailsUrl(){
-    return "api/v6/agents/me";
+    //return "api/v6/agents/me";
+    return "api/v6/agents/56494";
   }
   static String getCancelAgreementWithBkashUrl({int? agentId, String? agreementId}){
-    return "api/v1/agent/cancel/agreement/with/bkash?agent_id=$agentId&agreement_id=$agreementId";
-    //return "api/v1/agent/cancel/agreement/with/bkash?agent_id=56494&agreement_id=$agreementId";
+    //return "api/v1/agent/cancel/agreement/with/bkash?agent_id=$agentId&agreement_id=$agreementId";
+    return "api/v1/agent/cancel/agreement/with/bkash?agent_id=56494&agreement_id=$agreementId";
   }
 
   static String getMakePaymentWithBkashUrl({String? agentId, String? beneficiaryId, String?  featureType, required int  merchantInvoiceNumber}){

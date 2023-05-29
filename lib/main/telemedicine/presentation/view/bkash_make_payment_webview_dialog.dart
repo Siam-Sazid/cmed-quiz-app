@@ -1,8 +1,6 @@
 import 'dart:convert';
 
 import 'package:flutter/material.dart';
-import 'package:get/get.dart';
-import 'package:photo_view/photo_view.dart';
 import 'package:webview_flutter/webview_flutter.dart';
 
 import '../../domain/dto/bkash_payment_complete_response_dto.dart';

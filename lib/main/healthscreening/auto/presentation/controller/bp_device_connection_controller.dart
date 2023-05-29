@@ -1,4 +1,4 @@
-import 'package:cmed_health_flutter_devices_lib/bp/riocom/riocom_bp_handler.dart';
+//import 'package:cmed_health_flutter_devices_lib/bp/riocom/riocom_bp_handler.dart';
 import 'package:cmed_user_app_flutter/base/base_controller.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:get/get.dart';
@@ -8,7 +8,8 @@ import '../../../../../widget/ads/data/i_ads_repository.dart';
 import '../../screen_enum.dart';
 
 class BpDeviceConnectionController extends IBaseController {
-  final RiocomBpHandler _riocomBpHandler = RiocomBpHandler.instance;
+
+  /*final RiocomBpHandler _riocomBpHandler = RiocomBpHandler.instance;
   final RxString status = "".obs;
   final RxString pressure = "".obs;
   final RxString result = "".obs;
@@ -79,5 +80,5 @@ class BpDeviceConnectionController extends IBaseController {
   void onClose() {
     disconnect();
     screen_status.value = ScreenEnum.DISCONNECTED.name;
-  }
+  }*/
 }

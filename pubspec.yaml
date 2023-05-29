@@ -11,10 +11,10 @@ dependencies:
   android_path_provider: ^0.3.0
   avatar_glow: ^2.0.2
   cached_network_image: ^3.2.1
-  cmed_health_flutter_devices_lib:
-    git:
-      url: https://gitlab.com/mibnealam/cmed_health_flutter_devices_lib
-      ref: stable
+#  cmed_health_flutter_devices_lib:
+#    git:
+#      url: https://gitlab.com/mibnealam/cmed_health_flutter_devices_lib
+#      ref: stable
   cupertino_icons: ^1.0.2
   date_format: ^2.0.6
   device_info_plus: ^4.1.2

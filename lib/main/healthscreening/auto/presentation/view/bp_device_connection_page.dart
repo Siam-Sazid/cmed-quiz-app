@@ -19,7 +19,7 @@ class BpDeviceConnectionPage extends GetView<BpDeviceConnectionController> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      body: SafeArea(
+     /* body: SafeArea(
         child: Column(
           children: [
             CMEDHeaderWithBackWithOutUserName(
@@ -111,7 +111,7 @@ class BpDeviceConnectionPage extends GetView<BpDeviceConnectionController> {
                 )),
           ],
         ),
-      ),
+      ),*/
     );
   }
 }

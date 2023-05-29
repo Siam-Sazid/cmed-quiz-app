@@ -355,7 +355,7 @@ class HomePage extends GetView<HomeController> {
                                           ),
                                           Obx(() {
                                             return Visibility(
-                                                visible: controller.isPaymentProcessing.value,
+                                                visible: controller.isPaymentProcessing.value || controller.isCallingADoctor.value,
                                                 child: const Center(child: CircularProgressIndicator())
                                             );
                                           }),

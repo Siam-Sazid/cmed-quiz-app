@@ -5,4 +5,5 @@ abstract class ITelemedicineDataProvider extends IRemoteDataProvider{
   Future getPaymentAgreementDetails(String path);
   Future cancelBkashAgreement(String path);
   Future makeBkashPayment(String path);
+  Future getReferStatus(String path);
 }

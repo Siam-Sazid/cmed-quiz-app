@@ -1,15 +1,14 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-import 'package:photo_view/photo_view.dart';
 
 import '../../../../utils/color_util.dart';
 import '../../../../widget/cmed_white_elevated_button.dart';
 import '../../../home/presentation/controller/home_controller.dart';
-import '../../domain/dto/AgentDetailsDto.dart';
 class PaymentMethodDialogView extends GetView<HomeController> {
   Function? onPaymentComplete;
-  PaymentMethodDialogView({Key? key, this.onPaymentComplete});
-
+  PaymentMethodDialogView({Key? key, this.onPaymentComplete}){
+    controller.isEditBkashAgreement.value = false;
+  }
   @override
   Widget build(BuildContext context) {
     return Obx(()=>Column(crossAxisAlignment: CrossAxisAlignment.start, children: [

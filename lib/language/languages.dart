@@ -77,7 +77,7 @@ class Languages extends Translations {
           'label_save': 'Save',
           'label_save_to_files': 'Save to files...',
           'label_cancel': 'Cancel',
-          'label_dialog_call_doctor': 'Are you sure you want to call a doctor?',
+          'label_dialog_call_doctor': 'Choose Call Type',
           'label_dialog_logout': 'Do you want to logout?',
           'label_screening_report': 'Screening Report',
           'label_service_date': 'Service Date: ',
@@ -490,6 +490,7 @@ class Languages extends Translations {
           'error_referral_exists': 'You have already submitted a request for telemedicine. Please wait, the doctor will call you soon.',
           'label_payment_method_remove_successful': 'Your payment method has been removed successfully',
           'message_telemedicine_refer_successful': 'Telemedicine request is successful. Doctor will call you',
+          'message_telemedicine_refer_pending': 'Telemedicine request already sent. Doctor will call you',
 
         },
         'bn_BD': {
@@ -565,7 +566,7 @@ class Languages extends Translations {
           'label_save_to_files': 'ফাইললিষ্টে  সংরক্ষণ করুন...',
           'label_cancel': 'বাতিল করুন',
           'label_dialog_call_doctor':
-              'আপনি কি নিশ্চিত যে আপনি  ডাক্তারের সাথে কথা বলতে চান?',
+              'কল টাইপ নির্বাচন করুন',
           'label_dialog_logout': 'আপনি লগআউট করতে চান?',
           'label_screening_report': 'স্ক্রিনিং রিপোর্ট',
           'label_service_date': 'সেবা গ্রহনের তারিখঃ ',
@@ -985,6 +986,7 @@ class Languages extends Translations {
           'error_referral_exists': 'আপনি ইতিমধ্যে একটি অনুরোধ পাঠিয়েছেন । অনুগ্রহ পূর্বক অপেক্ষা করুন, ডাক্তার আপনাকে শীঘ্রই কল করবেন।',
           'label_payment_method_remove_successful': 'আপনার মূল্য পরিশোধ পদ্ধতি সফলভাবে রিমুভ হয়েছে',
           'message_telemedicine_refer_successful': 'Telemedicine request is successful. Doctor will call you',
+          'message_telemedicine_refer_pending': 'Telemedicine request already sent. Doctor will call you',
 
         },
       };
