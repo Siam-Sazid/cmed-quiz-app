@@ -1,22 +1,19 @@
-image: macos:latest
+image: ubuntu:latest
 
 stages:
-  - build_android
-  - build_ios
-  - deploy_android
-  - deploy_ios
+  - build
+  - deploy
 
 variables:
   ANDROID_SDK_TOOLS: "9477386"
 
 before_script:
-  - brew update
-  - brew install --cask adoptopenjdk/openjdk/adoptopenjdk11
-  - brew install curl git unzip
-  - curl -o android-sdk.zip https://dl.google.com/android/repository/commandlinetools-mac-${ANDROID_SDK_TOOLS}_latest.zip
-  - unzip -d android-sdk-mac android-sdk.zip
-  - mv android-sdk-mac/cmdline-tools android-sdk-mac/tools
-  - export ANDROID_SDK_ROOT=$PWD/android-sdk-mac
+  - apt-get update -y
+  - apt-get install -y openjdk-11-jdk curl git unzip lib32stdc++6 lib32z1 sudo
+  - curl -o android-sdk.zip https://dl.google.com/android/repository/commandlinetools-linux-${ANDROID_SDK_TOOLS}_latest.zip
+  - unzip -d android-sdk-linux android-sdk.zip
+  - mv android-sdk-linux/cmdline-tools android-sdk-linux/tools
+  - export ANDROID_SDK_ROOT=$PWD/android-sdk-linux
   - export PATH=$PATH:$ANDROID_SDK_ROOT/tools/bin:$ANDROID_SDK_ROOT/platform-tools
   - echo 'y' | $ANDROID_SDK_ROOT/tools/bin/sdkmanager --sdk_root=$ANDROID_SDK_ROOT "cmdline-tools;latest"
   - mv $ANDROID_SDK_ROOT/tools $ANDROID_SDK_ROOT/cmdline-tools/latest
@@ -25,52 +22,32 @@ before_script:
   - set -o pipefail
   - git config --global --add safe.directory /builds/widebitsbd/cmed-user-app-flutter/flutter
 
-build_android:
-  stage: build_android
+build:
+  stage: build
   script:
-    - brew install zip
-    - curl -s "https://storage.googleapis.com/flutter_infra_release/releases/stable/macos/flutter_macos_3.10.2-stable.zip" -o flutter.zip
-    - unzip -q flutter.zip
-    - export PATH="$PATH:`pwd`/flutter/bin"
+    - apt-get install -y zip xz-utils
+    - curl -s "https://storage.googleapis.com/flutter_infra_release/releases/stable/linux/flutter_linux_3.10.2-stable.tar.xz" -o flutter.tar.xz
+    - tar xf flutter.tar.xz
+    - export PATH="$PATH:$PWD/flutter/bin"
     - flutter channel stable
     - flutter doctor
     - flutter pub get
     - flutter build appbundle --release --target-platform android-arm,android-arm64,android-x64 --no-shrink --no-tree-shake-icons
+
   artifacts:
     paths:
       - build/app/outputs/bundle/release/app-release.aab
 
-build_ios:
-  stage: build_ios
+deploy:
+  stage: deploy
   script:
-    - xcode-select --install
-    - git clone https://github.com/flutter/flutter.git -b stable --depth 1
-    - export PATH="$PATH:`pwd`/flutter/bin"
-    - flutter channel stable
-    - flutter doctor
-    - flutter pub get
-    - flutter build ios --release --no-codesign
-
-deploy_android:
-  stage: deploy_android
-  script:
-    - echo "Deploying Android app to Firebase App Distribution"
+    - echo "Deploying app to Firebase App Distribution"
     - curl -sL https://firebase.tools | bash -s
     - export GOOGLE_APPLICATION_CREDENTIALS=/root/.gitlab-ci-token
-    - /usr/local/bin/firebase appdistribution:distribute build/app/outputs/bundle/release/app-release.aab --app $SUSASTHO_ANDROID_APP_ID --groups testers --release-notes "New release" --app-name "Susastho Android $BUILD_VARIANT"
+    - /usr/local/bin/firebase appdistribution:distribute build/app/outputs/bundle/release/app-release.aab --app $SUSASTHO_ANDROID_APP_ID --release-notes "New release"
   dependencies:
-    - build_android
+    - build
   only:
     - ci-cd
 
-deploy_ios:
-  stage: deploy_ios
-  script:
-    - echo "Deploying iOS app to Firebase App Distribution"
-    - curl -sL https://firebase.tools | bash -s
-    - export GOOGLE_APPLICATION_CREDENTIALS=/root/.gitlab-ci-token
-    - /usr/local/bin/firebase appdistribution:distribute build/ios/iphoneos/Runner.app --app $SUSASTHO_IOS_APP_ID --groups testers --release-notes "New release" --app-name "Susastho iOS $BUILD_VARIANT"
-  dependencies:
-    - build_ios
-  only:
-    - ci-cd
+
