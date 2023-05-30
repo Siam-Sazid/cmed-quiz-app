@@ -25,7 +25,7 @@ build:
   stage: build
   script:
     - apt-get install -y zip xz-utils
-    - curl -s "https://storage.googleapis.com/flutter_infra_release/releases/stable/linux/flutter_linux_$(curl -s https://storage.googleapis.com/flutter_infra_release/releases/releases_linux.json | jq -r '.current_release.version')-stable.tar.xz" -o flutter.tar.xz
+    - curl -s "https://storage.googleapis.com/flutter_infra_release/releases/stable/linux/flutter_linux_3.10.2-stable.tar.xz" -o flutter.tar.xz
     - tar xf flutter.tar.xz
     - export PATH="$PATH:$PWD/flutter/bin"
     - flutter channel stable
