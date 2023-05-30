@@ -37,7 +37,7 @@ class PrivacyPolicyPage extends StatelessWidget {
             mainAxisAlignment: MainAxisAlignment.start,
             children: [
               Html(
-                onLinkTap: (url, _, __, ___) async {
+                onLinkTap: (url, _, __) async {
                   if (url != null) {
                     UrlUtils.launchURL(url);
                   }

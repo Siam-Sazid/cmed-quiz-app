@@ -140,7 +140,7 @@ class PrescriptionDetailsController extends IBaseController {
   @pragma('vm:entry-point')
   static void downloadCallback(
     String id,
-    DownloadTaskStatus status,
+    int status,
     int progress,
   ) {
     print(
@@ -149,7 +149,7 @@ class PrescriptionDetailsController extends IBaseController {
     );
 
     final SendPort? send = IsolateNameServer.lookupPortByName(downloadPortName);
-    send?.send([id, status.value, progress]);
+    send?.send([id, status, progress]);
   }
 
   @override

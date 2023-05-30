@@ -182,7 +182,7 @@ class ScreeningReportListController extends BasePaginationController {
   @pragma('vm:entry-point')
   static void downloadCallback(
     String id,
-    DownloadTaskStatus status,
+    int status,
     int progress,
   ) {
     debugPrint(
@@ -191,7 +191,7 @@ class ScreeningReportListController extends BasePaginationController {
     );
 
     IsolateNameServer.lookupPortByName('downloader_send_port')
-        ?.send([id, status.value, progress]);
+        ?.send([id, status, progress]);
   }
 
   @override
