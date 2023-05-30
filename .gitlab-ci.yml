@@ -27,6 +27,7 @@ build:
     - curl -s "https://storage.googleapis.com/flutter_infra_release/releases/stable/linux/flutter_linux_3.7.12-stable.tar.xz" -o flutter.tar.xz
     - tar xf flutter.tar.xz
     - export PATH="$PATH:$PWD/flutter/bin"
+    - flutter doctor
     - flutter pub get
     - flutter build apk --release -t lib/env/main_staging.dart --sdk-root $ANDROID_SDK_ROOT
   artifacts:
