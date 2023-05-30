@@ -12,11 +12,11 @@ before_script:
   - curl -o android-sdk.zip https://dl.google.com/android/repository/commandlinetools-linux-${ANDROID_SDK_TOOLS}_latest.zip
   - unzip -d android-sdk-linux android-sdk.zip
   - mv android-sdk-linux/cmdline-tools android-sdk-linux/tools
-  - export ANDROID_HOME=$PWD/android-sdk-linux
-  - export PATH=$PATH:$ANDROID_HOME/tools/bin:$ANDROID_HOME/platform-tools
-  - echo 'y' | $ANDROID_HOME/tools/bin/sdkmanager "cmdline-tools;latest"
+  - export ANDROID_SDK_ROOT=$PWD/android-sdk-linux
+  - export PATH=$PATH:$ANDROID_SDK_ROOT/tools/bin:$ANDROID_SDK_ROOT/platform-tools
+  - echo 'y' | $ANDROID_SDK_ROOT/tools/bin/sdkmanager "cmdline-tools;latest"
   - set +o pipefail
-  - yes | $ANDROID_HOME/tools/bin/sdkmanager --sdk_root=$ANDROID_HOME --licenses
+  - yes | $ANDROID_SDK_ROOT/tools/bin/sdkmanager --sdk_root=$ANDROID_SDK_ROOT --licenses
   - set -o pipefail
 
 build:
@@ -27,9 +27,9 @@ build:
     - tar xf flutter.tar.xz
     - export PATH="$PATH:$PWD/flutter/bin"
     - flutter doctor -v
-    - yes | $ANDROID_HOME/tools/bin/sdkmanager --sdk_root=$ANDROID_HOME --licenses
+    - yes | $ANDROID_SDK_ROOT/tools/bin/sdkmanager --sdk_root=$ANDROID_SDK_ROOT --licenses
     - flutter pub get
-    - flutter build apk --release -t lib/env/main_staging.dart --sdk-root $ANDROID_HOME
+    - flutter build apk --release -t lib/env/main_staging.dart --sdk-root $ANDROID_SDK_ROOT
   artifacts:
     paths:
       - build/app/outputs/apk/release/app-release.apk
