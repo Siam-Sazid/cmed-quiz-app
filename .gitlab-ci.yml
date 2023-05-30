@@ -14,7 +14,7 @@ before_script:
   - mv android-sdk-linux/cmdline-tools android-sdk-linux/tools
   - export ANDROID_SDK_ROOT=$PWD/android-sdk-linux
   - export PATH=$PATH:$ANDROID_SDK_ROOT/tools/bin:$ANDROID_SDK_ROOT/platform-tools
-  - echo 'y' | $ANDROID_SDK_ROOT/tools/bin/sdkmanager "cmdline-tools;latest"
+  - echo 'y' | $ANDROID_SDK_ROOT/tools/bin/sdkmanager --sdk_root=$ANDROID_SDK_ROOT "cmdline-tools;latest"
   - set +o pipefail
   - yes | $ANDROID_SDK_ROOT/tools/bin/sdkmanager --sdk_root=$ANDROID_SDK_ROOT --licenses
   - set -o pipefail
