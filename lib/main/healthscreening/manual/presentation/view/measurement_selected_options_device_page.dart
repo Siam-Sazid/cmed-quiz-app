@@ -2,7 +2,7 @@
 import 'package:cmed_user_app_flutter/main/healthscreening/auto/binding/blood_glucose_auto_select_time_period_binding.dart';
 import 'package:cmed_user_app_flutter/main/healthscreening/auto/presentation/view/blood_glucose_auto_input_page.dart';
 import 'package:cmed_user_app_flutter/main/healthscreening/auto/presentation/view/blood_glucose_auto_select_time_period_page.dart';
-import 'package:cmed_user_app_flutter/main/healthscreening/auto/presentation/view/bmi_auto_input_page.dart';
+import 'package:cmed_user_app_flutter/main/healthscreening/auto/presentation/view/bmi_height_input_page.dart';
 import 'package:cmed_user_app_flutter/main/healthscreening/auto/presentation/view/bp_device_connection_page.dart';
 import 'package:cmed_user_app_flutter/main/healthscreening/auto/presentation/view/oxygen_saturation_device_connection_page.dart';
 import 'package:flutter/material.dart';
@@ -71,7 +71,7 @@ class MeasurementSelectedOptionsDevicePage
                     'label_body_mass_index'.tr, "assets/images/measurement/bmi.svg",
                     onClickAction: () => {
                           // debugPrint("ItemHealthRecordHome click"),
-                      Get.toNamed(BMIAutoInputPage.PATH),
+                      Get.toNamed(BmiHeightInputPage.PATH),
                         }),
               ],
             ),
