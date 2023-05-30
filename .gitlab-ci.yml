@@ -13,7 +13,8 @@ before_script:
   - unzip -d android-sdk-linux android-sdk.zip
   - mv android-sdk-linux/cmdline-tools android-sdk-linux/tools
   - export ANDROID_HOME=$PWD/android-sdk-linux
-  - export PATH=$PATH:$PWD/android-sdk-linux/tools/bin
+  - export PATH=$PATH:$ANDROID_HOME/tools/bin:$ANDROID_HOME/platform-tools
+  - echo 'y' | $ANDROID_HOME/tools/bin/sdkmanager "cmdline-tools;latest"
   - set +o pipefail
   - yes | $ANDROID_HOME/tools/bin/sdkmanager --sdk_root=$ANDROID_HOME --licenses
   - set -o pipefail
