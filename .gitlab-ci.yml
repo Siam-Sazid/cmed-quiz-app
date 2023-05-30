@@ -31,7 +31,7 @@ build:
     - flutter channel stable
     - flutter doctor
     - flutter pub get
-    - flutter build apk --release -t lib/env/main_staging.dart --sdk-root $ANDROID_SDK_ROOT
+    - flutter build apk --release -t lib/env/main_staging.dart
   artifacts:
     paths:
       - build/app/outputs/apk/release/app-release.apk
