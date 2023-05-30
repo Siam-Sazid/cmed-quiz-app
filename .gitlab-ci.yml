@@ -14,7 +14,6 @@ before_script:
   - mv android-sdk-linux/cmdline-tools android-sdk-linux/tools
   - export ANDROID_HOME=$PWD/android-sdk-linux
   - export PATH=$PATH:$PWD/android-sdk-linux/tools/bin
-  - chmod +x ./gradlew
   - set +o pipefail
   - yes | $ANDROID_HOME/tools/bin/sdkmanager --sdk_root=$ANDROID_HOME --licenses
   - set -o pipefail
