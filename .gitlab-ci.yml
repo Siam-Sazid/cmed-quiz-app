@@ -24,10 +24,11 @@ build:
   stage: build
   script:
     - apt-get install -y zip xz-utils
+    - sudo apt update
+    - sudo apt install -y snapd
     - sudo snap install flutter --classic
     - flutter sdk-path
-    - tar xf flutter.tar.xz
-    - export PATH="$PATH:$PWD/flutter/bin"
+    - export PATH="$PATH:/snap/bin"
     - flutter doctor
     - flutter pub get
     - flutter build apk --release -t lib/env/main_staging.dart --target-platform android-arm,android-arm64,android-x64 --split-per-abi --no-shrink --no-tree-shake-icons
