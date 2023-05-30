@@ -6,7 +6,7 @@ stages:
 
 variables:
   ANDROID_SDK_TOOLS: "9477386"
-  APP_NAME: "Susastho (Stage)"
+  APP_NAME: "Susastho(Stage)"
 
 before_script:
   - apt-get update -y
@@ -46,7 +46,9 @@ deploy:
     - curl -sL https://firebase.tools | bash -s
     - export GOOGLE_APPLICATION_CREDENTIALS=/root/.gitlab-ci-token
     - mv build/app/outputs/bundle/release/app-release.aab build/app/outputs/bundle/release/${APP_NAME}.aab
-    - /usr/local/bin/firebase appdistribution:distribute build/app/outputs/bundle/release/${APP_NAME}.aab --app $SUSASTHO_ANDROID_APP_ID --groups susastho-testers --release-notes "New release"
+    - COMMIT_MESSAGES=$(git log --format=%B -n 2)
+    - RELEASE_NOTES=$(echo "$COMMIT_MESSAGES" | awk '{printf "%d. %s\n", NR, $0}')
+    - /usr/local/bin/firebase appdistribution:distribute build/app/outputs/bundle/release/${APP_NAME}.aab --app $SUSASTHO_ANDROID_APP_ID --groups susastho-testers --release-notes "$RELEASE_NOTES"
   dependencies:
     - build
   only:
