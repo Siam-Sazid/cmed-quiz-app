@@ -41,13 +41,9 @@ build:
 deploy:
   stage: deploy
   script:
-    # Install Firebase CLI
-    - curl -sL https://firebase.tools | bash
-    - export PATH="$HOME/.firebase/bin:$PATH"
-
-    # Authenticate Firebase CLI with service account credentials
-    - echo "$GOOGLE_APPLICATION_CREDENTIALS" > $HOME/gcp-key.json
-    - firebase auth:activate-service-account --key $HOME/gcp-key.json
+    - echo "Deploying app to Firebase App Distribution"
+    - curl -sL https://firebase.tools | bash -s
+    - export GOOGLE_APPLICATION_CREDENTIALS=/root/.gitlab-ci-token
 
     # Deploy AAB to Firebase App Distribution
-    - firebase appdistribution:distribute build/app/outputs/bundle/release/app-release.aab --app $SUSASTHO_ANDROID_APP_ID --groups testers --release-notes "New release"
+    - /usr/local/bin/firebase appdistribution:distribute build/app/outputs/bundle/release/app-release.aab --app $SUSASTHO_ANDROID_APP_ID --groups testers --release-notes "New release"
