@@ -5,7 +5,7 @@ stages:
 
 before_script:
   - apt-get update -y
-  - apt-get install -y openjdk-11-jdk curl git unzip lib32stdc++6 lib32z1
+  - apt-get install -y openjdk-11-jdk curl git unzip lib32stdc++6 lib32z1 zip
   - curl -s "https://get.sdkman.io" | bash
   - source "$HOME/.sdkman/bin/sdkman-init.sh"
   - sdk install java 8.0.292-zulu
