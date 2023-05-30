@@ -1,5 +1,20 @@
+image: ubuntu:latest
+
 stages:
   - build
+
+before_script:
+  - apt-get update -y
+  - apt-get install -y openjdk-11-jdk curl git unzip lib32stdc++6 lib32z1
+  - curl -s "https://get.sdkman.io" | bash
+  - source "$HOME/.sdkman/bin/sdkman-init.sh"
+  - sdk install java 8.0.292-zulu
+  - sdk install gradle 7.2
+  - curl -s "https://storage.googleapis.com/flutter_infra_release/releases/stable/linux/flutter_linux_3.7.12-stable.tar.xz" -o flutter.tar.xz
+  - tar xf flutter.tar.xz
+  - export PATH="$PATH:$PWD/flutter/bin"
+  - yes | sdkmanager --licenses
+  - flutter doctor -v
 
 build:
   stage: build
