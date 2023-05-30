@@ -43,14 +43,7 @@ deploy:
   script:
     - echo "Deploying app to Firebase App Distribution"
     - curl -sL https://firebase.tools | bash -s
-
-    # Create a credentials file
-    - echo "$GOOGLE_APPLICATION_CREDENTIALS_JSON" > /root/firebase_credentials.json
-
-    # Authenticate with Firebase using the credentials file
-    - /usr/local/bin/firebase auth:import --project $FIREBASE_PROJECT_ID --token $FIREBASE_TOKEN --json /root/firebase_credentials.json
-
-    # Deploy AAB to Firebase App Distribution
+    - export GOOGLE_APPLICATION_CREDENTIALS=/root/.gitlab-ci-token
     - /usr/local/bin/firebase appdistribution:distribute build/app/outputs/bundle/release/app-release.aab --app $SUSASTHO_ANDROID_APP_ID --groups testers --release-notes "New release"
   dependencies:
     - build
