@@ -2,6 +2,7 @@ image: ubuntu:latest
 
 stages:
   - build
+  - deploy
 
 variables:
   ANDROID_SDK_TOOLS: "9477386"
@@ -31,7 +32,22 @@ build:
     - flutter channel stable
     - flutter doctor
     - flutter pub get
-    - flutter build apk --release -t lib/env/main_staging.dart
+    - flutter build appbundle --release --target-platform android-arm,android-arm64,android-x64 --no-shrink --no-tree-shake-icons
+
   artifacts:
     paths:
-      - build/app/outputs/apk/release/app-release.apk
+      - build/app/outputs/bundle/release/app-release.aab
+
+deploy:
+  stage: deploy
+  script:
+    # Install Firebase CLI
+    - curl -sL https://firebase.tools | bash
+    - export PATH="$HOME/.firebase/bin:$PATH"
+
+    # Authenticate Firebase CLI with service account credentials
+    - echo "$GOOGLE_APPLICATION_CREDENTIALS" > $HOME/gcp-key.json
+    - firebase auth:activate-service-account --key $HOME/gcp-key.json
+
+    # Deploy AAB to Firebase App Distribution
+    - firebase appdistribution:distribute build/app/outputs/bundle/release/app-release.aab --app $SUSASTHO_ANDROID_APP_ID --groups testers --release-notes "New release"
