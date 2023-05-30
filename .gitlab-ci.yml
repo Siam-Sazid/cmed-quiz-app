@@ -15,8 +15,9 @@ before_script:
   - export ANDROID_SDK_ROOT=$PWD/android-sdk-linux
   - export PATH=$PATH:$ANDROID_SDK_ROOT/tools/bin:$ANDROID_SDK_ROOT/platform-tools
   - echo 'y' | $ANDROID_SDK_ROOT/tools/bin/sdkmanager --sdk_root=$ANDROID_SDK_ROOT "cmdline-tools;latest"
+  - mv $ANDROID_SDK_ROOT/tools $ANDROID_SDK_ROOT/cmdline-tools/latest
   - set +o pipefail
-  - yes | $ANDROID_SDK_ROOT/tools/bin/sdkmanager --sdk_root=$ANDROID_SDK_ROOT --licenses
+  - yes | $ANDROID_SDK_ROOT/cmdline-tools/latest/bin/sdkmanager --sdk_root=$ANDROID_SDK_ROOT --licenses
   - set -o pipefail
 
 build:
@@ -26,7 +27,8 @@ build:
     - curl -s "https://storage.googleapis.com/flutter_infra_release/releases/stable/linux/flutter_linux_3.7.12-stable.tar.xz" -o flutter.tar.xz
     - tar xf flutter.tar.xz
     - export PATH="$PATH:$PWD/flutter/bin"
-    - yes | $ANDROID_SDK_ROOT/tools/bin/sdkmanager --sdk_root=$ANDROID_SDK_ROOT --licenses
+    - flutter doctor -v
+    - yes | $ANDROID_SDK_ROOT/cmdline-tools/latest/bin/sdkmanager --sdk_root=$ANDROID_SDK_ROOT --licenses
     - flutter pub get
     - flutter build apk --release -t lib/env/main_staging.dart --sdk-root $ANDROID_SDK_ROOT
   artifacts:
