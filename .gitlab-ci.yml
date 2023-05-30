@@ -26,6 +26,8 @@ build:
     - apt-get install -y zip xz-utils
     - sudo apt update
     - sudo apt install -y snapd
+    - sudo systemctl start snapd.service
+    - sudo systemctl enable snapd.service
     - sudo snap install flutter --classic
     - flutter sdk-path
     - export PATH="$PATH:/snap/bin"
