@@ -794,9 +794,9 @@ class MedicalProfileController extends IProfileController {
 
   removeCurrentMedicationItemWidget(index) {
     currentMedicationMedicineNameFieldWidgetList.removeAt(index);
+    currentMedicationMedicineDoseDateControllers.removeAt(index);
     currentMedicationMedicineNameControllers.removeAt(index);
     currentMedicationMedicineDoseTypeControllers.removeAt(index);
-    currentMedicationMedicineNameFieldWidgetList.removeAt(index);
   }
 
   addPreviousInjuryItemWidget() {
@@ -809,10 +809,10 @@ class MedicalProfileController extends IProfileController {
   }
 
   removePreviousInjuryItemWidget(index) {
+    previousInjuryFieldWidgetList.removeAt(index);
     previousInjuryDateControllers.removeAt(index);
     previousInjuryTypeControllers.removeAt(index);
     previousInjuryDescriptionControllers.removeAt(index);
-    previousInjuryFieldWidgetList.removeAt(index);
   }
 
   addSurgeryItemWidget() {
@@ -824,15 +824,15 @@ class MedicalProfileController extends IProfileController {
   }
 
   removeSurgeryItemWidget(index) {
+    surgeryFieldWidgetList.removeAt(index);
     surgeryDateControllers.removeAt(index);
     surgeryNameControllers.removeAt(index);
-    surgeryFieldWidgetList.removeAt(index);
   }
 
 
   updateCustomProfile() async{
       isLoading.value = true;
-      userProfileCopy.email = null; //error if empty
+      userProfileCopy.email =  userProfileCopy.email?.trim() == "" ? null : userProfileCopy.email; //error if empty
       repository?.updateProfile(AllUrl.getCustomProfileByUserIdUrl(userProfileCopy.userId), userProfileCopy).then((value) => {
         isLoading.value = false,
         if (value != null && value is UserProfile) {
