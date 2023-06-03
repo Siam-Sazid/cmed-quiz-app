@@ -111,7 +111,7 @@ class OxygenSaturationDeviceConnectionPage extends GetView<OxygenSaturationDevic
                         Expanded(
                             child: Center(
                               child: Text(
-                                controller.pressure.value,
+                                controller.reading.value,
                                 style: const TextStyle(
                                     color: CMEDColor.colorDarkGreen,
                                     fontSize: 48,

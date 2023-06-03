@@ -1,4 +1,4 @@
-import 'package:cmed_health_flutter_devices_lib/spo2/contec/contec_spo2_handler.dart';
+import 'package:cmed_spo2_devices_lib/cmed_spo2_devices_lib.dart';
 import 'package:cmed_user_app_flutter/base/base_controller.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
@@ -9,10 +9,10 @@ import '../../../../healthrecord/domain/dto/measurement_dto.dart';
 import '../../screen_enum.dart';
 
 class OxygenSaturationDeviceConnectionController extends IBaseController {
-  final ContecSpo2Handler _contecSpO2Handler = ContecSpo2Handler.instance;
-  final RxString status = "".obs;
+  final _cmedSpO2DevicesLib = CmedSpo2DevicesLib();
+  var status = <String>[].obs;
   var isSave = false.obs;
-  final RxString pressure = "".obs;
+  final RxString reading = "".obs;
   RxList<String> result = <String>[].obs;
 
   var screeningReport = MeasurementDTO().obs;
@@ -30,20 +30,31 @@ class OxygenSaturationDeviceConnectionController extends IBaseController {
 
     buttonText.value = 'label_searching'.tr;
 
-    _contecSpO2Handler.status.listen((String event) {
-      debugPrint(event);
-      status.value = event;
-      if (event == "connecting") {
+    _cmedSpO2DevicesLib.getStatus().listen((event) {
+      debugPrint("contec_event -> $event");
+      status.value = event.toString().split(":");
+      if (status[0] == "CN_SEARCHING") {
+        screen_status.value = ScreenEnum.SEARCHING.name;
+        buttonText.value = 'label_searching'.tr;
+      } else if (status[0] == "CN_DEVICE_FOUND" || status[0] == "CN_CONNECTED" || status[0] == "CN_DISCOVER_SERVICES") {
         screen_status.value = ScreenEnum.CONNECTING.name;
         buttonText.value = 'label_connecting'.tr;
-      } else if (event == "disconnected" || event == "error_connection_lost") {
+      } else if (status[0] == "CN_SPO2_DATA") {
+          if (screen_status.value != ScreenEnum.MEASURING.name) {
+            screen_status.value = ScreenEnum.MEASURING.name;
+            isLoading.value = false;
+          }
+          if(status[1] != "-1") {
+            reading.value = status[1];
+          }
+      } else if (status[0] == "CN_DISCONNECTED") {
         screen_status.value = ScreenEnum.DISCONNECTED.name;
         buttonText.value = 'label_connect'.tr;
-      } else if (event == "noDeviceFound" || event == "bluetoothDisabled") {
+      } else if (status[0] == "noDeviceFound" || status[0] == "bluetoothDisabled") {
         screen_status.value = ScreenEnum.DEVICE_NOT_FOUND.name;
         buttonText.value = 'label_connect'.tr;
         // CMEDToastUtils.showErrorToast('label_device_not_found'.tr);
-      } else if (event == "connected") {
+      } else if (status[0] == "CN_NOTIFY_SUCCESSFULLY") {
         screen_status.value = ScreenEnum.CONNECTED.name;
       } else if (event == "error_gasing" &&
           screen_status.value != ScreenEnum.CONNECTED.name) {
@@ -64,12 +75,6 @@ class OxygenSaturationDeviceConnectionController extends IBaseController {
     //   pressure.value = event;
     // });
 
-    _contecSpO2Handler.result.listen((String event) {
-      result.value = event.split(":");
-      Future.delayed(const Duration(milliseconds: 100))
-          .then((value) => screen_status.value = ScreenEnum.RESULT_FOUND.name);
-    });
-
     // Future.delayed(const Duration(milliseconds: 100)).then((value) {
     //   result.value = "115:75:80".split(":");
     //   Future.delayed(const Duration(milliseconds: 100))
@@ -78,7 +83,7 @@ class OxygenSaturationDeviceConnectionController extends IBaseController {
     //
     // return;
 
-    await _contecSpO2Handler.connect();
+    await _cmedSpO2DevicesLib.connect();
   }
 
   String getInputText() {
@@ -89,13 +94,13 @@ class OxygenSaturationDeviceConnectionController extends IBaseController {
   startMeasurement() {
     Future.delayed(const Duration(milliseconds: 200)).then((value) {
       isLoading.value = true;
-      _contecSpO2Handler.startMeasurement();
+      _cmedSpO2DevicesLib.measure();
     });
   }
 
   disconnect() {
     isLoading.value = false;
-    _contecSpO2Handler.disconnect();
+    _cmedSpO2DevicesLib.disconnect();
     screen_status.value = ScreenEnum.DISCONNECTED.name;
   }
 
