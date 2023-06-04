@@ -2,6 +2,7 @@ import 'package:cmed_spo2_devices_lib/cmed_spo2_devices_lib.dart';
 import 'package:cmed_user_app_flutter/base/base_controller.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
+import 'package:get_storage/get_storage.dart';
 
 import '../../../../../api/all_url.dart';
 import '../../../../healthrecord/data/screening_report_repository.dart';
@@ -13,7 +14,7 @@ class OxygenSaturationDeviceConnectionController extends IBaseController {
   var status = <String>[].obs;
   var isSave = false.obs;
   final RxString reading = "".obs;
-  RxList<String> result = <String>[].obs;
+  RxString result = "".obs;
 
   var screeningReport = MeasurementDTO().obs;
 
@@ -46,6 +47,7 @@ class OxygenSaturationDeviceConnectionController extends IBaseController {
           }
           if(status[1] != "-1") {
             reading.value = status[1];
+            result.value = status[1];
           }
       } else if (status[0] == "CN_DISCONNECTED") {
         screen_status.value = ScreenEnum.DISCONNECTED.name;
@@ -87,8 +89,8 @@ class OxygenSaturationDeviceConnectionController extends IBaseController {
   }
 
   String getInputText() {
-    if (result.isEmpty) return '';
-    return "${'label_spo2'.tr}: ${result[0]}%";
+    if (result.value.isEmpty) return '';
+    return "${'label_spo2'.tr}: ${result.value}%";
   }
 
   startMeasurement() {
@@ -105,7 +107,7 @@ class OxygenSaturationDeviceConnectionController extends IBaseController {
   }
 
   void sendMeasurement() {
-    if (result.isEmpty) return;
+    if (result.value.isEmpty) return;
     if (isLoading.isTrue) return;
     isLoading.value = true;
 
@@ -114,7 +116,7 @@ class OxygenSaturationDeviceConnectionController extends IBaseController {
         measurementTypeCodeId: MeasurementType.SpO2.value,
         measuredAt: DateTime.now().millisecondsSinceEpoch,
         inputs: {
-          SPO2Attribute.SPO2.name: double.parse(result[0]),
+          SPO2Attribute.SPO2.name: double.parse(result.value),
         });
 
     repository
@@ -132,5 +134,9 @@ class OxygenSaturationDeviceConnectionController extends IBaseController {
   @override
   void onClose() {
     disconnect();
+  }
+
+  stopMeasurement() {
+    _cmedSpO2DevicesLib.cancelMeasurement();
   }
 }
