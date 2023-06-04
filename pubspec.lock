@@ -145,6 +145,15 @@ packages:
       url: "https://pub.dev"
     source: hosted
     version: "1.1.1"
+  cmed_bmi_devices_lib:
+    dependency: "direct main"
+    description:
+      path: "."
+      ref: dev
+      resolved-ref: "5de4ec5784bae4a793544b164f533fadbe74691f"
+      url: "https://gitlab.com/mibnealam/cmed_bmi_devices_lib.git"
+    source: git
+    version: "0.0.1"
   cmed_health_flutter_devices_lib:
     dependency: "direct main"
     description:

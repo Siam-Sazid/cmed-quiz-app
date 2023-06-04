@@ -2,7 +2,6 @@ import 'package:cmed_spo2_devices_lib/cmed_spo2_devices_lib.dart';
 import 'package:cmed_user_app_flutter/base/base_controller.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-import 'package:get_storage/get_storage.dart';
 
 import '../../../../../api/all_url.dart';
 import '../../../../healthrecord/data/screening_report_repository.dart';
@@ -37,22 +36,25 @@ class OxygenSaturationDeviceConnectionController extends IBaseController {
       if (status[0] == "CN_SEARCHING") {
         screen_status.value = ScreenEnum.SEARCHING.name;
         buttonText.value = 'label_searching'.tr;
-      } else if (status[0] == "CN_DEVICE_FOUND" || status[0] == "CN_CONNECTED" || status[0] == "CN_DISCOVER_SERVICES") {
+      } else if (status[0] == "CN_DEVICE_FOUND" ||
+          status[0] == "CN_CONNECTED" ||
+          status[0] == "CN_DISCOVER_SERVICES") {
         screen_status.value = ScreenEnum.CONNECTING.name;
         buttonText.value = 'label_connecting'.tr;
       } else if (status[0] == "CN_SPO2_DATA") {
-          if (screen_status.value != ScreenEnum.MEASURING.name) {
-            screen_status.value = ScreenEnum.MEASURING.name;
-            isLoading.value = false;
-          }
-          if(status[1] != "-1") {
-            reading.value = status[1];
-            result.value = status[1];
-          }
+        if (screen_status.value != ScreenEnum.MEASURING.name) {
+          screen_status.value = ScreenEnum.MEASURING.name;
+          isLoading.value = false;
+        }
+        if (status[1] != "-1") {
+          reading.value = status[1];
+          result.value = status[1];
+        }
       } else if (status[0] == "CN_DISCONNECTED") {
         screen_status.value = ScreenEnum.DISCONNECTED.name;
         buttonText.value = 'label_connect'.tr;
-      } else if (status[0] == "noDeviceFound" || status[0] == "bluetoothDisabled") {
+      } else if (status[0] == "noDeviceFound" ||
+          status[0] == "bluetoothDisabled") {
         screen_status.value = ScreenEnum.DEVICE_NOT_FOUND.name;
         buttonText.value = 'label_connect'.tr;
         // CMEDToastUtils.showErrorToast('label_device_not_found'.tr);

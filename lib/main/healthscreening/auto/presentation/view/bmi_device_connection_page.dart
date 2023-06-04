@@ -6,6 +6,7 @@ import 'package:get/get.dart';
 import '../../../../../utils/color_util.dart';
 import '../../../../../utils/text_utils.dart';
 import '../../../../../widget/cmed_primary_elevated_button.dart';
+import '../../../../../widget/cmed_white_elevated_button.dart';
 import '../../../../../widget/device/cmed_measurement_button.dart';
 import '../../../../../widget/device/cmed_measurement_running_message.dart';
 import '../../../../healthrecord/presentation/view/screening_report_result_details.dart';
@@ -23,7 +24,7 @@ class BmiDeviceConnectionPage extends GetView<BmiDeviceConnectionController> {
         child: Column(
           children: [
             CMEDHeaderWithBackWithOutUserName(
-              'label_connecting_device'.tr,
+              'label_bmi'.tr,
               onClickAction: () => {
                 debugPrint("Family member  from  Health Screening"),
               },
@@ -59,13 +60,30 @@ class BmiDeviceConnectionPage extends GetView<BmiDeviceConnectionController> {
                       ),
                       Visibility(
                         visible: controller.screen_status.value ==
+                            ScreenEnum.SEARCHING.name,
+                        child: Expanded(
+                          child: Center(
+                            child: Obx(
+                                  () => CMEDDeviceConnectionButton(
+                                controller.buttonText.value,
+                                Icons.bluetooth,
+                                    () {
+                                  controller.connect();
+                                },
+                              ),
+                            ),
+                          ),
+                        ),
+                      ),
+                      Visibility(
+                        visible: controller.screen_status.value ==
                             ScreenEnum.MEASURING.name,
                         child: Column(
                           children: [
                             Expanded(
                                 child: Center(
                               child: Text(
-                                controller.pressure.value,
+                                controller.reading.value,
                                 style: const TextStyle(
                                     color: CMEDColor.colorDarkGreen,
                                     fontSize: 48,
@@ -76,7 +94,22 @@ class BmiDeviceConnectionPage extends GetView<BmiDeviceConnectionController> {
                               padding: const EdgeInsets.all(8.0),
                               child: CMEDMeasurementRunningMessage(
                                   'Please wait while taking measurement'),
-                            )
+                            ),
+                            Row(
+                              children: [
+                                Expanded(
+                                  child: Padding(
+                                    padding: const EdgeInsets.all(16.0),
+                                    child: CMEDWhiteElevatedButton(
+                                        'label_done'.tr,
+                                            () => {
+                                          controller.stopMeasurement(),
+                                          controller.screen_status.value = ScreenEnum.RESULT_FOUND.name
+                                        }),
+                                  ),
+                                ),
+                              ],
+                            ),
                           ],
                         ),
                       ),
@@ -158,7 +191,7 @@ class BmiDeviceConnectionPage extends GetView<BmiDeviceConnectionController> {
                                                 () => {
                                                   controller
                                                           .screen_status.value =
-                                                      ScreenEnum.CONNECTED.name,
+                                                      ScreenEnum.MEASURING.name,
                                                 },
                                                 buttonBgColor: Colors.red,
                                                 fontSize: 14,
