@@ -264,22 +264,9 @@ class MedicalProfileController extends IProfileController {
         hasChronicKidneyDisease.value = true;
         if(comorbidiyKidneyDisease.existIn != null) {
           chronicKidneyDiseaseDurationDateController = TextEditingController(text: CustomDateUtils.format(comorbidiyKidneyDisease.existIn));
-          allChronicDiseases.add('${'label_kidney_disease'.tr}; ${CustomDateUtils.getYearOrMonthOrDayFromLong(comorbidiyKidneyDisease.existIn)}');
+          allChronicDiseases.add('${'label_chronic_kidney_disease'.tr}; ${CustomDateUtils.getYearOrMonthOrDayFromLong(comorbidiyKidneyDisease.existIn)}');
         } else {
-          allChronicDiseases.add('${'label_kidney_disease'.tr}; N/A');
-        }
-      }
-    } catch(e) {}
-
-    try {
-      var comorbidiyHeartDisease = comorbidityList?.where((element) => element.comorbidity?.id == ComorbidityEnum.CVD.value).first;
-      if(comorbidiyHeartDisease != null) {
-        hasChronicHeartDisease.value = true;
-        if(comorbidiyHeartDisease.existIn != null) {
-          chronicHeartDiseaseDurationDateController = TextEditingController(text: CustomDateUtils.format(comorbidiyHeartDisease.existIn));
-          allChronicDiseases.add('${'label_kidney_disease'.tr}; ${CustomDateUtils.getYearOrMonthOrDayFromLong(comorbidiyHeartDisease.existIn)}');
-        } else {
-          allChronicDiseases.add('${'label_kidney_disease'.tr}; N/A');
+          allChronicDiseases.add('${'label_chronic_kidney_disease'.tr}; N/A');
         }
       }
     } catch(e) {}
