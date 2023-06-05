@@ -59,4 +59,5 @@ class TelemedicineDataProvider extends ITelemedicineDataProvider {
     initDecoder((data) => PostReferResponseDTO.fromJson(data));
     return await postDataWithAuthorization<PostReferResponseDTO?>(param, data);
   }
+
 }
