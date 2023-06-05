@@ -94,7 +94,7 @@ class PaymentMethodDialogView extends GetView<HomeController> {
           onTap: () {
             if(!controller.isPaymentProcessing.value) {
               if(controller.agentDetailsDto.value.agreementId?.isNotEmpty ?? false) {
-                controller.makeBkashPaymentAndCallDoctor();
+                controller.makeBkashPayment();
               }
             }
           },
@@ -130,7 +130,7 @@ class PaymentMethodDialogView extends GetView<HomeController> {
             child: CMEDWhiteElevatedButton('label_proceed'.tr, () => {
               if(!controller.isPaymentProcessing.value) {
                 if(controller.agentDetailsDto.value.agreementId?.isNotEmpty ?? false) {
-                  controller.makeBkashPaymentAndCallDoctor(),
+                  controller.makeBkashPayment(),
                 }
               }
             }),
