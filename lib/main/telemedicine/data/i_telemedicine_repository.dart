@@ -6,4 +6,5 @@ abstract class ITelemedicineRepository extends IBaseRepository{
   Future cancelBkashAgreement(String path);
   Future makeBkashPayment(String path);
   Future getReferStatus(String path);
+  Future makeVideoCall(UserProfile? loggedUserProfile);
 }
