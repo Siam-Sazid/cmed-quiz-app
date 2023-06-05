@@ -17,7 +17,7 @@ import 'package:get/get.dart';
 import '../../../fileloader/data/image_upload_download_repository.dart';
 import '../../../fileloader/domain/image_upload_request_dto.dart';
 import '../../../fileloader/domain/image_upload_response_dto.dart';
-import '../../../healthscreening/measurementconstants.dart';
+import '../../../healthscreening/manual/measurementconstants.dart';
 import '../../../masterdata/domain/dto/master_data_dto.dart';
 import '../../../masterdata/utils/master_data_constant.dart';
 

@@ -11,6 +11,8 @@ class ReferDTO extends BaseDTO {
   String? referStatus;
   String? appName;
   int? referDate;
+  String? callType;
+  String? meetingLink;
 
   ReferDTO(
       {this.uuid,
@@ -22,7 +24,9 @@ class ReferDTO extends BaseDTO {
       this.reason,
       this.referStatus,
         this.appName,
-      this.referDate});
+      this.referDate,
+        this.callType,
+        this.meetingLink });
 
   ReferDTO.fromJson(Map<String, dynamic> json) {
     uuid = json['uuid'];
@@ -35,6 +39,8 @@ class ReferDTO extends BaseDTO {
     reason = json['reason'];
     referStatus = json['referStatus'];
     referDate = json['referDate'];
+    callType = json['call_type'];
+    meetingLink = json['meeting_link'];
   }
 
   Map<String, dynamic> toJson() {
@@ -49,6 +55,11 @@ class ReferDTO extends BaseDTO {
     data['reason'] = reason;
     data['referStatus'] = referStatus;
     data['referDate'] = referDate;
+    data['call_type'] = callType;
+    data['meeting_link'] = meetingLink;
     return data;
   }
+
+  static List<ReferDTO> listFromJson(list) =>
+      List<ReferDTO>.from(list.map((x) => ReferDTO.fromJson(x)));
 }
