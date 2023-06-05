@@ -174,9 +174,7 @@ class TelemedicineRepository extends ITelemedicineRepository{
         featureFlags: featureFlags,
         token: null,
         configOverrides: {
-          "hideParticipantsStats":  false,
-          "participantsPane":  false,
-          "enable-auto-owner":  false
+          
         }
     );
 
