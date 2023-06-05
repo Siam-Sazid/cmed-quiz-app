@@ -27,15 +27,15 @@ class ScreeningReportHomePage extends GetView<ScreeningReportHomeController> {
             const SizedBox(
               height: 12,
             ),
-            ItemScreeringRecordHome(
-              'label_measure_health_vitals'.tr,
-              "assets/images/measurement/store_health_records.svg",
-              subTitle: 'label_manually_enter_your_health_data'.tr,
-              onClickAction: () => {
-                // debugPrint("ItemHealthRecordHome click"),
-                Get.toNamed(MeasurementSelectedOptionsDevicePage.PATH),
-              },
-            ),
+            // ItemScreeringRecordHome(
+            //   'label_measure_health_vitals'.tr,
+            //   "assets/images/measurement/store_health_records.svg",
+            //   subTitle: 'label_manually_enter_your_health_data'.tr,
+            //   onClickAction: () => {
+            //     // debugPrint("ItemHealthRecordHome click"),
+            //     Get.toNamed(MeasurementSelectedOptionsDevicePage.PATH),
+            //   },
+            // ),
             ItemScreeringRecordHome(
               'label_store_health_record'.tr,
               "assets/images/measurement/store_health_records.svg",

@@ -210,7 +210,7 @@ class AllUrl {
   }
 
   static String getMeasurementReportFileUrl(userId, token, fromDate, toDate, measurementTypeCodes) {
-    return "api/v6/measurements/report/download?from_date=$fromDate&measurement_type_code=$measurementTypeCodes&to_date=$toDate&user_id=$userId&access_token=$token";
+    return "api/v6/measurements/report/download/new/format?from_date=$fromDate&measurement_type_code=$measurementTypeCodes&to_date=$toDate&user_id=$userId&access_token=$token";
   }
 
   /// Measurement Url ends here
