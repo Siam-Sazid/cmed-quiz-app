@@ -1,13 +1,17 @@
 import 'package:cmed_user_app_flutter/main/healthscreening/auto/presentation/controller/blood_glucose_device_connection_controller.dart';
 import 'package:cmed_user_app_flutter/widget/cmed_header_with_back_without_username.dart';
-import 'package:cmed_user_app_flutter/widget/cmed_white_elevated_button.dart';
 import 'package:cmed_user_app_flutter/widget/device/cmed_device_connection_view.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:get/get.dart';
 
 import '../../../../../utils/color_util.dart';
-import 'blood_glucose_device_connecting_page.dart';
+import '../../../../../utils/text_utils.dart';
+import '../../../../../widget/cmed_primary_elevated_button.dart';
+import '../../../../../widget/device/cmed_measurement_pulsator.dart';
+import '../../../../../widget/device/cmed_measurement_running_message.dart';
+import '../../../../healthrecord/presentation/view/screening_report_result_details.dart';
+import '../../screen_enum.dart';
 
 class BloodGlucoseDeviceConnectionPage
     extends GetView<BloodGlucoseDeviceConnectionController> {
@@ -15,7 +19,6 @@ class BloodGlucoseDeviceConnectionPage
 
   @override
   Widget build(BuildContext context) {
-    int flag;
     return Scaffold(
       body: SafeArea(
         child: Column(
@@ -29,98 +32,175 @@ class BloodGlucoseDeviceConnectionPage
             const SizedBox(
               height: 12,
             ),
-            Obx(() => Visibility(
-                  visible: controller.isVisible.isFalse,
-                  child: Expanded(
-                    child: Center(
-                      child: InkWell(
-                        onTap: () => {
-                          controller.isVisible.value =
-                              !controller.isVisible.value
-                        },
-                        child: SvgPicture.asset(
-                            "assets/images/device/bg_connect_bluetooth.svg",
-                            semanticsLabel: "label"),
-                      ),
-                    ),
-                  ),
-                )),
-            Obx(() => Visibility(
-                  visible: controller.isVisible.isTrue,
-                  child: Expanded(
-                    child: Container(
-                      alignment: Alignment.topCenter,
-                      child: Column(
-                        children: [
-                          Padding(
-                            padding: const EdgeInsets.all(12.0),
-                            child: SvgPicture.asset(
-                                "assets/images/device/bg_connect_bg_device.svg",
-                                semanticsLabel: "label"),
-                          ),
-                          Obx(
-                            () => CMEDDeviceConnectionView(
-                              controller.stepTitle.value,
-                              controller.stepSubTitle.value,
-                              const Icon(
-                                Icons.bluetooth,
-                                color: CMEDColor.textFieldIconColor,
-                              ),
-                              indicatorIcon: controller.iconTopLeft.value,
+            Obx(() => Expanded(
+                  child: Stack(
+                    children: [
+                      Visibility(
+                        visible: controller.screenStatus.value ==
+                            ScreenEnum.CONNECT.name,
+                        child: Expanded(
+                          child: Container(
+                            alignment: Alignment.topCenter,
+                            child: Column(
+                              children: [
+                                const Spacer(),
+                                Padding(
+                                  padding: const EdgeInsets.all(12.0),
+                                  child: Obx(() => SvgPicture.asset(
+                                        controller.instructionImageSrc.value,
+                                      )),
+                                ),
+                                Obx(() => CMEDDeviceConnectionView(
+                                    controller.instructionTitle.value,
+                                    controller.instructionDesc.value,
+                                    SvgPicture.asset(
+                                      controller.stepImageSrc.value,
+                                    ),
+                                    indicatorIcon:
+                                        controller.indicatorIcon.value,
+                                    iconColor: controller.iconColor.value,
+                                    isCenterIconOnly:
+                                        controller.isCenterIconOnly.value)),
+                                const Spacer(),
+                              ],
                             ),
                           ),
-                          Row(
+                        ),
+                      ),
+                      Visibility(
+                        visible: controller.screenStatus.value ==
+                            ScreenEnum.MEASURING.name,
+                        child: Expanded(
+                          child: Center(
+                            child: CMEDMeasurementPulsator(
+                              'label_measuring'.tr,
+                              Icons.speed_outlined,
+                            ),
+                          ),
+                        ),
+                      ),
+                      Visibility(
+                        visible: controller.screenStatus.value ==
+                            ScreenEnum.RESULT_FOUND.name,
+                        child: Expanded(
+                          child: Stack(
                             children: [
+                              Column(
+                                children: [
+                                  Expanded(child: Container()),
+                                  Padding(
+                                    padding: const EdgeInsets.all(8.0),
+                                    child: CMEDMeasurementRunningMessage(
+                                        'Please wait while taking measurement'),
+                                  )
+                                ],
+                              ),
                               Expanded(
-                                child: Padding(
-                                  padding: const EdgeInsets.all(16.0),
-                                  child: CMEDWhiteElevatedButton(
-                                      "Start",
-                                      () => {
-                                            Get.toNamed(
-                                                BloodGlucoseDeviceConnectingPage
-                                                    .PATH)
-                                          }),
+                                  child: Container(
+                                decoration: BoxDecoration(
+                                  color: CMEDColor.blackColor.withAlpha(70),
+                                ),
+                              )),
+                              Align(
+                                alignment: Alignment.center,
+                                child: SizedBox(
+                                  width: 320,
+                                  height: 220,
+                                  child: Card(
+                                    child: Column(
+                                      mainAxisAlignment:
+                                          MainAxisAlignment.center,
+                                      children: [
+                                        Text(
+                                          'label_measurement_store_warning'.tr,
+                                          textAlign: TextAlign.center,
+                                          style:
+                                              CMEDTextUtils.alertTitleTextStyle,
+                                        ),
+                                        const SizedBox(
+                                          height: 8,
+                                        ),
+                                        Text(
+                                          controller.getInputText(),
+                                          textAlign: TextAlign.center,
+                                        ),
+                                        const SizedBox(
+                                          height: 16,
+                                        ),
+                                        Row(
+                                          crossAxisAlignment:
+                                              CrossAxisAlignment.center,
+                                          mainAxisAlignment:
+                                              MainAxisAlignment.center,
+                                          children: [
+                                            const SizedBox(
+                                              width: 10,
+                                            ),
+                                            Expanded(
+                                              child: CMEDPrimaryElevatedButton(
+                                                'yes'.tr,
+                                                () => {
+                                                  controller.sendMeasurement()
+                                                },
+                                                buttonBgColor: Colors.green,
+                                                fontSize: 14,
+                                                fontWeight: FontWeight.bold,
+                                                height: 42,
+                                              ),
+                                            ),
+                                            const SizedBox(
+                                              width: 10,
+                                            ),
+                                            Expanded(
+                                              child: CMEDPrimaryElevatedButton(
+                                                'no'.tr,
+                                                () => {
+                                                  controller
+                                                          .screenStatus.value =
+                                                      ScreenEnum.CONNECT.name,
+                                                },
+                                                buttonBgColor: Colors.red,
+                                                fontSize: 14,
+                                                fontWeight: FontWeight.bold,
+                                                height: 42,
+                                              ),
+                                            ),
+                                            const SizedBox(
+                                              width: 10,
+                                            ),
+                                          ],
+                                        ),
+                                      ],
+                                    ),
+                                  ),
                                 ),
                               ),
                             ],
                           ),
-                        ],
+                        ),
                       ),
-                    ),
+                      Obx(() {
+                        if (controller.isSuccess.value) {
+                          controller.isSuccess.value = false;
+                          Future.delayed(Duration.zero, () async {
+                            Get.offNamed(ScreeningReportResultDetails.PATH,
+                                arguments: [
+                                  {
+                                    "screeningReport":
+                                        controller.screeningReport.value
+                                  }
+                                ]);
+                          });
+                        }
+                        return Visibility(
+                            visible: controller.isLoading.value,
+                            child: const Center(
+                                child: CircularProgressIndicator()));
+                      }),
+                      // Container(child: Text(""),),
+                    ],
                   ),
-                )),
-            InkWell(
-              child: const Padding(
-                  padding: EdgeInsets.all(20), child: Text('Change')),
-              onTap: () {
-                controller.pressFlag.value++;
-                debugPrint("flag ${controller.pressFlag.value}");
-                if (controller.pressFlag.value == 2) {
-                  controller.stepTitle.value = "Step 1 Connect the glucometer";
-                  controller.stepSubTitle.value = "Device Connected";
-                  controller.iconTopLeft.value = Icons.abc;
-                  controller.iconBotRight.value = Icons.abc;
-                  controller.iconCenter?.value = Icons.access_alarm;
-                } else if (controller.pressFlag.value == 3) {
-                  controller.stepTitle.value = "Step 2 - Insert test strip";
-                  controller.stepSubTitle.value =
-                      "If it's not responding, remove and reinsert";
-                  controller.iconTopLeft.value = Icons.safety_check;
-                  controller.iconBotRight.value = Icons.dangerous;
-                  controller.iconCenter?.value = null;
-                }
-
-                /*    else if(controller.pressFlag.value==4){
-                  controller.stepTitle.value = "Step 2 - Insert test strip";
-                  controller.stepSubTitle.value = "Strip Found";
-                  controller.iconTopLeft.value = null;
-                  controller.iconBotRight.value = null;
-                  controller.iconCenter.value = Icons.face_2_rounded;
-                }*/
-              },
-            ),
-            //AnimatedContainer(duration:Duration(milliseconds : 30000),decoration: BoxDecoration(),)
+                ))
           ],
         ),
       ),

@@ -480,9 +480,22 @@ class Languages extends Translations {
           'label_searching' : 'Searching',
           'label_start' : 'Start',
           'label_connecting' : 'Connecting',
+          'label_measuring' : 'Measuring',
           'label_disconnected' : 'Disconnected',
           'label_device_not_found' : 'Device not found',
           'error_device' : 'An error occurred. Please try again.',
+
+
+          'label_glucometer_step_1' : 'Step 1 - Connect Glucometer',
+          'desc_glucometer_step_1' : 'Connect your Glucometer to device',
+          'desc_glucometer_step_1_connected' : 'Device Connected',
+
+          'label_glucometer_step_2' : 'Step 2 - Insert test strip',
+          'desc_glucometer_step_2' : 'If it\'s not responding, remove and reinsert',
+
+          'label_glucometer_step_3' : 'Step 3 - Insert blood sample',
+          'desc_glucometer_step_3' : 'Insert blood sample into the test strip properly.',
+          'label_error' : 'Error'
         },
         'bn_BD': {
           'greeting': 'হ্যালো',
@@ -968,9 +981,21 @@ class Languages extends Translations {
           'label_searching' : 'Searching',
           'label_start' : 'Start',
           'label_connecting' : 'Connecting',
+          'label_measuring' : 'Measuring',
           'label_disconnected' : 'Disconnected',
           'label_device_not_found' : 'Device not found',
           'error_device' : 'An error occurred. Please try again.',
+
+          'label_glucometer_step_1' : 'Step 1 - Connect Glucometer',
+          'desc_glucometer_step_1' : 'Connect your Glucometer to device',
+          'desc_glucometer_step_1_connected' : 'Device Connected',
+
+          'label_glucometer_step_2' : 'Step 2 - Insert test strip',
+          'desc_glucometer_step_2' : 'If it\'s not responding, remove and reinsert',
+
+          'label_glucometer_step_3' : 'Step 3 - Insert blood sample',
+          'desc_glucometer_step_3' : 'Insert blood sample into the test strip properly.',
+          'label_error' : 'Error'
         },
       };
 }

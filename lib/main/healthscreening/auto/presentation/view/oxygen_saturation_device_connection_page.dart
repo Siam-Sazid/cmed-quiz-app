@@ -38,13 +38,13 @@ class OxygenSaturationDeviceConnectionPage
                   child: Stack(
                     children: [
                       Visibility(
-                        visible: controller.screen_status.value ==
+                        visible: controller.screenStatus.value ==
                                 ScreenEnum.CONNECT.name ||
-                            controller.screen_status.value ==
+                            controller.screenStatus.value ==
                                 ScreenEnum.DEVICE_NOT_FOUND.name ||
-                            controller.screen_status.value ==
+                            controller.screenStatus.value ==
                                 ScreenEnum.CONNECTING.name ||
-                            controller.screen_status.value ==
+                            controller.screenStatus.value ==
                                 ScreenEnum.DISCONNECTED.name,
                         child: Expanded(
                           child: Center(
@@ -61,7 +61,7 @@ class OxygenSaturationDeviceConnectionPage
                         ),
                       ),
                       Visibility(
-                        visible: controller.screen_status.value ==
+                        visible: controller.screenStatus.value ==
                                 ScreenEnum.SEARCHING.name,
                         child: Expanded(
                           child: Center(
@@ -78,7 +78,7 @@ class OxygenSaturationDeviceConnectionPage
                         ),
                       ),
                       Visibility(
-                        visible: controller.screen_status.value ==
+                        visible: controller.screenStatus.value ==
                             ScreenEnum.CONNECTED.name,
                         child: Expanded(
                           child: Container(
@@ -121,7 +121,7 @@ class OxygenSaturationDeviceConnectionPage
                         ),
                       ),
                       Visibility(
-                        visible: controller.screen_status.value ==
+                        visible: controller.screenStatus.value ==
                             ScreenEnum.CONNECTED.name,
                         child: Expanded(
                           child: Container(
@@ -164,7 +164,7 @@ class OxygenSaturationDeviceConnectionPage
                         ),
                       ),
                       Visibility(
-                        visible: controller.screen_status.value ==
+                        visible: controller.screenStatus.value ==
                             ScreenEnum.MEASURING.name,
                         child: Column(
                           children: [
@@ -192,7 +192,7 @@ class OxygenSaturationDeviceConnectionPage
                                         'label_done'.tr,
                                             () => {
                                           controller.stopMeasurement(),
-                                          controller.screen_status.value = ScreenEnum.RESULT_FOUND.name
+                                          controller.screenStatus.value = ScreenEnum.RESULT_FOUND.name
                                         }),
                                   ),
                                 ),
@@ -202,7 +202,7 @@ class OxygenSaturationDeviceConnectionPage
                         ),
                       ),
                       Visibility(
-                        visible: controller.screen_status.value ==
+                        visible: controller.screenStatus.value ==
                             ScreenEnum.RESULT_FOUND.name,
                         child: Expanded(
                           child: Stack(
@@ -278,7 +278,7 @@ class OxygenSaturationDeviceConnectionPage
                                                 'no'.tr,
                                                 () => {
                                                   controller
-                                                          .screen_status.value =
+                                                          .screenStatus.value =
                                                       ScreenEnum.CONNECTED.name,
                                                 },
                                                 buttonBgColor: Colors.red,

@@ -17,7 +17,7 @@ class OxygenSaturationDeviceConnectionController extends IBaseController {
 
   var screeningReport = MeasurementDTO().obs;
 
-  final RxString screen_status = ScreenEnum.CONNECT.name.obs;
+  final RxString screenStatus = ScreenEnum.CONNECT.name.obs;
 
   final RxString buttonText = 'label_connect'.tr.obs;
 
@@ -26,7 +26,7 @@ class OxygenSaturationDeviceConnectionController extends IBaseController {
   OxygenSaturationDeviceConnectionController({required this.repository});
 
   Future<void> connect() async {
-    if (screen_status.value == ScreenEnum.CONNECTING.name) return;
+    if (screenStatus.value == ScreenEnum.CONNECTING.name) return;
 
     buttonText.value = 'label_searching'.tr;
 
@@ -34,16 +34,16 @@ class OxygenSaturationDeviceConnectionController extends IBaseController {
       debugPrint("contec_event -> $event");
       status.value = event.toString().split(":");
       if (status[0] == "CN_SEARCHING") {
-        screen_status.value = ScreenEnum.SEARCHING.name;
+        screenStatus.value = ScreenEnum.SEARCHING.name;
         buttonText.value = 'label_searching'.tr;
       } else if (status[0] == "CN_DEVICE_FOUND" ||
           status[0] == "CN_CONNECTED" ||
           status[0] == "CN_DISCOVER_SERVICES") {
-        screen_status.value = ScreenEnum.CONNECTING.name;
+        screenStatus.value = ScreenEnum.CONNECTING.name;
         buttonText.value = 'label_connecting'.tr;
       } else if (status[0] == "CN_SPO2_DATA") {
-        if (screen_status.value != ScreenEnum.MEASURING.name) {
-          screen_status.value = ScreenEnum.MEASURING.name;
+        if (screenStatus.value != ScreenEnum.MEASURING.name) {
+          screenStatus.value = ScreenEnum.MEASURING.name;
           isLoading.value = false;
         }
         if (status[1] != "-1") {
@@ -51,41 +51,25 @@ class OxygenSaturationDeviceConnectionController extends IBaseController {
           result.value = status[1];
         }
       } else if (status[0] == "CN_DISCONNECTED") {
-        screen_status.value = ScreenEnum.DISCONNECTED.name;
+        screenStatus.value = ScreenEnum.DISCONNECTED.name;
         buttonText.value = 'label_connect'.tr;
       } else if (status[0] == "noDeviceFound" ||
           status[0] == "bluetoothDisabled") {
-        screen_status.value = ScreenEnum.DEVICE_NOT_FOUND.name;
+        screenStatus.value = ScreenEnum.DEVICE_NOT_FOUND.name;
         buttonText.value = 'label_connect'.tr;
         // CMEDToastUtils.showErrorToast('label_device_not_found'.tr);
       } else if (status[0] == "CN_NOTIFY_SUCCESSFULLY") {
-        screen_status.value = ScreenEnum.CONNECTED.name;
+        screenStatus.value = ScreenEnum.CONNECTED.name;
       } else if (event == "error_gasing" &&
-          screen_status.value != ScreenEnum.CONNECTED.name) {
+          screenStatus.value != ScreenEnum.CONNECTED.name) {
         // disconnect();
         Future.delayed(const Duration(milliseconds: 100))
-            .then((value) => screen_status.value = ScreenEnum.CONNECTED.name);
+            .then((value) => screenStatus.value = ScreenEnum.CONNECTED.name);
         // TODO Handle error here.
       } else {
         // screen_status.value = ScreenEnum.ERROR.name;
       }
     });
-
-    // _contecSpO2Handler.pressure.listen((String event) {
-    //   if (screen_status.value != ScreenEnum.MEASURING.name) {
-    //     screen_status.value = ScreenEnum.MEASURING.name;
-    //     isLoading.value = false;
-    //   }
-    //   pressure.value = event;
-    // });
-
-    // Future.delayed(const Duration(milliseconds: 100)).then((value) {
-    //   result.value = "115:75:80".split(":");
-    //   Future.delayed(const Duration(milliseconds: 100))
-    //       .then((value) => screen_status.value = ScreenEnum.RESULT_FOUND.name);
-    // });
-    //
-    // return;
 
     await _cmedSpO2DevicesLib.connect();
   }
@@ -105,7 +89,7 @@ class OxygenSaturationDeviceConnectionController extends IBaseController {
   disconnect() {
     isLoading.value = false;
     _cmedSpO2DevicesLib.disconnect();
-    screen_status.value = ScreenEnum.DISCONNECTED.name;
+    screenStatus.value = ScreenEnum.DISCONNECTED.name;
   }
 
   void sendMeasurement() {

@@ -40,7 +40,7 @@ class CMEDDeviceConnectionView extends BaseStatelessWidget {
                                     child: Text(title,
                                         textAlign: TextAlign.center,
                                         style: const TextStyle(
-                                            fontSize: 18.0,
+                                            fontSize: 16.0,
                                             fontWeight: FontWeight.bold,
                                             color: CMEDColor.primaryColor)),
                                   )))

@@ -29,7 +29,7 @@ class ScreeningReportHomePage extends GetView<ScreeningReportHomeController> {
             ),
             ItemScreeringRecordHome(
               'label_measure_health_vitals'.tr,
-              "assets/images/measurement/store_health_records.svg",
+              "assets/images/measurement/measure_health_vitals.svg",
               subTitle: 'label_manually_enter_your_health_data'.tr,
               onClickAction: () => {
                 // debugPrint("ItemHealthRecordHome click"),
