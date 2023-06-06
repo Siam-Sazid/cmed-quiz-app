@@ -33,7 +33,7 @@ build:
     - flutter channel stable
     - flutter doctor
     - flutter pub get
-    - flutter build appbundle --release --target-platform android-arm,android-arm64,android-x64 --no-shrink --no-tree-shake-icons
+    - flutter build appbundle --release -t lib/env/main_staging.dart --target-platform android-arm,android-arm64,android-x64 --no-shrink --no-tree-shake-icons
 
   artifacts:
     paths:
