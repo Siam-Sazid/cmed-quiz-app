@@ -47,7 +47,7 @@ deploy:
     - export GOOGLE_APPLICATION_CREDENTIALS=/root/.gitlab-ci-token
     - mv build/app/outputs/bundle/release/app-release.aab build/app/outputs/bundle/release/${APP_NAME}.aab
     - RELEASE_NOTES=$(cat document/release-notes.txt)
-    - /usr/local/bin/firebase appdistribution:distribute build/app/outputs/bundle/release/${APP_NAME}.aab --app $SUSASTHO_ANDROID_APP_ID --release-notes "$RELEASE_NOTES" --testers susastho-testers
+    - /usr/local/bin/firebase appdistribution:distribute build/app/outputs/bundle/release/${APP_NAME}.aab --app $SUSASTHO_ANDROID_APP_ID --release-notes "$RELEASE_NOTES" --testers-group susastho-testers
   dependencies:
     - build
   only:
@@ -59,7 +59,7 @@ send_discord_message:
     - export DISCORD_WEBHOOK_URL="https://discord.com/api/webhooks/1115546643681521665/f3cRA76SsiWMB0nhXaDSrG9zsHVbwgptlLFn3_6a-h1yi1pQzgn4yxJ6pfbdirQDNZwg"
     - export BUILD_VERSION=$(cat build/app/outputs/bundle/release/app-release.aab | grep versionName | cut -d '"' -f 2)
     - export BUILD_MESSAGE="New build version $BUILD_VERSION has been released on Firebase!"
-    - 'curl -X POST -H "Content-Type: application/json" -d ''{"content": "$BUILD_MESSAGE"}'' $DISCORD_WEBHOOK_URL'
+    - 'curl -X POST -H "Content-Type: application/json" -d "{\"content\": \"$BUILD_MESSAGE\"}" $DISCORD_WEBHOOK_URL'
   dependencies:
     - deploy
   only:
