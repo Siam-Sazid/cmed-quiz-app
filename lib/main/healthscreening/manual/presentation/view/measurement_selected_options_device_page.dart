@@ -9,6 +9,7 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
 import '../../../../../widget/cmed_header_with_back.dart';
+import '../../../auto/presentation/view/ecg_device_connection_page.dart';
 import 'blood_glucose_select_time_period_page.dart';
 import 'bmi_input_page.dart';
 import 'bp_input_page.dart';
@@ -73,6 +74,14 @@ class MeasurementSelectedOptionsDevicePage
                           // debugPrint("ItemHealthRecordHome click"),
                       Get.toNamed(BmiHeightInputPage.PATH),
                         }),
+                ItemMeasurementCard(
+                  'label_ecg'.tr,
+                  "assets/images/measurement/ecg.svg",
+                  onClickAction: () => {
+                    debugPrint("ItemHealthRecordHome click"),
+                    Get.toNamed(EcgDeviceConnectionPage.PATH),
+                  },
+                ),
               ],
             ),
           ],

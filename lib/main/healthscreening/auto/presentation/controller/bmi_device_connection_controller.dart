@@ -104,13 +104,6 @@ class BmiDeviceConnectionController extends IBaseController {
     return text;
   }
 
-  startMeasurement() {
-    Future.delayed(const Duration(milliseconds: 200)).then((value) {
-      isLoading.value = true;
-      // _cmedBmiDevicesLib.();
-    });
-  }
-
   disconnect() {
     isLoading.value = false;
     _cmedBmiDevicesLib.disconnect();

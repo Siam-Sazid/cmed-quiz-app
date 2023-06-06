@@ -21,11 +21,13 @@ import 'package:cmed_user_app_flutter/main/healthscreening/auto/binding/blood_gl
 import 'package:cmed_user_app_flutter/main/healthscreening/auto/binding/bmi_auto_input_binding.dart';
 import 'package:cmed_user_app_flutter/main/healthscreening/auto/binding/bmi_device_connection_binding.dart';
 import 'package:cmed_user_app_flutter/main/healthscreening/auto/binding/bp_device_connection_binding.dart';
+import 'package:cmed_user_app_flutter/main/healthscreening/auto/binding/ecg_device_connection_binding.dart';
 import 'package:cmed_user_app_flutter/main/healthscreening/auto/binding/oxygen_saturation_device_connection_binding.dart';
 import 'package:cmed_user_app_flutter/main/healthscreening/auto/presentation/view/blood_glucose_auto_select_time_period_page.dart';
 import 'package:cmed_user_app_flutter/main/healthscreening/auto/presentation/view/blood_glucose_device_connection_page.dart';
 import 'package:cmed_user_app_flutter/main/healthscreening/auto/presentation/view/bmi_device_connection_page.dart';
 import 'package:cmed_user_app_flutter/main/healthscreening/auto/presentation/view/bp_device_connection_page.dart';
+import 'package:cmed_user_app_flutter/main/healthscreening/auto/presentation/view/ecg_device_connection_page.dart';
 import 'package:cmed_user_app_flutter/main/healthscreening/auto/presentation/view/oxygen_saturation_device_connection_page.dart';
 import 'package:cmed_user_app_flutter/main/image/full_image_binding.dart';
 import 'package:cmed_user_app_flutter/main/image/full_image_view.dart';
@@ -196,6 +198,10 @@ class AppRoutes {
         name: BpDeviceConnectionPage.PATH,
         binding: BpDeviceConnectionBinding(),
         page: () => BpDeviceConnectionPage()));
+    list.add(GetPage(
+        name: EcgDeviceConnectionPage.PATH,
+        binding: EcgDeviceConnectionBinding(),
+        page: () => EcgDeviceConnectionPage()));
     list.add(GetPage(
         name: BmiHeightInputPage.PATH,
         binding: BMIAutoInputBinding(),
