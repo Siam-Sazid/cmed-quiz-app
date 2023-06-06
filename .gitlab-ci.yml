@@ -58,9 +58,10 @@ send_discord_message:
   script:
     - export DISCORD_WEBHOOK_URL="https://discord.com/api/webhooks/1115546643681521665/f3cRA76SsiWMB0nhXaDSrG9zsHVbwgptlLFn3_6a-h1yi1pQzgn4yxJ6pfbdirQDNZwg"
     - export BUILD_VERSION=$(cat build/app/outputs/bundle/release/app-release.aab | grep versionName | cut -d '"' -f 2)
-    - export BUILD_MESSAGE="New build version $BUILD_VERSION has been released on Firebase!"
+    - export BUILD_MESSAGE="New build version $BUILD_VERSION has been released on Firebase! Click to join [Firebase App Distribution](https://appdistribution.firebase.dev/i/9aa9bd41c4576309)"
     - 'curl -X POST -H "Content-Type: application/json" -d "{\"content\": \"$BUILD_MESSAGE\"}" $DISCORD_WEBHOOK_URL'
   dependencies:
     - deploy
   only:
     - ci-cd
+
