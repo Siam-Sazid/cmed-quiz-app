@@ -2,8 +2,6 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:photo_view/photo_view.dart';
 
-import '../../../../utils/color_util.dart';
-
 class BkashAgreementDialog extends ModalRoute<void> {
   Function onPositiveAgreeClick;
   Function onNegativeAgreeClick;
@@ -144,7 +142,7 @@ class _BkashAgreementDialogContentState extends State<BkashAgreementDialogConten
                   child: Text('©2022 All rights reserved to bKash'),
                 ),
                 const SizedBox(height: 32,),
-                isProcessing ? const CircularProgressIndicator(color: CMEDColor.colorGreen,): const SizedBox()
+                isProcessing ? CircularProgressIndicator(): SizedBox()
               ],
             ),
           ),

@@ -207,7 +207,7 @@ class HomePage extends GetView<HomeController> {
                                               ?.hasKidneyDisease ??
                                           false),
                                       child: ItemHomeHeaderCard(
-                                        'label_ckd'.tr,
+                                        'label_chronic_kidney_disease'.tr,
                                         "assets/images/home/ic_home_ckd.svg",
                                         "assets/images/home/circle_for_profile.svg",
                                         subTitle: (controller
@@ -356,7 +356,7 @@ class HomePage extends GetView<HomeController> {
                                           Obx(() {
                                             return Visibility(
                                                 visible: controller.isPaymentProcessing.value || controller.isCallingADoctor.value,
-                                                child: const Center(child: CircularProgressIndicator(color: CMEDColor.colorGreen,))
+                                                child: const Center(child: CircularProgressIndicator())
                                             );
                                           }),
                                         ],
@@ -423,7 +423,7 @@ class HomePage extends GetView<HomeController> {
                                                     controller.isLoading.value,
                                                 child: const Center(
                                                     child:
-                                                        CircularProgressIndicator(color: CMEDColor.colorGreen,)));
+                                                        CircularProgressIndicator()));
                                           }),
                                         ],
                                       ),

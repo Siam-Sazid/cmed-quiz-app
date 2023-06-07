@@ -3,7 +3,6 @@ import 'dart:convert';
 import 'package:flutter/material.dart';
 import 'package:webview_flutter/webview_flutter.dart';
 
-import '../../../../utils/color_util.dart';
 import '../../domain/dto/bkash_payment_complete_response_dto.dart';
 
 class BkashMakePaymentWebviewDialog extends ModalRoute<void> {
@@ -119,7 +118,7 @@ class _BkashWebViewContentState extends State<BkashWebViewContent> {
                 }
               },
             ),
-            isProcessing ? const Center(child: CircularProgressIndicator(color: CMEDColor.colorGreen,)): Stack(),
+            isProcessing ? Center(child: CircularProgressIndicator()): Stack(),
           ],
         ),
       ),

@@ -77,7 +77,7 @@ class PaymentMethodDialogView extends GetView<HomeController> {
                 icon: const SizedBox(
                   height: 16.0,
                   width: 16.0,
-                  child: CircularProgressIndicator(color: CMEDColor.colorGreen,),
+                  child: CircularProgressIndicator(),
                 ),
               ),
 
