@@ -111,7 +111,7 @@ class OxygenSaturationInputPage extends GetView<OxygenSaturationController> {
                           return Visibility(
                               visible: controller.isLoading.value,
                               child:
-                              const Center(child: CircularProgressIndicator()));
+                              const Center(child: CircularProgressIndicator(color: CMEDColor.colorGreen,)));
                         }),
                       ],
                     ),

@@ -3,6 +3,7 @@ import 'package:cmed_user_app_flutter/main/familymember/managefamilymember/prese
 import 'package:cmed_user_app_flutter/main/familymember/managefamilymember/presentation/view/item_manage_family_member.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
+import '../../../../../utils/color_util.dart';
 import '../../../../../widget/cmed_header_with_back.dart';
 import '../../../../../widget/no_data_available.dart';
 import '../../../domain/dto/family_member_dto.dart';
@@ -43,7 +44,7 @@ class ManageFamilyMemberPage extends GetView<ManageFamilyMemberController> {
                         },
                       ),
                    ), ),
-                    Obx(() => Visibility(visible: controller.isLoading.value, child: const Center(child: CircularProgressIndicator()))),
+                    Obx(() => Visibility(visible: controller.isLoading.value, child: const Center(child: CircularProgressIndicator(color: CMEDColor.colorGreen,)))),
                   ]),
                 ),
               ),

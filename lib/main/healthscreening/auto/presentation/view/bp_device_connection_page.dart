@@ -22,7 +22,7 @@ class BpDeviceConnectionPage extends GetView<BpDeviceConnectionController> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      body: SafeArea(
+     /* body: SafeArea(
         child: Column(
           children: [
             CMEDHeaderWithBackWithOutUserName(
@@ -251,7 +251,7 @@ class BpDeviceConnectionPage extends GetView<BpDeviceConnectionController> {
                     return Visibility(
                         visible: controller.isLoading.value,
                         child: const Center(
-                            child: CircularProgressIndicator()));
+                            child: CircularProgressIndicator(color: CMEDColor.colorGreen,)));
                   }),
                   // Container(child: Text(""),),
                 ],
@@ -259,7 +259,7 @@ class BpDeviceConnectionPage extends GetView<BpDeviceConnectionController> {
             ))
           ],
         ),
-      ),
+      ),*/
     );
   }
 }

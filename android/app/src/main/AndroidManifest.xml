@@ -51,12 +51,13 @@
     </queries>
 
     <application
+        tools:replace="android:label,android:allowBackup"
         android:requestLegacyExternalStorage="true"
         android:icon="@mipmap/ic_launcher_round"
         android:roundIcon="@mipmap/ic_launcher_round"
+        android:allowBackup="true"
         android:label="SuSastho"
-        android:name="${applicationName}"
-        tools:replace="android:label">
+        android:name="${applicationName}">
         <activity
             android:configChanges="orientation|keyboardHidden|keyboard|screenSize|smallestScreenSize|locale|layoutDirection|fontScale|screenLayout|density|uiMode"
             android:exported="true"

@@ -237,7 +237,7 @@ class FamilyMemebrOtpVerificationCodePage
                               visible: controller.isLoading.value,
                               child: const Center(
                                   child:
-                                  CircularProgressIndicator()))),
+                                  CircularProgressIndicator(color: CMEDColor.colorGreen,)))),
                           Obx(
                             () {
                               return Visibility(

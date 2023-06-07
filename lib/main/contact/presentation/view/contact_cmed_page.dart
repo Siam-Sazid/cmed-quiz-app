@@ -6,6 +6,7 @@ import 'package:cmed_user_app_flutter/widget/cmed_white_elevated_button.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:get/get.dart';
+import '../../../../utils/color_util.dart';
 import '../../../../widget/cmed_header_with_back.dart';
 import '../../../../widget/otp/cmed_simple_header_with_back.dart';
 
@@ -101,7 +102,7 @@ class ContactCMEDPage extends GetView<ContactCMEDController> {
                         }))
                   ],
                 ),
-              ), Obx(() => Visibility(visible: controller.isLoading.value, child: const Center(child: CircularProgressIndicator()))),
+              ), Obx(() => Visibility(visible: controller.isLoading.value, child: const Center(child: CircularProgressIndicator(color: CMEDColor.colorGreen,)))),
               Card(
                 child: Padding(
                   padding: const EdgeInsets.symmetric(vertical: 16, horizontal: 12),

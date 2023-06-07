@@ -181,6 +181,15 @@ packages:
       url: "https://gitlab.com/mibnealam/cmed_health_flutter_devices_lib"
     source: git
     version: "1.0.0+1"
+  cmed_jitsi:
+    dependency: "direct main"
+    description:
+      path: "."
+      ref: main
+      resolved-ref: "6a560b847bca130794b75b2e6cf1c2bf0b01d66b"
+      url: "https://gitlab.com/ToufiqurTushar/cmed_jitsi"
+    source: git
+    version: "1.0.0"
   cmed_spo2_devices_lib:
     dependency: "direct main"
     description:

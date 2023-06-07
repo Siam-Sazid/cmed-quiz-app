@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
+import '../../../../utils/color_util.dart';
 import '../../../../widget/cmed_header_with_back.dart';
 import '../../../../widget/no_data_available.dart';
 import '../../domain/dto/notification_dto.dart';
@@ -55,7 +56,7 @@ class NotificationList extends GetView<NotificationListController> {
                       Visibility(
                           visible: controller.isLoading.value,
                           child:
-                          const Center(child: CircularProgressIndicator())),
+                          const Center(child: CircularProgressIndicator(color: CMEDColor.colorGreen,))),
                     ],
                   ),
                 ),

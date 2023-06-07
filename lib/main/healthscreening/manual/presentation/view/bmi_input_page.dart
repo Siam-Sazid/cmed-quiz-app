@@ -320,7 +320,7 @@ class BmiInputPage extends GetView<BmiInputController> {
                         return Visibility(
                             visible: controller.isLoading.value,
                             child:
-                            const Center(child: CircularProgressIndicator()));
+                            const Center(child: CircularProgressIndicator(color: CMEDColor.colorGreen,)));
                       }),
                     ],
                   ),

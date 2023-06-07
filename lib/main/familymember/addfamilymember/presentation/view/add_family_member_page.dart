@@ -192,7 +192,7 @@ class AddFamilyMemberPage extends GetView<AddFamilyMemberController> {
                                         centerImageUrl: 'assets/images/familymember/ic_family.svg', onPositiveButtonClick: () => {controller.getFamilyMemberOTP()});
                                   });
                                 }
-                                return Visibility(visible: controller.isLoadingForUser.value, child: const Center(child: CircularProgressIndicator()));
+                                return Visibility(visible: controller.isLoadingForUser.value, child: const Center(child: CircularProgressIndicator(color: CMEDColor.colorGreen,)));
                               }),
                               Obx(() {
                                 if (controller.isSuccess.value) {
@@ -206,7 +206,7 @@ class AddFamilyMemberPage extends GetView<AddFamilyMemberController> {
                                     });
                                   });
                                 }
-                                return Visibility(visible: controller.isLoading.value, child: const Center(child: CircularProgressIndicator()));
+                                return Visibility(visible: controller.isLoading.value, child: const Center(child: CircularProgressIndicator(color: CMEDColor.colorGreen,)));
                               }),
                             ],
                           ),

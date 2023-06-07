@@ -190,7 +190,7 @@ class AllergiesInputDialogView extends GetView<MedicalProfileController> {
             height: 16.0,
           ),
           Obx(() => Visibility(visible: controller.isLoading.value,
-              child: const Center(child: CircularProgressIndicator())
+              child: const Center(child: CircularProgressIndicator(color: CMEDColor.colorGreen,))
           )),
           Row(
             children: [
