@@ -10,7 +10,6 @@ import '../../../../../utils/text_utils.dart';
 import '../../../../../widget/cmed_primary_elevated_button.dart';
 import '../../../../../widget/device/cmed_measurement_button.dart';
 import '../../../../../widget/device/cmed_measurement_running_message.dart';
-import '../../../../healthrecord/presentation/view/screening_report_result_details.dart';
 import '../../screen_enum.dart';
 
 class EcgDeviceConnectionPage extends GetView<EcgDeviceConnectionController> {
@@ -42,8 +41,6 @@ class EcgDeviceConnectionPage extends GetView<EcgDeviceConnectionController> {
                             controller.screen_status.value ==
                                 ScreenEnum.DEVICE_NOT_FOUND.name ||
                             controller.screen_status.value ==
-                                ScreenEnum.CONNECTING.name ||
-                            controller.screen_status.value ==
                                 ScreenEnum.DISCONNECTED.name,
                         child: Expanded(
                           child: Center(
@@ -61,7 +58,8 @@ class EcgDeviceConnectionPage extends GetView<EcgDeviceConnectionController> {
                       ),
                       Visibility(
                         visible: controller.screen_status.value ==
-                            ScreenEnum.SEARCHING.name,
+                            ScreenEnum.SEARCHING.name || controller.screen_status.value ==
+                      ScreenEnum.CONNECTING.name,
                         child: Expanded(
                           child: Center(
                             child: Obx(
@@ -80,24 +78,41 @@ class EcgDeviceConnectionPage extends GetView<EcgDeviceConnectionController> {
                         child: Column(
                           children: [
                             Expanded(
-                              flex: 2,
+                                flex: 2,
                                 child: SizedBox(
                                   child: Container(
-                                    margin: const EdgeInsets.symmetric(horizontal: 12, vertical: 4),
+                                      margin: const EdgeInsets.symmetric(
+                                          horizontal: 12, vertical: 4),
                                       padding: const EdgeInsets.all(8),
                                       decoration: BoxDecoration(
-                                        color: CMEDColor.accentBackgroundColor,
-                                          borderRadius: BorderRadius.circular(16,)),
+                                          color:
+                                              CMEDColor.accentBackgroundColor,
+                                          borderRadius: BorderRadius.circular(
+                                            16,
+                                          )),
                                       child: ECGGraphView(
                                           onMapViewCreated: _onMapViewCreated,
                                           text: '${controller.reading}')),
                                 )),
                             Padding(
-                              padding: const EdgeInsets.symmetric(horizontal: 16.0),
-                              child: ClipRRect(borderRadius: BorderRadius.circular(16), child: LinearProgressIndicator(value: (double.parse(controller.progress.value)/38), minHeight: 6, color: CMEDColor.colorGreen, backgroundColor: CMEDColor.accentBackgroundColor,)),
+                              padding:
+                                  const EdgeInsets.symmetric(horizontal: 16.0),
+                              child: ClipRRect(
+                                  borderRadius: BorderRadius.circular(16),
+                                  child: LinearProgressIndicator(
+                                    value: (double.parse(
+                                            controller.progress.value) /
+                                        38),
+                                    minHeight: 6,
+                                    color: CMEDColor.colorGreen,
+                                    backgroundColor:
+                                        CMEDColor.accentBackgroundColor,
+                                  )),
                             ),
                             const Spacer(),
-                            const SizedBox(height: 30,),
+                            const SizedBox(
+                              height: 30,
+                            ),
                             Row(
                               mainAxisAlignment: MainAxisAlignment.center,
                               children: [
@@ -108,24 +123,28 @@ class EcgDeviceConnectionPage extends GetView<EcgDeviceConnectionController> {
                                       fontSize: 18,
                                       fontWeight: FontWeight.bold),
                                 ),
-                                const SizedBox(width: 48,),
+                                const SizedBox(
+                                  width: 48,
+                                ),
                                 Text(
                                   'unit_bpm'.tr,
                                   style: const TextStyle(
                                       color: CMEDColor.colorGreen,
-                                      fontSize: 18 ,
+                                      fontSize: 18,
                                       fontWeight: FontWeight.bold),
                                 ),
                               ],
                             ),
-                            const SizedBox(height: 16,),
+                            const SizedBox(
+                              height: 16,
+                            ),
                             Center(
                               child: Text(
-                            controller.reading.value,
-                            style: const TextStyle(
-                                color: CMEDColor.colorGreen,
-                                fontSize: 42,
-                                fontWeight: FontWeight.bold),
+                                controller.reading.value,
+                                style: const TextStyle(
+                                    color: CMEDColor.colorGreen,
+                                    fontSize: 42,
+                                    fontWeight: FontWeight.bold),
                               ),
                             ),
                             const Spacer(),
@@ -215,7 +234,7 @@ class EcgDeviceConnectionPage extends GetView<EcgDeviceConnectionController> {
                                                 () => {
                                                   controller
                                                           .screen_status.value =
-                                                      ScreenEnum.MEASURING.name,
+                                                      ScreenEnum.CONNECT.name,
                                                 },
                                                 buttonBgColor: Colors.red,
                                                 fontSize: 14,

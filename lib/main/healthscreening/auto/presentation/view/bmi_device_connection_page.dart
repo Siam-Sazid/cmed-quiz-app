@@ -1,6 +1,7 @@
 import 'package:cmed_user_app_flutter/main/healthscreening/auto/presentation/controller/bmi_device_connection_controller.dart';
 import 'package:cmed_user_app_flutter/widget/cmed_header_with_back_without_username.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_svg/flutter_svg.dart';
 import 'package:get/get.dart';
 
 import '../../../../../utils/color_util.dart';
@@ -90,10 +91,11 @@ class BmiDeviceConnectionPage extends GetView<BmiDeviceConnectionController> {
                                     fontWeight: FontWeight.bold),
                               ),
                             )),
+                            SvgPicture.asset("assets/images/device/img_bmi_first.svg"),
                             Padding(
                               padding: const EdgeInsets.all(8.0),
                               child: CMEDMeasurementRunningMessage(
-                                  'Please wait while taking measurement'),
+                                  'Place the device on an even horizontal place'),
                             ),
                             Row(
                               children: [

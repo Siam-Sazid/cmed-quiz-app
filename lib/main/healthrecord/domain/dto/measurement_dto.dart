@@ -822,7 +822,7 @@ class Ecgval {
   String? qt;
   String? qtc;
   String? sns;
-  bool suspectedflag = false;
+  String? suspectedflag;
 
   Ecgval(
       {this.breath,
@@ -840,7 +840,7 @@ class Ecgval {
         this.qt,
         this.qtc,
         this.sns,
-        this.suspectedflag = false});
+        this.suspectedflag});
 
   Ecgval.fromJson(Map<String, dynamic> json) {
     breath = json['breath'];
