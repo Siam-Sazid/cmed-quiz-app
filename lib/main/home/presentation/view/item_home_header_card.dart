@@ -61,6 +61,7 @@ class _ItemHomeHeaderCardState extends State<ItemHomeHeaderCard> {
                 Padding(
                   padding: const EdgeInsets.symmetric(horizontal: 5.0),
                   child: Text(widget.label ?? "",
+                      maxLines: 2,
                       style: const TextStyle(
                           fontSize: 12, color: CMEDColor.blackColor)),
                 ),
@@ -76,7 +77,7 @@ class _ItemHomeHeaderCardState extends State<ItemHomeHeaderCard> {
                           color: CMEDColor.blackColor)),
                 ),
                 const SizedBox(
-                  height: 8,
+                  height: 4,
                 ),
               ],
             ),

@@ -144,7 +144,7 @@ class PrescriptionList extends GetView<PrescriptionListController> {
                       Visibility(
                           visible: controller.isLoading.value,
                           child:
-                              const Center(child: CircularProgressIndicator())),
+                              const Center(child: CircularProgressIndicator(color: CMEDColor.colorGreen,))),
                     ],
                   ),
                 ),

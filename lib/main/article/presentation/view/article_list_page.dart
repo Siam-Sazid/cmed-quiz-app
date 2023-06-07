@@ -3,6 +3,7 @@ import 'package:cmed_user_app_flutter/main/article/presentation/view/item_articl
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
+import '../../../../utils/color_util.dart';
 import '../../../../widget/cmed_header_with_back_without_username.dart';
 import '../../../../widget/no_data_available.dart';
 
@@ -48,7 +49,7 @@ class ArticleListPage extends GetView<ArticleListController> {
                       Visibility(
                           visible: controller.isLoading.value,
                           child:
-                          const Center(child: CircularProgressIndicator())),
+                          const Center(child: CircularProgressIndicator(color: CMEDColor.colorGreen,))),
                     ],
                   ),
                 ),

@@ -207,7 +207,7 @@ class HomePage extends GetView<HomeController> {
                                               ?.hasKidneyDisease ??
                                           false),
                                       child: ItemHomeHeaderCard(
-                                        'label_ckd'.tr,
+                                        'label_chronic_kidney_disease'.tr,
                                         "assets/images/home/ic_home_ckd.svg",
                                         "assets/images/home/circle_for_profile.svg",
                                         subTitle: (controller

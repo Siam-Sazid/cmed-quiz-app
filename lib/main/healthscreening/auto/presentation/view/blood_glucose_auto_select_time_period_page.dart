@@ -1,9 +1,7 @@
-
 import 'package:cmed_user_app_flutter/main/masterdata/domain/dto/master_data_dto.dart';
 import 'package:cmed_user_app_flutter/utils/date_utils.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-
 
 import '../../../../../utils/color_util.dart';
 import '../../../../../utils/text_utils.dart';
@@ -12,7 +10,6 @@ import '../../../../../widget/cmed_dropdown_view.dart';
 import '../../../../../widget/cmed_header_with_back.dart';
 import '../../../../../widget/cmed_white_elevated_button.dart';
 import '../../../manual/measurementconstants.dart';
-import '../../../manual/presentation/view/blood_glucose_input_page.dart';
 import '../controller/blood_glucose_auto_select_time_period_controller.dart';
 import 'blood_glucose_device_connection_page.dart';
 
@@ -86,19 +83,15 @@ class BloodGlucoseAutoSelectTimePeriodPage
                     child: CMEDWhiteElevatedButton(
                       'label_next'.tr,
                       () => {
-
                         if (controller.selectedItem.value.id != null)
                           {
-
-                            Get.toNamed(BloodGlucoseDeviceConnectionPage.PATH)
-
-                            /*Get.offNamed(BloodGlucoseInputPage.PATH,
+                            Get.toNamed(BloodGlucoseDeviceConnectionPage.PATH,
                                 arguments: [
                                   {
                                     MeasurementConstant.GLUCOSE_TIME_PERIOD:
                                         controller.selectedItem.value
                                   }
-                                ]),*/
+                                ]),
                           }
                         else
                           {

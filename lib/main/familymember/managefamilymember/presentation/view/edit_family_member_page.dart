@@ -359,7 +359,7 @@ class EditFamilyMemberPage extends GetView<EditFamilyMemberController> {
                               Get.back(result: true);
                             });
                           }
-                          return Visibility(visible: controller.isLoading.value, child: const Center(child: CircularProgressIndicator()));
+                          return Visibility(visible: controller.isLoading.value, child: const Center(child: CircularProgressIndicator(color: CMEDColor.colorGreen,)));
                         }),
                       ],
                     ),

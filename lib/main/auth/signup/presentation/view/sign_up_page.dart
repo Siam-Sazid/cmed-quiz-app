@@ -468,7 +468,7 @@ class SignUpPage extends GetView<SignUpController> {
                                           visible: controller.isLoading.value,
                                           child: const Center(
                                               child:
-                                                  CircularProgressIndicator()));
+                                                  CircularProgressIndicator(color: CMEDColor.colorGreen,)));
                                     }),
                                   ],
                                 ),

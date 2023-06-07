@@ -5,6 +5,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_pdfview/flutter_pdfview.dart';
 import 'package:get/get.dart';
 
+import '../../../../utils/color_util.dart';
 import '../../../../widget/cmed_header_with_back.dart';
 import '../../../../widget/no_data_available_without_expanded.dart';
 import '../controller/prescription_details_controller.dart';
@@ -52,7 +53,7 @@ class PrescriptionDetails extends GetView<PrescriptionDetailsController> {
                       )),
                 ),
                 Obx(
-                  () => Visibility(visible: controller.isLoading.value, child: const CircularProgressIndicator()),
+                  () => Visibility(visible: controller.isLoading.value, child: const CircularProgressIndicator(color: CMEDColor.colorGreen,)),
                 ),
                 Obx(() => Visibility(visible: controller.noDataAvailable.value, child: NoDataViewWithoutExpanded(),)),
 

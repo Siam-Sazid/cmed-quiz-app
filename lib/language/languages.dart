@@ -222,6 +222,7 @@ class Languages extends Translations {
           'label_healthy_lifestyle': 'Healthy Life Style',
           'label_ambulance': 'Ambulance',
           'label_store_health_record': 'Store Health Record',
+          'label_measure_health_vitals': 'Measure Health Vitals',
           'label_manually_enter_your_health_data':
               'Manually enter your health data',
           'label_referral_id': 'Referral ID',
@@ -362,6 +363,7 @@ class Languages extends Translations {
           'label_systolic': 'Systolic',
           'label_diastolic': 'Diastolic',
           'label_pulse': 'Pulse',
+          'unit_bpm': 'Bpm',
           'label_blood_pressure': 'Blood Pressure',
           'label_bmi': 'BMI',
           'label_body_temp': 'Body Temp.',
@@ -453,6 +455,7 @@ class Languages extends Translations {
           'label_type_dose': 'Type Dose',
           'label_duration': 'Duration',
           'label_hypertensive': 'Hypertensive',
+          'label_kidney_disease': 'Kidney Disease',
           'label_chronic_kidney_disease': 'Chronic Kidney Disease',
           'label_pregnant': 'Pregnant',
           'label_lmp': 'LMP',
@@ -491,6 +494,27 @@ class Languages extends Translations {
           'message_telemedicine_refer_successful': 'Telemedicine request is successful. Doctor will call you',
           'message_telemedicine_refer_pending': 'Telemedicine request already sent. Doctor will call you',
 
+          'label_connecting_device' : 'Connecting Device',
+          'label_connect' : 'Connect',
+          'label_searching' : 'Searching',
+          'label_start' : 'Start',
+          'label_connecting' : 'Connecting',
+          'label_measuring' : 'Measuring',
+          'label_disconnected' : 'Disconnected',
+          'label_device_not_found' : 'Device not found',
+          'error_device' : 'An error occurred. Please try again.',
+
+
+          'label_glucometer_step_1' : 'Step 1 - Connect Glucometer',
+          'desc_glucometer_step_1' : 'Connect your Glucometer to device',
+          'desc_glucometer_step_1_connected' : 'Device Connected',
+
+          'label_glucometer_step_2' : 'Step 2 - Insert test strip',
+          'desc_glucometer_step_2' : 'If it\'s not responding, remove and reinsert',
+
+          'label_glucometer_step_3' : 'Step 3 - Insert blood sample',
+          'desc_glucometer_step_3' : 'Insert blood sample into the test strip properly.',
+          'label_error' : 'Error',
         },
         'bn_BD': {
           'greeting': 'হ্যালো',
@@ -711,6 +735,7 @@ class Languages extends Translations {
           'label_healthy': 'স্বাস্থ্যকর',
           'label_ambulance': 'অ্যাম্বুল্যান্স',
           'label_store_health_record': 'স্বাস্থ্য তথ্য জমা করুন',
+          'label_measure_health_vitals': 'স্বাস্থ্য তথ্য রেকর্ড করুন ',
           'label_manually_enter_your_health_data':
               'ম্যানুয়ালি আপনার স্বাস্থ্য তথ্য প্রদান করুন',
           'label_referral_id': 'রেফারাল আইডি',
@@ -856,6 +881,7 @@ class Languages extends Translations {
           'label_systolic': 'সিস্টোলিক',
           'label_diastolic': 'ডায়াস্টলিক',
           'label_pulse': 'পাল্‌স',
+          'unit_bpm': 'Bpm',
           'label_blood_pressure': 'ব্লাড প্রেশার',
           'label_bmi': 'বিএমআই',
           'label_body_temp': 'বডি টেম্পারেচার',
@@ -968,6 +994,7 @@ class Languages extends Translations {
           'error_select_disability': 'ডিজিবিলিটি সিলেক্ট করুন',
           'label_add_more': 'আরো যোগ করুন',
           'error_select_disibility': 'ডিজিবিলিটি সিলেক্ট করুন',
+          'label_connecting_device' : 'কানেক্ট ডিভাইস',
 
           'desc_warning_bkash': 'by enabling the direct charge payment option, you are providing consent to add (bind) your bkash account to this merchant platform. after adding (binding) your bkash account, for any subsequent purchase of any product and/or service from this merchant, bkash will automatically deduct the payment amount from your bkash account and transfer it to the merchant as per the merchant’s request and subject to availability of fund in your bkash account.',
           'helpline_bkash': '16247',
@@ -986,6 +1013,25 @@ class Languages extends Translations {
           'message_telemedicine_refer_successful': 'Telemedicine request is successful. Doctor will call you',
           'message_telemedicine_refer_pending': 'Telemedicine request already sent. Doctor will call you',
 
+          'label_connect' : 'কানেক্ট',
+          'label_searching' : 'Searching',
+          'label_start' : 'Start',
+          'label_connecting' : 'Connecting',
+          'label_measuring' : 'Measuring',
+          'label_disconnected' : 'Disconnected',
+          'label_device_not_found' : 'Device not found',
+          'error_device' : 'An error occurred. Please try again.',
+
+          'label_glucometer_step_1' : 'Step 1 - Connect Glucometer',
+          'desc_glucometer_step_1' : 'Connect your Glucometer to device',
+          'desc_glucometer_step_1_connected' : 'Device Connected',
+
+          'label_glucometer_step_2' : 'Step 2 - Insert test strip',
+          'desc_glucometer_step_2' : 'If it\'s not responding, remove and reinsert',
+
+          'label_glucometer_step_3' : 'Step 3 - Insert blood sample',
+          'desc_glucometer_step_3' : 'Insert blood sample into the test strip properly.',
+          'label_error' : 'Error',
         },
       };
 }

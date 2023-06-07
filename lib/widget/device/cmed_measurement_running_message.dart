@@ -22,17 +22,22 @@ class _CMEDMeasurementRunningMessage
         children: [
           Padding(
             padding: const EdgeInsets.all(16.0),
-            child: RotationTransition(
-              turns: CurvedAnimation(
-                  parent: AnimationController(
-                      duration: const Duration(seconds: 5), vsync: this)
-                    ..repeat(reverse: false),
-                  curve: Curves.easeInOut),
-              child: SvgPicture.asset(
-                "assets/images/common/ic_pending.svg",
-                width: 48,
-              ),
-            ),
+            child: SvgPicture.asset(
+              "assets/images/common/ic_pending.svg",
+              width: 48,
+            )
+
+            // RotationTransition(
+            //   turns: CurvedAnimation(
+            //       parent: AnimationController(
+            //           duration: const Duration(seconds: 5), vsync: this)
+            //         ..repeat(reverse: false),
+            //       curve: Curves.easeInOut),
+            //   child: SvgPicture.asset(
+            //     "assets/images/common/ic_pending.svg",
+            //     width: 48,
+            //   ),
+            // ),
           ),
           Expanded(
             child: Padding(
