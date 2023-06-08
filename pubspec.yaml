@@ -13,23 +13,23 @@ dependencies:
   cached_network_image: ^3.2.1
   cmed_health_flutter_devices_lib:
     git:
-      url: git@gitlab.com:mibnealam/cmed_health_flutter_devices_lib
+      url: https://gitlab.com/mibnealam/cmed_health_flutter_devices_lib
       ref: stable
   cmed_spo2_devices_lib:
     git:
-      url: git@gitlab.com:mibnealam/cmed_spo2_devices_lib.git
+      url: https://gitlab.com/mibnealam/cmed_spo2_devices_lib.git
       ref: dev
   cmed_bmi_devices_lib:
     git:
-      url: git@gitlab.com:mibnealam/cmed_bmi_devices_lib.git
+      url: https://gitlab.com/mibnealam/cmed_bmi_devices_lib.git
       ref: dev
   cmed_blood_glucose_devices_lib:
     git:
-      url: git@gitlab.com:mibnealam/cmed_blood_glucose_devices_lib.git
+      url: https://gitlab.com/mibnealam/cmed_blood_glucose_devices_lib.git
       ref: dev
   cmed_ecg_devices_lib:
     git:
-      url: git@gitlab.com:mibnealam/cmed_ecg_devices_lib.git
+      url: https://gitlab.com/mibnealam/cmed_ecg_devices_lib.git
       ref: dev
 
   cupertino_icons: ^1.0.2
