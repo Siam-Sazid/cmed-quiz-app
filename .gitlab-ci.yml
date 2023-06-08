@@ -35,7 +35,7 @@ build:
     - echo "Authenticating with GitLab"
     - export GIT_ASKPASS="echo"
     - git config --global credential.helper store
-    - echo -e "url=https://$GITLAB_USERNAME:$GITLAB_DEPLOY_PASSWORD@gitlab.com\nprotocol=https\nhost=gitlab.com" | git credential approve
+    - echo -e "url=https://$GITLAB_USERNAME:$GITLAB_DEPLOY_TOKEN@gitlab.com\nprotocol=https\nhost=gitlab.com" | git credential approve
     - echo "Logged in with GitLab credentials"
     - flutter pub cache clean
     - flutter pub get
