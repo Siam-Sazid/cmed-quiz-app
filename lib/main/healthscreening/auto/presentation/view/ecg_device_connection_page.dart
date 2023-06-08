@@ -42,16 +42,14 @@ class EcgDeviceConnectionPage extends GetView<EcgDeviceConnectionController> {
                                 ScreenEnum.DEVICE_NOT_FOUND.name ||
                             controller.screen_status.value ==
                                 ScreenEnum.DISCONNECTED.name,
-                        child: Expanded(
-                          child: Center(
-                            child: Obx(
-                              () => CMEDDeviceConnectionButton(
-                                controller.buttonText.value,
-                                Icons.bluetooth,
-                                () {
-                                  controller.connect();
-                                },
-                              ),
+                        child: Center(
+                          child: Obx(
+                            () => CMEDDeviceConnectionButton(
+                              controller.buttonText.value,
+                              Icons.bluetooth,
+                              () {
+                                controller.connect();
+                              },
                             ),
                           ),
                         ),
@@ -60,14 +58,12 @@ class EcgDeviceConnectionPage extends GetView<EcgDeviceConnectionController> {
                         visible: controller.screen_status.value ==
                             ScreenEnum.SEARCHING.name || controller.screen_status.value ==
                       ScreenEnum.CONNECTING.name,
-                        child: Expanded(
-                          child: Center(
-                            child: Obx(
-                              () => CMEDDeviceConnectionButton(
-                                controller.buttonText.value,
-                                Icons.bluetooth,
-                                () {},
-                              ),
+                        child: Center(
+                          child: Obx(
+                            () => CMEDDeviceConnectionButton(
+                              controller.buttonText.value,
+                              Icons.bluetooth,
+                              () {},
                             ),
                           ),
                         ),
@@ -77,23 +73,22 @@ class EcgDeviceConnectionPage extends GetView<EcgDeviceConnectionController> {
                             ScreenEnum.CONNECTED.name,
                         child: Column(
                           children: [
-                            Expanded(
-                                flex: 2,
-                                child: SizedBox(
-                                  child: Container(
-                                      margin: const EdgeInsets.symmetric(
-                                          horizontal: 12, vertical: 4),
-                                      padding: const EdgeInsets.all(8),
-                                      decoration: BoxDecoration(
-                                          color:
-                                              CMEDColor.accentBackgroundColor,
-                                          borderRadius: BorderRadius.circular(
-                                            16,
-                                          )),
-                                      child: ECGGraphView(
-                                          onMapViewCreated: _onMapViewCreated,
-                                          text: '${controller.reading}')),
-                                )),
+                            SizedBox(
+                              height: 240,
+                              child: Container(
+                                  margin: const EdgeInsets.symmetric(
+                                      horizontal: 12, vertical: 4),
+                                  padding: const EdgeInsets.all(8),
+                                  decoration: BoxDecoration(
+                                      color:
+                                          CMEDColor.accentBackgroundColor,
+                                      borderRadius: BorderRadius.circular(
+                                        16,
+                                      )),
+                                  child: ECGGraphView(
+                                      onMapViewCreated: _onMapViewCreated,
+                                      text: '${controller.reading}')),
+                            ),
                             Padding(
                               padding:
                                   const EdgeInsets.symmetric(horizontal: 16.0),
@@ -159,101 +154,99 @@ class EcgDeviceConnectionPage extends GetView<EcgDeviceConnectionController> {
                       Visibility(
                         visible: controller.screen_status.value ==
                             ScreenEnum.RESULT_FOUND.name,
-                        child: Expanded(
-                          child: Stack(
-                            children: [
-                              Column(
-                                children: [
-                                  Expanded(child: Container()),
-                                  Padding(
-                                    padding: const EdgeInsets.all(8.0),
-                                    child: CMEDMeasurementRunningMessage(
-                                        'Please wait while taking measurement'),
-                                  )
-                                ],
+                        child: Stack(
+                          children: [
+                            Column(
+                              children: [
+                                const Spacer(),
+                                Padding(
+                                  padding: const EdgeInsets.all(8.0),
+                                  child: CMEDMeasurementRunningMessage(
+                                      'Please wait while taking measurement'),
+                                )
+                              ],
+                            ),
+                            Expanded(
+                                child: Container(
+                              decoration: BoxDecoration(
+                                color: CMEDColor.blackColor.withAlpha(70),
                               ),
-                              Expanded(
-                                  child: Container(
-                                decoration: BoxDecoration(
-                                  color: CMEDColor.blackColor.withAlpha(70),
-                                ),
-                              )),
-                              Align(
-                                alignment: Alignment.center,
-                                child: SizedBox(
-                                  width: 320,
-                                  height: 220,
-                                  child: Card(
-                                    child: Column(
-                                      mainAxisAlignment:
-                                          MainAxisAlignment.center,
-                                      children: [
-                                        Text(
-                                          'label_measurement_store_warning'.tr,
-                                          textAlign: TextAlign.center,
-                                          style:
-                                              CMEDTextUtils.alertTitleTextStyle,
-                                        ),
-                                        const SizedBox(
-                                          height: 8,
-                                        ),
-                                        Text(
-                                          controller.getInputText(),
-                                          textAlign: TextAlign.center,
-                                        ),
-                                        const SizedBox(
-                                          height: 16,
-                                        ),
-                                        Row(
-                                          crossAxisAlignment:
-                                              CrossAxisAlignment.center,
-                                          mainAxisAlignment:
-                                              MainAxisAlignment.center,
-                                          children: [
-                                            const SizedBox(
-                                              width: 10,
+                            )),
+                            Align(
+                              alignment: Alignment.center,
+                              child: SizedBox(
+                                width: 320,
+                                height: 220,
+                                child: Card(
+                                  child: Column(
+                                    mainAxisAlignment:
+                                        MainAxisAlignment.center,
+                                    children: [
+                                      Text(
+                                        'label_measurement_store_warning'.tr,
+                                        textAlign: TextAlign.center,
+                                        style:
+                                            CMEDTextUtils.alertTitleTextStyle,
+                                      ),
+                                      const SizedBox(
+                                        height: 8,
+                                      ),
+                                      Text(
+                                        controller.getInputText(),
+                                        textAlign: TextAlign.center,
+                                      ),
+                                      const SizedBox(
+                                        height: 16,
+                                      ),
+                                      Row(
+                                        crossAxisAlignment:
+                                            CrossAxisAlignment.center,
+                                        mainAxisAlignment:
+                                            MainAxisAlignment.center,
+                                        children: [
+                                          const SizedBox(
+                                            width: 10,
+                                          ),
+                                          Expanded(
+                                            child: CMEDPrimaryElevatedButton(
+                                              'yes'.tr,
+                                              () => {
+                                                controller.sendMeasurement()
+                                              },
+                                              buttonBgColor: Colors.green,
+                                              fontSize: 14,
+                                              fontWeight: FontWeight.bold,
+                                              height: 42,
                                             ),
-                                            Expanded(
-                                              child: CMEDPrimaryElevatedButton(
-                                                'yes'.tr,
-                                                () => {
-                                                  controller.sendMeasurement()
-                                                },
-                                                buttonBgColor: Colors.green,
-                                                fontSize: 14,
-                                                fontWeight: FontWeight.bold,
-                                                height: 42,
-                                              ),
+                                          ),
+                                          const SizedBox(
+                                            width: 10,
+                                          ),
+                                          Expanded(
+                                            child: CMEDPrimaryElevatedButton(
+                                              'no'.tr,
+                                              () => {
+                                                controller
+                                                        .screen_status.value =
+                                                    ScreenEnum.CONNECT.name,
+                                              },
+                                              buttonBgColor: Colors.red,
+                                              fontSize: 14,
+                                              fontWeight: FontWeight.bold,
+                                              height: 42,
                                             ),
-                                            const SizedBox(
-                                              width: 10,
-                                            ),
-                                            Expanded(
-                                              child: CMEDPrimaryElevatedButton(
-                                                'no'.tr,
-                                                () => {
-                                                  controller
-                                                          .screen_status.value =
-                                                      ScreenEnum.CONNECT.name,
-                                                },
-                                                buttonBgColor: Colors.red,
-                                                fontSize: 14,
-                                                fontWeight: FontWeight.bold,
-                                                height: 42,
-                                              ),
-                                            ),
-                                            const SizedBox(
-                                              width: 10,
-                                            ),
-                                          ],
-                                        ),
-                                      ],
-                                    ),
+                                          ),
+                                          const SizedBox(
+                                            width: 10,
+                                          ),
+                                        ],
+                                      ),
+                                    ],
                                   ),
                                 ),
                               ),
-                            ],
-                          ),
+                            ),
+                          ],
                         ),
                       ),
                       Obx(() {

@@ -31,6 +31,7 @@ dependencies:
     git:
       url: https://gitlab.com/mibnealam/cmed_ecg_devices_lib.git
       ref: dev
+
   cupertino_icons: ^1.0.2
   date_format: ^2.0.6
   device_info_plus: ^9.0.2
@@ -39,7 +40,7 @@ dependencies:
   file: ^6.1.4
   file_picker:
   firebase_core: ^2.9.0
-  firebase_messaging: ^14.4.0
+  firebase_messaging: ^14.6.2
   flutter:
     sdk: flutter
   flutter_cupertino_date_picker_fork: ^1.0.6

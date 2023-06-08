@@ -1,4 +1,15 @@
 PODS:
+  - cmed_blood_glucose_devices_lib (0.0.1):
+    - Flutter
+  - cmed_bmi_devices_lib (0.0.1):
+    - Flutter
+  - cmed_ecg_devices_lib (0.0.1):
+    - Flutter
+  - cmed_jitsi (0.0.1):
+    - Flutter
+    - JitsiMeetSDK (= 8.1.0)
+  - cmed_spo2_devices_lib (0.0.1):
+    - Flutter
   - connectivity_plus (0.0.1):
     - Flutter
     - ReachabilitySwift
@@ -43,10 +54,10 @@ PODS:
   - Firebase/Messaging (10.9.0):
     - Firebase/CoreOnly
     - FirebaseMessaging (~> 10.9.0)
-  - firebase_core (2.13.0):
+  - firebase_core (2.13.1):
     - Firebase/CoreOnly (= 10.9.0)
     - Flutter
-  - firebase_messaging (14.6.1):
+  - firebase_messaging (14.6.2):
     - Firebase/Messaging (= 10.9.0)
     - firebase_core
     - Flutter
@@ -95,6 +106,8 @@ PODS:
   - FMDB (2.7.5):
     - FMDB/standard (= 2.7.5)
   - FMDB/standard (2.7.5)
+  - Giphy (2.1.20):
+    - libwebp
   - GoogleDataTransport (9.2.3):
     - GoogleUtilities/Environment (~> 7.7)
     - nanopb (< 2.30910.0, >= 2.30908.0)
@@ -118,6 +131,19 @@ PODS:
     - GoogleUtilities/Logger
   - image_picker_ios (0.0.1):
     - Flutter
+  - JitsiMeetSDK (8.1.0):
+    - Giphy (= 2.1.20)
+    - JitsiWebRTC (~> 111.0)
+  - JitsiWebRTC (111.0.2)
+  - libwebp (1.2.4):
+    - libwebp/demux (= 1.2.4)
+    - libwebp/mux (= 1.2.4)
+    - libwebp/webp (= 1.2.4)
+  - libwebp/demux (1.2.4):
+    - libwebp/webp
+  - libwebp/mux (1.2.4):
+    - libwebp/demux
+  - libwebp/webp (1.2.4)
   - nanopb (2.30909.0):
     - nanopb/decode (= 2.30909.0)
     - nanopb/encode (= 2.30909.0)
@@ -149,6 +175,11 @@ PODS:
     - Flutter
 
 DEPENDENCIES:
+  - cmed_blood_glucose_devices_lib (from `.symlinks/plugins/cmed_blood_glucose_devices_lib/ios`)
+  - cmed_bmi_devices_lib (from `.symlinks/plugins/cmed_bmi_devices_lib/ios`)
+  - cmed_ecg_devices_lib (from `.symlinks/plugins/cmed_ecg_devices_lib/ios`)
+  - cmed_jitsi (from `.symlinks/plugins/cmed_jitsi/ios`)
+  - cmed_spo2_devices_lib (from `.symlinks/plugins/cmed_spo2_devices_lib/ios`)
   - connectivity_plus (from `.symlinks/plugins/connectivity_plus/ios`)
   - device_info_plus (from `.symlinks/plugins/device_info_plus/ios`)
   - file_picker (from `.symlinks/plugins/file_picker/ios`)
@@ -165,7 +196,7 @@ DEPENDENCIES:
   - fluttertoast (from `.symlinks/plugins/fluttertoast/ios`)
   - image_picker_ios (from `.symlinks/plugins/image_picker_ios/ios`)
   - package_info_plus (from `.symlinks/plugins/package_info_plus/ios`)
-  - path_provider_foundation (from `.symlinks/plugins/path_provider_foundation/ios`)
+  - path_provider_foundation (from `.symlinks/plugins/path_provider_foundation/darwin`)
   - permission_handler_apple (from `.symlinks/plugins/permission_handler_apple/ios`)
   - share_plus (from `.symlinks/plugins/share_plus/ios`)
   - sqflite (from `.symlinks/plugins/sqflite/ios`)
@@ -182,8 +213,12 @@ SPEC REPOS:
     - FirebaseInstallations
     - FirebaseMessaging
     - FMDB
+    - Giphy
     - GoogleDataTransport
     - GoogleUtilities
+    - JitsiMeetSDK
+    - JitsiWebRTC
+    - libwebp
     - nanopb
     - PromisesObjC
     - Protobuf
@@ -193,6 +228,16 @@ SPEC REPOS:
     - Toast
 
 EXTERNAL SOURCES:
+  cmed_blood_glucose_devices_lib:
+    :path: ".symlinks/plugins/cmed_blood_glucose_devices_lib/ios"
+  cmed_bmi_devices_lib:
+    :path: ".symlinks/plugins/cmed_bmi_devices_lib/ios"
+  cmed_ecg_devices_lib:
+    :path: ".symlinks/plugins/cmed_ecg_devices_lib/ios"
+  cmed_jitsi:
+    :path: ".symlinks/plugins/cmed_jitsi/ios"
+  cmed_spo2_devices_lib:
+    :path: ".symlinks/plugins/cmed_spo2_devices_lib/ios"
   connectivity_plus:
     :path: ".symlinks/plugins/connectivity_plus/ios"
   device_info_plus:
@@ -226,7 +271,7 @@ EXTERNAL SOURCES:
   package_info_plus:
     :path: ".symlinks/plugins/package_info_plus/ios"
   path_provider_foundation:
-    :path: ".symlinks/plugins/path_provider_foundation/ios"
+    :path: ".symlinks/plugins/path_provider_foundation/darwin"
   permission_handler_apple:
     :path: ".symlinks/plugins/permission_handler_apple/ios"
   share_plus:
@@ -239,14 +284,19 @@ EXTERNAL SOURCES:
     :path: ".symlinks/plugins/webview_flutter_wkwebview/ios"
 
 SPEC CHECKSUMS:
+  cmed_blood_glucose_devices_lib: 300f470dfb9546b7e9b15a423a53d54a10b89c78
+  cmed_bmi_devices_lib: db013c5d76594e0552023c88beec6434beb17e5b
+  cmed_ecg_devices_lib: 861aec8524fdc5e6ee46734dcce6e7c8b35314be
+  cmed_jitsi: 6e72675781c6f9d71b89d6d1995f8b0e45d859a0
+  cmed_spo2_devices_lib: eef04fe2b4809ed707fc535d26a4df503bc77761
   connectivity_plus: 413a8857dd5d9f1c399a39130850d02fe0feaf7e
-  device_info_plus: e5c5da33f982a436e103237c0c85f9031142abed
+  device_info_plus: 7545d84d8d1b896cb16a4ff98c19f07ec4b298ea
   DKImagePickerController: b512c28220a2b8ac7419f21c491fc8534b7601ac
   DKPhotoGallery: fdfad5125a9fdda9cc57df834d49df790dbb4179
   file_picker: ce3938a0df3cc1ef404671531facef740d03f920
   Firebase: bd152f0f3d278c4060c5c71359db08ebcfd5a3e2
-  firebase_core: fc68c0f9eec4e800b9418deff14a7e0a504016f3
-  firebase_messaging: ffb4e7c95d4daca8cef4eca0283f0ddd2b365d40
+  firebase_core: ce64b0941c6d87c6ef5022ae9116a158236c8c94
+  firebase_messaging: 42912365e62efc1ea3e00724e5eecba6068ddb88
   FirebaseCore: b68d3616526ec02e4d155166bbafb8eca64af557
   FirebaseCoreInternal: 971029061d326000d65bfdc21f5502c75c8b0893
   FirebaseInstallations: 52153982b057d3afcb4e1fbb3eb0b6d00611e681
@@ -261,11 +311,15 @@ SPEC CHECKSUMS:
   flutter_pdfview: 25f53dd6097661e6395b17de506e6060585946bd
   fluttertoast: fafc4fa4d01a6a9e4f772ecd190ffa525e9e2d9c
   FMDB: 2ce00b547f966261cd18927a3ddb07cb6f3db82a
+  Giphy: b6d5087521d251bb8c99cdc0eb07bbdf86d142d5
   GoogleDataTransport: f0308f5905a745f94fb91fea9c6cbaf3831cb1bd
   GoogleUtilities: 9aa0ad5a7bc171f8bae016300bfcfa3fb8425749
   image_picker_ios: 4a8aadfbb6dc30ad5141a2ce3832af9214a705b5
+  JitsiMeetSDK: 358fc7e3395a78f21da3103d2b6e2295e4d0b205
+  JitsiWebRTC: 80f62908fcf2a1160e0d14b584323fb6e6be630b
+  libwebp: f62cb61d0a484ba548448a4bd52aabf150ff6eef
   nanopb: b552cce312b6c8484180ef47159bc0f65a1f0431
-  package_info_plus: 6c92f08e1f853dc01228d6f553146438dafcd14e
+  package_info_plus: fd030dabf36271f146f1f3beacd48f564b0f17f7
   path_provider_foundation: eaf5b3e458fc0e5fbb9940fb09980e853fe058b8
   permission_handler_apple: 44366e37eaf29454a1e7b1b7d736c2cceaeb17ce
   PromisesObjC: 09985d6d70fbe7878040aa746d78236e6946d2ef
@@ -279,6 +333,6 @@ SPEC CHECKSUMS:
   url_launcher_ios: 08a3dfac5fb39e8759aeb0abbd5d9480f30fc8b4
   webview_flutter_wkwebview: b7e70ef1ddded7e69c796c7390ee74180182971f
 
-PODFILE CHECKSUM: 3c448a1d0ade57273cab760b57b1a710ba8d268a
+PODFILE CHECKSUM: 124e0d93ab5bd5098fc12fed3a5e39905e289532
 
 COCOAPODS: 1.12.0

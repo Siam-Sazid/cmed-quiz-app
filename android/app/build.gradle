@@ -63,6 +63,9 @@ android {
         multiDexEnabled true
         versionCode 26000
         versionName '26.0.0.0 - stage'
+        ndk {
+            abiFilters 'arm64-v8a', 'x86_64', 'x86', 'armeabi-v7a'
+        }
     }
 
     signingConfigs {
@@ -97,6 +100,12 @@ android {
         pickFirst 'lib/x86_64/libc++_shared.so'
         pickFirst 'lib/armeabi-v7a/libc++_shared.so'
         pickFirst 'lib/arm64-v8a/libc++_shared.so'
+    }
+
+    repositories {
+        flatDir {
+            dirs('libs')
+        }
     }
 }
 
