@@ -32,6 +32,11 @@ build:
     - export PATH="$PATH:$PWD/flutter/bin"
     - flutter channel stable
     - flutter doctor
+    - echo "Authenticating with GitLab"
+    - git config --global credential.helper store --file=/root/.git-credentials
+    - echo -e "protocol=https\nhost=gitlab.com\nusername=$GITLAB_USERNAME\tpassword=$GITLAB_DEPLOY_TOKEN" >> /root/.git-credentials
+    - chmod 0600 /root/.git-credentials
+    - echo "Logged in with GitLab deploy token"
     - flutter pub get
     - flutter build appbundle --release -t lib/env/main_staging.dart --target-platform android-arm,android-arm64,android-x64 --no-shrink --no-tree-shake-icons
 
@@ -56,7 +61,7 @@ deploy:
 send_discord_message:
   stage: deploy
   script:
-    - export DISCORD_WEBHOOK_URL="https://discord.com/api/webhooks/1115546643681521665/f3cRA76SsiWMB0nhXaDSrG9zsHVbwgptlLFn3_6a-h1yi1pQzgn4yxJ6pfbdirQDNZwg"
+    - export DISCORD_WEBHOOK_URL="$DISCORD_WEBHOOK_URL_SECRET"
     - export BUILD_VERSION=$(cat build/app/outputs/bundle/release/app-release.aab | grep versionName | cut -d '"' -f 2)
     - export BUILD_MESSAGE="New build version $BUILD_VERSION has been released on Firebase! Click to join [Firebase App Distribution](https://appdistribution.firebase.dev/i/9aa9bd41c4576309)"
     - 'curl -X POST -H "Content-Type: application/json" -d "{\"content\": \"$BUILD_MESSAGE\"}" $DISCORD_WEBHOOK_URL'
@@ -64,4 +69,3 @@ send_discord_message:
     - deploy
   only:
     - ci-cd
-
