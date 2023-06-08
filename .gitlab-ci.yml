@@ -34,9 +34,9 @@ build:
     - flutter doctor
     - echo "Authenticating with GitLab"
     - git config --global credential.helper store --file=/root/.git-credentials
-    - echo -e "protocol=https\nhost=gitlab.com\nusername=$GITLAB_USERNAME\tpassword=$GITLAB_DEPLOY_TOKEN" >> /root/.git-credentials
+    - echo -e "protocol=https\nhost=gitlab.com\nusername=$GITLAB_USERNAME\tpassword=$GITLAB_DEPLOY_PASSWORD" >> /root/.git-credentials
     - chmod 0600 /root/.git-credentials
-    - echo "Logged in with GitLab deploy token"
+    - echo "Logged in with GitLab credentials"
     - flutter pub get
     - flutter build appbundle --release -t lib/env/main_staging.dart --target-platform android-arm,android-arm64,android-x64 --no-shrink --no-tree-shake-icons
 
