@@ -53,7 +53,7 @@ dependencies:
             token: glpat-yq8hbMY-T4dHzqJtZy1K
   cmed_ecg_devices_lib:
     git:
-      url: https://gitlab.com/mibnealam/cmed_ecg_devices_lib.git
+      url: git@gitlab.com:mibnealam/cmed_ecg_devices_lib.git
       ref: dev
       dependencies:
         gitlab:
@@ -61,6 +61,7 @@ dependencies:
           hosted:
             url: https://gitlab.com
             token: glpat-9Tu392Bj1EtdtsbtyrhF
+
   cupertino_icons: ^1.0.2
   date_format: ^2.0.6
   device_info_plus: ^9.0.2
