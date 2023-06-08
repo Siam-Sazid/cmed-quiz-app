@@ -151,7 +151,7 @@ packages:
       path: "."
       ref: dev
       resolved-ref: "6b1166a14cbacbefbbe10c1573cd6d267e0233f1"
-      url: "https://gitlab.com/mibnealam/cmed_blood_glucose_devices_lib.git"
+      url: "git@gitlab.com:mibnealam/cmed_blood_glucose_devices_lib.git"
     source: git
     version: "0.0.1"
   cmed_bmi_devices_lib:
@@ -160,7 +160,7 @@ packages:
       path: "."
       ref: dev
       resolved-ref: "5de4ec5784bae4a793544b164f533fadbe74691f"
-      url: "https://gitlab.com/mibnealam/cmed_bmi_devices_lib.git"
+      url: "git@gitlab.com:mibnealam/cmed_bmi_devices_lib.git"
     source: git
     version: "0.0.1"
   cmed_ecg_devices_lib:
@@ -169,7 +169,7 @@ packages:
       path: "."
       ref: dev
       resolved-ref: "6a65a163b3831f57f2713c2e55d5ca1a1ad0405c"
-      url: "https://gitlab.com/mibnealam/cmed_ecg_devices_lib.git"
+      url: "git@gitlab.com:mibnealam/cmed_ecg_devices_lib.git"
     source: git
     version: "0.0.1"
   cmed_health_flutter_devices_lib:
@@ -178,7 +178,7 @@ packages:
       path: "."
       ref: stable
       resolved-ref: "9c7a2d89cceaf304985087164e4661e85e2a3475"
-      url: "https://gitlab.com/mibnealam/cmed_health_flutter_devices_lib"
+      url: "git@gitlab.com:mibnealam/cmed_health_flutter_devices_lib"
     source: git
     version: "1.0.0+1"
   cmed_jitsi:
@@ -196,7 +196,7 @@ packages:
       path: "."
       ref: dev
       resolved-ref: f0f4dd16cac436fccabaf13c08986ddcbc0a793b
-      url: "https://gitlab.com/mibnealam/cmed_spo2_devices_lib.git"
+      url: "git@gitlab.com:mibnealam/cmed_spo2_devices_lib.git"
     source: git
     version: "0.0.1"
   collection:
