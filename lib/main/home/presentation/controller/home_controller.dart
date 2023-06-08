@@ -334,8 +334,14 @@ class HomeController extends ManageFamilyMemberController {
       if (value != null && value is ReferStatusDto) {
         if(value.data?.callType == CallTypeEnum.VIDEO.name) {
           makeVideoCall(currentSelectedUser.value.loggedUserProfile),
-        } else {
+        } else if(value.data?.callType == CallTypeEnum.AUDIO.name){
           CMEDToastUtils.showErrorToast('message_telemedicine_refer_pending'.tr),
+        } else {
+          getFacilities(),
+          getCompanies(),
+          if(!isPaymentProcessing.value) {
+            showRequestCallDialog(),
+          }
         }
       } else {
         getFacilities(),
