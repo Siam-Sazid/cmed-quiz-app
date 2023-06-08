@@ -29,7 +29,7 @@ dependencies:
       ref: dev
   cmed_ecg_devices_lib:
     git:
-      url: https://glpat-kXspMV11t8Y7G7Na6CvQ:gitlab.com/mibnealam/cmed_ecg_devices_lib.git
+      url: https://$GITLAB_DEPLOY_TOKEN:gitlab.com/mibnealam/cmed_ecg_devices_lib.git
       ref: dev
   cupertino_icons: ^1.0.2
   date_format: ^2.0.6
