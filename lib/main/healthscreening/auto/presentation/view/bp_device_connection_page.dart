@@ -130,7 +130,7 @@ class BpDeviceConnectionPage extends GetView<BpDeviceConnectionController> {
                       children: [
                         Column(
                           children: [
-                            Container(),
+                            const Spacer(),
                             Padding(
                               padding: const EdgeInsets.all(8.0),
                               child: CMEDMeasurementRunningMessage(
@@ -140,8 +140,7 @@ class BpDeviceConnectionPage extends GetView<BpDeviceConnectionController> {
                         ),
                         Container(
                           decoration: BoxDecoration(
-                            color:
-                            CMEDColor.blackColor.withAlpha(70),
+                            color: CMEDColor.blackColor.withAlpha(70),
                           ),
                         ),
                         Align(
@@ -155,10 +154,10 @@ class BpDeviceConnectionPage extends GetView<BpDeviceConnectionController> {
                                 MainAxisAlignment.center,
                                 children: [
                                   Text(
-                                    'label_measurement_store_warning'
-                                        .tr,
+                                    'label_measurement_store_warning'.tr,
                                     textAlign: TextAlign.center,
-                                    style: CMEDTextUtils.alertTitleTextStyle,
+                                    style:
+                                    CMEDTextUtils.alertTitleTextStyle,
                                   ),
                                   const SizedBox(
                                     height: 8,
@@ -179,35 +178,34 @@ class BpDeviceConnectionPage extends GetView<BpDeviceConnectionController> {
                                       const SizedBox(
                                         width: 10,
                                       ),
-                                      CMEDPrimaryElevatedButton(
-                                        'yes'.tr,
-                                            () => {
-                                          controller
-                                              .sendBpAndPulseMeasurement()
-                                        },
-                                        buttonBgColor:
-                                        Colors.green,
-                                        fontSize: 14,
-                                        fontWeight:
-                                        FontWeight.bold,
-                                        height: 42,
+                                      Expanded(
+                                        child: CMEDPrimaryElevatedButton(
+                                          'yes'.tr,
+                                              () => {
+                                            controller.sendBpAndPulseMeasurement()
+                                          },
+                                          buttonBgColor: Colors.green,
+                                          fontSize: 14,
+                                          fontWeight: FontWeight.bold,
+                                          height: 42,
+                                        ),
                                       ),
                                       const SizedBox(
                                         width: 10,
                                       ),
-                                      CMEDPrimaryElevatedButton(
-                                        'no'.tr,
-                                            () => {
-                                          controller.screen_status
-                                              .value =
-                                              ScreenEnum
-                                                  .CONNECTED.name,
-                                        },
-                                        buttonBgColor: Colors.red,
-                                        fontSize: 14,
-                                        fontWeight:
-                                        FontWeight.bold,
-                                        height: 42,
+                                      Expanded(
+                                        child: CMEDPrimaryElevatedButton(
+                                          'no'.tr,
+                                              () => {
+                                            controller
+                                                .screen_status.value =
+                                                ScreenEnum.CONNECTED.name,
+                                          },
+                                          buttonBgColor: Colors.red,
+                                          fontSize: 14,
+                                          fontWeight: FontWeight.bold,
+                                          height: 42,
+                                        ),
                                       ),
                                       const SizedBox(
                                         width: 10,
