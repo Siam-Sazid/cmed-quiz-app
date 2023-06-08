@@ -60,7 +60,7 @@ dependencies:
           ref: dev
           hosted:
             url: https://gitlab.com
-            token: glpat-9Tu392Bj1EtdtsbtyrhF
+            token: glpat-o3KA21HeD1x1V4E5xZHD
 
   cupertino_icons: ^1.0.2
   date_format: ^2.0.6
