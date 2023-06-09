@@ -116,7 +116,7 @@ class ResetPasswordPage extends GetView<ResetPasswordController> {
                   ),
                 ],
               ),
-              Obx(() => Visibility(visible: controller.isLoading.value, child: const Center(child: CircularProgressIndicator()))),
+              Obx(() => Visibility(visible: controller.isLoading.value, child: const Center(child: CircularProgressIndicator(color: CMEDColor.colorGreen,)))),
             ],
           ),
         ),

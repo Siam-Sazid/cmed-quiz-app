@@ -1,9 +1,9 @@
 import 'package:cmed_user_app_flutter/base/base_stateful_widget.dart';
-import 'package:cmed_user_app_flutter/main/healthscreening/domain/dto/screening_report_dto.dart';
 import 'package:cmed_user_app_flutter/utils/color_util.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import '../../main/healthrecord/presentation/view/item_screening_type.dart';
+import '../../main/healthscreening/manual/domain/dto/screening_report_dto.dart';
 import '../cmed_primary_elevated_button.dart';
 
 class CMEDScreeningReportFilterBottomSheets extends BaseStatefulWidget {

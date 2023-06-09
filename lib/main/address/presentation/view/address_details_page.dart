@@ -8,6 +8,7 @@ import 'package:flutter/services.dart';
 import 'package:get/get.dart';
 
 import '../../../../prefkey/pref_key.dart';
+import '../../../../utils/color_util.dart';
 import '../../../../utils/text_utils.dart';
 import '../../../../widget/cmed_dropdown_item_view.dart';
 import '../../../../widget/cmed_header_with_back_without_username.dart';
@@ -255,7 +256,7 @@ class AddressDetailsPage extends GetView<AddressDetailsController> {
                         () => Visibility(
                             visible: controller.isLoading.value,
                             child: const Center(
-                                child: CircularProgressIndicator())),
+                                child: CircularProgressIndicator(color: CMEDColor.colorGreen,))),
                       ),
                     ],
                   ),

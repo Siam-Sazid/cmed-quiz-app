@@ -4,6 +4,7 @@ import 'package:cmed_user_app_flutter/main/healthrecord/presentation/view/screen
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
+import '../../../../utils/color_util.dart';
 import '../../../../utils/date_utils.dart';
 import '../../../../widget/bottomsheet/cmed_screening_report_filter_bottom_sheet.dart';
 import '../../../../widget/cmed_filtering_and_sort_options.dart';
@@ -128,7 +129,7 @@ class ScreeningReportList extends GetView<ScreeningReportListController> {
                       Visibility(
                           visible: controller.isLoading.value,
                           child:
-                              const Center(child: CircularProgressIndicator())),
+                              const Center(child: CircularProgressIndicator(color: CMEDColor.colorGreen,))),
                     ],
                   ),
                 ),

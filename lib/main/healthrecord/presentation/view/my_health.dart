@@ -199,7 +199,7 @@ class MyHealth extends GetView<MyHealthController> {
                                         visible: controller.isLoading.value,
                                         child: const Center(
                                             child:
-                                                CircularProgressIndicator())),
+                                                CircularProgressIndicator(color: CMEDColor.colorGreen,))),
                                   ],
                                 ),
                               ),

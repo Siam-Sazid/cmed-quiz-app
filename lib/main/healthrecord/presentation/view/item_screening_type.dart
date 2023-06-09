@@ -2,7 +2,8 @@ import 'package:cmed_user_app_flutter/base/base_stateful_widget.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/svg.dart';
 import '../../../../utils/text_utils.dart';
-import '../../../healthscreening/domain/dto/screening_report_dto.dart';
+import '../../../healthscreening/manual/domain/dto/screening_report_dto.dart';
+
 
 class ItemScreeningType extends BaseStatefulWidget {
   final ScreeningTypeDTO item;

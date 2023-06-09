@@ -107,7 +107,7 @@ class InjuriesInputDialogView extends GetView<MedicalProfileController> {
           ),
           Obx(() => Visibility(
               visible: controller.isLoading.value,
-              child: const Center(child: CircularProgressIndicator()))),
+              child: const Center(child: CircularProgressIndicator(color: CMEDColor.colorGreen,)))),
           Row(
             children: [
               Expanded(

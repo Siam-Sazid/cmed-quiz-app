@@ -121,7 +121,7 @@ class NotificationDetails extends GetView<NotificationDetailsController> {
                                         padding: const EdgeInsets.symmetric(
                                             horizontal: 12),
                                         child: Html(
-                                          onLinkTap: (url, _, __, ___) async {
+                                          onLinkTap: (url, _, __) async {
                                             if (url != null) {
                                               UrlUtils.launchURL(url);
                                             }
@@ -152,7 +152,7 @@ class NotificationDetails extends GetView<NotificationDetailsController> {
                             Visibility(
                                 visible: controller.isLoading.value,
                                 child: const Center(
-                                    child: CircularProgressIndicator()))
+                                    child: CircularProgressIndicator(color: CMEDColor.colorGreen,)))
                           ],
                         ))),
                   )
