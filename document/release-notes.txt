@@ -1,0 +1,2 @@
+1. Fix ECG crash issue
+2. Fix BP connect issue

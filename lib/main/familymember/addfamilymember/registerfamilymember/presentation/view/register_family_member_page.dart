@@ -311,7 +311,7 @@ class RegisterFamilyMemberPage extends GetView<RegisterFamilyMemberController> {
                                       //Get.offAllNamed(HomePage.PATH);
                                     });
                                   }
-                                  return Visibility(visible: controller.isLoading.value, child: const Center(child: CircularProgressIndicator()));
+                                  return Visibility(visible: controller.isLoading.value, child: const Center(child: CircularProgressIndicator(color: CMEDColor.colorGreen,)));
                                 }),
                               ],
                             ),

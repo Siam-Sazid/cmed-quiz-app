@@ -454,7 +454,7 @@ class ScreeningReportECGDetails
                       Obx(
                         () => Visibility(
                             visible: controller.isLoading.isTrue,
-                            child: const CircularProgressIndicator()),
+                            child: const CircularProgressIndicator(color: CMEDColor.colorGreen,)),
                       ),
                     ],
                   ),

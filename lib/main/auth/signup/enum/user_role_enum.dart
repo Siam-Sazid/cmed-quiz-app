@@ -1,1 +1,1 @@
-enum UserRoleEnum { ACCESS_USER_RESOURCES}
+enum UserRoleEnum { ACCESS_USER_RESOURCES }

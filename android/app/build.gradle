@@ -58,11 +58,14 @@ android {
 
     defaultConfig {
         applicationId "com.cmedhealth.android"
-        minSdkVersion 21
+        minSdkVersion 24
         targetSdkVersion 33
         multiDexEnabled true
         versionCode 26000
-        versionName '26.0.0.0 - staging'
+        versionName '26.0.0.0 - stage'
+        ndk {
+            abiFilters 'arm64-v8a', 'x86_64', 'x86', 'armeabi-v7a'
+        }
     }
 
     signingConfigs {
@@ -91,13 +94,29 @@ android {
             signingConfig signingConfigs.debug
         }
     }
+
+    packagingOptions {
+        pickFirst 'lib/x86/libc++_shared.so'
+        pickFirst 'lib/x86_64/libc++_shared.so'
+        pickFirst 'lib/armeabi-v7a/libc++_shared.so'
+        pickFirst 'lib/arm64-v8a/libc++_shared.so'
+    }
+
+    repositories {
+        flatDir {
+            dirs('libs')
+        }
+    }
 }
 
 flutter {
     source '../..'
 }
 def multidex_version = "2.0.1"
+
 dependencies {
     implementation "org.jetbrains.kotlin:kotlin-stdlib-jdk7:$kotlin_version"
     implementation "androidx.multidex:multidex:$multidex_version"
+    implementation files('libs/iksdk-1.1.0.aar')
+    implementation files('libs/iksdkview-1.0.4.aar')
 }

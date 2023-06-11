@@ -638,7 +638,7 @@ class ResultDTO extends BaseDTO {
   String? statusBn;
 
   ResultDTO(
-      this.value,
+  {this.value,
       this.status,
       this.severity,
       this.remarks,
@@ -647,7 +647,7 @@ class ResultDTO extends BaseDTO {
       this.engAdvice,
       this.bnAdvice,
       this.colorCode,
-      this.statusBn);
+      this.statusBn});
 
   ResultDTO.fromJson(Map<String, dynamic> json) {
     value = json['value'];
@@ -775,6 +775,112 @@ enum GlucoseTag {
   const GlucoseTag(this.tagId);
 
   final int tagId;
+}
+
+class ECG {
+  List<Ecgsymps>? ecgsymps;
+  Ecgval? ecgval;
+
+  ECG({this.ecgsymps, this.ecgval});
+
+  ECG.fromJson(Map<String, dynamic> json) {
+    if (json['ecgsymps'] != null) {
+      ecgsymps = <Ecgsymps>[];
+      json['ecgsymps'].forEach((v) {
+        ecgsymps!.add(Ecgsymps.fromJson(v));
+      });
+    }
+    ecgval =
+    json['ecgval'] != null ? Ecgval.fromJson(json['ecgval']) : null;
+  }
+
+  Map<String, dynamic> toJson() {
+    final Map<String, dynamic> data = <String, dynamic>{};
+    if (ecgsymps != null) {
+      data['ecgsymps'] = ecgsymps!.map((v) => v.toJson()).toList();
+    }
+    if (ecgval != null) {
+      data['ecgval'] = ecgval!.toJson();
+    }
+    return data;
+  }
+}
+
+class Ecgval {
+  int? breath;
+  int? heartage;
+  int? hrmax;
+  int? hrmean;
+  int? hrmin;
+  int? hrv;
+  String? mood;
+  int? pbcnt;
+  String? pns;
+  String? pr;
+  int? pressure;
+  String? qrs;
+  String? qt;
+  String? qtc;
+  String? sns;
+  String? suspectedflag;
+
+  Ecgval(
+      {this.breath,
+        this.heartage,
+        this.hrmax,
+        this.hrmean,
+        this.hrmin,
+        this.hrv,
+        this.mood,
+        this.pbcnt,
+        this.pns,
+        this.pr,
+        this.pressure,
+        this.qrs,
+        this.qt,
+        this.qtc,
+        this.sns,
+        this.suspectedflag});
+
+  Ecgval.fromJson(Map<String, dynamic> json) {
+    breath = json['breath'];
+    heartage = json['heartage'];
+    hrmax = json['hrmax'];
+    hrmean = json['hrmean'];
+    hrmin = json['hrmin'];
+    hrv = json['hrv'];
+    mood = json['mood'];
+    pbcnt = json['pbcnt'];
+    pns = json['pns'];
+    pr = json['pr'];
+    pressure = json['pressure'];
+    qrs = json['qrs'];
+    qt = json['qt'];
+    qtc = json['qtc'];
+    sns = json['sns'];
+    suspectedflag = json['suspectedflag'];
+  }
+
+  Map<String, dynamic> toJson() {
+    final Map<String, dynamic> data = <String, dynamic>{};
+    data['breath'] = breath;
+    data['heartage'] = heartage;
+    data['hrmax'] = hrmax;
+    data['hrmean'] = hrmean;
+    data['hrmin'] = hrmin;
+    data['hrv'] = hrv;
+    data['mood'] = mood;
+    data['pbcnt'] = pbcnt;
+    data['pns'] = pns;
+    data['pr'] = pr;
+    data['pressure'] = pressure;
+    data['qrs'] = qrs;
+    data['qt'] = qt;
+    data['qtc'] = qtc;
+    data['sns'] = sns;
+    data['suspectedflag'] = suspectedflag;
+    return data;
+  }
 }
 
 class Ecgsymps {

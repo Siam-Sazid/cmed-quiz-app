@@ -259,7 +259,7 @@ class LoginPage extends GetView<LoginController> {
                                 return Visibility(
                                     visible: controller.isLoading.value,
                                     child: const Center(
-                                        child: CircularProgressIndicator()));
+                                        child: CircularProgressIndicator(color: CMEDColor.colorGreen,)));
                               }),
                             ],
                           ),

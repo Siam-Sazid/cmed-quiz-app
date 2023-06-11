@@ -148,7 +148,7 @@ class VerificationCodePage extends GetView<VerificationCodeController> {
                                         Get.offAllNamed(LoginPage.PATH);
                                       });
                                     }
-                                    return Visibility(visible: controller.isLoading.value, child: const Center(child: CircularProgressIndicator()));
+                                    return Visibility(visible: controller.isLoading.value, child: const Center(child: CircularProgressIndicator(color: CMEDColor.colorGreen,)));
                                   }),
                                 ],
                               ),
