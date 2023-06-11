@@ -161,6 +161,12 @@
 
 #......................End ECG....................
 
+# flutter_blue_plus
+
+-keep class com.boskokg.flutter_blue_plus.** { *; }
+
+#......................End flutter_blue_plus....................
+
 ##---------------Begin: proguard configuration for Gson  ----------
 # Gson uses generic type information stored in a class file when working with fields. Proguard
 # removes such information by default, so configure it to keep all of it.
