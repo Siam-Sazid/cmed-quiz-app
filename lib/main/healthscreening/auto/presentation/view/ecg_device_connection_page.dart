@@ -166,12 +166,11 @@ class EcgDeviceConnectionPage extends GetView<EcgDeviceConnectionController> {
                                 )
                               ],
                             ),
-                            Expanded(
-                                child: Container(
+                            Container(
                               decoration: BoxDecoration(
                                 color: CMEDColor.blackColor.withAlpha(70),
                               ),
-                            )),
+                            ),
                             Align(
                               alignment: Alignment.center,
                               child: SizedBox(
@@ -180,13 +179,13 @@ class EcgDeviceConnectionPage extends GetView<EcgDeviceConnectionController> {
                                 child: Card(
                                   child: Column(
                                     mainAxisAlignment:
-                                        MainAxisAlignment.center,
+                                    MainAxisAlignment.center,
                                     children: [
                                       Text(
                                         'label_measurement_store_warning'.tr,
                                         textAlign: TextAlign.center,
                                         style:
-                                            CMEDTextUtils.alertTitleTextStyle,
+                                        CMEDTextUtils.alertTitleTextStyle,
                                       ),
                                       const SizedBox(
                                         height: 8,
@@ -200,9 +199,9 @@ class EcgDeviceConnectionPage extends GetView<EcgDeviceConnectionController> {
                                       ),
                                       Row(
                                         crossAxisAlignment:
-                                            CrossAxisAlignment.center,
+                                        CrossAxisAlignment.center,
                                         mainAxisAlignment:
-                                            MainAxisAlignment.center,
+                                        MainAxisAlignment.center,
                                         children: [
                                           const SizedBox(
                                             width: 10,
@@ -210,7 +209,7 @@ class EcgDeviceConnectionPage extends GetView<EcgDeviceConnectionController> {
                                           Expanded(
                                             child: CMEDPrimaryElevatedButton(
                                               'yes'.tr,
-                                              () => {
+                                                  () => {
                                                 controller.sendMeasurement()
                                               },
                                               buttonBgColor: Colors.green,
@@ -225,10 +224,10 @@ class EcgDeviceConnectionPage extends GetView<EcgDeviceConnectionController> {
                                           Expanded(
                                             child: CMEDPrimaryElevatedButton(
                                               'no'.tr,
-                                              () => {
+                                                  () => {
                                                 controller
-                                                        .screen_status.value =
-                                                    ScreenEnum.CONNECT.name,
+                                                    .screen_status.value =
+                                                    ScreenEnum.CONNECTED.name,
                                               },
                                               buttonBgColor: Colors.red,
                                               fontSize: 14,
