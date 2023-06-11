@@ -15,52 +15,23 @@ dependencies:
     git:
       url: https://gitlab.com/mibnealam/cmed_health_flutter_devices_lib
       ref: stable
-      dependencies:
-        gitlab:
-          ref: dev
-          hosted:
-            url: https://gitlab.com
-            token: glpat-KHuWMaQuBxEHgbN-CuJ_
   cmed_spo2_devices_lib:
     git:
       url: https://gitlab.com/mibnealam/cmed_spo2_devices_lib.git
       ref: dev
-      dependencies:
-        gitlab:
-          ref: dev
-          hosted:
-            url: https://gitlab.com
-            token: glpat-67AP7iy1EEByWw34nWmF
   cmed_bmi_devices_lib:
     git:
       url: https://gitlab.com/mibnealam/cmed_bmi_devices_lib.git
       ref: dev
-      dependencies:
-        gitlab:
-          ref: dev
-          hosted:
-            url: https://gitlab.com
-            token: glpat-spiL-J7_T6Sc6YixzfnJ
   cmed_blood_glucose_devices_lib:
     git:
       url: https://gitlab.com/mibnealam/cmed_blood_glucose_devices_lib.git
       ref: dev
-      dependencies:
-        gitlab:
-          ref: dev
-          hosted:
-            url: https://gitlab.com
-            token: glpat-yq8hbMY-T4dHzqJtZy1K
   cmed_ecg_devices_lib:
     git:
       url: https://gitlab.com/mibnealam/cmed_ecg_devices_lib.git
       ref: dev
-      dependencies:
-        gitlab:
-          ref: dev
-          hosted:
-            url: https://gitlab.com
-            token: glpat-9Tu392Bj1EtdtsbtyrhF
+
   cupertino_icons: ^1.0.2
   date_format: ^2.0.6
   device_info_plus: ^9.0.2
