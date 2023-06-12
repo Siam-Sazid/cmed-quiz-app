@@ -2,11 +2,9 @@ import 'package:cmed_user_app_flutter/main/article/presentation/view/article_lis
 import 'package:cmed_user_app_flutter/main/healthrecord/presentation/view/health_record_home_page.dart';
 import 'package:cmed_user_app_flutter/main/home/presentation/controller/home_controller.dart';
 import 'package:cmed_user_app_flutter/main/home/presentation/view/item_service_card.dart';
-import 'package:cmed_user_app_flutter/main/masterdata/domain/dto/master_data_dto.dart';
 import 'package:cmed_user_app_flutter/main/payment/presentation/view/payment_page.dart';
 import 'package:cmed_user_app_flutter/main/search/presentation/view/search_home_page.dart';
 import 'package:cmed_user_app_flutter/main/sidemenu/menu_dashboard_page.dart';
-import 'package:cmed_user_app_flutter/main/telemedicine/domain/dto/company_dto.dart';
 import 'package:cmed_user_app_flutter/utils/url_utils.dart';
 import 'package:cmed_user_app_flutter/utils/utils.dart';
 import 'package:cmed_user_app_flutter/widget/cmed_header_without_back.dart';
@@ -14,21 +12,19 @@ import 'package:cmed_user_app_flutter/widget/drawer/cmed_right_drawer.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:get/get.dart';
-import 'package:permission_handler/permission_handler.dart';
 
 import '../../../../prefkey/pref_key.dart';
 import '../../../../utils/color_util.dart';
 import '../../../../utils/date_utils.dart';
 import '../../../../widget/ads/cmed_available_doctor_ads.dart';
 import '../../../../widget/bottomsheet/bottom_sheet_navigator.dart';
-import '../../../../widget/dialog/cmed_dialog.dart';
 import '../../../familymember/domain/dto/family_member_dto.dart';
 import '../../../healthscreening/manual/presentation/view/screening_report_home_page.dart';
 import 'item_home_header_card.dart';
 
 class HomePage extends GetView<HomeController> {
   static String PATH = '/home_page';
-  GlobalKey<ScaffoldState> scaffoldKey = GlobalKey<ScaffoldState>();
+  final GlobalKey<ScaffoldState> scaffoldKey = GlobalKey<ScaffoldState>();
 
   HomePage({Key? key}) : super(key: key);
 
