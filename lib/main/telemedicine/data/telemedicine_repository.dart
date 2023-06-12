@@ -1,21 +1,20 @@
 import 'dart:io';
 
 import 'package:cmed_jitsi/jitsi_meet.dart';
-import 'package:cmed_user_app_flutter/main/auth/login/domain/dto/user_profile_dto.dart';
 import 'package:cmed_user_app_flutter/main/telemedicine/data/i_telemedicine_repository.dart';
 import 'package:cmed_user_app_flutter/main/telemedicine/domain/dto/company_dto.dart';
 import 'package:cmed_user_app_flutter/main/telemedicine/domain/dto/facility_dto.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
+
+import '../../auth/login/domain/dto/user_dto.dart';
 import '../domain/dto/AgentDetailsDto.dart';
-import '../domain/dto/refer_status_dto.dart';
-import '../domain/dto/post_refer_request_dto.dart';
-import '../domain/dto/refer_dto.dart';
 import '../domain/dto/bkash_make_payment_response_dto.dart';
 import '../domain/dto/cancel_agreement_dto.dart';
 import '../domain/dto/get_facility_response_dto.dart';
 import '../domain/dto/post_refer_response_dto.dart';
+import '../domain/dto/refer_status_dto.dart';
 import 'i_telemedicine_data_provider.dart';
 
 class TelemedicineRepository extends ITelemedicineRepository{
@@ -113,7 +112,7 @@ class TelemedicineRepository extends ITelemedicineRepository{
   }
 
   @override
-  Future makeVideoCall(UserProfile? loggedUserProfile) async{
+  Future makeVideoCall(LoggedUserDTO? loggedUserDTO) async{
     final featureFlags = {
       FeatureFlagEnum.ADD_PEOPLE_ENABLED: false,
       FeatureFlagEnum.ANDROID_SCREENSHARING_ENABLED: false,
@@ -162,19 +161,19 @@ class TelemedicineRepository extends ITelemedicineRepository{
     }
     // Define meetings options here
     final options = JitsiMeetingOptions(
-        room: loggedUserProfile?.uuid??"8809677221222",
+        room: loggedUserDTO?.userName??"8809677221222",
         serverURL: null,
-        subject: "Patient: ${loggedUserProfile?.firstName??"Unknown"}",
-        userAvatarURL: loggedUserProfile?.photo,
-        userDisplayName: loggedUserProfile?.firstName,
-        userEmail: loggedUserProfile?.phone,
+        subject: "Patient: ${loggedUserDTO?.loggedUserProfile?.firstName??"Unknown"}",
+        userAvatarURL: loggedUserDTO?.loggedUserProfile?.photo,
+        userDisplayName: loggedUserDTO?.loggedUserProfile?.firstName,
+        userEmail: loggedUserDTO?.loggedUserProfile?.phone,
         audioOnly: false,
         audioMuted: false,
         videoMuted: false,
         featureFlags: featureFlags,
         token: null,
         configOverrides: {
-          
+
         }
     );
 

@@ -5,7 +5,7 @@ import '../../../../utils/color_util.dart';
 import '../../../../widget/cmed_white_elevated_button.dart';
 import '../../../home/presentation/controller/home_controller.dart';
 class PaymentMethodDialogView extends GetView<HomeController> {
-  Function? onPaymentComplete;
+  final Function? onPaymentComplete;
   PaymentMethodDialogView({Key? key, this.onPaymentComplete}){
     controller.isEditBkashAgreement.value = false;
   }
