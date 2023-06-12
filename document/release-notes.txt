@@ -1,2 +1,4 @@
-1. Fix ECG crash issue
-2. Fix BP connect issue
+1. https://redmine.cmedhealth.com/issues/9537
+2. https://redmine.cmedhealth.com/issues/9540
+3. https://redmine.cmedhealth.com/issues/9542
+4. https://redmine.cmedhealth.com/issues/9543

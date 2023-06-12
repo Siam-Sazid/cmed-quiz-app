@@ -65,4 +65,26 @@ class CMEDToastUtils{
       gravity: ToastGravity.CENTER,
     );
   }
+
+  static showLoadingToast({String? message}){
+    Widget toastWidget = Container(
+      decoration: BoxDecoration(
+        borderRadius: BorderRadius.circular(10),
+        color: Colors.green,
+      ),
+      child: ListTile(
+        minLeadingWidth: 0,
+        leading: Transform.scale(scale: 0.5, child: const CircularProgressIndicator(color: Colors.white)),
+        title: Text(message??"Loading...", style: const TextStyle(color: Colors.white, fontSize: 14, fontWeight: FontWeight.bold),),
+      ),
+    );
+
+    FToast fToast = FToast();
+    fToast.init(Get.overlayContext!);
+    fToast.showToast(
+      toastDuration: const Duration(milliseconds: 3000),
+      child: toastWidget,
+      gravity: ToastGravity.CENTER,
+    );
+  }
 }

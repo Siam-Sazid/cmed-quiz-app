@@ -333,7 +333,10 @@ class HomeController extends ManageFamilyMemberController {
       isCallingADoctor.value = false,
       if (value != null && value is ReferStatusDto) {
         if(value.data?.callType == CallTypeEnum.VIDEO.name) {
-          makeVideoCall(currentSelectedUser.value.loggedUserProfile),
+          CMEDToastUtils.showLoadingToast(),
+          Future.delayed(const Duration(milliseconds: 3100), () {
+            makeVideoCall(currentSelectedUser.value);
+          }),
         } else if(value.data?.callType == CallTypeEnum.AUDIO.name){
           CMEDToastUtils.showErrorToast('message_telemedicine_refer_pending'.tr),
         } else {
@@ -504,7 +507,7 @@ class HomeController extends ManageFamilyMemberController {
       print(jsonEncode(value)),
       if (value != null){
         if(isSelectedCallTypeAudio.value == false) {
-          makeVideoCall(currentSelectedUser.value.loggedUserProfile),
+          makeVideoCall(currentSelectedUser.value),
         } else {
           CMEDToastUtils.showSuccessToast('message_telemedicine_refer_successful'.tr),
         }
@@ -515,8 +518,8 @@ class HomeController extends ManageFamilyMemberController {
     });
   }
   //2.5.
-  makeVideoCall(UserProfile? loggedUserProfile) async {
-    telemedicineRepository?.makeVideoCall(loggedUserProfile);
+  makeVideoCall(LoggedUserDTO? loggedUserDTO) async {
+    telemedicineRepository?.makeVideoCall(loggedUserDTO);
   }
   //3.
   cancelBkashAgreement() {
