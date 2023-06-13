@@ -23,11 +23,6 @@ class TelemedicineDataProvider extends ITelemedicineDataProvider {
     return await getDataWithAuthorization<List<CompanyDTO>?>(path);
   }
 
-  @override
-  Future<Response<AgentDetailsDto>> getPaymentAgreementDetails(String path) async {
-    initDecoder((data) => AgentDetailsDto.fromJson(data));
-    return await getDataWithAuthorization<AgentDetailsDto>(path);
-  }
 
   @override
   Future<Response<CancelAgreementDto>> cancelBkashAgreement(String path) async {

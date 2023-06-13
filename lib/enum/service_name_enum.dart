@@ -1,0 +1,5 @@
+enum ServiceNameEnum{
+  TELEMEDICINE,
+  MEASUREMENT,
+  MEDICINE_PURCHASE;
+}

@@ -37,18 +37,19 @@ class AllUrl {
     return "api/v1/refer-status/${userId}";
   }
 
-  static String getPaymentAgreementDetailsUrl(){
-    //return "api/v6/agents/me";
-    return "api/v6/agents/56494";
-  }
+
   static String getCancelAgreementWithBkashUrl({int? agentId, String? agreementId}){
     //return "api/v1/agent/cancel/agreement/with/bkash?agent_id=$agentId&agreement_id=$agreementId";
     return "api/v1/agent/cancel/agreement/with/bkash?agent_id=56494&agreement_id=$agreementId";
   }
 
-  static String getMakePaymentWithBkashUrl({String? agentId, String? beneficiaryId, String?  featureType, required int  merchantInvoiceNumber}){
-    //return "api/v1/agent/make/payment/with/bkash?agent_id=$agentId&beneficiary_id=4187527&feature_type=$featureType&merchant_invoice_number=$merchantInvoiceNumber";
-    return "api/v1/agent/make/payment/with/bkash?agent_id=56494&beneficiary_id=4187527&feature_type=$featureType&merchant_invoice_number=$merchantInvoiceNumber";
+  static String getMakeAgreementWithBkashUrl({int? userId, String? serviceName, String? phoneNumber}){
+    print("api/v1/user/make/payment/with/bkash?user_id=$userId&service_name=$serviceName&payer_reference=$phoneNumber");
+    return "api/v1/user/make/payment/with/bkash?user_id=$userId&service_name=$serviceName&payer_reference=$phoneNumber";
+  }
+
+  static String getMakePaymentWithBkashUrl({int? userId, String? serviceName, int?  merchantInvoiceNumber, String? callType, String? meetingLink}){
+    return "api/v1/user/make/payment/with/bkash?user_id=$userId&service_name=$serviceName&merchant_invoice_number=$merchantInvoiceNumber&call_type=$callType&meeting_link=$meetingLink";
   }
 
   static String getSignUpUrl(String token) {

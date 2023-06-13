@@ -44,14 +44,14 @@ class PaymentMethodDialogView extends GetView<HomeController> {
           padding: const EdgeInsets.symmetric(vertical: 32),
           child: Center(child: Text('label_payment_method'.tr, style: const TextStyle(color: CMEDColor.primaryColor, fontSize: 18, fontWeight: FontWeight.w700))),
         ),
-        if(controller.agentDetailsDto.value.agreementId?.isNotEmpty ?? false)
+        if(controller.agreementProfileDto.value.agreementId?.isNotEmpty ?? false)
         ListTile(
           leading: Image.asset('assets/images/payment/bkash.png'),
           title: Text(
             'label_bkash'.tr,
             style: const TextStyle(fontWeight: FontWeight.bold, color: Colors.black),
           ),
-          subtitle: Text("${controller.agentDetailsDto.value.agreementPhoneNumber!.substring(0,3)}*****${controller.agentDetailsDto.value.agreementPhoneNumber!.substring(controller.agentDetailsDto.value.agreementPhoneNumber!.length-3)}"),
+          subtitle: Text("${controller.agreementProfileDto.value.agreementPhoneNumber!.substring(0,3)}*****${controller.agreementProfileDto.value.agreementPhoneNumber!.substring(controller.agreementProfileDto.value.agreementPhoneNumber!.length-3)}"),
           trailing: Wrap(
             children: [
               //edit
@@ -93,7 +93,7 @@ class PaymentMethodDialogView extends GetView<HomeController> {
           ),
           onTap: () {
             if(!controller.isPaymentProcessing.value) {
-              if(controller.agentDetailsDto.value.agreementId?.isNotEmpty ?? false) {
+              if(controller.agreementProfileDto.value.agreementId?.isNotEmpty ?? false) {
                 controller.makeBkashPayment();
               }
             }
@@ -129,7 +129,7 @@ class PaymentMethodDialogView extends GetView<HomeController> {
           Expanded(
             child: CMEDWhiteElevatedButton('label_proceed'.tr, () => {
               if(!controller.isPaymentProcessing.value) {
-                if(controller.agentDetailsDto.value.agreementId?.isNotEmpty ?? false) {
+                if(controller.agreementProfileDto.value.agreementId?.isNotEmpty ?? false) {
                   controller.makeBkashPayment(),
                 }
               }
