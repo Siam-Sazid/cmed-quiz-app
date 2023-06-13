@@ -161,7 +161,7 @@ class TelemedicineRepository extends ITelemedicineRepository{
     }
     // Define meetings options here
     final options = JitsiMeetingOptions(
-        room: loggedUserDTO?.userName??"8809677221222",
+        room: loggedUserDTO?.loggedUserProfile?.uuid??"8809677221222",
         serverURL: null,
         subject: "Patient: ${loggedUserDTO?.loggedUserProfile?.firstName??"Unknown"}",
         userAvatarURL: loggedUserDTO?.loggedUserProfile?.photo,

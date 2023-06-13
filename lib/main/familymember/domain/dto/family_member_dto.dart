@@ -331,6 +331,7 @@ class FamilyMember {
     item.lastName = lastNameEn;
 
     UserProfile profile = UserProfile();
+    profile.uuid = uuid;
     profile.presentAddressId = addressId;
     profile.photo = photo;
     profile.birthday = birthday;
