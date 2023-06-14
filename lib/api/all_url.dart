@@ -38,12 +38,11 @@ class AllUrl {
   }
 
 
-  static String getCancelAgreementWithBkashUrl({int? agentId, String? agreementId}){
-    //return "api/v1/agent/cancel/agreement/with/bkash?agent_id=$agentId&agreement_id=$agreementId";
-    return "api/v1/agent/cancel/agreement/with/bkash?agent_id=56494&agreement_id=$agreementId";
+  static String getCancelAgreementWithBkashUrl({int? userId, String? agreementId}){
+    return "api/v1/user/cancel/agreement/with/bkash?user_id=$userId&agreement_id=$agreementId";
   }
 
-  static String getMakeAgreementWithBkashUrl({int? userId, String? serviceName, String? phoneNumber}){
+  static String getMakeAgreementWithBkashUrl({int? userId, String? serviceName, String? phoneNumber, int?  merchantInvoiceNumber,}){
     print("api/v1/user/make/payment/with/bkash?user_id=$userId&service_name=$serviceName&payer_reference=$phoneNumber");
     return "api/v1/user/make/payment/with/bkash?user_id=$userId&service_name=$serviceName&payer_reference=$phoneNumber";
   }

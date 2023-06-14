@@ -9,7 +9,6 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
 import '../../auth/login/domain/dto/user_dto.dart';
-import '../domain/dto/AgentDetailsDto.dart';
 import '../domain/dto/bkash_make_payment_response_dto.dart';
 import '../domain/dto/cancel_agreement_dto.dart';
 import '../domain/dto/get_facility_response_dto.dart';

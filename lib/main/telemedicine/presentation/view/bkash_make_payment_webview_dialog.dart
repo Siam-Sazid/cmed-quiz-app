@@ -1,8 +1,10 @@
 import 'dart:convert';
 
 import 'package:flutter/material.dart';
+import 'package:logger/logger.dart';
 import 'package:webview_flutter/webview_flutter.dart';
 
+import '../../../../enum/status_code_enum.dart';
 import '../../domain/dto/bkash_payment_complete_response_dto.dart';
 
 class BkashMakePaymentWebviewDialog extends ModalRoute<void> {
@@ -55,8 +57,8 @@ class BkashMakePaymentWebviewDialog extends ModalRoute<void> {
 
 
 class BkashWebViewContent extends StatefulWidget {
-  String webUrl;
-  Function onComplete = () {};
+  final String webUrl;
+  final Function onComplete;
   BkashWebViewContent({Key? key, required this.webUrl, required this.onComplete});
 
   @override
@@ -108,9 +110,13 @@ class _BkashWebViewContentState extends State<BkashWebViewContent> {
                       var jsonContent = jsonDecode("{${splitByCurlySecondBracket[0]}}");
                       var responseDto = BkashPaymentCompleteResponseDto.fromJson(jsonContent);
 
-                      print('Response From Web:');
-                      print(jsonEncode(responseDto));
-
+                      print('Response From Bkash:');
+                      Logger().e(jsonContent);
+                      
+                      Navigator.pop(context); //cancel webview activity dialog
+                      widget.onComplete(responseDto);
+                    } else if(value.contains("invalid with paymentID")) {
+                      var responseDto = BkashPaymentCompleteResponseDto(statusCode: PaymentStatusEnum.PAYMENT_CANCELLED.code, statusMessage : "Payment cancelled at the user end");
                       Navigator.pop(context); //cancel webview activity dialog
                       widget.onComplete(responseDto);
                     }
@@ -118,7 +124,7 @@ class _BkashWebViewContentState extends State<BkashWebViewContent> {
                 }
               },
             ),
-            isProcessing ? Center(child: CircularProgressIndicator()): Stack(),
+            isProcessing ? const Center(child: CircularProgressIndicator()): Stack(),
           ],
         ),
       ),

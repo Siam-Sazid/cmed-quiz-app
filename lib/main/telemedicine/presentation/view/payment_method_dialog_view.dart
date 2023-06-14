@@ -21,7 +21,7 @@ class PaymentMethodDialogView extends GetView<HomeController> {
                   style: const TextStyle(fontSize: 16, color: Colors.black),
                   children: [
                     TextSpan(text: 'label_user_name_colon'.tr, style: const TextStyle(fontWeight: FontWeight.bold)),
-                    const TextSpan(text: ' world!'),
+                    TextSpan(text: ' ${controller.currentSelectedUser.value.getFullName()}'),
                   ],
                 ),
               ),
@@ -30,12 +30,12 @@ class PaymentMethodDialogView extends GetView<HomeController> {
                   style: const TextStyle(fontSize: 16, color: Colors.black),
                   children: [
                     TextSpan(text: 'label_telemedicine_charge_colon'.tr, style: const TextStyle(fontWeight: FontWeight.bold)),
-                    const TextSpan(text: ' world!'),
+                    TextSpan(text: ' ${controller.isSelectedCallTypeAudio.value == true ? controller.currentSelectedUser.value.loggedUserProfile!.audioServiceRate??"": controller.currentSelectedUser.value.loggedUserProfile!.videoServiceRate??""}'),
                   ],
                 ),
               ),
               const SizedBox(height: 16,),
-              Text("${'label_nb'.tr} 10 ${'label_taka_will_be_deducted'.tr}", style: const TextStyle(color: Colors.red, fontSize: 14, fontWeight: FontWeight.w700)),
+              Text("${'label_nb'.tr} ${controller.isSelectedCallTypeAudio.value == true ? controller.currentSelectedUser.value.loggedUserProfile!.audioServiceRate??"": controller.currentSelectedUser.value.loggedUserProfile!.videoServiceRate??""} ${'label_taka_will_be_deducted'.tr}", style: const TextStyle(color: Colors.red, fontSize: 14, fontWeight: FontWeight.w700)),
             ],),
           )
         ),
@@ -44,14 +44,14 @@ class PaymentMethodDialogView extends GetView<HomeController> {
           padding: const EdgeInsets.symmetric(vertical: 32),
           child: Center(child: Text('label_payment_method'.tr, style: const TextStyle(color: CMEDColor.primaryColor, fontSize: 18, fontWeight: FontWeight.w700))),
         ),
-        if(controller.agreementProfileDto.value.agreementId?.isNotEmpty ?? false)
+        if(controller.currentSelectedUser.value.loggedUserProfile?.agreementId?.isNotEmpty ?? false)
         ListTile(
           leading: Image.asset('assets/images/payment/bkash.png'),
           title: Text(
             'label_bkash'.tr,
             style: const TextStyle(fontWeight: FontWeight.bold, color: Colors.black),
           ),
-          subtitle: Text("${controller.agreementProfileDto.value.agreementPhoneNumber!.substring(0,3)}*****${controller.agreementProfileDto.value.agreementPhoneNumber!.substring(controller.agreementProfileDto.value.agreementPhoneNumber!.length-3)}"),
+          subtitle: Text("${controller.currentSelectedUser.value.loggedUserProfile?.payerReference!.substring(0,3)}*****${controller.currentSelectedUser.value.loggedUserProfile?.payerReference!.substring(controller.currentSelectedUser.value.loggedUserProfile!.payerReference!.length-3)}"),
           trailing: Wrap(
             children: [
               //edit
@@ -93,7 +93,7 @@ class PaymentMethodDialogView extends GetView<HomeController> {
           ),
           onTap: () {
             if(!controller.isPaymentProcessing.value) {
-              if(controller.agreementProfileDto.value.agreementId?.isNotEmpty ?? false) {
+              if(controller.currentSelectedUser.value.loggedUserProfile?.agreementId?.isNotEmpty ?? false) {
                 controller.makeBkashPayment();
               }
             }
@@ -129,7 +129,7 @@ class PaymentMethodDialogView extends GetView<HomeController> {
           Expanded(
             child: CMEDWhiteElevatedButton('label_proceed'.tr, () => {
               if(!controller.isPaymentProcessing.value) {
-                if(controller.agreementProfileDto.value.agreementId?.isNotEmpty ?? false) {
+                if(controller.currentSelectedUser.value.loggedUserProfile?.agreementId?.isNotEmpty ?? false) {
                   controller.makeBkashPayment(),
                 }
               }

@@ -11,7 +11,7 @@ import '../../../home/presentation/controller/home_controller.dart';
 import '../../../sidemenu/menu_dashboard_page.dart';
 
 class ChooseCallTypeDialogView extends GetView<HomeController> {
-  Function onPositiveButtonClick;
+  final Function onPositiveButtonClick;
   ChooseCallTypeDialogView({Key? key, required this.onPositiveButtonClick}){
     if(getStorage.read(PrefKey.keyIsRememberCallType)??false) {
       controller.isSelectedCallTypeAudio.value = getStorage.read(PrefKey.keyIsCallTypeAudio);
@@ -77,11 +77,11 @@ class ChooseCallTypeDialogView extends GetView<HomeController> {
         height: 16,
       ),
       Row(mainAxisAlignment:MainAxisAlignment.spaceAround, children: [
-        Text('200 BDT', style: TextStyle(
+        Text('${controller.currentSelectedUser.value.loggedUserProfile!.videoServiceRate??""} BDT', style: TextStyle(
             color: controller.isSelectedCallTypeAudio.value == false? Colors.red: CMEDColor.textFieldTextColor,
             fontSize: 16,
             fontWeight: FontWeight.w700)),
-        Text('100 BDT', style:TextStyle(
+        Text('${controller.currentSelectedUser.value.loggedUserProfile!.audioServiceRate??""} BDT', style:TextStyle(
             color: controller.isSelectedCallTypeAudio.value == true ? Colors.red: CMEDColor.textFieldTextColor,
             fontSize: 16,
             fontWeight: FontWeight.w700))
