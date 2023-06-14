@@ -76,16 +76,20 @@ class ChooseCallTypeDialogView extends GetView<HomeController> {
       const SizedBox(
         height: 16,
       ),
-      Row(mainAxisAlignment:MainAxisAlignment.spaceAround, children: [
-        Text('${controller.currentSelectedUser.value.loggedUserProfile!.videoServiceRate??""} BDT', style: TextStyle(
-            color: controller.isSelectedCallTypeAudio.value == false? Colors.red: CMEDColor.textFieldTextColor,
-            fontSize: 16,
-            fontWeight: FontWeight.w700)),
-        Text('${controller.currentSelectedUser.value.loggedUserProfile!.audioServiceRate??""} BDT', style:TextStyle(
-            color: controller.isSelectedCallTypeAudio.value == true ? Colors.red: CMEDColor.textFieldTextColor,
-            fontSize: 16,
-            fontWeight: FontWeight.w700))
-      ]),
+
+      Visibility(
+        visible: !controller.isTelemedicineServiceFree.value,
+        child: Row(mainAxisAlignment:MainAxisAlignment.spaceAround, children: [
+          Text('${controller.currentSelectedUser.value.loggedUserProfile!.videoServiceRate??""} BDT', style: TextStyle(
+              color: controller.isSelectedCallTypeAudio.value == false? Colors.red: CMEDColor.textFieldTextColor,
+              fontSize: 16,
+              fontWeight: FontWeight.w700)),
+          Text('${controller.currentSelectedUser.value.loggedUserProfile!.audioServiceRate??""} BDT', style:TextStyle(
+              color: controller.isSelectedCallTypeAudio.value == true ? Colors.red: CMEDColor.textFieldTextColor,
+              fontSize: 16,
+              fontWeight: FontWeight.w700))
+        ]),
+      ),
       const SizedBox(
         height: 16,
       ),
