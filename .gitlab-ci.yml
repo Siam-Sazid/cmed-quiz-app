@@ -1,72 +1,72 @@
-image: ubuntu:latest
+# image: ubuntu:latest
 
-stages:
-  - build
-  - deploy
+# stages:
+#   - build
+#   - deploy
 
-variables:
-  ANDROID_SDK_TOOLS: "9477386"
-  APP_NAME: "Susastho(Stage)"
+# variables:
+#   ANDROID_SDK_TOOLS: "9477386"
+#   APP_NAME: "Susastho(Stage)"
 
-before_script:
-  - apt-get update -y
-  - apt-get install -y openjdk-11-jdk curl git unzip lib32stdc++6 lib32z1 sudo
-  - curl -o android-sdk.zip https://dl.google.com/android/repository/commandlinetools-linux-${ANDROID_SDK_TOOLS}_latest.zip
-  - unzip -d android-sdk-linux android-sdk.zip
-  - mv android-sdk-linux/cmdline-tools android-sdk-linux/tools
-  - export ANDROID_SDK_ROOT=$PWD/android-sdk-linux
-  - export PATH=$PATH:$ANDROID_SDK_ROOT/tools/bin:$ANDROID_SDK_ROOT/platform-tools
-  - echo 'y' | $ANDROID_SDK_ROOT/tools/bin/sdkmanager --sdk_root=$ANDROID_SDK_ROOT "cmdline-tools;latest"
-  - mv $ANDROID_SDK_ROOT/tools $ANDROID_SDK_ROOT/cmdline-tools/latest
-  - set +o pipefail
-  - yes | $ANDROID_SDK_ROOT/cmdline-tools/latest/bin/sdkmanager --sdk_root=$ANDROID_SDK_ROOT --licenses
-  - set -o pipefail
-  - git config --global --add safe.directory /builds/widebitsbd/cmed-user-app-flutter/flutter
+# before_script:
+#   - apt-get update -y
+#   - apt-get install -y openjdk-11-jdk curl git unzip lib32stdc++6 lib32z1 sudo
+#   - curl -o android-sdk.zip https://dl.google.com/android/repository/commandlinetools-linux-${ANDROID_SDK_TOOLS}_latest.zip
+#   - unzip -d android-sdk-linux android-sdk.zip
+#   - mv android-sdk-linux/cmdline-tools android-sdk-linux/tools
+#   - export ANDROID_SDK_ROOT=$PWD/android-sdk-linux
+#   - export PATH=$PATH:$ANDROID_SDK_ROOT/tools/bin:$ANDROID_SDK_ROOT/platform-tools
+#   - echo 'y' | $ANDROID_SDK_ROOT/tools/bin/sdkmanager --sdk_root=$ANDROID_SDK_ROOT "cmdline-tools;latest"
+#   - mv $ANDROID_SDK_ROOT/tools $ANDROID_SDK_ROOT/cmdline-tools/latest
+#   - set +o pipefail
+#   - yes | $ANDROID_SDK_ROOT/cmdline-tools/latest/bin/sdkmanager --sdk_root=$ANDROID_SDK_ROOT --licenses
+#   - set -o pipefail
+#   - git config --global --add safe.directory /builds/widebitsbd/cmed-user-app-flutter/flutter
 
-build:
-  stage: build
-  script:
-    - apt-get install -y zip xz-utils
-    - curl -s "https://storage.googleapis.com/flutter_infra_release/releases/stable/linux/flutter_linux_3.10.2-stable.tar.xz" -o flutter.tar.xz
-    - tar xf flutter.tar.xz
-    - export PATH="$PATH:$PWD/flutter/bin"
-    - flutter channel stable
-    - flutter doctor
-    - echo "Authenticating with GitLab"
-    - export GIT_ASKPASS="echo"
-    - git config --global credential.helper store
-    - echo -e "url=https://$GITLAB_USERNAME:$GITLAB_DEPLOY_TOKEN@gitlab.com\nprotocol=https\nhost=gitlab.com" | git credential approve
-    - echo "Logged in with GitLab credentials"
-    - flutter pub cache clean
-    - flutter pub get
-    - flutter build appbundle --release -t lib/env/main_staging.dart --target-platform android-arm,android-arm64,android-x64 --no-shrink --no-tree-shake-icons
+# build:
+#   stage: build
+#   script:
+#     - apt-get install -y zip xz-utils
+#     - curl -s "https://storage.googleapis.com/flutter_infra_release/releases/stable/linux/flutter_linux_3.10.2-stable.tar.xz" -o flutter.tar.xz
+#     - tar xf flutter.tar.xz
+#     - export PATH="$PATH:$PWD/flutter/bin"
+#     - flutter channel stable
+#     - flutter doctor
+#     - echo "Authenticating with GitLab"
+#     - export GIT_ASKPASS="echo"
+#     - git config --global credential.helper store
+#     - echo -e "url=https://$GITLAB_USERNAME:$GITLAB_DEPLOY_TOKEN@gitlab.com\nprotocol=https\nhost=gitlab.com" | git credential approve
+#     - echo "Logged in with GitLab credentials"
+#     - flutter pub cache clean
+#     - flutter pub get
+#     - flutter build appbundle --release -t lib/env/main_staging.dart --target-platform android-arm,android-arm64,android-x64 --no-shrink --no-tree-shake-icons
 
-  artifacts:
-    paths:
-      - build/app/outputs/bundle/release/app-release.aab
+#   artifacts:
+#     paths:
+#       - build/app/outputs/bundle/release/app-release.aab
 
-deploy:
-  stage: deploy
-  script:
-    - echo "Deploying app to Firebase App Distribution"
-    - curl -sL https://firebase.tools | bash -s
-    - export GOOGLE_APPLICATION_CREDENTIALS=/root/.gitlab-ci-token
-    - mv build/app/outputs/bundle/release/app-release.aab build/app/outputs/bundle/release/${APP_NAME}.aab
-    - RELEASE_NOTES=$(cat document/release-notes.txt)
-    - /usr/local/bin/firebase appdistribution:distribute build/app/outputs/bundle/release/${APP_NAME}.aab --app $SUSASTHO_ANDROID_APP_ID --release-notes "$RELEASE_NOTES" --groups "susastho-testers"
-  dependencies:
-    - build
-  only:
-    - stage
+# deploy:
+#   stage: deploy
+#   script:
+#     - echo "Deploying app to Firebase App Distribution"
+#     - curl -sL https://firebase.tools | bash -s
+#     - export GOOGLE_APPLICATION_CREDENTIALS=/root/.gitlab-ci-token
+#     - mv build/app/outputs/bundle/release/app-release.aab build/app/outputs/bundle/release/${APP_NAME}.aab
+#     - RELEASE_NOTES=$(cat document/release-notes.txt)
+#     - /usr/local/bin/firebase appdistribution:distribute build/app/outputs/bundle/release/${APP_NAME}.aab --app $SUSASTHO_ANDROID_APP_ID --release-notes "$RELEASE_NOTES" --groups "susastho-testers"
+#   dependencies:
+#     - build
+#   only:
+#     - stage
 
-send_discord_message:
-  stage: deploy
-  script:
-    - export DISCORD_WEBHOOK_URL="$DISCORD_WEBHOOK_URL_SECRET"
-    - export BUILD_VERSION=$(cat build/app/outputs/bundle/release/app-release.aab | grep versionName | cut -d '"' -f 2)
-    - export BUILD_MESSAGE="New build version $BUILD_VERSION has been released on Firebase! Click to join [Firebase App Distribution](https://appdistribution.firebase.dev/i/9aa9bd41c4576309)"
-    - 'curl -X POST -H "Content-Type: application/json" -d "{\"content\": \"$BUILD_MESSAGE\"}" $DISCORD_WEBHOOK_URL'
-  dependencies:
-    - deploy
-  only:
-    - stage
+# send_discord_message:
+#   stage: deploy
+#   script:
+#     - export DISCORD_WEBHOOK_URL="$DISCORD_WEBHOOK_URL_SECRET"
+#     - export BUILD_VERSION=$(cat build/app/outputs/bundle/release/app-release.aab | grep versionName | cut -d '"' -f 2)
+#     - export BUILD_MESSAGE="New build version $BUILD_VERSION has been released on Firebase! Click to join [Firebase App Distribution](https://appdistribution.firebase.dev/i/9aa9bd41c4576309)"
+#     - 'curl -X POST -H "Content-Type: application/json" -d "{\"content\": \"$BUILD_MESSAGE\"}" $DISCORD_WEBHOOK_URL'
+#   dependencies:
+#     - deploy
+#   only:
+#     - stage
