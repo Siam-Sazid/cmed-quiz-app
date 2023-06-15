@@ -89,6 +89,11 @@ class UserProfile {
   List<ComorbidityList>? comorbidityList;
   List<Injury>? injuries;
   List<Surgery>? surgeries;
+  num? audioServiceRate;
+  num? videoServiceRate;
+  String? agreementId;
+  String? payerReference;
+
 
   UserProfile({this.additionalNote,
     this.relationWithHouseholdHead,
@@ -176,7 +181,11 @@ class UserProfile {
     this.drugHistoryList,
     this.comorbidityList,
     this.injuries,
-    this.surgeries
+    this.surgeries,
+    this.agreementId,
+    this.audioServiceRate,
+    this.videoServiceRate,
+    this.payerReference,
   });
 
   UserProfile.fromJson(Map<String, dynamic> json) {
@@ -311,6 +320,10 @@ class UserProfile {
         surgeries?.add(Surgery.fromJson(v));
       });
     }
+    audioServiceRate = json['audio_service_rate'];
+    videoServiceRate = json['video_service_rate'];
+    agreementId = json['agreement_id'];
+    payerReference = json['payer_reference'];
   }
 
   Map<String, dynamic> toJson() {
@@ -438,6 +451,11 @@ class UserProfile {
     if (surgeries != null) {
       data['surgeries'] = surgeries?.map((v) => v.toJson()).toList();
     }
+
+    data['audio_service_rate'] = audioServiceRate;
+    data['video_service_rate'] = videoServiceRate;
+    data['agreement_id'] = agreementId;
+    data['payer_reference'] = payerReference;
 
     return data;
   }

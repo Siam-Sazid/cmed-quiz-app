@@ -51,8 +51,8 @@ class BkashAgreementDialog extends ModalRoute<void> {
 }
 
 class BkashAgreementDialogContent extends StatefulWidget {
-  Function onPositiveAgreeClick;
-  Function onNegativeAgreeClick;
+  final Function onPositiveAgreeClick;
+  final Function onNegativeAgreeClick;
   BkashAgreementDialogContent({Key? key, required this.onPositiveAgreeClick, required this.onNegativeAgreeClick});
 
   @override

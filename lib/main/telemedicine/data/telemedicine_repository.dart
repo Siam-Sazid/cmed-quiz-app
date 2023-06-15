@@ -9,7 +9,6 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
 import '../../auth/login/domain/dto/user_dto.dart';
-import '../domain/dto/AgentDetailsDto.dart';
 import '../domain/dto/bkash_make_payment_response_dto.dart';
 import '../domain/dto/cancel_agreement_dto.dart';
 import '../domain/dto/get_facility_response_dto.dart';
@@ -34,17 +33,6 @@ class TelemedicineRepository extends ITelemedicineRepository{
     }
   }
 
-  @override
-  Future <AgentDetailsDto?>getPaymentAgreementDetails(String path) async {
-    try {
-      Response<AgentDetailsDto>? response = await provider.getPaymentAgreementDetails(path);
-      if(response == null || response.status.hasError)return null;
-      return response.body;
-    }catch(e){
-      debugPrint("$e");
-      return null;
-    }
-  }
 
   @override
   Future <CancelAgreementDto?>cancelBkashAgreement(String path) async {

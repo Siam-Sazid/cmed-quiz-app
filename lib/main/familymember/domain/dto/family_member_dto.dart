@@ -358,6 +358,7 @@ class FamilyMember {
     profile.hasAsthma = hasAsthma;
     profile.hadStroke = hadStroke;
     profile.hasKidneyDisease = hasKidneyDisease;
+
     item.loggedUserProfile = profile;
     return item;
   }
