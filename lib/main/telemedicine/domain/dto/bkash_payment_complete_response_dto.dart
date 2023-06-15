@@ -54,7 +54,7 @@ class BkashPaymentCompleteResponseDto {
   String? customerMsisdn;
   String? agreementID;
   String? trxID;
-  num? amount;
+  String? amount;
   String? currency;
   String? intent;
   String? transactionStatus;
