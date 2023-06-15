@@ -44,7 +44,7 @@ class PaymentMethodDialogView extends GetView<HomeController> {
           padding: const EdgeInsets.symmetric(vertical: 32),
           child: Center(child: Text('label_payment_method'.tr, style: const TextStyle(color: CMEDColor.primaryColor, fontSize: 18, fontWeight: FontWeight.w700))),
         ),
-        if(controller.currentSelectedUser.value.loggedUserProfile?.agreementId?.isNotEmpty ?? false)
+        if(controller.hasBkashAgreement.value)
         ListTile(
           leading: Image.asset('assets/images/payment/bkash.png'),
           title: Text(
@@ -93,8 +93,8 @@ class PaymentMethodDialogView extends GetView<HomeController> {
           ),
           onTap: () {
             if(!controller.isPaymentProcessing.value) {
-              if(controller.currentSelectedUser.value.loggedUserProfile?.agreementId?.isNotEmpty ?? false) {
-                controller.makeBkashPayment();
+              if(controller.hasBkashAgreement.value) {
+                controller.makeBkashPaymentAndRefer();
               }
             }
           },
@@ -107,8 +107,7 @@ class PaymentMethodDialogView extends GetView<HomeController> {
             style: const TextStyle(fontWeight: FontWeight.bold, color: Colors.black),
           ),
           onTap: () {
-            Get.back(); //remove current dialog
-            controller.setBkashPaymentAgreement();
+            controller.addBkashPaymentAgreement();
           },
         ),
         const SizedBox(height: 12,),
@@ -129,8 +128,8 @@ class PaymentMethodDialogView extends GetView<HomeController> {
           Expanded(
             child: CMEDWhiteElevatedButton('label_proceed'.tr, () => {
               if(!controller.isPaymentProcessing.value) {
-                if(controller.currentSelectedUser.value.loggedUserProfile?.agreementId?.isNotEmpty ?? false) {
-                  controller.makeBkashPayment(),
+                if(controller.hasBkashAgreement.value) {
+                  controller.makeBkashPaymentAndRefer(),
                 }
               }
             }),

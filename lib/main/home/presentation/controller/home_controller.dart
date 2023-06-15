@@ -65,9 +65,9 @@ class HomeController extends ManageFamilyMemberController {
   var isPaymentProcessing = false.obs;
   var isTelemedicineServiceFree = false.obs;
   var isEditBkashAgreement = false.obs;
+  var hasBkashAgreement = false.obs;
   var isSelectedCallTypeAudio = Rxn<bool>();
-  var isVideoCallRunning = false;
-  var selectedCompanyId = 0;
+  var referenceCreatedById = 0;
   var isReferring = false;
 
   final IAdsBaseRepository? adsRepository;
@@ -246,7 +246,7 @@ class HomeController extends ManageFamilyMemberController {
     });
   }
 
-  //1.1
+  //1.1.
   requestPendingCall(String? callType) async {
     if (callType == CallTypeEnum.VIDEO.name) {
       CMEDToastUtils.showLoadingToast();
@@ -260,14 +260,14 @@ class HomeController extends ManageFamilyMemberController {
     }
   }
 
-  //1.2
+  //1.2.
   requestNewCall() async {
     if (!isPaymentProcessing.value) {
       if (isCompanyListEmpty.value) {
         showRequestCallDialog(isFreeService: false);
       } else {
         if (isDoNotAskMeAgainSelected()) {
-          referToTelemedicineByCompanyUser(savedCompanyDTO.value);
+          showRequestCallDialogForCompany(savedCompanyDTO.value);
         } else {
           selectCompanyForTelemedicine();
         }
@@ -275,29 +275,28 @@ class HomeController extends ManageFamilyMemberController {
     }
   }
 
-
   //1.2.1.
-  referToTelemedicineByCompanyUser(CompanyDTO selectedCompany) {
-    selectedCompanyId = selectedCompany.companyUserId??0;
-    if (selectedCompany.type?.toString().toUpperCase().startsWith("SSK") ?? false) {
-      showRequestCallDialog(isFreeService: false);
-    } else {
-      showRequestCallDialog(isFreeService: true);
-    }
-  }
-
-  //1.2.2.
   selectCompanyForTelemedicine() {
     if (isAssignToMultipleCompany.value) {
       CMEDBottomSheetNavigator.openCompanySelectionBottomSheet((data) {
         MasterDataDTO selectedItem = data;
         selectedCompanyDTO.value = CompanyDTO(companyUserId: selectedItem.value, companyName: selectedItem.labelEn, type: selectedItem.extra, isTelemedicineAllowed: true);
         Future.delayed(Duration.zero, () {
-          referToTelemedicineByCompanyUser(selectedCompanyDTO.value);
+          showRequestCallDialogForCompany(selectedCompanyDTO.value);
         });
       }, companyDropdownList);
     } else {
-      referToTelemedicineByCompanyUser(selectedCompanyDTO.value);
+      showRequestCallDialogForCompany(selectedCompanyDTO.value);
+    }
+  }
+
+  //1.2.2.
+  showRequestCallDialogForCompany(CompanyDTO selectedCompany) {
+    referenceCreatedById = selectedCompany.companyUserId??0;
+    if (selectedCompany.type?.toString().toUpperCase().startsWith("SSK") ?? false) {
+      showRequestCallDialog(isFreeService: false);
+    } else {
+      showRequestCallDialog(isFreeService: true);
     }
   }
 
@@ -306,7 +305,7 @@ class HomeController extends ManageFamilyMemberController {
     isTelemedicineServiceFree.value = isFreeService??false;
     CMEDInputDialogs.showChooseCallTypeDailog(onPositiveButtonClick: () {
       if (isFreeService??false) {
-        referToTelemedicineByCompanyId(selectedCompanyId);
+        referToTelemedicineByCompany(referenceCreatedById);
       } else {
         checkPaymentAgreement();
       }
@@ -323,10 +322,12 @@ class HomeController extends ManageFamilyMemberController {
       //print(jsonEncode(value)),
       if (value != null && value is UserProfile) {
         if (value.agreementId == null || value.agreementId == ""){
+          hasBkashAgreement.value = false,
           CMEDInputDialogs.showPaymentMethodDailog(),
         } else {
           currentSelectedUser.value.loggedUserProfile!.agreementId = value.agreementId,
           currentSelectedUser.value.loggedUserProfile!.payerReference = value.payerReference,
+          hasBkashAgreement.value = true,
           CMEDInputDialogs.showPaymentMethodDailog(),
         }
       } else {
@@ -336,7 +337,7 @@ class HomeController extends ManageFamilyMemberController {
   }
 
   //2.1.1.
-  setBkashPaymentAgreement() {
+  addBkashPaymentAgreement() async{
     Navigator.of(Get.overlayContext!).push(BkashAgreementDialog(
         onNegativeAgreeClick: () {
           Get.back(); //cancel aggrement dialog
@@ -346,25 +347,25 @@ class HomeController extends ManageFamilyMemberController {
           isPaymentProcessing.value = true;
           telemedicineRepository?.makeBkashPayment(AllUrl.getMakeAgreementWithBkashUrl(userId: currentSelectedUser.value.loggedUserProfile?.userId, serviceName: ServiceNameEnum.TELEMEDICINE.name, phoneNumber: currentSelectedUser.value.loggedUserProfile?.phone, merchantInvoiceNumber: Random().nextInt(90000) + 10000)).then((value) => {
             isPaymentProcessing.value = false,
-            Logger().d('setBkashPaymentAgreement'),
+            Logger().d('addBkashPaymentAgreement'),
             Logger().i(value),
             if (value != null && value is BkashMakePaymentResponseDto){
-              isPaymentProcessing.value = false,
-              Get.back(), //cancel aggrement dialog
+              Get.back(), //cancel aggrement page
               Navigator.of(Get.overlayContext!).push(BkashMakePaymentWebviewDialog(
                   webUrl: value.bkashURL!,
                   onComplete: (BkashPaymentCompleteResponseDto response) {
                     if (response.statusCode == PaymentStatusEnum.PAYMENT_SUCCESS.code) {
                       currentSelectedUser.value.loggedUserProfile!.agreementId = response.agreementID!;
                       currentSelectedUser.value.loggedUserProfile!.payerReference = response.payerReference!;
-                      CMEDInputDialogs.showPaymentMethodDailog();
+                      hasBkashAgreement.value = true;
+                      isEditBkashAgreement.value = false;
                     } else {
+                      hasBkashAgreement.value = false;
                       CMEDDialogs.showSingleButtonDialog(response.statusMessage!, buttonBgColor: Colors.red);
                     }
                   }
               ))
             } else {
-              Get.back(),
               CMEDDialogs.showSingleButtonDialog('error_massage_something_wrong'.tr, buttonBgColor: Colors.red),
             }
           });
@@ -372,19 +373,19 @@ class HomeController extends ManageFamilyMemberController {
     ));
   }
 
-  //2.1.2.
-  makeBkashPayment() {
+  //3.1.
+  makeBkashPaymentAndRefer() async {
     isPaymentProcessing.value = true;
     telemedicineRepository?.makeBkashPayment(AllUrl.getMakePaymentWithBkashUrl(userId: currentSelectedUser.value.loggedUserProfile?.userId, serviceName: ServiceNameEnum.TELEMEDICINE.name, merchantInvoiceNumber: Random().nextInt(90000) + 10000, callType: isSelectedCallTypeAudio.value == true ? CallTypeEnum.AUDIO.name : CallTypeEnum.VIDEO.name, meetingLink: "https://meet.jit.si/${currentSelectedUser.value.loggedUserProfile?.uuid ?? ""}")).then((value) => {
       isPaymentProcessing.value = false,
-      print('makeBkashPayment'),
+      print('makeBkashPaymentAndRefer'),
       print(jsonEncode(value)),
       if (value != null && value is BkashMakePaymentResponseDto){
         if (value.cmedStatusCode == ReferralStatusEnum.REFERRAL_SUCCESSFUL.code){
-          Get.back(), //remove current dialog
           Navigator.of(Get.overlayContext!).push(BkashMakePaymentWebviewDialog(
               webUrl: value.bkashURL!,
               onComplete: (BkashPaymentCompleteResponseDto response) {
+                Get.back();//cancel payment method dialog
                 if (response.statusCode == PaymentStatusEnum.PAYMENT_SUCCESS.code) {
                   startTelemedicineService();
                 } else if (response.statusCode == PaymentStatusEnum.PAYMENT_FAILED.code) {
@@ -405,11 +406,11 @@ class HomeController extends ManageFamilyMemberController {
     });
   }
 
-  //2.4.
-  referToTelemedicineByCompanyId(int companyId) {
+  //3.2.
+  referToTelemedicineByCompany(int referenceCreatedById) {
     if (isReferring) return;
     isReferring = true;
-    telemedicineRepository?.sendData(AllUrl.sendReferralUrl(), PostReferRequestDTO(_getReferDTO(companyId: companyId, callType: isSelectedCallTypeAudio.value == true ? CallTypeEnum.AUDIO.name : CallTypeEnum.VIDEO.name, meetingLink: "https://meet.jit.si/${currentSelectedUser.value.loggedUserProfile?.uuid??"8809677221222"}")).toJson()).then((value) => {
+    telemedicineRepository?.sendData(AllUrl.sendReferralUrl(), PostReferRequestDTO(_getReferDTO(referenceCreatedById: referenceCreatedById, callType: isSelectedCallTypeAudio.value == true ? CallTypeEnum.AUDIO.name : CallTypeEnum.VIDEO.name, meetingLink: "https://meet.jit.si/${currentSelectedUser.value.loggedUserProfile?.uuid??"8809677221222"}")).toJson()).then((value) => {
       isReferring = false,
       print(jsonEncode(value)),
       if (value != null){
@@ -419,10 +420,9 @@ class HomeController extends ManageFamilyMemberController {
       }
     });
   }
-
-  ReferDTO _getReferDTO({required int companyId, required  String callType,required String meetingLink}) {
+  ReferDTO _getReferDTO({required int referenceCreatedById, required  String callType,required String meetingLink}) {
     ReferDTO dto = ReferDTO();
-    dto.createdById = companyId;
+    dto.createdById = referenceCreatedById;
     dto.facilityId = facilityDTO.value.id;
     dto.userId = selectedUserDTO.value.id;
     dto.referTo = ReferralEnum.TELEMEDICINE.name;
@@ -438,7 +438,7 @@ class HomeController extends ManageFamilyMemberController {
     return dto;
   }
 
-  //2.4.
+  //4.
   startTelemedicineService() {
     if (isSelectedCallTypeAudio.value == false) {
       makeVideoCall(currentSelectedUser.value);
@@ -447,13 +447,13 @@ class HomeController extends ManageFamilyMemberController {
     }
   }
 
-  //2.5.
+  //4.1.
   makeVideoCall(LoggedUserDTO? loggedUserDTO) async {
     telemedicineRepository?.makeVideoCall(loggedUserDTO);
   }
 
-  //3.
-  cancelBkashAgreement() {
+  //5.
+  cancelBkashAgreement() async {
     isPaymentProcessing.value = true;
     telemedicineRepository?.cancelBkashAgreement(AllUrl.getCancelAgreementWithBkashUrl(userId: currentSelectedUser.value.loggedUserProfile?.userId, agreementId: currentSelectedUser.value.loggedUserProfile?.agreementId)).then((value) => {
       isPaymentProcessing.value = false,
@@ -463,6 +463,8 @@ class HomeController extends ManageFamilyMemberController {
         if (value.statusCode == PaymentStatusEnum.PAYMENT_SUCCESS.code){
           currentSelectedUser.value.loggedUserProfile?.agreementId = null,
           currentSelectedUser.value.loggedUserProfile?.payerReference = null,
+          hasBkashAgreement.value = false,
+          isEditBkashAgreement.value = false,
           CMEDToastUtils.showSuccessToast('label_payment_method_remove_successful'.tr),
         } else {
           CMEDToastUtils.showErrorToast('error_massage_something_wrong'.tr),

@@ -117,6 +117,7 @@ class _BkashWebViewContentState extends State<BkashWebViewContent> {
                       widget.onComplete(responseDto);
                     } else if(value.contains("invalid with paymentID")) {
                       var responseDto = BkashPaymentCompleteResponseDto(statusCode: PaymentStatusEnum.PAYMENT_CANCELLED.code, statusMessage : "Payment cancelled at the user end");
+
                       Navigator.pop(context); //cancel webview activity dialog
                       widget.onComplete(responseDto);
                     }
