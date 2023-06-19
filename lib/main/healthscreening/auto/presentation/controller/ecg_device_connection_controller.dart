@@ -50,11 +50,18 @@ class EcgDeviceConnectionController extends IBaseController {
         buttonText.value = 'label_connecting'.tr;
       } else if (status[0] == "IK_ECG_CONNECTED") {
         screen_status.value = ScreenEnum.CONNECTED.name;
+        isLoading.value = true;
       } else if (status[0] == "IK_ECG_DISCONNECTED" &&
           (ecgResult.value.ecgsymps?.isEmpty ?? true)) {
         screen_status.value = ScreenEnum.DISCONNECTED.name;
         buttonText.value = 'label_connect'.tr;
+        if(isLoading.isTrue) {
+          isLoading.value = false;
+        }
       } else if (status[0] == "IK_ECG_PULSE_DATA") {
+        if(isLoading.isTrue) {
+          isLoading.value = false;
+        }
         reading.value = status[1];
       } else if (status[0] == "IK_ECG_PROGRESS_DATA") {
         progress.value = status[1];
