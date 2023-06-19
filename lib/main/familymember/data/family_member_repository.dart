@@ -1,6 +1,7 @@
 import 'package:cmed_user_app_flutter/api/api_constant.dart';
 import 'package:cmed_user_app_flutter/main/familymember/addfamilymember/dto/user_dto.dart';
 import 'package:cmed_user_app_flutter/main/familymember/domain/dto/family_member_dto.dart';
+import 'package:firebase_messaging/firebase_messaging.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import '../../../prefkey/pref_key.dart';
@@ -36,17 +37,45 @@ class FamilyMemberRepository extends IFamilyMemberBaseRepository {
     }
   }
 
+  // logout() async {
+  //   var language = getStorage.read(PrefKey.keyIsEnglishLanguageSelected);
+  //   getStorage.write(PrefKey.keyIsLoggedIn, false);
+  //   getStorage.write(PrefKey.keyAccessToken, '');
+  //   getStorage.write(PrefKey.keyRefreshToken, '');
+  //   getStorage.remove(PrefKey.keyLoggedUserDTO);
+  //   getStorage.remove(PrefKey.keySelectedUserProfileDTO);
+  //   getStorage.remove(PrefKey.keySelectedUserDTO);
+  //   getStorage.remove(PrefKey.keyFamilyMemberList);
+  //   getStorage.remove(PrefKey.keyCompanyList);
+  //   getStorage.remove(PrefKey.keyFacilityDTO);
+  //   getStorage.remove(PrefKey.keySavedCompanyDTO);
+  //   getStorage.remove(PrefKey.keyIsDoNotAskAgain);
+  //   getStorage.remove(PrefKey.keyIsDarkTheme);
+  //   await getStorage.erase().then((value) {
+  //     getStorage.write(PrefKey.keyIsEnglishLanguageSelected, language);
+  //     Future.delayed(Duration.zero, () async {
+  //       Get.offAllNamed(LoginPage.PATH);
+  //     });
+  //   });
+  // }
   logout() async {
-    var language = getStorage.read(PrefKey.keyIsEnglishLanguageSelected);
+    var language = getStorage.read(PrefKey.keyIsEnglishLanguageSelected) ?? true;
+    FirebaseMessaging.instance.deleteToken();
     getStorage.write(PrefKey.keyIsLoggedIn, false);
     getStorage.write(PrefKey.keyAccessToken, '');
-    getStorage.write(PrefKey.keyRefreshToken, '');
-    getStorage.remove(PrefKey.keyLoggedUserDTO);
-    getStorage.remove(PrefKey.keySelectedUserProfileDTO);
-    getStorage.remove(PrefKey.keySelectedUserDTO);
+    getStorage.write(PrefKey.keyFamilyMemberList, null);
     getStorage.remove(PrefKey.keyFamilyMemberList);
+    getStorage.write(PrefKey.keyRefreshToken, '');
+    getStorage.write(PrefKey.keyLoggedUserDTO, null);
+    getStorage.remove(PrefKey.keyLoggedUserDTO);
+    getStorage.write(PrefKey.keySelectedUserProfileDTO, null);
+    getStorage.remove(PrefKey.keySelectedUserProfileDTO);
+    getStorage.write(PrefKey.keySelectedUserDTO, null);
+    getStorage.remove(PrefKey.keySelectedUserDTO);
+    getStorage.write(PrefKey.keyCompanyList, null);
     getStorage.remove(PrefKey.keyCompanyList);
     getStorage.remove(PrefKey.keyFacilityDTO);
+    getStorage.write(PrefKey.keySavedCompanyDTO, null);
     getStorage.remove(PrefKey.keySavedCompanyDTO);
     getStorage.remove(PrefKey.keyIsDoNotAskAgain);
     getStorage.remove(PrefKey.keyIsDarkTheme);
@@ -56,6 +85,8 @@ class FamilyMemberRepository extends IFamilyMemberBaseRepository {
         Get.offAllNamed(LoginPage.PATH);
       });
     });
+    // getStorage.write(PrefKey.keyLoggedUserDTO, null);
+    // getStorage.write(PrefKey.keySelectedUserDTO, null);
   }
 
   @override
