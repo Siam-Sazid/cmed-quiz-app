@@ -1,4 +1,2 @@
-1. https://redmine.cmedhealth.com/issues/9537
-2. https://redmine.cmedhealth.com/issues/9540
-3. https://redmine.cmedhealth.com/issues/9542
-4. https://redmine.cmedhealth.com/issues/9543
+1. https://redmine.cmedhealth.com/issues/9564
+2. https://redmine.cmedhealth.com/issues/9551

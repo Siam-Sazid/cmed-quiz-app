@@ -9,6 +9,7 @@ import 'package:marquee/marquee.dart';
 
 import '../../../../widget/cmed__screening_result_header.dart';
 import '../../../../widget/cmed_white_elevated_icon_button.dart';
+import '../../../healthscreening/manual/presentation/view/measurement_selected_options_device_page.dart';
 import '../controller/screening_report_details_controller.dart';
 
 class ScreeningReportResultDetails
@@ -72,7 +73,8 @@ class ScreeningReportResultDetails
                                   Padding(
                                       padding: const EdgeInsets.all(4),
                                       child: Text(
-                                        controller.screeningReport.value.getMeasurementNameString(),
+                                        controller.screeningReport.value
+                                            .getMeasurementNameString(),
                                         style: CMEDTextUtils.header1TextStyle,
                                       )),
                                   const Divider(
@@ -113,10 +115,15 @@ class ScreeningReportResultDetails
                                                   child: SizedBox(
                                                     height: 20,
                                                     child: Marquee(
-                                                      crossAxisAlignment: CrossAxisAlignment.center,
-                                                      text: '${controller.screeningReport.value.getStatus()}',
+                                                      crossAxisAlignment:
+                                                          CrossAxisAlignment
+                                                              .center,
+                                                      text:
+                                                          '${controller.screeningReport.value.getStatus()}',
                                                       blankSpace: 20,
-                                                      pauseAfterRound: const Duration(seconds: 2),
+                                                      pauseAfterRound:
+                                                          const Duration(
+                                                              seconds: 2),
                                                     ),
                                                   ),
                                                 ),
@@ -288,7 +295,9 @@ class ScreeningReportResultDetails
                         Obx(
                           () => Visibility(
                               visible: controller.isLoading.isTrue,
-                              child: const CircularProgressIndicator(color: CMEDColor.colorGreen,)),
+                              child: const CircularProgressIndicator(
+                                color: CMEDColor.colorGreen,
+                              )),
                         ),
                       ],
                     ),
@@ -324,7 +333,10 @@ class ScreeningReportResultDetails
                                 child: CMEDWhiteIconElevatedButton(
                                     'label_take_another_measurement'.tr,
                                     () => {
-                                          Get.back(),
+                                          Get.offNamedUntil(
+                                              MeasurementSelectedOptionsDevicePage
+                                                  .PATH,
+                                              (route) => route.isFirst),
                                         },
                                     Icons.refresh_outlined))),
                       ],
