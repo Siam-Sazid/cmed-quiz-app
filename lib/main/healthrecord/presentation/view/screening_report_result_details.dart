@@ -9,6 +9,7 @@ import 'package:marquee/marquee.dart';
 
 import '../../../../widget/cmed__screening_result_header.dart';
 import '../../../../widget/cmed_white_elevated_icon_button.dart';
+import '../../../healthscreening/manual/presentation/view/measurement_selected_options_device_page.dart';
 import '../controller/screening_report_details_controller.dart';
 
 class ScreeningReportResultDetails
@@ -324,7 +325,8 @@ class ScreeningReportResultDetails
                                 child: CMEDWhiteIconElevatedButton(
                                     'label_take_another_measurement'.tr,
                                     () => {
-                                          Get.back(),
+                                    Get.offNamedUntil(MeasurementSelectedOptionsDevicePage.PATH, (route) => route.isFirst),
+                                          // Get.back(),
                                         },
                                     Icons.refresh_outlined))),
                       ],
