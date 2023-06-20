@@ -65,7 +65,7 @@ class HomeController extends ManageFamilyMemberController {
   var isPaymentProcessing = false.obs;
   var isTelemedicineServiceFree = false.obs;
   var isEditBkashAgreement = false.obs;
-  var hasBkashAgreement = false.obs;
+  var bkashTransectionNumber = "".obs;
   var isSelectedCallTypeAudio = Rxn<bool>();
   var referenceCreatedById = 0;
   var isReferring = false;
@@ -254,7 +254,7 @@ class HomeController extends ManageFamilyMemberController {
         makeVideoCall(currentSelectedUser.value);
       });
     } else if (callType == CallTypeEnum.AUDIO.name) {
-      CMEDDialogs.showSingleButtonDialog('message_telemedicine_refer_pending'.tr);
+      CMEDDialogs.showSingleButtonDialog('error_referral_exists'.tr);
     } else {
       requestNewCall();
     }
@@ -322,12 +322,10 @@ class HomeController extends ManageFamilyMemberController {
       //print(jsonEncode(value)),
       if (value != null && value is UserProfile) {
         if (value.agreementId == null || value.agreementId == ""){
-          hasBkashAgreement.value = false,
+          bkashTransectionNumber.value = "",
           CMEDInputDialogs.showPaymentMethodDailog(),
         } else {
-          currentSelectedUser.value.loggedUserProfile!.agreementId = value.agreementId,
-          currentSelectedUser.value.loggedUserProfile!.payerReference = value.payerReference,
-          hasBkashAgreement.value = true,
+          bkashTransectionNumber.value = value.customerMsisdn??value.payerReference!,
           CMEDInputDialogs.showPaymentMethodDailog(),
         }
       } else {
@@ -355,12 +353,9 @@ class HomeController extends ManageFamilyMemberController {
                   webUrl: value.bkashURL!,
                   onComplete: (BkashPaymentCompleteResponseDto response) {
                     if (response.statusCode == PaymentStatusEnum.PAYMENT_SUCCESS.code) {
-                      currentSelectedUser.value.loggedUserProfile!.agreementId = response.agreementID!;
-                      currentSelectedUser.value.loggedUserProfile!.payerReference = response.payerReference!;
-                      hasBkashAgreement.value = true;
+                      bkashTransectionNumber.value = response.customerMsisdn??response.payerReference!;
                       isEditBkashAgreement.value = false;
                     } else {
-                      hasBkashAgreement.value = false;
                       CMEDDialogs.showSingleButtonDialog(response.statusMessage!, buttonBgColor: Colors.red);
                     }
                   }
@@ -385,8 +380,8 @@ class HomeController extends ManageFamilyMemberController {
           Navigator.of(Get.overlayContext!).push(BkashMakePaymentWebviewDialog(
               webUrl: value.bkashURL!,
               onComplete: (BkashPaymentCompleteResponseDto response) {
-                Get.back();//cancel payment method dialog
                 if (response.statusCode == PaymentStatusEnum.PAYMENT_SUCCESS.code) {
+                  Get.back();//cancel payment method dialog
                   startTelemedicineService();
                 } else if (response.statusCode == PaymentStatusEnum.PAYMENT_FAILED.code) {
                   CMEDDialogs.showSingleButtonDialog(response.statusMessage!, buttonBgColor: Colors.red);
@@ -461,9 +456,7 @@ class HomeController extends ManageFamilyMemberController {
       print(jsonEncode(value)),
       if (value != null && value is CancelAgreementDto){
         if (value.statusCode == PaymentStatusEnum.PAYMENT_SUCCESS.code){
-          currentSelectedUser.value.loggedUserProfile?.agreementId = null,
-          currentSelectedUser.value.loggedUserProfile?.payerReference = null,
-          hasBkashAgreement.value = false,
+          bkashTransectionNumber.value = "",
           isEditBkashAgreement.value = false,
           CMEDToastUtils.showSuccessToast('label_payment_method_remove_successful'.tr),
         } else {

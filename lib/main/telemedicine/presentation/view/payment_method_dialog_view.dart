@@ -44,14 +44,14 @@ class PaymentMethodDialogView extends GetView<HomeController> {
           padding: const EdgeInsets.symmetric(vertical: 32),
           child: Center(child: Text('label_payment_method'.tr, style: const TextStyle(color: CMEDColor.primaryColor, fontSize: 18, fontWeight: FontWeight.w700))),
         ),
-        if(controller.hasBkashAgreement.value)
+        if(controller.bkashTransectionNumber.isNotEmpty)
         ListTile(
           leading: Image.asset('assets/images/payment/bkash.png'),
           title: Text(
             'label_bkash'.tr,
             style: const TextStyle(fontWeight: FontWeight.bold, color: Colors.black),
           ),
-          subtitle: Text("${controller.currentSelectedUser.value.loggedUserProfile?.payerReference!.substring(0,3)}*****${controller.currentSelectedUser.value.loggedUserProfile?.payerReference!.substring(controller.currentSelectedUser.value.loggedUserProfile!.payerReference!.length-3)}"),
+          subtitle: Text("${controller.bkashTransectionNumber.value.substring(0,3)}*****${controller.bkashTransectionNumber.value.substring(controller.bkashTransectionNumber.value.length-3)}"),
           trailing: Wrap(
             children: [
               //edit
@@ -93,7 +93,7 @@ class PaymentMethodDialogView extends GetView<HomeController> {
           ),
           onTap: () {
             if(!controller.isPaymentProcessing.value) {
-              if(controller.hasBkashAgreement.value) {
+              if(controller.bkashTransectionNumber.isNotEmpty) {
                 controller.makeBkashPaymentAndRefer();
               }
             }
@@ -128,7 +128,7 @@ class PaymentMethodDialogView extends GetView<HomeController> {
           Expanded(
             child: CMEDWhiteElevatedButton('label_proceed'.tr, () => {
               if(!controller.isPaymentProcessing.value) {
-                if(controller.hasBkashAgreement.value) {
+                if(controller.bkashTransectionNumber.isNotEmpty) {
                   controller.makeBkashPaymentAndRefer(),
                 }
               }

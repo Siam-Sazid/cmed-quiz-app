@@ -492,7 +492,9 @@ class Languages extends Translations {
           'error_referral_exists': 'You have already submitted a request for telemedicine. Please wait, the doctor will call you soon.',
           'label_payment_method_remove_successful': 'Your payment method has been removed successfully',
           'message_telemedicine_refer_successful': 'Telemedicine request is successful. Doctor will call you',
-          'message_telemedicine_refer_pending': 'Telemedicine request already sent. Doctor will call you',
+          'label_audio': 'Audio',
+          'label_video': 'Video',
+          'label_rmember_my_choice': 'Remember my choice',
 
           'label_connecting_device' : 'Connecting Device',
           'label_connect' : 'Connect',
@@ -1010,8 +1012,10 @@ class Languages extends Translations {
           'label_warning': 'সতর্কতা',
           'error_referral_exists': 'আপনি ইতিমধ্যে একটি অনুরোধ পাঠিয়েছেন । অনুগ্রহ পূর্বক অপেক্ষা করুন, ডাক্তার আপনাকে শীঘ্রই কল করবেন।',
           'label_payment_method_remove_successful': 'আপনার মূল্য পরিশোধ পদ্ধতি সফলভাবে রিমুভ হয়েছে',
-          'message_telemedicine_refer_successful': 'Telemedicine request is successful. Doctor will call you',
-          'message_telemedicine_refer_pending': 'Telemedicine request already sent. Doctor will call you',
+          'message_telemedicine_refer_successful': 'টেলিমেডিসিন অনুরোধ সফল হয়েছে। অনুগ্রহ পূর্বক অপেক্ষা করুন, ডাক্তার আপনাকে শীঘ্রই কল করবেন।',
+          'label_audio': 'অডিও',
+          'label_video': 'ভিডিও',
+          'label_rmember_my_choice': 'আমার পছন্দ মনে রাখুন',
 
           'label_connect' : 'কানেক্ট',
           'label_searching' : 'Searching',
