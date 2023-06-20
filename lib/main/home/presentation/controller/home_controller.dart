@@ -125,6 +125,9 @@ class HomeController extends ManageFamilyMemberController {
   }
 
   getFacilities() async{
+    if (getStorage.read(PrefKey.keyFacilityDTO) != null) {
+      facilityDTO.value = FacilityDTO.fromJson(getStorage.read(PrefKey.keyFacilityDTO));
+    }
     telemedicineRepository?.receiveData(AllUrl.getFacilitiesUrl(ReferralEnum.TELEMEDICINE.name, ApiConstant.DEFAULT_PAGE_NUMBER, ApiConstant.SMALL_PAGE_SIZE)).then((value) => {
       if (value != null && value is List<FacilityDTO>){
         facilityDTO.value = value[0],
@@ -135,6 +138,12 @@ class HomeController extends ManageFamilyMemberController {
   }
 
   getCompanies() async{
+    if (getStorage.read(PrefKey.keyCompanyList) != null) {
+      var cList = jsonDecode(getStorage.read(PrefKey.keyCompanyList));
+      companyList.clear();
+      companyList.value = List<CompanyDTO>.from(cList.map((model) => CompanyDTO.fromJson(model)));
+      _selectCompanyToRefer(companyList);
+    }
     telemedicineRepository?.getCompanies(AllUrl.geCompaniesUrl(LoggedUserDTO.fromJson(getStorage.read(PrefKey.keyLoggedUserDTO)).loggedUserProfile?.userId ?? 0)).then((value) => {
       if (value != null && value is List<CompanyDTO>){
         companyList.clear(),
