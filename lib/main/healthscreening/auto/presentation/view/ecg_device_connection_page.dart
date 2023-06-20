@@ -227,7 +227,7 @@ class EcgDeviceConnectionPage extends GetView<EcgDeviceConnectionController> {
                                                   () => {
                                                 controller
                                                     .screen_status.value =
-                                                    ScreenEnum.CONNECTED.name,
+                                                    ScreenEnum.CONNECT.name,
                                               },
                                               buttonBgColor: Colors.red,
                                               fontSize: 14,
