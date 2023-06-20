@@ -186,6 +186,8 @@ class HomeController extends ManageFamilyMemberController {
   //1.
   callDoctor() async {
     isCallingADoctor.value = true;
+
+    //get payment details from profile
     profileRepository?.receiveData(AllUrl.getCustomProfileByUserIdUrl(selectedUserDTO.value.loggedUserProfile?.userId?.toInt())).then((value) {
       Logger().i(value.toJson());
       if (value != null && value is UserProfile){
@@ -195,7 +197,7 @@ class HomeController extends ManageFamilyMemberController {
         audioServiceRate.value = value.audioServiceRate?.toString()??"";
         videoServiceRate.value = value.videoServiceRate?.toString()??"";
 
-        //get facility, company list and refer status
+        //get facility, company list and telemedicine status
         telemedicineRepository?.receiveData(AllUrl.getFacilitiesUrl(ReferralEnum.TELEMEDICINE.name, ApiConstant.DEFAULT_PAGE_NUMBER, ApiConstant.SMALL_PAGE_SIZE)).then((value) => {
           if (value != null && value is List<FacilityDTO>){
             facilityDTO.value = value[0],
@@ -204,10 +206,10 @@ class HomeController extends ManageFamilyMemberController {
               if (value != null && value is List<CompanyDTO>){
                 companyList.clear(),
                 companyList.value = value.where((element) => (element.isTelemedicineAllowed ?? false)).toList(),
-                isAssignToCompany.value = companyList.length > 0,
+                isAssignToCompany.value = companyList.isNotEmpty,
                 isAssignToMultipleCompany.value = companyList.length > 1,
                 if (companyList.length == 1) {
-                  selectedCompanyDTO.value = companyList[0],
+                  selectedCompanyDTO.value = companyList.first,
                 } else {
                   companyDropdownList.clear(),
                   for (CompanyDTO c in companyList) {
@@ -215,6 +217,7 @@ class HomeController extends ManageFamilyMemberController {
                   }
                 },
 
+                //check telemedicine status
                 telemedicineRepository?.getReferStatus(AllUrl.getReferStatusUrl(userId: currentSelectedUser.value.id)).then((value) => {
                   Logger().i(jsonEncode(value)),
                   isCallingADoctor.value = false,
@@ -288,10 +291,10 @@ class HomeController extends ManageFamilyMemberController {
   //1.2.2.
   showRequestCallDialogForCompany(CompanyDTO selectedCompany) {
     referenceCreatedById = selectedCompany.companyUserId??0;
-    if (selectedCompany.type?.toString().toUpperCase().startsWith("SSK") ?? false) {
-      showRequestCallDialog(isFreeService: false);
-    } else {
+    if (selectedCompany.type?.toString().toUpperCase().startsWith("COMPANY_ADMIN") ?? false) {
       showRequestCallDialog(isFreeService: true);
+    } else {
+      showRequestCallDialog(isFreeService: false);
     }
   }
 
