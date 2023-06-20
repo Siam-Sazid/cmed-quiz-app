@@ -79,6 +79,9 @@ class FamilyMemberRepository extends IFamilyMemberBaseRepository {
     getStorage.remove(PrefKey.keySavedCompanyDTO);
     getStorage.remove(PrefKey.keyIsDoNotAskAgain);
     getStorage.remove(PrefKey.keyIsDarkTheme);
+    getStorage.remove(PrefKey.keyIsRememberCallType);
+    getStorage.remove(PrefKey.keyIsCallTypeAudio);
+    getStorage.remove(PrefKey.keyIsDarkTheme);
     await getStorage.erase().then((value) {
       getStorage.write(PrefKey.keyIsEnglishLanguageSelected, language);
       Future.delayed(Duration.zero, () async {
