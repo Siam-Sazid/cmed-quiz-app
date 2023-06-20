@@ -80,11 +80,11 @@ class ChooseCallTypeDialogView extends GetView<HomeController> {
       Visibility(
         visible: !controller.isTelemedicineServiceFree.value,
         child: Row(mainAxisAlignment:MainAxisAlignment.spaceAround, children: [
-          Text('${controller.currentSelectedUser.value.loggedUserProfile!.videoServiceRate??""} BDT', style: TextStyle(
+          Text('${controller.videoServiceRate} BDT', style: TextStyle(
               color: controller.isSelectedCallTypeAudio.value == false? Colors.red: CMEDColor.textFieldTextColor,
               fontSize: 16,
               fontWeight: FontWeight.w700)),
-          Text('${controller.currentSelectedUser.value.loggedUserProfile!.audioServiceRate??""} BDT', style:TextStyle(
+          Text('${controller.audioServiceRate} BDT', style:TextStyle(
               color: controller.isSelectedCallTypeAudio.value == true ? Colors.red: CMEDColor.textFieldTextColor,
               fontSize: 16,
               fontWeight: FontWeight.w700))

@@ -60,12 +60,14 @@ class HomeController extends ManageFamilyMemberController {
   var isEnglishLanguage = true.obs;
   var isDrawerLogoVisible = false.obs;
 
-  var isCompanyListEmpty = false.obs;
+  var isAssignToCompany = false.obs;
   var isCallingADoctor = false.obs;
   var isPaymentProcessing = false.obs;
   var isTelemedicineServiceFree = false.obs;
   var isEditBkashAgreement = false.obs;
   var bkashTransectionNumber = "".obs;
+  var videoServiceRate = "".obs;
+  var audioServiceRate = "".obs;
   var isSelectedCallTypeAudio = Rxn<bool>();
   var referenceCreatedById = 0;
   var isReferring = false;
@@ -83,8 +85,6 @@ class HomeController extends ManageFamilyMemberController {
     super.onInit();
     currentSelectedUser.value = selectedUserDTO.value;
     getAvailableDoctorList();
-    getFacilities();
-    getCompanies();
     getNotificationCount();
     isEnglishLanguage.value = getStorage.read(PrefKey.keyIsEnglishLanguageSelected) ?? true;
   }
@@ -102,7 +102,6 @@ class HomeController extends ManageFamilyMemberController {
   setSelectedUserDTO(LoggedUserDTO selectedUserDTO) {
     currentSelectedUser.value = selectedUserDTO;
     getStorage.write(PrefKey.keySelectedUserDTO, selectedUserDTO.toJson());
-    getCompanies();
   }
 
   getAvailableDoctorList() {
@@ -124,49 +123,6 @@ class HomeController extends ManageFamilyMemberController {
     });
   }
 
-  getFacilities() async{
-    if (getStorage.read(PrefKey.keyFacilityDTO) != null) {
-      facilityDTO.value = FacilityDTO.fromJson(getStorage.read(PrefKey.keyFacilityDTO));
-    }
-    telemedicineRepository?.receiveData(AllUrl.getFacilitiesUrl(ReferralEnum.TELEMEDICINE.name, ApiConstant.DEFAULT_PAGE_NUMBER, ApiConstant.SMALL_PAGE_SIZE)).then((value) => {
-      if (value != null && value is List<FacilityDTO>){
-        facilityDTO.value = value[0],
-        getStorage.remove(PrefKey.keyFacilityDTO),
-        getStorage.write(PrefKey.keyFacilityDTO, facilityDTO.value.toJson()),
-      },
-    });
-  }
-
-  getCompanies() async{
-    if (getStorage.read(PrefKey.keyCompanyList) != null) {
-      var cList = jsonDecode(getStorage.read(PrefKey.keyCompanyList));
-      companyList.clear();
-      companyList.value = List<CompanyDTO>.from(cList.map((model) => CompanyDTO.fromJson(model)));
-      _selectCompanyToRefer(companyList);
-    }
-    telemedicineRepository?.getCompanies(AllUrl.geCompaniesUrl(LoggedUserDTO.fromJson(getStorage.read(PrefKey.keyLoggedUserDTO)).loggedUserProfile?.userId ?? 0)).then((value) => {
-      if (value != null && value is List<CompanyDTO>){
-        companyList.clear(),
-        companyList.value = value.where((element) => (element.isTelemedicineAllowed ?? false)).toList(),
-        getStorage.remove(PrefKey.keyCompanyList),
-        getStorage.write(PrefKey.keyCompanyList, jsonEncode(value.where((element) => ((element.isTelemedicineAllowed ?? false))).toList())),
-        _selectCompanyToRefer(companyList),
-      },
-    });
-  }
-
-  _selectCompanyToRefer(List<CompanyDTO> list) {
-    isCompanyListEmpty.value = list.isEmpty;
-    isAssignToMultipleCompany.value = list.length > 1;
-    if (!isAssignToMultipleCompany.value) {
-      selectedCompanyDTO.value = list.isNotEmpty ? list[0] : CompanyDTO();
-    } else {
-      companyDropdownList.clear();
-      for (CompanyDTO c in list) {
-        companyDropdownList.add(MasterDataDTO(value: c.companyUserId, labelEn: c.companyName, labelBn: c.companyName, extra: c.type));
-      }
-    }
-  }
 
 
   String getBloodGroupFromValue() {
@@ -187,8 +143,7 @@ class HomeController extends ManageFamilyMemberController {
   }
 
   Future<void> getProfile() async {
-    profileRepository?.receiveData(AllUrl.getCustomProfileByUserIdUrl(selectedUserDTO.value.loggedUserProfile?.userId?.toInt())).then(
-          (value) {
+    profileRepository?.receiveData(AllUrl.getCustomProfileByUserIdUrl(selectedUserDTO.value.loggedUserProfile?.userId?.toInt())).then((value) {
         var userProfile = value as UserProfile;
         selectedUserDTO.value.loggedUserProfile = userProfile;
         currentSelectedUser.value.loggedUserProfile = userProfile;
@@ -230,18 +185,58 @@ class HomeController extends ManageFamilyMemberController {
 
   //1.
   callDoctor() async {
-    await getProfile();
-    await getFacilities();
-    await getCompanies();
     isCallingADoctor.value = true;
-    telemedicineRepository?.getReferStatus(AllUrl.getReferStatusUrl(userId: currentSelectedUser.value.id)).then((value) => {
-      Logger().i('referStatus'),
-      Logger().i(jsonEncode(value)),
-      isCallingADoctor.value = false,
-      if (value != null && value is ReferStatusDto) {
-        requestPendingCall(value.data?.callType),
+    profileRepository?.receiveData(AllUrl.getCustomProfileByUserIdUrl(selectedUserDTO.value.loggedUserProfile?.userId?.toInt())).then((value) {
+      Logger().i(value.toJson());
+      if (value != null && value is UserProfile){
+        selectedUserDTO.value.loggedUserProfile = value;
+        currentSelectedUser.value.loggedUserProfile = value;
+        getStorage.write(PrefKey.keySelectedUserDTO, selectedUserDTO.value.toJson());
+        audioServiceRate.value = value.audioServiceRate?.toString()??"";
+        videoServiceRate.value = value.videoServiceRate?.toString()??"";
+
+        //get facility, company list and refer status
+        telemedicineRepository?.receiveData(AllUrl.getFacilitiesUrl(ReferralEnum.TELEMEDICINE.name, ApiConstant.DEFAULT_PAGE_NUMBER, ApiConstant.SMALL_PAGE_SIZE)).then((value) => {
+          if (value != null && value is List<FacilityDTO>){
+            facilityDTO.value = value[0],
+            telemedicineRepository?.getCompanies(AllUrl.geCompaniesUrl(LoggedUserDTO.fromJson(getStorage.read(PrefKey.keyLoggedUserDTO)).loggedUserProfile?.userId ?? 0)).then((value) => {
+              Logger().e(jsonEncode(value)),
+              if (value != null && value is List<CompanyDTO>){
+                companyList.clear(),
+                companyList.value = value.where((element) => (element.isTelemedicineAllowed ?? false)).toList(),
+                isAssignToCompany.value = companyList.length > 0,
+                isAssignToMultipleCompany.value = companyList.length > 1,
+                if (companyList.length == 1) {
+                  selectedCompanyDTO.value = companyList[0],
+                } else {
+                  companyDropdownList.clear(),
+                  for (CompanyDTO c in companyList) {
+                    companyDropdownList.add(MasterDataDTO(value: c.companyUserId, labelEn: c.companyName, labelBn: c.companyName, extra: c.type)),
+                  }
+                },
+
+                telemedicineRepository?.getReferStatus(AllUrl.getReferStatusUrl(userId: currentSelectedUser.value.id)).then((value) => {
+                  Logger().i(jsonEncode(value)),
+                  isCallingADoctor.value = false,
+                  if (value != null && value is ReferStatusDto) {
+                    requestPendingCall(value.data?.callType),
+                  } else {
+                    requestNewCall(),
+                  }
+                }),
+              } else {
+                isCallingADoctor.value = false,
+                CMEDToastUtils.showErrorToast('error_massage_something_wrong'.tr),
+              },
+            }),
+          } else {
+            isCallingADoctor.value = false,
+            CMEDToastUtils.showErrorToast('error_massage_something_wrong'.tr),
+          }
+        });
       } else {
-        requestNewCall(),
+        isCallingADoctor.value = false;
+        CMEDToastUtils.showErrorToast('error_massage_something_wrong'.tr);
       }
     });
   }
@@ -263,7 +258,7 @@ class HomeController extends ManageFamilyMemberController {
   //1.2.
   requestNewCall() async {
     if (!isPaymentProcessing.value) {
-      if (isCompanyListEmpty.value) {
+      if (!isAssignToCompany.value) {
         showRequestCallDialog(isFreeService: false);
       } else {
         if (isDoNotAskMeAgainSelected()) {
@@ -301,10 +296,10 @@ class HomeController extends ManageFamilyMemberController {
   }
 
   //2.
-  showRequestCallDialog({bool? isFreeService}) async {
-    isTelemedicineServiceFree.value = isFreeService??false;
+  showRequestCallDialog({required bool isFreeService}) async {
+    isTelemedicineServiceFree.value = isFreeService;
     CMEDInputDialogs.showChooseCallTypeDailog(onPositiveButtonClick: () {
-      if (isFreeService??false) {
+      if (isTelemedicineServiceFree.value) {
         referToTelemedicineByCompany(referenceCreatedById);
       } else {
         checkPaymentAgreement();
