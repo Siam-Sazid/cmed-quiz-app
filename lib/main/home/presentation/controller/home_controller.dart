@@ -186,21 +186,56 @@ class HomeController extends ManageFamilyMemberController {
   //1.
   callDoctor() async {
     isCallingADoctor.value = true;
+    telemedicineRepository?.getReferStatus(AllUrl.getReferStatusUrl(userId: currentSelectedUser.value.id)).then((value) => {
+      Logger().i(jsonEncode(value)),
+      if (value != null && value is ReferStatusDto) {
+        processPendingCall(value.data?.callType),
+      } else {
+        getUserInformationAndInitiateNewCall(),
+      }
+    });
+  }
 
-    //get payment details from profile
+  //1.1.
+  processPendingCall(String? callType) async {
+    if (callType == CallTypeEnum.VIDEO.name) {
+      CMEDToastUtils.showLoadingToast();
+      Future.delayed(const Duration(milliseconds: 3100), () {
+        makeVideoCall(currentSelectedUser.value);
+      });
+      isCallingADoctor.value = false;
+    } else if (callType == CallTypeEnum.AUDIO.name) {
+      CMEDDialogs.showSingleButtonDialog('error_referral_exists'.tr);
+      isCallingADoctor.value = false;
+    } else {
+      getUserInformationAndInitiateNewCall();
+    }
+  }
+
+  //1.2
+  getUserInformationAndInitiateNewCall() {
     profileRepository?.receiveData(AllUrl.getCustomProfileByUserIdUrl(selectedUserDTO.value.loggedUserProfile?.userId?.toInt())).then((value) {
       Logger().i(value.toJson());
       if (value != null && value is UserProfile){
         selectedUserDTO.value.loggedUserProfile = value;
         currentSelectedUser.value.loggedUserProfile = value;
         getStorage.write(PrefKey.keySelectedUserDTO, selectedUserDTO.value.toJson());
+
         audioServiceRate.value = value.audioServiceRate?.toString()??"";
         videoServiceRate.value = value.videoServiceRate?.toString()??"";
 
-        //get facility, company list and telemedicine status
+        if (value.agreementId == null || value.agreementId == ""){
+          bkashTransectionNumber.value = "";
+        } else {
+          bkashTransectionNumber.value = value.customerMsisdn??value.payerReference!;
+        }
+
+        //get facility
         telemedicineRepository?.receiveData(AllUrl.getFacilitiesUrl(ReferralEnum.TELEMEDICINE.name, ApiConstant.DEFAULT_PAGE_NUMBER, ApiConstant.SMALL_PAGE_SIZE)).then((value) => {
           if (value != null && value is List<FacilityDTO>){
             facilityDTO.value = value[0],
+
+            //get company list
             telemedicineRepository?.getCompanies(AllUrl.geCompaniesUrl(LoggedUserDTO.fromJson(getStorage.read(PrefKey.keyLoggedUserDTO)).loggedUserProfile?.userId ?? 0)).then((value) => {
               Logger().e(jsonEncode(value)),
               if (value != null && value is List<CompanyDTO>){
@@ -217,55 +252,33 @@ class HomeController extends ManageFamilyMemberController {
                   }
                 },
 
-                //check telemedicine status
-                telemedicineRepository?.getReferStatus(AllUrl.getReferStatusUrl(userId: currentSelectedUser.value.id)).then((value) => {
-                  Logger().i(jsonEncode(value)),
-                  isCallingADoctor.value = false,
-                  if (value != null && value is ReferStatusDto) {
-                    requestPendingCall(value.data?.callType),
-                  } else {
-                    requestNewCall(),
-                  }
-                }),
+                initiateNewCall(),
+
               } else {
-                isCallingADoctor.value = false,
                 CMEDToastUtils.showErrorToast('error_massage_something_wrong'.tr),
               },
             }),
           } else {
-            isCallingADoctor.value = false,
             CMEDToastUtils.showErrorToast('error_massage_something_wrong'.tr),
           }
         });
       } else {
-        isCallingADoctor.value = false;
         CMEDToastUtils.showErrorToast('error_massage_something_wrong'.tr);
       }
+    }).then((value) {
+      isCallingADoctor.value = false;
     });
   }
 
-  //1.1.
-  requestPendingCall(String? callType) async {
-    if (callType == CallTypeEnum.VIDEO.name) {
-      CMEDToastUtils.showLoadingToast();
-      Future.delayed(const Duration(milliseconds: 3100), () {
-        makeVideoCall(currentSelectedUser.value);
-      });
-    } else if (callType == CallTypeEnum.AUDIO.name) {
-      CMEDDialogs.showSingleButtonDialog('error_referral_exists'.tr);
-    } else {
-      requestNewCall();
-    }
-  }
 
-  //1.2.
-  requestNewCall() async {
+  //1.2.1.
+  initiateNewCall() async {
     if (!isPaymentProcessing.value) {
       if (!isAssignToCompany.value) {
-        showRequestCallDialog(isFreeService: false);
+        showCallDialog(isFreeService: false);
       } else {
         if (isDoNotAskMeAgainSelected()) {
-          showRequestCallDialogForCompany(savedCompanyDTO.value);
+          showCallDialogForCompany(savedCompanyDTO.value);
         } else {
           selectCompanyForTelemedicine();
         }
@@ -273,66 +286,45 @@ class HomeController extends ManageFamilyMemberController {
     }
   }
 
-  //1.2.1.
+  //1.2.2.
   selectCompanyForTelemedicine() {
     if (isAssignToMultipleCompany.value) {
       CMEDBottomSheetNavigator.openCompanySelectionBottomSheet((data) {
         MasterDataDTO selectedItem = data;
         selectedCompanyDTO.value = CompanyDTO(companyUserId: selectedItem.value, companyName: selectedItem.labelEn, type: selectedItem.extra, isTelemedicineAllowed: true);
         Future.delayed(Duration.zero, () {
-          showRequestCallDialogForCompany(selectedCompanyDTO.value);
+          showCallDialogForCompany(selectedCompanyDTO.value);
         });
       }, companyDropdownList);
     } else {
-      showRequestCallDialogForCompany(selectedCompanyDTO.value);
+      showCallDialogForCompany(selectedCompanyDTO.value);
     }
   }
 
-  //1.2.2.
-  showRequestCallDialogForCompany(CompanyDTO selectedCompany) {
+  //1.2.3.
+  showCallDialogForCompany(CompanyDTO selectedCompany) {
     referenceCreatedById = selectedCompany.companyUserId??0;
     if (selectedCompany.type?.toString().toUpperCase().startsWith("COMPANY_ADMIN") ?? false) {
-      showRequestCallDialog(isFreeService: true);
+      showCallDialog(isFreeService: true);
     } else {
-      showRequestCallDialog(isFreeService: false);
+      showCallDialog(isFreeService: false);
     }
   }
 
   //2.
-  showRequestCallDialog({required bool isFreeService}) async {
+  showCallDialog({required bool isFreeService}) async {
     isTelemedicineServiceFree.value = isFreeService;
     CMEDInputDialogs.showChooseCallTypeDailog(onPositiveButtonClick: () {
       if (isTelemedicineServiceFree.value) {
         referToTelemedicineByCompany(referenceCreatedById);
       } else {
-        checkPaymentAgreement();
+        CMEDInputDialogs.showPaymentMethodDailog();
       }
     });
   }
+
 
   //2.1.
-  checkPaymentAgreement() {
-    isPaymentProcessing.value = true;
-    profileRepository?.receiveData(AllUrl.getCustomProfileByUserIdUrl(currentSelectedUser.value.id)).then((value) => {
-      isPaymentProcessing.value = false,
-      Logger().d('checkPaymentAgreement'),
-      Logger().i(value.toJson()),
-      //print(jsonEncode(value)),
-      if (value != null && value is UserProfile) {
-        if (value.agreementId == null || value.agreementId == ""){
-          bkashTransectionNumber.value = "",
-          CMEDInputDialogs.showPaymentMethodDailog(),
-        } else {
-          bkashTransectionNumber.value = value.customerMsisdn??value.payerReference!,
-          CMEDInputDialogs.showPaymentMethodDailog(),
-        }
-      } else {
-        CMEDToastUtils.showErrorToast('error_massage_something_wrong'.tr),
-      }
-    });
-  }
-
-  //2.1.1.
   addBkashPaymentAgreement() async{
     Navigator.of(Get.overlayContext!).push(BkashAgreementDialog(
         onNegativeAgreeClick: () {
