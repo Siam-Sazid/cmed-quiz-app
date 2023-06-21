@@ -333,10 +333,17 @@ class ScreeningReportResultDetails
                                 child: CMEDWhiteIconElevatedButton(
                                     'label_take_another_measurement'.tr,
                                     () => {
-                                          Get.offNamedUntil(
-                                              MeasurementSelectedOptionsDevicePage
-                                                  .PATH,
-                                              (route) => route.isFirst),
+                                          if (controller.isAuto.isTrue)
+                                            {
+                                              Get.offNamedUntil(
+                                                  MeasurementSelectedOptionsDevicePage
+                                                      .PATH,
+                                                  (route) => route.isFirst),
+                                            }
+                                          else
+                                            {
+                                              Get.back(),
+                                            }
                                         },
                                     Icons.refresh_outlined))),
                       ],

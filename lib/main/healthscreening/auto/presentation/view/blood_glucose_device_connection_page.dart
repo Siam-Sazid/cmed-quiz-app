@@ -55,8 +55,7 @@ class BloodGlucoseDeviceConnectionPage
                                   SvgPicture.asset(
                                     controller.stepImageSrc.value,
                                   ),
-                                  indicatorIcon:
-                                      controller.indicatorIcon.value,
+                                  indicatorIcon: controller.indicatorIcon.value,
                                   iconColor: controller.iconColor.value,
                                   isCenterIconOnly:
                                       controller.isCenterIconOnly.value)),
@@ -92,7 +91,7 @@ class BloodGlucoseDeviceConnectionPage
                             ),
                             Container(
                               decoration: BoxDecoration(
-                            color: CMEDColor.blackColor.withAlpha(70),
+                                color: CMEDColor.blackColor.withAlpha(70),
                               ),
                             ),
                             Align(
@@ -102,8 +101,7 @@ class BloodGlucoseDeviceConnectionPage
                                 height: 220,
                                 child: Card(
                                   child: Column(
-                                    mainAxisAlignment:
-                                        MainAxisAlignment.center,
+                                    mainAxisAlignment: MainAxisAlignment.center,
                                     children: [
                                       Text(
                                         'label_measurement_store_warning'.tr,
@@ -149,8 +147,7 @@ class BloodGlucoseDeviceConnectionPage
                                             child: CMEDPrimaryElevatedButton(
                                               'no'.tr,
                                               () => {
-                                                controller
-                                                        .screenStatus.value =
+                                                controller.screenStatus.value =
                                                     ScreenEnum.CONNECT.name,
                                               },
                                               buttonBgColor: Colors.red,
@@ -180,7 +177,8 @@ class BloodGlucoseDeviceConnectionPage
                                 arguments: [
                                   {
                                     "screeningReport":
-                                        controller.screeningReport.value
+                                        controller.screeningReport.value,
+                                    "isAuto": true,
                                   }
                                 ]);
                           });
@@ -188,7 +186,9 @@ class BloodGlucoseDeviceConnectionPage
                         return Visibility(
                             visible: controller.isLoading.value,
                             child: const Center(
-                                child: CircularProgressIndicator(color: CMEDColor.colorGreen,)));
+                                child: CircularProgressIndicator(
+                              color: CMEDColor.colorGreen,
+                            )));
                       }),
                       // Container(child: Text(""),),
                     ],
