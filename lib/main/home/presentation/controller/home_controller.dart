@@ -376,7 +376,7 @@ class HomeController extends ManageFamilyMemberController {
                 } else if (response.statusCode == PaymentStatusEnum.PAYMENT_FAILED.code) {
                   CMEDDialogs.showSingleButtonDialog(response.statusMessage!, buttonBgColor: Colors.red);
                 } else {
-                  CMEDToastUtils.showErrorToast(response.statusMessage ?? 'error_massage_something_wrong'.tr);
+                  CMEDDialogs.showSingleButtonDialog(response.statusMessage ?? 'error_massage_something_wrong'.tr);
                 }
               }
           ))
