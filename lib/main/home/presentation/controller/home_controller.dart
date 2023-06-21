@@ -255,7 +255,7 @@ class HomeController extends ManageFamilyMemberController {
                 if(audioServiceRate.value.isNotEmpty) {
                   initiateNewCall(),
                 } else {
-                  CMEDToastUtils.showErrorToast('Service rate not found'.tr),
+                  CMEDToastUtils.showErrorToast('Service rate not defined'.tr),
                 }
               } else {
                 CMEDToastUtils.showErrorToast('error_massage_something_wrong'.tr),
