@@ -252,8 +252,11 @@ class HomeController extends ManageFamilyMemberController {
                   }
                 },
 
-                initiateNewCall(),
-
+                if(audioServiceRate.value.isNotEmpty) {
+                  initiateNewCall(),
+                } else {
+                  CMEDToastUtils.showErrorToast('Service rate not found'.tr),
+                }
               } else {
                 CMEDToastUtils.showErrorToast('error_massage_something_wrong'.tr),
               },
