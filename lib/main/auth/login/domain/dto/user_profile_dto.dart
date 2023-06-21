@@ -93,6 +93,7 @@ class UserProfile {
   num? videoServiceRate;
   String? agreementId;
   String? payerReference;
+  String? customerMsisdn;
 
 
   UserProfile({this.additionalNote,
@@ -186,6 +187,7 @@ class UserProfile {
     this.audioServiceRate,
     this.videoServiceRate,
     this.payerReference,
+    this.customerMsisdn,
   });
 
   UserProfile.fromJson(Map<String, dynamic> json) {
@@ -324,6 +326,7 @@ class UserProfile {
     videoServiceRate = json['video_service_rate'];
     agreementId = json['agreement_id'];
     payerReference = json['payer_reference'];
+    customerMsisdn = json['customer_msisdn'];
   }
 
   Map<String, dynamic> toJson() {
@@ -456,6 +459,7 @@ class UserProfile {
     data['video_service_rate'] = videoServiceRate;
     data['agreement_id'] = agreementId;
     data['payer_reference'] = payerReference;
+    data['customer_msisdn'] = customerMsisdn;
 
     return data;
   }

@@ -23,8 +23,8 @@ class FamilyMemberRepository extends IFamilyMemberBaseRepository {
       Response<dynamic>? response = await provider.receiveData(path);
       if (response == null) return null;
       if (response.statusCode == ApiConstant.RESPONSE_CODE_TOKEN_EXPIRE) {
-        CMEDDialogs.showSingleButtonDialog('label_session_expire'.tr, cancelable: false, onButtonClick: () {
-          logout();
+        CMEDDialogs.showSingleButtonDialog('label_session_expire'.tr, cancelable: false, onButtonClick: () async {
+          await logout();
         });
 
         return null;
@@ -79,6 +79,9 @@ class FamilyMemberRepository extends IFamilyMemberBaseRepository {
     getStorage.remove(PrefKey.keySavedCompanyDTO);
     getStorage.remove(PrefKey.keyIsDoNotAskAgain);
     getStorage.remove(PrefKey.keyIsDarkTheme);
+    getStorage.remove(PrefKey.keyIsRememberCallType);
+    getStorage.remove(PrefKey.keyIsCallTypeAudio);
+    getStorage.remove(PrefKey.keyIsDarkTheme);
     await getStorage.erase().then((value) {
       getStorage.write(PrefKey.keyIsEnglishLanguageSelected, language);
       Future.delayed(Duration.zero, () async {
@@ -100,8 +103,8 @@ class FamilyMemberRepository extends IFamilyMemberBaseRepository {
       Response<dynamic>? response = await provider.addFamilyMember(param, data);
       if (response == null) return null;
       if (response.statusCode == ApiConstant.RESPONSE_CODE_TOKEN_EXPIRE) {
-        CMEDDialogs.showSingleButtonDialog('label_session_expire'.tr, cancelable: false, onButtonClick: () {
-          logout();
+        CMEDDialogs.showSingleButtonDialog('label_session_expire'.tr, cancelable: false, onButtonClick: () async {
+          await logout();
         });
 
         return null;
@@ -124,8 +127,8 @@ class FamilyMemberRepository extends IFamilyMemberBaseRepository {
       Response<FamilyMember?>? response = await provider.updateFamilyMember(param, data);
       if (response == null) return null;
       if (response.statusCode == ApiConstant.RESPONSE_CODE_TOKEN_EXPIRE) {
-        CMEDDialogs.showSingleButtonDialog('label_session_expire'.tr, cancelable: false, onButtonClick: () {
-          logout();
+        CMEDDialogs.showSingleButtonDialog('label_session_expire'.tr, cancelable: false, onButtonClick: () async {
+          await logout();
         });
 
         return null;
@@ -148,8 +151,8 @@ class FamilyMemberRepository extends IFamilyMemberBaseRepository {
       Response<FamilyMemberOTPResponse?>? response = await provider.getOTP(param);
       if (response == null) return null;
       if (response.statusCode == ApiConstant.RESPONSE_CODE_TOKEN_EXPIRE) {
-        CMEDDialogs.showSingleButtonDialog('label_session_expire'.tr, cancelable: false, onButtonClick: () {
-          logout();
+        CMEDDialogs.showSingleButtonDialog('label_session_expire'.tr, cancelable: false, onButtonClick: () async {
+          await logout();
         });
 
         return null;
@@ -172,8 +175,8 @@ class FamilyMemberRepository extends IFamilyMemberBaseRepository {
       Response<UserDTO?>? response = await provider.getUser(param);
       if (response == null) return null;
       if (response.statusCode == ApiConstant.RESPONSE_CODE_TOKEN_EXPIRE) {
-        CMEDDialogs.showSingleButtonDialog('label_session_expire'.tr, cancelable: false, onButtonClick: () {
-          logout();
+        CMEDDialogs.showSingleButtonDialog('label_session_expire'.tr, cancelable: false, onButtonClick: () async {
+          await logout();
         });
 
         return null;

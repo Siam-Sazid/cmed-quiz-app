@@ -42,7 +42,7 @@ class ChooseCallTypeDialogView extends GetView<HomeController> {
                 child: Column(
                   children: [
                     SvgPicture.asset('assets/images/icon_video_call.svg', width: 65,),
-                    Text('Video', style:  CMEDTextUtils.header1TextStyle,),
+                    Text('label_video'.tr, style:  CMEDTextUtils.header1TextStyle,),
                   ],
                 ),
               ),
@@ -66,7 +66,7 @@ class ChooseCallTypeDialogView extends GetView<HomeController> {
                 child: Column(
                   children: [
                     SvgPicture.asset('assets/images/icon_audio_call.svg', width: 65,),
-                    Text('Audio', style:  CMEDTextUtils.header1TextStyle,),
+                    Text('label_audio'.tr, style:  CMEDTextUtils.header1TextStyle,),
                   ],
                 ),
               )
@@ -80,11 +80,11 @@ class ChooseCallTypeDialogView extends GetView<HomeController> {
       Visibility(
         visible: !controller.isTelemedicineServiceFree.value,
         child: Row(mainAxisAlignment:MainAxisAlignment.spaceAround, children: [
-          Text('${controller.currentSelectedUser.value.loggedUserProfile!.videoServiceRate??""} BDT', style: TextStyle(
+          Text('${controller.videoServiceRate} BDT', style: TextStyle(
               color: controller.isSelectedCallTypeAudio.value == false? Colors.red: CMEDColor.textFieldTextColor,
               fontSize: 16,
               fontWeight: FontWeight.w700)),
-          Text('${controller.currentSelectedUser.value.loggedUserProfile!.audioServiceRate??""} BDT', style:TextStyle(
+          Text('${controller.audioServiceRate} BDT', style:TextStyle(
               color: controller.isSelectedCallTypeAudio.value == true ? Colors.red: CMEDColor.textFieldTextColor,
               fontSize: 16,
               fontWeight: FontWeight.w700))
@@ -96,7 +96,7 @@ class ChooseCallTypeDialogView extends GetView<HomeController> {
       Row(mainAxisAlignment:MainAxisAlignment.spaceBetween, children: [
         Padding(
           padding: const EdgeInsets.symmetric(horizontal: 12.0),
-          child: Text('Remember my choice'.tr, style: CMEDTextUtils.header1TextStyle),
+          child: Text('label_rmember_my_choice'.tr, style: CMEDTextUtils.header1TextStyle),
         ),
         CMEDCheckbox(getStorage.read(PrefKey.keyIsRememberCallType)??false, onChecked: (data){
           if(data is bool){
@@ -114,7 +114,7 @@ class ChooseCallTypeDialogView extends GetView<HomeController> {
           ),
           Expanded(
             child: CMEDPrimaryElevatedButton(
-              'cancel'.tr, () => {
+              'label_cancel'.tr, () => {
                 Get.back(),
               },
               buttonBgColor: Colors.red,

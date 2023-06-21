@@ -31,6 +31,17 @@ class BkashMakePaymentWebviewDialog extends ModalRoute<void> {
   bool get maintainState => true;
 
   @override
+  Widget buildTransitions(BuildContext context, Animation<double> animation, Animation<double> secondaryAnimation, Widget child) {
+    return FadeTransition(
+      opacity: animation,
+      child: ScaleTransition(
+        scale: animation,
+        child: child,
+      ),
+    );
+  }
+
+  @override
   Widget buildPage(
       BuildContext context,
       Animation<double> animation,
@@ -40,17 +51,6 @@ class BkashMakePaymentWebviewDialog extends ModalRoute<void> {
     return Material(
       type: MaterialType.transparency,
       child: BkashWebViewContent(webUrl: webUrl, onComplete: onComplete,),
-    );
-  }
-
-  @override
-  Widget buildTransitions(BuildContext context, Animation<double> animation, Animation<double> secondaryAnimation, Widget child) {
-    return FadeTransition(
-      opacity: animation,
-      child: ScaleTransition(
-        scale: animation,
-        child: child,
-      ),
     );
   }
 }
@@ -117,6 +117,9 @@ class _BkashWebViewContentState extends State<BkashWebViewContent> {
                       widget.onComplete(responseDto);
                     } else if(value.contains("invalid with paymentID")) {
                       var responseDto = BkashPaymentCompleteResponseDto(statusCode: PaymentStatusEnum.PAYMENT_CANCELLED.code, statusMessage : "Payment cancelled at the user end");
+
+                      print('Response From Bkash:');
+                      Logger().e(value);
 
                       Navigator.pop(context); //cancel webview activity dialog
                       widget.onComplete(responseDto);
