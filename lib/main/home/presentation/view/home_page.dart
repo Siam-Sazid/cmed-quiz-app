@@ -48,16 +48,7 @@ class HomePage extends GetView<HomeController> {
                     controller.getFamilyMember(isRefresh: true);
                   },
                   onNavigationClick: () => {
-                    if (scaffoldKey.currentState!.isDrawerOpen)
-                      scaffoldKey.currentState!.closeEndDrawer()
-                    else
-                      {
-                        scaffoldKey.currentState!.openEndDrawer(),
-                        controller.isDrawerLogoVisible.value = false,
-                        Future.delayed(const Duration(milliseconds: 300)).then(
-                            (value) =>
-                                controller.isDrawerLogoVisible.value = true)
-                      }
+                    if (scaffoldKey.currentState!.isDrawerOpen) scaffoldKey.currentState!.closeEndDrawer() else {scaffoldKey.currentState!.openEndDrawer(), controller.isDrawerLogoVisible.value = false, Future.delayed(const Duration(milliseconds: 300)).then((value) => controller.isDrawerLogoVisible.value = true)}
                   },
                   notificationCount: controller.notificationCount.value,
                 );
@@ -81,223 +72,91 @@ class HomePage extends GetView<HomeController> {
                                       'label_age'.tr,
                                       "assets/images/home/ic_gender.svg",
                                       "assets/images/home/circle_for_profile.svg",
-                                      subTitle: getStorage.read(PrefKey
-                                                  .keyIsEnglishLanguageSelected) ??
-                                              true
-                                          ? CustomDateUtils
-                                              .getYearMonthDayFromLong(
-                                                  controller
-                                                      .currentSelectedUser
-                                                      .value
-                                                      .loggedUserProfile
-                                                      ?.birthday)
-                                          : Utils.getDigitBanglaFromEnglish(
-                                              CustomDateUtils
-                                                  .getYearMonthDayFromLong(
-                                                      controller
-                                                          .currentSelectedUser
-                                                          .value
-                                                          .loggedUserProfile
-                                                          ?.birthday)),
+                                      subTitle: getStorage.read(PrefKey.keyIsEnglishLanguageSelected) ?? true ? CustomDateUtils.getYearMonthDayFromLong(controller.currentSelectedUser.value.loggedUserProfile?.birthday) : Utils.getDigitBanglaFromEnglish(CustomDateUtils.getYearMonthDayFromLong(controller.currentSelectedUser.value.loggedUserProfile?.birthday)),
                                     ),
-                                    ItemHomeHeaderCard(
-                                        'label_blood_group'.tr,
-                                        "assets/images/home/ic_blood_group.svg",
-                                        "assets/images/home/circle_for_profile.svg",
-                                        subTitle: controller
-                                            .getBloodGroupFromValue()),
+                                    ItemHomeHeaderCard('label_blood_group'.tr, "assets/images/home/ic_blood_group.svg", "assets/images/home/circle_for_profile.svg", subTitle: controller.getBloodGroupFromValue()),
                                     Visibility(
-                                      visible: (controller
-                                              .currentSelectedUser
-                                              .value
-                                              .loggedUserProfile
-                                              ?.pregnant ??
-                                          false),
+                                      visible: (controller.currentSelectedUser.value.loggedUserProfile?.pregnant ?? false),
                                       child: ItemHomeHeaderCard(
                                         'label_pregnancy'.tr,
                                         "assets/images/home/ic_pregnancy.svg",
                                         "assets/images/home/circle_for_profile.svg",
-                                        subTitle: (controller
-                                                    .currentSelectedUser
-                                                    .value
-                                                    .loggedUserProfile
-                                                    ?.pregnant ??
-                                                false)
-                                            ? 'yes'.tr
-                                            : 'no'.tr,
+                                        subTitle: (controller.currentSelectedUser.value.loggedUserProfile?.pregnant ?? false) ? 'yes'.tr : 'no'.tr,
                                       ),
                                     ),
                                     ItemHomeHeaderCard(
                                       'label_diabetes'.tr,
                                       "assets/images/home/ic_diabetic.svg",
                                       "assets/images/home/circle_for_profile.svg",
-                                      subTitle: (controller
-                                                  .currentSelectedUser
-                                                  .value
-                                                  .loggedUserProfile
-                                                  ?.diabetic ??
-                                              false)
-                                          ? 'label_comorbidity_yes'.tr
-                                          : 'label_comorbidity_no'.tr,
+                                      subTitle: (controller.currentSelectedUser.value.loggedUserProfile?.diabetic ?? false) ? 'label_comorbidity_yes'.tr : 'label_comorbidity_no'.tr,
                                     ),
                                     ItemHomeHeaderCard(
                                       'label_hypertension'.tr,
                                       "assets/images/home/ic_hypertension.svg",
                                       "assets/images/home/circle_for_profile.svg",
-                                      subTitle: (controller
-                                                  .currentSelectedUser
-                                                  .value
-                                                  .loggedUserProfile
-                                                  ?.hypertensive ??
-                                              false)
-                                          ? 'label_comorbidity_yes'.tr
-                                          : 'label_comorbidity_no'.tr,
+                                      subTitle: (controller.currentSelectedUser.value.loggedUserProfile?.hypertensive ?? false) ? 'label_comorbidity_yes'.tr : 'label_comorbidity_no'.tr,
                                     ),
                                     Visibility(
-                                      visible: (controller
-                                              .currentSelectedUser
-                                              .value
-                                              .loggedUserProfile
-                                              ?.hasAsthma ??
-                                          false),
+                                      visible: (controller.currentSelectedUser.value.loggedUserProfile?.hasAsthma ?? false),
                                       child: ItemHomeHeaderCard(
                                         'label_asthma'.tr,
                                         "assets/images/home/ic_home_asthma.svg",
                                         "assets/images/home/circle_for_profile.svg",
-                                        subTitle: (controller
-                                                    .currentSelectedUser
-                                                    .value
-                                                    .loggedUserProfile
-                                                    ?.hasAsthma ??
-                                                false)
-                                            ? 'label_comorbidity_yes'.tr
-                                            : 'label_comorbidity_no'.tr,
+                                        subTitle: (controller.currentSelectedUser.value.loggedUserProfile?.hasAsthma ?? false) ? 'label_comorbidity_yes'.tr : 'label_comorbidity_no'.tr,
                                       ),
                                     ),
                                     Visibility(
-                                      visible: (controller
-                                              .currentSelectedUser
-                                              .value
-                                              .loggedUserProfile
-                                              ?.hasCopd ??
-                                          false),
+                                      visible: (controller.currentSelectedUser.value.loggedUserProfile?.hasCopd ?? false),
                                       child: ItemHomeHeaderCard(
                                         'label_copd'.tr,
                                         "assets/images/home/ic_home_copd.svg",
                                         "assets/images/home/circle_for_profile.svg",
-                                        subTitle: (controller
-                                                    .currentSelectedUser
-                                                    .value
-                                                    .loggedUserProfile
-                                                    ?.hasCopd ??
-                                                false)
-                                            ? 'label_comorbidity_yes'.tr
-                                            : 'label_comorbidity_no'.tr,
+                                        subTitle: (controller.currentSelectedUser.value.loggedUserProfile?.hasCopd ?? false) ? 'label_comorbidity_yes'.tr : 'label_comorbidity_no'.tr,
                                       ),
                                     ),
                                     Visibility(
-                                      visible: (controller
-                                              .currentSelectedUser
-                                              .value
-                                              .loggedUserProfile
-                                              ?.hasKidneyDisease ??
-                                          false),
+                                      visible: (controller.currentSelectedUser.value.loggedUserProfile?.hasKidneyDisease ?? false),
                                       child: ItemHomeHeaderCard(
                                         'label_chronic_kidney_disease'.tr,
                                         "assets/images/home/ic_home_ckd.svg",
                                         "assets/images/home/circle_for_profile.svg",
-                                        subTitle: (controller
-                                                    .currentSelectedUser
-                                                    .value
-                                                    .loggedUserProfile
-                                                    ?.hasKidneyDisease ??
-                                                false)
-                                            ? 'label_comorbidity_yes'.tr
-                                            : 'label_comorbidity_no'.tr,
+                                        subTitle: (controller.currentSelectedUser.value.loggedUserProfile?.hasKidneyDisease ?? false) ? 'label_comorbidity_yes'.tr : 'label_comorbidity_no'.tr,
                                       ),
                                     ),
                                     Visibility(
-                                      visible: (controller
-                                              .currentSelectedUser
-                                              .value
-                                              .loggedUserProfile
-                                              ?.hasCardiovascularDisease ??
-                                          false),
+                                      visible: (controller.currentSelectedUser.value.loggedUserProfile?.hasCardiovascularDisease ?? false),
                                       child: ItemHomeHeaderCard(
                                         'label_heart_disease'.tr,
                                         "assets/images/home/ic_home_heart_disease.svg",
                                         "assets/images/home/circle_for_profile.svg",
-                                        subTitle: (controller
-                                                    .currentSelectedUser
-                                                    .value
-                                                    .loggedUserProfile
-                                                    ?.hasCardiovascularDisease ??
-                                                false)
-                                            ? 'label_comorbidity_yes'.tr
-                                            : 'label_comorbidity_no'.tr,
+                                        subTitle: (controller.currentSelectedUser.value.loggedUserProfile?.hasCardiovascularDisease ?? false) ? 'label_comorbidity_yes'.tr : 'label_comorbidity_no'.tr,
                                       ),
                                     ),
                                     Visibility(
-                                      visible: (controller
-                                              .currentSelectedUser
-                                              .value
-                                              .loggedUserProfile
-                                              ?.hadStroke ??
-                                          false),
+                                      visible: (controller.currentSelectedUser.value.loggedUserProfile?.hadStroke ?? false),
                                       child: ItemHomeHeaderCard(
                                         'label_stroke'.tr,
                                         "assets/images/home/ic_home_stroke.svg",
                                         "assets/images/home/circle_for_profile.svg",
-                                        subTitle: (controller
-                                                    .currentSelectedUser
-                                                    .value
-                                                    .loggedUserProfile
-                                                    ?.hadStroke ??
-                                                false)
-                                            ? 'yes'.tr
-                                            : 'no'.tr,
+                                        subTitle: (controller.currentSelectedUser.value.loggedUserProfile?.hadStroke ?? false) ? 'yes'.tr : 'no'.tr,
                                       ),
                                     ),
                                     Visibility(
-                                      visible: (controller
-                                              .currentSelectedUser
-                                              .value
-                                              .loggedUserProfile
-                                              ?.hasCancer ??
-                                          false),
+                                      visible: (controller.currentSelectedUser.value.loggedUserProfile?.hasCancer ?? false),
                                       child: ItemHomeHeaderCard(
                                         'label_cancer'.tr,
                                         "assets/images/home/ic_home_cancer.svg",
                                         "assets/images/home/circle_for_profile.svg",
-                                        subTitle: (controller
-                                                    .currentSelectedUser
-                                                    .value
-                                                    .loggedUserProfile
-                                                    ?.hasCancer ??
-                                                false)
-                                            ? 'label_comorbidity_yes'.tr
-                                            : 'label_comorbidity_no'.tr,
+                                        subTitle: (controller.currentSelectedUser.value.loggedUserProfile?.hasCancer ?? false) ? 'label_comorbidity_yes'.tr : 'label_comorbidity_no'.tr,
                                       ),
                                     ),
                                     Visibility(
-                                      visible: (controller
-                                              .currentSelectedUser
-                                              .value
-                                              .loggedUserProfile
-                                              ?.disable ??
-                                          false),
+                                      visible: (controller.currentSelectedUser.value.loggedUserProfile?.disable ?? false),
                                       child: ItemHomeHeaderCard(
                                         'label_disability'.tr,
                                         "assets/images/home/ic_home_disable.svg",
                                         "assets/images/home/circle_for_profile.svg",
-                                        subTitle: (controller
-                                                    .currentSelectedUser
-                                                    .value
-                                                    .loggedUserProfile
-                                                    ?.disable ??
-                                                false)
-                                            ? 'label_comorbidity_yes'.tr
-                                            : 'label_comorbidity_no'.tr,
+                                        subTitle: (controller.currentSelectedUser.value.loggedUserProfile?.disable ?? false) ? 'label_comorbidity_yes'.tr : 'label_comorbidity_no'.tr,
                                       ),
                                     ),
                                   ],
@@ -328,11 +187,9 @@ class HomePage extends GetView<HomeController> {
                                 Padding(
                                   padding: const EdgeInsets.all(4.0),
                                   child: GridView(
-                                    physics:
-                                        const NeverScrollableScrollPhysics(),
+                                    physics: const NeverScrollableScrollPhysics(),
                                     shrinkWrap: true,
-                                    gridDelegate:
-                                        const SliverGridDelegateWithFixedCrossAxisCount(
+                                    gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
                                       crossAxisCount: 3,
                                     ),
                                     children: [
@@ -350,10 +207,7 @@ class HomePage extends GetView<HomeController> {
                                             },
                                           ),
                                           Obx(() {
-                                            return Visibility(
-                                                visible: controller.isPaymentProcessing.value || controller.isCallingADoctor.value,
-                                                child: const Center(child: CircularProgressIndicator())
-                                            );
+                                            return Visibility(visible: controller.isPaymentProcessing.value || controller.isCallingADoctor.value, child: const Center(child: CircularProgressIndicator()));
                                           }),
                                         ],
                                       ),
@@ -362,8 +216,7 @@ class HomePage extends GetView<HomeController> {
                                         "assets/images/home/home_health_records.svg",
                                         subTitle: 'label_records'.tr,
                                         onClickAction: () => {
-                                          Get.toNamed(
-                                              HealthRecordHomePage.PATH),
+                                          Get.toNamed(HealthRecordHomePage.PATH),
                                           // debugPrint("ItemHealthRecordHome click"),
                                         },
                                       ),
@@ -372,8 +225,7 @@ class HomePage extends GetView<HomeController> {
                                         "assets/images/home/home_health_screening.svg",
                                         subTitle: 'label_screening'.tr,
                                         onClickAction: () => {
-                                          Get.toNamed(
-                                              ScreeningReportHomePage.PATH),
+                                          Get.toNamed(ScreeningReportHomePage.PATH),
                                         },
                                       ),
                                       ItemServiceCard(
@@ -383,43 +235,31 @@ class HomePage extends GetView<HomeController> {
                                           Get.toNamed(PaymentPage.PATH),
                                         },
                                       ),
-                                      ItemServiceCard('label_search'.tr,
-                                          "assets/images/home/home_search.svg",
-                                          onClickAction: () => {
-                                                Get.toNamed(
-                                                    SearchHomePage.PATH),
-                                              }),
+                                      ItemServiceCard('label_search'.tr, "assets/images/home/home_search.svg",
+                                        onClickAction: () => {
+                                          Get.toNamed(SearchHomePage.PATH),
+                                        }
+                                      ),
                                       Stack(
                                         children: [
-                                          ItemServiceCard('label_family'.tr,
-                                              "assets/images/familymember/ic_family.svg",
-                                              subTitle: 'label_member'.tr,
-                                              onClickAction: () => {
-                                                    controller.getFamilyMember(
-                                                        isRefresh: true),
-                                                  }),
+                                          ItemServiceCard('label_family'.tr, "assets/images/familymember/ic_family.svg",
+                                            subTitle: 'label_member'.tr,
+                                            onClickAction: () => {
+                                              controller.getFamilyMember(isRefresh: true),
+                                            }
+                                          ),
                                           Obx(() {
-                                            if (controller
-                                                .isFamilyMemberLoadDone.value) {
-                                              Future.delayed(Duration.zero,
-                                                  () async {
-                                                controller
-                                                    .isFamilyMemberLoadDone
-                                                    .value = false;
+                                            if (controller.isFamilyMemberLoadDone.value) {
+                                              Future.delayed(Duration.zero, () async {
+                                                controller.isFamilyMemberLoadDone.value = false;
                                                 showFamilyMemberList((item) {
                                                   FamilyMember fm = item;
-                                                  controller.setSelectedUserDTO(
-                                                      fm.toLoggedUserDTO());
+                                                  controller.setSelectedUserDTO(fm.toLoggedUserDTO());
                                                   Get.back();
                                                 });
                                               });
                                             }
-                                            return Visibility(
-                                                visible:
-                                                    controller.isLoading.value,
-                                                child: const Center(
-                                                    child:
-                                                        CircularProgressIndicator()));
+                                            return Visibility(visible: controller.isLoading.value, child: const Center(child: CircularProgressIndicator()));
                                           }),
                                         ],
                                       ),
@@ -444,10 +284,8 @@ class HomePage extends GetView<HomeController> {
                                 child: Row(
                                   children: [
                                     Padding(
-                                      padding:
-                                          const EdgeInsets.only(left: 16.0),
-                                      child: Text(
-                                          'label_doctor_in_our_platform'.tr,
+                                      padding: const EdgeInsets.only(left: 16.0),
+                                      child: Text('label_doctor_in_our_platform'.tr,
                                           style: const TextStyle(
                                             fontSize: 14.0,
                                             color: CMEDColor.blackColor,
@@ -471,10 +309,8 @@ class HomePage extends GetView<HomeController> {
                                       padding: const EdgeInsets.all(4.0),
                                       child: ListView.builder(
                                         scrollDirection: Axis.horizontal,
-                                        itemCount:
-                                            controller.doctorInfoList.length,
-                                        itemBuilder:
-                                            (BuildContext context, int index) {
+                                        itemCount: controller.doctorInfoList.length,
+                                        itemBuilder: (BuildContext context, int index) {
                                           return AvailableDoctorAds(
                                             controller.doctorInfoList[index],
                                           );
@@ -499,17 +335,14 @@ class HomePage extends GetView<HomeController> {
                                     color: CMEDColor.colorDarkGreen,
                                   ),
                                   child: Column(
-                                    crossAxisAlignment:
-                                        CrossAxisAlignment.start,
+                                    crossAxisAlignment: CrossAxisAlignment.start,
                                     children: [
                                       const SizedBox(
                                         height: 28,
                                       ),
                                       Row(
-                                        crossAxisAlignment:
-                                            CrossAxisAlignment.center,
-                                        mainAxisAlignment:
-                                            MainAxisAlignment.center,
+                                        crossAxisAlignment: CrossAxisAlignment.center,
+                                        mainAxisAlignment: MainAxisAlignment.center,
                                         children: [
                                           Text(
                                             'label_trust_wellness'.tr,
@@ -525,10 +358,8 @@ class HomePage extends GetView<HomeController> {
                                         height: 28,
                                       ),
                                       Row(
-                                        crossAxisAlignment:
-                                            CrossAxisAlignment.end,
-                                        mainAxisAlignment:
-                                            MainAxisAlignment.start,
+                                        crossAxisAlignment: CrossAxisAlignment.end,
+                                        mainAxisAlignment: MainAxisAlignment.start,
                                         children: [
                                           Text(
                                             'label_find_us_now'.tr,
@@ -539,12 +370,10 @@ class HomePage extends GetView<HomeController> {
                                             ),
                                           ),
                                           Container(
-                                            margin: const EdgeInsets.only(
-                                                bottom: 6, left: 2),
+                                            margin: const EdgeInsets.only(bottom: 6, left: 2),
                                             width: 48,
                                             height: 2,
-                                            decoration: const BoxDecoration(
-                                                color: CMEDColor.whiteColor),
+                                            decoration: const BoxDecoration(color: CMEDColor.whiteColor),
                                           )
                                         ],
                                       ),
@@ -630,8 +459,7 @@ class HomePage extends GetView<HomeController> {
                                       const SizedBox(
                                         height: 16,
                                       ),
-                                      SvgPicture.asset(
-                                          'assets/images/home/ic_home.svg'),
+                                      SvgPicture.asset('assets/images/home/ic_home.svg'),
                                       Text(
                                         'label_address'.tr,
                                         style: const TextStyle(
@@ -642,8 +470,7 @@ class HomePage extends GetView<HomeController> {
                                       ),
                                       InkWell(
                                         onTap: () {
-                                          UrlUtils.launchURL(
-                                              UrlUtils.CMED_MAP_URL);
+                                          UrlUtils.launchURL(UrlUtils.CMED_MAP_URL);
                                         },
                                         child: Text(
                                           'desc_cmed_address'.tr,
@@ -657,8 +484,7 @@ class HomePage extends GetView<HomeController> {
                                       const SizedBox(
                                         height: 16,
                                       ),
-                                      SvgPicture.asset(
-                                          'assets/images/home/ic_phone.svg'),
+                                      SvgPicture.asset('assets/images/home/ic_phone.svg'),
                                       Text(
                                         'label_call_us'.tr,
                                         style: const TextStyle(
@@ -683,8 +509,7 @@ class HomePage extends GetView<HomeController> {
                                       const SizedBox(
                                         height: 16,
                                       ),
-                                      SvgPicture.asset(
-                                          'assets/images/home/ic_email.svg'),
+                                      SvgPicture.asset('assets/images/home/ic_email.svg'),
                                       Text(
                                         'label_e_mail_us'.tr,
                                         style: const TextStyle(
@@ -695,8 +520,7 @@ class HomePage extends GetView<HomeController> {
                                       ),
                                       InkWell(
                                         onTap: () {
-                                          UrlUtils.launchEmail(
-                                              UrlUtils.CMED_EMAIL);
+                                          UrlUtils.launchEmail(UrlUtils.CMED_EMAIL);
                                         },
                                         child: Text(
                                           UrlUtils.CMED_EMAIL,
@@ -714,39 +538,31 @@ class HomePage extends GetView<HomeController> {
                                             const Spacer(),
                                             InkWell(
                                               onTap: () {
-                                                UrlUtils.launchURL(
-                                                    UrlUtils.CMED_FACEBOOK);
+                                                UrlUtils.launchURL(UrlUtils.CMED_FACEBOOK);
                                               },
-                                              child: SvgPicture.asset(
-                                                  'assets/images/home/logo_facebook.svg'),
+                                              child: SvgPicture.asset('assets/images/home/logo_facebook.svg'),
                                             ),
                                             const Spacer(),
                                             InkWell(
                                               onTap: () {
-                                                UrlUtils.launchURL(
-                                                    UrlUtils.CMED_LINKEDIN);
+                                                UrlUtils.launchURL(UrlUtils.CMED_LINKEDIN);
                                               },
-                                              child: SvgPicture.asset(
-                                                  'assets/images/home/logo_linkedin.svg'),
+                                              child: SvgPicture.asset('assets/images/home/logo_linkedin.svg'),
                                             ),
                                             const Spacer(),
                                             InkWell(
                                               onTap: () {
-                                                UrlUtils.launchURL(
-                                                    UrlUtils.CMED_YOUTUBE);
+                                                UrlUtils.launchURL(UrlUtils.CMED_YOUTUBE);
                                               },
-                                              child: SvgPicture.asset(
-                                                  'assets/images/home/logo_youtube.svg'),
+                                              child: SvgPicture.asset('assets/images/home/logo_youtube.svg'),
                                             ),
                                             const Spacer(),
                                           ],
                                         ),
                                       ),
                                       Row(
-                                        mainAxisAlignment:
-                                            MainAxisAlignment.center,
-                                        crossAxisAlignment:
-                                            CrossAxisAlignment.center,
+                                        mainAxisAlignment: MainAxisAlignment.center,
+                                        crossAxisAlignment: CrossAxisAlignment.center,
                                         children: [
                                           const Text(
                                             'Powered By',
@@ -759,24 +575,18 @@ class HomePage extends GetView<HomeController> {
                                           const SizedBox(
                                             width: 8,
                                           ),
-                                          SvgPicture.asset(
-                                              'assets/images/cmed_logo_white_stroke.svg')
+                                          SvgPicture.asset('assets/images/cmed_logo_white_stroke.svg')
                                         ],
                                       ),
                                     ],
                                   ),
                                 ),
                                 Container(
-                                  padding: const EdgeInsets.symmetric(
-                                      vertical: 8, horizontal: 28),
-                                  decoration: BoxDecoration(
-                                      color: CMEDColor.whiteColor,
-                                      borderRadius: BorderRadius.circular(4.0)),
+                                  padding: const EdgeInsets.symmetric(vertical: 8, horizontal: 28),
+                                  decoration: BoxDecoration(color: CMEDColor.whiteColor, borderRadius: BorderRadius.circular(4.0)),
                                   child: SvgPicture.asset(
                                     height: 48,
-                                    controller.isEnglishLanguage.isTrue
-                                        ? "assets/images/logo.svg"
-                                        : "assets/images/logo_bn.svg",
+                                    controller.isEnglishLanguage.isTrue ? "assets/images/logo.svg" : "assets/images/logo_bn.svg",
                                   ),
                                 ),
                               ],
@@ -793,9 +603,7 @@ class HomePage extends GetView<HomeController> {
     );
   }
 
-
   void showFamilyMemberList(Function onItemSelect) {
-    CMEDBottomSheetNavigator.openFamilyMemberListBottomSheet(
-        items: controller.familyMemberList, onItemSelect: onItemSelect);
+    CMEDBottomSheetNavigator.openFamilyMemberListBottomSheet(items: controller.familyMemberList, onItemSelect: onItemSelect);
   }
 }

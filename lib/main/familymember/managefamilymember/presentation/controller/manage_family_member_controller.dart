@@ -7,6 +7,7 @@ import '../../../../../api/all_url.dart';
 import '../../../../../base/base_controller.dart';
 import '../../../../../enum/gender_enum.dart';
 import '../../../../../prefkey/pref_key.dart';
+import '../../../../../utils/toast_utils.dart';
 import '../../../../masterdata/domain/dto/master_data_dto.dart';
 import '../../../../masterdata/utils/master_data_constant.dart';
 import '../../../data/i_family_member_base_repository.dart';
@@ -27,7 +28,6 @@ class ManageFamilyMemberController extends IBaseController {
     familyMemberList.clear();
     generateRelationList();
     generateBloodGroupList();
-    getFamilyMember();
   }
 
   getFamilyMember({bool? isRefresh = false}) {
@@ -37,7 +37,8 @@ class ManageFamilyMemberController extends IBaseController {
       isFamilyMemberLoadDone.value = false;
     }
     familyMemberList.clear();
-    familyMemberRepository?.receiveData(AllUrl.getFamilyMembersUrl(loggedUserDTO?.loggedUserProfile?.userId ?? 0, ApiConstant.DEFAULT_PAGE_NUMBER, ApiConstant.PAGE_SIZE)).then((value) {
+    familyMemberRepository?.receiveData(AllUrl.getFamilyMembersUrl(selectedUserDTO.value.id ?? 0, ApiConstant.DEFAULT_PAGE_NUMBER, ApiConstant.PAGE_SIZE)).then((value) {
+
       if (value != null) {
         if(relationList == null || relationList!.isEmpty) {
           generateRelationList();
@@ -67,27 +68,19 @@ class ManageFamilyMemberController extends IBaseController {
           }
 
         }
-        getStorage.remove(PrefKey.keyFamilyMemberList);
-        getStorage.write(PrefKey.keyFamilyMemberList, jsonEncode(value));
+
         familyMemberList.clear();
         familyMemberList.value = value;
+        familyMemberList.sort((a, b) => (a.firstNameEn??'').compareTo((b.firstNameEn ??'')));
         if(isRefresh!=null && isRefresh){
           isFamilyMemberLoadDone.value = true;
         }
-        isLoading.value=false;
-      }
 
-      else {
-        if(getStorage.read(PrefKey.keyFamilyMemberList)!=null) {
-          var fmList = jsonDecode(getStorage.read(PrefKey.keyFamilyMemberList));
-          familyMemberList.value =  List<FamilyMember>.from(fmList.map((model) => FamilyMember.fromJson(model)));
-        }
-        if(isRefresh!=null && isRefresh){
-          isFamilyMemberLoadDone.value = true;
-        }
         isLoading.value=false;
       }
-      familyMemberList.sort((a, b) => (a.firstNameEn??'').compareTo((b.firstNameEn ??'')));
+      else {
+        CMEDToastUtils.showErrorToast('error_massage_something_wrong'.tr);
+      }
     });
   }
 
