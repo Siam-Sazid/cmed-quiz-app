@@ -153,14 +153,14 @@ class ScreeningReportECGDetailsController extends IBaseController {
     }
     _port.listen((dynamic data) {
       final taskId = (data as List<dynamic>)[0] as String;
-      final status = data[1] as DownloadTaskStatus;
+      final status = data[1];
       final progress = data[2] as int;
 
       debugPrint(
         'Callback on UI isolate: '
         'task ($taskId) is in status ($status) and process ($progress)',
       );
-      if (status.value == DownloadTaskStatus.complete.value &&
+      if (status == DownloadTaskStatus.complete.value &&
           progress == 100) {
         isLoading.value = false;
         if (isDownload.value) {
@@ -180,7 +180,7 @@ class ScreeningReportECGDetailsController extends IBaseController {
             ['$_localPath/$_fileName'],
           );
         }
-      } else if (status.value == DownloadTaskStatus.failed.value) {
+      } else if (status == DownloadTaskStatus.failed.value) {
         isLoading.value = false;
       }
     });
