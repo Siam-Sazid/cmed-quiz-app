@@ -233,7 +233,7 @@ class BpDeviceConnectionPage extends GetView<BpDeviceConnectionController> {
                         return Visibility(
                             visible: controller.isLoading.value,
                             child: const Center(
-                                child: CircularProgressIndicator()));
+                                child: CircularProgressIndicator(color: CMEDColor.colorGreen,)));
                       }),
                       // Container(child: Text(""),),
                     ],

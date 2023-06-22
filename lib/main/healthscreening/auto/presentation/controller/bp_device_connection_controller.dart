@@ -66,7 +66,7 @@ class BpDeviceConnectionController extends IBaseController {
         screen_status.value = ScreenEnum.MEASURING.name;
         isLoading.value = false;
       }
-      pressure.value = event;
+      pressure.value = event.split(":")[0];
     });
 
     _riocomBpHandler.result.listen((String event) {
