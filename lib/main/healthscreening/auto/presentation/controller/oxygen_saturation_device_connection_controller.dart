@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
 import '../../../../../api/all_url.dart';
+import '../../../../../utils/toast_utils.dart';
 import '../../../../healthrecord/data/screening_report_repository.dart';
 import '../../../../healthrecord/domain/dto/measurement_dto.dart';
 import '../../screen_enum.dart';
@@ -53,6 +54,12 @@ class OxygenSaturationDeviceConnectionController extends IBaseController {
       } else if (status[0] == "CN_DISCONNECTED") {
         screenStatus.value = ScreenEnum.DISCONNECTED.name;
         buttonText.value = 'label_connect'.tr;
+      } else if (status[0] == "CN_ERROR") {
+        Future.delayed(const Duration(milliseconds: 100)).then((value) {
+          CMEDToastUtils.showErrorToast('label_bluetooth_error'.tr);
+          screenStatus.value = ScreenEnum.CONNECT.name;
+          buttonText.value = 'label_connect'.tr;
+        });
       } else if (status[0] == "noDeviceFound" ||
           status[0] == "bluetoothDisabled") {
         screenStatus.value = ScreenEnum.DEVICE_NOT_FOUND.name;

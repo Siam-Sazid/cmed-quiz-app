@@ -517,6 +517,8 @@ class Languages extends Translations {
           'label_glucometer_step_3' : 'Step 3 - Insert blood sample',
           'desc_glucometer_step_3' : 'Insert blood sample into the test strip properly.',
           'label_error' : 'Error',
+          'label_bluetooth_error' : 'Bluetooth error. Please Check your bluetooth.',
+
         },
         'bn_BD': {
           'greeting': 'হ্যালো',
@@ -1036,6 +1038,7 @@ class Languages extends Translations {
           'label_glucometer_step_3' : 'Step 3 - Insert blood sample',
           'desc_glucometer_step_3' : 'Insert blood sample into the test strip properly.',
           'label_error' : 'Error',
+          'label_bluetooth_error' : 'Bluetooth error. Please Check your bluetooth.',
         },
       };
 }

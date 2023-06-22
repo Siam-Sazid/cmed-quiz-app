@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
 import '../../../../../api/all_url.dart';
+import '../../../../../utils/toast_utils.dart';
 import '../../../../healthrecord/data/screening_report_repository.dart';
 import '../../../../healthrecord/domain/dto/measurement_dto.dart';
 import '../../screen_enum.dart';
@@ -72,6 +73,10 @@ class BmiDeviceConnectionController extends IBaseController {
         // CMEDToastUtils.showErrorToast('label_device_not_found'.tr);
       } else if (status[0] == "CS_WEIGHT_ACTION_CONNECTED") {
         screen_status.value = ScreenEnum.CONNECTED.name;
+      } else if (status[0] == "CS_WEIGHT_BLE_DISABLED") {
+        CMEDToastUtils.showErrorToast('label_bluetooth_error'.tr);
+        screen_status.value = ScreenEnum.CONNECT.name;
+        buttonText.value = 'label_connect'.tr;
       } else if (status[0] == "CS_FAT_DATA") {
         // TODO Handle onGetResult here.
       } else if (event == "CS_IMPEDANCE_MEASUREMENT_FAILED") {

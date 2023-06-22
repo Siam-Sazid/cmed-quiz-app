@@ -1,9 +1,11 @@
 import 'package:cmed_health_flutter_devices_lib/bp/riocom/riocom_bp_handler.dart';
 import 'package:cmed_user_app_flutter/base/base_controller.dart';
 import 'package:flutter/cupertino.dart';
+import 'package:flutter_blue_plus/flutter_blue_plus.dart';
 import 'package:get/get.dart';
 
 import '../../../../../api/all_url.dart';
+import '../../../../../utils/toast_utils.dart';
 import '../../../../healthrecord/data/screening_report_repository.dart';
 import '../../../../healthrecord/domain/dto/measurement_dto.dart';
 import '../../screen_enum.dart';
@@ -14,6 +16,8 @@ class BpDeviceConnectionController extends IBaseController {
   var isSave = false.obs;
   final RxString pressure = "".obs;
   RxList<String> result = <String>[].obs;
+
+  final FlutterBluePlus _flutterBlue = FlutterBluePlus.instance;
 
   var screeningReport = MeasurementDTO().obs;
 
@@ -26,6 +30,7 @@ class BpDeviceConnectionController extends IBaseController {
   BpDeviceConnectionController({required this.repository});
 
   Future<void> connect() async {
+
     if (screen_status.value == ScreenEnum.CONNECTING.name) return;
 
     buttonText.value = 'label_searching'.tr;
@@ -68,28 +73,19 @@ class BpDeviceConnectionController extends IBaseController {
       result.value = event.split(":");
       Future.delayed(const Duration(milliseconds: 100))
           .then((value) => screen_status.value = ScreenEnum.RESULT_FOUND.name);
-
-      // CMEDDialogs.showDoubleButtonDialog('label_measurement_store_warning'.tr,
-      //     bodyText: getInputText(result),
-      //     onPositiveButtonClick: () => {
-      //           sendBpAndPulseMeasurement(result),
-      //         },
-      //     onNegativeButtonClick: () => {
-      //     screen_status.value = ScreenEnum.CONNECTED.name,
-      //     Get.back(),
-      //         });
-      // update();
     });
 
-    // Future.delayed(const Duration(milliseconds: 100)).then((value) {
-    //   result.value = "115:75:80".split(":");
-    //   Future.delayed(const Duration(milliseconds: 100))
-    //       .then((value) => screen_status.value = ScreenEnum.RESULT_FOUND.name);
-    // });
-    //
-    // return;
-
-    await _riocomBpHandler.connect();
+    _flutterBlue.isOn.then((value) async {
+      if (!value) {
+        Future.delayed(const Duration(milliseconds: 100)).then((value) {
+          CMEDToastUtils.showErrorToast('label_bluetooth_error'.tr);
+          screen_status.value = ScreenEnum.CONNECT.name;
+          buttonText.value = 'label_connect'.tr;
+        });
+      } else {
+        await _riocomBpHandler.connect();
+      }
+    });
   }
 
   String getInputText() {
