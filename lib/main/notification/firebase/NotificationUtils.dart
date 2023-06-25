@@ -85,7 +85,7 @@ void showFlutterNotification(NotificationDTO notification) {
         channelDescription: channel.description,
         channelShowBadge: true,
         //      one that already exists in example app.
-        icon: 'ic_notification',
+        icon: '@mipmap/ic_launcher_round',
       ),
       iOS: DarwinNotificationDetails(
           presentAlert: true,
