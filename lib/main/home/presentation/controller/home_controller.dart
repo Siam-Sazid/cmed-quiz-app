@@ -252,11 +252,7 @@ class HomeController extends ManageFamilyMemberController {
                   }
                 },
 
-                if(audioServiceRate.value.isNotEmpty) {
-                  initiateNewCall(),
-                } else {
-                  CMEDToastUtils.showErrorToast('Service rate not defined'.tr),
-                }
+                initiateNewCall(),
               } else {
                 CMEDToastUtils.showErrorToast('error_massage_something_wrong'.tr),
               },
@@ -320,8 +316,10 @@ class HomeController extends ManageFamilyMemberController {
     CMEDInputDialogs.showChooseCallTypeDailog(onPositiveButtonClick: () {
       if (isTelemedicineServiceFree.value) {
         referToTelemedicineByCompany(referenceCreatedById);
-      } else {
+      } else if(audioServiceRate.value.isNotEmpty) {
         CMEDInputDialogs.showPaymentMethodDailog();
+      } else {
+        CMEDToastUtils.showErrorToast('Service rate not defined'.tr);
       }
     });
   }
