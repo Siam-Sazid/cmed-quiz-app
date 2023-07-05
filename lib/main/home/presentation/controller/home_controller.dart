@@ -214,51 +214,54 @@ class HomeController extends ManageFamilyMemberController {
 
   //1.2
   getUserInformationAndInitiateNewCall() {
-    profileRepository?.receiveData(AllUrl.getCustomProfileByUserIdUrl(selectedUserDTO.value.loggedUserProfile?.userId?.toInt())).then((value) {
+    //get parent profile
+    profileRepository?.receiveData(AllUrl.getProfileUrl()).then((value) {
       Logger().i(value.toJson());
-      if (value != null && value is UserProfile){
-        selectedUserDTO.value.loggedUserProfile = value;
-        currentSelectedUser.value.loggedUserProfile = value;
-        getStorage.write(PrefKey.keySelectedUserDTO, selectedUserDTO.value.toJson());
-
+      if (value != null && value is UserProfile) {
         audioServiceRate.value = value.audioServiceRate?.toString()??"";
         videoServiceRate.value = value.videoServiceRate?.toString()??"";
 
-        if (value.agreementId == null || value.agreementId == ""){
-          bkashTransectionNumber.value = "";
-        } else {
-          bkashTransectionNumber.value = value.customerMsisdn??value.payerReference!;
-        }
+        //get current user profile
+        profileRepository?.receiveData(AllUrl.getCustomProfileByUserIdUrl(selectedUserDTO.value.loggedUserProfile?.userId?.toInt())).then((value) {
+          Logger().i(value.toJson());
+          if (value != null && value is UserProfile) {
+            selectedUserDTO.value.loggedUserProfile = value;
+            currentSelectedUser.value.loggedUserProfile = value;
+            getStorage.write(PrefKey.keySelectedUserDTO, selectedUserDTO.value.toJson());
 
-        //get facility
-        telemedicineRepository?.receiveData(AllUrl.getFacilitiesUrl(ReferralEnum.TELEMEDICINE.name, ApiConstant.DEFAULT_PAGE_NUMBER, ApiConstant.SMALL_PAGE_SIZE)).then((value) => {
-          if (value != null && value is List<FacilityDTO>){
-            facilityDTO.value = value[0],
+            if (value.agreementId == null || value.agreementId == ""){
+              bkashTransectionNumber.value = "";
+            } else {
+              bkashTransectionNumber.value = value.customerMsisdn??value.payerReference!;
+            }
 
-            //get company list
-            telemedicineRepository?.getCompanies(AllUrl.geCompaniesUrl(LoggedUserDTO.fromJson(getStorage.read(PrefKey.keyLoggedUserDTO)).loggedUserProfile?.userId ?? 0)).then((value) => {
-              Logger().e(jsonEncode(value)),
-              if (value != null && value is List<CompanyDTO>){
-                companyList.clear(),
-                companyList.value = value.where((element) => (element.isTelemedicineAllowed ?? false)).toList(),
-                isAssignToCompany.value = companyList.isNotEmpty,
-                isAssignToMultipleCompany.value = companyList.length > 1,
-                if (companyList.length == 1) {
-                  selectedCompanyDTO.value = companyList.first,
-                } else {
-                  companyDropdownList.clear(),
-                  for (CompanyDTO c in companyList) {
-                    companyDropdownList.add(MasterDataDTO(value: c.companyUserId, labelEn: c.companyName, labelBn: c.companyName, extra: c.type)),
+            //get facility
+            telemedicineRepository?.receiveData(AllUrl.getFacilitiesUrl(ReferralEnum.TELEMEDICINE.name, ApiConstant.DEFAULT_PAGE_NUMBER, ApiConstant.SMALL_PAGE_SIZE)).then((value) => {
+              if (value != null && value is List<FacilityDTO>){
+                facilityDTO.value = value[0],
+
+                //get company list
+                telemedicineRepository?.getCompanies(AllUrl.geCompaniesUrl(LoggedUserDTO.fromJson(getStorage.read(PrefKey.keyLoggedUserDTO)).loggedUserProfile?.userId ?? 0)).then((value) => {
+                  Logger().e(jsonEncode(value)),
+                  if (value != null && value is List<CompanyDTO>){
+                    companyList.clear(),
+                    companyList.value = value.where((element) => (element.isTelemedicineAllowed ?? false)).toList(),
+                    isAssignToCompany.value = companyList.isNotEmpty,
+                    isAssignToMultipleCompany.value = companyList.length > 1,
+                    if (companyList.length == 1) {
+                      selectedCompanyDTO.value = companyList.first,
+                    } else {
+                      companyDropdownList.clear(),
+                      for (CompanyDTO c in companyList) {
+                        companyDropdownList.add(MasterDataDTO(value: c.companyUserId, labelEn: c.companyName, labelBn: c.companyName, extra: c.type)),
+                      }
+                    },
+                    //new call
+                    initiateNewCall(),
                   }
-                },
-
-                initiateNewCall(),
-              } else {
-                CMEDToastUtils.showErrorToast('error_massage_something_wrong'.tr),
-              },
-            }),
-          } else {
-            CMEDToastUtils.showErrorToast('error_massage_something_wrong'.tr),
+                }),
+              }
+            });
           }
         });
       } else {
