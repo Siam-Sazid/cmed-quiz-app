@@ -18,9 +18,9 @@ class AllUrl {
     return "api/v6/reset-password?password=$password&token=$token&username=$username";
   }
 
-  /*static String getProfileUrl(){
+  static String getProfileUrl(){
     return "api/v6/profiles/me";
-  }*/
+  }
 
   /*static String getProfileByUserIdUrl(int? userId){
     return "api/v6/user/$userId/profiles";

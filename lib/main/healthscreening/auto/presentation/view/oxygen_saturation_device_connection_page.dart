@@ -60,7 +60,7 @@ class OxygenSaturationDeviceConnectionPage
                       ),
                       Visibility(
                         visible: controller.screenStatus.value ==
-                                ScreenEnum.SEARCHING.name,
+                            ScreenEnum.SEARCHING.name,
                         child: Center(
                           child: Obx(
                             () => CMEDDeviceConnectionButton(
@@ -103,9 +103,8 @@ class OxygenSaturationDeviceConnectionPage
                                       padding: const EdgeInsets.all(16.0),
                                       child: CMEDWhiteElevatedButton(
                                           'label_start'.tr,
-                                          () => {
-                                                controller.startMeasurement()
-                                              }),
+                                          () =>
+                                              {controller.startMeasurement()}),
                                     ),
                                   ),
                                 ],
@@ -144,9 +143,8 @@ class OxygenSaturationDeviceConnectionPage
                                       padding: const EdgeInsets.all(16.0),
                                       child: CMEDWhiteElevatedButton(
                                           'label_start'.tr,
-                                          () => {
-                                                controller.startMeasurement()
-                                              }),
+                                          () =>
+                                              {controller.startMeasurement()}),
                                     ),
                                   ),
                                 ],
@@ -182,10 +180,11 @@ class OxygenSaturationDeviceConnectionPage
                                     padding: const EdgeInsets.all(16.0),
                                     child: CMEDWhiteElevatedButton(
                                         'label_done'.tr,
-                                            () => {
-                                          controller.stopMeasurement(),
-                                          controller.screenStatus.value = ScreenEnum.RESULT_FOUND.name
-                                        }),
+                                        () => {
+                                              controller.stopMeasurement(),
+                                              controller.screenStatus.value =
+                                                  ScreenEnum.RESULT_FOUND.name
+                                            }),
                                   ),
                                 ),
                               ],
@@ -210,7 +209,7 @@ class OxygenSaturationDeviceConnectionPage
                             ),
                             Container(
                               decoration: BoxDecoration(
-                            color: CMEDColor.blackColor.withAlpha(70),
+                                color: CMEDColor.blackColor.withAlpha(70),
                               ),
                             ),
                             Align(
@@ -220,8 +219,7 @@ class OxygenSaturationDeviceConnectionPage
                                 height: 220,
                                 child: Card(
                                   child: Column(
-                                    mainAxisAlignment:
-                                        MainAxisAlignment.center,
+                                    mainAxisAlignment: MainAxisAlignment.center,
                                     children: [
                                       Text(
                                         'label_measurement_store_warning'.tr,
@@ -267,8 +265,7 @@ class OxygenSaturationDeviceConnectionPage
                                             child: CMEDPrimaryElevatedButton(
                                               'no'.tr,
                                               () => {
-                                                controller
-                                                        .screenStatus.value =
+                                                controller.screenStatus.value =
                                                     ScreenEnum.CONNECTED.name,
                                               },
                                               buttonBgColor: Colors.red,
@@ -298,7 +295,8 @@ class OxygenSaturationDeviceConnectionPage
                                 arguments: [
                                   {
                                     "screeningReport":
-                                        controller.screeningReport.value
+                                        controller.screeningReport.value,
+                                    "isAuto": true,
                                   }
                                 ]);
                           });
@@ -306,7 +304,9 @@ class OxygenSaturationDeviceConnectionPage
                         return Visibility(
                             visible: controller.isLoading.value,
                             child: const Center(
-                                child: CircularProgressIndicator(color: CMEDColor.colorGreen,)));
+                                child: CircularProgressIndicator(
+                              color: CMEDColor.colorGreen,
+                            )));
                       }),
                       // Container(child: Text(""),),
                     ],

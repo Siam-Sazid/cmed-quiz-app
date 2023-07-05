@@ -62,10 +62,10 @@ class BmiDeviceConnectionPage extends GetView<BmiDeviceConnectionController> {
                             ScreenEnum.SEARCHING.name,
                         child: Center(
                           child: Obx(
-                                () => CMEDDeviceConnectionButton(
+                            () => CMEDDeviceConnectionButton(
                               controller.buttonText.value,
                               Icons.bluetooth,
-                                  () {
+                              () {
                                 controller.connect();
                               },
                             ),
@@ -87,7 +87,8 @@ class BmiDeviceConnectionPage extends GetView<BmiDeviceConnectionController> {
                                     fontWeight: FontWeight.bold),
                               ),
                             )),
-                            SvgPicture.asset("assets/images/device/img_bmi_first.svg"),
+                            SvgPicture.asset(
+                                "assets/images/device/img_bmi_first.svg"),
                             Padding(
                               padding: const EdgeInsets.all(8.0),
                               child: CMEDMeasurementRunningMessage(
@@ -100,10 +101,11 @@ class BmiDeviceConnectionPage extends GetView<BmiDeviceConnectionController> {
                                     padding: const EdgeInsets.all(16.0),
                                     child: CMEDWhiteElevatedButton(
                                         'label_done'.tr,
-                                            () => {
-                                          controller.stopMeasurement(),
-                                          controller.screen_status.value = ScreenEnum.RESULT_FOUND.name
-                                        }),
+                                        () => {
+                                              controller.stopMeasurement(),
+                                              controller.screen_status.value =
+                                                  ScreenEnum.RESULT_FOUND.name
+                                            }),
                                   ),
                                 ),
                               ],
@@ -128,7 +130,7 @@ class BmiDeviceConnectionPage extends GetView<BmiDeviceConnectionController> {
                             ),
                             Container(
                               decoration: BoxDecoration(
-                            color: CMEDColor.blackColor.withAlpha(70),
+                                color: CMEDColor.blackColor.withAlpha(70),
                               ),
                             ),
                             Align(
@@ -138,8 +140,7 @@ class BmiDeviceConnectionPage extends GetView<BmiDeviceConnectionController> {
                                 height: 220,
                                 child: Card(
                                   child: Column(
-                                    mainAxisAlignment:
-                                        MainAxisAlignment.center,
+                                    mainAxisAlignment: MainAxisAlignment.center,
                                     children: [
                                       Text(
                                         'label_measurement_store_warning'.tr,
@@ -185,8 +186,7 @@ class BmiDeviceConnectionPage extends GetView<BmiDeviceConnectionController> {
                                             child: CMEDPrimaryElevatedButton(
                                               'no'.tr,
                                               () => {
-                                                controller
-                                                        .screen_status.value =
+                                                controller.screen_status.value =
                                                     ScreenEnum.MEASURING.name,
                                               },
                                               buttonBgColor: Colors.red,
@@ -216,7 +216,8 @@ class BmiDeviceConnectionPage extends GetView<BmiDeviceConnectionController> {
                                 arguments: [
                                   {
                                     "screeningReport":
-                                        controller.screeningReport.value
+                                        controller.screeningReport.value,
+                                    "isAuto": true,
                                   }
                                 ]);
                           });
@@ -224,7 +225,9 @@ class BmiDeviceConnectionPage extends GetView<BmiDeviceConnectionController> {
                         return Visibility(
                             visible: controller.isLoading.value,
                             child: const Center(
-                                child: CircularProgressIndicator(color: CMEDColor.colorGreen,)));
+                                child: CircularProgressIndicator(
+                              color: CMEDColor.colorGreen,
+                            )));
                       }),
                       // Container(child: Text(""),),
                     ],

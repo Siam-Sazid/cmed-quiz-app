@@ -46,16 +46,23 @@
 		</dict>
 	</dict>
 	<key>NSCameraUsageDescription</key>
-	<string>Please grant camera access to capture your picture using camera. We don't share this data to any third party.</string>
+	<string>Please grant camera access to capture your picture using camera. We don&apos;t share this data to any third party.</string>
 	<key>NSMicrophoneUsageDescription</key>
-	<string>Please grant microphone access. We don't share this data to any third party.</string>
+	<string>Please grant microphone access. We don&apos;t share this data to any third party.</string>
 	<key>NSPhotoLibraryUsageDescription</key>
-	<string>Please grant photo gallery access to select your picture from gallery. We don't share this data  to any third party.</string>
+	<string>Please grant photo gallery access to select your picture from gallery. We don&apos;t share this data  to any third party.</string>
+	<key>NSBluetoothAlwaysUsageDescription</key>
+	<string>Please grant bluetooth to keep connection with bluetooth peripherials.</string>
+	<key>NSBluetoothPeripheralUsageDescription</key>
+	<string>Please grant bluetooth to connect with bluetooth peripherials.</string>
+	<key>NSCalendarsUsageDescription</key>
+	<string>Please grant calendar usage access to schedule your consultation.</string>
 	<key>UIBackgroundModes</key>
 	<array>
 		<string>processing</string>
 		<string>fetch</string>
 		<string>remote-notification</string>
+		<string>audio</string>
 	</array>
 	<key>UILaunchStoryboardName</key>
 	<string>LaunchScreen</string>
@@ -77,9 +84,9 @@
 	<key>io.flutter.embedded_views_preview</key>
 	<string>yes</string>
 	<key>BGTaskSchedulerPermittedIdentifiers</key>
-    <array>
-        <string>$(PRODUCT_BUNDLE_IDENTIFIER)</string>
-    </array>
+	<array>
+		<string>$(PRODUCT_BUNDLE_IDENTIFIER)</string>
+	</array>
 	<key>UIApplicationSupportsIndirectInputEvents</key>
 	<true/>
 </dict>

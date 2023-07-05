@@ -24,6 +24,7 @@ class ScreeningReportDetailsController extends IBaseController {
   var screeningReport = MeasurementDTO().obs;
 
   var isDownload = false.obs;
+  var isAuto = false.obs;
 
   late String _localPath;
   var _currentFileName = "screening_reports";
@@ -38,6 +39,7 @@ class ScreeningReportDetailsController extends IBaseController {
   void onInit() {
     super.onInit();
     screeningReport.value = argumentData[0]['screeningReport'];
+    isAuto.value = argumentData[0]['isAuto']?? false;
     debugPrint(screeningReport.value.toString());
     _bindBackgroundIsolate();
     FlutterDownloader.registerCallback(downloadCallback, step: 1);

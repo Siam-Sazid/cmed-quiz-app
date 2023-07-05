@@ -8,6 +8,7 @@ import 'package:get/get.dart';
 import 'package:uuid/uuid.dart';
 
 import '../../../../../api/all_url.dart';
+import '../../../../../utils/toast_utils.dart';
 import '../../../../healthrecord/data/screening_report_repository.dart';
 import '../../../../healthrecord/domain/dto/measurement_dto.dart';
 import '../../screen_enum.dart';
@@ -69,6 +70,10 @@ class EcgDeviceConnectionController extends IBaseController {
         ecgResult.value = ECG.fromJson(jsonDecode(
             event.toString().replaceAll("IK_ECG_MEASUREMENT_DATA:", "")));
         screen_status.value = ScreenEnum.RESULT_FOUND.name;
+      }  else if (status[0] == "ECG_CONNECTION_ERROR") {
+        CMEDToastUtils.showErrorToast('label_bluetooth_error'.tr);
+        screen_status.value = ScreenEnum.CONNECT.name;
+        buttonText.value = 'label_connect'.tr;
       } else {
         // screen_status.value = ScreenEnum.ERROR.name;
       }
