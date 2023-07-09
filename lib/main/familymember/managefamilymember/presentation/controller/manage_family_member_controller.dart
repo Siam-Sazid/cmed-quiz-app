@@ -28,6 +28,7 @@ class ManageFamilyMemberController extends IBaseController {
     familyMemberList.clear();
     generateRelationList();
     generateBloodGroupList();
+    getFamilyMember(isRefresh: false);
   }
 
   getFamilyMember({bool? isRefresh = false}) {
