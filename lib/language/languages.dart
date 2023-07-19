@@ -225,6 +225,8 @@ class Languages extends Translations {
           'label_measure_health_vitals': 'Measure Health Vitals',
           'label_manually_enter_your_health_data':
               'Manually enter your health data',
+          'label_automatically_measure_your_health_data':
+          'Automatically measure your health vitals',
           'label_referral_id': 'Referral ID',
           'label_prescription_id': 'Prescription ID',
           'label_prescribed': 'Prescribed',
@@ -742,6 +744,8 @@ class Languages extends Translations {
           'label_measure_health_vitals': 'স্বাস্থ্য তথ্য রেকর্ড করুন ',
           'label_manually_enter_your_health_data':
               'ম্যানুয়ালি আপনার স্বাস্থ্য তথ্য প্রদান করুন',
+          'label_automatically_measure_your_health_data':
+              'স্বয়ংক্রিয়ভাবে আপনার স্বাস্থ্য তথ্য পরিমাপ করুন',
           'label_referral_id': 'রেফারাল আইডি',
           'label_prescription_id': 'প্রেসক্রিপশন আইডি',
           'label_prescribed': 'প্রেসক্রাইব্‌ড‌',
