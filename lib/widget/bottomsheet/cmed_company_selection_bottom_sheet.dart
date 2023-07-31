@@ -99,7 +99,7 @@ class CMEDCompanySelectionBottomSheets extends BaseStatelessWidget {
                   if(data is bool){
                     getStorage.write(PrefKey.keyIsDoNotAskAgain,data);
                     if(data){
-                      getStorage.write(PrefKey.keySavedCompanyDTO,CompanyDTO(companyName: selectedItem?.labelEn,companyUserId: selectedItem?.value).toJson());
+                      getStorage.write(PrefKey.keySavedCompanyDTO,CompanyDTO(companyName: selectedItem?.labelEn,companyUserId: selectedItem?.value, type: selectedItem?.extra).toJson());
                     }else {
                       getStorage.write(PrefKey.keySavedCompanyDTO,null);
                     }

@@ -79,9 +79,6 @@ class ManageFamilyMemberController extends IBaseController {
 
         isLoading.value=false;
       }
-      else {
-        CMEDToastUtils.showErrorToast('error_massage_something_wrong'.tr);
-      }
     });
   }
 
