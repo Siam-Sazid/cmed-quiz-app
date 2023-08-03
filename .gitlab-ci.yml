@@ -10,7 +10,7 @@ variables:
 
 before_script:
   - apt-get update -y
-  - apt-get install -y openjdk-11-jdk curl git unzip lib32stdc++6 lib32z1 sudo
+  - apt-get install -y openjdk-17-jdk curl git unzip lib32stdc++6 lib32z1 sudo
   - curl -o android-sdk.zip https://dl.google.com/android/repository/commandlinetools-linux-${ANDROID_SDK_TOOLS}_latest.zip
   - unzip -d android-sdk-linux android-sdk.zip
   - mv android-sdk-linux/cmdline-tools android-sdk-linux/tools
