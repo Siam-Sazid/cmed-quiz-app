@@ -258,18 +258,20 @@ class CMEDRightDrawer extends GetView<HomeController> {
     getStorage?.remove(PrefKey.keyFamilyMemberList);
     getStorage?.write(PrefKey.keyRefreshToken, '');
     getStorage?.write(PrefKey.keyLoggedUserDTO, null);
-    getStorage?.remove(PrefKey.keyLoggedUserDTO);
+    getStorage?.write(PrefKey.keyLoggedUserDTO, null);
     getStorage?.write(PrefKey.keySelectedUserProfileDTO, null);
-    getStorage?.remove(PrefKey.keySelectedUserProfileDTO);
+    getStorage?.write(PrefKey.keySelectedUserProfileDTO, null);
     getStorage?.write(PrefKey.keySelectedUserDTO, null);
-    getStorage?.remove(PrefKey.keySelectedUserDTO);
+    getStorage?.write(PrefKey.keySelectedUserDTO, null);
     getStorage?.write(PrefKey.keyCompanyList, null);
-    getStorage?.remove(PrefKey.keyCompanyList);
-    getStorage?.remove(PrefKey.keyFacilityDTO);
+    getStorage?.write(PrefKey.keyCompanyList, null);
+    getStorage?.write(PrefKey.keyFacilityDTO, null);
     getStorage?.write(PrefKey.keySavedCompanyDTO, null);
-    getStorage?.remove(PrefKey.keySavedCompanyDTO);
-    getStorage?.remove(PrefKey.keyIsDoNotAskAgain);
-    getStorage?.remove(PrefKey.keyIsDarkTheme);
+    getStorage?.write(PrefKey.keySavedCompanyDTO, null);
+    getStorage?.write(PrefKey.keyIsDoNotAskAgain, false);
+    getStorage?.write(PrefKey.keyIsRememberCallType, false);
+    getStorage?.write(PrefKey.keyIsCallTypeAudio, null);
+    getStorage?.write(PrefKey.keyIsDarkTheme, false);
     await getStorage?.erase().then((value) {
       getStorage.write(PrefKey.keyIsEnglishLanguageSelected, language);
       Future.delayed(Duration.zero, () async {
