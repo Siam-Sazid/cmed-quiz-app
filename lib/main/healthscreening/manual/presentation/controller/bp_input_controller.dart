@@ -6,6 +6,7 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
 import '../../../../../base/base_controller.dart';
+import '../../../../../utils/date_utils.dart';
 
 
 class BpInputController extends IBaseController {
@@ -15,6 +16,7 @@ class BpInputController extends IBaseController {
 
   final GlobalKey<FormState> screeningReportFormKey = GlobalKey<FormState>();
 
+  late TextEditingController bpdateController;
   late TextEditingController systolicController;
   late TextEditingController diastolicController;
   late TextEditingController pulseController;
@@ -24,6 +26,7 @@ class BpInputController extends IBaseController {
   @override
   void onInit() {
     super.onInit();
+    bpdateController = TextEditingController();
     systolicController = TextEditingController();
     diastolicController = TextEditingController();
     pulseController = TextEditingController();
@@ -111,7 +114,7 @@ class BpInputController extends IBaseController {
     var measurement = MeasurementDTO(
         userId: selectedUserDTO.value.loggedUserProfile?.userId,
         measurementTypeCodeId: MeasurementType.BP.value,
-        measuredAt: DateTime.now().millisecondsSinceEpoch,
+        measuredAt: bpdateController.text.isNotEmpty ? int.parse(bpdateController.text) : DateTime.now().millisecondsSinceEpoch,
         inputs: {
           BPAttribute.SYSTOLIC.name:
               double.parse(systolicController.value.text),
@@ -142,6 +145,7 @@ class BpInputController extends IBaseController {
   @override
   void onClose() {
     super.onClose();
+    bpdateController.dispose();
     systolicController.dispose();
     diastolicController.dispose();
     pulseController.dispose();
