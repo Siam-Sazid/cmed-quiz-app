@@ -3,6 +3,7 @@ import 'package:get/get.dart';
 
 import '../../../../../utils/color_util.dart';
 import '../../../../../utils/text_utils.dart';
+import '../../../../../widget/cmed_birth_date_picker.dart';
 import '../../../../../widget/cmed_header_with_back.dart';
 import '../../../../../widget/cmed_text_field.dart';
 import '../../../../../widget/cmed_white_elevated_button.dart';
@@ -47,6 +48,26 @@ class OxygenSaturationInputPage extends GetView<OxygenSaturationController> {
                           crossAxisAlignment: CrossAxisAlignment.start,
                           mainAxisAlignment: MainAxisAlignment.start,
                           children: <Widget>[
+                            const SizedBox(
+                              height: 4,
+                            ),
+                            Padding(
+                              padding:
+                              const EdgeInsets.symmetric(horizontal: 2.0),
+                              child: Text(
+                                'label_select_date'.tr,
+                                style: CMEDTextUtils.inputTextLabelStyle,
+                              ),
+                            ),
+                            Padding(
+                              padding: const EdgeInsets.symmetric(vertical: 12),
+                              child: CMEDBirthDatePicker(
+                                isShowCurrentDate: true,
+                                onDateSelect: (DateTime date) {
+                                  controller.dateController.text = date.millisecondsSinceEpoch.toString();
+                                },
+                              ),
+                            ),
                             const SizedBox(
                               height: 4,
                             ),
