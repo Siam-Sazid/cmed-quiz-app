@@ -66,7 +66,7 @@ class BpInputPage extends GetView<BpInputController> {
                               child: CMEDBirthDatePicker(
                                 isShowCurrentDate: true,
                                 onDateSelect: (DateTime date) {
-                                  controller.bpdateController.text = date.millisecondsSinceEpoch.toString();
+                                  controller.dateController.text = date.millisecondsSinceEpoch.toString();
                                 },
                               ),
                             ),

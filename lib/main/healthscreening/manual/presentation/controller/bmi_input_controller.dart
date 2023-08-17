@@ -21,6 +21,7 @@ class BmiInputController extends IBaseController {
 
   final GlobalKey<FormState> screeningReportFormKey = GlobalKey<FormState>();
 
+  late TextEditingController dateController;
   late TextEditingController heightInFeetEditTextController;
   late TextEditingController heightInInchEditTextController;
   late TextEditingController heightInCentimeterEditTextController;
@@ -37,6 +38,7 @@ class BmiInputController extends IBaseController {
   @override
   void onInit() {
     super.onInit();
+    dateController = TextEditingController();
     heightInFeetEditTextController = TextEditingController();
     heightInInchEditTextController = TextEditingController();
     heightInCentimeterEditTextController = TextEditingController();
@@ -143,7 +145,7 @@ class BmiInputController extends IBaseController {
     var measurement = MeasurementDTO(
         userId: selectedUserDTO.value.loggedUserProfile?.userId,
         measurementTypeCodeId: MeasurementType.BMI.value,
-        measuredAt: DateTime.now().millisecondsSinceEpoch,
+        measuredAt: dateController.text.isNotEmpty ? int.parse(dateController.text) : DateTime.now().millisecondsSinceEpoch,
         inputs: {
           BmiAttribute.HEIGHT.name: getHeightInCentimeter(),
           BmiAttribute.WEIGHT.name: getWeightInKg(),
@@ -190,6 +192,7 @@ class BmiInputController extends IBaseController {
   @override
   void onClose() {
     super.onClose();
+    dateController.dispose();
     heightInFeetEditTextController.dispose();
     heightInInchEditTextController.dispose();
     heightInCentimeterEditTextController.dispose();

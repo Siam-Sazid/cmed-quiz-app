@@ -16,6 +16,7 @@ class TempInputController extends IBaseController {
 
   final GlobalKey<FormState> screeningReportFormKey = GlobalKey<FormState>();
 
+  late TextEditingController dateController;
   late TextEditingController temperatureEditTextController;
 
   var temperatureUnit = TemperatureUnit.FAHRENHEIT.name.obs;
@@ -25,6 +26,7 @@ class TempInputController extends IBaseController {
   @override
   void onInit() {
     super.onInit();
+    dateController = TextEditingController();
     temperatureEditTextController = TextEditingController();
   }
 
@@ -71,7 +73,7 @@ class TempInputController extends IBaseController {
     var measurement = MeasurementDTO(
         userId: selectedUserDTO.value.loggedUserProfile?.userId,
         measurementTypeCodeId: MeasurementType.TEMP.value,
-        measuredAt: DateTime.now().millisecondsSinceEpoch,
+        measuredAt: dateController.text.isNotEmpty ? int.parse(dateController.text) : DateTime.now().millisecondsSinceEpoch,
         inputs: {
           TemperatureAttribute.TEMP.name: double.parse(temperatureUnit.value ==
                   TemperatureUnit.FAHRENHEIT.name
@@ -94,6 +96,7 @@ class TempInputController extends IBaseController {
   @override
   void onClose() {
     super.onClose();
+    dateController.dispose();
     temperatureEditTextController.dispose();
   }
 
