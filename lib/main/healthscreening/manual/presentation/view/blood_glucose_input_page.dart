@@ -1,4 +1,5 @@
 
+import 'package:cmed_user_app_flutter/widget/cmed_birth_date_picker.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:get/get.dart';
@@ -50,6 +51,26 @@ class BloodGlucoseInputPage extends GetView<BloodGlucoseInputController> {
                         crossAxisAlignment: CrossAxisAlignment.start,
                         mainAxisAlignment: MainAxisAlignment.start,
                         children: <Widget>[
+                          const SizedBox(
+                            height: 4,
+                          ),
+                          Padding(
+                            padding:
+                            const EdgeInsets.symmetric(horizontal: 2.0),
+                            child: Text(
+                              'label_select_date'.tr,
+                              style: CMEDTextUtils.inputTextLabelStyle,
+                            ),
+                          ),
+                          Padding(
+                            padding: const EdgeInsets.symmetric(vertical: 12),
+                            child: CMEDBirthDatePicker(
+                              isShowCurrentDate: true,
+                              onDateSelect: (DateTime date) {
+                                controller.dateController.text = date.millisecondsSinceEpoch.toString();
+                              },
+                            ),
+                          ),
                           const SizedBox(
                             height: 4,
                           ),

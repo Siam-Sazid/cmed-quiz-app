@@ -15,6 +15,7 @@ class OxygenSaturationController extends IBaseController {
 
   final GlobalKey<FormState> screeningReportFormKey = GlobalKey<FormState>();
 
+  late TextEditingController dateController;
   late TextEditingController spo2Controller;
 
   var screeningReport = MeasurementDTO().obs;
@@ -22,6 +23,7 @@ class OxygenSaturationController extends IBaseController {
   @override
   void onInit() {
     super.onInit();
+    dateController = TextEditingController();
     spo2Controller = TextEditingController();
   }
 
@@ -57,7 +59,7 @@ class OxygenSaturationController extends IBaseController {
     var measurement = MeasurementDTO(
         userId: selectedUserDTO.value.loggedUserProfile?.userId,
         measurementTypeCodeId: MeasurementType.SpO2.value,
-        measuredAt: DateTime.now().millisecondsSinceEpoch,
+        measuredAt: dateController.text.isNotEmpty ? int.parse(dateController.text) : DateTime.now().millisecondsSinceEpoch,
         inputs: {
           SPO2Attribute.SPO2.name: double.parse(spo2Controller.value.text),
         });
@@ -77,6 +79,7 @@ class OxygenSaturationController extends IBaseController {
   @override
   void onClose() {
     super.onClose();
+    dateController.dispose();
     spo2Controller.dispose();
   }
 }

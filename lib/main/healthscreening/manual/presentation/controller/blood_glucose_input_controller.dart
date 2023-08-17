@@ -20,6 +20,7 @@ class BloodGlucoseInputController extends IBaseController {
 
   final GlobalKey<FormState> screeningReportFormKey = GlobalKey<FormState>();
 
+  late TextEditingController dateController;
   late TextEditingController bloodGlucoseEditTextController;
 
   var screeningReport = MeasurementDTO().obs;
@@ -27,6 +28,7 @@ class BloodGlucoseInputController extends IBaseController {
   @override
   void onInit() {
     super.onInit();
+    dateController = TextEditingController();
     bloodGlucoseEditTextController = TextEditingController();
     tag.value = (argumentData[0][MeasurementConstant.GLUCOSE_TIME_PERIOD] as MasterDataDTO);
     debugPrint(tag.value.toString());
@@ -64,7 +66,7 @@ class BloodGlucoseInputController extends IBaseController {
         userId: selectedUserDTO.value.loggedUserProfile?.userId,
         measurementTypeCodeId: MeasurementType.BLOOD_SUGAR.value,
         tag: getMeasurementTag(),
-        measuredAt: DateTime.now().millisecondsSinceEpoch,
+        measuredAt: dateController.text.isNotEmpty ? int.parse(dateController.text) : DateTime.now().millisecondsSinceEpoch,
         inputs: {
           BloodGlucoseAttribute.SUGAR.name:
               double.parse(bloodGlucoseEditTextController.value.text),
@@ -88,6 +90,7 @@ class BloodGlucoseInputController extends IBaseController {
   @override
   void onClose() {
     super.onClose();
+    dateController.dispose();
     bloodGlucoseEditTextController.dispose();
   }
 

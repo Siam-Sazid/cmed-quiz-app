@@ -16,7 +16,7 @@ class BpInputController extends IBaseController {
 
   final GlobalKey<FormState> screeningReportFormKey = GlobalKey<FormState>();
 
-  late TextEditingController bpdateController;
+  late TextEditingController dateController;
   late TextEditingController systolicController;
   late TextEditingController diastolicController;
   late TextEditingController pulseController;
@@ -26,7 +26,7 @@ class BpInputController extends IBaseController {
   @override
   void onInit() {
     super.onInit();
-    bpdateController = TextEditingController();
+    dateController = TextEditingController();
     systolicController = TextEditingController();
     diastolicController = TextEditingController();
     pulseController = TextEditingController();
@@ -114,7 +114,7 @@ class BpInputController extends IBaseController {
     var measurement = MeasurementDTO(
         userId: selectedUserDTO.value.loggedUserProfile?.userId,
         measurementTypeCodeId: MeasurementType.BP.value,
-        measuredAt: bpdateController.text.isNotEmpty ? int.parse(bpdateController.text) : DateTime.now().millisecondsSinceEpoch,
+        measuredAt: dateController.text.isNotEmpty ? int.parse(dateController.text) : DateTime.now().millisecondsSinceEpoch,
         inputs: {
           BPAttribute.SYSTOLIC.name:
               double.parse(systolicController.value.text),
@@ -126,7 +126,7 @@ class BpInputController extends IBaseController {
       var pulseMeasurement = MeasurementDTO(
           userId: selectedUserDTO.value.loggedUserProfile?.userId,
           measurementTypeCodeId: MeasurementType.PULSE_RATE.value,
-          measuredAt: DateTime.now().millisecondsSinceEpoch,
+          measuredAt: dateController.text.isNotEmpty ? int.parse(dateController.text) : DateTime.now().millisecondsSinceEpoch,
           inputs: {
             PulseAttribute.PULSE_RATE.name:
                 double.parse(pulseController.value.text),
@@ -145,7 +145,7 @@ class BpInputController extends IBaseController {
   @override
   void onClose() {
     super.onClose();
-    bpdateController.dispose();
+    dateController.dispose();
     systolicController.dispose();
     diastolicController.dispose();
     pulseController.dispose();
