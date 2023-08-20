@@ -61,8 +61,8 @@ android {
         minSdkVersion 24
         targetSdkVersion 33
         multiDexEnabled true
-        versionCode 27100
-        versionName '27.1.0.0 - Production'
+        versionCode 28100
+        versionName '28.1.0.0 - Production'
         ndk {
             abiFilters 'arm64-v8a', 'x86_64', 'x86', 'armeabi-v7a'
         }
