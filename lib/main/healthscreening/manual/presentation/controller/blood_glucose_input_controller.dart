@@ -1,5 +1,8 @@
 import 'package:cmed_user_app_flutter/main/masterdata/domain/dto/master_data_dto.dart';
+import 'package:cmed_user_app_flutter/main/useractivity/domain/data/user_activity_repository.dart';
+import 'package:cmed_user_app_flutter/main/useractivity/domain/dto/user_activity.dart';
 import 'package:cmed_user_app_flutter/prefkey/pref_key.dart';
+import 'package:cmed_user_app_flutter/utils/utils.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
@@ -56,6 +59,7 @@ class BloodGlucoseInputController extends IBaseController {
 
   void sendMeasurement() {
     if (isLoading.isTrue) return;
+    sendUserActivity();
     final isValid = screeningReportFormKey.currentState!.validate();
     if (!isValid) return;
     screeningReportFormKey.currentState!.save();
@@ -118,5 +122,18 @@ class BloodGlucoseInputController extends IBaseController {
     } else {
       return GlucoseTag.RANDOM.name;
     }
+  }
+
+  sendUserActivity() {
+    Get.find<UserActivityRepository>().sendData(
+        AllUrl.sendUserActivityUrl(loggedUserDTO?.id),
+        UserActivity(
+            appUserId: loggedUserDTO?.id,
+            memberId: currentSelectedUser.value.id != loggedUserDTO?.id ? currentSelectedUser.value.id : null,
+            companyId: null,
+            isUsedApp: true,
+            platform: Utils.getPlatformName()
+        ).toJson()
+    );
   }
 }

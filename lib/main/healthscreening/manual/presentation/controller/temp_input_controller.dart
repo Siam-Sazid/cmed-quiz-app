@@ -4,8 +4,11 @@ import 'package:get_storage/get_storage.dart';
 
 import '../../../../../api/all_url.dart';
 import '../../../../../base/base_controller.dart';
+import '../../../../../utils/utils.dart';
 import '../../../../healthrecord/data/screening_report_repository.dart';
 import '../../../../healthrecord/domain/dto/measurement_dto.dart';
+import '../../../../useractivity/domain/data/user_activity_repository.dart';
+import '../../../../useractivity/domain/dto/user_activity.dart';
 import '../../measurementconstants.dart';
 
 
@@ -64,6 +67,7 @@ class TempInputController extends IBaseController {
 
   void sendMeasurement() {
     if (isLoading.isTrue) return;
+    sendUserActivity();
     final isValid = screeningReportFormKey.currentState!.validate();
     if (!isValid) return;
     screeningReportFormKey.currentState!.save();
@@ -120,5 +124,18 @@ class TempInputController extends IBaseController {
     var value =
         ((double.parse(temperatureEditTextController.value.text) * 9) / 5) + 32;
     return value.toStringAsFixed(value.truncateToDouble() == value ? 0 : 1);
+  }
+
+  sendUserActivity() {
+    Get.find<UserActivityRepository>().sendData(
+        AllUrl.sendUserActivityUrl(loggedUserDTO?.id),
+        UserActivity(
+            appUserId: loggedUserDTO?.id,
+            memberId: currentSelectedUser.value.id != loggedUserDTO?.id ? currentSelectedUser.value.id : null,
+            companyId: null,
+            isUsedApp: true,
+            platform: Utils.getPlatformName()
+        ).toJson()
+    );
   }
 }

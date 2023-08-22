@@ -69,7 +69,6 @@ class HomeController extends ManageFamilyMemberController {
   var videoServiceRate = "".obs;
   var audioServiceRate = "".obs;
   var isSelectedCallTypeAudio = Rxn<bool>();
-  var referenceCreatedById = 0;
   var isReferring = false;
 
   final IAdsBaseRepository? adsRepository;
@@ -169,18 +168,17 @@ class HomeController extends ManageFamilyMemberController {
     isEnglishLanguage.value = getStorage.read(PrefKey.keyIsEnglishLanguageSelected) ?? true;
   }
 
-  sendUserActivity() {
-    telemedicineRepository?.getCompanies(AllUrl.geCompaniesUrl(LoggedUserDTO.fromJson(getStorage.read(PrefKey.keyLoggedUserDTO)).loggedUserProfile?.userId ?? 0)).then((value) {
-      userActivityRepository?.sendData(AllUrl.sendUserActivityUrl(loggedUserDTO?.id), (UserActivity(appUserId: loggedUserDTO?.id, memberId: _getFamilyMemberId(), companyId: value.where((element) => element.companyId != null).map((e) => e.companyId!).toList(), isUsedApp: false, platform: Utils.getPlatformName())).toJson()).then((value) {});
-    });
-  }
-
-  _getFamilyMemberId() {
-    if (currentSelectedUser.value.id != loggedUserDTO?.id) {
-      return currentSelectedUser.value.id;
-    } else {
-      return null;
-    }
+  sendUserActivity({int? companyId}) {
+    userActivityRepository?.sendData(
+        AllUrl.sendUserActivityUrl(loggedUserDTO?.id),
+        UserActivity(
+            appUserId: loggedUserDTO?.id,
+            memberId: currentSelectedUser.value.id != loggedUserDTO?.id ? currentSelectedUser.value.id : null,
+            companyId: companyId != null? [companyId] : null,
+            isUsedApp: true,
+            platform: Utils.getPlatformName()
+        ).toJson()
+    );
   }
 
   //1.
@@ -277,7 +275,7 @@ class HomeController extends ManageFamilyMemberController {
   initiateNewCall() async {
     if (!isPaymentProcessing.value) {
       if (!isAssignToCompany.value) {
-        showCallDialog(isFreeService: false);
+        showCallDialog(isFreeService: false, referenceCreatedById: null);
       } else {
         if (isDoNotAskMeAgainSelected()) {
           showCallDialogForCompany(savedCompanyDTO.value);
@@ -305,20 +303,21 @@ class HomeController extends ManageFamilyMemberController {
 
   //1.2.3.
   showCallDialogForCompany(CompanyDTO selectedCompany) {
-    referenceCreatedById = selectedCompany.companyUserId??0;
     if (selectedCompany.type?.toString().toUpperCase().startsWith("COMPANY_ADMIN") ?? false) {
-      showCallDialog(isFreeService: true);
+      showCallDialog(isFreeService: true, referenceCreatedById:selectedCompany.companyUserId!);
     } else {
-      showCallDialog(isFreeService: false);
+      showCallDialog(isFreeService: false, referenceCreatedById:selectedCompany.companyUserId!);
     }
   }
 
   //2.
-  showCallDialog({required bool isFreeService}) async {
+  showCallDialog({required bool isFreeService, int? referenceCreatedById}) async {
+    sendUserActivity(companyId: referenceCreatedById);
+
     isTelemedicineServiceFree.value = isFreeService;
     CMEDInputDialogs.showChooseCallTypeDailog(onPositiveButtonClick: () {
       if (isTelemedicineServiceFree.value) {
-        referToTelemedicineByCompany(referenceCreatedById);
+        referToTelemedicineByCompany(referenceCreatedById!);
       } else if(audioServiceRate.value.isNotEmpty) {
         CMEDInputDialogs.showPaymentMethodDailog();
       } else {
@@ -376,7 +375,7 @@ class HomeController extends ManageFamilyMemberController {
               onComplete: (BkashPaymentCompleteResponseDto response) {
                 if (response.statusCode == PaymentStatusEnum.PAYMENT_SUCCESS.code) {
                   Get.back();//cancel payment method dialog
-                  startTelemedicineService();
+                  startTelemedicineService(referenceCreatedById: null);
                 } else if (response.statusCode == PaymentStatusEnum.PAYMENT_FAILED.code) {
                   CMEDDialogs.showSingleButtonDialog(response.statusMessage!, buttonBgColor: Colors.red);
                 } else {
@@ -403,7 +402,7 @@ class HomeController extends ManageFamilyMemberController {
       isReferring = false,
       print(jsonEncode(value)),
       if (value != null){
-        startTelemedicineService()
+        startTelemedicineService(referenceCreatedById: referenceCreatedById)
       } else {
         CMEDToastUtils.showErrorToast('error_massage_something_wrong'.tr),
       }
@@ -428,7 +427,7 @@ class HomeController extends ManageFamilyMemberController {
   }
 
   //4.
-  startTelemedicineService() {
+  startTelemedicineService({int? referenceCreatedById}) {
     if (isSelectedCallTypeAudio.value == false) {
       makeVideoCall(currentSelectedUser.value);
     } else {

@@ -8,11 +8,14 @@ import 'package:get/get.dart';
 import '../../../../../enum/gender_enum.dart';
 import '../../../../../utils/file_utils.dart';
 import '../../../../../utils/toast_utils.dart';
+import '../../../../../utils/utils.dart';
 import '../../../../fileloader/data/image_upload_download_repository.dart';
 import '../../../../fileloader/domain/image_upload_request_dto.dart';
 import '../../../../fileloader/domain/image_upload_response_dto.dart';
 import '../../../../masterdata/domain/dto/master_data_dto.dart';
 import '../../../../masterdata/utils/master_data_constant.dart';
+import '../../../../useractivity/domain/data/user_activity_repository.dart';
+import '../../../../useractivity/domain/dto/user_activity.dart';
 import '../../../data/i_family_member_base_repository.dart';
 import 'manage_family_member_controller.dart';
 
@@ -102,6 +105,7 @@ class EditFamilyMemberController extends ManageFamilyMemberController {
 
   updateMember() {
     if (isLoading.isTrue) return;
+    sendUserActivity();
     final isValid = formKey.currentState!.validate();
     if (!isValid) return;
     formKey.currentState!.save();
@@ -155,6 +159,7 @@ class EditFamilyMemberController extends ManageFamilyMemberController {
 
   uploadProfilePicture(File f) {
     if (isUploading.value) return;
+    sendUserActivity();
     ImageUploadRequestDTO dto = ImageUploadRequestDTO();
     dto.file = f;
     dto.namespace = FileUtils.getFileNameFromFile(f);
@@ -207,5 +212,19 @@ class EditFamilyMemberController extends ManageFamilyMemberController {
       return 'error_message_invalid_email'.tr;
     }
     return null;
+  }
+
+
+  sendUserActivity() {
+    Get.find<UserActivityRepository>().sendData(
+        AllUrl.sendUserActivityUrl(loggedUserDTO?.id),
+        UserActivity(
+            appUserId: loggedUserDTO?.id,
+            memberId: currentSelectedUser.value.id != loggedUserDTO?.id ? currentSelectedUser.value.id : null,
+            companyId: null,
+            isUsedApp: true,
+            platform: Utils.getPlatformName()
+        ).toJson()
+    );
   }
 }

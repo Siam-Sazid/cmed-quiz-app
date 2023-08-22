@@ -20,6 +20,8 @@ import '../../../fileloader/domain/image_upload_response_dto.dart';
 import '../../../healthscreening/manual/measurementconstants.dart';
 import '../../../masterdata/domain/dto/master_data_dto.dart';
 import '../../../masterdata/utils/master_data_constant.dart';
+import '../../../useractivity/domain/data/user_activity_repository.dart';
+import '../../../useractivity/domain/dto/user_activity.dart';
 
 class PersonalProfileController extends IProfileController {
   List<MasterDataDTO> relationList = [];
@@ -69,6 +71,7 @@ class PersonalProfileController extends IProfileController {
 
   uploadProfilePicture(File f) {
     if (isUploading.value) return;
+    sendUserActivity();
     ImageUploadRequestDTO dto = ImageUploadRequestDTO();
     dto.file = f;
     dto.namespace = FileUtils.getFileNameFromFile(f);
@@ -117,6 +120,7 @@ class PersonalProfileController extends IProfileController {
 
   updateProfile() {
     if (isLoading.isTrue) return;
+    sendUserActivity();
     uploadingPercent.value = 0.0;
     if (validateAll() != null) {
       CMEDToastUtils.showErrorToast(validateAll() ?? '');
@@ -360,5 +364,18 @@ class PersonalProfileController extends IProfileController {
     heightCentimeterController.dispose();
     heightInchController.dispose();
     //heightFtController.dispose();
+  }
+
+  sendUserActivity() {
+    Get.find<UserActivityRepository>().sendData(
+        AllUrl.sendUserActivityUrl(loggedUserDTO?.id),
+        UserActivity(
+            appUserId: loggedUserDTO?.id,
+            memberId: currentSelectedUser.value.id != loggedUserDTO?.id ? currentSelectedUser.value.id : null,
+            companyId: null,
+            isUsedApp: true,
+            platform: Utils.getPlatformName()
+        ).toJson()
+    );
   }
 }

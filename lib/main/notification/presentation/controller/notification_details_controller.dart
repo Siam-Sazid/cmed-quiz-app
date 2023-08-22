@@ -3,6 +3,9 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import '../../../../api/all_url.dart';
 import '../../../../base/base_controller.dart';
+import '../../../../utils/utils.dart';
+import '../../../useractivity/domain/data/user_activity_repository.dart';
+import '../../../useractivity/domain/dto/user_activity.dart';
 import '../../data/i_notification_base_repository.dart';
 
 class NotificationDetailsController extends IBaseController {
@@ -30,6 +33,7 @@ class NotificationDetailsController extends IBaseController {
     var notificationId = argumentData[0][NOTIFICATION_ID];
     getNotification(notificationId);
     debugPrint("notificationId:$notificationId");
+    sendUserActivity();
     super.onReady();
   }
 
@@ -63,5 +67,18 @@ class NotificationDetailsController extends IBaseController {
     await repository.updateReadDurationRemote(AllUrl.updateReadDuration(notification.value.id ?? -1, selectedUserDTO.value.loggedUserProfile?.userId ?? -1, duration)).then((value) {
     });
     return true;
+  }
+
+  sendUserActivity() {
+    Get.find<UserActivityRepository>().sendData(
+        AllUrl.sendUserActivityUrl(loggedUserDTO?.id),
+        UserActivity(
+            appUserId: loggedUserDTO?.id,
+            memberId: currentSelectedUser.value.id != loggedUserDTO?.id ? currentSelectedUser.value.id : null,
+            companyId: null,
+            isUsedApp: true,
+            platform: Utils.getPlatformName()
+        ).toJson()
+    );
   }
 }
