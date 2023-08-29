@@ -19,6 +19,7 @@ class NotificationDTO extends BaseDTO {
   String? titleColor;
   String? subTitleColor;
   String? backgroundColor;
+  String? redirectToPath;
 
   NotificationDTO(
       {this.title,
@@ -38,6 +39,7 @@ class NotificationDTO extends BaseDTO {
       this.averageSpendTime,
       this.titleColor,
       this.subTitleColor,
+      this.redirectToPath,
       this.backgroundColor});
 
   NotificationDTO.fromJson(Map<String, dynamic> json) {
@@ -61,6 +63,7 @@ class NotificationDTO extends BaseDTO {
     titleColor = json['title_color'];
     subTitleColor = json['sub_title_color'];
     backgroundColor = json['background_color'];
+    redirectToPath = json['redirectToPath'];
   }
 
   Map<String, dynamic> toJson() {
@@ -85,6 +88,7 @@ class NotificationDTO extends BaseDTO {
     data['title_color'] = titleColor;
     data['sub_title_color'] = subTitleColor;
     data['background_color'] = backgroundColor;
+    data['redirectToPath'] = redirectToPath;
     return data;
   }
 
