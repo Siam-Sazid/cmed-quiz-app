@@ -9,7 +9,10 @@ import '../../../../../../api/all_url.dart';
 import '../../../../../../api/api_constant.dart';
 import '../../../../../../enum/gender_enum.dart';
 import '../../../../../../utils/toast_utils.dart';
+import '../../../../../../utils/utils.dart';
 import '../../../../../masterdata/domain/dto/master_data_dto.dart';
+import '../../../../../useractivity/domain/data/user_activity_repository.dart';
+import '../../../../../useractivity/domain/dto/user_activity.dart';
 import '../../../../domain/dto/family_member_dto.dart';
 import '../../../../managefamilymember/presentation/controller/manage_family_member_controller.dart';
 import '../../../presentation/view/add_family_member_page.dart';
@@ -99,6 +102,7 @@ class RegisterFamilyMemberController extends ManageFamilyMemberController {
   }
 
   registerFamilyMember() {
+    sendUserActivity();
     familyMember = FamilyMember(
         uuid: const Uuid().v1(),
         phone: phoneNumController.text.toString(),
@@ -197,5 +201,18 @@ class RegisterFamilyMemberController extends ManageFamilyMemberController {
     super.onClose();
     firstNameController.dispose();
     lastNameController.dispose();
+  }
+
+  sendUserActivity() {
+    Get.find<UserActivityRepository>().sendData(
+        AllUrl.sendUserActivityUrl(loggedUserDTO?.id),
+        UserActivity(
+            appUserId: loggedUserDTO?.id,
+            memberId: currentSelectedUser.value.id != loggedUserDTO?.id ? currentSelectedUser.value.id : null,
+            companyId: null,
+            isUsedApp: true,
+            platform: Utils.getPlatformName()
+        ).toJson()
+    );
   }
 }

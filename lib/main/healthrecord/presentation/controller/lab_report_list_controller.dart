@@ -1,5 +1,7 @@
 import 'package:cmed_user_app_flutter/main/healthrecord/domain/dto/lab_report_dto.dart';
 import 'package:cmed_user_app_flutter/main/healthrecord/domain/dto/lab_test_dto.dart';
+import 'package:cmed_user_app_flutter/main/useractivity/domain/data/user_activity_repository.dart';
+import 'package:cmed_user_app_flutter/main/useractivity/domain/dto/user_activity.dart';
 import 'package:cmed_user_app_flutter/utils/toast_utils.dart';
 import 'package:cmed_user_app_flutter/utils/utils.dart';
 import 'package:flutter/material.dart';
@@ -74,6 +76,7 @@ class LabReportListController extends BasePaginationController {
 
   void uploadFile(LabReportPrescriptionUploadRequestDTO data) {
     if (isUploading.value) return;
+    sendUserActivity();
     isUploading.value = true;
     uploadingPercent.value = 0.0;
     String url = AllUrl.uploadLabReportUrl(selectedUserDTO.value.loggedUserProfile?.userId, name:  Uri.encodeQueryComponent(data.getName()!), reportDate: data.reportDate, reportName: Uri.encodeQueryComponent(data.reportName??""), labName:  Uri.encodeQueryComponent(data.labName??''));
@@ -141,4 +144,18 @@ class LabReportListController extends BasePaginationController {
     }
     labTestList.value = labTestList.value.where((element) => labReportList.map((e) => e.reportName).contains(element.name)).where((element) => element.name?.isNotEmpty == true).toList();
   }
+
+  sendUserActivity() {
+    Get.find<UserActivityRepository>().sendData(
+        AllUrl.sendUserActivityUrl(loggedUserDTO?.id),
+        UserActivity(
+            appUserId: loggedUserDTO?.id,
+            memberId: currentSelectedUser.value.id != loggedUserDTO?.id ? currentSelectedUser.value.id : null,
+            companyId: null,
+            isUsedApp: true,
+            platform: Utils.getPlatformName()
+        ).toJson()
+    );
+  }
+
 }

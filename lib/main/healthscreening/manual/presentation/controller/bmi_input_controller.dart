@@ -1,3 +1,4 @@
+import 'package:cmed_user_app_flutter/main/useractivity/domain/data/user_activity_repository.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
@@ -9,6 +10,7 @@ import '../../../../auth/login/domain/dto/user_profile_dto.dart';
 import '../../../../healthrecord/data/screening_report_repository.dart';
 import '../../../../healthrecord/domain/dto/measurement_dto.dart';
 import '../../../../profile/data/profile_repository.dart';
+import '../../../../useractivity/domain/dto/user_activity.dart';
 import '../../measurementconstants.dart';
 
 
@@ -136,6 +138,7 @@ class BmiInputController extends IBaseController {
 
   void sendMeasurement() {
     if (isLoading.isTrue) return;
+    sendUserActivity();
     final isValid = screeningReportFormKey.currentState!.validate();
     if (!isValid) return;
     screeningReportFormKey.currentState!.save();
@@ -263,5 +266,19 @@ class BmiInputController extends IBaseController {
       return MeasurementConstant.WEIGHT_MAX_LB;
     }
     return MeasurementConstant.WEIGHT_MAX_KG;
+  }
+
+
+  sendUserActivity() {
+    Get.find<UserActivityRepository>().sendData(
+        AllUrl.sendUserActivityUrl(loggedUserDTO?.id),
+        UserActivity(
+            appUserId: loggedUserDTO?.id,
+            memberId: currentSelectedUser.value.id != loggedUserDTO?.id ? currentSelectedUser.value.id : null,
+            companyId: null,
+            isUsedApp: true,
+            platform: Utils.getPlatformName()
+        ).toJson()
+    );
   }
 }
