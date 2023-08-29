@@ -185,11 +185,11 @@ class AllUrl {
   /// Measurement Url starts here
 
   static String getMeasurementsUrl(int userId, int page, int size, {fromDate, toDate, order = ApiConstant.DESC, typeCodes}) {
-    return "api/v6/measurements?userId=$userId&page=$page&size=$size&from_date=$fromDate&to_date=$toDate&direction=$order&type_codes=$typeCodes";
+    return "api/v6/measurements?userId=$userId&page=$page&size=$size&from_date=$fromDate&to_date=$toDate&direction=$order&type_codes=$typeCodes&field_name=measuredAt";
   }
 
   static String getMeasurementsByTypeUrl(int userId, int page, int size, types, {fromDate, toDate,order = ApiConstant.ASC,}) {
-    return "api/v6/measurements?userId=$userId&page=$page&size=$size&from_date=$fromDate&to_date=$toDate&direction=$order&type_codes=$types";
+    return "api/v6/measurements?userId=$userId&page=$page&size=$size&from_date=$fromDate&to_date=$toDate&direction=$order&type_codes=$types&field_name=measuredAt";
   }
 
   static String getLastMeasurementsUrl(int userId, int page, int size, {fromDate, toDate}) {
