@@ -7,6 +7,9 @@ import 'package:get/get.dart';
 
 import '../../../../../base/base_controller.dart';
 import '../../../../../utils/date_utils.dart';
+import '../../../../../utils/utils.dart';
+import '../../../../useractivity/domain/data/user_activity_repository.dart';
+import '../../../../useractivity/domain/dto/user_activity.dart';
 
 
 class BpInputController extends IBaseController {
@@ -105,6 +108,7 @@ class BpInputController extends IBaseController {
 
   void sendBpAndPulseMeasurement() {
     if (isLoading.isTrue) return;
+    sendUserActivity();
     final isValid = screeningReportFormKey.currentState!.validate();
     if (!isValid) return;
     screeningReportFormKey.currentState!.save();
@@ -167,5 +171,18 @@ class BpInputController extends IBaseController {
         isSuccess.value = true;
       }
     });
+  }
+
+  sendUserActivity() {
+    Get.find<UserActivityRepository>().sendData(
+        AllUrl.sendUserActivityUrl(loggedUserDTO?.id),
+        UserActivity(
+            appUserId: loggedUserDTO?.id,
+            memberId: currentSelectedUser.value.id != loggedUserDTO?.id ? currentSelectedUser.value.id : null,
+            companyId: null,
+            isUsedApp: true,
+            platform: Utils.getPlatformName()
+        ).toJson()
+    );
   }
 }

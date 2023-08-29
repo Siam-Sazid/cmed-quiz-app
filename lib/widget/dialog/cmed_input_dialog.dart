@@ -292,7 +292,7 @@ class CMEDInputDialogs {
     );
   }
 
-  static void showPaymentMethodDailog({Function? onPaymentComplete}) {
+  static void showPaymentMethodDailog() {
     showDialog(
       context: Get.context!,
       barrierDismissible: false,
@@ -310,7 +310,7 @@ class CMEDInputDialogs {
             ],
           ),
           content: SingleChildScrollView(
-            child: PaymentMethodDialogView(onPaymentComplete: onPaymentComplete),
+            child: PaymentMethodDialogView(),
           ),
         );
       },

@@ -8,6 +8,9 @@ import 'package:get/get.dart';
 
 import '../../../../api/all_url.dart';
 import '../../../../api/api_constant.dart';
+import '../../../../utils/utils.dart';
+import '../../../useractivity/domain/data/user_activity_repository.dart';
+import '../../../useractivity/domain/dto/user_activity.dart';
 
 
 class NotificationListController extends BasePaginationController {
@@ -22,6 +25,7 @@ class NotificationListController extends BasePaginationController {
   void onInit() {
     super.onInit();
     getNotifications();
+    sendUserActivity();
   }
 
   getNotifications() {
@@ -82,5 +86,18 @@ class NotificationListController extends BasePaginationController {
     repository.updateViewStatus(AllUrl.updateViewStatus(selectedUserDTO.value.loggedUserProfile?.userId ?? -1, s)).then((value) {
       debugPrint("value:$value");
     });
+  }
+
+  sendUserActivity() {
+    Get.find<UserActivityRepository>().sendData(
+        AllUrl.sendUserActivityUrl(loggedUserDTO?.id),
+        UserActivity(
+            appUserId: loggedUserDTO?.id,
+            memberId: currentSelectedUser.value.id != loggedUserDTO?.id ? currentSelectedUser.value.id : null,
+            companyId: null,
+            isUsedApp: true,
+            platform: Utils.getPlatformName()
+        ).toJson()
+    );
   }
 }

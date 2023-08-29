@@ -2,6 +2,8 @@ import 'package:cmed_user_app_flutter/main/healthrecord/data/i_prescription_base
 import 'package:cmed_user_app_flutter/main/healthrecord/domain/dto/doctor_dto.dart';
 import 'package:cmed_user_app_flutter/main/healthrecord/domain/dto/prescription_and%20_lab_report_base_dto.dart';
 import 'package:cmed_user_app_flutter/main/healthrecord/domain/dto/prescription_dto.dart';
+import 'package:cmed_user_app_flutter/main/useractivity/domain/data/user_activity_repository.dart';
+import 'package:cmed_user_app_flutter/main/useractivity/domain/dto/user_activity.dart';
 import 'package:cmed_user_app_flutter/utils/date_utils.dart';
 import 'package:cmed_user_app_flutter/utils/utils.dart';
 import 'package:flutter/material.dart';
@@ -82,6 +84,7 @@ class PrescriptionListController extends BasePaginationController {
 
   void uploadFile(LabReportPrescriptionUploadRequestDTO data) {
     if (isUploading.value) return;
+    sendUserActivity();
     isUploading.value = true;
     uploadingPercent.value = 0.0;
     String url = AllUrl.uploadPrescriptionUrl(selectedUserDTO.value.loggedUserProfile?.userId, name:  Uri.encodeQueryComponent(data.getName()!), prescriptionDate: data.prescriptionDate, doctorName: Uri.encodeQueryComponent(data.doctorName??""));
@@ -148,6 +151,19 @@ class PrescriptionListController extends BasePaginationController {
       doctorList.addAll(getDoctorsList(list).where((element) => !doctorList.map((e) => e.name).contains(element.name)));
     }
     doctorList.value = doctorList.value.where((element) => prescriptionList.map((e) => e.getDoctorName(e)).contains(element.name)).where((element) => element.name?.isNotEmpty == true).toList();
+  }
+
+  sendUserActivity() {
+    Get.find<UserActivityRepository>().sendData(
+        AllUrl.sendUserActivityUrl(loggedUserDTO?.id),
+        UserActivity(
+            appUserId: loggedUserDTO?.id,
+            memberId: currentSelectedUser.value.id != loggedUserDTO?.id ? currentSelectedUser.value.id : null,
+            companyId: null,
+            isUsedApp: true,
+            platform: Utils.getPlatformName()
+        ).toJson()
+    );
   }
 
 }

@@ -9,7 +9,10 @@ import '../../../../api/all_url.dart';
 import '../../../../enum/comorbidity_enum.dart';
 import '../../../../prefkey/pref_key.dart';
 import '../../../../utils/toast_utils.dart';
+import '../../../../utils/utils.dart';
 import '../../../auth/login/domain/dto/user_dto.dart';
+import '../../../useractivity/domain/data/user_activity_repository.dart';
+import '../../../useractivity/domain/dto/user_activity.dart';
 import 'i_profile_controller.dart';
 import 'dart:async';
 import 'dart:convert';
@@ -819,6 +822,7 @@ class MedicalProfileController extends IProfileController {
 
   updateCustomProfile() async{
       isLoading.value = true;
+      sendUserActivity();
       userProfileCopy.email =  userProfileCopy.email?.trim() == "" ? null : userProfileCopy.email; //error if empty
       repository?.updateProfile(AllUrl.getCustomProfileByUserIdUrl(userProfileCopy.userId), userProfileCopy).then((value) => {
         isLoading.value = false,
@@ -850,5 +854,16 @@ class MedicalProfileController extends IProfileController {
     getStorage.write(PrefKey.keySelectedUserProfileDTO, up.toJson());
   }
 
-
+  sendUserActivity() {
+    Get.find<UserActivityRepository>().sendData(
+        AllUrl.sendUserActivityUrl(loggedUserDTO?.id),
+        UserActivity(
+            appUserId: loggedUserDTO?.id,
+            memberId: currentSelectedUser.value.id != loggedUserDTO?.id ? currentSelectedUser.value.id : null,
+            companyId: null,
+            isUsedApp: true,
+            platform: Utils.getPlatformName()
+        ).toJson()
+    );
+  }
 }

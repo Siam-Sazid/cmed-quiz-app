@@ -14,8 +14,11 @@ import '../../../../enum/food_preference_enum.dart';
 import '../../../../prefkey/pref_key.dart';
 import '../../../../utils/date_utils.dart';
 import '../../../../utils/toast_utils.dart';
+import '../../../../utils/utils.dart';
 import '../../../auth/login/domain/dto/user_dto.dart';
 import '../../../masterdata/domain/dto/master_data_dto.dart';
+import '../../../useractivity/domain/data/user_activity_repository.dart';
+import '../../../useractivity/domain/dto/user_activity.dart';
 
 class LifeStyleProfileController extends IProfileController {
 
@@ -187,6 +190,7 @@ class LifeStyleProfileController extends IProfileController {
 
   updateCustomProfile({bool canBack = true}) async {
     isLoading.value = true;
+    sendUserActivity();
     userProfileCopy.email =  userProfileCopy.email?.trim() == "" ? null : userProfileCopy.email; //error if empty
     repository?.updateProfile(AllUrl.getCustomProfileByUserIdUrl(userProfileCopy.userId), userProfileCopy).then((value) => {
       isLoading.value = false,
@@ -215,5 +219,18 @@ class LifeStyleProfileController extends IProfileController {
     loggedUserDTO.loggedUserProfile = up;
     getStorage.write(PrefKey.keySelectedUserDTO, loggedUserDTO.toJson());
     getStorage.write(PrefKey.keySelectedUserProfileDTO, up.toJson());
+  }
+
+  sendUserActivity() {
+    Get.find<UserActivityRepository>().sendData(
+        AllUrl.sendUserActivityUrl(loggedUserDTO?.id),
+        UserActivity(
+            appUserId: loggedUserDTO?.id,
+            memberId: currentSelectedUser.value.id != loggedUserDTO?.id ? currentSelectedUser.value.id : null,
+            companyId: null,
+            isUsedApp: true,
+            platform: Utils.getPlatformName()
+        ).toJson()
+    );
   }
 }
