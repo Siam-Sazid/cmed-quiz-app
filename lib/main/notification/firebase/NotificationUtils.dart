@@ -4,12 +4,17 @@ import 'dart:math';
 
 import 'package:cmed_user_app_flutter/main/notification/domain/dto/notification_dto.dart';
 import 'package:cmed_user_app_flutter/main/notification/presentation/view/notification_details.dart' as n;
+import 'package:cmed_user_app_flutter/main/notification/presentation/view/notification_list.dart';
 import 'package:firebase_messaging/firebase_messaging.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_local_notifications/flutter_local_notifications.dart';
 import 'package:get/get.dart';
 import 'package:http/http.dart' as http;
+import 'package:permission_handler/permission_handler.dart';
+
+import '../../healthrecord/presentation/view/lab_report_list.dart';
+import '../../healthrecord/presentation/view/prescription_list.dart';
 
 /// Message route arguments.
 class MessageArguments {
@@ -28,6 +33,7 @@ void processNotification(RemoteMessage message) {
 
   var notification = NotificationDTO(
     id: getId(message),
+    redirectToPath: getRedirectToPath(message),
     title: message.data['TITLE'],
     description: message.data['BODY'],
     type: message.data['TRIGGER'],
@@ -41,6 +47,7 @@ void handleRedirection(RemoteMessage message) {
 
   var notification = NotificationDTO(
     id: getId(message),
+    redirectToPath: getRedirectToPath(message),
     title: message.data['TITLE'],
     description: message.data['BODY'],
     type: message.data['TRIGGER'],
@@ -64,6 +71,19 @@ getId(RemoteMessage message) {
   }
   return int.parse(id);
 }
+
+getRedirectToPath(RemoteMessage message) {
+  var redirectToPath = NotificationList.PATH;
+  if(message.data['TRIGGER'] == 'LAB_REPORT_UPLOAD') {
+    redirectToPath = LabReportList.PATH;
+  } else if(message.data['TRIGGER'] == 'PRESCRIPTION_CREATE') {
+    redirectToPath = PrescriptionList.PATH;
+  } else if(message.data.containsKey('PUSH_NOTIFICATION_ID')) {
+    redirectToPath = NotificationList.PATH;
+  }
+  return redirectToPath;
+}
+
 
 Future<String?> networkImageToBase64(String? imageUrl) async {
   http.Response response = await http.get(Uri.parse(imageUrl!));
@@ -94,6 +114,7 @@ void showFlutterNotification(NotificationDTO notification) {
           interruptionLevel: InterruptionLevel.timeSensitive,
           subtitle: notification.subTitle),
     ),
+    payload: jsonEncode(notification),
   );
 }
 
@@ -118,7 +139,6 @@ Future<void> setupFlutterNotifications() async {
   );
 
   flutterLocalNotificationsPlugin = FlutterLocalNotificationsPlugin();
-
   /// Create an Android Notification Channel.
   ///
   /// We use this channel in the `AndroidManifest.xml` file to override the
@@ -133,6 +153,8 @@ Future<void> setupFlutterNotifications() async {
         ?.createNotificationChannel(channel);
   }
 
+  initNotificationCallBack();
+
   /// Update the iOS foreground notification presentation options to allow
   /// heads up notifications.
   await FirebaseMessaging.instance.setForegroundNotificationPresentationOptions(
@@ -141,4 +163,30 @@ Future<void> setupFlutterNotifications() async {
     sound: true,
   );
   isFlutterLocalNotificationsInitialized = true;
+}
+
+Future<void> initNotificationCallBack() async {
+  await flutterLocalNotificationsPlugin.initialize(
+      InitializationSettings(
+        android: const AndroidInitializationSettings('@mipmap/ic_launcher_round'),
+        iOS: DarwinInitializationSettings(
+            requestAlertPermission: true,
+            requestBadgePermission: true,
+            requestSoundPermission: true,
+            onDidReceiveLocalNotification: (int id, String? title, String? body, String? payload) async {}
+        ),
+      ),
+      onDidReceiveNotificationResponse: onSelectNotification,
+      onDidReceiveBackgroundNotificationResponse: onSelectNotification
+  );
+}
+
+@pragma('vm:entry-point')
+Future<void> onSelectNotification(NotificationResponse notificationResponse) async {
+  var notificationDTO = NotificationDTO.fromJson(jsonDecode(notificationResponse.payload!));
+  Future.delayed(Duration.zero, () async {
+    if(notificationDTO.redirectToPath != null) {
+      Get.toNamed(notificationDTO.redirectToPath.toString());
+    }
+  });
 }
