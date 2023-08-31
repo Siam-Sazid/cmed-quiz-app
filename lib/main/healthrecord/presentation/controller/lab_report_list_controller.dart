@@ -14,6 +14,7 @@ import '../../../../basepaginationcontroller/base_pagination_controller.dart';
 import '../../../../utils/date_utils.dart';
 import '../../../fileloader/data/image_upload_download_repository.dart';
 import '../../../fileloader/domain/lab_report_prescriptionn_upload_request_dto.dart';
+import '../../../telemedicine/data/telemedicine_repository.dart';
 
 class LabReportListController extends BasePaginationController {
   var labReportList = <LabReportDTO>[].obs;
@@ -146,16 +147,20 @@ class LabReportListController extends BasePaginationController {
   }
 
   sendUserActivity() {
-    Get.find<UserActivityRepository>().sendData(
-        AllUrl.sendUserActivityUrl(loggedUserDTO?.id),
-        UserActivity(
-            appUserId: loggedUserDTO?.id,
-            memberId: currentSelectedUser.value.id != loggedUserDTO?.id ? currentSelectedUser.value.id : null,
-            companyId: null,
-            isUsedApp: true,
-            platform: Utils.getPlatformName()
-        ).toJson()
-    );
+    Get.find<TelemedicineRepository>().getCompanies(AllUrl.geCompaniesUrl(loggedUserDTO?.id)).then((value)=>{
+      if (value != null) {
+        Get.find<UserActivityRepository>().sendData(
+            AllUrl.sendUserActivityUrl(loggedUserDTO?.id),
+            UserActivity(
+                appUserId: loggedUserDTO?.id,
+                memberId: currentSelectedUser.value.id != loggedUserDTO?.id ? currentSelectedUser.value.id : null,
+                companyId: value.where((element) => element.companyId != null).map((e) => e.companyId!).toList(),
+                isUsedApp: true,
+                platform: Utils.getPlatformName()
+            ).toJson()
+        ),
+      }
+    });
   }
 
 }
