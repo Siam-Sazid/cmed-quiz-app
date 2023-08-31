@@ -2,6 +2,7 @@ import 'dart:convert';
 import 'dart:io';
 import 'dart:math';
 
+import 'package:cmed_user_app_flutter/main/healthrecord/presentation/view/screening_report_list.dart';
 import 'package:cmed_user_app_flutter/main/notification/domain/dto/notification_dto.dart';
 import 'package:cmed_user_app_flutter/main/notification/presentation/view/notification_details.dart' as n;
 import 'package:cmed_user_app_flutter/main/notification/presentation/view/notification_list.dart';
@@ -78,6 +79,8 @@ getRedirectToPath(RemoteMessage message) {
     redirectToPath = LabReportList.PATH;
   } else if(message.data['TRIGGER'] == 'PRESCRIPTION_CREATE') {
     redirectToPath = PrescriptionList.PATH;
+  } else if(message.data['TRIGGER'] == 'BUNDLE_CREATE') {
+    redirectToPath = ScreeningReportList.PATH;
   } else if(message.data.containsKey('PUSH_NOTIFICATION_ID')) {
     redirectToPath = NotificationList.PATH;
   }
