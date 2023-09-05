@@ -11,6 +11,7 @@ import '../../../../prefkey/pref_key.dart';
 import '../../../../utils/toast_utils.dart';
 import '../../../../utils/utils.dart';
 import '../../../auth/login/domain/dto/user_dto.dart';
+import '../../../telemedicine/data/telemedicine_repository.dart';
 import '../../../useractivity/domain/data/user_activity_repository.dart';
 import '../../../useractivity/domain/dto/user_activity.dart';
 import 'i_profile_controller.dart';
@@ -855,15 +856,19 @@ class MedicalProfileController extends IProfileController {
   }
 
   sendUserActivity() {
-    Get.find<UserActivityRepository>().sendData(
-        AllUrl.sendUserActivityUrl(loggedUserDTO?.id),
-        UserActivity(
-            appUserId: loggedUserDTO?.id,
-            memberId: currentSelectedUser.value.id != loggedUserDTO?.id ? currentSelectedUser.value.id : null,
-            companyId: null,
-            isUsedApp: true,
-            platform: Utils.getPlatformName()
-        ).toJson()
-    );
+    Get.find<TelemedicineRepository>().getCompanies(AllUrl.geCompaniesUrl(loggedUserDTO?.id)).then((value)=>{
+      if (value != null) {
+        Get.find<UserActivityRepository>().sendData(
+            AllUrl.sendUserActivityUrl(loggedUserDTO?.id),
+            UserActivity(
+                appUserId: loggedUserDTO?.id,
+                memberId: currentSelectedUser.value.id != loggedUserDTO?.id ? currentSelectedUser.value.id : null,
+                companyId: value.where((element) => element.companyId != null).map((e) => e.companyId!).toList(),
+                isUsedApp: true,
+                platform: Utils.getPlatformName()
+            ).toJson()
+        ),
+      }
+    });
   }
 }
