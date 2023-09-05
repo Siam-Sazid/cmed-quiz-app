@@ -2,7 +2,9 @@ import 'dart:convert';
 import 'dart:io';
 import 'dart:math';
 
+import 'package:cmed_user_app_flutter/main/healthrecord/presentation/controller/prescription_list_controller.dart';
 import 'package:cmed_user_app_flutter/main/healthrecord/presentation/view/screening_report_list.dart';
+import 'package:cmed_user_app_flutter/main/home/presentation/view/home_page.dart';
 import 'package:cmed_user_app_flutter/main/notification/domain/dto/notification_dto.dart';
 import 'package:cmed_user_app_flutter/main/notification/presentation/view/notification_details.dart' as n;
 import 'package:cmed_user_app_flutter/main/notification/presentation/view/notification_list.dart';
@@ -14,6 +16,7 @@ import 'package:get/get.dart';
 import 'package:http/http.dart' as http;
 import 'package:permission_handler/permission_handler.dart';
 
+import '../../healthrecord/data/prescription_repository.dart';
 import '../../healthrecord/presentation/view/lab_report_list.dart';
 import '../../healthrecord/presentation/view/prescription_list.dart';
 
@@ -189,7 +192,10 @@ Future<void> onSelectNotification(NotificationResponse notificationResponse) asy
   var notificationDTO = NotificationDTO.fromJson(jsonDecode(notificationResponse.payload!));
   Future.delayed(Duration.zero, () async {
     if(notificationDTO.redirectToPath != null) {
-      Get.toNamed(notificationDTO.redirectToPath.toString());
+      Get.offAllNamed(HomePage.PATH);
+      Future.delayed(Duration.zero, () async {
+        Get.toNamed(notificationDTO.redirectToPath.toString(),);
+      });
     }
   });
 }
