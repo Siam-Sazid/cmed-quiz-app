@@ -7,6 +7,7 @@ import '../../../../../base/base_controller.dart';
 import '../../../../../utils/utils.dart';
 import '../../../../healthrecord/data/screening_report_repository.dart';
 import '../../../../healthrecord/domain/dto/measurement_dto.dart';
+import '../../../../telemedicine/data/telemedicine_repository.dart';
 import '../../../../useractivity/domain/data/user_activity_repository.dart';
 import '../../../../useractivity/domain/dto/user_activity.dart';
 import '../../measurementconstants.dart';
@@ -127,15 +128,19 @@ class TempInputController extends IBaseController {
   }
 
   sendUserActivity() {
-    Get.find<UserActivityRepository>().sendData(
-        AllUrl.sendUserActivityUrl(loggedUserDTO?.id),
-        UserActivity(
-            appUserId: loggedUserDTO?.id,
-            memberId: currentSelectedUser.value.id != loggedUserDTO?.id ? currentSelectedUser.value.id : null,
-            companyId: null,
-            isUsedApp: true,
-            platform: Utils.getPlatformName()
-        ).toJson()
-    );
+    Get.find<TelemedicineRepository>().getCompanies(AllUrl.geCompaniesUrl(loggedUserDTO?.id)).then((value)=>{
+      if (value != null) {
+        Get.find<UserActivityRepository>().sendData(
+            AllUrl.sendUserActivityUrl(loggedUserDTO?.id),
+            UserActivity(
+                appUserId: loggedUserDTO?.id,
+                memberId: currentSelectedUser.value.id != loggedUserDTO?.id ? currentSelectedUser.value.id : null,
+                companyId: value.where((element) => element.companyId != null).map((e) => e.companyId!).toList(),
+                isUsedApp: true,
+                platform: Utils.getPlatformName()
+            ).toJson()
+        ),
+      }
+    });
   }
 }

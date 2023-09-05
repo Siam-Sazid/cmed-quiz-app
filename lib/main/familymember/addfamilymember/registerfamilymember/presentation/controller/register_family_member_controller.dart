@@ -1,5 +1,6 @@
 import 'dart:convert';
 import 'package:cmed_user_app_flutter/main/familymember/addfamilymember/dto/family_member_otp_response.dart';
+import 'package:cmed_user_app_flutter/main/telemedicine/data/telemedicine_repository.dart';
 import 'package:date_format/date_format.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
@@ -11,6 +12,7 @@ import '../../../../../../enum/gender_enum.dart';
 import '../../../../../../utils/toast_utils.dart';
 import '../../../../../../utils/utils.dart';
 import '../../../../../masterdata/domain/dto/master_data_dto.dart';
+import '../../../../../telemedicine/domain/dto/company_dto.dart';
 import '../../../../../useractivity/domain/data/user_activity_repository.dart';
 import '../../../../../useractivity/domain/dto/user_activity.dart';
 import '../../../../domain/dto/family_member_dto.dart';
@@ -204,15 +206,19 @@ class RegisterFamilyMemberController extends ManageFamilyMemberController {
   }
 
   sendUserActivity() {
-    Get.find<UserActivityRepository>().sendData(
-        AllUrl.sendUserActivityUrl(loggedUserDTO?.id),
-        UserActivity(
-            appUserId: loggedUserDTO?.id,
-            memberId: currentSelectedUser.value.id != loggedUserDTO?.id ? currentSelectedUser.value.id : null,
-            companyId: null,
-            isUsedApp: true,
-            platform: Utils.getPlatformName()
-        ).toJson()
-    );
+    Get.find<TelemedicineRepository>().getCompanies(AllUrl.geCompaniesUrl(loggedUserDTO?.id)).then((value)=>{
+      if (value != null) {
+        Get.find<UserActivityRepository>().sendData(
+            AllUrl.sendUserActivityUrl(loggedUserDTO?.id),
+            UserActivity(
+                appUserId: loggedUserDTO?.id,
+                memberId: currentSelectedUser.value.id != loggedUserDTO?.id ? currentSelectedUser.value.id : null,
+                companyId: value.where((element) => element.companyId != null).map((e) => e.companyId!).toList(),
+                isUsedApp: true,
+                platform: Utils.getPlatformName()
+            ).toJson()
+        ),
+      }
+    });
   }
 }
