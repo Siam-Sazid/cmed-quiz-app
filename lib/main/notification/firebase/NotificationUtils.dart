@@ -141,7 +141,7 @@ Future<void> setupFlutterNotifications() async {
     'high_importance_channel', // id
     'High Importance Notifications', // title
     description:
-        'This channel is used for important notifications.', // description
+    'This channel is used for important notifications.', // description
   );
 
   flutterLocalNotificationsPlugin = FlutterLocalNotificationsPlugin();
@@ -155,7 +155,7 @@ Future<void> setupFlutterNotifications() async {
 
     await flutterLocalNotificationsPlugin
         .resolvePlatformSpecificImplementation<
-            AndroidFlutterLocalNotificationsPlugin>()
+        AndroidFlutterLocalNotificationsPlugin>()
         ?.createNotificationChannel(channel);
   }
 
@@ -179,7 +179,9 @@ Future<void> initNotificationCallBack() async {
             requestAlertPermission: true,
             requestBadgePermission: true,
             requestSoundPermission: true,
-            onDidReceiveLocalNotification: (int id, String? title, String? body, String? payload) async {}
+            onDidReceiveLocalNotification: (int id, String? title, String? body, String? payload) async {
+              await onSelectIosNotification(payload);
+            }
         ),
       ),
       onDidReceiveNotificationResponse: onSelectNotification,
@@ -190,12 +192,24 @@ Future<void> initNotificationCallBack() async {
 @pragma('vm:entry-point')
 Future<void> onSelectNotification(NotificationResponse notificationResponse) async {
   var notificationDTO = NotificationDTO.fromJson(jsonDecode(notificationResponse.payload!));
+  if(notificationDTO.redirectToPath != null) {
+    redirectToPath(notificationDTO.redirectToPath.toString());
+  }
+}
+
+@pragma('vm:entry-point')
+Future<void> onSelectIosNotification(String? payload) async {
+  var notificationDTO = NotificationDTO.fromJson(jsonDecode(payload!));
+  if(notificationDTO.redirectToPath != null) {
+    redirectToPath(notificationDTO.redirectToPath.toString());
+  }
+}
+
+redirectToPath(String path) {
   Future.delayed(Duration.zero, () async {
-    if(notificationDTO.redirectToPath != null) {
-      Get.offAllNamed(HomePage.PATH);
-      Future.delayed(Duration.zero, () async {
-        Get.toNamed(notificationDTO.redirectToPath.toString(),);
-      });
-    }
+    Get.offAllNamed(HomePage.PATH);
+    Future.delayed(Duration.zero, () async {
+      Get.toNamed(path);
+    });
   });
 }
