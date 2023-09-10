@@ -2,11 +2,11 @@ import 'dart:convert';
 import 'dart:io';
 import 'dart:math';
 
-import 'package:cmed_user_app_flutter/main/healthrecord/presentation/controller/prescription_list_controller.dart';
 import 'package:cmed_user_app_flutter/main/healthrecord/presentation/view/screening_report_list.dart';
 import 'package:cmed_user_app_flutter/main/home/presentation/view/home_page.dart';
 import 'package:cmed_user_app_flutter/main/notification/domain/dto/notification_dto.dart';
-import 'package:cmed_user_app_flutter/main/notification/presentation/view/notification_details.dart' as n;
+import 'package:cmed_user_app_flutter/main/notification/presentation/view/notification_details.dart'
+    as n;
 import 'package:cmed_user_app_flutter/main/notification/presentation/view/notification_list.dart';
 import 'package:firebase_messaging/firebase_messaging.dart';
 import 'package:flutter/foundation.dart';
@@ -14,9 +14,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_local_notifications/flutter_local_notifications.dart';
 import 'package:get/get.dart';
 import 'package:http/http.dart' as http;
-import 'package:permission_handler/permission_handler.dart';
 
-import '../../healthrecord/data/prescription_repository.dart';
 import '../../healthrecord/presentation/view/lab_report_list.dart';
 import '../../healthrecord/presentation/view/prescription_list.dart';
 
@@ -59,16 +57,15 @@ void handleRedirection(RemoteMessage message) {
   );
 
   Get.toNamed(n.NotificationDetails.PATH);
-
 }
 
 getId(RemoteMessage message) {
   var id;
-  if(message.data.containsKey('BUNDLE_ID')) {
+  if (message.data.containsKey('BUNDLE_ID')) {
     id = message.data['BUNDLE_ID'];
-  } else if(message.data.containsKey('PRESCRIPTION_ID')) {
+  } else if (message.data.containsKey('PRESCRIPTION_ID')) {
     id = message.data['PRESCRIPTION_ID'];
-  } else if(message.data.containsKey('PUSH_NOTIFICATION_ID')) {
+  } else if (message.data.containsKey('PUSH_NOTIFICATION_ID')) {
     id = message.data['PUSH_NOTIFICATION_ID'];
   } else {
     id = Random().nextInt(99).toString();
@@ -78,18 +75,17 @@ getId(RemoteMessage message) {
 
 getRedirectToPath(RemoteMessage message) {
   var redirectToPath = NotificationList.PATH;
-  if(message.data['TRIGGER'] == 'LAB_REPORT_UPLOAD') {
+  if (message.data['TRIGGER'] == 'LAB_REPORT_UPLOAD') {
     redirectToPath = LabReportList.PATH;
-  } else if(message.data['TRIGGER'] == 'PRESCRIPTION_CREATE') {
+  } else if (message.data['TRIGGER'] == 'PRESCRIPTION_CREATE') {
     redirectToPath = PrescriptionList.PATH;
-  } else if(message.data['TRIGGER'] == 'BUNDLE_CREATE') {
+  } else if (message.data['TRIGGER'] == 'BUNDLE_CREATE') {
     redirectToPath = ScreeningReportList.PATH;
-  } else if(message.data.containsKey('PUSH_NOTIFICATION_ID')) {
+  } else if (message.data.containsKey('PUSH_NOTIFICATION_ID')) {
     redirectToPath = NotificationList.PATH;
   }
   return redirectToPath;
 }
-
 
 Future<String?> networkImageToBase64(String? imageUrl) async {
   http.Response response = await http.get(Uri.parse(imageUrl!));
@@ -141,21 +137,24 @@ Future<void> setupFlutterNotifications() async {
     'high_importance_channel', // id
     'High Importance Notifications', // title
     description:
-    'This channel is used for important notifications.', // description
+        'This channel is used for important notifications.', // description
   );
 
   flutterLocalNotificationsPlugin = FlutterLocalNotificationsPlugin();
+
   /// Create an Android Notification Channel.
   ///
   /// We use this channel in the `AndroidManifest.xml` file to override the
   /// default FCM channel to enable heads up notifications.
   if (Platform.isAndroid) {
-    flutterLocalNotificationsPlugin.resolvePlatformSpecificImplementation<
-        AndroidFlutterLocalNotificationsPlugin>()?.requestPermission();
+    flutterLocalNotificationsPlugin
+        .resolvePlatformSpecificImplementation<
+            AndroidFlutterLocalNotificationsPlugin>()
+        ?.requestPermission();
 
     await flutterLocalNotificationsPlugin
         .resolvePlatformSpecificImplementation<
-        AndroidFlutterLocalNotificationsPlugin>()
+            AndroidFlutterLocalNotificationsPlugin>()
         ?.createNotificationChannel(channel);
   }
 
@@ -174,25 +173,27 @@ Future<void> setupFlutterNotifications() async {
 Future<void> initNotificationCallBack() async {
   await flutterLocalNotificationsPlugin.initialize(
       InitializationSettings(
-        android: const AndroidInitializationSettings('@mipmap/ic_launcher_round'),
+        android:
+            const AndroidInitializationSettings('@mipmap/ic_launcher_round'),
         iOS: DarwinInitializationSettings(
             requestAlertPermission: true,
             requestBadgePermission: true,
             requestSoundPermission: true,
-            onDidReceiveLocalNotification: (int id, String? title, String? body, String? payload) async {
+            onDidReceiveLocalNotification:
+                (int id, String? title, String? body, String? payload) async {
               await onSelectIosNotification(payload);
-            }
-        ),
+            }),
       ),
       onDidReceiveNotificationResponse: onSelectNotification,
-      onDidReceiveBackgroundNotificationResponse: onSelectNotification
-  );
+      onDidReceiveBackgroundNotificationResponse: onSelectNotification);
 }
 
 @pragma('vm:entry-point')
-Future<void> onSelectNotification(NotificationResponse notificationResponse) async {
-  var notificationDTO = NotificationDTO.fromJson(jsonDecode(notificationResponse.payload!));
-  if(notificationDTO.redirectToPath != null) {
+Future<void> onSelectNotification(
+    NotificationResponse notificationResponse) async {
+  var notificationDTO =
+      NotificationDTO.fromJson(jsonDecode(notificationResponse.payload!));
+  if (notificationDTO.redirectToPath != null) {
     redirectToPath(notificationDTO.redirectToPath.toString());
   }
 }
@@ -200,7 +201,7 @@ Future<void> onSelectNotification(NotificationResponse notificationResponse) asy
 @pragma('vm:entry-point')
 Future<void> onSelectIosNotification(String? payload) async {
   var notificationDTO = NotificationDTO.fromJson(jsonDecode(payload!));
-  if(notificationDTO.redirectToPath != null) {
+  if (notificationDTO.redirectToPath != null) {
     redirectToPath(notificationDTO.redirectToPath.toString());
   }
 }
