@@ -156,8 +156,7 @@ class PersonalProfileController extends IProfileController {
                   }
                 else
                   {
-                    CMEDToastUtils.showErrorToast(
-                        'message_profile_update_fail'.tr)
+                    //CMEDToastUtils.showErrorToast('message_profile_update_fail'.tr)
                   }
               });
     }
