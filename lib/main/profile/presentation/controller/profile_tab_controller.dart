@@ -19,7 +19,9 @@ class ProfileTabController extends IProfileController  with SingleGetTickerProvi
   void onInit() {
     tabController = TabController(vsync: this, length: 3);
     tabController.addListener((){
-      if(tabController.index == 1) {
+      if(tabController.index == 0) {
+        Get.find<PersonalProfileController>().getCustomProfileDataFromLocal();
+      }else if(tabController.index == 1) {
         Get.find<MedicalProfileController>().getCustomProfileDataFromLocal();
       }else if(tabController.index == 2) {
         Get.find<LifeStyleProfileController>().getCustomProfileDataFromLocal();
