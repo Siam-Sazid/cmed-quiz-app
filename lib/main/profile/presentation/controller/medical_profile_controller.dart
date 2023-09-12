@@ -835,7 +835,7 @@ class MedicalProfileController extends IProfileController {
           Get.back(),
         }
         else {
-          CMEDToastUtils.showErrorToast('message_profile_update_fail'.tr),
+          //CMEDToastUtils.showErrorToast('message_profile_update_fail'.tr),
         }
       });
       initData();

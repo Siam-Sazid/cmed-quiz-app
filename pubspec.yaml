@@ -47,7 +47,7 @@ dependencies:
   flutter_cupertino_date_picker_fork: ^1.0.6
   flutter_downloader: ^1.10.4
   flutter_html: ^3.0.0-alpha.3
-  flutter_local_notifications: ^13.0.0
+  flutter_local_notifications: ^15.1.1
   flutter_native_image: 0.0.6+1
   flutter_pdfview: 1.2.9
   flutter_native_splash: ^2.2.16
