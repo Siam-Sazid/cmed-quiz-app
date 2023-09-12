@@ -141,24 +141,39 @@ class PersonalProfileController extends IProfileController {
       isLoading.value = true;
       repository
           ?.updateProfile(
-              AllUrl.getCustomProfileByUserIdUrl(userProfile.value.userId!),
+              AllUrl.getProfileByUserIdUrl(userProfile.value.userId!),
               userProfile.value)
           .then((value) => {
                 isLoading.value = false,
-                if (value != null && value is UserProfile)
-                  {
-                    userProfile.value = value,
-                    _setUpdatedProfileToLocalStorage(value),
-                    {
-                      CMEDToastUtils.showSuccessToast(
-                          'message_profile_update_successful'.tr)
-                    }
-                  }
-                else
-                  {
-                    //CMEDToastUtils.showErrorToast('message_profile_update_fail'.tr)
-                  }
+                if (value != null && value is UserProfile){
+                    getCustomProfileDataFromRemote(),
+                    CMEDToastUtils.showSuccessToast('message_profile_update_successful'.tr)
+                }
+                else {
+                    CMEDToastUtils.showErrorToast('message_profile_update_fail'.tr)
+                }
               });
+    }
+  }
+
+  void getCustomProfileDataFromRemote() async{
+    isLoading.value = true;
+    repository?.receiveData(AllUrl.getCustomProfileByUserIdUrl(userProfile.value.userId!)).then((value) {
+      if(value != null){
+        _setUpdatedProfileToLocalStorage(value);
+        userProfile.value = value;
+        initData();
+        isLoading.value = false;
+      } else {
+        isLoading.value = true;
+      }
+    });
+  }
+
+  void getCustomProfileDataFromLocal() async{
+    if(!isLoading.value) {
+      userProfile.value = UserProfile.fromJson(getStorage.read(PrefKey.keySelectedUserProfileDTO));
+      initData();
     }
   }
 

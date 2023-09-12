@@ -22,12 +22,12 @@ class AllUrl {
     return "api/v6/profiles/me";
   }
 
-  /*static String getProfileByUserIdUrl(int? userId){
+  static String getProfileByUserIdUrl(int? userId){
     return "api/v6/user/$userId/profiles";
   }
   static String getUpdateProfileUrl(int? id){
     return "api/v6/user/$id/profiles";
-  }*/
+  }
 
   static String getCustomProfileByUserIdUrl(int? userId){
     return "api/v6/user/$userId/profiles-custom";
