@@ -87,7 +87,7 @@ class CMEDApp extends Application {
 
     FirebaseMessaging.onMessageOpenedApp.listen((RemoteMessage message) {
       print('A new onMessageOpenedApp event was published!');
-      // handleRedirection(message);
+      handleRedirection(message);
       // Navigator.pushNamed(
       //   context,
       //   '/message',
