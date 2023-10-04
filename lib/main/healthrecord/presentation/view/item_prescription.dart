@@ -38,7 +38,7 @@ class ItemPrescription extends StatelessWidget {
                     Padding(
                       padding: const EdgeInsets.symmetric(
                           vertical: 2, horizontal: 8),
-                      child: Text("${'label_referral_id'.tr} - ${item.getReferralId(item)}",
+                      child: Text(item.getDoctorName(item),
                           style: CMEDTextUtils.itemTitleTextStyle),
                     ),
                     Padding(
@@ -46,14 +46,6 @@ class ItemPrescription extends StatelessWidget {
                           vertical: 2, horizontal: 8),
                       child: Text(
                         "${'label_prescription_id'.tr} - ${item.getPrescriptionId(item)}",
-                        style: CMEDTextUtils.itemSubtitleTextStyle,
-                      ),
-                    ),
-                    Padding(
-                      padding: const EdgeInsets.symmetric(
-                          vertical: 2, horizontal: 8),
-                      child: Text(
-                        item.getDoctorName(item),
                         style: CMEDTextUtils.itemSubtitleTextStyle,
                       ),
                     ),
