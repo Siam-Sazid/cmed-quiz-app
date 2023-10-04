@@ -316,11 +316,11 @@ class Languages extends Translations {
           'message_family_member_profile_update_successful':
               'Your family member\'s profile updated successfully.',
           'message_no_prescription':
-              'No prescription yet, call susastho telemedicine for wellness suggestions.',
+              'No Prescription found within the time range',
           'message_no_lab_report':
-              'No lab report yet, call susastho telemedicine to do lab tests for healthy living.',
+              'No Lab report found within the time range',
           'message_no_measurement':
-              'No measurement yet, please measure your health vitals to know health risks.',
+              'No Lab screening report found within the time range',
           'message_no_facility':
               'No facility found, please check your internet connection and try again later.',
           'message_no_notification':
@@ -839,11 +839,11 @@ class Languages extends Translations {
           'message_family_member_profile_update_successful':
               'আপনার পরিবারের সদস্যের প্রোফাইল সফলভাবে আপডেট হয়েছে।',
           'message_no_prescription':
-              'এখনো প্রেসক্রিপশন আসেনি, বিস্তারিত পরামর্শের জন্য টেলিমেডিসিন নাম্বারে কল করুন',
+              'নির্ধারিত সময়সীমার মধ্যে কোনো প্রেসক্রিপশন পাওয়া যায়নি',
           'message_no_lab_report':
-              'কোন ল্যাব রিপোর্ট নেই, বিস্তারিত পরামর্শের জন্য টেলিমেডিসিন নাম্বারে কল করুন',
+              'নির্ধারিত সময়সীমার মধ্যে কোনো ল্যাব রিপোর্ট পাওয়া যায়নি',
           'message_no_measurement':
-              'কোন স্বাস্থ্য পরিমাপ নেই, স্বাস্থ্যের ঝুঁকি সম্পর্কে জানতে ডিভাইসের মাধ্যমে স্বাস্থ্য পরিমাপ করুন',
+              'নির্ধারিত সময়সীমার মধ্যে কোনো স্বাস্থ্য পরিপাম পাওয়া যায়নি',
           'message_no_facility':
               'কোনো ফেসিলিটি পাওয়া যায়নি, অনুগ্রহ করে আপনার ইন্টারনেট সংযোগ দেখে নিন এবং পুনরায় চেষ্টা করুন',
           'message_no_notification': 'এই মুহুর্তে কোন নোটিফিকেশন নেই।',
