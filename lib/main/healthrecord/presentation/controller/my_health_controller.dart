@@ -18,6 +18,7 @@ class MyHealthController extends IBaseController {
   var bp = MeasurementDTO().obs;
   var glucose = MeasurementDTO().obs;
   var pulse = MeasurementDTO().obs;
+  var ecg = MeasurementDTO().obs;
 
   final IMyHealthBaseRepository myHealthRepository;
   final IScreeningReportBaseRepository screeningReportRepository;
@@ -47,22 +48,24 @@ class MyHealthController extends IBaseController {
         .then((value) {
       isLoading.value = false;
 
-      var m = (value as List<MeasurementDTO>)
-          .where((element) =>
-              element.measurementTypeCode == MeasurementType.BMI.name ||
-              element.measurementTypeCode == MeasurementType.TEMP.name ||
-              element.measurementTypeCode == MeasurementType.BP.name ||
-              element.measurementTypeCode == MeasurementType.SpO2.name.toUpperCase() ||
-              element.measurementTypeCode == MeasurementType.BLOOD_SUGAR.name ||
-              element.measurementTypeCode == MeasurementType.PULSE_RATE.name)
-          .toList();
+      var m = (value as List<MeasurementDTO>).where((element) =>
+          element.measurementTypeCode == MeasurementType.BMI.name ||
+          element.measurementTypeCode == MeasurementType.TEMP.name ||
+          element.measurementTypeCode == MeasurementType.BP.name ||
+          element.measurementTypeCode == MeasurementType.SpO2.name.toUpperCase() ||
+          element.measurementTypeCode == MeasurementType.BLOOD_SUGAR.name ||
+          element.measurementTypeCode == MeasurementType.PULSE_RATE.name ||
+          element.measurementTypeCode == MeasurementType.ECG.name
+      ).toList();
 
       measurementList.value = m;
-      bmi.value = m.firstWhere((element) => element.measurementTypeCode == MeasurementType.BMI.name);
-      temperature.value = m.firstWhere((element) => element.measurementTypeCode == MeasurementType.TEMP.name);
-      bp.value = m.firstWhere((element) => element.measurementTypeCode == MeasurementType.BP.name);
-      glucose.value = m.firstWhere((element) => element.measurementTypeCode == MeasurementType.BLOOD_SUGAR.name);
-      pulse.value = m.firstWhere((element) => element.measurementTypeCode == MeasurementType.PULSE_RATE.name);
+
+      bmi.value = m.firstWhere((element) => element.measurementTypeCode == MeasurementType.BMI.name, orElse: () => MeasurementDTO());
+      temperature.value = m.firstWhere((element) => element.measurementTypeCode == MeasurementType.TEMP.name, orElse: () => MeasurementDTO());
+      bp.value = m.firstWhere((element) => element.measurementTypeCode == MeasurementType.BP.name, orElse: () => MeasurementDTO());
+      glucose.value = m.firstWhere((element) => element.measurementTypeCode == MeasurementType.BLOOD_SUGAR.name, orElse: () => MeasurementDTO());
+      pulse.value = m.firstWhere((element) => element.measurementTypeCode == MeasurementType.PULSE_RATE.name, orElse: () => MeasurementDTO());
+      ecg.value = m.firstWhere((element) => element.measurementTypeCode == MeasurementType.ECG.name, orElse: () => MeasurementDTO());
       debugPrint(value.toString());
     });
   }

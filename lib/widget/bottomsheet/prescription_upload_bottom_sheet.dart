@@ -2,6 +2,7 @@ import 'dart:io';
 
 import 'package:cmed_user_app_flutter/base/base_stateful_widget.dart';
 import 'package:cmed_user_app_flutter/main/healthrecord/domain/dto/doctor_dto.dart';
+import 'package:cmed_user_app_flutter/utils/text_utils.dart';
 import 'package:cmed_user_app_flutter/widget/cmed_text_field.dart';
 import 'package:dropdown_button2/dropdown_button2.dart';
 import 'package:flutter/material.dart';
@@ -227,9 +228,14 @@ class _PrescriptionUploadBottomSheet
                                       });
                                     });
                                   },
-                                  child: SvgPicture.asset(
-                                    width: 48.0,
-                                    "assets/images/icon_gallery.svg",
+                                  child: Column(
+                                    children: [
+                                      SvgPicture.asset(
+                                        width: 48.0,
+                                        "assets/images/icon_gallery.svg",
+                                      ),
+                                      Text('Gallery', style: CMEDTextUtils.labelTextStyle,)
+                                    ],
                                   ),
                                 ),
                                 const SizedBox(
@@ -246,9 +252,14 @@ class _PrescriptionUploadBottomSheet
                                       });
                                     });
                                   },
-                                  child: SvgPicture.asset(
-                                    width: 48.0,
-                                    "assets/images/icon_camera.svg",
+                                  child: Column(
+                                    children: [
+                                      SvgPicture.asset(
+                                        width: 48.0,
+                                        "assets/images/icon_camera.svg",
+                                      ),
+                                      Text('Camera', style: CMEDTextUtils.labelTextStyle,)
+                                    ],
                                   ),
                                 ),
                                 Visibility(
