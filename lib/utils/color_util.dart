@@ -42,6 +42,19 @@ class CMEDColor {
   static const colorSevere = Color(0xff922525);
   static const colorPreCondition = Color(0xffffd100);
 
+  static const colorEcgNormal  = Color(0xFF43A047);
+  static const colorEcgAnxiety  = Color(0xFFD38817);
+  static const colorEcgPrematureBeat  = Color(0xFFE6A82C);
+  static const colorEcgDepression  = Color(0xFF606060);
+  static const colorEcgTachypnea   = Color(0xFFE65B25);
+  static const colorEcgBradypnea   = Color(0xFFCC7553);
+  static const colorEcgArrhythmia   = Color(0xFFE6A82C);
+  static const colorEcgSinusBradycardia  = Color(0xFFE6A82C);
+  static const colorEcgAtrialFibrillationAndFlutter  = Color(0xFFE6A82C);
+  static const colorEcgSinusTachycardia  = Color(0xFFCAB652);
+  static const colorEcgCompleteRightBundleBranchBlock  = Color(0xFF910000);
+
+
 
   static const Gradient yellowRedGradient = LinearGradient(
   colors: [

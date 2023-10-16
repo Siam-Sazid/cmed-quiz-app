@@ -1,8 +1,10 @@
+import 'dart:convert';
 import 'dart:math';
 
 import 'package:fl_chart/fl_chart.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
+import 'package:logger/logger.dart';
 
 import '../../../../api/all_url.dart';
 import '../../../../api/api_constant.dart';
@@ -29,6 +31,7 @@ class MyHealthDetailsController extends IBaseController {
   var isSPO2 = false.obs;
   var isPULSE = false.obs;
   var isMUAC = false.obs;
+  var isECG = false.obs;
   var isNoDataAvailable = false.obs;
 
   var spotData1 = <FlSpot>[].obs;
@@ -58,6 +61,7 @@ class MyHealthDetailsController extends IBaseController {
     isSPO2.value = screeningReport.value.measurementTypeCode == MeasurementType.SpO2.name.toUpperCase();
     isPULSE.value = screeningReport.value.measurementTypeCode == MeasurementType.PULSE_RATE.name;
     isMUAC.value = screeningReport.value.measurementTypeCode == MeasurementType.MUAC.name;
+    isECG.value = screeningReport.value.measurementTypeCode == MeasurementType.ECG.name;
 
     super.onInit();
     getScreeningReports(
@@ -105,6 +109,12 @@ class MyHealthDetailsController extends IBaseController {
           spots2.add(FlSpot(i.toDouble(), screeningReportList[i].getValueY2()));
           spotDates.addAll({i: (screeningReportList[i] as MeasurementDTO).measuredAt ?? 0});
         }
+      } if (isECG.isTrue) {
+        for (var i = screeningReportList.length - 1; i >= 0; i--) {
+          Logger().e(jsonEncode(screeningReportList[i]));
+          spots1.add(FlSpot(i.toDouble(), screeningReportList[i].getValueY1()));
+          spotDates.addAll({i: (screeningReportList[i] as MeasurementDTO).measuredAt ?? 0});
+        }
       } else {
         for (var i = screeningReportList.length - 1; i >= 0; i--) {
           spots1.add(FlSpot(i.toDouble(), screeningReportList[i].getValueY1()));
@@ -114,11 +124,22 @@ class MyHealthDetailsController extends IBaseController {
 
       xMaxValue.value = spots1.length.toDouble() - 1;
       var maxY = spots1.map((e) => e.y).toList().reduce(max);
-      yMaxValue.value = screeningReport.value.measurementTypeCode == MeasurementType.SpO2.name.toUpperCase() ? 100 : (maxY + maxY / 10);
+
+      if(screeningReport.value.measurementTypeCode == MeasurementType.SpO2.name.toUpperCase()){
+        yMaxValue.value = 100;
+      }
+      else if(screeningReport.value.measurementTypeCode == MeasurementType.ECG.name.toUpperCase()){
+        yMaxValue.value = 100;
+      }
+      else {
+        yMaxValue.value = (maxY + maxY / 10);
+      }
+
       spotData1.value = spots1;
       spotData2.value = spots2;
-      debugPrint("value:${spotData1.value}");
-      debugPrint("dates:${spotDates.value}");
+
+      debugPrint("value:$spotData1");
+      debugPrint("dates:$spotDates");
       isLoading.value = false;
     });
   }
