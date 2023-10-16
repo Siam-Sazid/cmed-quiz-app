@@ -444,6 +444,16 @@ class Languages extends Translations {
           'label_very_high': 'Very High ',
           'label_severe_acute_malnutrition': 'Severe Acute Malnutrition',
           'label_moderate_acute_malnutrition': 'Moderate Acute Malnutrition',
+          'label_anxiety': 'Anxiety',
+          'label_premature_beat': 'Premature beat',
+          'label_depression': 'Depression',
+          'label_tachypnea': 'Tachypnea',
+          'label_bradypnea': 'Bradypnea',
+          'label_arrhythmia': 'Arrhythmia',
+          'label_sinus_bradycardia': 'Sinus bradycardia',
+          'label_atrial_fibrillation_and_flutter': 'Atrial fibrillation and flutter',
+          'label_sinus_tachycardia': 'Sinus tachycardia',
+          'label_complete_right_bundle_branch_block': 'Complete right bundle branch block',
 
           'label_type_name': 'Type Name',
           'label_food': 'Food',
@@ -843,7 +853,7 @@ class Languages extends Translations {
           'message_no_lab_report':
               'নির্ধারিত সময়সীমার মধ্যে কোনো ল্যাব রিপোর্ট পাওয়া যায়নি',
           'message_no_measurement':
-              'নির্ধারিত সময়সীমার মধ্যে কোনো স্বাস্থ্য পরিপাম পাওয়া যায়নি',
+              'নির্ধারিত সময়সীমার মধ্যে কোনো স্বাস্থ্য পরিমান পাওয়া যায়নি',
           'message_no_facility':
               'কোনো ফেসিলিটি পাওয়া যায়নি, অনুগ্রহ করে আপনার ইন্টারনেট সংযোগ দেখে নিন এবং পুনরায় চেষ্টা করুন',
           'message_no_notification': 'এই মুহুর্তে কোন নোটিফিকেশন নেই।',
@@ -968,6 +978,16 @@ class Languages extends Translations {
           'label_very_high': 'মাত্রাতিরিক্ত বেশি ',
           'label_severe_acute_malnutrition': 'তীব্র মারাত্মক অপুষ্টি',
           'label_moderate_acute_malnutrition': 'মাঝারি মারাত্মক অপুষ্টি, স্বাভাবিক',
+          'label_anxiety': 'উদ্বিগ্নতা',
+          'label_premature_beat': 'অকাল হৃদস্পন্ধন',
+          'label_depression': 'বিষণ্ণতা',
+          'label_tachypnea': 'দ্রুত শ্বাসপ্রশ্বাস গ্রহণ',
+          'label_bradypnea': 'ধীরগতিতে শ্বাসপ্রশ্বাস গ্রহণ',
+          'label_arrhythmia': 'অনিয়মিত হৃদস্পন্ধন',
+          'label_sinus_bradycardia': 'ধীরগতি হৃদস্পন্ধন',
+          'label_atrial_fibrillation_and_flutter': 'অ্যাট্রিয়াল ফাইব্রিলেশন এবং ফ্লটার',
+          'label_sinus_tachycardia': 'দ্রুত হৃদস্পন্ধন',
+          'label_complete_right_bundle_branch_block': 'সম্পূর্ণ ডান বান্ডিল শাখা প্রতিবন্ধকতা',
 
           'label_type_name': 'নাম টাইপ করুন',
           'label_food': 'খাবার',

@@ -6,6 +6,7 @@ import 'package:get/get.dart';
 
 import '../../../../utils/color_util.dart';
 import '../../../../utils/text_utils.dart';
+import '../../../../widget/marquee_widget.dart';
 
 class ItemIndicator extends StatelessWidget {
   String label;
@@ -30,13 +31,16 @@ class ItemIndicator extends StatelessWidget {
                 color: color,
             gradient: gradient),
           ),
-          Padding(
-              padding: const EdgeInsets.symmetric(
-                  vertical: 4, horizontal: 8),
-              child: Text(
-                label,
-                style: CMEDTextUtils.labelTextStyle,
-              ))
+          Flexible(
+            child: Padding(
+                padding: const EdgeInsets.symmetric(vertical: 4, horizontal: 8),
+                child: MarqueeWidget(
+                  direction: Axis.horizontal,
+                  child: Text(label, maxLines: 1, style: CMEDTextUtils.labelTextStyle)
+                )
+            ),
+          )
+
         ],
       ),
     );

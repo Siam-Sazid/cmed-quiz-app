@@ -168,7 +168,7 @@ class MyHealthDetails extends GetView<MyHealthDetailsController> {
                                   },
                                   show: true,
                                 ),
-                                belowBarData: controller.isBP.isTrue
+                                belowBarData: controller.isBP.isTrue || controller.isECG.isTrue
                                     ? BarAreaData(show: false)
                                     : BarAreaData(
                                         show: true,
@@ -346,6 +346,27 @@ class MyHealthDetails extends GetView<MyHealthDetailsController> {
                               visible: controller.isBMI.isTrue,
                               child: ItemIndicator('label_overweight'.tr,
                                   CMEDColor.colorPreCondition)),
+                          Visibility(
+                              visible: controller.isECG.isTrue,
+                              child: ItemIndicator('label_anxiety'.tr,
+                                  CMEDColor.colorEcgAnxiety)),
+                          Visibility(
+                              visible: controller.isECG.isTrue,
+                              child: ItemIndicator('label_premature_beat'.tr,
+                                  CMEDColor.colorEcgPrematureBeat)),
+                          Visibility(
+                              visible: controller.isECG.isTrue,
+                              child: ItemIndicator('label_depression'.tr,
+                                  CMEDColor.colorEcgDepression)),
+                          Visibility(
+                              visible: controller.isECG.isTrue,
+                              child: ItemIndicator('label_tachypnea'.tr,
+                                  CMEDColor.colorEcgTachypnea)),
+                          Visibility(
+                              visible: controller.isECG.isTrue,
+                              child: ItemIndicator('label_bradypnea'.tr,
+                                  CMEDColor.colorEcgBradypnea)),
+
                         ],
                       )),
                       Expanded(
@@ -404,6 +425,26 @@ class MyHealthDetails extends GetView<MyHealthDetailsController> {
                               child: ItemIndicator(
                                   'label_moderate_acute_malnutrition'.tr,
                                   CMEDColor.colorPreCondition)),
+                          Visibility(
+                              visible: controller.isECG.isTrue,
+                              child: ItemIndicator('label_arrhythmia'.tr,
+                                  CMEDColor.colorEcgArrhythmia)),
+                          Visibility(
+                              visible: controller.isECG.isTrue,
+                              child: ItemIndicator('label_sinus_bradycardia'.tr,
+                                  CMEDColor.colorEcgSinusBradycardia)),
+                          Visibility(
+                              visible: controller.isECG.isTrue,
+                              child: ItemIndicator('label_atrial_fibrillation_and_flutter'.tr,
+                                  CMEDColor.colorEcgAtrialFibrillationAndFlutter)),
+                          Visibility(
+                              visible: controller.isECG.isTrue,
+                              child: ItemIndicator('label_sinus_tachycardia'.tr,
+                                  CMEDColor.colorEcgSinusTachycardia)),
+                          Visibility(
+                              visible: controller.isECG.isTrue,
+                              child: ItemIndicator('label_complete_right_bundle_branch_block'.tr,
+                                  CMEDColor.colorEcgCompleteRightBundleBranchBlock)),
                         ],
                       )),
                     ],

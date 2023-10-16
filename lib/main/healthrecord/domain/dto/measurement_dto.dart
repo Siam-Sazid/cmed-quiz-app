@@ -475,6 +475,8 @@ class MeasurementDTO extends BaseDTO {
     double value = 0.0;
     if (measurementTypeCodeId == MeasurementType.BMI.value) {
       value = result?.value ?? 0.0;
+    } else if (measurementTypeCodeId == MeasurementType.ECG.value) {
+      value = inputs?['pressure']?? 0.0;
     } else {
       value = double.parse(getValue1() ?? "0");
     }
