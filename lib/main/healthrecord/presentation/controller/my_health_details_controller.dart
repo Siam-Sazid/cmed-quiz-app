@@ -109,13 +109,15 @@ class MyHealthDetailsController extends IBaseController {
           spots2.add(FlSpot(i.toDouble(), screeningReportList[i].getValueY2()));
           spotDates.addAll({i: (screeningReportList[i] as MeasurementDTO).measuredAt ?? 0});
         }
-      } if (isECG.isTrue) {
+      }
+      else if (isECG.isTrue) {
         for (var i = screeningReportList.length - 1; i >= 0; i--) {
           Logger().e(jsonEncode(screeningReportList[i]));
           spots1.add(FlSpot(i.toDouble(), screeningReportList[i].getValueY1()));
           spotDates.addAll({i: (screeningReportList[i] as MeasurementDTO).measuredAt ?? 0});
         }
-      } else {
+      }
+      else {
         for (var i = screeningReportList.length - 1; i >= 0; i--) {
           spots1.add(FlSpot(i.toDouble(), screeningReportList[i].getValueY1()));
           spotDates.addAll({i: (screeningReportList[i] as MeasurementDTO).measuredAt ?? 0});
