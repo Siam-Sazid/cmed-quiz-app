@@ -149,6 +149,8 @@ class MyHealthDetailsController extends IBaseController {
   double getInterval() {
     if (screeningReport.value.measurementTypeCode == MeasurementType.BP.name) {
       return 40.0;
+    } else if (screeningReport.value.measurementTypeCode == MeasurementType.ECG.name) {
+      return 10.0;
     } else if (screeningReport.value.measurementTypeCode ==
             MeasurementType.PULSE_RATE.name ||screeningReport.value.measurementTypeCode ==
             MeasurementType.SpO2.name.toUpperCase() ||
