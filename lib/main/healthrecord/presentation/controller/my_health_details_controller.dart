@@ -32,6 +32,7 @@ class MyHealthDetailsController extends IBaseController {
   var isPULSE = false.obs;
   var isMUAC = false.obs;
   var isECG = false.obs;
+  var isBScan = false.obs;
   var isNoDataAvailable = false.obs;
 
   var spotData1 = <FlSpot>[].obs;
@@ -62,6 +63,7 @@ class MyHealthDetailsController extends IBaseController {
     isPULSE.value = screeningReport.value.measurementTypeCode == MeasurementType.PULSE_RATE.name;
     isMUAC.value = screeningReport.value.measurementTypeCode == MeasurementType.MUAC.name;
     isECG.value = screeningReport.value.measurementTypeCode == MeasurementType.ECG.name;
+    isBScan.value = screeningReport.value.measurementTypeCode == MeasurementType.BREAST_CANCER.name;
 
     super.onInit();
     getScreeningReports(
@@ -110,13 +112,6 @@ class MyHealthDetailsController extends IBaseController {
           spotDates.addAll({i: (screeningReportList[i] as MeasurementDTO).measuredAt ?? 0});
         }
       }
-      else if (isECG.isTrue) {
-        for (var i = screeningReportList.length - 1; i >= 0; i--) {
-          Logger().e(jsonEncode(screeningReportList[i]));
-          spots1.add(FlSpot(i.toDouble(), screeningReportList[i].getValueY1()));
-          spotDates.addAll({i: (screeningReportList[i] as MeasurementDTO).measuredAt ?? 0});
-        }
-      }
       else {
         for (var i = screeningReportList.length - 1; i >= 0; i--) {
           spots1.add(FlSpot(i.toDouble(), screeningReportList[i].getValueY1()));
@@ -151,12 +146,14 @@ class MyHealthDetailsController extends IBaseController {
       return 40.0;
     } else if (screeningReport.value.measurementTypeCode == MeasurementType.ECG.name) {
       return 10.0;
-    } else if (screeningReport.value.measurementTypeCode ==
-            MeasurementType.PULSE_RATE.name ||screeningReport.value.measurementTypeCode ==
-            MeasurementType.SpO2.name.toUpperCase() ||
-        screeningReport.value.measurementTypeCode ==
-            MeasurementType.TEMP.name) {
+    } else if (
+        screeningReport.value.measurementTypeCode == MeasurementType.PULSE_RATE.name ||
+        screeningReport.value.measurementTypeCode == MeasurementType.SpO2.name.toUpperCase() ||
+        screeningReport.value.measurementTypeCode == MeasurementType.TEMP.name)
+    {
       return 30.0;
+    } else if (screeningReport.value.measurementTypeCode == MeasurementType.BREAST_CANCER.name) {
+      return 1.0;
     } else {
       return 5;
     }

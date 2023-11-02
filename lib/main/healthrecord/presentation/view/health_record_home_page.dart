@@ -20,10 +20,7 @@ class HealthRecordHomePage extends GetView<HealthRecordController> {
         child: Column(
           children: [
             CMEDHeaderWithBack(
-              'label_health_records'.tr,
-              onClickAction: () => {
-                debugPrint("Family member  from  Health Records"),
-              },
+              'label_health_records'.tr
             ),
             const SizedBox(
               height: 12,

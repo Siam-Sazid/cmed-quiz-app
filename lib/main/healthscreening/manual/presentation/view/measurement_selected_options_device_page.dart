@@ -22,10 +22,7 @@ class MeasurementSelectedOptionsDevicePage
         child: Column(
           children: [
             CMEDHeaderWithBack(
-              'label_health_screening'.tr,
-              onClickAction: () => {
-                debugPrint("Family member  from  Health Screening"),
-              },
+              'label_health_screening'.tr
             ),
             const SizedBox(
               height: 12,

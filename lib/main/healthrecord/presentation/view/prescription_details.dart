@@ -20,10 +20,7 @@ class PrescriptionDetails extends GetView<PrescriptionDetailsController> {
         child: Column(
           children: [
             CMEDHeaderWithBack(
-              'label_prescription'.tr,
-              onClickAction: () => {
-                debugPrint("Family member  from  Prescription"),
-              },
+              'label_prescription'.tr
             ),
             const SizedBox(
               height: 8,

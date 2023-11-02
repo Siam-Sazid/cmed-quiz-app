@@ -21,10 +21,7 @@ class NotificationDetails extends GetView<NotificationDetailsController> {
         child: Column(
           children: [
             CMEDHeaderWithBack(
-              "Notification",
-              onClickAction: () => {
-                debugPrint("Family member  from  Notification"),
-              },
+              "Notification"
             ),
             Expanded(
               child: ListView(

@@ -20,9 +20,6 @@ class ScreeningReportHomePage extends GetView<ScreeningReportHomeController> {
           children: [
             CMEDHeaderWithBack(
               'label_health_screening'.tr,
-              onClickAction: () => {
-                debugPrint("Family member  from  Health Screening"),
-              },
             ),
             const SizedBox(
               height: 12,

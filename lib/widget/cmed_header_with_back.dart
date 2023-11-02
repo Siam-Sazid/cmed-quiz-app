@@ -29,7 +29,11 @@ class CMEDHeaderWithBack extends BaseStatelessWidget {
                   color: CMEDColor.primaryColor,
                 ),
                 onPressed: () {
-                  Get.back();
+                  if(onClickAction == null) {
+                    Get.back();
+                  } else {
+                    onClickAction!();
+                  }
                 },
               ),
               Text(

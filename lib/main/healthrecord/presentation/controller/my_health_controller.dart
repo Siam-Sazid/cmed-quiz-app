@@ -19,6 +19,7 @@ class MyHealthController extends IBaseController {
   var glucose = MeasurementDTO().obs;
   var pulse = MeasurementDTO().obs;
   var ecg = MeasurementDTO().obs;
+  var bscan = MeasurementDTO().obs;
 
   final IMyHealthBaseRepository myHealthRepository;
   final IScreeningReportBaseRepository screeningReportRepository;
@@ -55,7 +56,8 @@ class MyHealthController extends IBaseController {
           element.measurementTypeCode == MeasurementType.SpO2.name.toUpperCase() ||
           element.measurementTypeCode == MeasurementType.BLOOD_SUGAR.name ||
           element.measurementTypeCode == MeasurementType.PULSE_RATE.name ||
-          element.measurementTypeCode == MeasurementType.ECG.name
+          element.measurementTypeCode == MeasurementType.ECG.name ||
+          element.measurementTypeCode == MeasurementType.BREAST_CANCER.name
       ).toList();
 
       measurementList.value = m;
@@ -66,6 +68,7 @@ class MyHealthController extends IBaseController {
       glucose.value = m.firstWhere((element) => element.measurementTypeCode == MeasurementType.BLOOD_SUGAR.name, orElse: () => MeasurementDTO());
       pulse.value = m.firstWhere((element) => element.measurementTypeCode == MeasurementType.PULSE_RATE.name, orElse: () => MeasurementDTO());
       ecg.value = m.firstWhere((element) => element.measurementTypeCode == MeasurementType.ECG.name, orElse: () => MeasurementDTO());
+      bscan.value = m.firstWhere((element) => element.measurementTypeCode == MeasurementType.BREAST_CANCER.name, orElse: () => MeasurementDTO());
       debugPrint(value.toString());
     });
   }

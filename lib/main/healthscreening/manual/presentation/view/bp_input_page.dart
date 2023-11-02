@@ -31,10 +31,7 @@ class BpInputPage extends GetView<BpInputController> {
               child: Column(
                 children: [
                   CMEDHeaderWithBack(
-                    'label_blood_pressure'.tr,
-                    onClickAction: () => {
-                      debugPrint("Blood Pressure"),
-                    },
+                    'label_blood_pressure'.tr
                   ),
                   const SizedBox(
                     height: 12,

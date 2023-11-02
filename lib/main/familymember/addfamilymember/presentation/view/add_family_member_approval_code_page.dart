@@ -21,10 +21,7 @@ class AddFamilyMemberApprovalCodePage extends GetView<AddFamilyMemberApprovalCod
         child: Column(
           children: [
             CMEDHeaderWithBack(
-              "Add Family Member",
-              onClickAction: () => {
-                debugPrint("Family member  from  Blood Pressure"),
-              },
+              "Add Family Member"
             ),
             const SizedBox(
               height: 12,

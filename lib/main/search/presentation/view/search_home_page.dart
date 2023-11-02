@@ -19,10 +19,7 @@ class SearchHomePage
         child: Column(
           children: [
             CMEDHeaderWithBack(
-              'label_search'.tr,
-              onClickAction: () => {
-
-              },
+              'label_search'.tr
             ),
             const SizedBox(
               height: 12,

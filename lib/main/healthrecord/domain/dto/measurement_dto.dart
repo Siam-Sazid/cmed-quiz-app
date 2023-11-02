@@ -195,16 +195,14 @@ class MeasurementDTO extends BaseDTO {
           '${inputs![BPAttribute.SYSTOLIC.name]}/${inputs![BPAttribute.DIASTOLIC.name]} mmHg'
               .replaceAll(".0", "");
     } else if (measurementTypeCodeId == MeasurementType.BMI.value) {
-      value =
-          '${result?.value?.toStringAsFixed(result?.value?.truncateToDouble() == result?.value ? 0 : 2) ?? ""} kg/m\u00B2';
+      value = '${result?.value?.toStringAsFixed(result?.value?.truncateToDouble() == result?.value ? 0 : 2) ?? ""} kg/m\u00B2';
     } else if (measurementTypeCodeId == MeasurementType.BLOOD_SUGAR.value) {
       value = '${inputs![BloodGlucoseAttribute.SUGAR.name]} mmol/L';
     } else if (measurementTypeCodeId == MeasurementType.TEMP.value) {
       value = '${inputs![TemperatureAttribute.TEMP.name]}\u2109';
     } else if (measurementTypeCodeId == MeasurementType.PULSE_RATE.value) {
       value = '${inputs![PulseAttribute.PULSE_RATE.name]} bpm';
-    } else if (measurementTypeCodeId ==
-        MeasurementType.RESPIRATION_RATE.value) {
+    } else if (measurementTypeCodeId == MeasurementType.RESPIRATION_RATE.value) {
       value = '${inputs!["RESPIRATION_RATE"]}'.replaceAll(".0", "");
     } else if (measurementTypeCodeId == MeasurementType.ECG.value) {
     } else if (measurementTypeCodeId == MeasurementType.SpO2.value) {
@@ -215,10 +213,10 @@ class MeasurementDTO extends BaseDTO {
       value = '${result?.value ?? ""}';
     } else if (measurementTypeCodeId == MeasurementType.WFA.value) {
       value = '${result?.value ?? ""}';
-    } else if (measurementTypeCodeId ==
-            MeasurementType.CORONA_COVID19_V2.value ||
-        measurementTypeCodeId == MeasurementType.COVID19.value) {
-    } else if (measurementTypeCodeId == MeasurementType.WAVE_COUNT.value) {}
+    } else if (measurementTypeCodeId == MeasurementType.CORONA_COVID19_V2.value || measurementTypeCodeId == MeasurementType.COVID19.value) {
+    } else if (measurementTypeCodeId == MeasurementType.WAVE_COUNT.value) {
+    } else if (measurementTypeCodeId == MeasurementType.BREAST_CANCER.value) {
+    }
     return value;
   }
 
@@ -234,8 +232,7 @@ class MeasurementDTO extends BaseDTO {
       value = 'label_temperature'.tr;
     } else if (measurementTypeCodeId == MeasurementType.PULSE_RATE.value) {
       value = 'label_pulse_rate'.tr;
-    } else if (measurementTypeCodeId ==
-        MeasurementType.RESPIRATION_RATE.value) {
+    } else if (measurementTypeCodeId == MeasurementType.RESPIRATION_RATE.value) {
       value = 'label_respiration_rate'.tr;
     } else if (measurementTypeCodeId == MeasurementType.ECG.value) {
       value = 'label_ecg'.tr;
@@ -247,10 +244,10 @@ class MeasurementDTO extends BaseDTO {
       value = 'label_hfa'.tr;
     } else if (measurementTypeCodeId == MeasurementType.WFA.value) {
       value = 'label_wfa'.tr;
-    } else if (measurementTypeCodeId ==
-            MeasurementType.CORONA_COVID19_V2.value ||
-        measurementTypeCodeId == MeasurementType.COVID19.value) {
+    } else if (measurementTypeCodeId == MeasurementType.CORONA_COVID19_V2.value || measurementTypeCodeId == MeasurementType.COVID19.value) {
       value = 'label_covid'.tr;
+    } else if (measurementTypeCodeId == MeasurementType.BREAST_CANCER.value) {
+      value = 'label_breast_cancer'.tr;
     } else {
       value = measurementTypeName ?? "";
     }
@@ -288,7 +285,11 @@ class MeasurementDTO extends BaseDTO {
     } else if (measurementTypeCodeId ==
             MeasurementType.CORONA_COVID19_V2.value ||
         measurementTypeCodeId == MeasurementType.COVID19.value) {
-    } else if (measurementTypeCodeId == MeasurementType.WAVE_COUNT.value) {}
+    }
+    else if (measurementTypeCodeId == MeasurementType.WAVE_COUNT.value) {}
+    else if (measurementTypeCodeId == MeasurementType.BREAST_CANCER.value) {
+      value = '${result?.value ?? ""}';
+    }
     return value;
   }
 
@@ -349,13 +350,11 @@ class MeasurementDTO extends BaseDTO {
       value = "TEM";
     } else if (measurementTypeCodeId == MeasurementType.PULSE_RATE.value) {
       value = "PUL";
-    } else if (measurementTypeCodeId == MeasurementType.COVID19.value ||
-        measurementTypeCodeId == MeasurementType.CORONA_COVID19_V2.value) {
+    } else if (measurementTypeCodeId == MeasurementType.COVID19.value || measurementTypeCodeId == MeasurementType.CORONA_COVID19_V2.value) {
       value = "COV";
     } else if (measurementTypeCodeId == MeasurementType.SpO2.value) {
       value = SPO2Attribute.SPO2.name;
-    } else if (measurementTypeCodeId ==
-        MeasurementType.RESPIRATION_RATE.value) {
+    } else if (measurementTypeCodeId == MeasurementType.RESPIRATION_RATE.value) {
       value = "RSP";
     }
     return value;
@@ -477,6 +476,8 @@ class MeasurementDTO extends BaseDTO {
       value = result?.value ?? 0.0;
     } else if (measurementTypeCodeId == MeasurementType.ECG.value) {
       value = inputs?['pressure']?? 0.0;
+    } else if (measurementTypeCodeId == MeasurementType.BREAST_CANCER.value) {
+      value = result?.value ?? 0.0;
     } else {
       value = double.parse(getValue1() ?? "0");
     }
@@ -581,6 +582,8 @@ class MeasurementDTO extends BaseDTO {
       // path = "assets/images/screening/ic_bp.svg";
     } else if (measurementTypeCodeId == MeasurementType.WAVE_COUNT.value) {
       // path = "assets/images/screening/ic_bp.svg";
+    } else if (measurementTypeCodeId == MeasurementType.BREAST_CANCER.value) {
+      path = "assets/images/screening/ic_bscan.svg";
     }
     return path;
   }
@@ -696,6 +699,7 @@ enum MeasurementType {
   MUAC(10),
   COVID19(11),
   CORONA_COVID19_V2(12),
+  BREAST_CANCER(15),
   HFA(16),
   WFA(17);
 

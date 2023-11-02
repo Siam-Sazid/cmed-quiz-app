@@ -30,9 +30,6 @@ class MyHealthDetails extends GetView<MyHealthDetailsController> {
             children: [
               CMEDHeaderWithBack(
                 "${'label_my_health'.tr} (${controller.screeningReport.value.measurementTypeName})",
-                onClickAction: () => {
-                  debugPrint("My Health"),
-                },
               ),
               const SizedBox(
                 height: 8,
@@ -81,100 +78,102 @@ class MyHealthDetails extends GetView<MyHealthDetailsController> {
                     padding: const EdgeInsets.only(left: 16, top: 16, bottom: 16, right: 40),
                     height: 400,
                     child: Obx(() => Visibility(
-                          visible: controller.isNoDataAvailable.isFalse,
-                          child: LineChart(LineChartData(
-                            lineTouchData: LineTouchData(touchTooltipData: LineTouchTooltipData(getTooltipItems: (touchedSpots) {
-                              return touchedSpots.map((touchedSpot) {
-                                if (controller.isBP.isTrue && touchedSpot.barIndex == 1) {
-                                  return null;
-                                } else {
-                                  return LineTooltipItem('${controller.getTouchData(touchedSpot)}', CMEDTextUtils.labelTextStyle.copyWith(color: Colors.amber));
-                                }
-                              }).toList();
-                            })),
-                            gridData: FlGridData(
-                              show: true,
-                              getDrawingHorizontalLine: (value) {
-                                return FlLine(
-                                  color: const Color(0xff37434d),
-                                  strokeWidth: 0.1,
-                                );
-                              },
-                              getDrawingVerticalLine: (value) {
-                                return FlLine(
-                                  color: const Color(0xff37434d),
-                                  strokeWidth: 0.1,
-                                );
-                              },
-                            ),
-                            borderData: FlBorderData(show: false, border: Border.all(color: const Color(0xff37434d), width: 0.1)),
-                            titlesData: titlesData1,
-                            lineBarsData: [
-                              LineChartBarData(
-                                isCurved: true,
-                                color: controller.isBP.isTrue ? CMEDColor.colorYellow : null,
-                                gradient: controller.isBP.isTrue
-                                    ? null
-                                    : LinearGradient(
-                                        colors: gradientColors,
+                      visible: controller.isNoDataAvailable.isFalse && controller.isLoading.isFalse,
+                      child: LineChart(
+                        LineChartData(
+                          lineTouchData: LineTouchData(touchTooltipData: LineTouchTooltipData(getTooltipItems: (touchedSpots) {
+                            return touchedSpots.map((touchedSpot) {
+                              if (controller.isBP.isTrue && touchedSpot.barIndex == 1) {
+                                return null;
+                              } else {
+                                return LineTooltipItem('${controller.getTouchData(touchedSpot)}', CMEDTextUtils.labelTextStyle.copyWith(color: Colors.amber));
+                              }
+                            }).toList();
+                          })),
+                          gridData: FlGridData(
+                            show: true,
+                            getDrawingHorizontalLine: (value) {
+                              return FlLine(
+                                color: const Color(0xff37434d),
+                                strokeWidth: 0.1,
+                              );
+                            },
+                            getDrawingVerticalLine: (value) {
+                              return FlLine(
+                                color: const Color(0xff37434d),
+                                strokeWidth: 0.1,
+                              );
+                            },
+                          ),
+                          borderData: FlBorderData(show: false, border: Border.all(color: const Color(0xff37434d), width: 0.1)),
+                          titlesData: titlesData1,
+                          lineBarsData: [
+                            LineChartBarData(
+                              isCurved: true,
+                              color: controller.isBP.isTrue ? CMEDColor.colorYellow : null,
+                              gradient: controller.isBP.isTrue
+                                  ? null
+                                  : LinearGradient(
+                                      colors: gradientColors,
+                                      begin: Alignment.centerLeft,
+                                      end: Alignment.centerRight,
+                                    ),
+                              barWidth: 2,
+                              isStrokeCapRound: true,
+                              dotData: FlDotData(
+                                getDotPainter: (spot, percent, barData, index) {
+                                  return FlDotCirclePainter(
+                                    radius: 5.5,
+                                    color: controller.getDotColor(index) ?? gradientColors[0],
+                                    strokeWidth: 2,
+                                    strokeColor: Colors.white,
+                                  );
+                                },
+                                show: true,
+                              ),
+                              belowBarData: controller.isBP.isTrue || controller.isECG.isTrue
+                                  ? BarAreaData(show: false)
+                                  : BarAreaData(
+                                      show: true,
+                                      gradient: LinearGradient(
+                                        colors: gradientColors.map((color) => color.withOpacity(0.3)).toList(),
                                         begin: Alignment.centerLeft,
                                         end: Alignment.centerRight,
                                       ),
-                                barWidth: 2,
-                                isStrokeCapRound: true,
-                                dotData: FlDotData(
-                                  getDotPainter: (spot, percent, barData, index) {
-                                    return FlDotCirclePainter(
-                                      radius: 5.5,
-                                      color: controller.getDotColor(index) ?? gradientColors[0],
-                                      strokeWidth: 2,
-                                      strokeColor: Colors.white,
-                                    );
-                                  },
-                                  show: true,
-                                ),
-                                belowBarData: controller.isBP.isTrue || controller.isECG.isTrue
-                                    ? BarAreaData(show: false)
-                                    : BarAreaData(
-                                        show: true,
-                                        gradient: LinearGradient(
-                                          colors: gradientColors.map((color) => color.withOpacity(0.3)).toList(),
-                                          begin: Alignment.centerLeft,
-                                          end: Alignment.centerRight,
-                                        ),
-                                      ),
-                                spots: controller.spotData1,
+                                    ),
+                              spots: controller.spotData1,
+                            ),
+                            LineChartBarData(
+                              isCurved: true,
+                              color: const Color(0xffaa4cfc),
+                              barWidth: 2,
+                              isStrokeCapRound: true,
+                              dotData: FlDotData(
+                                getDotPainter: (spot, percent, barData, index) {
+                                  return FlDotCirclePainter(
+                                    radius: 5.5,
+                                    color: controller.getDotColor(index) ?? gradientColors[0],
+                                    strokeWidth: 2,
+                                    strokeColor: Colors.white,
+                                  );
+                                },
+                                show: true,
                               ),
-                              LineChartBarData(
-                                isCurved: true,
-                                color: const Color(0xffaa4cfc),
-                                barWidth: 2,
-                                isStrokeCapRound: true,
-                                dotData: FlDotData(
-                                  getDotPainter: (spot, percent, barData, index) {
-                                    return FlDotCirclePainter(
-                                      radius: 5.5,
-                                      color: controller.getDotColor(index) ?? gradientColors[0],
-                                      strokeWidth: 2,
-                                      strokeColor: Colors.white,
-                                    );
-                                  },
-                                  show: true,
-                                ),
-                                belowBarData: BarAreaData(
-                                  spotsLine: BarAreaSpotsLine(show: false),
-                                  show: true,
-                                  color: const Color(0x00aa4cfc),
-                                ),
-                                spots: controller.spotData2,
-                              )
-                            ],
-                            minX: 0,
-                            maxX: controller.xMaxValue.value,
-                            maxY: controller.yMaxValue.value,
-                            minY: 0,
-                          )),
-                        )),
+                              belowBarData: BarAreaData(
+                                spotsLine: BarAreaSpotsLine(show: false),
+                                show: true,
+                                color: const Color(0x00aa4cfc),
+                              ),
+                              spots: controller.spotData2,
+                            )
+                          ],
+                          minX: 0,
+                          maxX: controller.xMaxValue.value,
+                          maxY: controller.yMaxValue.value,
+                          minY: 0,
+                        )
+                      ),
+                    )),
                   ),
                   Obx(() => Visibility(
                         visible: controller.isNoDataAvailable.isTrue,
@@ -235,7 +234,7 @@ class MyHealthDetails extends GetView<MyHealthDetailsController> {
               ),
               Obx(
                 () => Visibility(
-                  visible: controller.isBP.isFalse && controller.isNoDataAvailable.isFalse,
+                  visible: controller.isBP.isFalse && controller.isBScan.isFalse && controller.isNoDataAvailable.isFalse,
                   child: Row(
                     children: [
                       Container(
@@ -263,7 +262,7 @@ class MyHealthDetails extends GetView<MyHealthDetailsController> {
                       Expanded(
                           child: Column(
                         children: [
-                          Visibility(visible: controller.isSPO2.isTrue || controller.isTEMP.isTrue, child: ItemIndicator('label_very_low'.tr, CMEDColor.colorVeryLow)),
+                          Visibility(visible: controller.isSPO2.isTrue || controller.isTEMP.isTrue || controller.isTEMP.isTrue, child: ItemIndicator('label_very_low'.tr, CMEDColor.colorVeryLow)),
                           Visibility(visible: controller.isBP.isTrue || controller.isGLU.isTrue || controller.isSPO2.isTrue || controller.isPULSE.isTrue || controller.isTEMP.isTrue, child: ItemIndicator('label_low'.tr, CMEDColor.colorLow)),
                           Visibility(visible: controller.isBMI.isTrue, child: ItemIndicator('label_underweight'.tr, CMEDColor.underweight)),
                           Visibility(visible: controller.isMUAC.isFalse, child: ItemIndicator('label_normal'.tr, CMEDColor.colorNormal)),
@@ -274,6 +273,8 @@ class MyHealthDetails extends GetView<MyHealthDetailsController> {
                           Visibility(visible: controller.isECG.isTrue, child: ItemIndicator('label_depression'.tr, CMEDColor.colorEcgDepression)),
                           Visibility(visible: controller.isECG.isTrue, child: ItemIndicator('label_tachypnea'.tr, CMEDColor.colorEcgTachypnea)),
                           Visibility(visible: controller.isECG.isTrue, child: ItemIndicator('label_bradypnea'.tr, CMEDColor.colorEcgBradypnea)),
+                          Visibility(visible: controller.isBScan.isTrue, child: ItemIndicator('label_low_risk'.tr, CMEDColor.colorLow)),
+                          Visibility(visible: controller.isBScan.isTrue, child: ItemIndicator('label_moderate_risk'.tr, CMEDColor.colorEcgBradypnea)),
                         ],
                       )),
                       Expanded(
@@ -302,6 +303,8 @@ class MyHealthDetails extends GetView<MyHealthDetailsController> {
                           Visibility(visible: controller.isECG.isTrue, child: ItemIndicator('label_atrial_fibrillation_and_flutter'.tr, CMEDColor.colorEcgAtrialFibrillationAndFlutter)),
                           Visibility(visible: controller.isECG.isTrue, child: ItemIndicator('label_sinus_tachycardia'.tr, CMEDColor.colorEcgSinusTachycardia)),
                           Visibility(visible: controller.isECG.isTrue, child: ItemIndicator('label_complete_right_bundle_branch_block'.tr, CMEDColor.colorEcgCompleteRightBundleBranchBlock)),
+                          Visibility(visible: controller.isBScan.isTrue, child: ItemIndicator('label_high_risk'.tr, Colors.pink)),
+                          Visibility(visible: controller.isBScan.isTrue, child: ItemIndicator('label_very_high_risk'.tr, CMEDColor.colorRed)),
                         ],
                       )),
                     ],

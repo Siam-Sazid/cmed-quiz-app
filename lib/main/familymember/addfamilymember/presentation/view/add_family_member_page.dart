@@ -40,9 +40,6 @@ class AddFamilyMemberPage extends GetView<AddFamilyMemberController> {
               children: [
                 CMEDHeaderWithBack(
                   'label_add_new_member'.tr,
-                  onClickAction: () => {
-                    debugPrint("Family member  from  Blood Pressure"),
-                  },
                 ),
                 const SizedBox(
                   height: 12,

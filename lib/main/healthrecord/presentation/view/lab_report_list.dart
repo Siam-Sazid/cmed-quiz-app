@@ -31,10 +31,7 @@ class LabReportList extends GetView<LabReportListController> {
         child: Column(
           children: [
             CMEDHeaderWithBack(
-              'label_lab_report'.tr,
-              onClickAction: () => {
-                debugPrint("Family member  from  Lab Report"),
-              },
+              'label_lab_report'.tr
             ),
             const SizedBox(
               height: 8,

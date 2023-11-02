@@ -23,10 +23,7 @@ class ScreeningReportECGDetails
           child: Column(
             children: [
               CMEDHeaderWithBack(
-                'label_screening_report'.tr,
-                onClickAction: () => {
-                  debugPrint("Screening Report"),
-                },
+                'label_screening_report'.tr
               ),
               Column(
                 children: [
