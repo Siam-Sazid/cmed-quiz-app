@@ -18,6 +18,7 @@ class CMEDTextField extends BaseStatelessWidget {
   TextInputType? keyboardType;
   List<TextInputFormatter>? inputFormatters;
   bool? isReadOnly = false;
+  AutovalidateMode? autovalidateMode;
 
   CMEDTextField(
     this.hintText, {
@@ -35,6 +36,7 @@ class CMEDTextField extends BaseStatelessWidget {
     this.onChanged,
     this.maxLines,
     this.maxLength,
+    this.autovalidateMode,
   }) : super(key: key);
 
   @override
@@ -90,6 +92,7 @@ class CMEDTextField extends BaseStatelessWidget {
               fillColor: CMEDColor.textFieldColor,
               filled: true,
             ),
+            autovalidateMode: autovalidateMode
           )
         ],
       ),

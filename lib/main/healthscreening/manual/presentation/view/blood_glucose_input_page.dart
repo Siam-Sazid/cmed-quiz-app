@@ -32,10 +32,7 @@ class BloodGlucoseInputPage extends GetView<BloodGlucoseInputController> {
             child: Column(
               children: [
                 CMEDHeaderWithBack(
-                  'label_blood_glucose'.tr,
-                  onClickAction: () => {
-                    debugPrint("Family member  from  Blood Pressure"),
-                  },
+                  'label_blood_glucose'.tr
                 ),
                 const SizedBox(
                   height: 12,

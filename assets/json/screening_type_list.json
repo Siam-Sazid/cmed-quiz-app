@@ -54,5 +54,13 @@
     "name_bn": "অক্সিজেন সেচুরেশন",
     "code": "SpO2",
     "is_selected": true
+  },
+  {
+    "id": 9,
+    "code_id": 15,
+    "name": "Breast Cancer",
+    "name_bn": "স্তন ক্যান্সার",
+    "code": "BREAST_CANCER",
+    "is_selected": true
   }
 ]

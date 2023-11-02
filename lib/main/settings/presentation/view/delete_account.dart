@@ -21,10 +21,7 @@ class DeleteAccount extends GetView<SettingsController> {
         child: Column(
           children: [
             CMEDHeaderWithBack(
-              'label_delete_account'.tr,
-              onClickAction: () => {
-                debugPrint("Delete account from  settings"),
-              },
+              'label_delete_account'.tr
             ),
             const SizedBox(
               height: 8,

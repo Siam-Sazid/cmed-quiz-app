@@ -29,6 +29,7 @@ import 'package:cmed_user_app_flutter/main/healthscreening/auto/presentation/vie
 import 'package:cmed_user_app_flutter/main/healthscreening/auto/presentation/view/bp_device_connection_page.dart';
 import 'package:cmed_user_app_flutter/main/healthscreening/auto/presentation/view/ecg_device_connection_page.dart';
 import 'package:cmed_user_app_flutter/main/healthscreening/auto/presentation/view/oxygen_saturation_device_connection_page.dart';
+import 'package:cmed_user_app_flutter/main/healthscreening/manual/presentation/view/bscan_input_page.dart';
 import 'package:cmed_user_app_flutter/main/image/full_image_binding.dart';
 import 'package:cmed_user_app_flutter/main/image/full_image_view.dart';
 import 'package:cmed_user_app_flutter/main/notification/bindings/notification_details_binding.dart';
@@ -81,6 +82,7 @@ import '../main/healthscreening/manual/binding/blood_glucose_input_binding.dart'
 import '../main/healthscreening/manual/binding/blood_glucose_select_time_period_binding.dart';
 import '../main/healthscreening/manual/binding/bmi_input_binding.dart';
 import '../main/healthscreening/manual/binding/bp_input_binding.dart';
+import '../main/healthscreening/manual/binding/bscan_input_binding.dart';
 import '../main/healthscreening/manual/binding/oxygen_saturation_input_binding.dart';
 import '../main/healthscreening/manual/binding/screening_report_home_binding.dart';
 import '../main/healthscreening/manual/binding/temp_input_binding.dart';
@@ -348,6 +350,11 @@ class AppRoutes {
         name: FullImageView.PATH,
         binding: FullImageBinding(),
         page: () => FullImageView()));
+
+    list.add(GetPage(
+        name: BScanInputPage.PATH,
+        binding: BScanInputBinding(),
+        page: () => BScanInputPage()));
 
     //privacy policy
     list.add(

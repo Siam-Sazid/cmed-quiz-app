@@ -7,6 +7,7 @@ import '../controller/measurement_selected_options_controller.dart';
 import 'blood_glucose_select_time_period_page.dart';
 import 'bmi_input_page.dart';
 import 'bp_input_page.dart';
+import 'bscan_input_page.dart';
 import 'item_measurement_card.dart';
 import 'oxygen_saturation_input_page.dart';
 
@@ -21,10 +22,7 @@ class MeasurementSelectedOptionsPage
         child: Column(
           children: [
             CMEDHeaderWithBack(
-              'label_health_screening'.tr,
-              onClickAction: () => {
-                debugPrint("Family member  from  Health Screening"),
-              },
+              'label_health_screening'.tr
             ),
             const SizedBox(
               height: 12,
@@ -73,6 +71,12 @@ class MeasurementSelectedOptionsPage
                           // debugPrint("ItemHealthRecordHome click"),
                           Get.toNamed(BmiInputPage.PATH),
                         }),
+                ItemMeasurementCard(
+                    'label_breast_cancer'.tr, "assets/images/measurement/bscan.svg",
+                    onClickAction: () => {
+                      // debugPrint("ItemHealthRecordHome click"),
+                      Get.toNamed(BScanInputPage.PATH),
+                    }),
               ],
             ),
           ],

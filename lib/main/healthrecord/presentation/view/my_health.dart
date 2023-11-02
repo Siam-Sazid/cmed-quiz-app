@@ -23,10 +23,7 @@ class MyHealth extends GetView<MyHealthController> {
           child: Column(
             children: [
               CMEDHeaderWithBack(
-                'label_my_health'.tr,
-                onClickAction: () => {
-                  debugPrint("My Health"),
-                },
+                'label_my_health'.tr
               ),
               const SizedBox(
                 height: 8,

@@ -9,6 +9,7 @@ import '../prefkey/pref_key.dart';
 class CMEDDropdownWidget extends StatefulWidget {
   final String? dropdownTitle;
   final List<MasterDataDTO> items;
+  final EdgeInsetsGeometry? padding;
 
   final Function? onItemSelected;
   Color? color;
@@ -16,7 +17,7 @@ class CMEDDropdownWidget extends StatefulWidget {
   bool? isShowBorder = false;
   double? width;
 
-  CMEDDropdownWidget(this.items, {Key? key, this.dropdownTitle, this.onItemSelected, this.color, this.borderColor, this.isShowBorder, this.width}) : super(key: key);
+  CMEDDropdownWidget(this.items, {Key? key, this.dropdownTitle, this.onItemSelected, this.color, this.borderColor, this.isShowBorder, this.width, this.padding}) : super(key: key);
 
   @override
   State<CMEDDropdownWidget> createState() => _CMEDDropdownWidgetState();
@@ -30,7 +31,7 @@ class _CMEDDropdownWidgetState extends State<CMEDDropdownWidget> {
     widget.color ??= CMEDColor.textFieldColor;
     if (widget.borderColor == null) widget.color = CMEDColor.textFieldColor;
     return Padding(
-      padding: const EdgeInsets.symmetric(vertical: 0.0, horizontal: 12),
+      padding: widget.padding??EdgeInsets.symmetric(vertical: 0.0, horizontal: 12),
       child: Center(
         child: DropdownButtonHideUnderline(
           child: DropdownButton2(

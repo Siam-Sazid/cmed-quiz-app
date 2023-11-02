@@ -18,10 +18,7 @@ class NotificationList extends GetView<NotificationListController> {
         child: Column(
           children: [
             CMEDHeaderWithBack(
-              'label_notifications'.tr,
-              onClickAction: () => {
-                debugPrint("Family member  from  Notification"),
-              },
+              'label_notifications'.tr
             ),
             const SizedBox(
               height: 8,
