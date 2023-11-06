@@ -435,7 +435,9 @@ class BScanInputPage extends GetView<BScanInputController> {
                                             CMEDButtonYesNo(
                                                 (data) {
                                                   controller.bsaDiscomfortorArmpit = data;
-                                                  controller.nextPageSection();
+                                                  Future.delayed(const Duration(milliseconds: 150), () async {
+                                                    controller.nextPageSection();
+                                                  });
                                                 },
                                                 selectedValue: controller.bsaDiscomfortorArmpit,
                                             ),
@@ -469,7 +471,9 @@ class BScanInputPage extends GetView<BScanInputController> {
                                             CMEDButtonYesNo(
                                                 (data) {
                                                   controller.bsaAbnormalSizeOrChangeShape = data;
-                                                  controller.nextPageSection();
+                                                  Future.delayed(const Duration(milliseconds: 150), () async {
+                                                    controller.nextPageSection();
+                                                  });
                                                 },
                                                 selectedValue: controller.bsaAbnormalSizeOrChangeShape,
                                             ),
@@ -502,7 +506,9 @@ class BScanInputPage extends GetView<BScanInputController> {
                                             CMEDButtonYesNo(
                                                 (data) {
                                                   controller.bsaDimpledOrNippleLikeAnOrange = data;
-                                                  controller.nextPageSection();
+                                                  Future.delayed(const Duration(milliseconds: 150), () async {
+                                                    controller.nextPageSection();
+                                                  });
                                                 },
                                                 selectedValue: controller.bsaDimpledOrNippleLikeAnOrange,
                                             ),
@@ -535,7 +541,9 @@ class BScanInputPage extends GetView<BScanInputController> {
                                             CMEDButtonYesNo(
                                                 (data) {
                                                   controller.bsaWoundOrUlcerNippleForTwoMonth = data;
-                                                  controller.nextPageSection();
+                                                  Future.delayed(const Duration(milliseconds: 150), () async {
+                                                    controller.nextPageSection();
+                                                  });
                                                 },
                                                 selectedValue: controller.bsaWoundOrUlcerNippleForTwoMonth,
                                             ),
@@ -568,7 +576,9 @@ class BScanInputPage extends GetView<BScanInputController> {
                                             CMEDButtonYesNo(
                                                 (data) {
                                                   controller.bsaNippleTurnedInwardsNotOutwards = data;
-                                                  controller.nextPageSection();
+                                                  Future.delayed(const Duration(milliseconds: 150), () async {
+                                                    controller.nextPageSection();
+                                                  });
                                                 },
                                                 selectedValue: controller.bsaNippleTurnedInwardsNotOutwards,
                                             ),
@@ -601,7 +611,9 @@ class BScanInputPage extends GetView<BScanInputController> {
                                             CMEDButtonYesNo(
                                                 (data) {
                                                   controller.bsaDischargeFromNippleAsBloodOrPus = data;
-                                                  controller.nextPageSection();
+                                                  Future.delayed(const Duration(milliseconds: 150), () async {
+                                                    controller.nextPageSection();
+                                                  });
                                                 },
                                                 selectedValue: controller.bsaDischargeFromNippleAsBloodOrPus,
                                             ),
@@ -634,7 +646,9 @@ class BScanInputPage extends GetView<BScanInputController> {
                                             CMEDButtonYesNo(
                                                 (data) {
                                                   controller.bsaRednessTtLastTwoWeeks = data;
-                                                  controller.nextPageSection();
+                                                  Future.delayed(const Duration(milliseconds: 150), () async {
+                                                    controller.nextPageSection();
+                                                  });
                                                 },
                                                 selectedValue: controller.bsaRednessTtLastTwoWeeks,
                                             ),
@@ -667,7 +681,9 @@ class BScanInputPage extends GetView<BScanInputController> {
                                             CMEDButtonYesNo(
                                                 (data) {
                                                   controller.bsaLumpOrSwelling = data;
-                                                  controller.nextPageSection();
+                                                  Future.delayed(const Duration(milliseconds: 150), () async {
+                                                    controller.nextPageSection();
+                                                  });
                                                 },
                                                 selectedValue: controller.bsaLumpOrSwelling,
                                             ),

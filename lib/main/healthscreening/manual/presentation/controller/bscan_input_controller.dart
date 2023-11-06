@@ -30,7 +30,7 @@ class BScanInputController extends IBaseController {
   var lastPageSection = 11.obs;
 
   late TextEditingController dateController;
-  num? userAgeInYear;
+
   late TextEditingController ageEditTextController;
   late TextEditingController heightInFeetEditTextController;
   late TextEditingController heightInInchEditTextController;
@@ -138,10 +138,7 @@ class BScanInputController extends IBaseController {
     super.onInit();
 
     dateController = TextEditingController();
-    if(selectedUserDTO.value.loggedUserProfile?.birthday != null) {
-      userAgeInYear = AgeCalculator.age(DateTime.fromMillisecondsSinceEpoch(selectedUserDTO.value.loggedUserProfile!.birthday!)).years;
-    }
-    ageEditTextController = TextEditingController(text: userAgeInYear.toString());
+    ageEditTextController = TextEditingController(text: ageInYear.value.toString());
     heightInFeetEditTextController = TextEditingController();
     heightInInchEditTextController = TextEditingController();
     weightEditTextController = TextEditingController();
@@ -159,16 +156,16 @@ class BScanInputController extends IBaseController {
     bool rangeError = false;
     bool noSelectError = false;
     if(isValidInput()) {
-      userAgeInYear = double.parse(ageEditTextController.text);
+      ageInYear.value = int.tryParse(ageEditTextController.text)??0;
       if(selecteedMenstrualCycleYear.value == null) {
         error = true;
       } else if(selecteedMenstrualCycleYear.value == null) {
         error = true;
-      } else if(selecteedMenstrualCycleYear.value! > userAgeInYear!) {
+      } else if(selecteedMenstrualCycleYear.value! > ageInYear.value) {
         rangeError = true;
       }  else if(isMarried.value && hasChildren.value && selecteedFirstChildBornYear.value == null) {
         error = true;
-      } else if(isMarried.value && hasChildren.value && selecteedFirstChildBornYear.value! > userAgeInYear!) {
+      } else if(isMarried.value && hasChildren.value && selecteedFirstChildBornYear.value! > ageInYear.value) {
         rangeError = true;
       } else if(hasBCInFamilyMember.value && !frfMother && !frfSister && !frfDaughter && !frfMaternalAunt && !frfMaternalGrandmother && !frfPaternalAunt && !frfPaternalGrandmother) {
         noSelectError = true;

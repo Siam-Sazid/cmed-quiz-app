@@ -83,6 +83,7 @@ import '../main/healthscreening/manual/binding/blood_glucose_select_time_period_
 import '../main/healthscreening/manual/binding/bmi_input_binding.dart';
 import '../main/healthscreening/manual/binding/bp_input_binding.dart';
 import '../main/healthscreening/manual/binding/bscan_input_binding.dart';
+import '../main/healthscreening/manual/binding/measurement_selected_options_binding.dart';
 import '../main/healthscreening/manual/binding/oxygen_saturation_input_binding.dart';
 import '../main/healthscreening/manual/binding/screening_report_home_binding.dart';
 import '../main/healthscreening/manual/binding/temp_input_binding.dart';
@@ -192,6 +193,7 @@ class AppRoutes {
         page: () => ScreeningReportHomePage()));
     list.add(GetPage(
         name: MeasurementSelectedOptionsPage.PATH,
+        binding: MeasurementSelectedOptionsBinding(),
         page: () => MeasurementSelectedOptionsPage()));
     list.add(GetPage(
         name: MeasurementSelectedOptionsDevicePage.PATH,
