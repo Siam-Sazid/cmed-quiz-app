@@ -7,6 +7,7 @@ import '../controller/measurement_selected_options_controller.dart';
 import 'blood_glucose_select_time_period_page.dart';
 import 'bmi_input_page.dart';
 import 'bp_input_page.dart';
+import 'gmp_input_page.dart';
 import 'item_measurement_card.dart';
 import 'oxygen_saturation_input_page.dart';
 
@@ -73,6 +74,12 @@ class MeasurementSelectedOptionsPage
                           // debugPrint("ItemHealthRecordHome click"),
                           Get.toNamed(BmiInputPage.PATH),
                         }),
+                ItemMeasurementCard(
+                    'label_gmp'.tr, "assets/images/measurement/gmp.svg",
+                    onClickAction: () => {
+                      // debugPrint("ItemHealthRecordHome click"),
+                      Get.toNamed(GmpInputPage.PATH),
+                    }),
               ],
             ),
           ],

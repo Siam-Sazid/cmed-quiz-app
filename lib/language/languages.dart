@@ -531,6 +531,7 @@ class Languages extends Translations {
           'label_error' : 'Error',
           'label_bluetooth_error' : 'Bluetooth error. Please Check your bluetooth.',
 
+          'label_gmp': 'GMP',
         },
         'bn_BD': {
           'greeting': 'হ্যালো',
@@ -1063,6 +1064,8 @@ class Languages extends Translations {
           'desc_glucometer_step_3' : 'Insert blood sample into the test strip properly.',
           'label_error' : 'Error',
           'label_bluetooth_error' : 'Bluetooth error. Please Check your bluetooth.',
+
+          'label_gmp': 'গিএমপি',
         },
       };
 }

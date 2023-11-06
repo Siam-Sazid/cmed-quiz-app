@@ -87,9 +87,9 @@ class BmiInputPage extends GetView<BmiInputController> {
                                       return Text(
                                           controller.heightUnit.value ==
                                                   BmiUnit.FEET_INCH.name
-                                              ? 'title_measurement_in_feet_inch'
+                                              ? 'title_measurement_centimeter'
                                                   .tr
-                                              : 'title_measurement_centimeter'.tr,
+                                              : 'title_measurement_in_feet_inch'.tr,
                                           style: const TextStyle(
                                               color: CMEDColor.blackColor,
                                               fontSize: 14,
@@ -161,11 +161,7 @@ class BmiInputPage extends GetView<BmiInputController> {
                                             flex: 1,
                                             child: Text(
                                                 'label_input_height_feet'.tr,
-                                                style: const TextStyle(
-                                                    color: CMEDColor.blackColor,
-                                                    fontSize: 14,
-                                                    fontWeight:
-                                                        FontWeight.bold))),
+                                                style: CMEDTextUtils.inputTextLabelStyle)),
                                         const SizedBox(
                                           width: 4,
                                         ),
@@ -173,11 +169,7 @@ class BmiInputPage extends GetView<BmiInputController> {
                                             flex: 1,
                                             child: Text(
                                                 'label_input_height_inch'.tr,
-                                                style: const TextStyle(
-                                                    color: CMEDColor.blackColor,
-                                                    fontSize: 14,
-                                                    fontWeight:
-                                                        FontWeight.bold))),
+                                                style: CMEDTextUtils.inputTextLabelStyle)),
                                       ],
                                     ),
                                     const SizedBox(
@@ -241,8 +233,8 @@ class BmiInputPage extends GetView<BmiInputController> {
                                             child: Text(
                                               controller.weightUnit.value ==
                                                       BmiUnit.KG.name
-                                                  ? 'title_measurement_in_kg'.tr
-                                                  : 'title_measurement_in_lb'.tr,
+                                                  ? 'title_measurement_in_lb'.tr
+                                                  : 'title_measurement_in_kg'.tr,
                                               style: const TextStyle(
                                                   color: CMEDColor.blackColor,
                                                   fontSize: 14,

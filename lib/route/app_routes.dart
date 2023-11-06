@@ -81,6 +81,7 @@ import '../main/healthscreening/manual/binding/blood_glucose_input_binding.dart'
 import '../main/healthscreening/manual/binding/blood_glucose_select_time_period_binding.dart';
 import '../main/healthscreening/manual/binding/bmi_input_binding.dart';
 import '../main/healthscreening/manual/binding/bp_input_binding.dart';
+import '../main/healthscreening/manual/binding/gmp_input_binding.dart';
 import '../main/healthscreening/manual/binding/oxygen_saturation_input_binding.dart';
 import '../main/healthscreening/manual/binding/screening_report_home_binding.dart';
 import '../main/healthscreening/manual/binding/temp_input_binding.dart';
@@ -88,6 +89,7 @@ import '../main/healthscreening/manual/presentation/view/blood_glucose_input_pag
 import '../main/healthscreening/manual/presentation/view/blood_glucose_select_time_period_page.dart';
 import '../main/healthscreening/manual/presentation/view/bmi_input_page.dart';
 import '../main/healthscreening/manual/presentation/view/bp_input_page.dart';
+import '../main/healthscreening/manual/presentation/view/gmp_input_page.dart';
 import '../main/healthscreening/manual/presentation/view/measurement_selected_options_device_page.dart';
 import '../main/healthscreening/manual/presentation/view/measurement_selected_options_page.dart';
 import '../main/healthscreening/manual/presentation/view/oxygen_saturation_input_page.dart';
@@ -246,6 +248,10 @@ class AppRoutes {
         name: BmiInputPage.PATH,
         binding: BmiInputBinding(),
         page: () => BmiInputPage()));
+    list.add(GetPage(
+        name: GmpInputPage.PATH,
+        binding: GmpInputBinding(),
+        page: () => GmpInputPage()));
     list.add(GetPage(
         name: MeasurementResultPage.PATH, page: () => MeasurementResultPage()));
     list.add(GetPage(name: SearchHomePage.PATH, page: () => SearchHomePage()));

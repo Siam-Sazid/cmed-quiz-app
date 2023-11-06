@@ -753,7 +753,32 @@ enum BmiAttribute {
   }
 }
 
+enum GmpAttribute {
+  HFA_HEIGHT("Height", "উচ্চতা"),
+  WFA_WEIGHT("Weight", "ওজন");
+
+  const GmpAttribute(this.displayNameEn, this.displayNameBn);
+
+  final String displayNameEn;
+  final String displayNameBn;
+
+  static getDisplayName(BmiAttribute attribute) {
+    if (getStorage.read(PrefKey.keyIsEnglishLanguageSelected)) {
+      return attribute.displayNameEn;
+    } else {
+      return attribute.displayNameBn;
+    }
+  }
+}
+
 enum BmiUnit {
+  CENTIMETER,
+  FEET_INCH,
+  KG,
+  LB;
+}
+
+enum GmpUnit {
   CENTIMETER,
   FEET_INCH,
   KG,
