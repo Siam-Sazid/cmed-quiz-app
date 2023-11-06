@@ -8,6 +8,7 @@ import 'blood_glucose_select_time_period_page.dart';
 import 'bmi_input_page.dart';
 import 'bp_input_page.dart';
 import 'bscan_input_page.dart';
+import 'gmp_input_page.dart';
 import 'item_measurement_card.dart';
 import 'oxygen_saturation_input_page.dart';
 

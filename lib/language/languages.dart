@@ -557,6 +557,7 @@ class Languages extends Translations {
           'label_moderate_risk': 'Moderate Risk',
           'label_high_risk': 'High Risk',
           'label_very_high_risk': 'Very High Risk',
+          'label_gmp': 'GMP',
         },
         'bn_BD': {
           'greeting': 'হ্যালো',
@@ -1117,6 +1118,8 @@ class Languages extends Translations {
           'label_moderate_risk': 'মধ্যম ঝুঁকি',
           'label_high_risk': 'উচ্চ ঝুঁকি',
           'label_very_high_risk': 'অতি উচ্চ ঝুঁকি',
+
+          'label_gmp': 'গিএমপি',
         },
       };
 }
