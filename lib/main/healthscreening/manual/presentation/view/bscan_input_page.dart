@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:get/get.dart';
 import 'package:get_storage/get_storage.dart';
 
@@ -84,7 +85,7 @@ class BScanInputPage extends GetView<BScanInputController> {
                                             const SizedBox(
                                               height: 4,
                                             ),
-                                            CMEDTextField('label_age'.tr, keyboardType: const TextInputType.numberWithOptions(decimal: false, signed: false), textEditingController: controller.ageEditTextController, autovalidateMode: AutovalidateMode.onUserInteraction, onSaved: (value) {}, onValidator: (value) {
+                                            CMEDTextField('label_age'.tr, keyboardType: const TextInputType.numberWithOptions(decimal: false, signed: false), inputFormatters: [FilteringTextInputFormatter.digitsOnly], textEditingController: controller.ageEditTextController, autovalidateMode: AutovalidateMode.onUserInteraction, onSaved: (value) {}, onValidator: (value) {
                                               if (!GetUtils.isNum(value) || GetUtils.isLowerThan(double.parse(value), 1) || GetUtils.isGreaterThan(double.parse(value), 150)) {
                                                 return "${'error_message_invalid_range'.tr} (1-150)";
                                               }
@@ -102,7 +103,7 @@ class BScanInputPage extends GetView<BScanInputController> {
                                               crossAxisAlignment: CrossAxisAlignment.start,
                                               children: [
                                                 Expanded(
-                                                  child: CMEDTextField('label_height_feet'.tr, keyboardType: const TextInputType.numberWithOptions(decimal: false, signed: false), textEditingController: controller.heightInFeetEditTextController, autovalidateMode: AutovalidateMode.onUserInteraction, onSaved: (value) {}, onValidator: (value) {
+                                                  child: CMEDTextField('label_height_feet'.tr, keyboardType: const TextInputType.numberWithOptions(decimal: false, signed: false), inputFormatters: [FilteringTextInputFormatter.digitsOnly], textEditingController: controller.heightInFeetEditTextController, autovalidateMode: AutovalidateMode.onUserInteraction, onSaved: (value) {}, onValidator: (value) {
                                                     if (!GetUtils.isNum(value) || GetUtils.isLowerThan(double.parse(value), 0) || GetUtils.isGreaterThan(double.parse(value), 7)) {
                                                       return "${'error_message_invalid_range'.tr} (0-7)";
                                                     }
@@ -113,7 +114,7 @@ class BScanInputPage extends GetView<BScanInputController> {
                                                   width: 8,
                                                 ),
                                                 Expanded(
-                                                  child: CMEDTextField('label_height_inch'.tr, keyboardType: const TextInputType.numberWithOptions(decimal: false, signed: false), textEditingController: controller.heightInInchEditTextController, autovalidateMode: AutovalidateMode.onUserInteraction, onSaved: (value) {}, onValidator: (value) {
+                                                  child: CMEDTextField('label_height_inch'.tr, keyboardType: const TextInputType.numberWithOptions(decimal: false, signed: false), inputFormatters: [FilteringTextInputFormatter.digitsOnly], textEditingController: controller.heightInInchEditTextController, autovalidateMode: AutovalidateMode.onUserInteraction, onSaved: (value) {}, onValidator: (value) {
                                                     if (!GetUtils.isNum(value) || GetUtils.isLowerThan(double.parse(value), 0) || GetUtils.isGreaterThan(double.parse(value), 11.99)) {
                                                       return "${'error_message_invalid_range'.tr} (0-11.99)";
                                                     }
@@ -122,7 +123,7 @@ class BScanInputPage extends GetView<BScanInputController> {
                                                 ),
                                               ],
                                             ),
-                                            CMEDTextField('label_weight'.tr, keyboardType: const TextInputType.numberWithOptions(decimal: false, signed: false), textEditingController: controller.weightEditTextController, autovalidateMode: AutovalidateMode.onUserInteraction, onSaved: (value) {}, onValidator: (value) {
+                                            CMEDTextField('label_weight'.tr, keyboardType: const TextInputType.numberWithOptions(decimal: false, signed: false), inputFormatters: [FilteringTextInputFormatter.allow(RegExp(r'^\d+\.?\d{0,2}'))], textEditingController: controller.weightEditTextController, autovalidateMode: AutovalidateMode.onUserInteraction, onSaved: (value) {}, onValidator: (value) {
                                               if (!GetUtils.isNum(value) || GetUtils.isLowerThan(double.parse(value), 0.5) || GetUtils.isGreaterThan(double.parse(value), 500)) {
                                                 return "${'error_message_invalid_range'.tr} (0.5-500)";
                                               }
@@ -435,7 +436,9 @@ class BScanInputPage extends GetView<BScanInputController> {
                                             CMEDButtonYesNo(
                                                 (data) {
                                                   controller.bsaDiscomfortorArmpit = data;
-                                                  controller.nextPageSection();
+                                                  Future.delayed(const Duration(milliseconds: 150), () async {
+                                                    controller.nextPageSection();
+                                                  });
                                                 },
                                                 selectedValue: controller.bsaDiscomfortorArmpit,
                                             ),
@@ -469,7 +472,9 @@ class BScanInputPage extends GetView<BScanInputController> {
                                             CMEDButtonYesNo(
                                                 (data) {
                                                   controller.bsaAbnormalSizeOrChangeShape = data;
-                                                  controller.nextPageSection();
+                                                  Future.delayed(const Duration(milliseconds: 150), () async {
+                                                    controller.nextPageSection();
+                                                  });
                                                 },
                                                 selectedValue: controller.bsaAbnormalSizeOrChangeShape,
                                             ),
@@ -502,7 +507,9 @@ class BScanInputPage extends GetView<BScanInputController> {
                                             CMEDButtonYesNo(
                                                 (data) {
                                                   controller.bsaDimpledOrNippleLikeAnOrange = data;
-                                                  controller.nextPageSection();
+                                                  Future.delayed(const Duration(milliseconds: 150), () async {
+                                                    controller.nextPageSection();
+                                                  });
                                                 },
                                                 selectedValue: controller.bsaDimpledOrNippleLikeAnOrange,
                                             ),
@@ -535,7 +542,9 @@ class BScanInputPage extends GetView<BScanInputController> {
                                             CMEDButtonYesNo(
                                                 (data) {
                                                   controller.bsaWoundOrUlcerNippleForTwoMonth = data;
-                                                  controller.nextPageSection();
+                                                  Future.delayed(const Duration(milliseconds: 150), () async {
+                                                    controller.nextPageSection();
+                                                  });
                                                 },
                                                 selectedValue: controller.bsaWoundOrUlcerNippleForTwoMonth,
                                             ),
@@ -568,7 +577,9 @@ class BScanInputPage extends GetView<BScanInputController> {
                                             CMEDButtonYesNo(
                                                 (data) {
                                                   controller.bsaNippleTurnedInwardsNotOutwards = data;
-                                                  controller.nextPageSection();
+                                                  Future.delayed(const Duration(milliseconds: 150), () async {
+                                                    controller.nextPageSection();
+                                                  });
                                                 },
                                                 selectedValue: controller.bsaNippleTurnedInwardsNotOutwards,
                                             ),
@@ -601,7 +612,9 @@ class BScanInputPage extends GetView<BScanInputController> {
                                             CMEDButtonYesNo(
                                                 (data) {
                                                   controller.bsaDischargeFromNippleAsBloodOrPus = data;
-                                                  controller.nextPageSection();
+                                                  Future.delayed(const Duration(milliseconds: 150), () async {
+                                                    controller.nextPageSection();
+                                                  });
                                                 },
                                                 selectedValue: controller.bsaDischargeFromNippleAsBloodOrPus,
                                             ),
@@ -634,7 +647,9 @@ class BScanInputPage extends GetView<BScanInputController> {
                                             CMEDButtonYesNo(
                                                 (data) {
                                                   controller.bsaRednessTtLastTwoWeeks = data;
-                                                  controller.nextPageSection();
+                                                  Future.delayed(const Duration(milliseconds: 150), () async {
+                                                    controller.nextPageSection();
+                                                  });
                                                 },
                                                 selectedValue: controller.bsaRednessTtLastTwoWeeks,
                                             ),
@@ -667,7 +682,9 @@ class BScanInputPage extends GetView<BScanInputController> {
                                             CMEDButtonYesNo(
                                                 (data) {
                                                   controller.bsaLumpOrSwelling = data;
-                                                  controller.nextPageSection();
+                                                  Future.delayed(const Duration(milliseconds: 150), () async {
+                                                    controller.nextPageSection();
+                                                  });
                                                 },
                                                 selectedValue: controller.bsaLumpOrSwelling,
                                             ),

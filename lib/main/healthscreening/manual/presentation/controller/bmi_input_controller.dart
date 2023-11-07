@@ -227,14 +227,18 @@ class BmiInputController extends IBaseController {
   toggleWeightUnit() {
     if (weightUnit.value == BmiUnit.KG.name) {
       weightUnit.value = BmiUnit.LB.name;
-      var value = double.parse(weightEditTextController.value.text) * 2.205;
-      weightEditTextController.text =
-          value.toStringAsFixed(value.truncateToDouble() == value ? 0 : 2);
+      if(weightEditTextController.text.isNotEmpty) {
+        var value = double.parse(weightEditTextController.value.text) * 2.205;
+        weightEditTextController.text =
+            value.toStringAsFixed(value.truncateToDouble() == value ? 0 : 2);
+      }
     } else {
       var value = getWeightInKg();
       weightUnit.value = BmiUnit.KG.name;
-      weightEditTextController.text =
-          value.toStringAsFixed(value.truncateToDouble() == value ? 0 : 2);
+      if(weightEditTextController.text.isNotEmpty) {
+        weightEditTextController.text =
+            value.toStringAsFixed(value.truncateToDouble() == value ? 0 : 2);
+      }
     }
   }
 
