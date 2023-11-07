@@ -41,8 +41,9 @@ abstract class IBaseController extends GetxController {
         }
       });
       if(selectedUserDTO.value.loggedUserProfile?.birthday != null) {
-        ageInYear.value = AgeCalculator.age(DateTime.fromMillisecondsSinceEpoch(selectedUserDTO.value.loggedUserProfile!.birthday!)).years;
-        ageInMonth.value = AgeCalculator.age(DateTime.fromMillisecondsSinceEpoch(selectedUserDTO.value.loggedUserProfile!.birthday!)).months;
+        var ageCalculator = AgeCalculator.age(DateTime.fromMillisecondsSinceEpoch(selectedUserDTO.value.loggedUserProfile!.birthday!));
+        ageInYear.value = ageCalculator.years;
+        ageInMonth.value = ageCalculator.years*12 + ageCalculator.months;
       }
       genderDto.value = selectedUserDTO.value.loggedUserProfile!.genderDTO??MasterDataDTO();
     } else {

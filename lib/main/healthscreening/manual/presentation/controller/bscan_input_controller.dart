@@ -30,7 +30,6 @@ class BScanInputController extends IBaseController {
   var lastPageSection = 11.obs;
 
   late TextEditingController dateController;
-
   late TextEditingController ageEditTextController;
   late TextEditingController heightInFeetEditTextController;
   late TextEditingController heightInInchEditTextController;

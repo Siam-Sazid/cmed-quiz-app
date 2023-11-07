@@ -2,6 +2,7 @@ import 'package:cmed_user_app_flutter/main/healthscreening/auto/presentation/vie
 import 'package:cmed_user_app_flutter/main/healthscreening/auto/presentation/view/bmi_height_input_page.dart';
 import 'package:cmed_user_app_flutter/main/healthscreening/auto/presentation/view/bp_device_connection_page.dart';
 import 'package:cmed_user_app_flutter/main/healthscreening/auto/presentation/view/oxygen_saturation_device_connection_page.dart';
+import 'package:cmed_user_app_flutter/main/healthscreening/manual/presentation/controller/measurement_selected_options_device_controller.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
@@ -10,7 +11,7 @@ import '../../../auto/presentation/view/ecg_device_connection_page.dart';
 import 'item_measurement_card.dart';
 
 class MeasurementSelectedOptionsDevicePage
-    extends GetView<MeasurementSelectedOptionsDevicePage> {
+    extends GetView<MeasurementSelectedOptionsDeviceController> {
   static String PATH = '/measurement_selected_options_device_page';
 
   const MeasurementSelectedOptionsDevicePage({super.key});
@@ -33,6 +34,7 @@ class MeasurementSelectedOptionsDevicePage
                 crossAxisCount: 3,
               ),
               children: [
+                if(controller.ageInMonth.value >= 12)
                 ItemMeasurementCard(
                   'label_blood_pressure'.tr,
                   "assets/images/measurement/bp.svg",
@@ -41,7 +43,8 @@ class MeasurementSelectedOptionsDevicePage
                     Get.toNamed(BpDeviceConnectionPage.PATH),
                   },
                 ),
-                if (GetPlatform.isAndroid)
+
+                if (GetPlatform.isAndroid && controller.ageInMonth.value >= 12)
                   ItemMeasurementCard(
                     'label_blood_glucose'.tr,
                     "assets/images/measurement/glucose.svg",
@@ -50,6 +53,7 @@ class MeasurementSelectedOptionsDevicePage
                       // debugPrint("ItemHealthRecordHome click"),
                     },
                   ),
+
                 if (GetPlatform.isAndroid)
                   ItemMeasurementCard(
                     'label_oxygen_saturation'.tr,
@@ -59,7 +63,7 @@ class MeasurementSelectedOptionsDevicePage
                       // debugPrint("ItemHealthRecordHome click"),
                     },
                   ),
-                if (GetPlatform.isAndroid)
+                if (GetPlatform.isAndroid && controller.ageInMonth.value >= 24)
                   ItemMeasurementCard('label_body_mass_index'.tr,
                       "assets/images/measurement/bmi.svg",
                       onClickAction: () => {

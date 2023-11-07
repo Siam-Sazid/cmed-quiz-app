@@ -758,8 +758,8 @@ enum BmiAttribute {
 }
 
 enum GmpAttribute {
-  HFA_HEIGHT("Height", "উচ্চতা"),
-  WFA_WEIGHT("Weight", "ওজন");
+  HEIGHT("Height", "উচ্চতা"),
+  WEIGHT("Weight", "ওজন");
 
   const GmpAttribute(this.displayNameEn, this.displayNameBn);
 

@@ -34,9 +34,8 @@ class MeasurementSelectedOptionsPage
                 crossAxisCount: 3,
               ),
               children: [
-                Visibility(
-                  visible: controller.ageInMonth.value >= 12,
-                  child: ItemMeasurementCard(
+                if(controller.ageInMonth.value >= 12)
+                  ItemMeasurementCard(
                     'label_blood_pressure'.tr,
                     "assets/images/measurement/bp.svg",
                     onClickAction: () => {
@@ -44,10 +43,9 @@ class MeasurementSelectedOptionsPage
                       Get.toNamed(BpInputPage.PATH),
                     },
                   ),
-                ),
-                Visibility(
-                  visible: controller.ageInMonth.value >= 12,
-                  child: ItemMeasurementCard(
+
+                if(controller.ageInMonth.value >= 12)
+                  ItemMeasurementCard(
                     'label_blood_glucose'.tr,
                     "assets/images/measurement/glucose.svg",
                     onClickAction: () => {
@@ -55,47 +53,50 @@ class MeasurementSelectedOptionsPage
                       Get.toNamed(BloodGlucoseSelectTimePeriodPage.PATH),
                     },
                   ),
+
+                ItemMeasurementCard(
+                  'label_oxygen_saturation'.tr,
+                  "assets/images/measurement/oxygen.svg",
+                  onClickAction: () => {
+                    // debugPrint("ItemHealthRecordHome click"),
+                    Get.toNamed(OxygenSaturationInputPage.PATH),
+                  },
                 ),
-                Visibility(
-                  visible: true,
-                  child: ItemMeasurementCard(
-                    'label_oxygen_saturation'.tr,
-                    "assets/images/measurement/oxygen.svg",
-                    onClickAction: () => {
-                      // debugPrint("ItemHealthRecordHome click"),
-                      Get.toNamed(OxygenSaturationInputPage.PATH),
-                    },
-                  ),
+
+                ItemMeasurementCard(
+                  'label_body_temp'.tr,
+                  "assets/images/measurement/temp.svg",
+                  onClickAction: () => {
+                    // debugPrint("ItemHealthRecordHome click"),
+                    Get.toNamed(TempInputPage.PATH),
+                  },
                 ),
-                Visibility(
-                  visible: true,
-                  child: ItemMeasurementCard(
-                    'label_body_temp'.tr,
-                    "assets/images/measurement/temp.svg",
-                    onClickAction: () => {
-                      // debugPrint("ItemHealthRecordHome click"),
-                      Get.toNamed(TempInputPage.PATH),
-                    },
-                  ),
-                ),
-                Visibility(
-                  visible: controller.ageInMonth.value >= 24,
-                  child: ItemMeasurementCard(
+
+                if(controller.ageInMonth.value >= 24)
+                  ItemMeasurementCard(
                       'label_body_mass_index'.tr, "assets/images/measurement/bmi.svg",
                       onClickAction: () => {
-                            // debugPrint("ItemHealthRecordHome click"),
-                            Get.toNamed(BmiInputPage.PATH),
-                          }),
-                ),
-                Visibility(
-                  visible: controller.genderDto.value.value == 2 && controller.ageInYear.value >= 15,
-                  child: ItemMeasurementCard(
+                          // debugPrint("ItemHealthRecordHome click"),
+                          Get.toNamed(BmiInputPage.PATH),
+                      }
+                  ),
+
+                if(controller.genderDto.value.value == 2 && controller.ageInYear.value >= 15)
+                  ItemMeasurementCard(
                       'label_breast_cancer'.tr, "assets/images/measurement/bscan.svg",
                       onClickAction: () => {
                         // debugPrint("ItemHealthRecordHome click"),
                         Get.toNamed(BScanInputPage.PATH),
-                      }),
-                ),
+                      }
+                  ),
+                //if(controller.ageInMonth.value <= 60)
+                //   ItemMeasurementCard(
+                //       'label_gmp'.tr, "assets/images/measurement/gmp.svg",
+                //       onClickAction: () => {
+                //         // debugPrint("ItemHealthRecordHome click"),
+                //         Get.toNamed(GmpInputPage.PATH),
+                //       }
+                //   ),
               ],
             ),
           ],

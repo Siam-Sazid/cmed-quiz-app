@@ -1,7 +1,3 @@
-import 'package:get/get.dart';
-
 import '../../../../../base/base_controller.dart';
 
-class MeasurementSelectedOptionsController extends IBaseController {
-
-}
+class MeasurementSelectedOptionsController extends IBaseController {}

@@ -71,10 +71,12 @@ import '../main/healthrecord/bindings/health_record_home_binding.dart';
 import '../main/healthrecord/bindings/lab_report_list_binding.dart';
 import '../main/healthrecord/bindings/my_health_details_binding.dart';
 import '../main/healthrecord/bindings/screening_report_ecg_details_binding.dart';
+import '../main/healthrecord/bindings/screening_report_gmp_details_binding.dart';
 import '../main/healthrecord/presentation/view/my_health_details.dart';
 import '../main/healthrecord/presentation/view/prescription_details.dart';
 import '../main/healthrecord/presentation/view/prescription_list.dart';
 import '../main/healthrecord/presentation/view/screening_report_ecg_details.dart';
+import '../main/healthrecord/presentation/view/screening_report_gmp_details.dart';
 import '../main/healthrecord/presentation/view/screening_report_list.dart';
 import '../main/healthrecord/presentation/view/screening_report_result_details.dart';
 import '../main/healthscreening/auto/presentation/view/bmi_height_input_page.dart';
@@ -85,6 +87,7 @@ import '../main/healthscreening/manual/binding/bp_input_binding.dart';
 import '../main/healthscreening/manual/binding/bscan_input_binding.dart';
 import '../main/healthscreening/manual/binding/measurement_selected_options_binding.dart';
 import '../main/healthscreening/manual/binding/gmp_input_binding.dart';
+import '../main/healthscreening/manual/binding/measurement_selected_options_device_binding.dart';
 import '../main/healthscreening/manual/binding/oxygen_saturation_input_binding.dart';
 import '../main/healthscreening/manual/binding/screening_report_home_binding.dart';
 import '../main/healthscreening/manual/binding/temp_input_binding.dart';
@@ -92,6 +95,7 @@ import '../main/healthscreening/manual/presentation/view/blood_glucose_input_pag
 import '../main/healthscreening/manual/presentation/view/blood_glucose_select_time_period_page.dart';
 import '../main/healthscreening/manual/presentation/view/bmi_input_page.dart';
 import '../main/healthscreening/manual/presentation/view/bp_input_page.dart';
+import '../main/healthscreening/manual/presentation/view/gmp_input_page.dart';
 import '../main/healthscreening/manual/presentation/view/measurement_selected_options_device_page.dart';
 import '../main/healthscreening/manual/presentation/view/measurement_selected_options_page.dart';
 import '../main/healthscreening/manual/presentation/view/oxygen_saturation_input_page.dart';
@@ -154,7 +158,7 @@ class AppRoutes {
     list.add(GetPage(name: EditFamilyMemberPage.PATH, binding: EditFamilyMemberBinding(), page: () => EditFamilyMemberPage()));
     list.add(GetPage(name: ScreeningReportHomePage.PATH, binding: ScreeningReportHomeBinding(), page: () => ScreeningReportHomePage()));
     list.add(GetPage(name: MeasurementSelectedOptionsPage.PATH, binding: MeasurementSelectedOptionsBinding(), page: () => MeasurementSelectedOptionsPage()));
-    list.add(GetPage(name: MeasurementSelectedOptionsDevicePage.PATH, page: () => MeasurementSelectedOptionsDevicePage()));
+    list.add(GetPage(name: MeasurementSelectedOptionsDevicePage.PATH, binding: MeasurementSelectedOptionsDeviceBinding(), page: () => MeasurementSelectedOptionsDevicePage()));
     list.add(GetPage(name: BpDeviceConnectionPage.PATH, binding: BpDeviceConnectionBinding(), page: () => BpDeviceConnectionPage()));
     list.add(GetPage(name: EcgDeviceConnectionPage.PATH, binding: EcgDeviceConnectionBinding(), page: () => EcgDeviceConnectionPage()));
     list.add(GetPage(name: BmiHeightInputPage.PATH, binding: BMIAutoInputBinding(), page: () => BmiHeightInputPage()));
@@ -184,6 +188,7 @@ class AppRoutes {
 
     list.add(GetPage(name: ScreeningReportList.PATH, binding: ScreeningReportListBinding(), page: () => ScreeningReportList()));
     list.add(GetPage(name: ScreeningReportDetails.PATH, binding: ScreeningReportDetailsBinding(), page: () => ScreeningReportDetails()));
+    list.add(GetPage(name: ScreeningReportGmpDetails.PATH, binding: ScreeningReportGmpDetailsBinding(), page: () => ScreeningReportGmpDetails()));
     list.add(GetPage(name: ScreeningReportECGDetails.PATH, binding: ScreeningReportECGDetailsBinding(), page: () => ScreeningReportECGDetails()));
     list.add(GetPage(name: ScreeningReportResultDetails.PATH, binding: ScreeningReportDetailsBinding(), page: () => ScreeningReportResultDetails()));
 

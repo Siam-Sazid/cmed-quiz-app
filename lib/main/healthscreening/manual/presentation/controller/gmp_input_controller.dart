@@ -1,6 +1,7 @@
 import 'package:cmed_user_app_flutter/main/useractivity/domain/data/user_activity_repository.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
+import 'package:logger/logger.dart';
 
 import '../../../../../api/all_url.dart';
 import '../../../../../base/base_controller.dart';
@@ -35,7 +36,8 @@ class GmpInputController extends IBaseController {
   var weightUnit = GmpUnit.KG.name.obs;
   var heightUnit = GmpUnit.FEET_INCH.name.obs;
 
-  var screeningReport = MeasurementDTO().obs;
+  var screeningReportHfa = MeasurementDTO().obs;
+  var screeningReportWfa = MeasurementDTO().obs;
   var userProfile = UserProfile().obs;
 
   @override
@@ -151,10 +153,11 @@ class GmpInputController extends IBaseController {
         measurementTypeCodeId: MeasurementType.BMI.value,
         measuredAt: dateController.text.isNotEmpty ? int.parse(dateController.text) : DateTime.now().millisecondsSinceEpoch,
         inputs: {
-          GmpAttribute.HFA_HEIGHT.name: getHeightInCentimeter(),
-          GmpAttribute.WFA_WEIGHT.name: getWeightInKg(),
+          GmpAttribute.HEIGHT.name: getHeightInCentimeter(),
+          GmpAttribute.WEIGHT.name: getWeightInKg(),
         });
 
+    Logger().e(measurement.toJson());
     repository
         .sendData(AllUrl.addMeasurementUrl(), (measurement).toJson())
         .then((value) {
@@ -162,7 +165,8 @@ class GmpInputController extends IBaseController {
       isLoading.value = false;
 
       if (value != null) {
-        screeningReport.value = value;
+        screeningReportHfa.value = value;
+        screeningReportWfa.value = value;
         isSuccess.value = true;
 
         updateProfile();

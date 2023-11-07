@@ -11,6 +11,7 @@ import '../../../../../widget/cmed_header_with_back.dart';
 import '../../../../../widget/cmed_text_field.dart';
 import '../../../../../widget/cmed_white_elevated_button.dart';
 import '../../../../../widget/dialog/cmed_dialog.dart';
+import '../../../../healthrecord/presentation/view/screening_report_gmp_details.dart';
 import '../../../../healthrecord/presentation/view/screening_report_result_details.dart';
 import '../controller/gmp_input_controller.dart';
 
@@ -32,10 +33,7 @@ class GmpInputPage extends GetView<GmpInputController> {
               child: Column(
                 children: [
                   CMEDHeaderWithBack(
-                    'label_gmp'.tr,
-                    onClickAction: () => {
-                      debugPrint("Family member  from  Blood Pressure"),
-                    },
+                    'label_gmp'.tr
                   ),
                   const SizedBox(
                     height: 12,
@@ -279,7 +277,7 @@ class GmpInputPage extends GetView<GmpInputController> {
                                             ? 'input_hint_kg'.tr
                                             : 'input_hint_lb'.tr,
                                         keyboardType: const TextInputType.numberWithOptions(decimal: true),
-                                        inputFormatters: <TextInputFormatter>[FilteringTextInputFormatter.allow(RegExp(r'^\d+\.?\d{0,2}'))],
+                                        inputFormatters: [FilteringTextInputFormatter.allow(RegExp(r'^\d+\.?\d{0,2}'))],
                                         textEditingController: controller.weightEditTextController,
                                         onSaved: (value) {},
                                         onValidator: (value) {
@@ -321,11 +319,15 @@ class GmpInputPage extends GetView<GmpInputController> {
                         if (controller.isSuccess.value) {
                           controller.isSuccess.value = false;
                           Future.delayed(Duration.zero, () async {
-                            Get.offNamed(ScreeningReportResultDetails.PATH,
+                            Get.offNamed(ScreeningReportGmpDetails.PATH,
                                 arguments: [
                                   {
                                     "screeningReport":
-                                    controller.screeningReport.value
+                                    controller.screeningReportHfa.value
+                                  },
+                                  {
+                                    "screeningReport":
+                                    controller.screeningReportWfa.value
                                   }
                                 ]);
                           });
