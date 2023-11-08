@@ -1,3 +1,5 @@
+import 'dart:convert';
+import 'package:http/http.dart' as http;
 import 'package:cmed_user_app_flutter/api/all_url.dart';
 import 'package:cmed_user_app_flutter/data/api_data_provider.dart';
 import 'package:cmed_user_app_flutter/main/auth/login/domain/dto/login_response_dto.dart';
@@ -5,6 +7,7 @@ import 'package:cmed_user_app_flutter/main/auth/login/domain/dto/user_profile_dt
 import 'package:cmed_user_app_flutter/prefkey/pref_key.dart';
 import 'package:get/get.dart';
 import 'package:jwt_decode/jwt_decode.dart';
+import 'package:logger/logger.dart';
 import '../domain/dto/user_dto.dart';
 
 class LoginDataProvider extends IRemoteDataProvider {
@@ -26,7 +29,7 @@ class LoginDataProvider extends IRemoteDataProvider {
       final Response<UserProfile>? profileResponse = await getDataWithAuthorization<UserProfile>(AllUrl.getCustomProfileByUserIdUrl(loggedUserDTO.id));
       response.body?.loggedUserProfile = profileResponse?.body;
     }
-   return response;
+    return response;
   }
 
   @override

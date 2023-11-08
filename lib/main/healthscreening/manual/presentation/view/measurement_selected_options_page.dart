@@ -81,7 +81,7 @@ class MeasurementSelectedOptionsPage
                       }
                   ),
 
-                if(controller.genderDto.value.value == 2 && controller.ageInYear.value >= 15)
+                if(controller.isGenderFemale.value && controller.ageInYear.value >= 15)
                   ItemMeasurementCard(
                       'label_breast_cancer'.tr, "assets/images/measurement/bscan.svg",
                       onClickAction: () => {

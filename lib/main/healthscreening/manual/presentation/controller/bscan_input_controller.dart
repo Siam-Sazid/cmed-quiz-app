@@ -25,7 +25,6 @@ class BScanInputController extends IBaseController {
 
   final GlobalKey<FormState> screeningReportFormKey = GlobalKey<FormState>();
   var screeningReport = MeasurementDTO().obs;
-  var isSubmitPressed = false.obs;
   var pageSection = 1.obs;
   var lastPageSection = 11.obs;
 
@@ -34,15 +33,16 @@ class BScanInputController extends IBaseController {
   late TextEditingController heightInFeetEditTextController;
   late TextEditingController heightInInchEditTextController;
   late TextEditingController weightEditTextController;
+
   var selecteedMenstrualCycleYear = MasterDataDTO();
-  var isMarried = false.obs;
+  var isMarried = RxnBool();
   var prfMarried = false;
-  var hasChildren = false.obs;
+  var hasChildren = RxnBool();
   var prfHaveChildren = false;
   var selecteedFirstChildBornYear = MasterDataDTO();
-  var prfChildBreastFeed = false;
-  var hasBCInFamilyMember = false.obs;
-  var prfBreastDisease = false;
+  bool? prfChildBreastFeed;
+  var hasBCInFamilyMember = RxnBool();
+  bool? prfBreastDisease;
   var bcInFamilly = false;
   var frfMother = false;
   var frfSister = false;
@@ -138,10 +138,15 @@ class BScanInputController extends IBaseController {
 
     dateController = TextEditingController();
     ageEditTextController = TextEditingController(text: ageInYear.value.toString());
+    weightEditTextController = TextEditingController();
     heightInFeetEditTextController = TextEditingController();
     heightInInchEditTextController = TextEditingController();
-    weightEditTextController = TextEditingController();
 
+    var height = selectedUserDTO.value.loggedUserProfile?.height;
+    if(height != null) {
+      heightInFeetEditTextController.text = Utils.getFeetFromCentimeter(selectedUserDTO.value.loggedUserProfile?.height).toString();
+      heightInInchEditTextController.text = Utils.getInchFromCentimeter(selectedUserDTO.value.loggedUserProfile?.height).toStringAsFixed(1);
+    }
   }
 
   bool isValidInput() {
@@ -150,36 +155,58 @@ class BScanInputController extends IBaseController {
 
 
   nextPageSection() {
-    isSubmitPressed.value = true;
     bool error = false;
     bool rangeError = false;
     bool noSelectError = false;
+    bool notValid = false;
+
     if(isValidInput()) {
       ageInYear.value = int.tryParse(ageEditTextController.text)??0;
-      if(selecteedMenstrualCycleYear.value == null) {
-        error = true;
-      } else if(selecteedMenstrualCycleYear.value == null) {
-        error = true;
-      } else if(selecteedMenstrualCycleYear.value! > ageInYear.value) {
-        rangeError = true;
-      }  else if(isMarried.value && hasChildren.value && selecteedFirstChildBornYear.value == null) {
-        error = true;
-      } else if(isMarried.value && hasChildren.value && selecteedFirstChildBornYear.value! > ageInYear.value) {
-        rangeError = true;
-      } else if(hasBCInFamilyMember.value && !frfMother && !frfSister && !frfDaughter && !frfMaternalAunt && !frfMaternalGrandmother && !frfPaternalAunt && !frfPaternalGrandmother) {
-        noSelectError = true;
+      //page section 1
+      if(pageSection.value == 1) {
+        if(selecteedMenstrualCycleYear.value == null) {
+          error = true;
+          CMEDToastUtils.showErrorToast('label_bscan_menstrual_period_age'.tr );
+        } else if(selecteedMenstrualCycleYear.value! > ageInYear.value) {
+          rangeError = true;
+          CMEDToastUtils.showErrorToast('label_bscan_menstrual_period_age'.tr );
+        } else if(isMarried.value == null) {
+          noSelectError = true;
+          CMEDToastUtils.showErrorToast('label_bscan_prf_married'.tr );
+        } else if(isMarried.value! && hasChildren.value == null) {
+          noSelectError = true;
+          CMEDToastUtils.showErrorToast('label_bscan_prf_have_children'.tr );
+        } else if(isMarried.value! && hasChildren.value! && selecteedFirstChildBornYear.value == null) {
+          error = true;
+          CMEDToastUtils.showErrorToast('label_bscan_prf_first_child_birth_age'.tr );
+        } else if(isMarried.value! && hasChildren.value! && selecteedFirstChildBornYear.value! > ageInYear.value) {
+          rangeError = true;
+          CMEDToastUtils.showErrorToast('label_bscan_prf_first_child_birth_age'.tr );
+        } else if(isMarried.value! && hasChildren.value! && prfChildBreastFeed == null) {
+          noSelectError = true;
+          CMEDToastUtils.showErrorToast('label_bscan_prf_child_breastfeed'.tr );
+        } else if(prfBreastDisease == null) {
+          noSelectError = true;
+          CMEDToastUtils.showErrorToast('label_bscan_prf_breast_disease'.tr );
+        }
+      }
+      //page section 2
+      if(pageSection.value == 2) {
+        if(hasBCInFamilyMember.value == null) {
+          noSelectError = true;
+          CMEDToastUtils.showErrorToast('label_bscan_bc_in_familly'.tr );
+        } else if(hasBCInFamilyMember.value! && !frfMother && !frfSister && !frfDaughter && !frfMaternalAunt && !frfMaternalGrandmother && !frfPaternalAunt && !frfPaternalGrandmother) {
+          noSelectError = true;
+          CMEDToastUtils.showErrorToast('label_bscan_bc_in_familly'.tr );
+        }
       }
     } else {
-      error = true;
+      notValid = true;
     }
 
-    if(error) {
-      CMEDToastUtils.showErrorToast('error_massage_something_wrong'.tr);
-    } else if(rangeError){
+    if(rangeError){
       CMEDToastUtils.showErrorToast('error_message_invalid_range'.tr);
-    } else if(noSelectError){
-      CMEDToastUtils.showErrorToast('error_message_please_select'.tr);
-    } else if(pageSection.value < lastPageSection.value){
+    } else if(!error && !noSelectError && !notValid && pageSection.value < lastPageSection.value){
       pageSection.value++;
     }
   }
@@ -211,8 +238,8 @@ class BScanInputController extends IBaseController {
           prfMarried : prfMarried ? 1: 0,
           prfHaveChildren : prfMarried && prfHaveChildren ? 1: 0,
           prfFirstChildBirthAge : prfMarried && prfHaveChildren ? selecteedFirstChildBornYear.value : 0.0,
-          prfChildBreastFeed : prfMarried && prfHaveChildren && prfChildBreastFeed ? 1 : 0,
-          prfBreastDisease : prfBreastDisease ? 1 : 0,
+          prfChildBreastFeed : prfMarried && prfHaveChildren && prfChildBreastFeed == true ? 1 : 0,
+          prfBreastDisease : prfBreastDisease == true ? 1 : 0,
           frfMother : bcInFamilly && frfMother ? 1 : 0,
           frfSister : bcInFamilly && frfSister ? 1 : 0,
           frfDaughter : bcInFamilly && frfDaughter ? 1 : 0,

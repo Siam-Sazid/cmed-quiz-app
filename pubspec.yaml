@@ -87,6 +87,7 @@ dependencies:
     git:
       url: https://gitlab.com/ToufiqurTushar/cmed_jitsi
       ref: main
+  http: ^1.1.0
 
 dev_dependencies:
   flutter_test:

@@ -14,6 +14,7 @@ class FaqDataProvider extends GetConnect implements IFaqRemoteDataProvider {
         (list) => List<FaqDTO>.from(list.map((x) => FaqDTO.fromJson(x)));
     httpClient.timeout = const Duration(seconds: 20);
     httpClient.baseUrl = Environment.environment?.baseUrl;
+    allowAutoSignedCert = true;
   }
 
   @override
