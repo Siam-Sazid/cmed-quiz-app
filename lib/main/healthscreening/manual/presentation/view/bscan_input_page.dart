@@ -114,7 +114,7 @@ class BScanInputPage extends GetView<BScanInputController> {
                                                   width: 8,
                                                 ),
                                                 Expanded(
-                                                  child: CMEDTextField('label_height_inch'.tr, keyboardType: const TextInputType.numberWithOptions(decimal: false, signed: false), inputFormatters: [FilteringTextInputFormatter.digitsOnly], textEditingController: controller.heightInInchEditTextController, autovalidateMode: AutovalidateMode.onUserInteraction, onSaved: (value) {}, onValidator: (value) {
+                                                  child: CMEDTextField('label_height_inch'.tr, keyboardType: const TextInputType.numberWithOptions(decimal: false, signed: false), inputFormatters: [FilteringTextInputFormatter.allow(RegExp(r'^\d+\.?\d{0,2}'))], textEditingController: controller.heightInInchEditTextController, autovalidateMode: AutovalidateMode.onUserInteraction, onSaved: (value) {}, onValidator: (value) {
                                                     if (!GetUtils.isNum(value) || GetUtils.isLowerThan(double.parse(value), 0) || GetUtils.isGreaterThan(double.parse(value), 11.99)) {
                                                       return "${'error_message_invalid_range'.tr} (0-11.99)";
                                                     }
@@ -124,8 +124,8 @@ class BScanInputPage extends GetView<BScanInputController> {
                                               ],
                                             ),
                                             CMEDTextField('label_weight'.tr, keyboardType: const TextInputType.numberWithOptions(decimal: false, signed: false), inputFormatters: [FilteringTextInputFormatter.allow(RegExp(r'^\d+\.?\d{0,2}'))], textEditingController: controller.weightEditTextController, autovalidateMode: AutovalidateMode.onUserInteraction, onSaved: (value) {}, onValidator: (value) {
-                                              if (!GetUtils.isNum(value) || GetUtils.isLowerThan(double.parse(value), 0.5) || GetUtils.isGreaterThan(double.parse(value), 500)) {
-                                                return "${'error_message_invalid_range'.tr} (0.5-500)";
+                                              if (!GetUtils.isNum(value) || GetUtils.isLowerThan(double.parse(value), 0.5) || GetUtils.isGreaterThan(double.parse(value), 400)) {
+                                                return "${'error_message_invalid_range'.tr} (0.5-400)";
                                               }
                                               return null;
                                             }),
@@ -144,19 +144,8 @@ class BScanInputPage extends GetView<BScanInputController> {
                                               dropdownTitle: controller.selecteedMenstrualCycleYear.labelEn ?? "label_year".tr,
                                               onItemSelected: (data) {
                                                 controller.selecteedMenstrualCycleYear = data;
-                                                controller.isSubmitPressed.value = false;
                                               },
                                               padding: const EdgeInsets.symmetric(vertical: 8),
-                                            ),
-                                            Visibility(
-                                              visible: controller.isSubmitPressed.value && controller.selecteedMenstrualCycleYear.value == null ? true: false,
-                                              child: Padding(
-                                                padding: const EdgeInsets.only(left:16.0),
-                                                child: Text(
-                                                  'error_message_please_select'.tr,
-                                                  style: const TextStyle(color: Colors.red, fontSize: 12),
-                                                ),
-                                              ),
                                             ),
                                             const SizedBox(
                                               height: 8,
@@ -169,18 +158,18 @@ class BScanInputPage extends GetView<BScanInputController> {
                                             CMEDRadioButton(
                                                 (data) {
                                                   controller.isMarried.value = data.value == YesNoEnum.YES.value ? true : false;
-                                                  controller.prfMarried = controller.isMarried.value;
+                                                  controller.prfMarried = controller.isMarried.value!;
                                                 },
                                                 controller.yesNoList,
                                                 isHorizontal: true,
-                                                selectedItemPosition: controller.isMarried.value ? 0: 1,
+                                                selectedItemPosition: controller.isMarried.value == true ? 0 : controller.isMarried.value == false ? 1 : null,
                                             ),
                                             const SizedBox(
                                               height: 8,
                                             ),
 
                                             Visibility(
-                                                visible: controller.isMarried.value,
+                                                visible: controller.isMarried.value == true,
                                                 child: Column(
                                                   crossAxisAlignment: CrossAxisAlignment.start,
                                                   children: [
@@ -191,11 +180,11 @@ class BScanInputPage extends GetView<BScanInputController> {
                                                     CMEDRadioButton(
                                                       (data) {
                                                         controller.hasChildren.value = data.value == YesNoEnum.YES.value ? true : false;
-                                                        controller.prfHaveChildren = controller.hasChildren.value;
+                                                        controller.prfHaveChildren = controller.hasChildren.value!;
                                                       },
                                                       controller.yesNoList,
                                                       isHorizontal: true,
-                                                      selectedItemPosition: controller.hasChildren.value ? 0: 1,
+                                                      selectedItemPosition: controller.hasChildren.value == true ? 0: controller.hasChildren.value == false ? 1 : null,
                                                     ),
                                                     const SizedBox(
                                                       height: 8,
@@ -208,55 +197,44 @@ class BScanInputPage extends GetView<BScanInputController> {
 
 
                                             Visibility(
-                                                visible: controller.isMarried.value && controller.hasChildren.value,
-                                                child: Column(
-                                                  crossAxisAlignment: CrossAxisAlignment.start,
-                                                  children: [
-                                                    Text(
-                                                      'label_bscan_prf_first_child_birth_age'.tr,
-                                                      style: CMEDTextUtils.inputTextLabelStyle,
-                                                    ),
-                                                    CMEDDropdownWidget(
-                                                      controller.firstChildBornYearList,
-                                                      dropdownTitle: controller.selecteedFirstChildBornYear.labelEn ?? "label_year".tr,
-                                                      onItemSelected: (data) {
-                                                        controller.selecteedFirstChildBornYear = data;
-                                                        controller.isSubmitPressed.value = false;
-                                                      },
-                                                      padding: const EdgeInsets.symmetric(vertical: 8),
-                                                    ),
-                                                    Visibility(
-                                                      visible: controller.isSubmitPressed.value && controller.selecteedFirstChildBornYear.value == null ? true: false,
-                                                      child: Padding(
-                                                        padding: const EdgeInsets.only(left:16.0),
-                                                        child: Text(
-                                                          'error_message_please_select'.tr,
-                                                          style: const TextStyle(color: Colors.red, fontSize: 12),
-                                                        ),
-                                                      ),
-                                                    ),
-                                                    const SizedBox(
-                                                      height: 8,
-                                                    ),
+                                              visible: controller.isMarried.value == true && controller.hasChildren.value == true,
+                                              child: Column(
+                                                crossAxisAlignment: CrossAxisAlignment.start,
+                                                children: [
+                                                  Text(
+                                                    'label_bscan_prf_first_child_birth_age'.tr,
+                                                    style: CMEDTextUtils.inputTextLabelStyle,
+                                                  ),
+                                                  CMEDDropdownWidget(
+                                                    controller.firstChildBornYearList,
+                                                    dropdownTitle: controller.selecteedFirstChildBornYear.labelEn ?? "label_year".tr,
+                                                    onItemSelected: (data) {
+                                                      controller.selecteedFirstChildBornYear = data;
+                                                    },
+                                                    padding: const EdgeInsets.symmetric(vertical: 8),
+                                                  ),
+                                                  const SizedBox(
+                                                    height: 8,
+                                                  ),
 
-                                                    Text(
-                                                      'label_bscan_prf_child_breastfeed'.tr,
-                                                      style: CMEDTextUtils.inputTextLabelStyle,
-                                                    ),
-                                                    CMEDRadioButton(
-                                                      (data) {
-                                                        controller.prfChildBreastFeed = data.value == YesNoEnum.YES.value ? true : false;
-                                                      },
-                                                      controller.yesNoList,
-                                                      isHorizontal: true,
-                                                      selectedItemPosition: controller.prfChildBreastFeed ? 0: 1,
-                                                    ),
-                                                    const SizedBox(
-                                                      height: 8,
-                                                    ),
-                                                  ],
-                                                ),
+                                                  Text(
+                                                    'label_bscan_prf_child_breastfeed'.tr,
+                                                    style: CMEDTextUtils.inputTextLabelStyle,
+                                                  ),
+                                                  CMEDRadioButton(
+                                                    (data) {
+                                                      controller.prfChildBreastFeed = data.value == YesNoEnum.YES.value ? true : false;
+                                                    },
+                                                    controller.yesNoList,
+                                                    isHorizontal: true,
+                                                    selectedItemPosition: controller.prfChildBreastFeed == true ? 0: controller.prfChildBreastFeed == false ? 1 : null,
+                                                  ),
+                                                  const SizedBox(
+                                                    height: 8,
+                                                  ),
+                                                ],
                                               ),
+                                            ),
 
 
                                             Text(
@@ -269,7 +247,7 @@ class BScanInputPage extends GetView<BScanInputController> {
                                               },
                                               controller.yesNoList,
                                               isHorizontal: true,
-                                              selectedItemPosition: controller.prfBreastDisease ? 0: 1,
+                                              selectedItemPosition: controller.prfBreastDisease == true ? 0: controller.prfBreastDisease == false ? 1 : null,
                                             ),
                                             const SizedBox(
                                               height: 8,
@@ -294,14 +272,14 @@ class BScanInputPage extends GetView<BScanInputController> {
                                             CMEDRadioButton(
                                               (data) {
                                                 controller.hasBCInFamilyMember.value = data.value == YesNoEnum.YES.value ? true : false;
-                                                controller.bcInFamilly = controller.hasBCInFamilyMember.value;
+                                                controller.bcInFamilly = controller.hasBCInFamilyMember.value!;
                                               },
                                               controller.yesNoList,
                                               isHorizontal: true,
-                                              selectedItemPosition: controller.hasBCInFamilyMember.value ? 0 : 1,
+                                              selectedItemPosition: controller.hasBCInFamilyMember.value == true ? 0 : controller.hasBCInFamilyMember.value == false ? 1 : null,
                                             ),
                                             Visibility(
-                                                visible: controller.hasBCInFamilyMember.value,
+                                                visible: controller.hasBCInFamilyMember.value == true,
                                                 child: Column(
                                                   children: [
                                                     Row(

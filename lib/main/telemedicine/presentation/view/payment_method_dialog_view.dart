@@ -29,7 +29,7 @@ class PaymentMethodDialogView extends GetView<HomeController> {
                   style: const TextStyle(fontSize: 16, color: Colors.black),
                   children: [
                     TextSpan(text: 'label_telemedicine_charge_colon'.tr, style: const TextStyle(fontWeight: FontWeight.bold)),
-                    TextSpan(text: ' ${controller.isSelectedCallTypeAudio.value == true ? controller.currentSelectedUser.value.loggedUserProfile!.audioServiceRate??"": controller.currentSelectedUser.value.loggedUserProfile!.videoServiceRate??""}'),
+                    TextSpan(text: '${controller.isSelectedCallTypeAudio.value == true ? controller.currentSelectedUser.value.loggedUserProfile!.audioServiceRate??"": controller.currentSelectedUser.value.loggedUserProfile!.videoServiceRate??""} tk'),
                   ],
                 ),
               ),

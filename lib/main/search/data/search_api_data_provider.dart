@@ -15,6 +15,7 @@ class SearchDataProvider extends GetConnect
         list.map((x) => SearchDTO.fromJson(x)));
     httpClient.timeout = const Duration(seconds: 20);
     httpClient.baseUrl = Environment.environment?.baseUrl;
+    allowAutoSignedCert = true;
   }
 
   @override

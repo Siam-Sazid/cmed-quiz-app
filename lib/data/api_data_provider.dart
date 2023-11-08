@@ -24,10 +24,10 @@ abstract class IRemoteDataProvider extends GetConnect implements IDataProvider {
   static const KEY_IOS_APP_VERSION_CODE = 'x-supported-min-ios-cmed-user-app-version';
 
   void initDecoder(Decoder? defaultDecoder, {String? accessToken, bool? checkVersionUpdate = false}) {
+    allowAutoSignedCert = true;
     httpClient.defaultDecoder = defaultDecoder;
     httpClient.timeout = const Duration(seconds: 20);
     httpClient.baseUrl = Environment.environment?.baseUrl;
-
     httpClient.addRequestModifier(requestModifier);
 
     if ((checkVersionUpdate ?? false)) {

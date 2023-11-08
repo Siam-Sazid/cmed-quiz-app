@@ -16,7 +16,8 @@ abstract class IBaseController extends GetxController {
   var currentSelectedUser = LoggedUserDTO().obs;
   var ageInYear = 0.obs;
   var ageInMonth = 0.obs;
-  var genderDto = MasterDataDTO().obs;
+  var isGenderFemale = false.obs;
+  var isGenderMale = false.obs;
 
   var isLoading = false.obs;
   var isSuccess = false.obs;
@@ -45,7 +46,8 @@ abstract class IBaseController extends GetxController {
         ageInYear.value = ageCalculator.years;
         ageInMonth.value = ageCalculator.years*12 + ageCalculator.months;
       }
-      genderDto.value = selectedUserDTO.value.loggedUserProfile!.genderDTO??MasterDataDTO();
+      isGenderMale.value = selectedUserDTO.value.loggedUserProfile!.gender == 1;
+      isGenderFemale.value = selectedUserDTO.value.loggedUserProfile!.gender == 2;
     } else {
       selectedUserDTO.value = loggedUserDTO??LoggedUserDTO();
     }

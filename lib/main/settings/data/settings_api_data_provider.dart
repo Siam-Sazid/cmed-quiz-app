@@ -13,6 +13,7 @@ class SettingsDataProvider extends GetConnect
     // httpClient.defaultDecoder = (list) => List<SettingsDTO>.from(list.map((x) => SettingsDTO.fromJson(x)));
     httpClient.timeout = const Duration(seconds: 20);
     httpClient.baseUrl = Environment.environment?.baseUrl;
+    allowAutoSignedCert = true;
   }
 
   @override

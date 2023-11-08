@@ -17,6 +17,7 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:get_storage/get_storage.dart';
 import 'package:jwt_decode/jwt_decode.dart';
+import 'package:logger/logger.dart';
 
 import '../../../../../prefkey/pref_key.dart';
 import '../../../../../utils/toast_utils.dart';
@@ -89,6 +90,7 @@ class LoginController extends IBaseController {
         .receiveData(AllUrl.getLoginUrl(
             nameController.text.trim(), passwordController.text.trim()))
         .then((value) {
+
       if (value != null) {
         LoggedUserDTO? loggedUserDTO =
             LoggedUserDTO.fromJson(Jwt.parseJwt(value.accessToken ?? ''));
@@ -108,6 +110,7 @@ class LoginController extends IBaseController {
     }).catchError((errorMessage) {
       isSuccess.value = false;
       isLoading.value = false;
+
       CMEDToastUtils.showErrorToast(errorMessage);
     });
   }
