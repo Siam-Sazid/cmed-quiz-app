@@ -558,6 +558,9 @@ class Languages extends Translations {
           'label_high_risk': 'High Risk',
           'label_very_high_risk': 'Very High Risk',
           'label_gmp': 'GMP',
+          // my part
+          'label_child_consultants' : 'Child consultants',
+
         },
         'bn_BD': {
           'greeting': 'হ্যালো',

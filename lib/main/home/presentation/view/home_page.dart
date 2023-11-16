@@ -1,4 +1,5 @@
 import 'package:cmed_user_app_flutter/main/article/presentation/view/article_list_page.dart';
+import 'package:cmed_user_app_flutter/main/childconsultants/presentation/view/child_consultants_home_page.dart';
 import 'package:cmed_user_app_flutter/main/healthrecord/presentation/view/health_record_home_page.dart';
 import 'package:cmed_user_app_flutter/main/home/presentation/controller/home_controller.dart';
 import 'package:cmed_user_app_flutter/main/home/presentation/view/item_service_card.dart';
@@ -235,11 +236,21 @@ class HomePage extends GetView<HomeController> {
                                           Get.toNamed(PaymentPage.PATH),
                                         },
                                       ),
-                                      ItemServiceCard('label_search'.tr, "assets/images/home/home_search.svg",
+                                      ItemServiceCard('label_child_consultants'.tr, "assets/images/home/home_search.svg",
                                         onClickAction: () => {
-                                          Get.toNamed(SearchHomePage.PATH),
+                                          Get.toNamed(ChildConsultantHomePage.PATH),
+                                          //debugPrint('hello'),
+
                                         }
                                       ),
+
+                                      ItemServiceCard('label_search'.tr, "assets/images/home/home_search.svg",
+                                          onClickAction: () => {
+                                            Get.toNamed(SearchHomePage.PATH),
+                                          }
+                                      ),
+
+
                                       Stack(
                                         children: [
                                           ItemServiceCard('label_family'.tr, "assets/images/familymember/ic_family.svg",

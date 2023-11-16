@@ -8,8 +8,7 @@ import 'package:get/get.dart';
 import '../../../../widget/cmed_header_with_back.dart';
 
 
-class SearchHomePage
-    extends GetView<SearchHomeController> {
+class SearchHomePage extends GetView<SearchHomeController> {
   static String PATH = '/search_home_page';
 
   @override
