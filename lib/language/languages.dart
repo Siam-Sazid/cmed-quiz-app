@@ -560,6 +560,7 @@ class Languages extends Translations {
           'label_gmp': 'GMP',
           // my part
           'label_child_consultants' : 'Child consultants',
+          'label_check_your_childs_iq' : 'Check your childs iq',
 
         },
         'bn_BD': {

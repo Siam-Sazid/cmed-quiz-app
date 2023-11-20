@@ -3,6 +3,7 @@ import 'package:cmed_user_app_flutter/main/article/binding/article_list_binding.
 import 'package:cmed_user_app_flutter/main/article/presentation/view/article_list_page.dart';
 import 'package:cmed_user_app_flutter/main/auth/forgot-password/bindings/changed_password_binding.dart';
 import 'package:cmed_user_app_flutter/main/auth/login/bindings/login_binding.dart';
+import 'package:cmed_user_app_flutter/main/childconsultants/presentation/view/child_consultants_home_page.dart';
 import 'package:cmed_user_app_flutter/main/contact/presentation/view/contact_cmed_page.dart';
 import 'package:cmed_user_app_flutter/main/faq/bindings/faq_list_binding.dart';
 import 'package:cmed_user_app_flutter/main/healthrecord/bindings/lab_report_details_binding.dart';
@@ -213,6 +214,8 @@ class AppRoutes {
 
     //privacy policy
     list.add(GetPage(name: PrivacyPolicyPage.PATH, page: () => PrivacyPolicyPage()));
+    //my part
+    list.add(GetPage(name: ChildConsultantHomePage.PATH, page: () => ChildConsultantHomePage()));
 
     return list;
   }

@@ -1,75 +1,67 @@
+
 import 'package:flutter/material.dart';
-import 'package:flutter_svg/svg.dart';
 
 import '../../../../utils/color_util.dart';
 
-class ItemChildConsultantsCard extends StatefulWidget {
+class ChildConsultantsCard extends StatefulWidget {
   String? label;
-  String? subTitle;
   String? asset;
   Function? onClickAction;
 
-  ItemChildConsultantsCard(this.label, this.asset, {Key? key,this.subTitle,this.onClickAction}) : super(key: key);
+  ChildConsultantsCard(this.label, this.asset,
+      {Key? key, this.onClickAction}) : super(key: key);
 
   @override
-  State<ItemChildConsultantsCard> createState() => _ItemChildConsultantsCard();
+  State<ChildConsultantsCard> createState() => _ChildConsultantsCard();
 }
-
-
-
-class _ItemChildConsultantsCard extends State<ItemChildConsultantsCard> {
+class _ChildConsultantsCard extends State<ChildConsultantsCard> {
   @override
   Widget build(BuildContext context) {
-    return Container(
-      margin: const EdgeInsets.symmetric(vertical: 0, horizontal: 2),
+    return SizedBox(
+      height: 72,
       child: Card(
         elevation: 2,
-        shape: RoundedRectangleBorder(
-          borderRadius: BorderRadius.circular(4.0),
-        ),
-        shadowColor: CMEDColor.primaryColor,
-        child: InkWell(
-          splashColor: CMEDColor.accentBackgroundColor,
-          onTap: (){
-            if(widget.onClickAction!=null) {
+        child: ListTile(
+          onTap: () {
+            if (widget.onClickAction != null) {
               widget.onClickAction!();
             }
           },
-          child: Padding(
-            padding: const EdgeInsets.symmetric(horizontal: 0.0,vertical: 0.0),
-            child: Column(
-              mainAxisAlignment: MainAxisAlignment.center,
-              crossAxisAlignment: CrossAxisAlignment.center,
-              children: [
-                const SizedBox(
-                  height: 4,
-                ),
-                SvgPicture.asset(
-                    width: 56,
-                    widget.asset ?? "assets/images/home/home_payment.svg",
-                    semanticsLabel: widget.label ?? "label"),
-                const SizedBox(
-                  height: 4,
-                ),
-                Text(widget.label ?? "",
-                    textAlign: TextAlign.center,
-                    style:
-                    const TextStyle(fontSize: 12, color: CMEDColor.blackColor,fontWeight: FontWeight.w200,)),
-                // const SizedBox(
-                //   height: 4,
-                // ),
-                Text(widget.subTitle ?? "",
-                    textAlign: TextAlign.center,
-                    style:
-                    const TextStyle(fontSize: 12, color: CMEDColor.blackColor,fontWeight: FontWeight.w200,)),
 
-                const SizedBox(
-                  height: 4,
+          leading: _getLeadingWidget(),
+
+          title: Column(
+            mainAxisAlignment: MainAxisAlignment.center,
+            crossAxisAlignment: CrossAxisAlignment.center,
+            children:  [
+              Align(
+                alignment: Alignment.centerLeft,
+                child: Text(
+                  widget.label  ?? "",
+                  style: const TextStyle(
+                      color: CMEDColor.blackColor,
+                      fontSize: 14,
+                      fontWeight: FontWeight.bold),
                 ),
-              ],
-            ),
+              ),
+              const SizedBox(
+                height: 8,
+              )
+            ],
           ),
+
         ),
+      ),
+    );
+  }
+
+  Widget _getLeadingWidget() {
+    return Padding(
+      padding: const EdgeInsets.only(bottom: 8.0),
+      child: SizedBox(
+        height: 56,
+        width: 56,
+        child: Image.asset(width: 48, "assets/images/payment/ic_ekpay.png"),
       ),
     );
   }

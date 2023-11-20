@@ -1,0 +1,94 @@
+{
+  "questions": [
+    {
+      "number": 1,
+      "question": "What is the color of blood?",
+      "options": ["Blue", "Yellow", "Black", "Red"],
+      "correct_answer": "Red"
+    },
+    {
+      "number": 2,
+      "question": "What are clothes made of?",
+      "options": ["Cloth", "Paper", "Wood", "Glass", "None of the above"],
+      "correct_answer": "None of the above"
+    },
+    {
+      "number": 3,
+      "question": "Which has the sweetest taste?",
+      "options": ["Spaghetti", "Hot dogs", "Honey", "Peanut Butter"],
+      "correct_answer": "Honey"
+    },
+    {
+      "number": 4,
+      "question": "Which tastes the most sour?",
+      "options": ["Apple", "Banana", "Orange", "Lemon", "I don't know"],
+      "correct_answer": "Lemon"
+    },
+    {
+      "number": 5,
+      "question": "Which is the hottest?",
+      "options": ["Light bulb", "Pancake", "Flame", "Gun", "I don't know"],
+      "correct_answer": "Flame"
+    },
+    {
+      "number": 6,
+      "question": "Which is the coldest?",
+      "options": ["Ice", "Water", "Rain", "Glass", "I don't know"],
+      "correct_answer": "Ice"
+    },
+    {
+      "number": 7,
+      "question": "Which is used for making holes in wood?",
+      "options": ["Pliers", "Hammer", "Plane", "Drill"],
+      "correct_answer": "Drill"
+    },
+    {
+      "number": 8,
+      "question": "Which is used when playing baseball?",
+      "options": ["Basket", "Racket", "Mitt", "Stick", "I don't know"],
+      "correct_answer": "Mitt"
+    },
+    {
+      "number": 9,
+      "question": "Which is used when making clothes?",
+      "options": ["String", "Plastic", "Pattern", "Nails", "I don't know"],
+      "correct_answer": "String"
+    },
+    {
+      "number": 10,
+      "question": "Which is used to make concrete?",
+      "options": ["Mud", "Sand", "Plaster", "Asphalt", "I don't know"],
+      "correct_answer": "Sand"
+    },
+    {
+      "number": 11,
+      "question": "Which can cause disease?",
+      "options": ["Bacteria", "Baldness", "Bones", "Blood", "I don't know"],
+      "correct_answer": "Bacteria"
+    },
+    {
+      "number": 12,
+      "question": "Which is the longest snake?",
+      "options": ["Garter", "Cobra", "Rattle", "Python", "I don't know"],
+      "correct_answer": "Python"
+    },
+    {
+      "number": 13,
+      "question": "Which grows on a tree?",
+      "options": ["Coconut", "Pineapple", "Blueberry", "Coffee bean", "I don't know"],
+      "correct_answer": "Coconut"
+    },
+    {
+      "number": 14,
+      "question": "Which is not a fruit?",
+      "options": ["Mango", "Grape", "Tomato", "Potato", "I don't know"],
+      "correct_answer": "Tomato"
+    },
+    {
+      "number": 15,
+      "question": "Which is cooked in an oven?",
+      "options": ["Doughnut", "Waffle", "Cake", "Pancake", "I don't know"],
+      "correct_answer": "Cake"
+    }
+  ]
+}
