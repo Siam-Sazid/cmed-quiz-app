@@ -2,6 +2,7 @@
 
 
 import 'package:cmed_user_app_flutter/main/childconsultants/presentation/controller/child_consultants_home_controller.dart';
+import 'package:cmed_user_app_flutter/main/childconsultants/presentation/view/iq_questions_page.dart';
 import 'package:cmed_user_app_flutter/main/childconsultants/presentation/view/item_child_consultants_card.dart';
 //import 'package:cmed_user_app_flutter/main/payment/presentation/view/item_payment.dart';
 //import 'package:cmed_user_app_flutter/utils/url_utils.dart';
@@ -33,7 +34,8 @@ class ChildConsultantHomePage extends GetView<ChildConsultantsHomeController> {
               child: ChildConsultantsCard('label_check_your_childs_iq' .tr,
                   "assets/images/payment/ic_ekpay.png",
                   onClickAction:()=>{
-                   // UrlUtils.launchURL(UrlUtils.EKPAY_URL),
+                    Get.toNamed(IqQuestionsPage.PATH),
+
                   }
               ),
             ),
