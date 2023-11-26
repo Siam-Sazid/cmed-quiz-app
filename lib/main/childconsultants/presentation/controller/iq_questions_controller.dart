@@ -5,33 +5,64 @@ import 'package:get/get.dart';
 import 'dart:convert';
 import '../../../../base/base_controller.dart';
 import '../../../../base/base_repositroy.dart';
+import 'dart:async' show Future;
+import 'package:flutter/services.dart' show rootBundle;
+//import 'dart:convert';
+//import 'package:flutter/services.dart';
 
 class IqQuestionsController extends IBaseController {
 
   String title= 'Check your childs iq';
-  RxList< QuestionsDTO> questionsDTO = < QuestionsDTO>[].obs;
+  RxList<QuestionsDTO> list = <QuestionsDTO>[].obs;
 
   Future<void> loadItems() async {
-    // Replace 'your_json_file.json' with the actual file name
-    String jsonString = await rootBundle.loadString('assets/your_json_file.json');
-    List<dynamic> jsonList = jsonDecode(jsonString);
-    questionsDTO.assignAll(jsonList.map((data) => QuestionsDTO(
-      id: data['id'],
-      number: data['number'],
-      question: data['question'],
-      options: data['options'],
-      correct_answer: data['correct_answer'],
-    )).toList());
+    try {
+      // Replace 'your_json_file.json' with the actual file name
+      String? jsonString = await rootBundle.loadString('assets/json/iq_questions.json');
+
+      if (jsonString != null && jsonString.isNotEmpty) {
+       list.addAll( QuestionsDTO.listFromJson(jsonDecode(jsonString)));
+        
+        
+      } else {
+        // Handle the case when the JSON string is null or empty
+        print('Error: JSON string is null or empty');
+      }
+    } catch (e) {
+      // Handle other potential errors (e.g., file not found, JSON decoding error)
+      print('Error loading JSON: $e');
+    }
   }
 
 
- // @override
-  //void onInit() {
-  //  super.onInit();
-   // getArticleList();
+
+
+
+
+
+
+
+  //Future<void> loadItems() async {
+    // Replace 'your_json_file.json' with the actual file name
+  //  String jsonString = await rootBundle.loadString('assets/iq_questions.json');
+ //   List<dynamic> jsonList = jsonDecode(jsonString);
+  //  list.addAll(jsonList.map((data) => QuestionsDTO(
+  //    id: data['id'],
+  //    number: data['number'],
+  //    question: data['question'],
+  //    options: data['options'],
+  //    correct_answer: data['correct_answer'],
+  //  )).toList());
  // }
 
-  void getArticleList() {}
+
+  @override
+  void onInit() {
+    super.onInit();
+   loadItems();
+  }
+
+ // void getArticleList() {}
 
 
 

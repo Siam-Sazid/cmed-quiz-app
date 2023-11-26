@@ -21,67 +21,44 @@ class IqQuestionsPage extends GetView<IqQuestionsController> {
                 controller.title,
             ),
 
-            Center(
-              child: Column(
-                mainAxisAlignment: MainAxisAlignment.center,
-                children: [
+            Obx(() =>
+            Expanded(
+              child: ListView.builder(
+                shrinkWrap: true,
+                itemCount: controller.list.length,
 
-                 ElevatedButton(
+                itemBuilder: (BuildContext context,  index) {
+                  var options =controller.list[index].options!.join(',');
+                 print(options);
+                 // final question = controller.list[index];
+                  return ListTile(
 
-                   child:Icon(Icons.add),
-                   onPressed: ()async{
+                  //  title: Text(controller.list[index].number!),
 
-                     await controller.loadItems();
-
-
-                   },
-
-
-                 ),
-
-                  Obx(() =>
-                  Expanded(
-
-                      child:ListView.builder(
-                        itemCount: controller.questionsDTO.length,
-
-                        itemBuilder: (BuildContext context,  index) {
-                          final question = controller.questionsDTO[index];
-                          return ListTile(
-
-                            title: Text(question.question.toString()),
+                    leading: Text(controller.list[index].number!.toString()),
+                    title: Text(controller.list[index].question!),
+                    subtitle:  Text(options,)
+                   // subtitle:  Text(controller.list[index].correct_answer!),
 
 
-                          );
+                  );
 
 
 
 
 
 
-                        },
+                },
 
 
 
-
-                      )
-
-
-
-
-
-                  )
-
-
-
-
-                  )
-
-
-
-                ],
 
               ),
+            )
+
+
+
+
             )
 
 

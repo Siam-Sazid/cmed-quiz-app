@@ -1,5 +1,4 @@
-{
-  "questions": [
+ [
     {
       "id": 1,
       "number": 1,
@@ -106,4 +105,4 @@
       "correct_answer": "Cake"
     }
   ]
-}
+
