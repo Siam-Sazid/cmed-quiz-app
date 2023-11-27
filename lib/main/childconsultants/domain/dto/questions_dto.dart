@@ -7,7 +7,10 @@ class QuestionsDTO{
   String? question;
   List<String>? options;
   String? correct_answer;
-  QuestionsDTO({this.id, this.number, this.question, this.options, this.correct_answer});
+  bool? isSelected;
+
+
+  QuestionsDTO({this.id, this.number, this.question, this.options,this.correct_answer,this.isSelected});
 
   QuestionsDTO.fromJson(Map<String, dynamic> json) {
     id = json['id'];

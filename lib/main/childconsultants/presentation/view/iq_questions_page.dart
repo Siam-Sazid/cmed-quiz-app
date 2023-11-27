@@ -1,5 +1,7 @@
 
+import 'package:cmed_user_app_flutter/main/childconsultants/domain/dto/questions_dto.dart';
 import 'package:cmed_user_app_flutter/main/childconsultants/presentation/controller/iq_questions_controller.dart';
+import 'package:cmed_user_app_flutter/main/childconsultants/presentation/view/item_iq_questions.dart';
 import 'package:cmed_user_app_flutter/widget/cmed_header_with_back_without_username.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
@@ -28,16 +30,33 @@ class IqQuestionsPage extends GetView<IqQuestionsController> {
                 itemCount: controller.list.length,
 
                 itemBuilder: (BuildContext context,  index) {
-                  var options =controller.list[index].options!.join(',');
-                 print(options);
+                 // var options =controller.list[index].options!.join(',');
+                // print(options);
+
                  // final question = controller.list[index];
-                  return ListTile(
+                  return ItemQuestions(
+
+                      controller.list[index],
+
+
+
+                      //controller
+
 
                   //  title: Text(controller.list[index].number!),
 
-                    leading: Text(controller.list[index].number!.toString()),
-                    title: Text(controller.list[index].question!),
-                    subtitle:  Text(options,)
+
+                   /* subtitle:  GestureDetector(
+                  onTap: (){print(options);},
+                   child: Text(options),
+
+
+
+                    )*/
+
+
+                   //subtitle: Text(options)
+
                    // subtitle:  Text(controller.list[index].correct_answer!),
 
 
