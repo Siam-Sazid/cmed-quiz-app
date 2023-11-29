@@ -26,8 +26,10 @@ class IqQuestionsPage extends GetView<IqQuestionsController> {
             Obx(() =>
             Expanded(
               child: ListView.builder(
+                scrollDirection: Axis.horizontal,
                 shrinkWrap: true,
                 itemCount: controller.list.length,
+                //physics: NeverScrollableScrollPhysics(),
 
                 itemBuilder: (BuildContext context,  index) {
                  // var options =controller.list[index].options!.join(',');

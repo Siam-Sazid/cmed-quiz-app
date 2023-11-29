@@ -29,29 +29,64 @@ class _ItemQuestionsState extends State<ItemQuestions> {
   Widget build(BuildContext context) {
     //var option =widget.item.options!.join(',');
 
-      return Column(
-        children: [
-          ListTile(
-            leading: Text(widget.item.number.toString()),
-            title: Text(widget.item.question!),
-            subtitle: Text(widget.item.options.toString() ),
+      return Padding(
+        padding: const EdgeInsets.all(8.0),
+       child: Row(
+
+       // crossAxisAlignment: CrossAxisAlignment.center,
+         // mainAxisAlignment: MainAxisAlignment.center,
+       mainAxisSize: MainAxisSize.min,
+         children: [
+           Padding(
+             padding: const EdgeInsets.all(8.0),
+             child: Card(
+               child: Text(widget.item.number.toString()),
+
+            ),
           ),
-        /*  InkWell(
-            onTap: () => {
-              setState(() {
-                for(QuestionsDTO m in widget.list){
-                  m.isSelected = false;
-                }
-                widget.item.isSelected = true;
-              }),
-              if (widget.onItemSelected != null)
-                {widget.onItemSelected!(widget.item)},
-            },
-            child: Text(widget.item.options!),
+           Padding(
+             padding: const EdgeInsets.all(8.0),
+           child: Card(
+              child: Text(widget.item.question!),
 
-          )*/
+             ),
+           ),
+           Padding(
+             padding: const EdgeInsets.all(8.0),
+             child: ListView.builder(
 
-        ],
+
+                 scrollDirection: Axis.horizontal,
+
+                 shrinkWrap: true,
+                 itemCount: widget.item.options!.length,
+                 itemBuilder: (context,int index){
+                   return Center(
+                     child: InkWell(
+                       onTap: (){},
+                       child: Card(
+                         child: Text(
+                           widget.item.options![index],
+                           // ' ${widget.item.options![index]}',
+
+                         ),
+                       ),
+                     ),
+                   );
+                 }),
+           ),
+
+         ],
+
+
+
+
+
+
+         //  leading: Text(widget.item.number.toString()),
+         //  title: Text(widget.item.question!),
+          // subtitle: Text(widget.item.options.toString() ),
+         ),
       );
 
 

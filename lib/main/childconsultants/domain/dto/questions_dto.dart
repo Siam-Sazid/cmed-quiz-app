@@ -19,6 +19,8 @@ class QuestionsDTO{
     options = json['options'] != null ? json['options'].cast<String>() : [];
     correct_answer = json['correct_answer'];
   }
+
+
   Map<String, dynamic> toJson() {
     final Map<String, dynamic> data = <String, dynamic>{};
     data['id'] = id;
