@@ -10,7 +10,7 @@ dependencies:
   age_calculator: ^1.0.0
   android_path_provider: ^0.3.0
   avatar_glow: ^2.0.2
-  cached_network_image: ^3.2.1
+  cached_network_image: ^3.3.0
   flutter_blue_plus: ^1.4.0
   cmed_health_flutter_devices_lib:
     git:

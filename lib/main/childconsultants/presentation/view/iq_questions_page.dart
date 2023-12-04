@@ -24,65 +24,83 @@ class IqQuestionsPage extends GetView<IqQuestionsController> {
             ),
 
             Obx(() =>
-            Expanded(
-              child: ListView.builder(
-                scrollDirection: Axis.horizontal,
-                shrinkWrap: true,
-                itemCount: controller.list.length,
-                //physics: NeverScrollableScrollPhysics(),
+            Visibility(
+                visible: controller.isLoading.value ||  controller.list.isNotEmpty,
+          child:  Expanded(
+              child: Center(
+                child: ListView.builder(
+                 // scrollDirection: Axis.horizontal,
+                  shrinkWrap: true,
+                //itemCount: 1,
+                 itemCount:controller.currentIndex.value,
+                //  itemCount: controller.list.length,
+                  //physics: NeverScrollableScrollPhysics(),
 
-                itemBuilder: (BuildContext context,  index) {
-                 // var options =controller.list[index].options!.join(',');
-                // print(options);
+                  itemBuilder: (BuildContext context,  index) {
+                   // var options =controller.list[index].options!.join(',');
+                  // print(options);
 
-                 // final question = controller.list[index];
-                  return ItemQuestions(
-
-                      controller.list[index],
-
-
-
-                      //controller
-
-
-                  //  title: Text(controller.list[index].number!),
+                   // final question = controller.list[index];
+                    return ItemQuestions(
 
 
-                   /* subtitle:  GestureDetector(
-                  onTap: (){print(options);},
-                   child: Text(options),
+                        controller.list[index],
 
 
 
-                    )*/
+                        //controller
 
 
-                   //subtitle: Text(options)
-
-                   // subtitle:  Text(controller.list[index].correct_answer!),
+                    //  title: Text(controller.list[index].number!),
 
 
-                  );
-
-
-
+                     /* subtitle:  GestureDetector(
+                    onTap: (){print(options);},
+                     child: Text(options),
 
 
 
-                },
+                      )*/
+
+
+                     //subtitle: Text(options)
+
+                     // subtitle:  Text(controller.list[index].correct_answer!),
+
+
+                    );
 
 
 
 
+
+
+                  },
+
+
+
+
+                ),
               ),
+
+
+
+
+
+            )
+
             )
 
 
+            ),
 
+         //   Obx(() => Visibility(
+          //    visible:  controller.isLoading.value = true,
+          //   child: LinearProgressIndicator(
 
-            )
-
-
+          //    ),
+          //  ),
+          //  ),
 
 
 

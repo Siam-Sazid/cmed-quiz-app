@@ -12,8 +12,46 @@ import 'package:flutter/services.dart' show rootBundle;
 
 class IqQuestionsController extends IBaseController {
 
+  // final IAddressRepository repository;
   String title= 'Check your childs iq';
   RxList<QuestionsDTO> list = <QuestionsDTO>[].obs;
+  RxInt currentIndex = 1.obs;
+
+
+
+
+
+   getOptions(){
+     if (isLoading.isTrue) return;
+    isLoading.value = true;
+
+
+
+
+
+
+
+
+  }
+
+
+
+
+  //void getOptions(){
+  // isLoading.value = true;
+  // loadItems().first.then((value){
+  //   if (value.isNotEmpty) {
+  //     list.value = value;
+       // ignore: avoid_print/   }
+  //   isLoading.value = false;
+
+
+ //  });
+
+
+ // }
+
+  //int index =1;
 
   Future<void> loadItems() async {
     try {
