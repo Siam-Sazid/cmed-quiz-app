@@ -2,6 +2,7 @@
 import 'package:cmed_user_app_flutter/main/childconsultants/domain/dto/questions_dto.dart';
 import 'package:cmed_user_app_flutter/main/childconsultants/presentation/controller/iq_questions_controller.dart';
 import 'package:cmed_user_app_flutter/main/childconsultants/presentation/view/item_iq_questions.dart';
+import 'package:cmed_user_app_flutter/utils/color_util.dart';
 import 'package:cmed_user_app_flutter/widget/cmed_header_with_back_without_username.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
@@ -25,15 +26,20 @@ class IqQuestionsPage extends GetView<IqQuestionsController> {
 
             Obx(() =>
             Visibility(
-                visible: controller.isLoading.value ||  controller.list.isNotEmpty,
+                visible: controller.isLoading.value  ||  controller.list.isNotEmpty,
+
+
+
           child:  Expanded(
-              child: Center(
-                child: ListView.builder(
+            child: Column(
+              mainAxisAlignment: MainAxisAlignment.center,
+              children: [
+                ListView.builder(
                  // scrollDirection: Axis.horizontal,
                   shrinkWrap: true,
-                //itemCount: 1,
-                 itemCount:controller.currentIndex.value,
-                //  itemCount: controller.list.length,
+                //  itemCount: controller.nextQuestion(),
+                 itemCount:controller.currentQuestion.value,
+                 // itemCount: controller.list.length,
                   //physics: NeverScrollableScrollPhysics(),
 
                   itemBuilder: (BuildContext context,  index) {
@@ -81,13 +87,19 @@ class IqQuestionsPage extends GetView<IqQuestionsController> {
 
 
                 ),
-              ),
+
+                Visibility(
+                    visible: controller.isLoading.value,
+                    child:
+                    const Center(child: CircularProgressIndicator(color: CMEDColor.colorGreen,))),
 
 
 
 
 
-            )
+              ],
+            ),
+          )
 
             )
 

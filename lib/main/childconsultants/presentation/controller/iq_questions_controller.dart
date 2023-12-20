@@ -15,7 +15,21 @@ class IqQuestionsController extends IBaseController {
   // final IAddressRepository repository;
   String title= 'Check your childs iq';
   RxList<QuestionsDTO> list = <QuestionsDTO>[].obs;
-  RxInt currentIndex = 1.obs;
+  RxInt currentQuestion = 1.obs;
+  var score = 0.obs;
+
+  nextQuestion(){
+   if (currentQuestion.value<list.length) {
+     currentQuestion.value++ ;
+   }else{
+     print('finished');
+
+   }
+
+
+  }
+
+
 
 
 
@@ -65,6 +79,7 @@ class IqQuestionsController extends IBaseController {
       } else {
         // Handle the case when the JSON string is null or empty
         print('Error: JSON string is null or empty');
+        isLoading.value;
       }
     } catch (e) {
       // Handle other potential errors (e.g., file not found, JSON decoding error)

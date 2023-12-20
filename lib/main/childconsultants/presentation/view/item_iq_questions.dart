@@ -1,6 +1,7 @@
 
 import 'package:cmed_user_app_flutter/base/base_stateful_widget.dart';
 import 'package:cmed_user_app_flutter/main/childconsultants/domain/dto/questions_dto.dart';
+import 'package:cmed_user_app_flutter/main/childconsultants/presentation/controller/iq_questions_controller.dart';
 import 'package:cmed_user_app_flutter/prefkey/pref_key.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
@@ -14,6 +15,7 @@ import 'package:get/get.dart';
 
 class ItemQuestions extends BaseStatefulWidget {
   QuestionsDTO item;
+  //final IqQuestionsController iqQuestionsController = Get.put(IqQuestionsController());
  // List<QuestionsDTO> list;
 
   //final Function? onItemSelected;
@@ -25,7 +27,7 @@ class ItemQuestions extends BaseStatefulWidget {
 }
 
 class _ItemQuestionsState extends State<ItemQuestions> {
-
+  final IqQuestionsController iqQuestionsController = Get.put(IqQuestionsController());
   @override
   Widget build(BuildContext context) {
     //var option =widget.item.options!.join(',');
@@ -81,7 +83,12 @@ class _ItemQuestionsState extends State<ItemQuestions> {
                    itemBuilder: (context,int index){
                      return Center(
                        child: InkWell(
-                         onTap: (){},
+                         onTap: (){
+                            setState(() {
+                          iqQuestionsController.nextQuestion();
+                            });
+
+                         },
                          child: Card(
                            child: Text(
                              widget.item.options![index],
