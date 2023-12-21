@@ -21,6 +21,8 @@ class IqQuestionsController extends IBaseController {
   nextQuestion(){
    if (currentQuestion.value<list.length) {
      currentQuestion.value++ ;
+
+    // print('$currentQuestion.value++');
    }else{
      print('finished');
 
@@ -29,8 +31,11 @@ class IqQuestionsController extends IBaseController {
 
   }
 
+  void removeItem(int index) {
+      list.removeAt(index);
+    //  items.removeAt(index);
 
-
+  }
 
 
 

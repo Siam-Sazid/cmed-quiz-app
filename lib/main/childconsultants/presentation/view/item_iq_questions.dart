@@ -85,13 +85,20 @@ class _ItemQuestionsState extends State<ItemQuestions> {
                        child: InkWell(
                          onTap: (){
                             setState(() {
-                          iqQuestionsController.nextQuestion();
+
+                          //iqQuestionsController.nextQuestion();
+                          iqQuestionsController.removeItem(index);
+
+
+
+
                             });
 
                          },
                          child: Card(
                            child: Text(
                              widget.item.options![index],
+
                              // ' ${widget.item.options![index]}',
 
                            ),
