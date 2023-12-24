@@ -3,7 +3,7 @@
       "id": 1,
       "number": 1,
       "question": "What is the color of blood?",
-      "options": ["Blue", "Yellow", "Black", "Red"],
+      "options": ["Blue", "Yellow", "Black", "Red","None of the above"],
       "correct_answer": "Red"
     },
     {
@@ -17,7 +17,7 @@
       "id": 3,
       "number": 3,
       "question": "Which has the sweetest taste?",
-      "options": ["Spaghetti", "Hot dogs", "Honey", "Peanut Butter"],
+      "options": ["Spaghetti", "Hot dogs", "Honey", "Peanut Butter","None of the above"],
       "correct_answer": "Honey"
     },
     {
@@ -45,7 +45,7 @@
       "id": 7,
       "number": 7,
       "question": "Which is used for making holes in wood?",
-      "options": ["Pliers", "Hammer", "Plane", "Drill"],
+      "options": ["Pliers", "Hammer", "Plane", "Drill","I don't know"],
       "correct_answer": "Drill"
     },
     {

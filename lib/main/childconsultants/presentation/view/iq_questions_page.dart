@@ -37,21 +37,25 @@ class IqQuestionsPage extends GetView<IqQuestionsController> {
                 ListView.builder(
                  // scrollDirection: Axis.horizontal,
                   shrinkWrap: true,
-                itemCount: 1,
+               // itemCount: 1,
                  // itemCount: controller.nextQuestion(),
-                 //itemCount:controller.currentQuestion.value,
-                 // itemCount: controller.list.length,
+                 itemCount:controller.currentQuestion.value,
+
+
+                //  itemCount: controller.list.length,
                   //physics: NeverScrollableScrollPhysics(),
 
                   itemBuilder: (BuildContext context,  index) {
                    // var options =controller.list[index].options!.join(',');
                   // print(options);
+                 //   print(controller.list);
 
                    // final question = controller.list[index];
                     return ItemQuestions(
 
 
                         controller.list[index],
+
 
 
 

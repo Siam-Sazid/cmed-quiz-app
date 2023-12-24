@@ -18,11 +18,13 @@ class IqQuestionsController extends IBaseController {
   RxInt currentQuestion = 1.obs;
   var score = 0.obs;
 
-  nextQuestion(){
+  nextQuestion(int index){
+   // print('index before add$index');
+   // print('currentQuestion before add$currentQuestion');
    if (currentQuestion.value<list.length) {
-     currentQuestion.value++ ;
-
-    // print('$currentQuestion.value++');
+   // index = currentQuestion.value + 1 ;
+   //  print('current question after add $currentQuestion.value');
+   //  print(' index after add$index');
    }else{
      print('finished');
 
@@ -31,16 +33,39 @@ class IqQuestionsController extends IBaseController {
 
   }
 
-  void removeItem(int index) {
-      list.removeAt(index);
-    //  items.removeAt(index);
+
+
+  removeQuestion(int index){
+    if(currentQuestion.value<list.length){
+
+     index = currentQuestion.value - 1;
+     print('Remove$index');
+
+
+    }else{
+      print('done');
+
+    }
+
+
 
   }
 
 
 
 
-   getOptions(){
+  void removeItem(int index) {
+    list.removeAt(index);
+    //  items.removeAt(index);
+    print('Items removed');
+    //print(list.value);
+
+  }
+
+
+
+
+  getOptions(){
      if (isLoading.isTrue) return;
     isLoading.value = true;
 
@@ -119,6 +144,7 @@ class IqQuestionsController extends IBaseController {
     super.onInit();
    loadItems();
   }
+
 
  // void getArticleList() {}
 

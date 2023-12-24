@@ -5,6 +5,7 @@ import 'package:cmed_user_app_flutter/main/childconsultants/presentation/control
 import 'package:cmed_user_app_flutter/prefkey/pref_key.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
+import 'package:get_storage/get_storage.dart';
 
 //import 'package:cmed_user_app_flutter/main/sidemenu/menu_dashboard_page.dart';
 
@@ -85,21 +86,44 @@ class _ItemQuestionsState extends State<ItemQuestions> {
                        child: InkWell(
                          onTap: (){
                             setState(() {
+                              print('current question before next question');
+                              print(iqQuestionsController.currentQuestion);
 
-                          //iqQuestionsController.nextQuestion();
-                          iqQuestionsController.removeItem(index);
+                              print('Before next Question');
+                             // print(widget.item.number.toString());
+                            //  print(widget.item.question!);
+                             // print(widget.item.options!);
+
+                             // print( iqQuestionsController.removeItem(index))=null;
+                          iqQuestionsController.nextQuestion(index);
+                         // print('After next Question');
+                         // print('current question');
+                         // print(iqQuestionsController.currentQuestion);
+                        //  print(widget.item.number.toString());
+                         // print(widget.item.question!);
+                        //  print(widget.item.options!);
+
+                         // iqQuestionsController.removeQuestion(index);
+                              iqQuestionsController.removeItem(index);
+                              print('After removing');
+                              print(index);
+                              print('current question');
+                              print(iqQuestionsController.currentQuestion);
+                           print(widget.item.number.toString());
+                           print(widget.item.question!);
+                           print(widget.item.options!);
 
 
 
 
-                            });
+                            }); // print( iqQuestionsController.removeItem(index));
 
                          },
                          child: Card(
                            child: Text(
                              widget.item.options![index],
 
-                             // ' ${widget.item.options![index]}',
+
 
                            ),
                          ),
@@ -120,3 +144,5 @@ class _ItemQuestionsState extends State<ItemQuestions> {
 
   }
 }
+
+
