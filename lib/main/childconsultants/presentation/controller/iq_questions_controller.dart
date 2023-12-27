@@ -14,50 +14,142 @@ class IqQuestionsController extends IBaseController {
 
   // final IAddressRepository repository;
   String title= 'Check your childs iq';
-  RxList<QuestionsDTO> list = <QuestionsDTO>[].obs;
-  RxInt currentQuestion = 1.obs;
+  List<QuestionsDTO> list =  [
+    {
+      "id": 1,
+      "number": 1,
+      "question": "What is the color of blood?",
+      "options": ["Blue", "Yellow", "Black", "Red","None of the above"],
+      "correct_answer": "Red"
+    },
+    {
+      "id": 2,
+      "number": 2,
+      "question": "What are clothes made of?",
+      "options": ["Cloth", "Paper", "Wood", "Glass", "None of the above"],
+      "correct_answer": "None of the above"
+    },
+    {
+      "id": 3,
+      "number": 3,
+      "question": "Which has the sweetest taste?",
+      "options": ["Spaghetti", "Hot dogs", "Honey", "Peanut Butter","None of the above"],
+      "correct_answer": "Honey"
+    },
+    {
+      "id": 4,
+      "number": 4,
+      "question": "Which tastes the most sour?",
+      "options": ["Apple", "Banana", "Orange", "Lemon", "I don't know"],
+      "correct_answer": "Lemon"
+    },
+    {
+      "id": 5,
+      "number": 5,
+      "question": "Which is the hottest?",
+      "options": ["Light bulb", "Pancake", "Flame", "Gun", "I don't know"],
+      "correct_answer": "Flame"
+    },
+    {
+      "id": 6,
+      "number": 6,
+      "question": "Which is the coldest?",
+      "options": ["Ice", "Water", "Rain", "Glass", "I don't know"],
+      "correct_answer": "Ice"
+    },
+    {
+      "id": 7,
+      "number": 7,
+      "question": "Which is used for making holes in wood?",
+      "options": ["Pliers", "Hammer", "Plane", "Drill","I don't know"],
+      "correct_answer": "Drill"
+    },
+    {
+      "id": 8,
+      "number": 8,
+      "question": "Which is used when playing baseball?",
+      "options": ["Basket", "Racket", "Mitt", "Stick", "I don't know"],
+      "correct_answer": "Mitt"
+    },
+    {
+      "id": 9,
+      "number": 9,
+      "question": "Which is used when making clothes?",
+      "options": ["String", "Plastic", "Pattern", "Nails", "I don't know"],
+      "correct_answer": "String"
+    },
+    {
+      "id": 10,
+      "number": 10,
+      "question": "Which is used to make concrete?",
+      "options": ["Mud", "Sand", "Plaster", "Asphalt", "I don't know"],
+      "correct_answer": "Sand"
+    },
+    {
+      "id": 11,
+      "number": 11,
+      "question": "Which can cause disease?",
+      "options": ["Bacteria", "Baldness", "Bones", "Blood", "I don't know"],
+      "correct_answer": "Bacteria"
+    },
+    {
+      "id": 12,
+      "number": 12,
+      "question": "Which is the longest snake?",
+      "options": ["Garter", "Cobra", "Rattle", "Python", "I don't know"],
+      "correct_answer": "Python"
+    },
+    {
+      "id": 13,
+      "number": 13,
+      "question": "Which grows on a tree?",
+      "options": ["Coconut", "Pineapple", "Blueberry", "Coffee bean", "I don't know"],
+      "correct_answer": "Coconut"
+    },
+    {
+      "id": 14,
+      "number": 14,
+      "question": "Which is not a fruit?",
+      "options": ["Mango", "Grape", "Tomato", "Potato", "I don't know"],
+      "correct_answer": "Tomato"
+    },
+    {
+      "id": 15,
+      "number": 15,
+      "question": "Which is cooked in an oven?",
+      "options": ["Doughnut", "Waffle", "Cake", "Pancake", "I don't know"],
+      "correct_answer": "Cake"
+    }
+  ].map((json) => QuestionsDTO.fromJson(json) as QuestionsDTO).toList();
+
+
+  RxInt currentQuestionIndex = 0.obs;
+  //int currentQuestion = 1;
   var score = 0.obs;
 
-  nextQuestion(int index){
-   // print('index before add$index');
-   // print('currentQuestion before add$currentQuestion');
-   if (currentQuestion.value<list.length) {
-   // index = currentQuestion.value + 1 ;
-   //  print('current question after add $currentQuestion.value');
-   //  print(' index after add$index');
-   }else{
-     print('finished');
-
-   }
-
-
-  }
-
-
-
-  removeQuestion(int index){
-    if(currentQuestion.value<list.length){
-
-     index = currentQuestion.value - 1;
-     print('Remove$index');
-
-
-    }else{
-      print('done');
-
+  void handleOptionSelected(String selectedOption) {
+    // Handle option selection logic here
+    // Check if the selected option is correct, update score, etc.
+    if (currentQuestionIndex < list.length - 1) {
+      currentQuestionIndex++;
+    } else {
+      // You reached the end of the quiz. Handle accordingly.
+      // For now, let's reset to the first question.
+      currentQuestionIndex.value = 0;
     }
-
-
-
   }
 
 
 
 
-  void removeItem(int index) {
+
+
+
+
+   removeItem(int index) {
     list.removeAt(index);
     //  items.removeAt(index);
-    print('Items removed');
+    print('Items removed$index');
     //print(list.value);
 
   }
@@ -65,18 +157,7 @@ class IqQuestionsController extends IBaseController {
 
 
 
-  getOptions(){
-     if (isLoading.isTrue) return;
-    isLoading.value = true;
 
-
-
-
-
-
-
-
-  }
 
 
 
@@ -146,7 +227,7 @@ class IqQuestionsController extends IBaseController {
   }
 
 
- // void getArticleList() {}
+
 
 
 

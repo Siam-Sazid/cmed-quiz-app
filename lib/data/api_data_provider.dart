@@ -34,7 +34,7 @@ abstract class IRemoteDataProvider extends GetConnect implements IDataProvider {
       httpClient.addResponseModifier((request, response) {
         String versionKey = Platform.isIOS ? KEY_IOS_APP_VERSION_CODE : KEY_APP_VERSION_CODE;
         if (response.headers != null && (response.headers?.containsKey(versionKey) ?? false)) {
-          int updatedAppVersionCode = int.parse(response.headers![versionKey] ?? '1500');
+          int updatedAppVersionCode = int.parse(response.headers![versionKey] ?? '1600');
           int currentAppVersionCode = 1000;
           AppInfo.getVersionNumber().then((value) => {
             currentAppVersionCode = int.parse((value.replaceAll(".", "")).replaceAll(" - Production", "")),

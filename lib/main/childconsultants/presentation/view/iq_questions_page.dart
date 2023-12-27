@@ -9,125 +9,34 @@ import 'package:get/get.dart';
 import 'package:get_storage/get_storage.dart';
 
 
-class IqQuestionsPage extends GetView<IqQuestionsController> {
+//static String PATH ='/iq_questions_page';
 
- static String PATH ='/iq_questions_page';
+class IqQuestionsPage extends StatelessWidget {
+  static String PATH ='/iq_questions_page';
+  final IqQuestionsController iqQuestionsController = Get.put(IqQuestionsController());
 
   @override
   Widget build(BuildContext context) {
-
     return Scaffold(
+    
       body: SafeArea(
         child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             CMEDHeaderWithBackWithOutUserName(
-                controller.title,
+              iqQuestionsController.title,
             ),
 
-            Obx(() =>
-            Visibility(
-                visible: controller.isLoading.value  ||  controller.list.isNotEmpty,
-
-
-
-          child:  Expanded(
-            child: Column(
-              mainAxisAlignment: MainAxisAlignment.center,
-              children: [
-                ListView.builder(
-                 // scrollDirection: Axis.horizontal,
-                  shrinkWrap: true,
-               // itemCount: 1,
-                 // itemCount: controller.nextQuestion(),
-                 itemCount:controller.currentQuestion.value,
-
-
-                //  itemCount: controller.list.length,
-                  //physics: NeverScrollableScrollPhysics(),
-
-                  itemBuilder: (BuildContext context,  index) {
-                   // var options =controller.list[index].options!.join(',');
-                  // print(options);
-                 //   print(controller.list);
-
-                   // final question = controller.list[index];
-                    return ItemQuestions(
-
-
-                        controller.list[index],
-
-
-
-
-                        //controller
-
-
-                    //  title: Text(controller.list[index].number!),
-
-
-                     /* subtitle:  GestureDetector(
-                    onTap: (){print(options);},
-                     child: Text(options),
-
-
-
-                      )*/
-
-
-                     //subtitle: Text(options)
-
-                     // subtitle:  Text(controller.list[index].correct_answer!),
-
-
-                    );
-
-
-
-
-
-
-                  },
-
-
-
-
-                ),
-
-                Visibility(
-                    visible: controller.isLoading.value,
-                    child:
-                    const Center(child: CircularProgressIndicator(color: CMEDColor.colorGreen,))),
-
-
-
-
-
-              ],
-            ),
-          )
-
-            )
-
-
-            ),
-
-         //   Obx(() => Visibility(
-          //    visible:  controller.isLoading.value = true,
-          //   child: LinearProgressIndicator(
-
-          //    ),
-          //  ),
-          //  ),
-
-
-
+            Obx(() => ItemQuestionWidget(
+              questionData: iqQuestionsController.list[iqQuestionsController.currentQuestionIndex.value],
+            )),
+            Obx(() => ItemOptionsList(
+              options: iqQuestionsController.list[iqQuestionsController.currentQuestionIndex.value].options!,
+              onOptionSelected: iqQuestionsController.handleOptionSelected,
+            )),
           ],
-
-
         ),
-
       ),
-
     );
   }
 }
