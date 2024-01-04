@@ -35,55 +35,29 @@ import 'package:get/get.dart';
 //     );
 //   }
 // }
-class ResultPage extends GetView<IqQuestionsController>{
-
-
-  static String PATH ='/result_page';
-  final IqQuestionsController iqQuestionsController = Get.put(IqQuestionsController());
+class ResultPage extends GetView<IqQuestionsController> {
+  static String PATH = '/result_page';
+  final IqQuestionsController iqQuestionsController =
+      Get.put(IqQuestionsController());
 
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-
-     body: SafeArea(
-       child: Column(
-         children: [
-           CMEDHeaderWithBackWithOutUserName(
-             controller.title,
-           ),
-
-         Expanded(
-           child: ItemResultsPage(
-             mentalAge: controller.mentalAge,
-             iq: controller.iq,
-           
-           ),
-         )
-
-
-         ],
-
-
-
-
-       ),
-
-
-
-     ),
-
-
-
-
-
-
-   );
+      body: SafeArea(
+        child: Column(
+          children: [
+            CMEDHeaderWithBackWithOutUserName(
+              controller.title,
+            ),
+            Expanded(
+              child: ItemResultsPage(
+                mentalAge: controller.mentalAge,
+                iq: controller.iq,
+              ),
+            )
+          ],
+        ),
+      ),
+    );
   }
-
-
-
-
-
-
-
 }

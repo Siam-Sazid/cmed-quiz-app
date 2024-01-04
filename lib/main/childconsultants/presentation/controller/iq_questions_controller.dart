@@ -14,17 +14,15 @@ import 'package:flutter/services.dart' show rootBundle;
 //import 'package:flutter/services.dart';
 
 class IqQuestionsController extends IBaseController {
-
-
-  String title= 'Check your childs iq';
+  String title = 'Check your childs iq';
   int mentalAge = 0;
   double iq = 0.0;
-  List<QuestionsDTO> list =  [
+  List<QuestionsDTO> list = [
     {
       "id": 1,
       "number": 1,
       "question": "What is the color of blood?",
-      "options": ["Blue", "Yellow", "Black", "Red","None of the above"],
+      "options": ["Blue", "Yellow", "Black", "Red", "None of the above"],
       "correct_answer": "Red"
     },
     {
@@ -38,7 +36,13 @@ class IqQuestionsController extends IBaseController {
       "id": 3,
       "number": 3,
       "question": "Which has the sweetest taste?",
-      "options": ["Spaghetti", "Hot dogs", "Honey", "Peanut Butter","None of the above"],
+      "options": [
+        "Spaghetti",
+        "Hot dogs",
+        "Honey",
+        "Peanut Butter",
+        "None of the above"
+      ],
       "correct_answer": "Honey"
     },
     {
@@ -66,7 +70,7 @@ class IqQuestionsController extends IBaseController {
       "id": 7,
       "number": 7,
       "question": "Which is used for making holes in wood?",
-      "options": ["Pliers", "Hammer", "Plane", "Drill","I don't know"],
+      "options": ["Pliers", "Hammer", "Plane", "Drill", "I don't know"],
       "correct_answer": "Drill"
     },
     {
@@ -108,7 +112,13 @@ class IqQuestionsController extends IBaseController {
       "id": 13,
       "number": 13,
       "question": "Which grows on a tree?",
-      "options": ["Coconut", "Pineapple", "Blueberry", "Coffee bean", "I don't know"],
+      "options": [
+        "Coconut",
+        "Pineapple",
+        "Blueberry",
+        "Coffee bean",
+        "I don't know"
+      ],
       "correct_answer": "Coconut"
     },
     {
@@ -127,134 +137,97 @@ class IqQuestionsController extends IBaseController {
     }
   ].map((json) => QuestionsDTO.fromJson(json) as QuestionsDTO).toList();
 
-
   RxInt currentQuestionIndex = 0.obs;
+
   //int currentQuestion = 1;
   var score = 0.obs;
 
+  //static const int totalQuestions = 15;
   void handleOptionSelected(String selectedOption) {
     // Handle option selection logic here
     // Check if the selected option is correct, update score, etc.
     if (currentQuestionIndex < list.length - 1) {
+      print(list.length);
       if (list[currentQuestionIndex.value].correct_answer == selectedOption) {
         // Increment the score for correct answers
         score.value += 1;
       }
       currentQuestionIndex++;
+      print('currentQuestionIndex:$currentQuestionIndex');
     } else {
-
-       mentalAge = calculateMentalAge(score.value);
+      mentalAge = calculateMentalAge(score.value);
       // Calculate IQ using the formula: IQ = (Mental Age / Chronological Age) * 100
       int chronologicalAge = 10; // Assuming a chronological age of 10 years
       iq = (mentalAge / chronologicalAge) * 100;
       // Display results
       print('Mental Age: $mentalAge');
       print('IQ: $iq');
-      // Navigate to the results page
-      // Navigator.push(
-      //   context,
-      //   MaterialPageRoute(
-      //     builder: (context) => ResultsPage(mentalAge: mentalAge, iq: iq),
-      //   ),
-      // );
 
-         Get.to(() => ResultPage());
+      Get.toNamed(ResultPage.PATH);
+
       // You reached the end of the quiz. Handle accordingly.
       // For now, let's reset to the first question.
       currentQuestionIndex.value = 0;
+      score.value = 0;
     }
   }
+
   int calculateMentalAge(int score) {
     // Adjust the formula based on your scoring system
     // This is a simple example, and you may need to fine-tune it based on your specific requirements
     return score * 2;
   }
 
+//void getOptions(){
+// isLoading.value = true;
+// loadItems().first.then((value){
+//   if (value.isNotEmpty) {
+//     list.value = value;
+// ignore: avoid_print/   }
+//   isLoading.value = false;
 
+//  });
 
+// }
 
+//int index =1;
 
+// Future<void> loadItems() async {
+//   try {
+//     // Replace 'your_json_file.json' with the actual file name
+//     String? jsonString = await rootBundle.loadString('assets/json/iq_questions.json');
+//
+//     if (jsonString != null && jsonString.isNotEmpty) {
+//      list.addAll( QuestionsDTO.listFromJson(jsonDecode(jsonString)));
+//
+//
+//     } else {
+//       // Handle the case when the JSON string is null or empty
+//       print('Error: JSON string is null or empty');
+//       isLoading.value;
+//     }
+//   } catch (e) {
+//     // Handle other potential errors (e.g., file not found, JSON decoding error)
+//     print('Error loading JSON: $e');
+//   }
+// }
 
+//Future<void> loadItems() async {
+// Replace 'your_json_file.json' with the actual file name
+//  String jsonString = await rootBundle.loadString('assets/iq_questions.json');
+//   List<dynamic> jsonList = jsonDecode(jsonString);
+//  list.addAll(jsonList.map((data) => QuestionsDTO(
+//    id: data['id'],
+//    number: data['number'],
+//    question: data['question'],
+//    options: data['options'],
+//    correct_answer: data['correct_answer'],
+//  )).toList());
+// }
 
-
-
-
-
-
-
-
-
-
-
-
-  //void getOptions(){
-  // isLoading.value = true;
-  // loadItems().first.then((value){
-  //   if (value.isNotEmpty) {
-  //     list.value = value;
-       // ignore: avoid_print/   }
-  //   isLoading.value = false;
-
-
- //  });
-
-
- // }
-
-  //int index =1;
-
-  Future<void> loadItems() async {
-    try {
-      // Replace 'your_json_file.json' with the actual file name
-      String? jsonString = await rootBundle.loadString('assets/json/iq_questions.json');
-
-      if (jsonString != null && jsonString.isNotEmpty) {
-       list.addAll( QuestionsDTO.listFromJson(jsonDecode(jsonString)));
-        
-        
-      } else {
-        // Handle the case when the JSON string is null or empty
-        print('Error: JSON string is null or empty');
-        isLoading.value;
-      }
-    } catch (e) {
-      // Handle other potential errors (e.g., file not found, JSON decoding error)
-      print('Error loading JSON: $e');
-    }
-  }
-
-
-
-
-
-
-
-
-
-  //Future<void> loadItems() async {
-    // Replace 'your_json_file.json' with the actual file name
-  //  String jsonString = await rootBundle.loadString('assets/iq_questions.json');
- //   List<dynamic> jsonList = jsonDecode(jsonString);
-  //  list.addAll(jsonList.map((data) => QuestionsDTO(
-  //    id: data['id'],
-  //    number: data['number'],
-  //    question: data['question'],
-  //    options: data['options'],
-  //    correct_answer: data['correct_answer'],
-  //  )).toList());
- // }
-
-
-  @override
-  void onInit() {
-    super.onInit();
-   loadItems();
-  }
-
-
-
-
-
-
-
+// @override
+// void onInit() {
+//   super.onInit();
+// // loadItems();
+// }
 }
