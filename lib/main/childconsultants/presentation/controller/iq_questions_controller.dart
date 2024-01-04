@@ -1,5 +1,6 @@
 import 'package:cmed_user_app_flutter/main/article/domain/dto/article_dto.dart';
 import 'package:cmed_user_app_flutter/main/childconsultants/domain/dto/questions_dto.dart';
+import 'package:cmed_user_app_flutter/main/childconsultants/presentation/view/result_page.dart';
 import 'package:flutter/services.dart';
 import 'package:get/get.dart';
 import 'dart:convert';
@@ -7,13 +8,17 @@ import '../../../../base/base_controller.dart';
 import '../../../../base/base_repositroy.dart';
 import 'dart:async' show Future;
 import 'package:flutter/services.dart' show rootBundle;
+
+//import 'package:cmed_user_app_flutter/main/childconsultants/presentation/view/item_result_page.dart';
 //import 'dart:convert';
 //import 'package:flutter/services.dart';
 
 class IqQuestionsController extends IBaseController {
 
-  // final IAddressRepository repository;
+
   String title= 'Check your childs iq';
+  int mentalAge = 0;
+  double iq = 0.0;
   List<QuestionsDTO> list =  [
     {
       "id": 1,
@@ -131,28 +136,48 @@ class IqQuestionsController extends IBaseController {
     // Handle option selection logic here
     // Check if the selected option is correct, update score, etc.
     if (currentQuestionIndex < list.length - 1) {
+      if (list[currentQuestionIndex.value].correct_answer == selectedOption) {
+        // Increment the score for correct answers
+        score.value += 1;
+      }
       currentQuestionIndex++;
     } else {
+
+       mentalAge = calculateMentalAge(score.value);
+      // Calculate IQ using the formula: IQ = (Mental Age / Chronological Age) * 100
+      int chronologicalAge = 10; // Assuming a chronological age of 10 years
+      iq = (mentalAge / chronologicalAge) * 100;
+      // Display results
+      print('Mental Age: $mentalAge');
+      print('IQ: $iq');
+      // Navigate to the results page
+      // Navigator.push(
+      //   context,
+      //   MaterialPageRoute(
+      //     builder: (context) => ResultsPage(mentalAge: mentalAge, iq: iq),
+      //   ),
+      // );
+
+         Get.to(() => ResultPage());
       // You reached the end of the quiz. Handle accordingly.
       // For now, let's reset to the first question.
       currentQuestionIndex.value = 0;
     }
   }
-
-
-
-
-
-
-
-
-   removeItem(int index) {
-    list.removeAt(index);
-    //  items.removeAt(index);
-    print('Items removed$index');
-    //print(list.value);
-
+  int calculateMentalAge(int score) {
+    // Adjust the formula based on your scoring system
+    // This is a simple example, and you may need to fine-tune it based on your specific requirements
+    return score * 2;
   }
+
+
+
+
+
+
+
+
+
 
 
 

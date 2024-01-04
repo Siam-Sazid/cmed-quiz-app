@@ -35,6 +35,10 @@ class QuestionsDTO{
 
   static List<QuestionsDTO> listFromJson(list) => List<QuestionsDTO>.from(list.map((x) => QuestionsDTO.fromJson(x)));
 
+  bool isOptionCorrect(String selectedOption) {
+    return correct_answer == selectedOption;
+  }
+
 
 }
 

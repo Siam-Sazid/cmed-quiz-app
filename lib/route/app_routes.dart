@@ -6,6 +6,7 @@ import 'package:cmed_user_app_flutter/main/auth/login/bindings/login_binding.dar
 import 'package:cmed_user_app_flutter/main/childconsultants/binding/iq_questions_page_binding.dart';
 import 'package:cmed_user_app_flutter/main/childconsultants/presentation/view/child_consultants_home_page.dart';
 import 'package:cmed_user_app_flutter/main/childconsultants/presentation/view/iq_questions_page.dart';
+import 'package:cmed_user_app_flutter/main/childconsultants/presentation/view/result_page.dart';
 import 'package:cmed_user_app_flutter/main/contact/presentation/view/contact_cmed_page.dart';
 import 'package:cmed_user_app_flutter/main/faq/bindings/faq_list_binding.dart';
 import 'package:cmed_user_app_flutter/main/healthrecord/bindings/lab_report_details_binding.dart';
@@ -219,6 +220,7 @@ class AppRoutes {
     //my part
     list.add(GetPage(name: ChildConsultantHomePage.PATH, page: () => ChildConsultantHomePage()));
     list.add(GetPage(name: IqQuestionsPage.PATH,binding: IqQuestionsBinding(), page: () => IqQuestionsPage()));
+    list.add(GetPage(name: ResultPage.PATH, page: () => ResultPage()));
 
 
     return list;
