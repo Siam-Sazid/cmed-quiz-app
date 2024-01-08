@@ -175,7 +175,7 @@ class IqQuestionsController extends IBaseController {
   int calculateMentalAge(int score) {
     // Adjust the formula based on your scoring system
     // This is a simple example, and you may need to fine-tune it based on your specific requirements
-    return score * 2;
+    return score * 1;
   }
 
 //void getOptions(){

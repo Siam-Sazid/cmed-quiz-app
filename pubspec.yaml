@@ -119,6 +119,7 @@ flutter:
      - assets/images/common/
      - assets/images/intro/
      - assets/images/device/
+     - assets/images/iq_level_table.PNG
 
   #   - images/a_dot_burr.jpeg
   #   - images/a_dot_ham.jpeg

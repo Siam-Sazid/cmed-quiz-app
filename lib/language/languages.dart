@@ -561,6 +561,7 @@ class Languages extends Translations {
           // my part
           'label_child_consultants' : 'Child consultants',
           'label_check_your_childs_iq' : 'Check your childs iq',
+          'label_iq_table' : 'Iq table',
 
         },
         'bn_BD': {
