@@ -15,7 +15,7 @@ class IqTablePage extends StatelessWidget {
           CMEDHeaderWithBackWithOutUserName(
             'Iq table',
           ),
-          SizedBox(
+          const SizedBox(
             height: 10,
           ),
 
