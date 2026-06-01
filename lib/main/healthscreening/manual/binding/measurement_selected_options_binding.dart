@@ -8,6 +8,6 @@ import '../presentation/controller/measurement_selected_options_controller.dart'
 class MeasurementSelectedOptionsBinding extends BaseBinding {
   @override
   void dependencies() {
-    Get.lazyPut<MeasurementSelectedOptionsController>(() => MeasurementSelectedOptionsController(), fenix: true);
+   // Get.lazyPut<MeasurementSelectedOptionsController>(() => MeasurementSelectedOptionsController(), fenix: true);
   }
 }

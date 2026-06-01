@@ -226,7 +226,7 @@ class HomePage extends GetView<HomeController> {
                                         "assets/images/home/home_health_screening.svg",
                                         subTitle: 'label_screening'.tr,
                                         onClickAction: () => {
-                                          Get.toNamed(ScreeningReportHomePage.PATH),
+                                        //  Get.toNamed(ScreeningReportHomePage.PATH),
                                         },
                                       ),
                                       ItemServiceCard(

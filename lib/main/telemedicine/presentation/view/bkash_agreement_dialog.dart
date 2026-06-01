@@ -97,7 +97,7 @@ class _BkashAgreementDialogContentState extends State<BkashAgreementDialogConten
                       flex: 1,
                       child: ElevatedButton(
                         style: ElevatedButton.styleFrom(
-                          primary: Colors.grey.shade400,
+                         // primary: Colors.grey.shade400,
                           minimumSize: const Size.fromHeight(36), // NEW
                         ),
                         onPressed: () => {
@@ -113,7 +113,7 @@ class _BkashAgreementDialogContentState extends State<BkashAgreementDialogConten
                       flex: 1,
                       child: ElevatedButton(
                         style: ElevatedButton.styleFrom(
-                          primary:  Colors.grey.shade400,
+                       //   primary:  Colors.grey.shade400,
                           minimumSize: const Size.fromHeight(36), // NEW
                         ),
                         onPressed: () {

@@ -12,34 +12,34 @@ abstract class PrescriptionAndLabReportBaseDto {
   static const VIEW_TYPE_PRESCRIPTION = 1;
 
   getReferralId(item) {
-    if(getItemType() == VIEW_TYPE_PRESCRIPTION) {
-      return (item as PrescriptionDTO).referTo ?? 'N/A';
-    } else {
-      return (item as LabReportDTO).referralId ?? 'N/A';
-    }
+    // if(getItemType() == VIEW_TYPE_PRESCRIPTION) {
+    //   return (item as PrescriptionDTO).referTo ?? 'N/A';
+    // } else {
+    //   return (item as LabReportDTO).referralId ?? 'N/A';
+    // }
   }
 
   getPrescriptionId(item) {
-    if(getItemType() == VIEW_TYPE_PRESCRIPTION) {
-      return (item as PrescriptionDTO).id ?? 'N/A';
-    } else {
-      return (item as LabReportDTO).id ?? 'N/A';
-    }
+    // if(getItemType() == VIEW_TYPE_PRESCRIPTION) {
+    //   return (item as PrescriptionDTO).id ?? 'N/A';
+    // } else {
+    //   return (item as LabReportDTO).id ?? 'N/A';
+    // }
   }
 
   getDoctorName(item) {
-    if(getItemType() == VIEW_TYPE_PRESCRIPTION) {
-      return (item as PrescriptionDTO).doctorName ?? 'N/A';
-    } else {
-      return (item as LabReportDTO).doctorName ?? 'N/A';
-    }
+    // if(getItemType() == VIEW_TYPE_PRESCRIPTION) {
+    //   return (item as PrescriptionDTO).doctorName ?? 'N/A';
+    // } else {
+    //   return (item as LabReportDTO).doctorName ?? 'N/A';
+    // }
   }
 
   getPrescribedDate(item) {
-    if(getItemType() == VIEW_TYPE_PRESCRIPTION) {
-      return "${'label_prescribed'.tr}: ${CustomDateUtils.format((item as PrescriptionDTO).createdAt)}";
-    } else {
-      return "${'label_uploaded'.tr}: ${CustomDateUtils.format((item as LabReportDTO).createdAt)}";
-    }
+    // if(getItemType() == VIEW_TYPE_PRESCRIPTION) {
+    //   return "${'label_prescribed'.tr}: ${CustomDateUtils.format((item as PrescriptionDTO).createdAt)}";
+    // } else {
+    //   return "${'label_uploaded'.tr}: ${CustomDateUtils.format((item as LabReportDTO).createdAt)}";
+    // }
   }
 }

@@ -76,7 +76,7 @@ class MeasurementSelectedOptionsDevicePage
                     "assets/images/measurement/ecg.svg",
                     onClickAction: () => {
                       debugPrint("ItemHealthRecordHome click"),
-                      Get.toNamed(EcgDeviceConnectionPage.PATH),
+                    //  Get.toNamed(EcgDeviceConnectionPage.PATH),
                     },
                   ),
               ],

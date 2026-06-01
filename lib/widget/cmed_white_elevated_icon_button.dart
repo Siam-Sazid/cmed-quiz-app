@@ -27,7 +27,7 @@ class _CMEDWhiteIconElevatedButtonState
   Widget _widget(BuildContext context) {
     return ElevatedButton.icon(
       style: ElevatedButton.styleFrom(
-          primary:CMEDColor.whiteColor,
+        //  primary:CMEDColor.whiteColor,
           shadowColor: CMEDColor.primaryColor,
           fixedSize:  Size(widget.width ?? 220, widget.height ?? 48),
           shape: RoundedRectangleBorder(

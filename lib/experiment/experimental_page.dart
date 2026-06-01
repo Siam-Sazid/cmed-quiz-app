@@ -24,7 +24,7 @@ class ExperimentalPage extends StatelessWidget {
           children: [
             Text(
               'greeting'.tr,
-              style: Theme.of(context).textTheme.headline4,
+            //  style: Theme.of(context).textTheme.headline4,
             ),
             OutlinedButton(
               onPressed: () => {

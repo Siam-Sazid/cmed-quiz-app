@@ -114,17 +114,17 @@ class ScreeningReportResultDetails
                                                       const EdgeInsets.all(8),
                                                   child: SizedBox(
                                                     height: 20,
-                                                    child: Marquee(
-                                                      crossAxisAlignment:
-                                                          CrossAxisAlignment
-                                                              .center,
-                                                      text:
-                                                          '${controller.screeningReport.value.getStatus()}',
-                                                      blankSpace: 20,
-                                                      pauseAfterRound:
-                                                          const Duration(
-                                                              seconds: 2),
-                                                    ),
+                                                    // child: Marquee(
+                                                    //   crossAxisAlignment:
+                                                    //       CrossAxisAlignment
+                                                    //           .center,
+                                                    //   text:
+                                                    //       '${controller.screeningReport.value.getStatus()}',
+                                                    //   blankSpace: 20,
+                                                    //   pauseAfterRound:
+                                                    //       const Duration(
+                                                    //           seconds: 2),
+                                                    // ),
                                                   ),
                                                 ),
                                                 const Spacer(),

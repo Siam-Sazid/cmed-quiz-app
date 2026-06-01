@@ -35,9 +35,9 @@ class LabReportDetailsController extends IBaseController {
   @override
   void onInit() {
     var prescriptionLabReport = argumentData[0][LAB_REPORT];
-    if ((prescriptionLabReport as LabReportDTO).fileType == PRESCRIPTION) {
-      title.value = 'label_prescription'.tr;
-    }
+    // if ((prescriptionLabReport as LabReportDTO).fileType == PRESCRIPTION) {
+    //   title.value = 'label_prescription'.tr;
+    // }
     labReport.value = prescriptionLabReport;
     getLabReportFile((labReport.value).id);
     debugPrint(labReport.value.toString());
@@ -60,13 +60,13 @@ class LabReportDetailsController extends IBaseController {
   }
 
   Future<void> writeFile(value) async {
-    var contentBytes = const Base64Decoder().convert((base64.normalize((value as GetLabReportBase64ResponseDTO).content!)));
+   // var contentBytes = const Base64Decoder().convert((base64.normalize((value as GetLabReportBase64ResponseDTO).content!)));
     const FileSystem fs = LocalFileSystem();
     final Directory tmp = await fs.systemTempDirectory.createTemp('example_');
     var fileExtension =
         labReport.value.fileLink?.replaceAll(RegExp('.*\\.'), '');
     final File outputFile = tmp.childFile("${_getFileName()}$fileExtension");
-    await outputFile.writeAsBytes(contentBytes);
+   // await outputFile.writeAsBytes(contentBytes);
     fileUri.value = outputFile.path;
     isImagePreviewAvailable.value = false;
     isPDFPreviewAvailable.value = false;

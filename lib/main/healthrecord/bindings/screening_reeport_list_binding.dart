@@ -17,6 +17,6 @@ class ScreeningReportListBinding extends BaseBinding {
     Get.put(ImageUploadDownloadDataProvider());
     Get.put(ImageUploadDownloadRepository(Get.find<ImageUploadDownloadDataProvider>()));
 
-    Get.put(ScreeningReportListController(repository: Get.find<ScreeningReportRepository>(),uploadDownloadRepository: Get.find<ImageUploadDownloadRepository>()));
+   // Get.put(ScreeningReportListController(repository: Get.find<ScreeningReportRepository>(),uploadDownloadRepository: Get.find<ImageUploadDownloadRepository>()));
   }
 }

@@ -10,12 +10,12 @@ import '../presentation/controller/lab_report_list_controller.dart';
 class LabReportListBinding extends BaseBinding {
   @override
   void dependencies() {
-    Get.put(LabReportDataProvider());
-    Get.put(LabReportRepository(Get.find<LabReportDataProvider>()));
+    //Get.put(LabReportDataProvider());
+   // Get.put(LabReportRepository(Get.find<LabReportDataProvider>()));
 
     Get.put(ImageUploadDownloadDataProvider());
     Get.put(ImageUploadDownloadRepository(Get.find<ImageUploadDownloadDataProvider>()));
 
-    Get.put(LabReportListController(repository: Get.find<LabReportRepository>(),uploadDownloadRepository: Get.find<ImageUploadDownloadRepository>()));
+   // Get.put(LabReportListController(repository: Get.find<LabReportRepository>(),uploadDownloadRepository: Get.find<ImageUploadDownloadRepository>()));
   }
 }

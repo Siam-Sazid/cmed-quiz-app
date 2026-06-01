@@ -160,29 +160,29 @@ class ScreeningReportECGDetailsController extends IBaseController {
         'Callback on UI isolate: '
         'task ($taskId) is in status ($status) and process ($progress)',
       );
-      if (status == DownloadTaskStatus.complete.value &&
-          progress == 100) {
-        isLoading.value = false;
-        if (isDownload.value) {
-          if (Platform.isIOS) {
-            Share.shareFiles(['$_localPath/$_fileName'],
-                subject: 'label_save_to_files'.tr);
-          } else {
-            Fluttertoast.showToast(
-                msg: 'msg_download_complete'.tr,
-                backgroundColor: CMEDColor.colorGreen,
-                toastLength: Toast.LENGTH_LONG);
-          }
-          isDownload.value = false;
-          debugPrint("PATH: ${'$_localPath/$_fileName'}");
-        } else {
-          Share.shareFiles(
-            ['$_localPath/$_fileName'],
-          );
-        }
-      } else if (status == DownloadTaskStatus.failed.value) {
-        isLoading.value = false;
-      }
+      // if (status == DownloadTaskStatus.complete.value &&
+      //     progress == 100) {
+      //   isLoading.value = false;
+      //   if (isDownload.value) {
+      //     if (Platform.isIOS) {
+      //       Share.shareFiles(['$_localPath/$_fileName'],
+      //           subject: 'label_save_to_files'.tr);
+      //     } else {
+      //       Fluttertoast.showToast(
+      //           msg: 'msg_download_complete'.tr,
+      //           backgroundColor: CMEDColor.colorGreen,
+      //           toastLength: Toast.LENGTH_LONG);
+      //     }
+      //     isDownload.value = false;
+      //     debugPrint("PATH: ${'$_localPath/$_fileName'}");
+      //   } else {
+      //     Share.shareFiles(
+      //       ['$_localPath/$_fileName'],
+      //     );
+      //   }
+      // } else if (status == DownloadTaskStatus.failed.value) {
+      //   isLoading.value = false;
+      // }
     });
   }
 

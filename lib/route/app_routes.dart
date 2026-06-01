@@ -161,11 +161,11 @@ class AppRoutes {
     list.add(GetPage(name: AddFamilyMemberApprovalCodePage.PATH, page: () => AddFamilyMemberApprovalCodePage()));
     list.add(GetPage(name: ManageFamilyMemberPage.PATH, binding: ManageFamilyMemberBinding(), page: () => ManageFamilyMemberPage()));
     list.add(GetPage(name: EditFamilyMemberPage.PATH, binding: EditFamilyMemberBinding(), page: () => EditFamilyMemberPage()));
-    list.add(GetPage(name: ScreeningReportHomePage.PATH, binding: ScreeningReportHomeBinding(), page: () => ScreeningReportHomePage()));
-    list.add(GetPage(name: MeasurementSelectedOptionsPage.PATH, binding: MeasurementSelectedOptionsBinding(), page: () => MeasurementSelectedOptionsPage()));
+   // list.add(GetPage(name: ScreeningReportHomePage.PATH, binding: ScreeningReportHomeBinding(), page: () => ScreeningReportHomePage()));
+   // list.add(GetPage(name: MeasurementSelectedOptionsPage.PATH, binding: MeasurementSelectedOptionsBinding(), page: () => MeasurementSelectedOptionsPage()));
     list.add(GetPage(name: MeasurementSelectedOptionsDevicePage.PATH, binding: MeasurementSelectedOptionsDeviceBinding(), page: () => MeasurementSelectedOptionsDevicePage()));
     list.add(GetPage(name: BpDeviceConnectionPage.PATH, binding: BpDeviceConnectionBinding(), page: () => BpDeviceConnectionPage()));
-    list.add(GetPage(name: EcgDeviceConnectionPage.PATH, binding: EcgDeviceConnectionBinding(), page: () => EcgDeviceConnectionPage()));
+  //  list.add(GetPage(name: EcgDeviceConnectionPage.PATH, binding: EcgDeviceConnectionBinding(), page: () => EcgDeviceConnectionPage()));
     list.add(GetPage(name: BmiHeightInputPage.PATH, binding: BMIAutoInputBinding(), page: () => BmiHeightInputPage()));
     list.add(GetPage(name: BpInputPage.PATH, binding: BpInputBinding(), page: () => BpInputPage()));
     list.add(GetPage(name: BloodGlucoseSelectTimePeriodPage.PATH, binding: BloodGlucoseSelectTimePeriodBinding(), page: () => BloodGlucoseSelectTimePeriodPage()));
@@ -178,24 +178,24 @@ class AppRoutes {
     list.add(GetPage(name: TempInputPage.PATH, binding: TempInputBinding(), page: () => TempInputPage()));
     list.add(GetPage(name: BmiInputPage.PATH, binding: BmiInputBinding(), page: () => BmiInputPage()));
     list.add(GetPage(name: GmpInputPage.PATH, binding: GmpInputBinding(), page: () => GmpInputPage()));
-    list.add(GetPage(name: MeasurementResultPage.PATH, page: () => MeasurementResultPage()));
+   // list.add(GetPage(name: MeasurementResultPage.PATH, page: () => MeasurementResultPage()));
     list.add(GetPage(name: SearchHomePage.PATH, page: () => SearchHomePage()));
     list.add(GetPage(name: SearchListPage.PATH, binding: SearchListBinding(), page: () => SearchListPage()));
     list.add(GetPage(name: ArticleListPage.PATH, binding: ArticleListBinding(), page: () => ArticleListPage()));
     list.add(GetPage(name: ArticleDetailsPage.PATH, binding: ArticleDetailsBinding(), page: () => ArticleDetailsPage()));
 
-    list.add(GetPage(name: HealthRecordHomePage.PATH, binding: HealthRecordHomeBinding(), page: () => HealthRecordHomePage()));
-    list.add(GetPage(name: PrescriptionList.PATH, binding: PrescriptionListBinding(), page: () => PrescriptionList()));
-    list.add(GetPage(name: PrescriptionDetails.PATH, binding: PrescriptionDetailsBinding(), page: () => PrescriptionDetails()));
+   // list.add(GetPage(name: HealthRecordHomePage.PATH, binding: HealthRecordHomeBinding(), page: () => HealthRecordHomePage()));
+   // list.add(GetPage(name: PrescriptionList.PATH, binding: PrescriptionListBinding(), page: () => PrescriptionList()));
+   // list.add(GetPage(name: PrescriptionDetails.PATH, binding: PrescriptionDetailsBinding(), page: () => PrescriptionDetails()));
 
     list.add(GetPage(name: LabReportList.PATH, binding: LabReportListBinding(), page: () => LabReportList()));
-    list.add(GetPage(name: LabReportDetails.PATH, binding: LabReportDetailsBinding(), page: () => LabReportDetails()));
+    //list.add(GetPage(name: LabReportDetails.PATH, binding: LabReportDetailsBinding(), page: () => LabReportDetails()));
 
-    list.add(GetPage(name: ScreeningReportList.PATH, binding: ScreeningReportListBinding(), page: () => ScreeningReportList()));
-    list.add(GetPage(name: ScreeningReportDetails.PATH, binding: ScreeningReportDetailsBinding(), page: () => ScreeningReportDetails()));
-    list.add(GetPage(name: ScreeningReportGmpDetails.PATH, binding: ScreeningReportGmpDetailsBinding(), page: () => ScreeningReportGmpDetails()));
-    list.add(GetPage(name: ScreeningReportECGDetails.PATH, binding: ScreeningReportECGDetailsBinding(), page: () => ScreeningReportECGDetails()));
-    list.add(GetPage(name: ScreeningReportResultDetails.PATH, binding: ScreeningReportDetailsBinding(), page: () => ScreeningReportResultDetails()));
+   // list.add(GetPage(name: ScreeningReportList.PATH, binding: ScreeningReportListBinding(), page: () => ScreeningReportList()));
+   // list.add(GetPage(name: ScreeningReportDetails.PATH, binding: ScreeningReportDetailsBinding(), page: () => ScreeningReportDetails()));
+   // list.add(GetPage(name: ScreeningReportGmpDetails.PATH, binding: ScreeningReportGmpDetailsBinding(), page: () => ScreeningReportGmpDetails()));
+   // list.add(GetPage(name: ScreeningReportECGDetails.PATH, binding: ScreeningReportECGDetailsBinding(), page: () => ScreeningReportECGDetails()));
+   // list.add(GetPage(name: ScreeningReportResultDetails.PATH, binding: ScreeningReportDetailsBinding(), page: () => ScreeningReportResultDetails()));
 
     list.add(GetPage(name: MyHealth.PATH, binding: MyHealthBinding(), page: () => MyHealth()));
     list.add(GetPage(name: MyHealthDetails.PATH, binding: MyHealthDetailsBinding(), page: () => MyHealthDetails()));

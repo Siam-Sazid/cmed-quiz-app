@@ -17,7 +17,7 @@ class BpDeviceConnectionController extends IBaseController {
   final RxString pressure = "".obs;
   RxList<String> result = <String>[].obs;
 
-  final FlutterBluePlus _flutterBlue = FlutterBluePlus.instance;
+ // final FlutterBluePlus _flutterBlue = FlutterBluePlus.instance;
 
   var screeningReport = MeasurementDTO().obs;
 
@@ -75,17 +75,17 @@ class BpDeviceConnectionController extends IBaseController {
           .then((value) => screen_status.value = ScreenEnum.RESULT_FOUND.name);
     });
 
-    _flutterBlue.isOn.then((value) async {
-      if (!value) {
-        Future.delayed(const Duration(milliseconds: 100)).then((value) {
-          CMEDToastUtils.showErrorToast('label_bluetooth_error'.tr);
-          screen_status.value = ScreenEnum.CONNECT.name;
-          buttonText.value = 'label_connect'.tr;
-        });
-      } else {
-        await _riocomBpHandler.connect();
-      }
-    });
+    // _flutterBlue.isOn.then((value) async {
+    //   if (!value) {
+    //     Future.delayed(const Duration(milliseconds: 100)).then((value) {
+    //       CMEDToastUtils.showErrorToast('label_bluetooth_error'.tr);
+    //       screen_status.value = ScreenEnum.CONNECT.name;
+    //       buttonText.value = 'label_connect'.tr;
+    //     });
+    //   } else {
+    //     await _riocomBpHandler.connect();
+    //   }
+    // });
   }
 
   String getInputText() {

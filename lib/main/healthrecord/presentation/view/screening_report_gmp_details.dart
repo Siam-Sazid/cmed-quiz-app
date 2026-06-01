@@ -115,17 +115,17 @@ class ScreeningReportGmpDetails extends GetView<ScreeningReportGmpDetailsControl
                                                   const EdgeInsets.all(8),
                                                   child: SizedBox(
                                                     height: 20,
-                                                    child: Marquee(
-                                                      crossAxisAlignment:
-                                                      CrossAxisAlignment
-                                                          .center,
-                                                      text:
-                                                      '${controller.screeningReportHfa.value.getStatus()}',
-                                                      blankSpace: 20,
-                                                      pauseAfterRound:
-                                                      const Duration(
-                                                          seconds: 2),
-                                                    ),
+                                                    // child: Marquee(
+                                                    //   crossAxisAlignment:
+                                                    //   CrossAxisAlignment
+                                                    //       .center,
+                                                    //   text:
+                                                    //   '${controller.screeningReportHfa.value.getStatus()}',
+                                                    //   blankSpace: 20,
+                                                    //   pauseAfterRound:
+                                                    //   const Duration(
+                                                    //       seconds: 2),
+                                                    // ),
                                                   ),
                                                 ),
                                                 const Spacer(),
@@ -194,17 +194,17 @@ class ScreeningReportGmpDetails extends GetView<ScreeningReportGmpDetailsControl
                                                   const EdgeInsets.all(8),
                                                   child: SizedBox(
                                                     height: 20,
-                                                    child: Marquee(
-                                                      crossAxisAlignment:
-                                                      CrossAxisAlignment
-                                                          .center,
-                                                      text:
-                                                      '${controller.screeningReportWfa.value.getStatus()}',
-                                                      blankSpace: 20,
-                                                      pauseAfterRound:
-                                                      const Duration(
-                                                          seconds: 2),
-                                                    ),
+                                                    // child: Marquee(
+                                                    //   crossAxisAlignment:
+                                                    //   CrossAxisAlignment
+                                                    //       .center,
+                                                    //   text:
+                                                    //   '${controller.screeningReportWfa.value.getStatus()}',
+                                                    //   blankSpace: 20,
+                                                    //   pauseAfterRound:
+                                                    //   const Duration(
+                                                    //       seconds: 2),
+                                                    // ),
                                                   ),
                                                 ),
                                                 const Spacer(),

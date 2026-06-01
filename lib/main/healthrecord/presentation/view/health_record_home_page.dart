@@ -37,9 +37,9 @@ class HealthRecordHomePage extends GetView<HealthRecordController> {
                         "assets/images/healthrecord/ic_prescription_rx.svg",
                         onClickAction: () => {
                           debugPrint("ItemMyPrescription click"),
-                          Get.toNamed(
-                            PrescriptionList.PATH,
-                          )
+                          // Get.toNamed(
+                          // //  PrescriptionList.PATH,
+                          // )
                         },
                       ),
                       ItemHealthRecordHome(
@@ -57,9 +57,9 @@ class HealthRecordHomePage extends GetView<HealthRecordController> {
                         "assets/images/healthrecord/ic_screening_report.svg",
                         onClickAction: () => {
                           debugPrint("ItemScreeningReport click"),
-                          Get.toNamed(
-                            ScreeningReportList.PATH,
-                          )
+                          // Get.toNamed(
+                          //   ScreeningReportList.PATH,
+                          // )
                         },
                       ),
                       ItemHealthRecordHome(

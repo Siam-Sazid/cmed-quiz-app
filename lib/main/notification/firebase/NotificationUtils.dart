@@ -78,9 +78,9 @@ getRedirectToPath(RemoteMessage message) {
   if (message.data['TRIGGER'] == 'LAB_REPORT_UPLOAD') {
     redirectToPath = LabReportList.PATH;
   } else if (message.data['TRIGGER'] == 'PRESCRIPTION_CREATE') {
-    redirectToPath = PrescriptionList.PATH;
+   // redirectToPath = PrescriptionList.PATH;
   } else if (message.data['TRIGGER'] == 'BUNDLE_CREATE') {
-    redirectToPath = ScreeningReportList.PATH;
+  // redirectToPath = ScreeningReportList.PATH;
   } else if (message.data.containsKey('PUSH_NOTIFICATION_ID')) {
     redirectToPath = NotificationList.PATH;
   }
